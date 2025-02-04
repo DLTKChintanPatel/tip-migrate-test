@@ -56,8 +56,8 @@ export class FindFormGridUtils {
             } );
 
             let columnChooserView = (e.component as any).getView( "columnChooserView" );
-            restoreTabIndex = null;
-            
+            let restoreTabIndexForColumnChooser = null;
+
             if ( !columnChooserView._popupContainer ) {
                 columnChooserView._initializePopupContainer({});
                 columnChooserView.render();
@@ -65,12 +65,12 @@ export class FindFormGridUtils {
             
             columnChooserView._popupContainer.on( "shown", ( f: ShownEvent ) => {
                 console.info( 'colum chooser open event' );
-                restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+                restoreTabIndexForColumnChooser = removeNegativeTabIndexFromExistingModals();
             } );
             
             columnChooserView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
                 console.info( 'colum chooser open event' );
-                if(restoreTabIndex) {
+                if(restoreTabIndexForColumnChooser) {
                     restoreTabIndex();
                 }
             } );
