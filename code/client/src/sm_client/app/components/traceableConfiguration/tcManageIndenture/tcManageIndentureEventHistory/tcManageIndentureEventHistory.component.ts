@@ -1,6 +1,5 @@
 
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -174,7 +173,6 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
         gridConfig.columns = this.tcManageIndentureEventHistoryService.getEventTypeListGridColumns(this.vari[0]);
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SnEvent, SnEvent>) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (lodash.size(this.eventTypeListGridData)) {
                 let selectedKeys: SnEvent[] = e.component.getSelectedRowKeys();

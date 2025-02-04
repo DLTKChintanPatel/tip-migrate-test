@@ -376,12 +376,10 @@ class BaseComponentController {
 
     removeOrAddListeners(add) {
         if (window.addEventListener) {
-            $log.info("removeOrAddListeners remove: " + "window");
             window.removeEventListener("message", this.messageHandler, false);
             window.removeEventListener("beforeunload", this.beforeunloadHandler, false);
             window.removeEventListener("unload", this.unloadHandler, false);
         } else {
-            $log.info("removeOrAddListeners remove: " + "no window");
             (<any>window).detachEvent("onmessage", this.messageHandler);
             (<any>window).detachEvent("onunload", this.unloadHandler);
             (<any>window).detachEvent("onbeforeunload", this.beforeunloadHandler);
@@ -389,12 +387,10 @@ class BaseComponentController {
 
         if (add) {
             if (window.addEventListener) {
-                $log.info("removeOrAddListeners add: " + "window");
                 window.addEventListener("message", this.messageHandler, false);
                 window.addEventListener("beforeunload", this.beforeunloadHandler, false);
                 window.addEventListener("unload", this.unloadHandler, false); //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
             } else {
-                $log.info("removeOrAddListeners add: " + "no window");
                 (<any>window).attachEvent("onmessage", this.messageHandler);
                 (<any>window).attachEvent("onunload", this.unloadHandler);
                 (<any>window).attachEvent("onbeforeunload", this.beforeunloadHandler);
@@ -437,13 +433,12 @@ class BaseComponentController {
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
-        $log.info("Component CleanUp");
         switch (eventType) {
             case "tip:download":
                 break;
             case "tip:logout":
             case "unloadHandler":
-				sessionStorage.clear();
+				//sessionStorage.clear();
                 this.removeOrAddListeners(false);
                 break;
         }

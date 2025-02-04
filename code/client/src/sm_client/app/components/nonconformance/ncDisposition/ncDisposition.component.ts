@@ -17,7 +17,7 @@ import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import lodash from "lodash";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import {getAdditionalDmWhereUsedData, getVariMessage, sortByLetter} from "src/sm_client/app/utils/tipUtils";
+import {getAdditionalDmWhereUsedData, sortByLetter} from "src/sm_client/app/utils/tipUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -1592,7 +1592,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     openTaskPlanning(): void {
-        $log.info('openTaskPlanning');
         if(this.domain.isNcUpdating) {
             this.saveData().then(() => {
                 if (!this.taskTemplateModalOpened) {
@@ -1687,7 +1686,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     isRequired(element: TipQaUiElementId, value: any, message: string): boolean {
-        $log.info("isValidField");
         if (this.lookUpUIElementById.get(element).isRequired && isNullOrEmpty(value)) {
             this.lookUpUIElementById.get(element).drawRedBorder = true;
             this.warningMessage = message + ": " + this.ncLineItem.ncLetter + this.ncLineItem.lineNumber;
@@ -1965,7 +1963,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let currentLineD = lodash.cloneDeep(this.ncLineItem);
         this.updateMemosTextForLetter();
         return firstValueFrom(this.ncDispositionService.saveNcDisposition(params)).then(data => {
-            $log.info('Received: ', data);
             let message = data.message;
             this.domain.saveDispositionCalled = false;
             if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
@@ -2195,7 +2192,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
         this.ncDispositionService.getTaskPlanTemplate(request)
             .subscribe(data => {
-                $log.info('Received: taskPlanTemplates', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -2215,7 +2211,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.ncDispositionService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
         gridConfig.height = 250;
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let rows = e.component.getSelectedRowsData();
                 this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
@@ -2229,27 +2224,23 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         gridConfig.columns = this.ncDispositionService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
                 let ncTaskCodeRowData = e.component.getSelectedRowsData()[0];
-                $log.info('onContentRead Template', ncTaskCodeRowData);
                 if (ncTaskCodeRowData) {
                     this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
                 }
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let ncTaskCodeRowData = e.data;
                 this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged Template', e);
             this.loadNcTaskTemplateCodeMemoText(e.currentSelectedRowKeys);
         };
 
@@ -2290,7 +2281,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     insertTasksUsingTemplate(): void {
-        $log.info('insertTask Template');
         hideModal('#taskPlanTemplateSelect');
         let lastSequence = 0;
         let selectedRowsCopy = lodash.cloneDeep(this.taskPlanTemplateLower);
@@ -2406,7 +2396,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     saveTaskPlans(): Promise<void> {
         let ncLettersList = [ this.ncLineItem.ncLetter ];
         let lineNumbers = [ this.ncLineItem.lineNumber ];
-        $log.info('saveTaskPlans');
         let request: NcTaskPlanUpdateDTO = {
             "businessUnit": this.userData.businessUnit,
             "ncsn":         this.ncRecord.ncsn,
@@ -2418,7 +2407,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         return firstValueFrom(this.ncDispositionService.saveNcTaskPlans(request))
             .then(data => {
-                $log.info('Received saveNcTaskPlans: ', data);
                 let message = data.message;
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
@@ -2507,7 +2495,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 };
                 this.ncDispositionService.nonconformanceGetNcType(params)
                     .subscribe(data => {
-                        $log.info('Received: ', data);
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -2632,7 +2619,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -2643,7 +2629,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     createChildNc(): void {
-        $log.info('Submit NC type');
         let dataGrid = this.ncTypeListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let pass = true;
@@ -2937,7 +2922,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     processToNextStatus(): void {
-        $log.info('processToNextNcStatus');
         
         let params: NcProcessToNextStatusRequestDTO = {
             "ncsn":                       this.ncRecord.ncsn,
@@ -3177,7 +3161,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     setActiveRecord(index: number, autoDisplayPopup: boolean = false): void {
-        $log.info('setActiveRecord');
         this.userClickedOkayForNcInvestWarning = [];
         if (!isNullOrEmpty(this.ncData.nclinesD) && index != this.currentLetterScope.currentNumber && index >= 0 && index < this.ncData.nclinesD.length) {
             // No need to hit the server if we can't edit the data
@@ -3228,7 +3211,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     clickAdd(): void {
-        $log.info('clickAdd');
         this.isNcNewLineAdded = true;
         if (this.letterList.length > 1) {
             showModal('#letterSelect');
@@ -3248,7 +3230,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     clickAddLetter(): void {
-        $log.info('clickAddLeter');
         hideModal('#letterSelect');
         
         if (!listNullOrEmpty(this.ncData.nclinesD)) {
@@ -3472,7 +3453,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     clickCancel(): void {
-        $log.info('clickCancel');
         this.ncLineItem = this.ncData.nclinesD[this.currentLetterScope.currentNumber] = lodash.cloneDeep(this.ncLineItemOrig);
         this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
         this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
@@ -3597,7 +3577,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     updateViews(): void {
-        $log.info('updateViews');
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.enableDisableTaskPlanButton();
         this.populateCodes();
@@ -3712,13 +3691,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     updateDispositionText(): void {
-        console.log("updateDispositionText");
         this.ncLineItem.isTextRevised = 'T';
         this.dataModified();
     }
 
     updateInvestigationText(): void {
-        console.log("updateInvestigationText");
         this.ncLineItem.isInvestTextRevised = 'T';
         this.dataModified();
     }
@@ -3766,7 +3743,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements(!this.ncData.nclinesD || this.ncData.nclinesD.length == 0);
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             
@@ -3781,7 +3757,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.childView, uiLayoutObj.popupView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ]);
                         if (uiLayoutObj.generalView) {
@@ -3806,11 +3781,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         if (uiLayoutObj.popupView) {
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
-                    }
-                } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + ncType);
-                    if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
@@ -3942,7 +3912,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -3973,7 +3942,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -3982,9 +3950,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
         gridConfig.paging = {
             "pageSize": 10
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
             "enabled": false
@@ -4012,7 +3977,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         dataGrid.refresh();
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
                 this.enableDisableSplitButton(keys[0]);
@@ -4021,7 +3985,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClickForTrace', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setDataToGlobalVar(e.component.getSelectedRowsData());
                 var keys = e.component.getSelectedRowKeys();
@@ -4033,7 +3996,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             this.setDataToGlobalVar(e.component.getSelectedRowsData());
             var keys = e.component.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
@@ -4061,13 +4023,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "showCheckBoxesMode": 'always'
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClickForAssign', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setDataToGlobalVar(e.component.getSelectedRowsData());
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             this.setDataToGlobalVar(e.component.getSelectedRowsData());
         };
         gridConfig.export = {
@@ -4095,15 +4055,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "mode": 'single'
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('NcDispositionManager::onSelectionChanged e', e);
             this.selectedDisposition = e.selectedRowsData[0];
 
             e.component.saveEditData();
-            $log.info('onSelectionChanged: selected data', this.selectedDisposition);
             let deslectedRowCnt = e.currentDeselectedRowKeys.length;
             if (deslectedRowCnt > 0 && this.domain.isNcUpdating == true) {
                 const deselectedRow = e.currentDeselectedRowKeys[0];
-                $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
                 if (deselectedRow.ncLine.length == 1) {
                     this.saveNcLine(deselectedRow);
                 } else {
@@ -4170,11 +4127,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
         };
         gridConfig.onRowUpdated = (e) => {
-            $log.info('updating row');
             this.domain.isNcUpdating = true;
         };
         gridConfig.onCellClick = (clickedCell) => {
-            $log.info('NcDispositionManagerController::onCellClick', clickedCell);
             if (clickedCell.rowType !== 'data') {
                 return;
             }
@@ -4199,16 +4154,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 return;
             }
             if (dataField === 'actionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly || !this.domain.relatedNcTypeAllowsEdit)) {
-                $log.info('action complete checkbox is NOT editable');
                 return;
-            } else {
-                $log.info('action complete checkbox is are editable');
             }
             if (dataField === 'inspectionCompleteBool' && (!this.domain.userHasEditAccess || this.currentRowIsReadOnly || !this.domain.relatedNcTypeAllowsEdit)) {
-                $log.info('inspection complete checkbox is NOT editable');
                 return;
-            } else {
-                $log.info('inspection complete checkbox is are editable');
             }
 
             if (lodash.isEqual(dataField, 'inspectionCompleteBool')) {
@@ -4251,13 +4200,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     clickedCell.data.actionCompleteBool = false;
                     this.setProcessButton();
                 }
-            } else {
-                $log.info('Not processing cellclick for dataField: ', dataField);
             }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.dispositionManagerIndex && this.dispositionManagerIndex > 0) {
                 e.component.selectRowsByIndexes([this.dispositionManagerIndex]);
@@ -4267,7 +4213,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
                 e.component.selectRowsByIndexes([0]);
             }
-            $log.info('selected row data', e.component.getSelectedRowsData()[0]);
             const data = e.component.getSelectedRowsData()[0];
             this.loadNonGridFields(data);
         };
@@ -4289,7 +4234,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "mode": 'single'
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged e', e);
             this.selectedDisposition = e.selectedRowsData[0];
 
             const data = this.selectedDisposition;
@@ -4308,12 +4252,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReadyAudit', e);
             const selectedRowKeys = e.component.getSelectedRowKeys();
             if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
                 e.component.selectRowsByIndexes([0]);
             }
-            $log.info('selected row data', e.component.getSelectedRowsData()[0]);
             const data = e.component.getSelectedRowsData()[0];
             if (data) {
                 this.updateAuditMemoFields(data);
@@ -4332,7 +4274,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.getMemoAudit(actionNeededMemoRequest)
             .subscribe(result => {
                 this.actionNeededMemoTextAudit = result.text;
-                $log.info('actionNeededMemoAudit', [ actionNeededMemoRequest, result ]);
             });
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
 
@@ -4345,7 +4286,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.getMemoAudit(actionTakenMemoRequest)
             .subscribe(result => {
                 this.actionTakenMemoTextAudit = result.text;
-                $log.info('actionTakenMemoAudit', [ actionTakenMemoRequest, result ]);
             });
         this.actionTakenAttachSettings.attachmentGrp = data.attachmentGrpActionTaken;
     }
@@ -4425,7 +4365,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     updateDefectCodeFromSelect(): void {
-        $log.info("defect code", this.defectCode.defectCode);
         let defectDesc = "";
         for (let i = 0; i < this.defectCodes.length; i++) {
             if (this.defectCodes[i].defectCode === this.defectCode.defectCode) {
@@ -4522,10 +4461,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (dataToSave && dataToSave.ncRecord && dataToSave.ncRecord.dueDate) {
             dataToSave.ncRecord.dueDate = dateToFrmtDate(dataToSave.ncRecord.dueDate);
         }
-        $log.info('saveExistingNCData: beginning', data);
         if (!cleanup) {
             return firstValueFrom(this.ncDispositionService.saveExistingNonConformance(dataToSave, cleanup)).then(data1 => {
-                $log.info('saveExistingNCData: end', data1);
                 this.updateDmWhereUsedListForNcDescAttach();
                 super.ncDataWasSaved();
                 let reqParams: NonconformanceGetRequestDTO = {
@@ -4700,7 +4637,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.getMemoText(actionNeededMemoRequest)
             .subscribe(result => {
                 this.actionNeededMemo = this.originalActionNeededMemo = result.text;
-                $log.info('actionNeededMemo', [ actionNeededMemoRequest, result ]);
             });
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
 
@@ -4714,7 +4650,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.getMemoText(actionTakenMemoRequest)
             .subscribe(result => {
                 this.actionTakenMemo = this.originalActionTakenMemo = result.text;
-                $log.info('actionTakenMemo', [ actionTakenMemoRequest, result ]);
             });
         this.actionTakenAttachSettings.attachmentGrp = data.attachmentGrpActionTaken;
 
@@ -4729,14 +4664,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.getMemoText(ncDescriptionMemoRequest)
             .subscribe(result => {
                 this.ncDescription = this.originalNcDescriptionMemo = result.text;
-                $log.info('ncDescriptionMemo', [ ncDescriptionMemoRequest, result ]);
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;
         this.previousNcDescriptionAttachmentGrp = this.descriptionAttachGrp;
     }
 
     saveAndUnlock(cleanup: boolean = false): void {
-        $log.info('saveAndUnlock');
         if ((this.domain.isNcUpdating)
             || (this.originalActionNeededMemo !== this.actionNeededMemo)
             || (this.originalActionTakenMemo !== this.actionTakenMemo)
@@ -4759,7 +4692,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     saveNcLine(data, cleanup: boolean = false) {
-        $log.info('saveNcLine');
         this.ncData.ncline.forEach(c =>{
             if (c.ncLetter === data.ncLetter) {
                 c.description = this.ncDescription;
@@ -4774,7 +4706,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     saveDispositionManagerData(rowData) {
-        $log.info('saveDispositionManagerData');
         this.saveDispositionManager(rowData).then(data => {
             this.ncDispositionManagerData = data;
         });
@@ -4816,7 +4747,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             dispositionSaveRequest.dateInspected = data.dateInspected;
             this.usePreviousDispositionRecord = false;
             this.domain.dispositionManagerDispositionChanged = false;
-            console.log(`DISPOSITION SAVE REQUEST: ${JSON.stringify(dispositionSaveRequest)}`);
             return firstValueFrom(this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup)).then(result => {
                 this.updateDmWhereUsedListForDispositionManager();
                 let response: ExtendedNcDispositionManager[] = [];
@@ -5096,7 +5026,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         
         this.ncDispositionService.getStandardDispData(useFactory, useFactory ? this.ncRecord.ncFactoryCode : '')
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 } else {
@@ -5113,7 +5042,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (!listNullOrEmpty(keys)) {
@@ -5124,7 +5052,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0])) {
                 this.getStandardDispoMemoText(e.selectedRowsData[0]);
             }
@@ -5136,7 +5063,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     getStandardDispoMemoText(selectedRowData: StandardDispDTO): Promise<void> {
-        $log.info('getStandardDispoMemo()', JSON.stringify(selectedRowData));
         
         let standardDispoMemoReqDto: MemoRequestDTO = {
             "moduleType":   "NC",
@@ -5217,7 +5143,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.loginIdGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -5232,13 +5157,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "pageSize": 10
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick getLoginIdGridConfig', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
             "enabled": false
@@ -5284,7 +5205,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -5309,7 +5229,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
                     if (this.useDispositionManager) {
                         this.saveAndUnlock(false);
                     } else {
@@ -5339,7 +5258,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
                     super.cleanup();
                     if (this.useDispositionManager) {
                         this.saveAndUnlock(false);
@@ -5391,7 +5309,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ncsn":         this.ncLineItem.childDocNcsn
             };
             this.nonconformanceService.getNcRecord(params).subscribe(data => {
-                $log.info("getNcRecord result: ", data);
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
                     this.displayErrorMessage(message);
@@ -5606,7 +5523,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
         this.ncDispositionService.getNcClsLetter(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -5753,17 +5669,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-        };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
             switch (e.event.key) {
                 case "Escape":
                     e.handled = true;

@@ -1,8 +1,5 @@
-// LINT_TAG 3ED2A8165B3FD7AF019D30006686193DEF50EDAFA2B24C8564A92126F7E498DA
-/* global critCode */
 'use strict';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { Ncline } from 'src/sm_client/app/common/dataservice/domain/ncline.model';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
@@ -153,24 +150,15 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
             this.hasSelected = e.selectedRowsData.length > 0;
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectAll();
             }
         };
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
-        };
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
-        };
 
         gridConfig['onInitialized'] = (e) => {
-            $log.info('onInitialized', e);
             e.component.selectAll();
         };
 
@@ -179,16 +167,13 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     onclickCreateNC(): void {
-        $log.info('Create NC Onclick');  //Only gives the Key row.
         let selectedKeys = this.sourceNcListDataGrid.getGridInstance().getSelectedRowKeys(); 
-        $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {
             this.generateNC();
         }
     }
 
     generateNC(): void {
-        $log.info('Selected Criteria: ');
         this.createNc();
     }
 
@@ -202,7 +187,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         this.sfeTestInspectNcCreateService.getNcTypeList()
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.uiRouter.stateService.go('error', { "data": data.message });
                 } else {
@@ -230,7 +214,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.ncTypeListDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -238,16 +221,12 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 e.component.selectRowsByIndexes([0]);
             }
         };
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-        };
         gridConfig['onRowClick'] = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.ncTypeSelectOkClick();
             }
         };
         gridConfig['onKeyDown'] = (e) => {
-            $log.info('onKeyDown', e.event.key);
             switch (e.event.key) {
                 case "Enter":
                     e.handled = true;
@@ -263,7 +242,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     ncTypeSelectOkClick(): void {
-        $log.info('Submit NC type');
         let dataGrid = this.ncTypeListDataGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
 
@@ -513,7 +491,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     // }
 
     createNcLine(index: number): void {
-        $log.info('createNcLine');
 
         let currentNumber: number = index;
         this.ncLineItem = {
@@ -592,7 +569,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     createNcDefects(index: number): void {
-        $log.info('createNcDefects');
         this.ncdefects =
             {
                 "ncsn":        this.ncRecord.ncsn,

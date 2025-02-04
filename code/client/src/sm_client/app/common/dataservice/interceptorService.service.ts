@@ -39,11 +39,6 @@ export class InterceptorService implements HttpInterceptor {
 
         return next.handle(modifiedReq).pipe(
             map(res => {
-                // if((res instanceof HttpResponse) 
-                //     && this.canBeDecrypted(request, excludedURL)){
-                //     res = res.clone({body : this.responseSanityCheck(res)? JSON.parse(this.encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), res.body.Response.response)) : res.body})
-                // }
-                console.log("Passed through the interceptor in response");
                 return res
             }),
             catchError((error: HttpErrorResponse) => {

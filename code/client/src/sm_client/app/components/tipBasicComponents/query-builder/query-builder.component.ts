@@ -622,7 +622,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getSetup(isNewSavedQuery? :boolean): void {
-        $log.info("getSetup: " + this.queryBuilderConfig.queryType);
 
         let params: QuerySetupRequestDTO = { "queryType": this.queryBuilderConfig.queryType };
         this.updateShowActive();
@@ -844,7 +843,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         return new Promise<boolean>((resolve) => {
             this.angularDataService.getUserSavedQueries(params).subscribe(data => {
-                $log.info('getUserSavedQueries Received: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
                     resolve(false);

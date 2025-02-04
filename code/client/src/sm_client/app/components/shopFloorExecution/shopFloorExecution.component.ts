@@ -4,7 +4,6 @@ import {TcDetailService} from '../traceableConfiguration/tcDetail/tcDetail.servi
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import $log from 'hlog';
 import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import { TipQaUiElement, TipQaUiElementId } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -645,7 +644,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService,
                 tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService) {
         super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService);
-        $log.info("shopFloorExecution");
         this.domain = shopfloorexecutiondomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain.serialNumbers = null;
@@ -1387,7 +1385,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     openQEMRU(): void {
-        $log.info("openQEMRU");
         switch (this.domain.QEChoice) {
             case "SN":
                 this.mruValues = this.angularDataService.getMRUList("serialNumberMRU");
@@ -1430,7 +1427,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     selectWorkOrderFind(selectedRows: WorkOrderFindFormListEvent): void {
-        $log.info("selectWorkOrderFind");
         if (selectedRows) {
             if (this.domain.workOrderFindFormContext == WORK_ORDER_FIND_FORM_CONTEXT.TRACEABILITY_MULTIPLE_WORK_ORDER) {
                 this.handleTraceabilityMultipleWorkOrders(selectedRows);
@@ -1465,7 +1461,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     selectOperationFind(selectedRow: OperationFindFormEvent): void {
-        $log.info("selectOperationFind");
         if (this.operationFindFormSelect == 'GroupCreationBySelectSerial') {
             this.domain.opCodeForGroup = selectedRow[0].operationCode;
             this.validateOpCodeForGroupManagementCreation(this.domain.opCodeForGroup);
@@ -1478,7 +1473,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent): void {
-        $log.info("partNumberFindFormGridClickOK");
         if (selectedRows && selectedRows.length > 0) {
             this.QEValue = selectedRows[0].partNumber;
             this.addQEMRUEntry(this.QEValue);
@@ -1486,7 +1480,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     openQEFind(): void {
-        $log.info("openQEFind");
         // TODO
         let findFormParams: any = {};
         switch (this.domain.QEChoice) {
@@ -1531,7 +1524,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     changeQEChoice(): void {
-        $log.info("changeQEChoice");
         this.QEValue = "";
         this.updateQEFindPerm();
         this.openQEMRU();
@@ -1539,12 +1531,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     getSessionVars(): void {
-        $log.info("getSessionVars");
         let params: UserSettingsRequestDTO = {
             "loginId": this.userData.loginId
         };
         this.domain.sfSessionVarsPromise = firstValueFrom(this.shopFloorExecutionService.getSFSessionVars(params)).then(data => {
-            $log.info('get SFSessionVars: ', data);
             this.domain.QEChoice = 'WO';
             if (data.message) {
                 this.showWarningMessageOk(data.message);
@@ -1609,7 +1599,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             return firstValueFrom(this.shopFloorExecutionService.getSFEPwAdmin(params))
                 .then(data => {
-                    $log.info('get sfepwadmin: ', data);
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -1640,7 +1629,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (objectIsEmpty(this.domain.snSetup)) {
             return this.shopFloorExecutionService.getSnSetup()
                 .subscribe(data => {
-                    $log.info('get snSetup: ', data);
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -1764,7 +1752,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         hideModal("#skillLevelModal");
         if (this.userData.samlUser === true) {
             // To open SAML login window for supervisor authentication SAML User
-            console.log ("Open SSO Login");
             window.localStorage.setItem('modLinkFrom', 'SN');
             window.localStorage.setItem('modLinkPk', this.domain.currentOperationInfo.woOperationStepRecord.stepSn.toString());
             window.localStorage.setItem('supervisorLoginId', this.supervisorLoginId);
@@ -2020,7 +2007,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             this.shopFloorExecutionService.getSfeClock(params) //! not In service file
                 .subscribe(data => {
-                    $log.info('get sfepwadmin: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.showWarningMessageOk(this.warningMessage);
@@ -2055,7 +2041,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.columns = this.shopFloorExecutionService.getViewTimeGridColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady - getViewTimeGridConfig', e);
             superOnContentReady(e);
             let dataGrid = this.viewTimeDataGrid.getGridInstance();
             if (dataGrid) {
@@ -2072,7 +2057,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 let rowData = e.key;
                 this.setViewTimeHeader(rowData);
@@ -2080,7 +2064,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             this.setViewTimeHeader(e.selectedRowKeys.length ? e.selectedRowKeys[0] : this.domain.currentOperationInfo.woOperationStepRecord);
         };
         gridConfig.export = {
@@ -2133,7 +2116,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
             && !this.domain.sfeViewOnly) {
             this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !objectIsEmpty(groupManagementInfo)).then(result => {
-                $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
                     return;
                 }
@@ -2390,7 +2372,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (data.message) {
                     this.showWarningMessageOk(data.message);
                 } else {
-                    $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         this.updatePieceLevelHistoryElementsData(data.customElementsData, this.domain.currentSelectedBatch);
                     }
@@ -2767,7 +2748,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             "gtMasterUsagePk": 0
         };
-        $log.info('New Tool entered. ', newTool);
         //Save to database
         return firstValueFrom(this.shopFloorExecutionService.saveSFEAssetUsageTool(newTool)).then(result => {
             if (result.message) {
@@ -2822,13 +2802,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
     //! TODO Remove if there is no usage--------------
     clickHideWarning(): void {
-        $log.info('clickHideWarning');
         hideModal("#sfeWarningMess");
         this.doFocus();
     }
 
     clickHideDomainWarning(): void {
-        $log.info('clickHideWarning');
         hideModal("#sfeWarningMsgWithDomainMessage");
     }
 
@@ -2849,7 +2827,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     //! -----------------------------------
 
     sideBar(): void {
-        $log.info("sideBar");
         if (!this.domain.firstPaneVisible) {
             this.showSideBar();
         } else {
@@ -2879,7 +2856,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady - OperationQuickGetGridConfig', e);
             if (this.domain.originalOperationGridData.length > 0) {
                 superOnContentReady(e);
                 let dataGrid = e.component;
@@ -2897,7 +2873,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
 
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 this.domain.opMapSource.filter(filter ? filter : null);
@@ -2908,20 +2883,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (filter || sortOptions) {
                     this.domain.opMapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
                             this.domain.opGridResults = items;
-                            $log.info("opGridResults: " + this.domain.opGridResults.length);
                             this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
-                            $log.info("domain.opResIndex: " + this.domain.opResIndex);
                         });
                 }
                 this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
-                $log.info("domain.opResIndex: " + this.domain.opResIndex);
             }
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             this.disableOpStepHeaderButtons(this.domain.originalOperationGridData, e.selectedRowsData);
             if (!this.domain.customElementsUpdated) {
                 this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
@@ -2936,7 +2906,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     e.component.selectRowsByIndexes([this.domain.opResIndex]);
                     this.showSaveCancelChangesWarningMessage();
                 } else if (e.rowType == 'data') {
-                    $log.info('onRowClick', e);
                     let selectedRow = e.data;
                     this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
                     this.setCurrentOperation(selectedRow);
@@ -2946,7 +2915,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data") {
                 if (this.domain.stepsToColor) {
                     let index = this.domain.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
@@ -2968,7 +2936,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
             if (this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress) {
                 e.event.stopImmediatePropagation();
                 let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");
@@ -2978,7 +2945,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if (e.data.ncFlagCount > 0) {
                     e.cellElement.classList.add('tip-red-background');
@@ -3208,7 +3174,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         if (found == false) {
             selectedOpts = $('#unassignedSerial option');
-            // console.log($('#inputAssignedSerial').val());
             for (let i = 0; i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                     found = true;
@@ -4285,7 +4250,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         }
-        $log.info('customElementDataDTO', customElementDataDTO);
         return customElementDataDTO;
     }
 
@@ -4506,7 +4470,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = 200;
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady - getListInvItemNumberGridConfig');
             let invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
             if (invItemNumberGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -4710,7 +4673,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             this.shopFloorExecutionService.updateOperationNotes(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -4732,7 +4694,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "lowerLevelElementIdList": this.lowerLevelCustomElementIds
         };
         return firstValueFrom(this.tcDetailService.filterTraceableConfiguration(params)).then(data => {
-            $log.info("getTcLowerLevelList: ", data);
             let message = data.message;
             if (message) {
                 this.showWarningMessageOk(message);
@@ -4855,7 +4816,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = 600;
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys[0]) {
                 e.component.byKey(e.currentDeselectedRowKeys[0]).then(row => {
                     this.targetRow = row;
@@ -4874,7 +4834,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
-            $log.info('onContentReady - getLowerLevelGridConfig', e);
             superOnContentReady(e);
             if (e.component.getSelectedRowsData() && e.component.getSelectedRowsData().length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -4895,7 +4854,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if(e.rowType == "data") {
                 if (e.column.dataField == "llSerialNumber") {
                     if (this.shouldPaintCellBackgroundInBlue(e.data.traceBySerialNumber, e.data.llComponentType)) {
@@ -5058,7 +5016,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.tcDetailService.onEditorPrepared(e);
         };
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<TcLowerLevel, number>) => {
-            $log.info('onRowUpdating', e);
             this.oldTcLowerLevel = lodash.cloneDeep(e.oldData);
             let tempData = lodash.cloneDeep(e.oldData);
             let keys = Object.keys(e.newData);
@@ -5102,7 +5059,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             });
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.tcDetailService.onRowClick(e);
             }
@@ -5182,7 +5138,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.tcDetailService.validateChanges(this).then(result => { //mob 7/15/16 #32909
                     if (result) {
                         if (!this.massDataEntry) {
-                            $log.info("clickApplyChanges");
                             this.tcModifiedLowerLevelList = [];
                             for (let row of this.domain.tcLowerLevelList) {
                                 let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
@@ -5301,7 +5256,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updateLowerLevelCommentsText(): void {
-        $log.info('updateTaskPlanText ');
         let row = this.getSelectedRow();
         if (row != null) {
             row.isModified = true;
@@ -5312,7 +5266,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     saveLowerLevelAttachments(attachmentGrp: number): void {
-        $log.info('updateTaskPlanText ');
         let row = this.getSelectedRow();
         if (this.targetRow) {
             row = this.targetRow;
@@ -5480,14 +5433,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "dataSource": 'vm.results',
         };
         travelerReportGridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
             this.domain.travelerReportSelectedSteps = e.selectedRowsData;
         };
         travelerReportGridConfig.selection = {
             "mode": 'multiple'
         };
         travelerReportGridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
                     e.cellElement.classList.add('tip-purple-background');
@@ -5575,7 +5526,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             };
             return firstValueFrom(this.shopFloorExecutionService.getSnPwAdmin(params))
                 .then(data => {
-                    $log.info('getSnPwAdmin: ', data);
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                     } else {
@@ -5617,7 +5567,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         gridConfig.height = 300;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady - getBomPartRevisionGrid', e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -5628,7 +5577,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.BOMPartRevRowSelectedData = e.data;
                 if (this.multipleTCBom) {
@@ -5850,7 +5798,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     createConfig(useTraceableBomConfirmed: boolean = false): void {
-        $log.info("createConfig");
         //Ask user to use traceable config BOM
         if (!useTraceableBomConfirmed) {
             if (this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T') {
@@ -6425,7 +6372,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     selectInventoryItemNumberFind(data?: InventoryItemNumberFindFormEvent): void {
-        $log.info("selectInventoryItemNumberFind data: ", data);
         if (this.itemRowIdx >= 0) {
             let datagrid = this.tcLowerLevelGrid.getGridInstance();
             datagrid.selectRowsByIndexes([ this.itemRowIdx ]);
@@ -6657,7 +6603,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 pramasForWorkOrder.projectId = lowerRecordWorkOrder.projectId;
                 pramasForWorkOrder.taskId = lowerRecordWorkOrder.taskId;
                 this.shopFloorExecutionService.createOrUpdateGWorkOrdersPickListRecord(pramasForWorkOrder).subscribe(data => {
-                    console.log("update WORK ORDERS PICK LIST RESPONSE " + data);
                 });
             }
         } else {
@@ -6683,7 +6628,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             params.transactionRecord = transactionRecord;
             if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
                 this.shopFloorExecutionService.updateLotTransactionRecord(params).subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     }
@@ -6691,7 +6635,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else {
                 let paramsSn : UpdateSnTransactionRecordRequestDTO = params as unknown as UpdateSnTransactionRecordRequestDTO;
                 this.shopFloorExecutionService.updateSnTransactionRecord(paramsSn).subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     }
@@ -6703,7 +6646,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 pramasForWorkOrder.projectId = lowerRecordWorkOrder.projectId;
                 pramasForWorkOrder.taskId = lowerRecordWorkOrder.taskId;
                 this.shopFloorExecutionService.createOrUpdateGWorkOrdersPickListRecord(pramasForWorkOrder).subscribe(data => {
-                    console.log("update WORK ORDERS PICK LIST RESPONSE " + data);
                 });
             }
         }
@@ -6729,7 +6671,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             })
         };
         this.shopFloorExecutionService.createOutboundRecordNonTcm(params).subscribe(data => {
-            $log.info('Received: ', data);
             if (data.message && data.messageType == 'ERROR') {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             }
@@ -7606,7 +7547,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                                     }
                                                 } else {
                                                     // To open SAML login window for supervisor authentication SAML User
-                                                    console.log("Open SSO Login");
                                                     window.localStorage.setItem('modLinkFrom', 'SN');
                                                     window.localStorage.setItem('modLinkPk', this.domain.currentOperationInfo.woOperationStepRecord.stepSn.toString());
                                                     window.localStorage.setItem('supervisorLoginId', this.supervisorLoginId);
@@ -7742,7 +7682,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                                 }
                                             } else {
                                                 // To open SAML login window for supervisor authentication SAML User
-                                                console.log("Open SSO Login");
                                                 window.localStorage.setItem('modLinkFrom', 'SN');
                                                 window.localStorage.setItem('modLinkPk', this.domain.currentOperationInfo.woOperationStepRecord.stepSn.toString());
                                                 window.localStorage.setItem('supervisorLoginId', this.supervisorLoginId);
@@ -8027,7 +7966,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
              && !this.domain.sfeViewOnly) {
             this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
-                $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
                     return;
                 }
@@ -8218,7 +8156,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 case 'data-entry':
                     //this.performActionFromBarcode("completeParialButton", true);
                     this.domain.dispatchEvent('FOCUS_ON_INSTRUCTION_DATA_SEGMENT');
-                    $log.info("broadcast FOCUS_ON_INSTRUCTION_DATA_SEGMENT");
                     break;
                 case 'select':
                     this.performActionFromBarcode("qeInput", false);
@@ -8394,7 +8331,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
             if (!e.component.getSelectedRowsData() || e.component.getSelectedRowsData().length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -8425,7 +8361,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if (e.data.ncFlagCount > 0) {
                     e.cellElement.classList.add('tip-red-background');
@@ -8467,7 +8402,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
             if (!e.component.getSelectedRowsData() || e.component.getSelectedRowsData().length == 0) {
                 e.component.selectRowsByIndexes([this.domain.groupManagementWoTabListingSelectedIdx]);
@@ -8487,7 +8421,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
                     e.cellElement.classList.add('tip-purple-background');
@@ -8609,7 +8542,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         gridConfig.onEditingStart = (e: EditingStartEvent<OperationStepBatchDTO, OperationStepBatchDTO>) => {
-            $log.info('onEditingStart', e);
             if (!e.data.isNew) {
                 e.cancel = true;
             }
@@ -9469,7 +9401,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     createSfeWorkOrderGroups(params: SfeWorkOrderGroupsCreateRequestDTO, groupCreateOption: string): Promise<void> {
         return firstValueFrom(this.shopFloorExecutionService.createSfeWorkOrderGroups(params)).then(data => {
-            $log.info('getClockState: ', data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -9570,7 +9501,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     completeGroup(): void {
         let saveDataGetReqDtos: CustomElementGetSaveDataRequestDTO[] = [];
         let completeGroupStartTime = new Date();
-        $log.info("Complete group stats at " + completeGroupStartTime);
         for (let i = 0; i < this.domain.groupManagementWoGridData.length; i++) {
             let groupManagementWoGridRow = this.domain.groupManagementWoGridData[i];
             if (groupManagementWoGridRow.groupStatus == 'O') {
@@ -9610,9 +9540,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.preventCompletionInGroup = false;
                 this.performCompleteGroups().then(groupManagementCompletionResolveObj => {
                     let completeGroupEndTime = new Date();
-                    $log.info("Complete group ends at " + completeGroupEndTime);
                     let timeTakenForCompleteGroup = (completeGroupEndTime.getTime() - completeGroupStartTime.getTime()) / 1000;
-                    $log.info("Complete group takes: " + Math.abs(timeTakenForCompleteGroup));
                     this.domain.fromGroupManagement = false;
                     this.domain.completeGroupRow = null;
                     let failedMsg = "";
@@ -9831,7 +9759,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (message) {
                     this.showWarningMessageOk(data.message);
                 } else {
-                    $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         //this.customDataCaptureInstView = data.customElementsData;
                         this.customInstElementsDataFromDb = data.customElementsData;
@@ -10058,7 +9985,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
             if (this.domain.focusWorkOrderCell) {
                 let cell = e.component.getCellElement(this.domain.currentSelectedSerailListingForGroupCreationIdx, 'workOrder');
@@ -10123,7 +10049,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         gridConfig.onKeyDown = (e) => {
             if (e.event) {
-                $log.info('onKeyDown', e.event.key);
                 switch (e.event.key) {
                     case "Enter":
                         if (this.domain.lastEditedSerializedGridCell == 'serialNumber') {
@@ -10308,7 +10233,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -10316,7 +10240,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     setTimeout(() => {
@@ -10850,7 +10773,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.witnessHistDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -10865,7 +10787,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.loadMemoText(e.data);
                 this.witnessHistCommentAttachSettings.attachmentGrp = e.data.attachmentGrp || 0;
@@ -10900,7 +10821,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
             this.shopFloorExecutionService.getWoBOM(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                         hideModal('#sfeWoBOMGrid');
@@ -11366,7 +11286,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
         };
 
@@ -11568,7 +11487,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.lowerLevelIdToElementMap.set(Number(item.elementId), item);
                     }
                 });
-                console.log(this.lowerLevelIdToElementMap);
             }
         });
     }
@@ -11836,7 +11754,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.actionItemRecordsList.length > 0) {
@@ -11873,14 +11790,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
                 this.setActionItemRecord(e.selectedRowsData[0]);
                 this.currentActionItemIndex = this.actionItemResultList.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     document.getElementById('actionItemFormViewTab').click();
@@ -12246,7 +12161,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (lodash.size(this.actionItemHistoryList) > 0 && (keys.length == 0 || keys[0].actionItemNumber !== this.selectedActionItem.actionItemNumber)) {
