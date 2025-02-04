@@ -291,9 +291,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     data.ncTypeList.forEach(code => {
                         typesProcessed++;
                         this.ncTypeKeyList.set(code.typeCode, code);
-                        if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(this.domain.allSelectedListRows)) {
-                            this.setPhysAcctButtons(this.domain.allSelectedListRows);
-                            this.setMassProcessAndReverseButtons(this.domain.allSelectedListRows);
+                        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+                        if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(allSelectedListRows)) {
+                            this.setPhysAcctButtons(allSelectedListRows);
+                            this.setMassProcessAndReverseButtons(allSelectedListRows);
                         }
                     });
                 }
@@ -676,7 +677,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     updateSelectedRowPhysAcctStatus() {
-        this.domain.allSelectedListRows.forEach(element => {
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+        allSelectedListRows.forEach(element => {
             element.checkedStatus = (this.physAcctStatus == 'U') ? 'O' : this.physAcctStatus;
         })
     }
@@ -705,7 +707,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.data) {
                         this.updateSelectedRowPhysAcctStatus();
-                        this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                        this.setPhysAcctButtons(this.domain.getAllSelectedListRows());
                     } else {
                         this.emptyHeaderInfo();
                         //clear past selected
@@ -738,8 +740,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.domain.ncDispositionHidden = this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.domain.selectedListRow);
         let dataGrid = this.ncListGrid.getGridInstance();
         if (dataGrid && shouldUpdateDatagrid) {
-            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
-                dataGrid.selectRows(this.domain.allSelectedListRows, false);
+            let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+            if (allSelectedListRows && allSelectedListRows.length > 1) {
+                dataGrid.selectRows(allSelectedListRows, false);
             } else {
                 dataGrid.selectRows([this.domain.getSelectedListRow()], false);
             }
