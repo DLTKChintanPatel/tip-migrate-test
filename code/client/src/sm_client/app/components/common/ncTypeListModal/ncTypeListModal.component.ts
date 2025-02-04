@@ -27,6 +27,7 @@ export class NcTypeListModal implements AfterViewInit {
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 
     angularDataService: AngularDataService;
+    firstLoad: boolean;
     messageDialogBoxService: MessageDialogBoxService;
     modalTitle: string;
 	ncTypeListGenericName: string;
@@ -38,6 +39,7 @@ export class NcTypeListModal implements AfterViewInit {
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
         this.angularDataService = angularDataService;
+        this.firstLoad = false;
         this.messageDialogBoxService = messageDialogBoxService;
         this.ncTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
         this.ncTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
@@ -52,11 +54,17 @@ export class NcTypeListModal implements AfterViewInit {
     showModal(ncTypeListParams: NcTypeListParams): void {
         this.userData = this.angularDataService.getUser().getUserData();
         this.modalTitle = this.lang[ncTypeListParams.modalTitle];
-        this.getNcTypeList(ncTypeListParams).then(response => {
-            if(response) {
-                showModal('#NcTypeList');
-            }
-        });
+        if(!this.firstLoad) {
+            this.getNcTypeList(ncTypeListParams).then(response => {
+                if(response) {
+                    this.firstLoad = true;
+                    showModal('#NcTypeList');
+                }
+            });
+        } else {
+            this.firstLoad = true;
+            showModal('#NcTypeList');
+        }
     }
 
     getNcTypeList(ncTypeListParams: NcTypeListParams): Promise<boolean> {
@@ -100,9 +108,13 @@ export class NcTypeListModal implements AfterViewInit {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0 || this.firstLoad) {
+                this.firstLoad = false;
                 if (!listNullOrEmpty(this.ncTypeListGridData)) {
                     e.component.selectRowsByIndexes([0]);
                 }
+            }
         };
 
         gridConfig.onRowClick = (e) => {
