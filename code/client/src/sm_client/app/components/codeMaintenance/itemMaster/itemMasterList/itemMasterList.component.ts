@@ -825,7 +825,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedRecord);
 		this.domain.setCurrentSelectedRecord({ ...rowData });
         console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedRecord);
-		this.changeSelectedRow();
+        this.changeSelectedRow(false, navigateToPage);
     }
    
     loadSelectedListRow(selectedListRow: GetItemMasterQueryResponseObject, navigateToPage?: boolean): void {
@@ -845,7 +845,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 });
         }
     }
-    changeSelectedRow(shouldUpdateDatagrid: boolean = false): void {
+    changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
         let dataGrid = this.dataGrid.getGridInstance();
         if (dataGrid && shouldUpdateDatagrid) {
             if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
@@ -858,6 +858,9 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         let itemMasterRecord = this.domain.getCurrentSelectedRecord();
         if (!isNullOrUndefined(itemMasterRecord)) {
             this.setRecord(itemMasterRecord);
+            if(!isNullOrUndefined(navigateToPage) && navigateToPage){
+                this.navigateToDetailPage();
+            }
         }
 
     }
