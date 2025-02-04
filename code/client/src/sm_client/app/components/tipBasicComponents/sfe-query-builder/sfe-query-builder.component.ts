@@ -365,9 +365,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     getSetup(): Promise<boolean> {
-        $log.info("getSetup: " + this.queryType);
         return firstValueFrom(this.angularDataService.getSFQuerySetup()).then(data => {
-            $log.info('querySetup Received: ', data);
             if (data.message) {
                 this.uiRouter.stateService.go('error', { "data": data.message });
                 return false;
@@ -479,7 +477,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     getUserSavedQueries(eid?: number): Promise<void> {
         return firstValueFrom(this.angularDataService.getSFSavedQueries()).then(data => {
-            $log.info('getUserSavedQueries Received: ', data);
             if (data.message) {
                 this.uiRouter.stateService.go('error', { "data": data.message });
             } else {

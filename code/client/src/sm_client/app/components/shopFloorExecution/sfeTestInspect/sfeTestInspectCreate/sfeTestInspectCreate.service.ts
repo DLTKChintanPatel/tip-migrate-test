@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { StateParams } from '@uirouter/core';
-import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ComponentRefDesFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model';

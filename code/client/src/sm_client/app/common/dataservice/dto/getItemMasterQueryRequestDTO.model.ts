@@ -119,7 +119,7 @@ export interface GetItemMasterQueryRequestDTO extends BaseRequestDTO {
     skipRows?: number;
     takeRows?: number;
     requireTotalCount?: boolean;
-    loadOptions? : Map<string, string> | { [key: string]: string };
+    loadOptions? : { [key: string]: string };
     sortValue? : string;
     filterValue? : string;
     exportingData? : boolean;

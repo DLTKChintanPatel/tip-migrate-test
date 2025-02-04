@@ -87,28 +87,31 @@ export class TipDxListHelper {
         return config;
     }
 
-    initGridStateStoringForPagination() {
+    initGridStateStoringForPagination(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
         let config: CommonStateStoringConfig = {
             "enabled": true,
             "savingTimeout": 0,
             "type": 'custom',
             "customLoad": () => {
-				const sessionState = sessionStorage.getItem(this.genericConfigName);
-				if (sessionState) {
-					return Promise.resolve(JSON.parse(sessionState));
-				}
-
-                this.getGridLayout().then((state) => {
-					state.pageSize = state.pageSize != null ? state.pageSize : 20; 
-					return state;
-				});
-                
+                if (!setSelectedRowKeysEmpty) {
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state) => {
+                            state.pageSize = state.pageSize != null ? state.pageSize : 20;  // Default pageSize
+                            return state;
+                        });
+                } else {
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state)=> {
+                            state.selectedRowKeys = [];
+                            state.pageSize = state.pageSize != null ? state.pageSize : 20;  // Default pageSize
+                            return state;
+                        });
+                }   
             },
             "customSave": (e) => {
                 e.pageSize = e.pageSize != null ? e.pageSize : 20;  
-
-				sessionStorage.setItem(this.genericConfigName, JSON.stringify(e));
-
                 return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);
             }
         };

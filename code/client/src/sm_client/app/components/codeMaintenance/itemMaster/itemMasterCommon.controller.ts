@@ -328,23 +328,5 @@ export class ItemMasterCommonController extends BaseComponentController {
         queryParam.queryLbu = this.domain.queryData.usingChildren;
     }
 
-    setupNavigationParameters(){
-        console.log("setupNavigationParameters getSelectedRowDataAcrossPages()", this.domain.getSelectedRowDataAcrossPages());
-        console.log("setupNavigationParameters getListGridHeaderPageResults()", this.domain.getListGridHeaderPageResults());
-        console.log("setupNavigationParameters allSelectedRecordIndex", this.domain.allSelectedRecordIndex);
-        if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
-            this.domain.navigationList = this.domain.getSelectedRowDataAcrossPages();
-            this.domain.navigationIndex = this.domain.allSelectedRecordIndex;
-          //  this.domain.navigationIndex = this.domain.getSelectedRowDataAcrossPages().length -1;
-            this.domain.navigationAcrossPagesFlag = true;
-        }else if(this.domain.getListGridHeaderPageResults()) {
-            this.domain.navigationList = this.domain.getListGridHeaderPageResults();
-            this.domain.navigationIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
-            this.domain.navigationAcrossPagesFlag = false;
-        }else{
-            this.domain.navigationList = [];
-            this.domain.navigationIndex = -1;
-            this.domain.navigationAcrossPagesFlag = false;
-        } 
-    }
+    
 }

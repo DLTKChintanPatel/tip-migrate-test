@@ -1,7 +1,4 @@
-// LINT_TAG 131A3165D626B4917DDACADB672F4C5C74925426F0297CDAE13A1387708944AB
 'use strict';
-import $log from 'hlog';
-
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -153,7 +150,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     }
 
     onclickExceptions() {
-        $log.info('onclickExceptions Onclick');
         let param = {
             "loginId":                     this.userData.loginId,
             "businessUnit":                this.userData.businessUnit,
@@ -188,7 +184,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     }
 
     onclickApproval() {
-        $log.info('onclickApproval Onclick');
         let param = {
             "loginId":             this.userData.loginId,
             "businessUnit":        this.userData.businessUnit,
@@ -222,7 +217,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     }
 
     onclickClear() {
-        $log.info('onclickClear Onclick');
         this.exceptionTxt = '';
     }
 
