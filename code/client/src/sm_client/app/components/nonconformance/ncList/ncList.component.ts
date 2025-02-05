@@ -224,14 +224,16 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     ngAfterViewInit(): void {
         this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
-        if (this.vari) {
-            this.ncListGridConfig = this.listGetGridConfig();
-        } else {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.ncListGridConfig = this.listGetGridConfig();
-            });
-        }
+        this.pwAdminLoaded.then(() => {
+			if (this.vari) {
+				this.ncListGridConfig = this.listGetGridConfig();
+			} else {
+				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+					this.vari = this.tipSharedService.angularDataService.returnLanguage();
+					this.ncListGridConfig = this.listGetGridConfig();
+				});
+			}
+		})
 
         if (this.domain.isShopFloorNc && this.domain.externalDomain 
             && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
@@ -379,6 +381,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			"gridHelper": this.ncListGridHelper,
 			"performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
 			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+			"isMultiSelect": this.domain.pwAdmin.alwProcessRptPrint == 'T'
 		} as TipGridConfigPreparationParams;
 	}
 
@@ -386,15 +389,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let gridConfig = this.ncListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
 
-        this.pwAdminLoaded.then(() => {
-            gridConfig.export = {
-                "enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
-                "allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
-            };
-            gridConfig.selection = {
-                "mode": this.domain.pwAdmin.alwProcessRptPrint == 'T' ? 'multiple' : 'single'
-            };
-        });
+        gridConfig.export = {
+			"enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
+			"allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
+		};
 
 		const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
