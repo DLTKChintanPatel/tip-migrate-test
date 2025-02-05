@@ -210,7 +210,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
        
         gridConfig.selection = {"mode": this.isActive ? 'multiple' : 'single', 
             "allowSelectAll": true,
-            "showCheckBoxesMode": 'always'
+            "showCheckBoxesMode": 'always',
+            "selectAllMode": 'page'
         };
 
         const superOnContentReady = gridConfig.onContentReady;

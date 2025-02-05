@@ -372,8 +372,9 @@ export class GridComponent implements OnInit, OnChanges {
 					
 					if (selectedRowKeys.length < 1) {
 						selectedRowKeys.push(this.currentGridState.selectedHeaderRow.rowKey);
-					}	
-					this.shouldTriggerGridSelectionChange = false;
+					} else {
+						this.shouldTriggerGridSelectionChange = false;
+					}
 					this.selectGridCurrentPageRowsByKey(currentPageSelectedKeys, true, false, false);
 				}, 1000);
 			}
@@ -428,10 +429,9 @@ export class GridComponent implements OnInit, OnChanges {
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
 		
-		e.component.option('pager.infoText', this.getGridFooterInfoText(e.selectedRowKeys.length));
-
 		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
+			e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 			return;
 		}
 
@@ -446,6 +446,8 @@ export class GridComponent implements OnInit, OnChanges {
 		if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
 			this.handleGridRowSelection(e.currentSelectedRowKeys);
 		}
+
+		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 	}
 
 	handleGridRowDeselection(rowKeys: any[]): void {
