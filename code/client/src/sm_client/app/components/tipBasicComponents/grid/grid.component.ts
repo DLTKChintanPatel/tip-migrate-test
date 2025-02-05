@@ -258,7 +258,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams): TipGridConfig<T> {
-		const {  dataSource, gridContainer, gridHelper, isListGrid } = params;
+		const {  dataSource, gridContainer, gridHelper, isListGrid, isMultiSelect } = params;
 		if (params.onHeaderSelectionChangedFunc) {
 			this.onHeaderSelectionChangedFunc = params.onHeaderSelectionChangedFunc;
 		}
@@ -316,6 +316,15 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 
 		config.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
+
+		if (isMultiSelect) {
+			config.selection = {
+                "mode": 'multiple',
+				"allowSelectAll": true,
+            	"showCheckBoxesMode": 'always',
+				"selectAllMode": 'page'
+            };
+		}
 
 		if (gridHelper) {
 			config.stateStoring = gridHelper.initGridStateStoringForPagination();
