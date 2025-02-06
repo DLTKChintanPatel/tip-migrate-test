@@ -54,6 +54,7 @@ import { GetItemMasterQueryResponseDTO } from "../../../../common/dataservice/dt
 import {frmtDateToDate} from "../../../../utils/dateUtils";
 import dxDataGrid, { Grouping, Sorting } from "devextreme/ui/data_grid";
 import { ItemMasterDTO } from "../../../../common/dataservice/dto/itemMasterDTO.model";
+import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 
 @Component({
     selector: 'item-master-list',
@@ -395,115 +396,64 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.itemMasterdata = {};
 
         if (params) {
-            this.customStore = new CustomStore({
-                "key": "partNumber",
-                "load": (loadOptions) => {
-                     let map = new Map<string, string>();
-                        [
-                            'filter',
-                            'group',
-                            'groupSummary',
-                            'parentIds',
-                            'requireGroupCount',
-                            'requireTotalCount',
-                            'searchExpr',
-                            'searchOperation',
-                            'searchValue',
-                            'select',
-                            'sort',
-                            'skip',
-                            'take',
-                            'totalSummary',
-                            'userData',
-                            'isExport',
-                        ].forEach(function (i) {
-                            const optionValue = loadOptions[i as keyof LoadOptions];
-                            if (i in loadOptions && !isNullOrEmpty(optionValue)) {
-                                 map.set(i, JSON.stringify(optionValue));
-                            }
-                        });
-                        const plainObject: { [key: string]: string } = {};
-                        map.forEach((value, key) => {
-                            plainObject[key] = value;
-                        });
-                        if(plainObject && params.loadOptions && Object.keys(params.loadOptions).length > 0) {
-                           const previousOptions = params.loadOptions;
-                           params.loadOptions = {
-                               ...plainObject,
-                               sort: plainObject.sort !== undefined ? plainObject.sort : previousOptions['sort'],
-                               filter: plainObject.filter !== undefined ? plainObject.filter : previousOptions['filter']
-                           };
-                        }else if(plainObject){
-                            params.loadOptions = plainObject;
-                        } 
-                        if (loadOptions.skip !== undefined) {
-                            params.loadOptions['skip'] = JSON.stringify(loadOptions.skip);
-                        }
-                        if (loadOptions.take !== undefined) {
-                            params.loadOptions['take'] = JSON.stringify(loadOptions.take);
-                        }
-                        this.domain.loadOptions = params.loadOptions; 
-                        this.domain.gridStateInfo.loadOptions = params.loadOptions;               
-                        if(this.isExporting ){
-                            params.exportingData = true;
-                        }else{
-                            params.exportingData = false;
-                        }
-                      params.requireTotalCount = true;
-                      return firstValueFrom(this.itemMasterListService.getItemMasterList(params))
-                        .then((data) => {
-                            if (data.message && data.messageType != "INFO") {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                this.showWarningMessage(this.warningMessage).then(() =>
-                                    this.closeWarning()
-                                );
-                                return Promise.resolve({
-                                    "data":       [],
-                                    "totalCount": 0
-                                });
-                            }else{
-                                if (data.message) {
-                                    this.itemMasterdata = data;
-                                    this.warningMessage = this.getVariMessage(data.message);
-                                    this.showWarningMessage(this.warningMessage).then(() =>
-                                        this.closeWarning()
-                                    );
-                                } else {
-                                    this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
-
-                                    const datagrid = this.dataGrid.getGridInstance();
-                                    this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
-                                    this.domain.gridStateInfo.rowKey = "partNumber";
-									//this.dataGrid.updateGridCurrentStateMetaData(datagrid);
-                                    this.domain.originalGridData = data.itemMasterList;
-                                    this.domain.currentGridResults =  this.domain.originalGridData;
-                                    for (let item of this.domain.originalGridData) {
-                                        item.dateModified = item.dateModified ? frmtDateToDate(item.dateModified) as unknown as string : "";
-                                    }
-                                    this.domain.newQueryExecuted = true;
-                                    this.domain.modifiedItemMasterRecord = null; 
-                                    return Promise.resolve( {
-                                        "data":       data.itemMasterList,
-                                        "totalCount": data.totalCount
-                                    });
-                                }
-                                
-                            }  
-                        }) .catch(err => {
-                            console.log(err);
-                            return Promise.resolve({
-                                "data":       [],
-                                "totalCount": 0
-                            });
-                        });
-                }
-                
-            });
-        
+            this.setupCustomStoreForQuery(params);        
         }
         
     }
 
+	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+		this.domain.gridStateInfo.rowKey = "partNumber";
+		this.customStore = this.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performItemMasterListQuery(params));
+	}
+
+	performItemMasterListQuery(params: GetItemMasterQueryRequestDTO) {
+		return firstValueFrom(this.itemMasterListService.getItemMasterList(params))
+				.then((data) => {
+					if (data.message && data.messageType != "INFO") {
+						this.warningMessage = this.getVariMessage(data.message);
+						this.showWarningMessage(this.warningMessage).then(() =>
+							this.closeWarning()
+						);
+						return Promise.resolve({
+							"data":       [],
+							"totalCount": 0
+						});
+					}else{
+						if (data.message) {
+							this.itemMasterdata = data;
+							this.warningMessage = this.getVariMessage(data.message);
+							this.showWarningMessage(this.warningMessage).then(() =>
+								this.closeWarning()
+							);
+						} else {
+							this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
+
+							const datagrid = this.dataGrid.getGridInstance();
+							this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
+							this.domain.gridStateInfo.rowKey = "partNumber";
+							//this.dataGrid.updateGridCurrentStateMetaData(datagrid);
+							this.domain.originalGridData = data.itemMasterList;
+							this.domain.currentGridResults =  this.domain.originalGridData;
+							for (let item of this.domain.originalGridData) {
+								item.dateModified = item.dateModified ? frmtDateToDate(item.dateModified) as unknown as string : "";
+							}
+							this.domain.newQueryExecuted = true;
+							this.domain.modifiedItemMasterRecord = null; 
+							return Promise.resolve( {
+								"data":       data.itemMasterList,
+								"totalCount": data.totalCount
+							});
+						}
+						
+					}  
+				}) .catch(err => {
+					console.log(err);
+					return Promise.resolve({
+						"data":       [],
+						"totalCount": 0
+					});
+				});
+	}
 
     loadListData() : void {
         if (this.domain.newQueryExecuted) {
