@@ -98,7 +98,7 @@ export class TipDxListHelper {
 					return Promise.resolve(JSON.parse(sessionState));
 				}
 
-                this.getGridLayout().then((state) => {
+                return this.getGridLayout().then((state) => {
 					state.pageSize = state.pageSize != null ? state.pageSize : 20; 
 					return state;
 				});
