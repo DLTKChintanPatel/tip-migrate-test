@@ -247,7 +247,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
             this.refreshData();
         } else if (this.passedQuery) {
-			this.domain.gridStateInfo.listQueryInitiated = true;
             this.loadNcListGrid(this.passedQuery);
             this.passedQuery = null;
         } else if (!this.objectIsNullOrEmpty(this.domain.lastQuery)) {
@@ -455,7 +454,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
 
-		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.isPivotGridUpdated = false;
         this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
         this.domain.lineItemUpdated = false;
