@@ -4972,10 +4972,10 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getCountryCode())){
             if(request.getCountryCode().contains("_") || request.getCountryCode().contains("%")){
-                sql.append(" AND (COUNTRY_CODE like :countryCode) ");
+                sql.append(" AND (G_ITEM_MASTER.COUNTRY_CODE like :countryCode) ");
             }
             else{
-                sql.append(" AND (COUNTRY_CODE = :countryCode) ");
+                sql.append(" AND (G_ITEM_MASTER.COUNTRY_CODE = :countryCode) ");
             }
         }
 
