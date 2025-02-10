@@ -431,6 +431,7 @@ export class GridComponent implements OnInit, OnChanges {
 		
 		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
+			this.updateHeaderRowSelection(this.currentGridState.selectedHeaderRow, false);
 			e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 			return;
 		}
