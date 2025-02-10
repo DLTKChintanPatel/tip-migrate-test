@@ -55,6 +55,26 @@ export class FindFormGridUtils {
                     restoreTabIndex();
                 }
             } );
+
+            let columnChooserView = (e.component as any).getView( "columnChooserView" );
+            let restoreTabIndexForColumnChooser = null;
+
+            if ( !columnChooserView._popupContainer ) {
+                columnChooserView._initializePopupContainer({});
+                columnChooserView.render();
+            }
+            
+            columnChooserView._popupContainer.on( "shown", ( f: ShownEvent ) => {
+                console.info( 'colum chooser open event' );
+                restoreTabIndexForColumnChooser = removeNegativeTabIndexFromExistingModals();
+            } );
+            
+            columnChooserView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
+                console.info( 'colum chooser open event' );
+                if(restoreTabIndexForColumnChooser) {
+                    restoreTabIndex();
+                }
+            } );
         };
         if (gridDoubleClickAction || onRowSelected) {
             gridConfig.onRowClick = (e) => {
