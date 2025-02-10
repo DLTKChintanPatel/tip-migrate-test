@@ -464,6 +464,16 @@ export class GridComponent implements OnInit, OnChanges {
 	handleGridRowSelection(rowKeys: any[]): void {
 		const { currentPageIndex, allSelectedRows } = this.currentGridState;
 
+		let size = lodash.size(rowKeys);
+		if(size > 1) {
+			let indexes = this.getRowIndexesByRowKeys(rowKeys);
+			let firstRowKeyIndex = indexes[0];
+			let lastRowKeyIndex = indexes[size-1];
+			if(Math.abs(lastRowKeyIndex-firstRowKeyIndex) === size - 1) {
+				rowKeys = lodash.reverse(rowKeys);
+			}
+		}
+
 		rowKeys.forEach(key => {
 			// Check if the row with this key already exists in allSelectedRows
 			const exists = allSelectedRows.some(selectedRow => selectedRow.rowKey == key);
