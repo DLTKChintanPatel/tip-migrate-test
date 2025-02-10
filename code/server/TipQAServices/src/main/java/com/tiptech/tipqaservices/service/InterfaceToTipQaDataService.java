@@ -5049,9 +5049,19 @@ public class InterfaceToTipQaDataService {
                         String errorMessage = null;
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
 
+                        GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
+                        if(gVendor.getGVendorPk() == 0L) {
+                            errorMessage = "No Vendor is found in the system, unable to insert site information";
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                    errorMessage,
+                                    logs);
+                            stgSites.setrStatus("E");
+                            ErrorHandler.handleError(ErrorHandler.getStat(false), errorMessage, stgSites);
+                            stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
+                            continue;
+                        }
                         GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(),
                                 stgSites.getSiteCode(), false);
-                        GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
 
                         String supStatus = gVendor.getVStatus();
                         String origStatus = gVendor.getVStatus();
