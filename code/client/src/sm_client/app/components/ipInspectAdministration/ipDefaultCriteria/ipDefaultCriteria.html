@@ -48,7 +48,7 @@
                 <span  class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select id='ipDefaultCriteriaDropdown2' (ngModelChange)="skillLevelChanged()" [(ngModel)]="critRecord.skillLevel" class="form-control" 
+                        <select id='ipDefaultCriteriaDropdown2' [(ngModel)]="critRecord.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control" 
                              [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:3')" >
                             <option *ngFor="let temp of skillLevelElementArrayList" [value]="temp.value">{{temp.label}}</option>                            
                             </select>
@@ -187,7 +187,7 @@
                             <span  class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select id='ipDefaultCriteriaDropdown5' (ngModelChange)="inspectLevelChanged()" [(ngModel)]="critRecord.inspectionLevel" class="form-control" 
+                                    <select id='ipDefaultCriteriaDropdown5' [(ngModel)]="critRecord.inspectionLevel" (ngModelChange)="inspectLevelChanged()" class="form-control" 
                                     [disabled]="isScreenReadOnly || inspectionLevelDisable"
                                     (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:15')">
                                   <option *ngFor="let temp of levelElementArrayList" value="{{temp.value}}">{{temp.label}}</option>
@@ -204,8 +204,8 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label attr.title={{vari[0].ATTRIBUTE}} class="fixed-length">
-                                <input id='ipDefaultCriteria9' type="radio" name="specification" (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly"
-                                    [(ngModel)]="critRecord.measurementType" value="A"
+                                <input id='ipDefaultCriteria9' type="radio" name="specification" [disabled]="isScreenReadOnly"
+                                    [(ngModel)]="critRecord.measurementType" (ngModelChange)="enableDisableMeasurmentReq()" value="A"
                                     (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:17')" >
                                     {{vari[0].ATTRIBUTE}}
                             </label>
@@ -223,8 +223,8 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label attr.title={{vari[0].VARIABLE}} class="fixed-length">
-                                <input id='ipDefaultCriteria11' type="radio" name="specification" (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly"
-                                    [(ngModel)]="critRecord.measurementType" value="V"
+                                <input id='ipDefaultCriteria11' type="radio" name="specification" [disabled]="isScreenReadOnly"
+                                    [(ngModel)]="critRecord.measurementType" (ngModelChange)="enableDisableMeasurmentReq()" value="V"
                                     (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:19')" >
                                     {{vari[0].VARIABLE}}
                             </label>
@@ -314,24 +314,24 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title={{vari[0].BI_LATETERAL}}>
-                                <input id='ipDefaultCriteria18' type="radio" name="toleranceControl" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable"
-                                    [(ngModel)]="critRecord.toleranceType" value="B"
+                                <input id='ipDefaultCriteria18' type="radio" name="toleranceControl" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" value="B"
                                     (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:29')" >
                                 {{vari[0].BI_LATETERAL}}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title={{vari[0].UNILATERAL}}>
-                                <input id='ipDefaultCriteria19' type="radio"  name="toleranceControl" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable"
-                                    [(ngModel)]="critRecord.toleranceType" value="U" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:30')" >
+                                <input id='ipDefaultCriteria19' type="radio"  name="toleranceControl" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" value="U" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:30')" >
                                 {{vari[0].UNILATERAL}}
                             </label>
 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title={{vari[0].UNILATERAL_MAX_ONLY}}>
-                                <input id='ipDefaultCriteria20' type="radio" name="toleranceControl" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable"
-                                    [(ngModel)]="critRecord.toleranceType" value="X"
+                                <input id='ipDefaultCriteria20' type="radio" name="toleranceControl" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" value="X"
                                     (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:31')" >
                                 {{vari[0].UNILATERAL_MAX_ONLY}}
                             </label>
@@ -340,32 +340,32 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].UNILATERAL_MIN_ONLY }}">
-                                <input id='ipDefaultCriteria21' type="radio"  name="toleranceControl" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable"
-                                    [(ngModel)]="critRecord.toleranceType" value="N"
+                                <input id='ipDefaultCriteria21' type="radio"  name="toleranceControl" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" value="N"
                                     (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:32')" >
                                 {{vari[0].UNILATERAL_MIN_ONLY}}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title={{vari[0].UNILATERAL_MIN_MAX}}>
-                                <input id='ipDefaultCriteria22' type="radio"  name="toleranceControl" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable"
-                                    [(ngModel)]="critRecord.toleranceType" value="M"
+                                <input id='ipDefaultCriteria22' type="radio"  name="toleranceControl" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" value="M"
                                     (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:33')" >
                                 {{vari[0].UNILATERAL_MIN_MAX}}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title={{vari[0].TARGET_ONLY}}>
-                                <input id='ipDefaultCriteria23' type="radio"  name="toleranceControl" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable"
-                                    [(ngModel)]="critRecord.toleranceType" value="T"
+                                <input id='ipDefaultCriteria23' type="radio"  name="toleranceControl" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" value="T"
                                     (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:34')" >
                                 {{vari[0].TARGET_ONLY}}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title={{vari[0].DATA_COLLECTION}}>
-                                <input id='ipDefaultCriteria24' type="radio"  name="toleranceControl" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable"
-                                    [(ngModel)]="critRecord.toleranceType" value="D"
+                                <input id='ipDefaultCriteria24' type="radio"  name="toleranceControl" [disabled]="isScreenReadOnly || toleranceControlDisable"
+                                    [(ngModel)]="critRecord.toleranceType" (ngModelChange)="handleTolearenceTypeSelection()" value="D"
                                     (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:35')" >
                                 {{vari[0].DATA_COLLECTION}}
                             </label>
