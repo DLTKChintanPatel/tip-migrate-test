@@ -8474,9 +8474,10 @@ public class NonconformanceService {
 
         IpRecord ipRecord = inspectionDAO.getIpRecord(nonconformRec.getBusinessUnit(), ipResponse.getIpRec().getIpsn() );
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
-        boolean isCompleteInspection = true;
+        boolean isCompleteInspection = true, updatingIp = false;
         if ("F".equals(ipRecord.getIptype()) && "T".equals(ipType.getFirstReceipt()) && "A".equals(ipType.getFaiProcessType())) {
             isCompleteInspection = false;
+            updatingIp = true;
         }
 
         SaveInspectionRowRequestDTO inspectionRequest = new SaveInspectionRowRequestDTO(ipResponse.getIpRec().getIpsn(),
@@ -8492,7 +8493,8 @@ public class NonconformanceService {
                 ipResponse.getIpRec().getAttachmentGrp(),
                 ipResponse.getIpRec().getDateInsp(),
                 ipResponse.getIpRec().getCountry(),
-                ipResponse.getIpRec().getAdditionalChanges()
+                ipResponse.getIpRec().getAdditionalChanges(),
+                updatingIp
                 );
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         inspectionRequest.setIpCompletingFromLinkedNcClosing(true);
