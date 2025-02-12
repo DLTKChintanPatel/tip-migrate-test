@@ -20,7 +20,8 @@ export class FindFormGridUtils {
         gridConfig.selection = {
             "mode":                 multiSelect ? 'multiple' : 'single',
             "showCheckBoxesMode":   multiSelect ? 'always' : 'none',
-            "allowSelectAll":       multiSelect ?  true : false
+            "allowSelectAll":       multiSelect ?  true : false,
+            "selectAllMode":        'page'
         }
     
         let superOnContentReady = gridConfig.onContentReady;
@@ -51,6 +52,26 @@ export class FindFormGridUtils {
             headerFilterView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
                 console.info( 'colum chooser open event' );
                 if(restoreTabIndex) {
+                    restoreTabIndex();
+                }
+            } );
+
+            let columnChooserView = (e.component as any).getView( "columnChooserView" );
+            let restoreTabIndexForColumnChooser = null;
+
+            if ( !columnChooserView._popupContainer ) {
+                columnChooserView._initializePopupContainer({});
+                columnChooserView.render();
+            }
+            
+            columnChooserView._popupContainer.on( "shown", ( f: ShownEvent ) => {
+                console.info( 'colum chooser open event' );
+                restoreTabIndexForColumnChooser = removeNegativeTabIndexFromExistingModals();
+            } );
+            
+            columnChooserView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
+                console.info( 'colum chooser open event' );
+                if(restoreTabIndexForColumnChooser) {
                     restoreTabIndex();
                 }
             } );

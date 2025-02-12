@@ -119,7 +119,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		this.currentGridState.selectedHeaderRowIndex = currentIndex; 
 		let rowKey = record[this.currentGridState.rowKey as keyof typeof record];
 		this.currentGridState.allSelectedRows = [{rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex, rowData: record}];
-		this.currentGridState.selectedHeaderRow = {rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex};
+		this.currentGridState.selectedHeaderRow = {rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex, rowData: record};
 		let data = {
 			"index": currentIndex,
 			"record": record,
@@ -166,7 +166,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		let pageIndex = Math.floor(selectedRowIndex / 100);
 		let record = this.currentGridState.pageData.get(pageIndex)[rowIndex] as Object;
 		let rowKey = record[this.currentGridState.rowKey as keyof typeof record];
-		this.currentGridState.selectedHeaderRow = { rowKey: rowKey, pageIndex: pageIndex, rowIndex: rowIndex };
+		this.currentGridState.selectedHeaderRow = { rowKey: rowKey, pageIndex: pageIndex, rowIndex: rowIndex, rowData: record };
 		this.currentGridState.selectedHeaderRowIndex = rowIndex;
 		this.currentGridState.selectedHeaderRowPageIndex = pageIndex;
 	
