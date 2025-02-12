@@ -936,4 +936,19 @@ public class BaseDAO {
         ConditionType conditionType = value == null ? ConditionType.NULL : ConditionType.EQ;
         return new QueryCondition(conditionType, column, value);
     }
+
+    public StringBuilder getNestedConcatString(List strList) {
+        StringBuilder concantString = new StringBuilder();
+
+        for (int idx = 0; idx < strList.size() - 1; idx++) {
+            concantString.append("CONCAT (" + strList.get(idx) + ", ");
+        }
+        concantString.append(strList.get(strList.size() - 1));
+
+        for (int idx = 0; idx < strList.size() - 1; idx++) {
+            concantString.append(")");
+        }
+
+        return concantString;
+    }
 }
