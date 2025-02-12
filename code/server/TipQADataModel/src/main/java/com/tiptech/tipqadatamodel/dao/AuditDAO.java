@@ -1585,7 +1585,7 @@ public class AuditDAO extends BaseDAO{
                 "    -- CROSS JOIN adds TotalCount to each row of PaginatedResults\n");
 
         if(sortSelector.isEmpty()){
-            sql.append("ORDER BY PR.AMSN");
+            sql.append("ORDER BY PR.AMSN DESC");
         }else if(!sortSelector.isEmpty()){
             Map<String, String> columnInfo = AuditListCoulmns.getMappedColumn(sortSelector);
             if(columnInfo == null){

@@ -258,7 +258,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams): TipGridConfig<T> {
-		const {  dataSource, gridContainer, gridHelper, isListGrid } = params;
+		const {  dataSource, gridContainer, gridHelper, isListGrid, isMultiSelect } = params;
 		if (params.onHeaderSelectionChangedFunc) {
 			this.onHeaderSelectionChangedFunc = params.onHeaderSelectionChangedFunc;
 		}
@@ -317,7 +317,17 @@ export class GridComponent implements OnInit, OnChanges {
 
 		config.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
 
+		if (isMultiSelect) {
+			config.selection = {
+                "mode": 'multiple',
+				"allowSelectAll": true,
+            	"showCheckBoxesMode": 'always',
+				"selectAllMode": 'page'
+            };
+		}
+
 		if (gridHelper) {
+			this.gridHelper = gridHelper;
 			config.stateStoring = gridHelper.initGridStateStoringForPagination();
 		}
 
@@ -346,7 +356,6 @@ export class GridComponent implements OnInit, OnChanges {
 		this.updateGridCurrentStateMetaData(dataGrid);
 		
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad) {
-			this.refreshGridToolBarOnLoad(e);
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
@@ -363,8 +372,9 @@ export class GridComponent implements OnInit, OnChanges {
 					
 					if (selectedRowKeys.length < 1) {
 						selectedRowKeys.push(this.currentGridState.selectedHeaderRow.rowKey);
-					}	
-					this.shouldTriggerGridSelectionChange = false;
+					} else {
+						this.shouldTriggerGridSelectionChange = false;
+					}
 					this.selectGridCurrentPageRowsByKey(currentPageSelectedKeys, true, false, false);
 				}, 1000);
 			}
@@ -419,10 +429,10 @@ export class GridComponent implements OnInit, OnChanges {
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
 		
-		e.component.option('pager.infoText', this.getGridFooterInfoText(e.selectedRowKeys.length));
-
 		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
+			this.updateHeaderRowSelection(this.currentGridState.selectedHeaderRow, false);
+			e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 			return;
 		}
 
@@ -437,6 +447,8 @@ export class GridComponent implements OnInit, OnChanges {
 		if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
 			this.handleGridRowSelection(e.currentSelectedRowKeys);
 		}
+
+		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 	}
 
 	handleGridRowDeselection(rowKeys: any[]): void {
@@ -452,6 +464,16 @@ export class GridComponent implements OnInit, OnChanges {
 
 	handleGridRowSelection(rowKeys: any[]): void {
 		const { currentPageIndex, allSelectedRows } = this.currentGridState;
+
+		let size = lodash.size(rowKeys);
+		if(size > 1) {
+			let indexes = this.getRowIndexesByRowKeys(rowKeys);
+			let firstRowKeyIndex = indexes[0];
+			let lastRowKeyIndex = indexes[size-1];
+			if(Math.abs(lastRowKeyIndex-firstRowKeyIndex) === size - 1) {
+				rowKeys = lodash.reverse(rowKeys);
+			}
+		}
 
 		rowKeys.forEach(key => {
 			// Check if the row with this key already exists in allSelectedRows
@@ -604,13 +626,16 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	setupCustomStoreForQuery(key: string, params: QueryBuilderQueryType, queryFunc: Function): CustomStore {
+		if (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad) {
+			sessionStorage.removeItem(this.gridHelper.genericConfigName);
+		}
+
 		const customStore = new CustomStore({
 			"key": key,
 			"load": (loadOptions) => {
-				const plainObject: { [key: string]: string } = this.getProcessedLoadOptions(loadOptions);
+				const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
 				if (plainObject) {
-					params.loadOptions = plainObject; 
-					params.loadOptions.take = params.loadOptions.take || "20";
+					params.loadOptions = plainObject;
 				}                  
 				params.exportingData = this.isExporting ? true : false;
 				params.requireTotalCount = true;
@@ -622,35 +647,7 @@ export class GridComponent implements OnInit, OnChanges {
 		return customStore;
 	}	
 
-	getProcessedLoadOptions(loadOptions: LoadOptions): { [key: string]: string } {
-		const plainObject = this.extractValidLoadOptionsAsPlainObject(loadOptions);
-		
-		let previousLoadOptions = this.currentGridState?.loadOptions ? this.currentGridState.loadOptions : {};
-		let updatedLoadOptions: { [key: string]: string } = {};
-		if (plainObject && previousLoadOptions && Object.keys(previousLoadOptions).length > 0) {
-			updatedLoadOptions = {
-				...plainObject,
-				sort: plainObject.sort != null ? plainObject.sort : previousLoadOptions['sort'],
-				filter: plainObject.filter != null ? plainObject.filter : previousLoadOptions['filter']
-			};
-		} else if (plainObject) {
-			updatedLoadOptions = plainObject;
-		} 
-
-		if (loadOptions.skip != null) {
-			updatedLoadOptions['skip'] = JSON.stringify(loadOptions.skip);
-		}
-		if (loadOptions.take != null) {
-			updatedLoadOptions['take'] = JSON.stringify(loadOptions.take);
-		}
-
-		if (this.currentGridState) {
-			this.currentGridState.loadOptions = updatedLoadOptions;
-		}
-		return updatedLoadOptions;
-	} 
-
-	extractValidLoadOptionsAsPlainObject (loadOptions: LoadOptions): { [key: string]: string } {			
+	extractValidLoadOptionsAsPlainObject(loadOptions: LoadOptions): { [key: string]: string } {			
 		let map = new Map<string, string>();
 		[
 			'filter',
@@ -697,45 +694,6 @@ export class GridComponent implements OnInit, OnChanges {
 
 		return plainObject;
 	}
-
-	refreshGridToolBarOnLoad(e: ContentReadyEvent): void {
-        if (this.currentGridState.loadOptions) {
-            // Handle both Map and object types
-            const sortParams = this.currentGridState.loadOptions instanceof Map 
-                ? this.currentGridState.loadOptions.get('sort')
-                : this.currentGridState.loadOptions['sort'];
-    
-            const filterParams = this.currentGridState.loadOptions instanceof Map
-                ? this.currentGridState.loadOptions.get('filter')
-                : this.currentGridState.loadOptions['filter'];
-    
-            // Parse sort params if they exist
-            if (sortParams) {
-                const parsedSortParams = typeof sortParams === 'string' 
-                    ? JSON.parse(sortParams)
-                    : sortParams;
-    
-                parsedSortParams.forEach(sortItem => {
-                    e.component?.columnOption(
-                        sortItem.selector,
-                        'sortOrder',
-                        sortItem.desc ? 'desc' : 'asc'
-                    );
-                });
-            }
-    
-            // Parse filter params if they exist
-            if (filterParams) {
-                const parsedFilterParams = typeof filterParams === 'string'
-                    ? JSON.parse(filterParams)
-                    : filterParams;
-                    
-                e.component?.filter(parsedFilterParams);
-            }
-    
-        }
-    }
-
 
 	getGridFooterInfoText(selectedCount) {
 		return `Currently Selected Rows: ${selectedCount} || Page {0} of {1} ({2} items)`;
