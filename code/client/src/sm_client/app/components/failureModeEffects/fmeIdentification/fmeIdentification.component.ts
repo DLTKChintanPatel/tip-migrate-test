@@ -356,12 +356,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     setValidationTypeBasedOnPoNumber() {
         this.lookUpUIElementById.get('fmeLn').validationType = this.lookUpUIElementById.get('fmePo').validationType;
+        this.lookUpUIElementById.get('releaseNum').validationType = this.lookUpUIElementById.get('fmePo').validationType;
     }
 
     setIsRequiredBasedOnPoNumber() {
-        this.lookUpUIElementById.get('fmePo').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
-        this.lookUpUIElementById.get('fmeLn').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
-        this.lookUpUIElementById.get('releaseNum').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
+        this.lookUpUIElementById.get('fmePo').isRequired = this.lookUpUIElementById.get('fmePo').validationType == 'V';
+        this.lookUpUIElementById.get('fmeLn').isRequired = this.lookUpUIElementById.get('fmePo').validationType == 'V';
+        this.lookUpUIElementById.get('releaseNum').isRequired = this.lookUpUIElementById.get('fmePo').validationType == 'V';
     }
 
     loadUILayoutIdentification() {
