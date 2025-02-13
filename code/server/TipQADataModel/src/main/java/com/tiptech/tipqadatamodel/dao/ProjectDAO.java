@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
@@ -202,7 +203,21 @@ public class ProjectDAO extends BaseDAO {
 
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(root.get("rStatus"), "A"));
-        
+        if (req.isFromContractFindForm()) {
+            Expression<String> trimmedContract = builder.trim(root.get("contract"));
+            predicates.add(builder.isNotNull(trimmedContract));
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                // For Oracle, explicitly check for both NULL and empty strings
+                Predicate notEmptyPredicate = builder.or(
+                        builder.notEqual(trimmedContract, ""),
+                        builder.isNotNull(trimmedContract)
+                );
+                predicates.add(notEmptyPredicate);
+            } else {
+                predicates.add(builder.notEqual(trimmedContract, ""));
+            }
+        }
+
         if(!isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
                 predicates.add(builder.like(root.get("project"), req.getProject()));
