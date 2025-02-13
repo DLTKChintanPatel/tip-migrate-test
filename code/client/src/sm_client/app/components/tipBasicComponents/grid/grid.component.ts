@@ -361,6 +361,10 @@ export class GridComponent implements OnInit, OnChanges {
 			} else {
 				this.currentGridState.listQueryInitiated = false;
 				this.currentGridState.shouldUpdateSelectionOnNextLoad = false;
+				if (this.currentGridState.allSelectedRows.length > 0) {
+					this.shouldTriggerGridSelectionChange = false;
+				}
+
 				setTimeout(() => {
 					const selectedRowKeys = this.currentGridState.allSelectedRows.map(row => row.rowKey);
 
@@ -372,9 +376,7 @@ export class GridComponent implements OnInit, OnChanges {
 					
 					if (selectedRowKeys.length < 1) {
 						selectedRowKeys.push(this.currentGridState.selectedHeaderRow.rowKey);
-					} else {
-						this.shouldTriggerGridSelectionChange = false;
-					}
+					} 
 					this.selectGridCurrentPageRowsByKey(currentPageSelectedKeys, true, false, false);
 				}, 1000);
 			}
