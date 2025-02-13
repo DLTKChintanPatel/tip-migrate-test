@@ -138,12 +138,16 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
        
         if (this.vari) {
-            this.auditListGridConfig = this.listGridConfig();
+            this.setPwadmin().then((data) => {
+				this.auditListGridConfig = this.listGridConfig();
+			});
             
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.angularDataService.returnLanguage();
-                this.auditListGridConfig = this.listGridConfig();
+                this.setPwadmin().then((data) => {
+					this.auditListGridConfig = this.listGridConfig();
+				});
             });
         }
        
