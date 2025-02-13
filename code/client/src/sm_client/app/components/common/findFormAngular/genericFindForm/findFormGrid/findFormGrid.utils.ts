@@ -113,12 +113,13 @@ export class FindFormGridUtils {
 
     getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams, columns: TipGridColumn[], 
         multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function): TipGridConfig<T> {
-        const config = new GridComponent().getDefaultGridConfigWithPagination(params);
+		const gridComp = new GridComponent();
+        const config = gridComp.getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
 
 		const superOnSelectionChanged = config.onSelectionChanged
 		config.onSelectionChanged = (e) => {
-			e.component.option('pager.infoText', `Currently Selected Rows: ${e.selectedRowKeys.length} || Page {0} of {1} ({2} items)`);
+			e.component.option('pager.infoText', gridComp.getGridFooterInfoText(e.selectedRowKeys.length));
 			
 			if (superOnSelectionChanged) {
 				superOnSelectionChanged(e);
