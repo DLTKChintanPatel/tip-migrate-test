@@ -106,6 +106,7 @@ export class ContractFindFormComponent implements OnInit {
             "contract":        this.findFormData.contract,
             "priorityRating":  this.findFormData.priorityRating,
             "contractType":    this.findFormData.contractType,
+            "fromContractFindForm": true
         };
 
         this.angularDataService.getProjectList(params).subscribe(data => {
