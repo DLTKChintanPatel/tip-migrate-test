@@ -266,6 +266,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                         this.domain.isNewRecord = false;
                         this.domain.currentModified = false;
                         this.domain.selectedRow = data;
+                        this.domain.selectedRow.faiScope = this.domain.currentRecord.faiScope;
                         this.setCurrentRecordFromSelected();
                     }
                 } );
