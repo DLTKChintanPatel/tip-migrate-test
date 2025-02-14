@@ -84,7 +84,7 @@ public enum NcRecordColumns {
     ncEndItemSn (Map.of("dbName", "NONCONFORM", "columnName1", "NC_END_ITEM_SN")),
     ncModelNumber (Map.of("dbName", "NONCONFORM", "columnName1", "NC_MODEL_NUMBER")),
     ncHold (Map.of("dbName", "NC_HOLD_REL", "columnName1", "IS_ON_HOLD")),
-    assetNumber (Map.of("dbName", "NONCONFORM", "columnName1", "ASSET_NUMBER"));
+    assetNumber (Map.of("dbName", "NONCONFORM", "columnName1", "NC_TOOL_NUM"));
 
 
     private Map<String, String> ncRecordListColumnIndicator;
