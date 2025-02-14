@@ -628,7 +628,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	setupCustomStoreForQuery(key: string, params: QueryBuilderQueryType, queryFunc: Function): CustomStore {
-		if (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad) {
+		if (this.gridHelper && (!this.currentGridState || (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad))) {
 			sessionStorage.removeItem(this.gridHelper.genericConfigName);
 		}
 

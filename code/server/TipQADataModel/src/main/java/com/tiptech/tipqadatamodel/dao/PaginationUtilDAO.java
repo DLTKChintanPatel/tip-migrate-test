@@ -230,17 +230,24 @@ public class PaginationUtilDAO extends BaseDAO {
     public String getFilterConditionSqlString(String tableName, List<String> columnNames) {
         StringBuilder sql = new StringBuilder();
         if (columnNames.size() > 1) {
-            sql.append("CONCAT(");
+            List<String> filterColStrList = new ArrayList<>();
 
             for (int i = 0; i < columnNames.size(); i++) {
-                sql.append("COALESCE(")
-                        .append(tableName).append(".").append(columnNames.get(i))
-                        .append(", '')");
+                StringBuilder filterStr = new StringBuilder();
+                filterStr.append("COALESCE(")
+                    .append(tableName)
+                    .append(".")
+                    .append(columnNames.get(i))
+                    .append(", '')");
+
                 if (i < columnNames.size() - 1) {
-                    sql.append(", ' ', ");
+                    filterColStrList.add(getSqlToAddSpaceAfterNonNullValue(filterStr.toString()).toString());
+                } else {
+                    filterColStrList.add(filterStr.toString());
                 }
             }
-            sql.append(")");
+
+            sql.append(getNestedConcatString(filterColStrList));
         } else {
             sql.append(tableName).append(".").append(columnNames.get(0));
         }
@@ -309,6 +316,8 @@ public class PaginationUtilDAO extends BaseDAO {
                 boolean desc = firstElement.get("desc").asBoolean();
                 if (desc) {
                     sortOrder = "DESC";
+                } else {
+                    sortOrder = "ASC";
                 }
                 result = new Pair<>(sortSelector, sortOrder);
             }
@@ -341,15 +350,21 @@ public class PaginationUtilDAO extends BaseDAO {
         if (sortingColumn.size() == 1) {
             sql.append(mainResultAlias + "." + sortingColumn.get(0) + " " + sortOrder + "\n");
         } else {
-            sql.append("CONCAT (");
+            List<String> sortColStrList = new ArrayList<>();
             for (int idx = 0; idx < sortingColumn.size(); idx++) {
                 String columnName = sortingColumn.get(idx);
-                sql.append("COALESCE(" + mainResultAlias + "." + columnName + ", '')");
+                StringBuilder sortStr = new StringBuilder();
+
+                sortStr.append("COALESCE(" + mainResultAlias + "." + columnName + ", '')");
                 if (idx < sortingColumn.size() - 1) {
-                    sql.append(", ' ' ,");
+                    sortColStrList.add(getSqlToAddSpaceAfterNonNullValue(sortStr.toString()).toString());
+                } else {
+                    sortColStrList.add(sortStr.toString());
                 }
             }
-            sql.append(") " + sortOrder + "\n");
+
+            sql.append(getNestedConcatString(sortColStrList));
+            sql.append(" " + sortOrder + "\n");
         }
         return sql.toString();
     }
