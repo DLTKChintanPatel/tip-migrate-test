@@ -199,7 +199,7 @@ public class PaginationUtilDAO extends BaseDAO {
             dbColumnInfo.append(getFilterConditionSqlString(filteringTableAndColumns.getLeft(), filteringTableAndColumns.getRight()));
             String filterValue = getFilterValue(operator, filterOptions.get(2));
             if ("contains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + filterValue);
+                baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ");
             } else {
                 if ("'null'".equals(filterValue)) {
                     filterValue = "NULL";
