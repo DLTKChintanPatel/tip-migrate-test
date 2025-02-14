@@ -2600,8 +2600,12 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     </ruleList>
                     <substitutionList>
                         <substitution>
-                            <pattern>jdbc:sqlserver://ASHV1911:1433;databaseName=dev_test_sql</pattern>
-                            <value>jdbc:sqlserver://ASHV1911:1433;databaseName=dev_test_sql;encrypt=false;</value>
+                            <pattern>encrypt=false;</pattern>
+                            <value></value>
+                        </substitution>
+                        <substitution>
+                            <pattern>databaseName=</pattern>
+                            <value>encrypt=false;databaseName=</value>
                         </substitution>
                     </substitutionList>
                 </substitute>
