@@ -895,6 +895,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"dataSource": this.caLineItem,
 				"dataSourceName": "caLineItem",
 				"bindValue": "dateContainmentDue",
+				"ngChangeEvent": () => this.dataModified(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
