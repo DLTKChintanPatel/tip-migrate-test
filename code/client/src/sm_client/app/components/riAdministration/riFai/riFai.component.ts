@@ -285,6 +285,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0].supplierNumber) {
             this.domain.currentRecord.vnumber = selectedRow[0].supplierNumber;
+            this.validateSupplierAndGetSiteCodes();
         }
     }
 
