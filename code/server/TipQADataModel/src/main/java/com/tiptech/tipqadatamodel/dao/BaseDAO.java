@@ -951,4 +951,11 @@ public class BaseDAO {
 
         return concantString;
     }
+
+    public StringBuilder getSqlToAddSpaceAfterNonNullValue(String str) {
+        StringBuilder spacedStr = new StringBuilder();
+        spacedStr.append("COALESCE(NULLIF(CONCAT (" + str + ", ' '), ' '), '')");
+
+        return spacedStr;
+    }
 }
