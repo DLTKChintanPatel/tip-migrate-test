@@ -361,6 +361,10 @@ export class GridComponent implements OnInit, OnChanges {
 			} else {
 				this.currentGridState.listQueryInitiated = false;
 				this.currentGridState.shouldUpdateSelectionOnNextLoad = false;
+				if (this.currentGridState.allSelectedRows.length > 0) {
+					this.shouldTriggerGridSelectionChange = false;
+				}
+
 				setTimeout(() => {
 					const selectedRowKeys = this.currentGridState.allSelectedRows.map(row => row.rowKey);
 
@@ -372,9 +376,7 @@ export class GridComponent implements OnInit, OnChanges {
 					
 					if (selectedRowKeys.length < 1) {
 						selectedRowKeys.push(this.currentGridState.selectedHeaderRow.rowKey);
-					} else {
-						this.shouldTriggerGridSelectionChange = false;
-					}
+					} 
 					this.selectGridCurrentPageRowsByKey(currentPageSelectedKeys, true, false, false);
 				}, 1000);
 			}
@@ -428,11 +430,13 @@ export class GridComponent implements OnInit, OnChanges {
 
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
+
+		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(e.selectedRowKeys)));
 		
 		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
 			this.updateHeaderRowSelection(this.currentGridState.selectedHeaderRow, false);
-			e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
+			
 			return;
 		}
 
@@ -447,8 +451,6 @@ export class GridComponent implements OnInit, OnChanges {
 		if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
 			this.handleGridRowSelection(e.currentSelectedRowKeys);
 		}
-
-		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 	}
 
 	handleGridRowDeselection(rowKeys: any[]): void {
@@ -626,7 +628,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	setupCustomStoreForQuery(key: string, params: QueryBuilderQueryType, queryFunc: Function): CustomStore {
-		if (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad) {
+		if (this.gridHelper && (!this.currentGridState || (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad))) {
 			sessionStorage.removeItem(this.gridHelper.genericConfigName);
 		}
 
@@ -696,7 +698,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	getGridFooterInfoText(selectedCount) {
-		return `Currently Selected Rows: ${selectedCount} || Page {0} of {1} ({2} items)`;
+		return `Selected Rows: ${selectedCount} | {2} Records | Page`;
 	}
 
 	static getCellElement(e: ColumnEditCellTemplateData) {
