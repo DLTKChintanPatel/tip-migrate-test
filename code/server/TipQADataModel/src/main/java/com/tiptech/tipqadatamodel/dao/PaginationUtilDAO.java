@@ -241,7 +241,7 @@ public class PaginationUtilDAO extends BaseDAO {
                     .append(", '')");
 
                 if (i < columnNames.size() - 1) {
-                    filterColStrList.add("CONCAT (" + filterStr + ", ' ')");
+                    filterColStrList.add(getSqlToAddSpaceAfterNonNullValue(filterStr.toString()).toString());
                 } else {
                     filterColStrList.add(filterStr.toString());
                 }
@@ -357,7 +357,7 @@ public class PaginationUtilDAO extends BaseDAO {
 
                 sortStr.append("COALESCE(" + mainResultAlias + "." + columnName + ", '')");
                 if (idx < sortingColumn.size() - 1) {
-                    sortColStrList.add("CONCAT (" + sortStr + ", ' ')");
+                    sortColStrList.add(getSqlToAddSpaceAfterNonNullValue(sortStr.toString()).toString());
                 } else {
                     sortColStrList.add(sortStr.toString());
                 }
