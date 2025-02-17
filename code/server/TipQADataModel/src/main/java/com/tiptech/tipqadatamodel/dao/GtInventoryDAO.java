@@ -263,7 +263,7 @@ public class GtInventoryDAO extends BaseDAO {
 
     private StringBuilder getLatestRevAssetInventoryListQuery(StringBuilder sql) {
         String partitionColsQuery = "TOOL_NUM, BUSINESS_UNIT";
-        String sortColsQuery = "ORDER BY TOOL_NUM_REV DESC, TOOL_NUM";
+        String sortColsQuery = "ORDER BY TOOL_NUM, TOOL_NUM_REV DESC";
 
         return getSqlForUniqeResByPartition(sql, partitionColsQuery, sortColsQuery);
     }
