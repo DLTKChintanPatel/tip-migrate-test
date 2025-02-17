@@ -9,7 +9,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -65,7 +65,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     setPwadmin() {
-        if (!this.domain.amPwadmin) {
+        if (objectIsEmpty(this.domain.amPwadmin)) {
             return firstValueFrom(this.auditProcessService.getAMPwadmin()).then(data => {
                 $log.info('get AMPWADMIN: ', data);
                 if (data.message) {
