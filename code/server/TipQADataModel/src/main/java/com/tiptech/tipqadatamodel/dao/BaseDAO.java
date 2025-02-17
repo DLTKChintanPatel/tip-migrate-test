@@ -958,4 +958,24 @@ public class BaseDAO {
 
         return spacedStr;
     }
+
+    public StringBuilder getSqlForUniqeResByPartition(StringBuilder sql, String partionColsQuery, String sortColsQuery) {
+        StringBuilder cte = new StringBuilder();
+        cte.append("WITH BaseQuery AS ( \n")
+                .append(sql)
+                .append("\n) \n")
+                .append("SELECT * \n")
+                .append("FROM (\n")
+                .append("SELECT BaseQuery.*, \n")
+                .append("ROW_NUMBER() OVER ( \n")
+                .append("PARTITION BY ")
+                .append(partionColsQuery + " \n")
+                .append(sortColsQuery + " \n")
+                .append(") AS rn \n")
+                .append("FROM BaseQuery \n")
+                .append(") RankedQuery \n")
+                .append("WHERE RankedQuery.rn = 1");
+
+        return cte;
+    }
 }
