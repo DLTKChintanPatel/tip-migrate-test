@@ -218,10 +218,11 @@ public class GtInventoryDAO extends BaseDAO {
             }
         }
 
-        sql.append(" ORDER BY M.TOOL_NUM ");
+        StringBuilder updatedSql = getLatestRevAssetInventoryListQuery(sql);
+        updatedSql.append(" ORDER BY TOOL_NUM ");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(updatedSql.toString());
         query.setParameter("gtype", req.getGtype());
         query.setParameter("stockRoom", req.getStockRoom());
         query.setParameterList("businessUnit", businessUnit);
@@ -259,5 +260,12 @@ public class GtInventoryDAO extends BaseDAO {
             response.add(asset);
         }
         return response;
+    }
+
+    private StringBuilder getLatestRevAssetInventoryListQuery(StringBuilder sql) {
+        String partitionColsQuery = "TOOL_NUM, BUSINESS_UNIT";
+        String sortColsQuery = "ORDER BY TOOL_NUM_REV DESC";
+
+        return getSqlForUniqeResByPartition(sql, partitionColsQuery, sortColsQuery);
     }
 }
