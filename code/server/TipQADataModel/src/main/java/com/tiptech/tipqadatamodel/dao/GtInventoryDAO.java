@@ -219,7 +219,6 @@ public class GtInventoryDAO extends BaseDAO {
         }
 
         StringBuilder updatedSql = getLatestRevAssetInventoryListQuery(sql);
-        updatedSql.append(" ORDER BY TOOL_NUM ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(updatedSql.toString());
@@ -264,7 +263,7 @@ public class GtInventoryDAO extends BaseDAO {
 
     private StringBuilder getLatestRevAssetInventoryListQuery(StringBuilder sql) {
         String partitionColsQuery = "TOOL_NUM, BUSINESS_UNIT";
-        String sortColsQuery = "ORDER BY TOOL_NUM_REV DESC";
+        String sortColsQuery = "ORDER BY TOOL_NUM_REV DESC, TOOL_NUM";
 
         return getSqlForUniqeResByPartition(sql, partitionColsQuery, sortColsQuery);
     }
