@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { GtTypeRequestDTO } from '../../../../common/dataservice/dto/gtTypeRequestDTO.model';
@@ -63,7 +63,12 @@ export class StockRoomLocationFormView extends BaseComponentController implement
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => { 
             this.stockRoomModified();
             this.toolTypeModified();
-        })
+        });
+        
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => { 
+            this.stockRoomModified();
+            this.toolTypeModified();
+        });
     }
 
     ngOnDestroy(): void {
@@ -71,6 +76,10 @@ export class StockRoomLocationFormView extends BaseComponentController implement
     }
 
     activate() : void {
+        this.gtStockRoomList = [];
+        this.toolTypeList = [];
+        this.stockRoomModified();
+        this.toolTypeModified();
         this.getStockRoomList();
         this.getGtTypeList();
     }
@@ -163,12 +172,19 @@ export class StockRoomLocationFormView extends BaseComponentController implement
     }
 
     validationCheck() {
-        if(this.record.location && this.record.location != '' &&
-            this.record.stockRoom && this.record.stockRoom != '' &&
-            this.record.gtype && this.record.gtype != '') {
-                return true;
+        if (isNullOrEmpty(this.record.location)) {
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_STOCK_ROOM_LOCATION'), MESSAGE_DIALOG_BOX.OK);
+            return false;
         }
-        return false;
+        if (isNullOrEmpty(this.record.stockRoom)) {
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_STOCK_ROOM'), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        if (isNullOrEmpty(this.record.gtype)) {
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_TOOL_TYPE'), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
     saveData() {

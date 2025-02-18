@@ -1,9 +1,6 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import { TraceableElementTransactionsQueryService } from './traceableElementTransactionsQuery.service';
 import {TraceableElementTransactionsDomain} from '../traceableElementTransactions.domain';
@@ -158,7 +155,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("traceableElementTransactionsQuery tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {

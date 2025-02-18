@@ -266,7 +266,8 @@ export class DataSegmentFindFormComponent implements OnInit {
             "forEventBusinessUnit":     this.forEventBusinessUnit,
             "dataCaptureLevel":         this.findFormData.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,
-            "machineCapable":           null
+            "machineCapable":           null,
+            "RStatus":                  'A'
         };
         this.angularDataService.findCustomElement(params)
             .subscribe(data =>{

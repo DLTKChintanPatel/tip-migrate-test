@@ -3,7 +3,7 @@ import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
 import CustomStore from "devextreme/data/custom_store"
 import dxSelectBox from "devextreme/ui/select_box";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import lodash from 'lodash'
@@ -87,26 +87,27 @@ export class TipDxListHelper {
         return config;
     }
 
-    initGridStateStoringForPagination() {
+    initGridStateStoringForPagination(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
         let config: CommonStateStoringConfig = {
             "enabled": true,
             "savingTimeout": 0,
             "type": 'custom',
             "customLoad": () => {
-				const sessionState = sessionStorage.getItem(this.genericConfigName);
+                const sessionState = sessionStorage.getItem(this.genericConfigName);
 				if (sessionState) {
-					return Promise.resolve(JSON.parse(sessionState));
+					const state = JSON.parse(sessionState);
+					state.pageSize = !isNullOrEmpty(state.pageSize) ? state.pageSize : 20;
+					return Promise.resolve(state);
 				}
 
-                this.getGridLayout().then((state) => {
-					state.pageSize = state.pageSize != null ? state.pageSize : 20; 
+                return this.getGridLayout().then((state) => {
+					state.pageSize = !isNullOrEmpty(state.pageSize) ? state.pageSize : 20; 
 					return state;
 				});
                 
             },
             "customSave": (e) => {
-                e.pageSize = e.pageSize != null ? e.pageSize : 20;  
-
+                e.pageSize = !isNullOrEmpty(e.pageSize) ? e.pageSize : 20; 
 				sessionStorage.setItem(this.genericConfigName, JSON.stringify(e));
 
                 return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);

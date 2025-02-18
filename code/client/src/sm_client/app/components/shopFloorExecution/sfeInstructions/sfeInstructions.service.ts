@@ -1,5 +1,4 @@
 import { Injectable } from "@angular/core";
-import $log from 'hlog';
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
@@ -48,7 +47,6 @@ export class SfeInstructionsService {
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-        $log.info("getAllCustomElements");
         return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
     }
 

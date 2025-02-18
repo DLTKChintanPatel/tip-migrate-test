@@ -192,6 +192,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riPwAdmin = {};
+        this.riFirstArticle = {};
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
@@ -221,6 +222,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         // General
         this.recordIsEdited = false;
         this.riPwAdmin = {};
+        this.riFirstArticle = {};
 
         // List Tab
         this.receivingInspectionListData = [];

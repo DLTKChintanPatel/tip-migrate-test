@@ -1,6 +1,4 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
-
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -24,9 +22,8 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicCom
 import { NonconformanceGetRequestDTO } from '../../common/dataservice/dto/nonconformanceGetRequestDTO.model';
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { NcReverseRequestDTO } from '../../common/dataservice/dto/ncReverseRequestDTO.model';
@@ -72,6 +69,7 @@ import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/qu
 import { NcSerialCreateListDTO } from '../../common/dataservice/dto/ncSerialCreateListDTO.model';
 import { TaskPlanDataDTO } from '../../common/dataservice/dto/taskPlanDataDTO.model';
 import { NcSerialDisp } from '../../common/dataservice/domain/ncSerialDisp.model';
+import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
 import { NcTypeListModal, NcTypeListParams } from '../common/ncTypeListModal/ncTypeListModal.component';
 
 class ProcessReportType implements NcReportRequestDTO {
@@ -394,10 +392,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     checkMultipleRecordsWithSameSupplierSelected(): boolean {
-        return this.domain.allSelectedListRows.length >= 1 &&
-            !this.domain.allSelectedListRows.some(record =>
-                record.ncSupplier != this.domain.allSelectedListRows[0].ncSupplier
-                || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+        return allSelectedListRows.length >= 1 &&
+            !allSelectedListRows.some(record =>
+                record.ncSupplier != allSelectedListRows[0].ncSupplier
+                || record.siteCode != allSelectedListRows[0].siteCode);
     }
 
     useSupplierEmailChanged(): void {
@@ -506,7 +505,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         let ncsnList = [];
         if (this.processReport.reportOption == "selectedNc") {
-            let selectedRows = this.domain.allSelectedListRows;
+            let selectedRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
             ncsnList = selectedRows.map(item => item.ncsn);
         } else if (this.processReport.reportOption == "allNcInCq") {
             ncsnList = this.domain.ncResults.map(item => item.ncsn);
@@ -531,7 +530,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     validateRequestData(): boolean {
         let isValid = true;
         if ((!this.domain.headerInfo.ncsn && !["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption)) || !this.userData.businessUnit) {
-            $log.info("Select Nonconformance before continue.");
             isValid = false;
         }
         return isValid;
@@ -574,7 +572,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 params.ncsnList.push(this.domain.headerInfo.ncsn);
             }
         } else if (this.processReport.reportOption == "selectedNc") {
-            let selectedRows = this.domain.allSelectedListRows;
+            let selectedRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
             params.ncsnList = selectedRows.map(item => item.ncsn);
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.ncsn = this.domain.headerInfo.ncsn;
@@ -591,7 +589,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ncReportOptionChanged(): void {
-        console.log("ncReportOptionChanged");
         this.reportTypeList = [];
         this.processReport.reportType = '';
         this.processReport.onlySelectedLines = false;
@@ -624,7 +621,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         if (this.domain.ncProcessTypeList == null || this.domain.ncProcessTypeList.length < 1) {
             this.nonconformanceService.getNcProcessReportTypeList(params).subscribe(data => {
-                console.log(data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -636,7 +632,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.ncProcessTypeList = tempNcProcessTypeList;
                     if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
                         this.nonconformanceService.getNcTypeToNcProcessReportType(params).subscribe(data => {
-                            console.log(data);
                             if (data.message) {
                                 let warningMessage = data.message;
                                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -656,18 +651,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     filterReportSetup(): void {
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
         let selectedNcType = [];
         if (this.processReport.reportOption == "selectedCurNc") {
             selectedNcType.push(this.domain.ncData.ncType);
         } else if (this.processReport.reportOption == "selectedNc") {
-            selectedNcType = this.domain.allSelectedListRows.map(item => item.ncType);
+            selectedNcType = allSelectedListRows.map(item => item.ncType);
         } else {
             selectedNcType = this.domain.ncResults.map(item => item.ncType);
         }
 
         this.filterNcTypeProccessReportListBystatus = this.domain.ncProcessTypeList;
-        for (let i = 0; i < this.domain.allSelectedListRows.length; i++) {
-            this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+        for (let i = 0; i < allSelectedListRows.length; i++) {
+            this.checkNcReportStyleAvailableAtStatus(allSelectedListRows[i].ncStatus);
         }
 
         let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
@@ -694,7 +690,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ncProcessReportTypeChanged(): void {
-        console.log('NC Process Setup Changed');
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.ncProcessReport = processReportSetup ? processReportSetup : {};
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
@@ -702,9 +697,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     getVendorContactAndSend(): void {
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
         let params: VendorContactInfoRequestDTO = {
-            "supplier":     this.domain.allSelectedListRows[0].ncSupplier,
-            "siteCode":     this.domain.allSelectedListRows[0].siteCode,
+            "supplier":     allSelectedListRows[0].ncSupplier,
+            "siteCode":     allSelectedListRows[0].siteCode,
             "contactType":  this.ncProcessReport.massEmailSelection,
             "businessUnit": this.userData.businessUnit
         };
@@ -896,7 +892,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     process(): void {
-        console.log("From Process ===>", this.domain.ncData);
         this.ncRecord = this.domain.ncData.ncRecord;
         if(this.ncRecord && this.ncRecord.ncsn){
             this.getNcTaskPlanGridDataAndValidate();
@@ -1127,7 +1122,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -1161,7 +1155,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.doExtendChecks = true;
         this.domain.tipSfeClockComponent.loadComponent().then(element => {
             element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData, false).then(result => {
-                $log.info("checkClockOn: ", result.clockedOn);
                 if (result.clockedOn) {
                     this.getClockState();
                 }
@@ -1437,13 +1430,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         gridConfig.height = 350;
         if (splitLetter) {
             gridConfig.onEditorPreparing = (e) => {
-                $log.info('onEditorPreparing', e);
                 if (e.parentType === 'dataRow' && this.disabledValues.indexOf(e.row.data.ncLetter) > -1) {
                     e.editorOptions.disabled = true;
                 }
             };
             gridConfig.onSelectionChanged = (e) => {
-                $log.info('onSelectionChanged', e);
                 if (!listNullOrEmpty(e.currentSelectedRowKeys) && this.disabledValues.indexOf(e.currentSelectedRowKeys[0].ncLetter) > -1) {
                     let disabledKeys = e.selectedRowKeys.filter(i => this.disabledValues.indexOf(i.ncLetter) > -1);
                     if (!listNullOrEmpty(disabledKeys)) {
@@ -1471,7 +1462,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else {
             gridConfig.onSelectionChanged = (e) => {
                 this.splitSelectCount = e.selectedRowsData.length;
-                $log.info('onSelectionChanged', e, this.splitSelectCount);
             };
         }
         return gridConfig;
@@ -1643,14 +1633,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     ncSplitBySerial(selected) {
-        $log.info("ncSplitBySerial ", this.splitToSingle);
-        $log.info("selected: ", selected);
         this.ncTraceableSplit(selected);
     }
 
     ncSplitByLot(selected) {
-        $log.info("ncSplitByLot ", this.splitToSingle);
-        $log.info("selected: ", selected);
         this.ncTraceableSplit(selected);
     }
 
@@ -1667,7 +1653,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             params.splitFromDisposition = false;
         }
         this.nonconformanceService.splitNcTraceable(params).subscribe(data => {
-            $log.info("splitNcTraceable result: ", data);
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1686,7 +1671,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     ncLetterSplitClickOK() {
         let grid = this.splitLetterGrid?.getGridInstance();
         let selected = grid.getSelectedRowsData();
-        $log.info("ncLetterSplitClickOK: ", selected);
 
         this.validateSplitByLetter(selected).then(newNcQty => {
             hideModal("#splitLetterChoose");
@@ -1711,7 +1695,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         params.newNcQuantity = newNcQty;
         params.copyNcTaskPlan = this.domain.copyNcTaskPlan;
         this.nonconformanceService.splitNcLetter(params).subscribe(data => {
-            $log.info("splitNcLetter result: ", data);
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -2075,7 +2058,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !listNullOrEmpty(this.keyDataGridData)) {
@@ -2094,7 +2076,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if (this.keyDataModified && e.row.data.index != this.keyDataModifiedRow.index) {
                     e.editorOptions.disabled = true;
@@ -2102,15 +2083,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     e.editorOptions.disabled = false;
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
                         e.setValue(args.value.toUpperCase());
                     };
                     e.component.selectRowsByIndexes([e.row.data.index]);
                 }
             }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
         };
         return gridConfig;
     }
@@ -2273,7 +2250,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
         }
-        console.log(`STUFF: ${JSON.stringify(params)}`);
         this.nonconformanceService.updateNcKeyData(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3124,7 +3100,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         
         this.angularDataService.nonconformanceTaskLoad(params).pipe(map(result => result.body)).subscribe(result => {
-            $log.info('ncTaskPlanGridData received', result);
             let message = result.message;
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3210,7 +3185,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         this.nonconformanceService.getPopupCodeSetupData(params)
             .subscribe(data => {
-                $log.info('popupCodeSetupData: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -3307,7 +3281,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             };
             
             this.angularDataService.nonconformanceTaskLoad(params).pipe(map(result => result.body)).subscribe(result => {
-                $log.info('ncTaskPlanGridData received', result);
                 let message = result.message;
 
                 if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "P" && !message) {

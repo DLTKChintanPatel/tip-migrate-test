@@ -1,6 +1,4 @@
-// LINT_TAG E199BF5218E83FCBE5C5296F3C687DD37C455B17711930006D6F5C5AAE0EAEE5
 'use strict';
-import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
@@ -65,7 +63,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     reassignEnabled: boolean;
     lockedNcsn: number;
     modLinkList: string[];
-    allSelectedListRows: NcSQMListDTO[]; 
     currentSelectedLetter: string; 
     currentSelectedLine: number; 
     ncTypeObject: NcTypeExtDTO;
@@ -261,7 +258,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
-        this.allSelectedListRows = [];
         this.dispositionNeedsToBeSaved = false;
         this.ncDispositionHidden = false;
         this.isHistoryModalOpen = false;
@@ -388,33 +384,25 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     getMemoText(keyString: string|number): string {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
         }
         let retval = null;
         if (this.memoMap.has(keyString.toString())) {
-            $log.info("getMemoText: ", this.memoMap);
             retval = this.memoMap.get(keyString.toString());
         }
-        $log.info("getMemoText retval: ", retval);
         return retval;
     }
 
     setMemoText(keyString: string|number, keyValue: string): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
         }
-        $log.info("setMemoText: ", keyString, keyValue);
         this.memoMap.set( keyString.toString(), keyValue );
-        $log.info("setMemoText: ", this.memoMap);
     }
 
     clearMemoText(): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
         }
-        $log.info("clearMemoText");
         this.memoMap.clear();
     }
 
@@ -544,6 +532,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 			return 0;
 		}
 	}
+
+    getAllSelectedListRows(): NcSQMListDTO[] {
+        return lodash.cloneDeep(this.gridStateInfo?.allSelectedRows?.map(row => row.rowData) || []);
+    }
 }
 
 export default NonconformanceDomain;

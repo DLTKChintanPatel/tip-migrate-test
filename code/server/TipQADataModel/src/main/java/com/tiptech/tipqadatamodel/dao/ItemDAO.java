@@ -1923,7 +1923,7 @@ public class ItemDAO extends BaseDAO {
                 "    PaginatedResults PR "+lockString+"\n");
 
         if(StringUtils.isEmpty(sortSelector)) {
-            sql.append("ORDER BY PART_NUMBER ASC \n");
+            sql.append("ORDER BY G_ITEM_MASTER_PK DESC \n");
         } else {
             Map<String, String> columnInfo = PartNumberFindFromColumns.getMappedColumn(sortSelector);
             sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR"));
@@ -4972,10 +4972,10 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getCountryCode())){
             if(request.getCountryCode().contains("_") || request.getCountryCode().contains("%")){
-                sql.append(" AND (COUNTRY_CODE like :countryCode) ");
+                sql.append(" AND (G_ITEM_MASTER.COUNTRY_CODE like :countryCode) ");
             }
             else{
-                sql.append(" AND (COUNTRY_CODE = :countryCode) ");
+                sql.append(" AND (G_ITEM_MASTER.COUNTRY_CODE = :countryCode) ");
             }
         }
 
@@ -5599,7 +5599,7 @@ public class ItemDAO extends BaseDAO {
                 "    CountCTE CC "+lockString+"\n");
 
         if (sortSelector.isEmpty()) {
-            sql.append(" ORDER BY PR.PART_NUMBER \n ");
+            sql.append(" ORDER BY PR.G_ITEM_MASTER_PK DESC \n ");
         }else if(!sortSelector.isEmpty()){
             Map<String, String> columnInfo = ItemMasterListColumns.getMappedColumn(sortSelector);
             if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))

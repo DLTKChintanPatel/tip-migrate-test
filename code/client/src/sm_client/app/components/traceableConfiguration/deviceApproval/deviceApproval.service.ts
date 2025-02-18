@@ -1,7 +1,5 @@
-// LINT_TAG F6B0A94F401EF4EF84A24F4B758AC91E5F6CAA4CE1F575DD0A71AEA24CC13A33
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import { map } from 'rxjs/internal/operators/map';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApproveDeviceApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/approveDeviceApprovalRequestDTO.model';
@@ -19,13 +17,11 @@ export class DeviceApprovalService {
    
 
     getCheckDeviceApproval(qryParms: DeviceApprovalRequestDTO) {
-        $log.info('getCheckDeviceApproval()', qryParms);
        
        return this.angularDataService.getCheckDeviceApproval(qryParms).pipe(map(response => response.body));                   
     }
 
     getapproveDeviceApproval(qryParms: ApproveDeviceApprovalRequestDTO) {
-        $log.info('getapproveDeviceApproval()', qryParms);
        
        return this.angularDataService.getapproveDeviceApproval(qryParms).pipe(map(response => response.body));                
     }
