@@ -153,6 +153,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         super.onInit();
         this.moduleName = "CA";
         this.domain.allAttachmentBarComponents = [];
+        this.setCaTypeAllowEdit();
     }
 
     // makeScreenViewOnly() {
