@@ -4914,7 +4914,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	cancelCaLinkedDocumentChanges (): void {
         if (this.canCancelCaLinkedDocument()) {
-            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
+            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk <= 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
                 this.caLinkedDocumentGridData.splice(this.caLinkedDocumentGridData.length - 1, 1);
             } else if (this.caLinkedDocumentSavedRow) {
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
