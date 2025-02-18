@@ -191,6 +191,7 @@ export type TipGridConfigPreparationParams = {
 	"isListGrid"?: boolean,
 	"performTaskAfterQueryFunc": () => void,
 	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
+	"isMultiSelect"?: boolean,
 }
 
 export type TipPaginatedGridStateInfo = {
