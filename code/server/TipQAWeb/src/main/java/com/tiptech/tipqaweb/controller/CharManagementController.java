@@ -78,7 +78,7 @@ public class CharManagementController {
                                     @ModelAttribute CharManagementDrawingUploadRequestDTO request) {
         BaseDTO response = new BaseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 charManagementService.uploadCharManagementDrawing(file, request);
@@ -97,7 +97,7 @@ public class CharManagementController {
     public CharManagementQueryResponseDTO getCharManagementList(@RequestBody CharManagementQueryRequestDTO request) {
         CharManagementQueryResponseDTO response = new CharManagementQueryResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -119,7 +119,7 @@ public class CharManagementController {
     public ResponseEntity<byte[]> getCharManagementDrawingFile(@RequestBody CharManagementDataRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 ReportResponseDTO result = charManagementService.getCharManagementDrawingFile(req);
@@ -149,7 +149,7 @@ public class CharManagementController {
     public CharManagementBubblesDTO getCharManagementBubbleList(@RequestBody CharManagementDataRequestDTO request) {
         CharManagementBubblesDTO response = new CharManagementBubblesDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -170,7 +170,7 @@ public class CharManagementController {
     public CharManagementCompleteResponseDTO completeCharManagement(@RequestBody CharManagementSaveRequestDTO request) {
         CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -190,7 +190,7 @@ public class CharManagementController {
     public CharManagementPartNumbersDTO getCharManagementPartNumberRelList(@RequestBody CharManagementDataRequestDTO request) {
         CharManagementPartNumbersDTO response = new CharManagementPartNumbersDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -210,7 +210,7 @@ public class CharManagementController {
     public CharManagementActivePartNumRelListResponseDTO getCharManagementPartNumberRelList(@RequestBody CharManagementActivePartNumRelListRequestDTO request) {
         CharManagementActivePartNumRelListResponseDTO response = new CharManagementActivePartNumRelListResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -230,7 +230,7 @@ public class CharManagementController {
     public CharManagementBubblesDTO getCharManagementBubbleList(@RequestBody CharManagementAllBubblesRequestDTO request) {
         CharManagementBubblesDTO response = new CharManagementBubblesDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
