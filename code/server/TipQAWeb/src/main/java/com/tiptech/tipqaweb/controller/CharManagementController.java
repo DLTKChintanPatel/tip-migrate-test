@@ -55,7 +55,7 @@ public class CharManagementController {
     public CharManagementSaveRequestDTO saveOrUpdateCharManagement(@RequestBody CharManagementSaveRequestDTO request) {
         CharManagementSaveRequestDTO response = new CharManagementSaveRequestDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiCharacteristicManagement2"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
