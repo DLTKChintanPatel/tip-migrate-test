@@ -117,6 +117,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     }
 
     clear() {
+        this.amPwadmin = {};
     }
 
     clearAndInitiate(clearAddCol: boolean = true) {
