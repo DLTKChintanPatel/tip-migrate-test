@@ -77,18 +77,21 @@ import lodash from 'lodash';
 
     triggerDelete() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(() => {
-            this.deleteOrReactivateSegment("I");
-        })
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+				this.deleteOrReactivateSegment("I");
+			}            
+        });
     }
 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_TYPE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(() => {
-                this.deleteOrReactivateSegment("A");
-            })
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+				this.deleteOrReactivateSegment("A");
+			}            
+        });
     }
 
     deleteOrReactivateSegment(rStatus: string) {
