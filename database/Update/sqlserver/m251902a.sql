@@ -10,7 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @cnt int
+DECLARE @ex int
 SELECT @filename = 'm251902a'
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '18.8.2';
@@ -25,7 +25,12 @@ ELSE
 		-- ----------------------------------------------------------------------
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
-		EXEC sp_rename 'STG_RECEIVER.IS_SERIALIZED', 'IS_SERIAL_CONTROLLED', 'COLUMN';
+
+    SET @ex = dbo.columnExists('STG_RECEIVER', 'IS_SERIAL_CONTROLLED');
+	IF @ex < 1
+	BEGIN
+		EXEC sp_rename 'STG_RECEIVER.IS_SERIALIZED', 'IS_SERIAL_CONTROLLED', 'COLUMN';;
+	END;
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------

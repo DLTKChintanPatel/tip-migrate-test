@@ -13,9 +13,8 @@ DECLARE
 	res NUMBER;
 	column_not_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
-	table_not_exists EXCEPTION;
-	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
-
+    duplicate_column_name EXCEPTION;
+    PRAGMA EXCEPTION_INIT(duplicate_column_name, -957);
 BEGIN
 	filename := 'o251902a';
 	res := update_begin_step(filename, '18.8.2');
@@ -30,7 +29,14 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			--			Put all SQL statements here
 			-- ----------------------------------------------------------------------
+      BEGIN
 			EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER RENAME COLUMN IS_SERIALIZED TO IS_SERIAL_CONTROLLED';
+			EXCEPTION
+				WHEN column_not_exists THEN
+					NULL;
+                WHEN duplicate_column_name THEN
+		            NULL;
+	  END;
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
 			-- ----------------------------------------------------------------------
