@@ -5,6 +5,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class DmReportHeaderPrintRequestDTO extends BaseRequestDTO{
     private long dmsn;
     private String pageHeader;
+    private boolean unAuthorizedDmViewer;
 
     public long getDmsn() {
         return dmsn;
@@ -20,5 +21,13 @@ public class DmReportHeaderPrintRequestDTO extends BaseRequestDTO{
 
     public void setPageHeader(String pageHeader) {
         this.pageHeader = pageHeader;
-    }   
+    }
+
+    public boolean isUnAuthorizedDmViewer() {
+        return unAuthorizedDmViewer;
+    }
+
+    public void setUnAuthorizedDmViewer(boolean unAuthorizedDmViewer) {
+        this.unAuthorizedDmViewer = unAuthorizedDmViewer;
+    }
 }
