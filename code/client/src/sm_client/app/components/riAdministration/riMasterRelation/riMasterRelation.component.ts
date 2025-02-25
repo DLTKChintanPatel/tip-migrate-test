@@ -34,6 +34,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     vari: any[];
     domain: RiMasterRelationDomain;
     uiRouter: UIRouter;
+    siteCodeArray: string[];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
@@ -156,8 +157,8 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.siteCodeArray = data.siteCodeList ? data.siteCodeList : [];
-                    this.domain.siteCodeArray.sort();
+                    this.siteCodeArray = data.siteCodeList ? data.siteCodeList : [];
+                    this.siteCodeArray.sort();
                 }
             });
         }
@@ -218,6 +219,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
 
     supplierFindFormOkClick(rows: SupplierFindFormEvent) {
         this.domain.record.supplier = rows[0].supplierNumber;
+        this.validateSupplierAndGetSiteCodes();
     }
 
     openManufacturerFindForm() {

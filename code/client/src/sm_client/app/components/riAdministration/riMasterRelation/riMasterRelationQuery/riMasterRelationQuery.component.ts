@@ -130,11 +130,11 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
                 "supplier":     this.domain.queryData.supplier
             };
             this.riMasterRelationQueryService.getSupplierName(params).subscribe(data => {
-                this.siteCodeArray = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodeArray && this.siteCodeArray.indexOf(this.domain.queryData.siteCode) == -1) {
+                this.domain.siteCodeArray = data.siteCodeList ? data.siteCodeList : [];
+                if (this.domain.siteCodeArray && this.domain.siteCodeArray.indexOf(this.domain.queryData.siteCode) == -1) {
                     this.domain.queryData.siteCode = '';
                 }
-                this.siteCodeArray.sort();
+                this.domain.siteCodeArray.sort();
             });
         }
     }
@@ -167,6 +167,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     supplierFindFormOkClick(rows: SupplierFindFormEvent) {
         if (rows && rows.length > 0 && rows[0].supplierNumber) {
             this.domain.queryData.supplier = rows[0].supplierNumber;
+            this.validateSupplierAndGetSiteCodes();
         }
     }
 
