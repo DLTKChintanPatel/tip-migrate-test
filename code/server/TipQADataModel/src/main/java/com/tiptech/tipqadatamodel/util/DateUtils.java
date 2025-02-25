@@ -961,18 +961,19 @@ public class DateUtils {
     }
 
     public Object convertDateTimeOfCustomDataSegmentToBuTime(String customDataName, Object customValue, String businessUnit) {
-        if(isNull(customValue)){
+        if(isNull(customValue)) {
             return customValue;
-        } else if (customDataName.contains("DATE_TIME")) {
-            String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
-            Date customDate = this.convertToBuTimeZone((Date) customValue, buTimeZoneId);
-            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-            return sdf.format(customDate);
-        } else if (customDataName.contains("DATE")
-                && (customValue instanceof Date || (customValue instanceof String && isValidDate((String) customValue)))) {
-            Date customDate = (Date) customValue;
-            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-            return sdf.format(customDate);
+        } else if (isValidDate(customValue)) {
+            if (customDataName.contains("DATE_TIME")) {
+                String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
+                Date customDate = this.convertToBuTimeZone((Date) customValue, buTimeZoneId);
+                SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                return sdf.format(customDate);
+            } else {
+                Date customDate = (Date) customValue;
+                SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                return sdf.format(customDate);
+            }
         } else {
             return customValue;
         }
@@ -982,7 +983,14 @@ public class DateUtils {
         return removeTime(date);
     }
 
-    public static boolean isValidDate(String dateStr) {
+    public static boolean isValidDate(Object date) {
+        if (date instanceof Date) {
+            return true;
+        } else if (!(date instanceof String)) {
+            return false;
+        }
+
+        String dateStr = (String) date;
         for (String pattern : DATE_FORMATS) {
             if (isValidDateWithFormat(dateStr, pattern)) {
                 return true;
