@@ -1,10 +1,5 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance titleLabel="WORK_DAY" [lang]="vari[0]" [domain]="domain">
-    
-    <!-- <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
-        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
-    </tip-code-maintenance-header-button-row> -->
-
     <div headerButtonRow class="pull-right">
         <button id='acWorkDayButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button id='acWorkDayButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
