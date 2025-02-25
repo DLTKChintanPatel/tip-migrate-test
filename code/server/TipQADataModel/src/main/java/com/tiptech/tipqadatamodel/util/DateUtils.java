@@ -19,6 +19,8 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
@@ -60,6 +62,15 @@ public class DateUtils {
 
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
 
+    private static final List<String> DATE_FORMATS = List.of(
+            "yyyy-MM-dd",
+            "dd-MM-yyyy",
+            "MM/dd/yyyy",
+            "dd/MM/yyyy",
+            "yyyy/MM/dd",
+            "yyyy-MM-dd HH:mm:ss",
+            "dd-MM-yyyy HH:mm:ss"
+    );
 
     private static enum GAgeHoursEnum {
         H1(0), //12:00 AM
@@ -482,7 +493,7 @@ public class DateUtils {
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
         long msTo = cal.getTimeInMillis();
-        long diffDays = (msTo - msFrom) / (24 * 60 * 60 * 1000);        
+        long diffDays = (msTo - msFrom) / (24 * 60 * 60 * 1000);
         return diffDays;
     };
 
@@ -890,7 +901,7 @@ public class DateUtils {
         LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
         return Timestamp.valueOf(startOfDay);
     }
-    
+
     public Date getMaxDate(Date date1, Date date2) {
         if(date1 == null && date2 == null) {
             return null;
@@ -901,7 +912,7 @@ public class DateUtils {
         }
         return date1.after(date2) ? date1 : date2;
     }
-    
+
     public Date parseDateFromJSON(String dateString) {
         if(isNullorEmpty(dateString)) {
             return null;
@@ -957,7 +968,8 @@ public class DateUtils {
             Date customDate = this.convertToBuTimeZone((Date) customValue, buTimeZoneId);
             SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
             return sdf.format(customDate);
-        } else if (customDataName.contains("DATE")) {
+        } else if (customDataName.contains("DATE")
+                && (customValue instanceof Date || (customValue instanceof String && isValidDate((String) customValue)))) {
             Date customDate = (Date) customValue;
             SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
             return sdf.format(customDate);
@@ -968,6 +980,29 @@ public class DateUtils {
 
     public Date getStartOfDay (Date date) {
         return removeTime(date);
+    }
+
+    public static boolean isValidDate(String dateStr) {
+        for (String pattern : DATE_FORMATS) {
+            if (isValidDateWithFormat(dateStr, pattern)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean isValidDateWithFormat(String dateStr, String pattern) {
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+            if (pattern.contains("HH") || pattern.contains("mm") || pattern.contains("ss")) {
+                LocalDateTime.parse(dateStr, formatter);
+            } else {
+                LocalDate.parse(dateStr, formatter);
+            }
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
     }
 }
 
