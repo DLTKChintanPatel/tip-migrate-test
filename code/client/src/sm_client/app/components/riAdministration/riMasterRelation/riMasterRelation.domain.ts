@@ -279,6 +279,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
             disContSampl:               undefined,
             recordUsedInSampling:       undefined,
         };
+        this.siteCodeArray = [];
     }
 }
 
