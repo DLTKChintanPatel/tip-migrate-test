@@ -98,17 +98,17 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].MINIMUM }}</label>
-                            <input id='amSpecificCriteriaFormView9' type="text" validate-number [(ngModel)]="domain.record.minScore" [disabled]="readOnly" class="form-control"
+                            <input id='amSpecificCriteriaFormView9' type="text" validate-number makeValidFloatingPointData [integerLen]="6" [floatLen]="1" [(ngModel)]="domain.record.minScore" [disabled]="readOnly" class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:12')" />                
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].MAXIMUM }}</label>
-                            <input id='amSpecificCriteriaFormView10' type="text" validate-number [(ngModel)]="domain.record.maxScore" [disabled]="readOnly" class="form-control"
+                            <input id='amSpecificCriteriaFormView10' type="text" validate-number makeValidFloatingPointData [integerLen]="6" [floatLen]="1" [(ngModel)]="domain.record.maxScore" [disabled]="readOnly" class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:13')"/>                
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].WEIGHT }}</label>
-                            <input id='amSpecificCriteriaFormView11' type="text" validate-number [(ngModel)]="domain.record.weight" [disabled]="readOnly"  class="form-control"
+                            <input id='amSpecificCriteriaFormView11' type="text" validate-number makeValidFloatingPointData [integerLen]="6" [floatLen]="1" [(ngModel)]="domain.record.weight" [disabled]="readOnly"  class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].WEIGHT, 'Weight_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:14')"/>                
                         </div>
                     </div>       
