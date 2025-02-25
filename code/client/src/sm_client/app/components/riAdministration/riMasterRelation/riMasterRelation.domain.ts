@@ -46,7 +46,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     customTabSettings: CustomTabInfoListSettings;
     copycurrentSelectedRecord: RiMasterQueryResultRecordDTO;
     readOnly: boolean;
-    siteCodeArray: string[];
+    siteCodeArrayForQuery: string[];
     riPwAdmin: RiPwadmin;
     riSetup: RiSetup;
     currentRiMasterRelRecordIndex: number;
@@ -279,7 +279,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
             disContSampl:               undefined,
             recordUsedInSampling:       undefined,
         };
-        this.siteCodeArray = [];
+        this.siteCodeArrayForQuery = [];
     }
 }
 
