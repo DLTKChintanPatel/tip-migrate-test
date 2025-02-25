@@ -130,11 +130,11 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
                 "supplier":     this.domain.queryData.supplier
             };
             this.riMasterRelationQueryService.getSupplierName(params).subscribe(data => {
-                this.domain.siteCodeArray = data.siteCodeList ? data.siteCodeList : [];
-                if (this.domain.siteCodeArray && this.domain.siteCodeArray.indexOf(this.domain.queryData.siteCode) == -1) {
+                this.domain.siteCodeArrayForQuery = data.siteCodeList ? data.siteCodeList : [];
+                if (this.domain.siteCodeArrayForQuery && this.domain.siteCodeArrayForQuery.indexOf(this.domain.queryData.siteCode) == -1) {
                     this.domain.queryData.siteCode = '';
                 }
-                this.domain.siteCodeArray.sort();
+                this.domain.siteCodeArrayForQuery.sort();
             });
         }
     }

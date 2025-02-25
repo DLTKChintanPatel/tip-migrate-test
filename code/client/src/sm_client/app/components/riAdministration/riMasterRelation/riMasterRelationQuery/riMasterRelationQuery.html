@@ -60,7 +60,7 @@
                         <div class="col-md-5 col-sm-6">
                             <select id='riMasterRelationQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.siteCode"
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '322160222c196f48658d52c447099c79f7d43cd54eca7dabdc598ada60a276d2:5')" >
-                                <option *ngFor="let obj of domain.siteCodeArray" [value]="obj">{{obj}}</option>
+                                <option *ngFor="let obj of domain.siteCodeArrayForQuery" [value]="obj">{{obj}}</option>
                             </select> 
                         </div>
                     </div>
