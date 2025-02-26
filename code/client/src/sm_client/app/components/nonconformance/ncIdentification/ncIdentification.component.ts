@@ -52,7 +52,7 @@ import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonc
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
 import { NcHoldRel } from "src/sm_client/app/common/dataservice/domain/ncHoldRel.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableEvent, TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -782,11 +782,19 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "receive":     () => {
                 this.receiving = true;
             },
-            "stop": () => {
-                self.updateNcType();
+            "stop": (e) => {
+                if (self.preventStopCallback(e)) {
+                    e.cancel();
+                } else {
+                    self.updateNcType();
+                }
             },
-            "update": () => {
-                uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType.bind(this));
+            "update": (e) => {
+                if (self.preventUpdateCallback(e)) {
+                    e.cancel();
+                } else {
+                    uiLayoutUtils.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType.bind(this));
+                }
             }
 
         };
@@ -2715,6 +2723,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element)
                 elmentToMove.isVisible = true;
+                elmentToMove.isValidationIconDisabled = true;
                 this.criticalView = this.criticalView.filter((el) => {
                     return el.id != element;
                 });
@@ -2858,7 +2867,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setElementState("ncModelNumber", "F", this.ncType.endusePartModelValidate, "F");
 
         // Tool related fields use the same Validate rule
-        this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F");
+        this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.activateGtFieldSection == 'T' ? this.ncType.gageValidate : 'D', "F");
         this.setElementState("ncToolDesc", "T", this.ncType.activateGtFieldSection == 'T' ? 'O' : 'D', "F");
 
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
@@ -2904,6 +2913,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
     updateNcType(): void {
         this.updateCustomElementValidations();
+        uiLayoutUtils.setValidationTypeOffForAdminDrawerElements(this.NCDrawerView, this.lookUpUIElementById);
         this.ncType.binLocationValidate = this.lookUpUIElementById.get("binLocationCode").validationType;
         this.ncType.custNcNumberValidate = this.lookUpUIElementById.get("customerNcnumber").validationType;
         this.ncType.forceCustNcNum = this.lookUpUIElementById.get("customerNcnumber").forceRequired ? "T" : "F";
@@ -3007,6 +3017,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.lookUpUIElementById.get("ncLn").isRequired = false;
             this.lookUpUIElementById.get("releaseNum").isRequired = false;
         }
+        uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.NCDrawerView, [this.criticalView, this.quantityView, this.standardView, this.partView, this.popupView]);
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -8047,5 +8058,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else {
             return Promise.resolve();
         }
+    }
+
+    preventStopCallback(e: TipUiSortableEvent) {
+        return this.isGtToolFieldsActivated(e);
+    }
+
+    preventUpdateCallback(e: TipUiSortableEvent) {
+        if (this.isGtToolFieldsActivated(e)) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("ASSET_NUMBER_AND_DESCRIPTION_ARE_NOT_APPLICABLE_TO_NC_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
+    }
+
+    isGtToolFieldsActivated(e: TipUiSortableEvent) {
+        return (['ncToolNum', 'ncToolDesc'].includes(e.model?.id) && this.ncType.activateGtFieldSection == 'F');
     }
 }
