@@ -12291,3 +12291,5 @@ DOCUMENT_LIST_PART_NUMBER_ASSOCIATION_DELETED=Document List that contain the Par
 TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
 RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.
 PRINT_CURRENT_AUDIT=Print Current Record.
+ASSET_NUMBER_AND_DESCRIPTION_ARE_NOT_APPLICABLE_TO_NC_TYPE = Asset Number and description are not applicable to this NC Type. Please review the NC Type Integration settings.
+TYPE_INTEGRATION_MUST_HAVE_GENERATE_FROM_GT_ENABLED = Type Integration must have Generate from GT enabled, when Activate GT Field Section is set to (T)rue.
