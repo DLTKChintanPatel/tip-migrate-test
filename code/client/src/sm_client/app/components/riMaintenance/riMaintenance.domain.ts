@@ -21,6 +21,7 @@ import { RiTransact } from '../../common/dataservice/domain/riTransact.model';
 import { CommCodeClauseCodeRelationDTO } from '../../common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
 import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
+import { isObjectNullOrEmpty } from '../../utils/objectUtils';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
 
@@ -249,6 +250,12 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         this.drawRedBorderRiIdent = {};
         this.savedDataConfirmMsgs = [];
         this.modifiedRiIdentRec = lodash.cloneDeep(this.riIdentRec);
+        if (isObjectNullOrEmpty(this.modifiedRiIdentRec.riRecord)) {
+            this.modifiedRiIdentRec.riRecord = {};
+        }
+        if (isObjectNullOrEmpty(this.modifiedRiIdentRec.trace)) {
+            this.modifiedRiIdentRec.trace = {};
+        }
     }
 
     clearCriteriaTab() {
