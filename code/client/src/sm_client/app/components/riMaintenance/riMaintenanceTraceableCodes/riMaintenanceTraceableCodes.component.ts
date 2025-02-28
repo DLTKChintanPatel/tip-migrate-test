@@ -254,7 +254,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
         //dataGrid.selectRows([this.domain.currentSelectedTraceableCode], false);
-        dataGrid.selectRowsByIndexes([this.domain.currentTraceableCodesIndex]);
+        dataGrid.selectRows([this.domain.currentTraceableCodesGridResults[this.domain.currentTraceableCodesIndex]], false);
     }
 
     allowFirstTraceableCode() {
