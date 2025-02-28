@@ -331,11 +331,9 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
-                                if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
-                                   this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
-                                }
-                            }
+							this.domain.riMaintenanceTraceableCodesListData = this.domain.riMaintenanceTraceableCodesListData
+																				.filter(data => data.riTransactSn !== this.domain.currentSelectedTraceableCode.riTransactSn);
+							this.domain.currentTraceableCodesGridResults.splice(this.domain.currentTraceableCodesIndex, 1);
 
                             setTimeout(() => {
                                 if (this.domain.currentTraceableCodesIndex > 0) {
