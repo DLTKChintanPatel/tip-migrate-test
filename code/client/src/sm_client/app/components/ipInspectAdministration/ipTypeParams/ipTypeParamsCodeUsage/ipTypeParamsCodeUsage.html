@@ -64,8 +64,9 @@
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input id='ipTypeParamsCodeUsage4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+								[(ngModel)]="domain.selectedListRow.useProcessToDefect"
                                 (ngModelChange)="domain.selectedListRow.useProcessToDefect == 'T'? domain.selectedListRow.useDefectLocRel = 'F': false ;dataChanged()"
-                                [disabled]="domain.selectedListRow.allowDefectCode =='F' || !domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.useProcessToDefect"
+                                [disabled]="domain.selectedListRow.allowDefectCode =='F' || !domain.setScreenAccess()"
                                 (focus)="helpModalListener(vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION, 'Use_Proc_Code_to_Def_Rel', '37b2cadbe0278bc35a3a60822cec79dc949205559dffede735e38f3c37629b06:4')" />
                             </div>
                         </div>
@@ -75,8 +76,9 @@
                             </div>
                             <div class="col-md-1 col-sm-6 col-xs-2 ">
                                 <input id='ipTypeParamsCodeUsage5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+								[(ngModel)]="domain.selectedListRow.useDefectLocRel"
                                 (ngModelChange)="domain.selectedListRow.useDefectLocRel == 'T'? domain.selectedListRow.useProcessToDefect = 'F': false ;dataChanged()"
-                                [disabled]="domain.selectedListRow.allowDefectCode =='F' || !domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.useDefectLocRel"
+                                [disabled]="domain.selectedListRow.allowDefectCode =='F' || !domain.setScreenAccess()" 
                                 (focus)="helpModalListener(vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION, 'Use_Defect_Location_to', '37b2cadbe0278bc35a3a60822cec79dc949205559dffede735e38f3c37629b06:5')"/>
                             </div>
                         </div>

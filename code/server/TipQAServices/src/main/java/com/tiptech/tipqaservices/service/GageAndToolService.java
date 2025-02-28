@@ -4421,6 +4421,7 @@ public class GageAndToolService {
         specReq.setAppliesToPmSemiAnnual(initObject.isSemiAnnual() ? "T" : null);
         specReq.setAppliesToPmUses(initObject.isUses() ? "T" : null);
         specReq.setAppliesToPmWeekly(initObject.isWeekly() ? "T" : null);
+        specReq.setActive(true);
 
         List<GtCalCriteria> specCritList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibration(businessUnitList, specReq);
         for(GtCalCriteria rel : specCritList) {
@@ -4495,6 +4496,7 @@ public class GageAndToolService {
         GtCalCriteriaSpecificCalibrationRequestDTO specReq = new GtCalCriteriaSpecificCalibrationRequestDTO();
         specReq.setBusinessUnit(gtMaster.getBusinessUnit());
         specReq.setToolNum(gtMaster.getToolNum());
+        specReq.setActive(true);
         List<GtCalCriteria> specCritList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibration(businessUnitList, specReq);
         logger.info("saveUpdateGtProcess: specCritList: "+specCritList.size());
         for(GtCalCriteria rel : specCritList) {

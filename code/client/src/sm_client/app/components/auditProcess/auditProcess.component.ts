@@ -126,7 +126,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
 		this.domain.previousState = fromState;
         this.loadAndPopulateCodesInDomain();
-        this.setPwadmin();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         super.activate();
     }

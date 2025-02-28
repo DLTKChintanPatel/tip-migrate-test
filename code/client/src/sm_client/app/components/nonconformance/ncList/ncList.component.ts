@@ -224,14 +224,16 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     ngAfterViewInit(): void {
         this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
-        if (this.vari) {
-            this.ncListGridConfig = this.listGetGridConfig();
-        } else {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.ncListGridConfig = this.listGetGridConfig();
-            });
-        }
+        this.pwAdminLoaded.then(() => {
+			if (this.vari) {
+				this.ncListGridConfig = this.listGetGridConfig();
+			} else {
+				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+					this.vari = this.tipSharedService.angularDataService.returnLanguage();
+					this.ncListGridConfig = this.listGetGridConfig();
+				});
+			}
+		})
 
         if (this.domain.isShopFloorNc && this.domain.externalDomain 
             && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
@@ -245,7 +247,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
             this.refreshData();
         } else if (this.passedQuery) {
-			this.domain.gridStateInfo.listQueryInitiated = true;
             this.loadNcListGrid(this.passedQuery);
             this.passedQuery = null;
         } else if (!this.objectIsNullOrEmpty(this.domain.lastQuery)) {
@@ -291,9 +292,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     data.ncTypeList.forEach(code => {
                         typesProcessed++;
                         this.ncTypeKeyList.set(code.typeCode, code);
-                        if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(this.domain.allSelectedListRows)) {
-                            this.setPhysAcctButtons(this.domain.allSelectedListRows);
-                            this.setMassProcessAndReverseButtons(this.domain.allSelectedListRows);
+                        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+                        if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(allSelectedListRows)) {
+                            this.setPhysAcctButtons(allSelectedListRows);
+                            this.setMassProcessAndReverseButtons(allSelectedListRows);
                         }
                     });
                 }
@@ -378,6 +380,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			"gridHelper": this.ncListGridHelper,
 			"performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
 			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+			"isMultiSelect": this.domain.pwAdmin.alwProcessRptPrint == 'T'
 		} as TipGridConfigPreparationParams;
 	}
 
@@ -385,15 +388,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let gridConfig = this.ncListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
 
-        this.pwAdminLoaded.then(() => {
-            gridConfig.export = {
-                "enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
-                "allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
-            };
-            gridConfig.selection = {
-                "mode": this.domain.pwAdmin.alwProcessRptPrint == 'T' ? 'multiple' : 'single'
-            };
-        });
+        gridConfig.export = {
+			"enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
+			"allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
+		};
 
 		const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
@@ -456,7 +454,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
 
-		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.isPivotGridUpdated = false;
         this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
         this.domain.lineItemUpdated = false;
@@ -676,7 +673,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     updateSelectedRowPhysAcctStatus() {
-        this.domain.allSelectedListRows.forEach(element => {
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+        allSelectedListRows.forEach(element => {
             element.checkedStatus = (this.physAcctStatus == 'U') ? 'O' : this.physAcctStatus;
         })
     }
@@ -705,7 +703,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.data) {
                         this.updateSelectedRowPhysAcctStatus();
-                        this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                        this.setPhysAcctButtons(this.domain.getAllSelectedListRows());
                     } else {
                         this.emptyHeaderInfo();
                         //clear past selected
@@ -738,8 +736,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.domain.ncDispositionHidden = this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.domain.selectedListRow);
         let dataGrid = this.ncListGrid.getGridInstance();
         if (dataGrid && shouldUpdateDatagrid) {
-            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
-                dataGrid.selectRows(this.domain.allSelectedListRows, false);
+            let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+            if (allSelectedListRows && allSelectedListRows.length > 1) {
+                dataGrid.selectRows(allSelectedListRows, false);
             } else {
                 dataGrid.selectRows([this.domain.getSelectedListRow()], false);
             }
