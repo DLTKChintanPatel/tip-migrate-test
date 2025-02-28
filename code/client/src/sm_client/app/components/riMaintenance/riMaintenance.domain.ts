@@ -165,7 +165,10 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
 
         // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
-        this.riIdentRec = {};
+        this.riIdentRec = {
+            "riRecord": {},
+            "trace":{}
+        };
         this.modifiedRiIdentRec = {
             "riRecord": {},
             "trace":{}
