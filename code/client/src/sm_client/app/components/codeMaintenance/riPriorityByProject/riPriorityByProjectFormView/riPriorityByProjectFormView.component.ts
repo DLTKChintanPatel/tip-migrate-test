@@ -63,6 +63,27 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
+        
+        // Validate date format for Date Priority Ends field
+        if (this.record.clearDateText) {
+            const dateParts = this.record.clearDateText.split('-');
+            if (dateParts.length === 3) {
+                const year = parseInt(dateParts[0], 10);
+                const currentYear = new Date().getFullYear();
+                const minYear = 1900;
+                const maxYear = currentYear + 100; // Allow dates up to 100 years in the future
+                
+                // Check if year is valid (reasonable range)
+                if (isNaN(year) || year < minYear || year > maxYear) {
+                    let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
+                        this.vari[0]['INVALID_DATE_YEAR'] : 
+                        `Invalid year in Date Priority Ends. Year must be between ${minYear} and ${maxYear}.`;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return true;
+                }
+            }
+        }
+        
         return false;
     }
 
