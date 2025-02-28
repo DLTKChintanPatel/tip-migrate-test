@@ -83,6 +83,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         this.findFormLoaded = {};
 
         this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
+			this.gridDataSource.setFirstLoad(true);
             this.initializeRiTraceableCodesFields();
         });
 
@@ -265,7 +266,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
 
     allowNextTraceableCode() {
-        return this.domain.currentTraceableCodesIndex !=this.domain.riMaintenanceTraceableCodesListData.length - 1 &&this.domain.riMaintenanceTraceableCodesListData.length;
+        return this.domain.currentTraceableCodesIndex != this.domain.riMaintenanceTraceableCodesListData.length - 1 && this.domain.riMaintenanceTraceableCodesListData.length;
     }
 
     allowLastTraceableCode() {
