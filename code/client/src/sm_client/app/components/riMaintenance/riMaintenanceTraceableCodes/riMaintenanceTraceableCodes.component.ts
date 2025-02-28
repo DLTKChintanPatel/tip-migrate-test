@@ -18,6 +18,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ManufacturerFindFormComponent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { RiMaintenanceSerialNumber } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
 	templateUrl: './riMaintenanceTraceableCodes.html'
@@ -309,7 +310,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
 
     canDeleteTraceableCode() {
-        return this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
+        return !listNullOrEmpty(this.domain.currentRICriteriaGridResults) && this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
     }
 
     deleteTraceableCode() {
