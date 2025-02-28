@@ -122,3 +122,74 @@ export function calculateTimeDifferenceInSeconds(startTime: Date, endTime: Date)
     return (endTime.getTime()-startTime.getTime())/1000;
 }
 
+/**
+ * Validates that a date's year is within a reasonable range.
+ * 
+ * This function helps prevent hibernate errors caused by 6-digit years or other 
+ * invalid date formats that might pass HTML5 date input validation but fail
+ * when saved to the database.
+ * 
+ * @param dateValue The date value to validate (can be a Date object, yyyy-mm-dd string, or mm/dd/yyyy string)
+ * @param minYear Optional minimum valid year (defaults to 1900)
+ * @param maxYearOffset Optional number of years to add to current year for max (defaults to 100)
+ * @returns An object with validation result and error message if invalid
+ * 
+ * @example
+ * // For a Date object:
+ * const validation = validateDateYear(myDateObject);
+ * if (!validation.isValid) {
+ *   showErrorMessage(validation.errorMessage);
+ * }
+ * 
+ * // For a string in yyyy-mm-dd format:
+ * const validation = validateDateYear("2024-05-15", 1950, 50);
+ * 
+ * // For a string in mm/dd/yyyy format:
+ * const validation = validateDateYear("05/15/2024");
+ */
+export function validateDateYear(dateValue, minYear = 1900, maxYearOffset = 100) {
+    if (!dateValue) {
+        return { isValid: true }; // No date provided, nothing to validate
+    }
+
+    let year;
+    
+    // Handle different types of date inputs
+    if (dateValue instanceof Date) {
+        // If it's a Date object
+        year = dateValue.getFullYear();
+    } else if (typeof dateValue === 'string') {
+        // If it's a string, try to extract the year
+        if (dateValue.includes('-')) {
+            // Likely yyyy-mm-dd format
+            const dateParts = dateValue.split('-');
+            if (dateParts.length === 3) {
+                year = parseInt(dateParts[0], 10);
+            }
+        } else if (dateValue.includes('/')) {
+            // Likely mm/dd/yyyy format
+            const dateParts = dateValue.split('/');
+            if (dateParts.length === 3) {
+                year = parseInt(dateParts[2], 10);
+            }
+        }
+    }
+    
+    // If we couldn't extract a year, assume it's valid
+    if (year === undefined) {
+        return { isValid: true };
+    }
+    
+    const currentYear = new Date().getFullYear();
+    const maxYear = currentYear + maxYearOffset;
+    
+    if (isNaN(year) || year < minYear || year > maxYear) {
+        return {
+            isValid: false,
+            errorMessage: `Invalid year in date. Year must be between ${minYear} and ${maxYear}.`
+        };
+    }
+    
+    return { isValid: true };
+}
+

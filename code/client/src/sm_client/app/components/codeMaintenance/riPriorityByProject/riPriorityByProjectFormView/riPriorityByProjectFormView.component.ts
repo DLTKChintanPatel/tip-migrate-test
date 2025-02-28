@@ -12,7 +12,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, validateDateYear } from 'src/sm_client/app/utils/dateUtils';
 import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
 import { ProjectFindFormComponent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 
@@ -64,23 +64,15 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
             return true;
         }
         
-        // Validate date format for Date Priority Ends field
+        // Validate date format for Date Priority Ends field using shared validation function
         if (this.record.clearDateText) {
-            const dateParts = this.record.clearDateText.split('-');
-            if (dateParts.length === 3) {
-                const year = parseInt(dateParts[0], 10);
-                const currentYear = new Date().getFullYear();
-                const minYear = 1900;
-                const maxYear = currentYear + 100; // Allow dates up to 100 years in the future
-                
-                // Check if year is valid (reasonable range)
-                if (isNaN(year) || year < minYear || year > maxYear) {
-                    let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                        this.vari[0]['INVALID_DATE_YEAR'] : 
-                        `Invalid year in Date Priority Ends. Year must be between ${minYear} and ${maxYear}.`;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return true;
-                }
+            const validation = validateDateYear(this.record.clearDateText);
+            if (!validation.isValid) {
+                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
+                    this.vari[0]['INVALID_DATE_YEAR'] : 
+                    validation.errorMessage;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return true;
             }
         }
         
