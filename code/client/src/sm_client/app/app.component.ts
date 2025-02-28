@@ -920,6 +920,13 @@ export default class AppComponent extends BaseComponentController implements OnI
                     $log.info("UserData Values1", this.userData);
                     this.angularDataService.updateLoggedInUsers("ServiceCall", true);
 
+                    this.userData.gtData = {
+                        "gtype":       "TP",
+                        "stockRoom":   "TP",
+                        "gtAccessMap": null,
+                        "gtPwadmin":   null
+                    };
+
                     if (isSamlUser) {
                         window.localStorage.setItem('ssoapproverlogin', 'true');
                         //update last login date for sso user
