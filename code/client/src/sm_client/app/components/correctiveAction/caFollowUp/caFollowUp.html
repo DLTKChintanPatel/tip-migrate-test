@@ -21,7 +21,7 @@
                     type="button" name="button" 
                     (click)="openTaskPlanning()" 
                     *ngIf="!shouldHideTaskPlanningButton()" 
-                    [disabled]="shouldDisableTaskPlanningButton()">{{vari[0].TASK_PLANNING}}</button>
+                    [disabled]="!hasTaskPlans">{{vari[0].TASK_PLANNING}}</button>
                 <button id='caFollowUpButton4' 
                     class="btn btn-sm btn-primary" 
                     type="button" name="button" 

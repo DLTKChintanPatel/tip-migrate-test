@@ -210,7 +210,8 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     loadDataOnScreen () {
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
             "critCode":     "DFLT",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "active":       true
         };
         this.defaultCalibrationDetailService.getDefaultCalibrationList(params).subscribe(data=>{
             if (data.message) {

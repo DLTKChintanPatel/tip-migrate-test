@@ -726,14 +726,6 @@ public class QueryService {
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
 
-        // Do for Case insensitive query for summary field
-        if ("SUMMARY".equals(field.getDisplayKey()) && value != null && value.size() > 0) {
-            template = template.replaceAll("col", "LOWER(col)");
-            for (int index = 0; index < value.size(); index++) {
-                value.set(index, value.get(index).toString().toLowerCase());
-            }
-        }
-
         //For checkbox datasegment false check includes both false and null
         if("tfOnly".equals(opGroup) && CollectionUtils.isNotEmpty(value) && !"T".equals(value.get(0))) {
             String eitherCheck = template.replace("snip", "snip2");

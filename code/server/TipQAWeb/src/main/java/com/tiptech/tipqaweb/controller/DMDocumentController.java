@@ -1491,7 +1491,7 @@ public class DMDocumentController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"DMfrmDmProcess646","DMtsEvaluation659"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(request.isUnAuthorizedDmViewer() || StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     ReportResponseDTO attachment = dmDocumentService.generateDmHeaderReport(request);
                     byte[] contents = attachment.getAttachment();
