@@ -11,6 +11,7 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { validateDateYear } from 'src/sm_client/app/utils/dateUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateRequestDTO.model';
@@ -70,19 +71,14 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
             return false;
         }
         
-        // Validate date format for Date Priority Ends field
+        // Validate date format for Date Priority Ends field using shared validation function
         if (this.record.clearDate) {
             // For this component, clearDate is a Date object at this point
-            const year = this.record.clearDate.getFullYear();
-            const currentYear = new Date().getFullYear();
-            const minYear = 1900;
-            const maxYear = currentYear + 100; // Allow dates up to 100 years in the future
-            
-            // Check if year is valid (reasonable range)
-            if (isNaN(year) || year < minYear || year > maxYear) {
+            const validation = validateDateYear(this.record.clearDate);
+            if (!validation.isValid) {
                 let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
                     this.vari[0]['INVALID_DATE_YEAR'] : 
-                    `Invalid year in Date Priority Ends. Year must be between ${minYear} and ${maxYear}.`;
+                    validation.errorMessage;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
