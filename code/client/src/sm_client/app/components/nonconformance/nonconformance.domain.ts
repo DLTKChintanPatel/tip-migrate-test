@@ -63,7 +63,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     reassignEnabled: boolean;
     lockedNcsn: number;
     modLinkList: string[];
-    allSelectedListRows: NcSQMListDTO[]; 
     currentSelectedLetter: string; 
     currentSelectedLine: number; 
     ncTypeObject: NcTypeExtDTO;
@@ -259,7 +258,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
-        this.allSelectedListRows = [];
         this.dispositionNeedsToBeSaved = false;
         this.ncDispositionHidden = false;
         this.isHistoryModalOpen = false;
@@ -534,6 +532,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 			return 0;
 		}
 	}
+
+    getAllSelectedListRows(): NcSQMListDTO[] {
+        return lodash.cloneDeep(this.gridStateInfo?.allSelectedRows?.map(row => row.rowData) || []);
+    }
 }
 
 export default NonconformanceDomain;

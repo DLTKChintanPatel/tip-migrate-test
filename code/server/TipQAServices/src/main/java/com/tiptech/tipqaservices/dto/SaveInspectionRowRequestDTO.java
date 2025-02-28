@@ -63,7 +63,9 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private boolean allOpStepsCompleted;
     private String editClosedComment;
 
-    public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment, Date dateInsp, String country, String additionalChanges) {
+    public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected,
+                                       BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated,
+                                       Long inspectorAttachment, Date dateInsp, String country, String additionalChanges, boolean updatingIp) {
         this.ipsn = ipsn;
         this.setCompleting(isCompleting);
         this.inspStatus = inspStatus;
@@ -78,6 +80,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
         this.dateInsp = dateInsp;
         this.country = country;
         this.additionalChanges = additionalChanges;
+        this.setIsSaving(updatingIp);
     }
 
     public SaveInspectionRowRequestDTO() {

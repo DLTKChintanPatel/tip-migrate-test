@@ -936,4 +936,46 @@ public class BaseDAO {
         ConditionType conditionType = value == null ? ConditionType.NULL : ConditionType.EQ;
         return new QueryCondition(conditionType, column, value);
     }
+
+    public StringBuilder getNestedConcatString(List strList) {
+        StringBuilder concantString = new StringBuilder();
+
+        for (int idx = 0; idx < strList.size() - 1; idx++) {
+            concantString.append("CONCAT (" + strList.get(idx) + ", ");
+        }
+        concantString.append(strList.get(strList.size() - 1));
+
+        for (int idx = 0; idx < strList.size() - 1; idx++) {
+            concantString.append(")");
+        }
+
+        return concantString;
+    }
+
+    public StringBuilder getSqlToAddSpaceAfterNonNullValue(String str) {
+        StringBuilder spacedStr = new StringBuilder();
+        spacedStr.append("COALESCE(NULLIF(CONCAT (" + str + ", ' '), ' '), '')");
+
+        return spacedStr;
+    }
+
+    public StringBuilder getSqlForUniqeResByPartition(StringBuilder sql, String partionColsQuery, String sortColsQuery) {
+        StringBuilder cte = new StringBuilder();
+        cte.append("WITH BaseQuery AS ( \n")
+                .append(sql)
+                .append("\n) \n")
+                .append("SELECT * \n")
+                .append("FROM (\n")
+                .append("SELECT BaseQuery.*, \n")
+                .append("ROW_NUMBER() OVER ( \n")
+                .append("PARTITION BY ")
+                .append(partionColsQuery + " \n")
+                .append(sortColsQuery + " \n")
+                .append(") AS rn \n")
+                .append("FROM BaseQuery \n")
+                .append(") RankedQuery \n")
+                .append("WHERE RankedQuery.rn = 1");
+
+        return cte;
+    }
 }

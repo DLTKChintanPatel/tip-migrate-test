@@ -1446,6 +1446,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         }
                     }
                 }
+                this.domain.currentRITraceableResultList = lodash.cloneDeep(this.domain.originalRiTraceableResultList ? this.domain.originalRiTraceableResultList : []);
                 this.canCreateConfig = this.canCreateConfiguration(this.traceableResultDataGrid.getGridInstance().getSelectedRowsData());
             }
         });
