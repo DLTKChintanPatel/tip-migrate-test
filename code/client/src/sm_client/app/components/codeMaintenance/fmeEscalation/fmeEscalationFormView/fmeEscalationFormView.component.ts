@@ -12,7 +12,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, validateDateYear } from 'src/sm_client/app/utils/dateUtils';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
@@ -152,16 +152,32 @@ export class FmeEscalationFormView extends BaseComponentController implements On
 
     validateNextEscDate () {
         return new Promise((resolve, reject) => {
-            if (this.record.nextEscDate) {
-                resolve(true);
-            } else {
+            if (!this.record.nextEscDate) {
                 this.messageDialogBoxService.show(this.getVariMessage('INVALID_DATE_ENTERED'), MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
                         $('#nextEscDate').focus();
                         resolve(false);
                     }, 100);
                 });
+                return;
             }
+            
+            // Validate date format for Next Escalation Date field using shared validation function
+            const validation = validateDateYear(this.record.nextEscDate);
+            if (!validation.isValid) {
+                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
+                    this.vari[0]['INVALID_DATE_YEAR'] : 
+                    validation.errorMessage;
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        $('#nextEscDate').focus();
+                        resolve(false);
+                    }, 100);
+                });
+                return;
+            }
+            
+            resolve(true);
         });
     }
 
