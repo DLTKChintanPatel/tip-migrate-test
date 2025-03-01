@@ -10,6 +10,7 @@ import {GCustomerSites} from "../../../../common/dataservice/domain/gCustomerSit
 import {CustomerMasterDeleteAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeleteAddressRequestDTO.model";
 import {CustomerMasterSaveAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveAddressRequestDTO.model";
 import $log from "hlog";
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'customer-master-address',
@@ -58,7 +59,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     }
 
     setScreenData() : void {
-        if (this.domain.selectedCustomerSiteData.length > 0) {
+        if (!listNullOrEmpty(this.domain.selectedCustomerSiteData)) {
             this.selectedAddressIndex = 0;
             this.addressDataObj = this.domain.selectedCustomerSiteData;
             this.setSelectedAdress(this.domain.selectedCustomerSiteData[this.selectedAddressIndex]);

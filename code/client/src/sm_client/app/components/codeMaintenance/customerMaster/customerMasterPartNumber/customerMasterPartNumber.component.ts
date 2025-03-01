@@ -21,6 +21,7 @@ import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partF
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'customer-master-part-number-relation',
@@ -162,7 +163,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     setScreenData() : void {
-        if (this.domain.selectedCustomerPartRel.length > 0) {
+        if (!listNullOrEmpty(this.domain.selectedCustomerPartRel)) {
             this.selectedPartNumberIndex = 0;
             this.selectedPartNumber = this.domain.selectedCustomerPartRel[this.selectedPartNumberIndex];
             this.partNumberDataObj = this.domain.selectedCustomerPartRel;
