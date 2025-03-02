@@ -311,13 +311,25 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         });
     }
 
+	isValidData(): boolean {
+		const partExists = this.domain.selectedCustomerPartRel.some(data => data.partNumber == this.dispData.partNumber);
+		if (partExists) {
+			this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_PART_NUMBER_REL_EXIST'), this.enums.MESSAGE_DIALOG_BOX.OK);
+			return false;
+		}
+
+		return true;
+	}
+
     custPartSerialClickSave(): void {
         $log.info("custPartSerialClickSave: ", this.dispData);
         //validate
         if (!this.dispData.partNumber) {
             let message = this.vari[0].PART_NUMBER_REQUIRED;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                $( '#custPartNum' ).focus();
+                setTimeout(() => {
+					this.doFocus('custPartNum');
+				}, 10);
             });
             return;
         }
@@ -470,8 +482,10 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     doSave(): void {
-        this.savePartNumberRel();
-        hideModal(this.custPartInfoElement.nativeElement);
+        if (this.isValidData()) {
+			this.savePartNumberRel();
+        	hideModal(this.custPartInfoElement.nativeElement);
+		}
     }
 
     regexFromCommaList(str) {
