@@ -88,7 +88,7 @@
         <button id='cancelBtn' 
 			class="btn" title="Cancel" 
 			[disabled]="!saveOrCancelData()" 
-			(mousedown)="cancelChanges()" 
+			(click)="cancelChanges()" 
 			*ngIf="domain.userHasEditAccess">
 				<i class="glyphicon glyphicon-remove noMargin"></i>
 		</button>
