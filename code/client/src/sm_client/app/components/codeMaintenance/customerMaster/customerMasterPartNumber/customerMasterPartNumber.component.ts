@@ -189,13 +189,17 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
-                        $( '#custPartNum' ).focus();
+                        setTimeout(() => {
+							this.doFocus('custPartNum');
+						}, 10);
                     });
                 } else if (!data.itemMaster) {
                     let message = this.vari[0].INVALID_PN;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
-                        $( '#custPartNum' ).focus();
+                        setTimeout(() => {
+							this.doFocus('custPartNum');
+						}, 10);
                     });
                 } else {
                     this.curPart = data.itemMaster;
