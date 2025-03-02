@@ -11,6 +11,7 @@ import {CustomerMasterDeleteAddressRequestDTO} from "../../../../common/dataserv
 import {CustomerMasterSaveAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveAddressRequestDTO.model";
 import $log from "hlog";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'customer-master-address',
@@ -93,7 +94,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     }
 
     saveAddress() : void {
-        if (this.selectedAddress.country && this.selectedAddress.address1 != null) {
+        if (this.isDataValidToBeSaved()) {
             if (!this.selectedAddress.gcustomerSitesPk) {
                 this.selectedAddress.gcustomerSitesPk = 0;
             }
@@ -116,10 +117,21 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
                         this.addressDataEdited = false;
                     }
                 });
-        } else {
-            this.showWarningMessage(this.vari[0].WARRING_ENTER_CUSTOMER_ADDRESS);
         }
     }
+
+	isDataValidToBeSaved(): boolean {
+		if (isNullOrEmptyString(this.selectedAddress.country)) {
+			this.showWarningMessage(this.getVariMessage('WARNING_ENTER_CUSTOMER_COUNTRY'));
+			return false;
+		}
+		if (isNullOrEmptyString(this.selectedAddress.address1)) {
+			this.showWarningMessage(this.getVariMessage('WARRING_ENTER_CUSTOMER_ADDRESS'));
+			return false;
+		}
+
+		return true;
+	}
 
     deleteAddress() : void {
         this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
