@@ -440,7 +440,7 @@ public class DMDocumentDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
 
         sql.append(" AND( ");
-        sql.append(" (dd.DMSN in ( \n");
+        sql.append(" (d.DMSN in ( \n");
         sql.append(this.getDmAllowViewFromPortalSQL(isAuthenticated, allowedDmTypes));
         sql.append(") OR (\n");
         sql.append( utilDAO.actuallyGetSupplierRestrictSQL(supplierSiteCodeMap, tableName, supplierColName, siteCodeColName, activeBySiteCode) );
