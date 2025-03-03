@@ -15,7 +15,7 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { SaveRskEscalationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRskEscalationDataRequestDTO.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, validateDateYear } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
@@ -58,6 +58,18 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     validationCheck() {
+        // Validate date format for Next Escalation Date field using shared validation function
+        if (this.record.nextEscDateObject) {
+            const validation = validateDateYear(this.record.nextEscDateObject);
+            if (!validation.isValid) {
+                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
+                    this.vari[0]['INVALID_DATE_YEAR'] : 
+                    validation.errorMessage;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+        
         return true;
     }
 
