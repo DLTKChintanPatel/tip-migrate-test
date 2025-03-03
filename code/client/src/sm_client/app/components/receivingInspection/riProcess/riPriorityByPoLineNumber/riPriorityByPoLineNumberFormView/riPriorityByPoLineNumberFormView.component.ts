@@ -11,6 +11,7 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { validateDateYear } from 'src/sm_client/app/utils/dateUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateRequestDTO.model';
@@ -69,6 +70,20 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
+        
+        // Validate date format for Date Priority Ends field using shared validation function
+        if (this.record.clearDate) {
+            // For this component, clearDate is a Date object at this point
+            const validation = validateDateYear(this.record.clearDate);
+            if (!validation.isValid) {
+                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
+                    this.vari[0]['INVALID_DATE_YEAR'] : 
+                    validation.errorMessage;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+        
         return true;
     }
 

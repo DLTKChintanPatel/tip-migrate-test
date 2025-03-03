@@ -8,7 +8,7 @@ import {UIRouter} from '@uirouter/angular';
 import { AssetInventoryQueryService } from './assetInventoryQuery.service';
 import { AssetInventoryDomain } from '../assetInventory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate, validateDateYear } from 'src/sm_client/app/utils/dateUtils';
 import {CODE_MAINTENANCE_TABS} from '../../../common/enums-angular';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
@@ -86,6 +86,30 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
     queryData() {
         console.log( 'queryData' );
+        
+        // Validate date inputs using the shared date validation function
+        if (this.domain.queryData.dateOfInventory) {
+            const validation = validateDateYear(this.domain.queryData.dateOfInventory);
+            if (!validation.isValid) {
+                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
+                    this.vari[0]['INVALID_DATE_YEAR'] : 
+                    validation.errorMessage;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
+        
+        if (this.domain.queryData.dateOfInventoryTo) {
+            const validation = validateDateYear(this.domain.queryData.dateOfInventoryTo);
+            if (!validation.isValid) {
+                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
+                    this.vari[0]['INVALID_DATE_YEAR'] : 
+                    validation.errorMessage;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
+        
         if (this.domain.queryData.supplier) {
             this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }

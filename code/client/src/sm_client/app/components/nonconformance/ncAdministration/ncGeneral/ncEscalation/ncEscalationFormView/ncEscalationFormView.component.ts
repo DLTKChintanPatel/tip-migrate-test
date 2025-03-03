@@ -12,7 +12,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, validateDateYear } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'nc-escalation-form-view',
@@ -76,6 +76,18 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
         this.validateEscalationId()
             .then((isResolved: boolean) => {
                 if (isResolved) {
+                    // Validate date format for Next Escalation Date field using shared validation function
+                    if (this.record.nextEscDate) {
+                        const validation = validateDateYear(this.record.nextEscDate);
+                        if (!validation.isValid) {
+                            let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
+                                this.vari[0]['INVALID_DATE_YEAR'] : 
+                                validation.errorMessage;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            return;
+                        }
+                    }
+                    
                     this.record.whoModified = this.userData.loginId;
                     this.record.dateModified = dateToFrmtDateDetailed(this.getCurrentDate());
                     this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
