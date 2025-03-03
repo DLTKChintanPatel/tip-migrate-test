@@ -41,7 +41,6 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     assetTransactionComponent: AssetTransactionComponent;
     routingListGridHelper: GridHelper;
     @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
-    isTabChanged: boolean = false;
    
     constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
         super("assetTransactiongridview", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
@@ -99,10 +98,6 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     ngOnInit(): void {
         super.onInit();
     
-        this.isTabChanged = false;
-        if(this.tipSharedService?.stateInfoService?.getPreviousState()?.includes("assettransactionformview")) {
-            this.isTabChanged = true;
-        }
     }
   
     ngAfterViewInit(): void{
@@ -142,13 +137,12 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
                     e.component.selectRowsByIndexes([0]);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else if (this.isTabChanged) {
+                } else {
                     setTimeout(()=> {
                        self.updateGridRow();
                     }, 500)
                 }
 
-                this.isTabChanged = false;
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
                 self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
