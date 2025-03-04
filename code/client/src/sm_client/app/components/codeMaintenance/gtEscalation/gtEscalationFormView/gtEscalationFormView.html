@@ -14,8 +14,14 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
-                        <input id='gtEscalationFormView2' type="date" class="form-control" [(ngModel)]="record.escCalibDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" max="9999-12-31"
-                        [disabled]="readOnly" name="none" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                        <tip-date-field
+                            inputId="gtEscalationFormView2"
+                            className="form-control"
+                            [(value)]="record.escCalibDate"
+                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [readOnly]="readOnly"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">
@@ -36,8 +42,13 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
-                        <input id='gtEscalationFormView4' type="date" class="form-control" [(ngModel)]="record.escTransDate" name="none" max="9999-12-31"
-                               (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly">
+                        <tip-date-field
+                            inputId="gtEscalationFormView4"
+                            className="form-control"
+                            [(value)]="record.escTransDate"
+                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [readOnly]="readOnly">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">

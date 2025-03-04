@@ -8,6 +8,7 @@ import { SerialAssignFindFormComponent } from "./serialAssignFindForm.component"
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { PartNumberFindFormModule } from "../partNumberFindForm/partNumberFindForm.module";
 import { WorkOrderFindFormModule } from "../workOrderFindForm/workOrderFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -18,7 +19,8 @@ import { WorkOrderFindFormModule } from "../workOrderFindForm/workOrderFindForm.
         FindFormButtonRowModule,
         FindFormGridModule,
         PartNumberFindFormModule,
-        WorkOrderFindFormModule
+        WorkOrderFindFormModule,
+        TipDateFieldModule
     ],
     declarations: [
         SerialAssignFindFormComponent

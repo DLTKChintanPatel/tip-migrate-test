@@ -10,10 +10,12 @@ import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/generi
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { FormsModule } from "@angular/forms";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         acWorkDayState

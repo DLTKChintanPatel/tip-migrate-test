@@ -10,6 +10,7 @@ import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { ConsumableItemFindFormModule } from "../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -21,6 +22,7 @@ import { ConsumableItemFindFormModule } from "../../../../common/findFormAngular
     TipAttachmentBarModule,
     ConsumableItemFindFormModule,
     GenericCodeMaintenanceFormViewModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         consumableInventoryFormViewState

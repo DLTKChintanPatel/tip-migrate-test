@@ -1,4 +1,3 @@
-// LINT_TAG D0CC2C5788AC84E93852B912135324D4B8AACDDE4EB8290B699656CF4B3DA2CC
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -8,8 +7,7 @@ import {UIRouter} from '@uirouter/angular';
 import { AssetInventoryQueryService } from './assetInventoryQuery.service';
 import { AssetInventoryDomain } from '../assetInventory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { dateToFrmtDate, frmtDateToDate, validateDateYear } from 'src/sm_client/app/utils/dateUtils';
-import {CODE_MAINTENANCE_TABS} from '../../../common/enums-angular';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
@@ -86,30 +84,6 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
     queryData() {
         console.log( 'queryData' );
-        
-        // Validate date inputs using the shared date validation function
-        if (this.domain.queryData.dateOfInventory) {
-            const validation = validateDateYear(this.domain.queryData.dateOfInventory);
-            if (!validation.isValid) {
-                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                    this.vari[0]['INVALID_DATE_YEAR'] : 
-                    validation.errorMessage;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-        }
-        
-        if (this.domain.queryData.dateOfInventoryTo) {
-            const validation = validateDateYear(this.domain.queryData.dateOfInventoryTo);
-            if (!validation.isValid) {
-                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                    this.vari[0]['INVALID_DATE_YEAR'] : 
-                    validation.errorMessage;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-        }
-        
         if (this.domain.queryData.supplier) {
             this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }

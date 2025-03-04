@@ -53,7 +53,14 @@
                         </div>
                         <div class="col-md-2 col-sm-6">
                             <label >{{lang.DATE_CREATED}}</label>
-                            <input id="ncDateCreat" type="datetime" class="form-control input-sm" [(ngModel)]="newNc.ncDateCreat" [disabled]="typeCode?.lockDateCreFld == 'T'" (ngModelChange)="setChanged()"/>
+                            <tip-date-field
+                                type="datetime"
+                                inputId="ncDateCreat"
+                                className="form-control input-sm"
+                                [(value)]="newNc.ncDateCreat"
+                                (onValueChanged)="setChanged()"
+                                [readOnly]="typeCode?.lockDateCreFld == 'T'">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-2 col-sm-6">
                             <label >{{lang.ASSIGNED_TO}}</label>
@@ -70,7 +77,13 @@
                         </div>
                         <div class="col-md-2 col-sm-6">
                             <label >{{lang.DATE_DUE}}</label>
-                            <input id="dueDate" type="date" class="form-control input-sm " [(ngModel)]="newNc.dueDate" [ngClass]="{'required-field': redBorder['dueDate']}" (ngModelChange)="setChanged()"/>
+                            <tip-date-field
+                                inputId="dueDate"
+                                className="form-control input-sm "
+                                [(value)]="newNc.dueDate"
+                                (onValueChanged)="setChanged()"
+                                [ngClass]="{'required-field': redBorder['dueDate']}">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-1 col-sm-3">
                             <label >{{lang.AUTHOR}}</label>

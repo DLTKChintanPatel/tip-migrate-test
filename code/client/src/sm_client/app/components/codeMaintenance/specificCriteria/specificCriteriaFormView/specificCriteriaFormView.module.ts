@@ -14,6 +14,7 @@ import { AssetNumberFindFormModule } from '../../../common/findFormAngular/asset
 import { AssetFamilyFindFormModule } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module';
 import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -30,6 +31,7 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
     AssetFamilyFindFormModule,
     PartNumberFindFormModule,
     TipInfoDrilldownModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         specificCriteriaFormViewState

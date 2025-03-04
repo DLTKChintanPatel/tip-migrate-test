@@ -92,13 +92,21 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED_FROM }}</label>
-                    <input id='riSpecificCriteriaQuery10' type="date" max="9999-12-31" [(ngModel)]="domain.queryData.dateRevisedFrom" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
-                    (focus)="helpModalListener(vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:10')" />
+                    <tip-date-field
+                        inputId="riSpecificCriteriaQuery10"
+                        className="form-control"
+                        [(value)]="domain.queryData.dateRevisedFrom"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:10')">
+                    </tip-date-field>
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED_TO }}</label>
-                    <input id='riSpecificCriteriaQuery11' type="date" max="9999-12-31" [(ngModel)]="domain.queryData.dateRevisedTo" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
-                    (focus)="helpModalListener(vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:11')" />
+                    <tip-date-field
+                        inputId="riSpecificCriteriaQuery11"
+                        className="form-control"
+                        [(value)]="domain.queryData.dateRevisedTo"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:11')">
+                    </tip-date-field>
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].REVISED_BY }}</label>
