@@ -335,7 +335,6 @@ export class ApqRiskStatusGanttChartComponent {
 
     showGanttChartModal() {
         this.chartVisible = true;
-        this.ganttChartConfig = this.getGanttConfig();
         showModal("#apqStatusGanttChartModal");
     }
 
