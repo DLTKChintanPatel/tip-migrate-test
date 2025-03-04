@@ -31,6 +31,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+
         -- Remove multiple record having same G_SAMPLE_PLANS_PK keeping the latest revised one from G_SAMPLE_PLANS_EXT table
         BEGIN
         EXECUTE IMMEDIATE 
@@ -48,6 +49,7 @@ BEGIN
             WHEN table_not_exists THEN NULL;
         END;
 	  
+
         -- Create a unique index on G_SAMPLE_PLANS_EXT table to prevent multiple entries for same G_SAMPLE_PLANS_PK
         BEGIN
         EXECUTE IMMEDIATE 
@@ -55,6 +57,7 @@ BEGIN
         EXCEPTION
             WHEN object_exists THEN NULL;
         END;
+        
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
