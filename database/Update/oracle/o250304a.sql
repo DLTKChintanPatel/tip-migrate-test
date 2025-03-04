@@ -25,7 +25,7 @@ BEGIN
       dbms_output.put_line(concat('skipped ', filename));
       RETURN;
     End;
-  Else
+  else
     Begin
 	  dbms_output.put_line(concat('execute ', filename));
 	  -- ----------------------------------------------------------------------
