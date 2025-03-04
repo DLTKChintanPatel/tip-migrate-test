@@ -26,6 +26,7 @@ ELSE
 		-- ----------------------------------------------------------------------
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
+
         -- Remove multiple record having same G_SAMPLE_PLANS_PK keeping the latest revised one from G_SAMPLE_PLANS_EXT table
         SET @ex = dbo.tableExists('G_SAMPLE_PLANS_EXT');
         IF @ex > 0
@@ -47,14 +48,16 @@ ELSE
                 FROM RankedRecords rr
                 WHERE rr.G_SAMPLE_PLANS_PK = G_SAMPLE_PLANS_EXT.G_SAMPLE_PLANS_PK
             );
-		END
+		END;
 		
+
         -- Create a unique index on G_SAMPLE_PLANS_EXT table to prevent multiple entries for same G_SAMPLE_PLANS_PK
         SET @ex = dbo.indexExists('G_SAMPLE_PLANS_EXT', 'G_SAMPLE_PLANS_EXT_PK');
         IF @ex < 1
         BEGIN
             CREATE UNIQUE INDEX G_SAMPLE_PLANS_EXT_PK ON G_SAMPLE_PLANS_EXT (G_SAMPLE_PLANS_PK);
         END;
+
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
