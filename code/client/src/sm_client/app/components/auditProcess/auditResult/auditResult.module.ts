@@ -18,6 +18,7 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { DxNumberBoxModule } from "devextreme-angular";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -25,6 +26,7 @@ import { DxNumberBoxModule } from "devextreme-angular";
         FormsModule,
 		TipTrimSpaceModule,
         GridModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [auditResultState]
         }),

@@ -73,8 +73,14 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED }}</label>
-                <input id='amSpecificCriteriaFormView6' type="date" [ngModel]="domain.record.critDate" class="form-control" tabindex="32001" readonly
-                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:8')" />                
+                <tip-date-field
+                    inputId="amSpecificCriteriaFormView6"
+                    className="form-control"
+                    [ngModel]="domain.record.critDate" 
+                    tabindex="32001" 
+                    (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:8')" 
+                    readOnly="true">
+                </tip-date-field>                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].REVISED_BY }}</label>

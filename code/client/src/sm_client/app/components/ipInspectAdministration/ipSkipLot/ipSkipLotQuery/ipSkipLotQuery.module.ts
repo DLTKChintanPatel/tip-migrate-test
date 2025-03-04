@@ -9,6 +9,7 @@ import { PartGroupFindFormModule } from "../../../common/findFormAngular/partGro
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { IpSkipLotQuery } from "./ipSkipLotQuery.component";
 import { ipSkipLotQueryState } from "./ipSkipLotQuery.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -19,6 +20,7 @@ import { ipSkipLotQueryState } from "./ipSkipLotQuery.state";
         PartNumberFindFormModule,
         OperationFindFormModule,
         PartGroupFindFormModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 ipSkipLotQueryState

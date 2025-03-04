@@ -88,7 +88,11 @@
                 <label for="Receiver">{{lang.DATE_DUE}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm9' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateDue" />
+                <tip-date-field
+                    inputId="receiverFindForm9"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.dateDue">
+                </tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -112,7 +116,11 @@
                 <label for="Receiver">{{lang.DATE_COMPLETED}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm11' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateCompleted" />
+                <tip-date-field
+                    inputId="receiverFindForm11"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.dateCompleted">
+                </tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -120,7 +128,11 @@
                 <label for="Receiver">{{lang.DATE_MODIFIED}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm12' type="date" class="form-control input-sm " [(ngModel)]="findFormData.dateModified" />
+                <tip-date-field
+                    inputId="receiverFindForm12"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.dateModified">
+                </tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">

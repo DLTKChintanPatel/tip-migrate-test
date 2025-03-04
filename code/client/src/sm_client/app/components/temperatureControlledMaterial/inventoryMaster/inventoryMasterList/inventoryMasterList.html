@@ -69,9 +69,13 @@
                             </div>
                             <div class = "col-md-6">
                                 <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                                <input id="newShelfLife" type="date" max="9999-12-31" class="form-control" [disabled]="!allowShelfLifeExpEdit || statusUpdateOnly"
-                                            [(ngModel)]="newShelfLifeExpirationDate"
-                                            style="width:80%">
+                                <tip-date-field
+                                    inputId="newShelfLife"
+                                    className="form-control"
+                                    [(value)]="newShelfLifeExpirationDate"
+                                    [readOnly]="!allowShelfLifeExpEdit || statusUpdateOnly" 
+                                    width="80%">
+                                </tip-date-field>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -91,11 +95,9 @@
                                 <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                                 <tip-date-field
                                     [(value)]="newShelfLifeWipExpirationDate"
-                                    min="1900-01-01"
-                                    max="9999-12-31"
                                     type="datetime"
-                                    showMessageInModal="true"
-                                    [cssClassMap]="{'form-control': true}">
+                                    [cssClassMap]="{'form-control': true}"
+                                    width="80%">
                                 </tip-date-field>
                             </div>
                         </div>
@@ -140,9 +142,13 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-md-offset-6">
                                 <label class="formText">{{vari[0].NEW_STORAGE_LIFE_EXPIRATION_DATE}}</label>
-                                <input id="newStorageLife" type="date" max="9999-12-31" class="form-control" [disabled]="!allowShelfLifeExpEdit || statusUpdateOnly"
-                                            [(ngModel)]="newStorageLifeExpirationDate"
-                                        style="width:80%">
+                                <tip-date-field
+                                    inputId="newStorageLife"
+                                    className="form-control"
+                                    [(value)]="newStorageLifeExpirationDate"
+                                    [readOnly]="!allowShelfLifeExpEdit || statusUpdateOnly" 
+                                    width="80%">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>

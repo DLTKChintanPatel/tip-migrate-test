@@ -11,7 +11,7 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { dateToFrmtDate, validateDateYear } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -196,45 +196,6 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        // Validate date fields using shared validation function
-        if (this.record.escCalibDate) {
-            const validation = validateDateYear(this.record.escCalibDate);
-            if (!validation.isValid) {
-                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                    this.vari[0]['INVALID_DATE_YEAR'] : 
-                    validation.errorMessage;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-        }
-        
-        if (this.record.escTransDate) {
-            const validation = validateDateYear(this.record.escTransDate);
-            if (!validation.isValid) {
-                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                    this.vari[0]['INVALID_DATE_YEAR'] : 
-                    validation.errorMessage;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-        }
-        
-        // Validate all maintenance date fields
-        if (this.gtPreventiveMaintenanceGridData) {
-            for (let item of this.gtPreventiveMaintenanceGridData) {
-                if (item.escPmDate) {
-                    const validation = validateDateYear(item.escPmDate);
-                    if (!validation.isValid) {
-                        let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                            this.vari[0]['INVALID_DATE_YEAR'] : 
-                            validation.errorMessage;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return;
-                    }
-                }
-            }
-        }
-        
         this.prepareDateFieldsForServer();
         let params: SaveGtEscalationDataRequestDTO = {
             "gtype":                 this.userData.gtData.gtype,

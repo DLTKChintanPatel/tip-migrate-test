@@ -38,8 +38,14 @@
                         <label class="pull-right">{{vari[0].DATE_PRIORITY_ENDS}}</label>
                     </div>
                     <div class="col-md-2 col-sm-4">
-                        <input id='riPriorityByPartNumberFormView2' type="date" class="form-control" [(ngModel)]="record.clearDateText" [disabled]="readOnly" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
-                        (focus)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:2')" />
+                        <tip-date-field
+                            inputId="riPriorityByPartNumberFormView2"
+                            className="form-control"
+                            [(value)]="record.clearDateText"
+                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [readOnly]="readOnly" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', 'f0e4a8b7439262a450be3a70a9087bdd5ab7cf2ce00a7ffffb8079d4c1e5203c:2')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
