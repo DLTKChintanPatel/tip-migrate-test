@@ -12,7 +12,7 @@ import { SpecificInstructionDomain } from './specificInstruction.domain';
 import { SpecificInstructionService } from './specificInstruction.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { map } from 'rxjs/operators';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -677,7 +677,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     isDisabledFromMfgPlan() {
         return (this.isFromMfgPlan && (lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', null) != 'NEW'
             || lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.rStatus', null) != 'A'
-            || lodash.get(this, 'userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType', null) != 'E'));
+            || lodash.get(this, 'userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType', null) != 'E')
+			|| isObjectNullOrEmpty(this.domain.selectedStep));
     }
  }
 
