@@ -152,7 +152,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     setAccess() {
         this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap[this.domain.getMenuAccessKey()] && this.userData.menuAccessMap[this.domain.getMenuAccessKey()].accessType == 'E') {
-            if (this.userData.masterBusinessUnit && this.userData.masterBusinessUnit != this.userData.businessUnit) {
+            if (this.userData.masterBusinessUnit != this.userData.businessUnit) {
                 this.domain.setViewOnly(true);
             } else {
                 this.domain.setViewOnly(false);
