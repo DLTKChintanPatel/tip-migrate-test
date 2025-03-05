@@ -343,6 +343,10 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowCreate = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowCreate = e.row.data.allowCreate;
+                    if (self.selectedRelation.allowCreate == 'T') {
+                        e.row.data.allowEdit = 'T';
+                        self.selectedRelation.allowEdit = 'T';
+                    }
                     self.dataModified(true, false);
                 };
             }
@@ -351,6 +355,10 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowEdit = e.row.data.allowEdit;
+                    if (self.selectedRelation.allowCreate == 'T') {
+                        e.row.data.allowEdit = 'T';
+                        self.selectedRelation.allowEdit = 'T';
+                    }
                     self.dataModified(true, false);
                 };
             }
