@@ -3534,7 +3534,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     public RiNumCustDataCalcHist getLatestRiNumCustomDataCalcHist(Session session, long riNumResultFk) {
-        long maxRevision = getMaxRiNumCustomRevision(session, riNumResultFk);
+        Long maxRevision = getMaxRiNumCustomRevision(session, riNumResultFk);
 
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "riNumResultFk", riNumResultFk));
@@ -3550,7 +3550,8 @@ public class ReceivingDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("riNumResultFk", riNumResultFk);
-        long max = (Long)query.uniqueResult();
+        Long max = (Long)query.uniqueResult();
+        max = isNull(max) ? 0L : max;
         return max;
     }
 
