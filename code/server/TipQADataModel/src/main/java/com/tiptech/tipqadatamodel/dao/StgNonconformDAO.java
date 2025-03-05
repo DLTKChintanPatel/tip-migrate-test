@@ -60,7 +60,9 @@ public class StgNonconformDAO extends BaseDAO{
     public List<StgNcSerial> getStgSerialsForHeader(long headerId) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder();
-        sb.append("SELECT * FROM STG_NC_SERIAL INS \n");
+        sb.append("SELECT IND.DETAIL_ID, INS.SERIAL_NUMBER, INS.HEAT_CODE, INS.DATE_CODE, INS.DETAIL_SN_ID, INS.BUSINESS_UNIT, IND.R_STATUS, IND.TRANS_TYPE," +
+                "INS.TRACE_CODE,INS.LOT_CODE, INS.MOD_LINK_TRANSACT_SN, INS.HOST_LAST_IMPORT_DATE, INS.QUANTITY, INS.ERROR_MSG, INS.ERROR_CODE" +
+                " FROM STG_NC_SERIAL INS \n");
         sb.append("INNER JOIN STG_NC_DETAIL IND  \n");
         sb.append("ON IND.DETAIL_ID = INS.DETAIL_ID  \n");
         sb.append("AND IND.HEADER_ID = :headerId ");
