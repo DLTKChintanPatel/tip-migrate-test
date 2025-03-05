@@ -119,7 +119,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             'advlist', 'autolink', 'link', 'image', 'lists', 
             'searchreplace', 'fullscreen', 'media'
           ],
-        toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor | alignleft aligncenter alignright alignjustify | ' +
+        toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
             'bullist numlist outdent indent | link image media fullscreen',
         font_size_formats: "8px 9px 10px 11px 12px 14px 18px 24px 36px",
         image_title: true,
