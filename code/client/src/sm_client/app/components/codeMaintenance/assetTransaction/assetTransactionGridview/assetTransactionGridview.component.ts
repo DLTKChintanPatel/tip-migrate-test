@@ -21,6 +21,7 @@ import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { AssetTransactionService } from '../assetTransaction.service';
 import { AssetTransactionGridviewService } from './assetTransactionGridview.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'asset-transaction-grid-view',
@@ -107,7 +108,10 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
 
     updateGridRow() {
         let dataGrid = this.routingListGridComponent.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex,
+                this.domain.currentSelectedRecord);
+            });
     }
 
     getListGridConfigs(self) {
@@ -129,9 +133,14 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
                 let filter = e.component.getCombinedFilter();
                 $log.info('filter', e.component);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
+                if (keys.length == 0 && objectIsEmpty(self.domain.currentSelectedRecord)) {
                     e.component.selectRowsByIndexes([0]);
+                    self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    setTimeout(()=> {
+                       self.updateGridRow();
+                    }, 500)
                 }
 
                 self.domain.mapSource.filter(filter ? filter : null);
