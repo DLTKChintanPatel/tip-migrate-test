@@ -31,7 +31,6 @@ import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCal
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { isNumericString } from 'src/sm_client/app/utils/stringUtils';
 
 type selectType = {
     label?: string,
@@ -592,9 +591,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         gridConfig.columns = this.defaultCalibrationDetailService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.paging = {
             "enabled": false
         };
@@ -602,12 +598,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             "mode": "virtual"
         };
         gridConfig.height = 300;
-        
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            superOnContentReady( e );
-        };
-
         gridConfig.stateStoring = this.defaultCalibrationGridHelper.initGridStateStoring()
         gridConfig.toolbar = this.defaultCalibrationGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -645,7 +635,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
