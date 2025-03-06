@@ -4345,7 +4345,7 @@ public class CorrectiveActionService extends BaseDAO {
                 if (!calineD.getCaLetter().equals(currentLetter)) {
                     currentLetter = calineD.getCaLetter();
                     CaSuprecPopHeaderData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderData(caRecord.getCasn(), caRecord.getBusinessUnit(), calineD.getCaLetter());
-                    if (CaSuprecPopHeaderData == null || CaSuprecPopHeaderData.getDateCompleted() == null) { 
+                    if (CaSuprecPopHeaderData == null) {
                         isValid = false;
                         response.setMessage("POPUP_MUST_BE_COMPLETED");
                     }
