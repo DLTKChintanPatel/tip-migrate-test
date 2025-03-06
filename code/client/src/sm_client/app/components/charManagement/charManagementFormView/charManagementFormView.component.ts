@@ -41,6 +41,7 @@ import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCo
 import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
 import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
 import * as pdfjsLib from 'pdfjs-dist';
+import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 
 
 @Component({
@@ -1705,7 +1706,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.dataModified();
     }
 
-    operationFindGridClickOK(selectedRow) {
+    operationFindGridClickOK(selectedRow: OperationFindFormEvent) {
         this.charManagementRecord.operationCode = selectedRow[0].operationCode;
         this.dataModified();
     }
