@@ -256,6 +256,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                     this.dmTreeGridList = data.documentFamilyTreeView;
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
+                    this.showChartView = 'T';
                     showModal('#viewDocumentFamily');
                 }
             });
