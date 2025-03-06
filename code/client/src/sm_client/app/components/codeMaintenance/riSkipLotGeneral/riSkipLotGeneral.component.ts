@@ -66,9 +66,10 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
             "riSkipLotTmplRecord": {
                 ...this.domain.currentSelectedRecord
             },
-            "isNew": false,
-			"isReactivating": isReactivating
+            "isNew": false
         };
+
+		params.riSkipLotTmplRecord.rstatus = isReactivating == true ? "A" : "I";
 
         this.riSkipLotGeneralService.updateSaveRiSkipLotTmpl(params).subscribe(data => {
             if (data.message) {
