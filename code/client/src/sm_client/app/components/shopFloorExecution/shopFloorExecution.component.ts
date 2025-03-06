@@ -2199,9 +2199,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
         this.domain.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
+        let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
+        let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(this.domain.selectedGroupManagementWoTabListingRow);
+        
         for(let i=0; i<this.customDataCaptureView.length; i++)
         {
-            if (this.sfeViewOnly || ((this.recordIsViewOnly || this.priorStepIncomplete()) && !this.isStepAlreadyReversedFromComplete)) {
+            if (sfeViewOnly || ((this.recordIsViewOnly || this.priorStepIncomplete()) && !isStepAlreadyReversedFromComplete)) {
                 this.customDataCaptureView[i].isReadOnly = true;
             } else {
                 this.customDataCaptureView[i].isReadOnly = false;
