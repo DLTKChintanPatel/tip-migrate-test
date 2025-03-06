@@ -7638,10 +7638,7 @@ public class ReceivingInspectionService {
         }
         RiSkipLotTmpl record = riSkipLotTmplDAO.getRiSkipLotTmpl(session, req.getRiSkipLotTmplRecord().getBusinessUnit(), req.getRiSkipLotTmplRecord().getPartGroup());
 
-        if (req.isIsReactivating()) {
-            record.setRStatus("A");
-            req.setIsNew(false);
-        } else if (!req.isIsNew()) {
+        if (!req.isIsNew()) {
             if(isNull(record)) {
                 response.setMessage("RI_SKIP_LOT_TEMPLATE_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
