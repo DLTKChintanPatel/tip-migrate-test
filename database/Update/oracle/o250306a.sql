@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: Enosis
-   date: 03/26/2025
+   date: 03/06/2025
    versions: 10.19
    issue: 2332926
    desc:  inserts business units from G_BUSINESS_UNIT into TCM_SETUP with default values, ensuring only missing business units are added.
