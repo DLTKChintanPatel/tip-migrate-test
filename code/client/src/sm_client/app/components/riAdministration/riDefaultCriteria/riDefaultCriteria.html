@@ -523,8 +523,13 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED }}</label>
-                <input id='riDefaultCriteria34' type="date" [(ngModel)]="critDate" [disabled]="domain.isViewOnly()" class="form-control" [ngClass]="{'required-field': drawRedBorder}" readonly
-                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:52')" />                
+                <tip-date-field
+                    inputId="riDefaultCriteria34"
+                    className="form-control"
+                    [(value)]="critDate"
+                    (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:52')" 
+                    readOnly="true">
+                </tip-date-field>                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY }}</label>

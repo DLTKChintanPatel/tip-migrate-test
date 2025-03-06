@@ -6,6 +6,7 @@ import { AcWorkDayFormView } from './acWorkDayFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { CommonModule } from '@angular/common';
+import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -13,6 +14,7 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         acWorkDayFormViewState

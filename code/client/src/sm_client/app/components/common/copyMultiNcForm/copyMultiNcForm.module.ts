@@ -23,6 +23,7 @@ import { ManufacturerFindFormModule } from "../findFormAngular/manufacturerFindF
 import { PartCriticalityFindFormModule } from "../findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
 import { PoNumberFindFormModule } from "../findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { BinLocationFindFormModule } from "../findFormAngular/binLocationFindForm/binLocationFindForm.module";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 @NgModule({
     imports: [
         CommonModule,
@@ -49,7 +50,8 @@ import { BinLocationFindFormModule } from "../findFormAngular/binLocationFindFor
         ManufacturerFindFormModule,
         PartCriticalityFindFormModule,
         PoNumberFindFormModule,
-        BinLocationFindFormModule
+        BinLocationFindFormModule,
+        TipDateFieldModule
     ],
     declarations: [
         CopyMultiNcFormComponent

@@ -339,8 +339,12 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].DATE_COMPLETED}}</label>
-                                    <input id='caPopUp20' type="date" class="form-control" readonly
-                                        (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:15')">
+                                    <tip-date-field
+                                        inputId="caPopUp20"
+                                        className="form-control"
+                                        (onFocusIn)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:15')" 
+                                        readOnly="true">
+                                    </tip-date-field>
                                 </div>
                             </div>
                         </fieldset>

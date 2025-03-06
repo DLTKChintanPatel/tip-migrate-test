@@ -816,7 +816,12 @@
                                 <label >{{ vari[0].DATE_CONFIGURATION_EFFECTIVE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input id='tcDetail22' type="date" [disabled]="snPwadmin.allowEditConfigEffDate != 'T'" class="form-control" [(ngModel)]="newTcRecord.configEffDate">
+                                <tip-date-field
+                                    inputId="tcDetail22"
+                                    className="form-control"
+                                    [(value)]="newTcRecord.configEffDate"
+                                    [readOnly]="snPwadmin.allowEditConfigEffDate != 'T'">
+                                </tip-date-field>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -1086,10 +1091,19 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <input id='tcDetail39' type="date" class="form-control input-sm" [(ngModel)]="shelfLifeUpdateModalData.manufactureDate" (change)="calculateShelfLifeExpirationDate()"/>
+                        <tip-date-field
+                            inputId="tcDetail39"
+                            className="form-control input-sm"
+                            [(value)]="shelfLifeUpdateModalData.manufactureDate"
+                            (onValueChanged)="calculateShelfLifeExpirationDate()">
+                        </tip-date-field>
                     </div>
                     <div class="col-md-6">
-                        <input id='tcDetail40' type="date" class="form-control input-sm required-field" [(ngModel)]="shelfLifeUpdateModalData.shelfLifeExpirationDate"/>
+                        <tip-date-field
+                            inputId="tcDetail40"
+                            className="form-control input-sm required-field"
+                            [(value)]="shelfLifeUpdateModalData.shelfLifeExpirationDate">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">

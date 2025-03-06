@@ -7,6 +7,7 @@ import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/fi
 import { RepairOrderFindFormComponent } from "./repairOrderFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule
     ],
     declarations: [
         RepairOrderFindFormComponent

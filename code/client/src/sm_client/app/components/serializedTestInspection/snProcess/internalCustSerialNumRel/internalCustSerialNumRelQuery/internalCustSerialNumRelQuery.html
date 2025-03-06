@@ -85,7 +85,12 @@
                     <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_FROM}}" >{{vari[0].DATE_OF_OPERATION_FROM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
-                    <input id='internalCustSerialNumRelQuery9' type="date" max="9999-12-31" class="form-control"  [(ngModel)]="domain.queryObject.dateOfOperationFrom" (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', '0a46760c16e46ee54e15f2465dc126103bb81c0b0d720bedc9912721d625bf6c:8')">
+                    <tip-date-field
+                        inputId="internalCustSerialNumRelQuery9"
+                        className="form-control"
+                        [(value)]="domain.queryObject.dateOfOperationFrom"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', '0a46760c16e46ee54e15f2465dc126103bb81c0b0d720bedc9912721d625bf6c:8')">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -93,7 +98,12 @@
                     <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_TO}}" >{{vari[0].DATE_OF_OPERATION_TO}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input id='internalCustSerialNumRelQuery10' type="date" max="9999-12-31" class="form-control"  [(ngModel)]="domain.queryObject.dateOfOperationTo" (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', '0a46760c16e46ee54e15f2465dc126103bb81c0b0d720bedc9912721d625bf6c:9')">
+                    <tip-date-field
+                        inputId="internalCustSerialNumRelQuery10"
+                        className="form-control"
+                        [(value)]="domain.queryObject.dateOfOperationTo"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', '0a46760c16e46ee54e15f2465dc126103bb81c0b0d720bedc9912721d625bf6c:9')">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">

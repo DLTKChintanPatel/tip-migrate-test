@@ -49,7 +49,11 @@
             </div>
             <div class="col-sm-5">
                 <label>{{lang.DATE_OF_INVENTORY}}</label>
-                <input id='inventoryItemNumberFindForm6' type="date" class="form-control" [(ngModel)]="findFormData.dateOfInventory" />
+                <tip-date-field
+                    inputId="inventoryItemNumberFindForm6"
+                    className="form-control"
+                    [(value)]="findFormData.dateOfInventory">
+                </tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">

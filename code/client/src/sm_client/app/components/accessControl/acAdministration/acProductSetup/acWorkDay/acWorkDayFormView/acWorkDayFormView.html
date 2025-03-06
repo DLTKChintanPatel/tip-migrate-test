@@ -4,7 +4,12 @@
         <div id="" class="white-bk" style="margin: 20px">
             <div class="row">
                 <label for="start">{{vari[0].DATE_CALENDAR}}</label>
-                <input type="date" readOnly id="start" [(ngModel)]="record.calendarDate" max="9999-01-01" (focus)="helpModalListener(vari[0].DATE_CALENDAR, 'Date_Calendar', 'f9092b11f22c0c3e4d1896273e83a792fef6dcea70ae81cded24c91ee7409c7b:0')">
+                <tip-date-field
+                    inputId="start"
+                    [(value)]="record.calendarDate"
+                    readOnly="true"
+                    (onFocusIn)="helpModalListener(vari[0].DATE_CALENDAR, 'Date_Calendar', 'f9092b11f22c0c3e4d1896273e83a792fef6dcea70ae81cded24c91ee7409c7b:0')">
+                </tip-date-field>
                 <span>&nbsp;&nbsp;{{textDate}}</span>
             </div>
             <div class="row">

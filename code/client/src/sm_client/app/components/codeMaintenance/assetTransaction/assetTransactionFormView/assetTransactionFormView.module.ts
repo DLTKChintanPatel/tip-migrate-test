@@ -13,6 +13,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { AssetTransactionFormViewComponent } from "./assetTransactionFormView.component";
 import { assetTransactionFromViewState } from "./assetTransactionFormView.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -25,6 +26,7 @@ import { assetTransactionFromViewState } from "./assetTransactionFormView.state"
       TipInfoDrilldownModule,
       CustomerFindFormModule,
       DxHtmlEditorModule,
+      TipDateFieldModule,
       UIRouterModule.forChild({
         states: [
             assetTransactionFromViewState

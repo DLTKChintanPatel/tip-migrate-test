@@ -11,6 +11,7 @@ import { GenericCodeMaintenanceQueryModule } from "../../../codeMaintenance/gene
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { CustomerFindFormModule } from "../../../common/findFormAngular/customer
     GenericCodeMaintenanceQueryButtonRowModule,
     CustomerFindFormModule,
     PartNumberFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         repairOrderQueryState
