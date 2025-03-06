@@ -35,13 +35,21 @@
                             <label for="sdate" [attr.title]="vari[0].DATE_FROM">{{vari[0].DATE_FROM}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="date" id="sdate" class="form-control input-sm" [(ngModel)]="newStart" max="9999-01-01"/>
+                            <tip-date-field
+                                inputId="sdate"
+                                className="form-control input-sm"
+                                [(value)]="newStart">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-4">
                             <label for="edate" [attr.title]="vari[0].DATE_TO">{{vari[0].DATE_TO}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="date" id="edate" class="form-control input-sm" [(ngModel)]="newEnd" max="9999-01-01"/>
+                            <tip-date-field
+                                inputId="edate"
+                                className="form-control input-sm"
+                                [(value)]="newEnd">
+                            </tip-date-field>
                         </div>
                     </div>
                     <fieldset class="scheduler-border"> 

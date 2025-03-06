@@ -50,8 +50,12 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DATE_REVISED_FROM">{{vari[0].DATE_REVISED_FROM}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input id='riCommonCriteriaQuery4' type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateFrom" name="none"
-                    (focus)="helpModalListener(vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:3')" >
+                    <tip-date-field
+                        inputId="riCommonCriteriaQuery4"
+                        className="form-control"
+                        [(value)]="domain.queryObject.revisedDateFrom"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:3')">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -59,8 +63,12 @@
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].DATE_REVISED_TO">{{vari[0].DATE_REVISED_TO}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input id='riCommonCriteriaQuery5' type="date" max="9999-12-31" class="form-control" [(ngModel)]="domain.queryObject.revisedDateTo" name="none"
-                    (focus)="helpModalListener(vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:4')" >
+                    <tip-date-field
+                        inputId="riCommonCriteriaQuery5"
+                        className="form-control"
+                        [(value)]="domain.queryObject.revisedDateTo"
+                       (onFocusIn)="helpModalListener(vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:4')">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">

@@ -7,12 +7,14 @@ import {CustomerMasterGeneral} from "./customerMasterGeneral.component";
 import {CustomerFindFormModule} from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {CommonModule} from "@angular/common";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         FormsModule,
 		TipTrimSpaceModule,
         CommonModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 CustomerMasterGeneralState

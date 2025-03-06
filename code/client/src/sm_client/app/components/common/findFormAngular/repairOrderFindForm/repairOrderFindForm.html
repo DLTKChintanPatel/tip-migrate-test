@@ -84,7 +84,11 @@
                 <label>{{lang.DATE_CREATED}}</label>
             </div>
             <div class="col-sm-4">
-                <input id='repairOrderFindForm8' type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm " [(ngModel)]="findFormData.dateCreated" />
+                <tip-date-field
+                    inputId="repairOrderFindForm8"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.dateCreated">
+                </tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -92,7 +96,11 @@
                 <label>{{lang.DATE_CLOSED}}</label>
             </div>
             <div class="col-sm-4">
-                <input id='repairOrderFindForm9' type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm " [(ngModel)]="findFormData.dateClosed" />
+                <tip-date-field
+                    inputId="repairOrderFindForm9"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.dateClosed">
+                </tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -100,7 +108,11 @@
                 <label>{{lang.RESOLVE_BY_DATE}}</label>
             </div>
             <div class="col-sm-4">
-                <input id='repairOrderFindForm10' type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm " [(ngModel)]="findFormData.resolveByDate" />
+                <tip-date-field
+                    inputId="repairOrderFindForm10"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.resolveByDate">
+                </tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -108,7 +120,11 @@
                 <label>{{lang.PROMISE_DATE}}</label>
             </div>
             <div class="col-sm-4">
-                <input id='repairOrderFindForm11' type="date" min="1900-01-01" max="9999-12-31" class="form-control input-sm " [(ngModel)]="findFormData.promiseDate" />
+                <tip-date-field
+                    inputId="repairOrderFindForm11"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.promiseDate">
+                </tip-date-field>
             </div>
         </div>
         <div class="row margin-btn-rows">

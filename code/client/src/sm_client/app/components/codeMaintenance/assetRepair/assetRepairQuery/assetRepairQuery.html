@@ -32,7 +32,12 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REPAIR_STARTED}}</label>
-                    <input id='assetRepairQuery2' type="date" class="form-control" [(ngModel)]="domain.queryData.repairStartDate" name="dateRepairStarted" max="9999-12-31" (focus)="helpModalListener(vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:3')" >
+                    <tip-date-field
+                        inputId="assetRepairQuery2"
+                        className="form-control"
+                        [(value)]="domain.queryData.repairStartDate"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:3')">
+                    </tip-date-field>
                 </div>
             </div>
         </div>
@@ -49,8 +54,12 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REPAIR_COMPLETED}}</label>
-                    <input id='assetRepairQuery3' type="date" class="form-control" [(ngModel)]="domain.queryData.repairEndDate" name="dateRepairCompleted" max="9999-12-31"
-                    (focus)="helpModalListener(vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:5')" >
+                    <tip-date-field
+                        inputId="assetRepairQuery3"
+                        className="form-control"
+                        [(value)]="domain.queryData.repairEndDate"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:5')">
+                    </tip-date-field>
                 </div>
             </div>
         </div>

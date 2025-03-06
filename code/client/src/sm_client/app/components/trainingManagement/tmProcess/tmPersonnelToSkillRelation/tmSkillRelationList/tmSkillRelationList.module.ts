@@ -10,6 +10,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -21,6 +22,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         TipAttributeDirectivesModule,
         GridModule,
         DxTextBoxModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [tmSkillRelationListState]
         }),

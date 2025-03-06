@@ -10,6 +10,7 @@ import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { DmNumberFindFormModule } from "../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
 import { DmTypeFindFormModule } from "../../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -21,6 +22,7 @@ import { DmTypeFindFormModule } from "../../../common/findFormAngular/dmTypeFind
     DmNumberFindFormModule,
     DmTypeFindFormModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         dmEscalationQueryState

@@ -16,6 +16,7 @@ import { WorkCenterFindFormModule } from "../../../common/findFormAngular/workCe
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { MdRoutingQueryComponent } from "./mdRoutingQuery.component";
 import { mdRoutingQueryState } from "./mdRoutingQuery.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -32,6 +33,7 @@ import { mdRoutingQueryState } from "./mdRoutingQuery.state";
       ProcessFindFormModule,
       AssetNumberFindFormModule,
       SkillLevelFindFormModule,
+      TipDateFieldModule,
       UIRouterModule.forChild({
         states: [
             mdRoutingQueryState

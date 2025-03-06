@@ -569,10 +569,6 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         });
     }
 
-    keypressOnReceiptDate(e) {
-        e.preventDefault();
-    }
-
     radioGroupValueChanged(e: ValueChangedEvent, options: any) {
         options.setValue(e.value);
     }
