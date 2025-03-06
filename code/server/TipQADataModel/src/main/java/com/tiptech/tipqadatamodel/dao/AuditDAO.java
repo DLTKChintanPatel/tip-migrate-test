@@ -456,7 +456,7 @@ public class AuditDAO extends BaseDAO{
         }
 
         if(!isNull(editAllowedAudit) && !editAllowedAudit.isEmpty()) {
-            conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypeCode));
+            conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", editAllowedAudit));
 
         }
 

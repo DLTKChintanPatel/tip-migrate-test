@@ -498,7 +498,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.currentSelectedDateDetail], false);
+        dataGrid.selectRowsByIndexes([this.currentDateDetailIndex]);
     }
 
     canCreateDateDetail() {
@@ -571,6 +571,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                                 if (this.currentDateDetailIndex > 0) {
                                     this.currentDateDetailIndex--;
                                 }
+                                this.currentDateDetailGridResults = lodash.cloneDeep(this.riMaintenanceDateDetailListData);
                                 this.commentsSaved = false;
                                 this.createMapSource();
                                 if (this.currentDateDetailGridResults[this.currentDateDetailIndex]) {
@@ -623,6 +624,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                                 data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised).toString();
                             }
                             this.riMaintenanceDateDetailListData[rowIndex] = data.srReceiverRecord;
+                            this.currentDateDetailGridResults[rowIndex] = lodash.cloneDeep(this.riMaintenanceDateDetailListData[rowIndex]);
                             this.getUsedLotQty();
                             setTimeout(() => {
                                 this.createMapSource();
