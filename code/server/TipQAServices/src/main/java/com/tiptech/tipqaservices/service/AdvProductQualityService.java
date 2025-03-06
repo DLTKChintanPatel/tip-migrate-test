@@ -1632,7 +1632,7 @@ public class AdvProductQualityService extends BaseDAO {
                             ? "" : "Pending");
                 }
             } else {
-                taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "Pending");
+                taskPlanFromReq.setScheduleStatus(DateUtils.differenceInDays(currentDate, endDate) < 0L ? "Late" : "Pending");
             }
         }
         populateStatusForHeaderTaskPlan(taskPlanFromReq, headerTaskPlanStatus);
