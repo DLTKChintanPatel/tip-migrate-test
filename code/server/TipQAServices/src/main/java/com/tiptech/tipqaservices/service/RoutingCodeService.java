@@ -170,9 +170,9 @@ public class RoutingCodeService {
    public void sortOperationStepsBasedOnStepOrderAndStepOrderSub(List<GRouteOperationSteps> operationSteps) {
        Collections.sort(operationSteps, (step1, step2) -> {
            int comparison;
-           comparison = Math.toIntExact(step1.getStepOrder() - step2.getStepOrder());
+           comparison = Long.compare(step1.getStepOrder(), step2.getStepOrder());
            if (comparison == 0) {
-               comparison = Math.toIntExact(step1.getStepOrderSub() - step2.getStepOrderSub());
+               comparison = Long.compare(step1.getStepOrderSub(), step2.getStepOrderSub());
            }
            return comparison;
        });
