@@ -1705,11 +1705,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.dataModified();
     }
 
-    selectOperationFind(selectedRow) {
-        if (selectedRow && selectedRow[0]) {
-            this.charManagementRecord.operationCode = selectedRow[0].operationCode;
-            this.dataModified();
-        }
+    operationFindGridClickOK(selectedRow) {
+        this.charManagementRecord.operationCode = selectedRow[0].operationCode;
+        this.dataModified();
     }
 
 
