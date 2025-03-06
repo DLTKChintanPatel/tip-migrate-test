@@ -292,7 +292,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     labelHeader: string;
     isNcWorkFlowResolved: boolean;
     isFromPartialBatchComplete: boolean;
-    sfeViewOnly: boolean;
 
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
@@ -2031,7 +2030,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     assignCustomElements(data: SfeCustomElementsInfo, groupManagementInfo?: OperationStepBatchDTO): void {
         let message = data.message;
-        this.isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(groupManagementInfo);
         if (message) {
             this.showWarningMessageOk(message);
         } else {
@@ -2081,7 +2079,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     || this.customDataCaptureView[i].isRequired == true)) ? true : false;
                     this.customDataCaptureView[i].isPrintIconVisible = this.customDataCaptureView[i].canPrint;
                     this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                    this.sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
                     this.customDataCaptureView[i].isVisible = true;
                     this.customDataCaptureView[i].canDelete = false;
                     if (orderQty == 1) {
