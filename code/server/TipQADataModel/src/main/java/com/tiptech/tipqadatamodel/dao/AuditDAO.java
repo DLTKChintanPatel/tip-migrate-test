@@ -3144,6 +3144,7 @@ public class AuditDAO extends BaseDAO{
         sql.append(" from AM_RECORD am \n");
         sql.append(" LEFT JOIN CORRECT ca on am.amsn = ca.MOD_LINK_SN and am.BUSINESS_UNIT = ca.BUSINESS_UNIT \n");
         sql.append(" LEFT JOIN AM_AUDIT_TO_PROC ON (am.AMSN = AM_AUDIT_TO_PROC.AMSN AND am.BUSINESS_UNIT = AM_AUDIT_TO_PROC.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN AM_AUDIT_TO_PN ON (am.AMSN = AM_AUDIT_TO_PN.AMSN AND am.BUSINESS_UNIT = AM_AUDIT_TO_PN.BUSINESS_UNIT) \n");
         sql.append(" Where am.BUSINESS_UNIT in :businessUnitList \n");
         sql.append(" and ca.MOD_LINK_FROM = 'AM' \n");
         sql.append(" and am.AUDIT_TYPE in :auditType \n");
@@ -3252,10 +3253,10 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
            if(req.getPartNumber().contains("_") || req.getPartNumber().contains("%"))
            {
-               sql.append("and ca.CA_PN LIKE :partNumber\n");
+               sql.append("and AM_AUDIT_TO_PN.PART_NUMBER LIKE :partNumber\n");
            }
            else{
-               sql.append("and ca.CA_PN = :partNumber\n");
+               sql.append("and AM_AUDIT_TO_PN.PART_NUMBER = :partNumber\n");
            }
         }
 
@@ -3352,16 +3353,6 @@ public class AuditDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"modLinkSn", amsn));
         conditions.add(new QueryCondition(ConditionType.EQ,"modLinkFrom", "AM"));
-        if(!StringHelper.isNullorEmpty(pn)){
-           if(pn.contains("_") || pn.contains("%"))
-           {
-               conditions.add(new QueryCondition(ConditionType.LIKE,"caPn", pn));
-           }
-           else{
-               conditions.add(new QueryCondition(ConditionType.EQ,"caPn", pn));
-           }
-        }
-
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
         List<Correct> result = queryList(Correct.class, conditions);
         return result;
