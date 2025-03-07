@@ -180,4 +180,9 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
         return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
+    disableSaveCancel(): boolean {
+        return this.domain.screenIsViewOnly || this.domain.recordIsViewOnly || this.domain.saveDataDisable
+            || (this.domain.newRecord == false && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+    }
+
 }
