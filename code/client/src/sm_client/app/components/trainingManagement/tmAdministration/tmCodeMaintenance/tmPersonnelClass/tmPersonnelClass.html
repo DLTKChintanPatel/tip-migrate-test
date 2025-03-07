@@ -20,14 +20,12 @@
                     (click)="triggerDelete()"
                 ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='tmPersonnelClassButton7' class="btn" title="Save"
-                    [disabled]="domain.screenIsViewOnly || domain.recordIsViewOnly || domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
+                    [disabled]="disableSaveCancel()" (click)="triggerSave()"
                     [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'"
-                    (click)="triggerSave()"
                 ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='tmPersonnelClassButton8' class="btn" title="Cancel"
-                    [disabled]="domain.screenIsViewOnly || domain.recordIsViewOnly || domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
+                    [disabled]="disableSaveCancel()" (click)="cancelData()"
                     [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'"
-                    (click)="cancelData()"
                 ><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 <button id='tmPersonnelClassButton9' class="btn btn-primary" title="Reactivate"
                     [disabled]="domain.screenIsViewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
