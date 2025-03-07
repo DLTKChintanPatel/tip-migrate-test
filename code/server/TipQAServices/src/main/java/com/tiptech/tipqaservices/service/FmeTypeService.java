@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GSecToFmeType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeCaTypeRelSaveUpdateRequestDTO;
@@ -93,6 +94,9 @@ public class FmeTypeService {
 
     @Autowired
     FmeProcessReportDAO fmeProcessReportDAO;
+
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
 
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
@@ -376,25 +380,13 @@ public class FmeTypeService {
         return response;
     }
 
-    public FmeTypeCaRelationResponseDTO getFmeTypeCaRelation(FmeTypeCaRelationRequestDTO request) throws Exception{
+    public FmeTypeCaRelationResponseDTO getFmeTypeCaRelation(FmeTypeCaRelationRequestDTO request) {
         FmeTypeCaRelationResponseDTO response = new FmeTypeCaRelationResponseDTO();
-
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         FmeTypeHist fmeType = fmeTypeDAO.getFmeTypeHist(request.getFmeType(), request.getFmeTypeRev(), businessUnitList);
-        if("T".equals(fmeType.getUseFmeTypeToCaTypeRel())) {
-            response.setCaRelation(fmeTypeDAO.getFmeTypeCaRelation(businessUnitList, request.getFmeType()));
-        } else {
-            response.setCaRelation(new ArrayList<>());
-        }
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
-        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
-            CaType caType1 = (CaType) o1;
-            CaType caType2 = (CaType) o2;
-            return (caType1.getType().compareTo(caType2.getType()));
-        });
-        response.setCaTypeList(caTypes);
+        List<CaRelationDTO>  caRelationList = fmeTypeDAO.getFmeTypeCaRelation(businessUnitList, request.getFmeType());
+        List<CaType> caTypeList = correctiveActionService.getAllowedCaTypesToLink(businessUnitList, caRelationList, fmeType.getUseFmeTypeToCaTypeRel());
+        response.setCaTypeList(caTypeList);
         return response;
     }
     

@@ -11,8 +11,8 @@ import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
-import com.tiptech.tipqadatamodel.dto.RskCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -434,10 +434,10 @@ public class RskTypeDAO extends BaseDAO {
         return rskProcessReport;
     }
 
-    public List<RskCaRelationDTO> getRskTypeCaRelation(List<String> businessUnitList, String rskType) throws Exception{
-        List<RskCaRelationDTO> response = new ArrayList<>();
+    public List<CaRelationDTO> getRskTypeCaRelation(List<String> businessUnitList, String rskType, String maxRiskImpact) {
+        List<CaRelationDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2048);
-        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT, rskca.RISK_IMPACT  \n" +
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT \n" +
                 " FROM  CA_TYPE_HIST ca \n" +
                 " INNER JOIN  \n" +
                 "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
@@ -451,19 +451,20 @@ public class RskTypeDAO extends BaseDAO {
                 " ON ca.TYPE = rskca.CA_TYPE \n" +
                 " AND rskca.RSK_TYPE = :rskType \n" +
                 " AND rskca.BUSINESS_UNIT in :businessUnitList \n" +
+                " AND rskca.RISK_IMPACT = :maxRiskImpact \n" +
                 " WHERE ca.BUSINESS_UNIT in :businessUnitList");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("rskType", rskType);
+        query.setParameter("maxRiskImpact", maxRiskImpact);
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> queryResponse = query.list();
-        for (Object item[] : queryResponse) {
-            RskCaRelationDTO temp = new RskCaRelationDTO();
+        for (Object[] item : queryResponse) {
+            CaRelationDTO temp = new CaRelationDTO();
             temp.setType((String) item[0]);
             temp.setTypeDesc((String) item[1]);
             temp.setBusinessUnit((String) item[2]);
-            temp.setRiskImpact((String) item[3]);
             response.add(temp);
         }
         return response;

@@ -15,7 +15,6 @@ import java.util.List;
  * @author enosis
  */
 public class CmTypeCaRelationResponseDTO extends BaseDTO{
-    private List<CaRelationDTO> caRelation;
     private List<CaType> caTypeList;
 
     public List<CaType> getCaTypeList() {
@@ -24,14 +23,6 @@ public class CmTypeCaRelationResponseDTO extends BaseDTO{
 
     public void setCaTypeList(List<CaType> caTypeList) {
         this.caTypeList = caTypeList;
-    }
-
-    public List<CaRelationDTO> getCaRelation() {
-        return caRelation;
-    }
-
-    public void setCaRelation(List<CaRelationDTO> caRelation) {
-        this.caRelation = caRelation;
     }
     
 }

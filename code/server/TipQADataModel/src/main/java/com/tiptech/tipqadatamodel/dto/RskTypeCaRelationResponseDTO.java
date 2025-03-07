@@ -15,7 +15,6 @@ import java.util.List;
  * @author rs
  */
 public class RskTypeCaRelationResponseDTO extends BaseDTO{
-    private List<RskCaRelationDTO> caRelation;
     private List<CaType> caTypeList;
 
     public List<CaType> getCaTypeList() {
@@ -24,14 +23,6 @@ public class RskTypeCaRelationResponseDTO extends BaseDTO{
 
     public void setCaTypeList(List<CaType> caTypeList) {
         this.caTypeList = caTypeList;
-    }
-
-    public List<RskCaRelationDTO> getCaRelation() {
-        return caRelation;
-    }
-
-    public void setCaRelation(List<RskCaRelationDTO> caRelation) {
-        this.caRelation = caRelation;
     }
     
 }

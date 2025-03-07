@@ -318,7 +318,7 @@ public class FmeTypeDAO extends BaseDAO {
         return response;
     }
 
-    public List<CaRelationDTO> getFmeTypeCaRelation(List<String> businessUnitList, String fmeType) throws Exception{
+    public List<CaRelationDTO> getFmeTypeCaRelation(List<String> businessUnitList, String fmeType) {
         List<CaRelationDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2048);
         sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
