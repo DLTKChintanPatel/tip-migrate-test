@@ -20,7 +20,6 @@ import { CaTypesResponseDTO } from 'src/sm_client/app/common/dataservice/dto/caT
 import { CaRelationDTO } from 'src/sm_client/app/common/dataservice/dto/caRelationDTO.model';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { RskCaRelationDTO } from 'src/sm_client/app/common/dataservice/dto/rskCaRelationDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { NcCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncCustomDataGetRequestDTO.model';
@@ -29,7 +28,7 @@ import { ChCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { UIRouter } from '@uirouter/core';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { CaData, ExtendedCaRecord } from '../../correctiveAction/correctiveAction.domain';
+import { ExtendedCaRecord } from '../../correctiveAction/correctiveAction.domain';
 import lodash from 'lodash';
 import { CaStdLinesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model';
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
@@ -75,8 +74,8 @@ export type LinkedCaCreationLineLetterType = (NcLineItem | ChEvaluationDTO) & {
 
 export type LinkedCaCreationParentRecordType = (Nonconform | ExtendedChRecordType | CmRecord | LinkedCaCreationRskRecordType | ExtendedFmeRecord) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (FME, CA)
 
-export interface caTypeRelations extends BaseDTO {
-    caRelation?: (CaRelationDTO & RskCaRelationDTO)[];
+export interface CaTypeRelations extends BaseDTO {
+    caRelation?: CaRelationDTO[];
     caTypeList?: CaType[];
 }
 
@@ -245,7 +244,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	initCA(): void {
 		let prom: Promise<void>;
 		if (this.isNcLikeModule(this.parentModule)) {
-			let promise1: Promise<caTypeRelations>;
+			let promise1: Promise<CaTypeRelations>;
 			if (this.parentModule == 'NC') {
 				promise1 = this.initNc();
 			} else if (this.parentModule == 'FME') {
@@ -260,21 +259,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, MESSAGE_DIALOG_BOX.OK);
 				} else {
-					let intersect: CaType[] = [];
-					if (data.caRelation && data.caRelation.length > 0 && data.caTypeList && data.caTypeList.length > 0) {
-						if (this.parentModule == 'RSK') {
-							data.caRelation = data.caRelation.filter(relation => relation.riskImpact == this.params.parentRecord.maxRiskImpact);
-						}
-						for (let i = 0 ; i < data.caRelation.length ; i++) {
-							let res = data.caTypeList.find(item => item.type == data.caRelation[i].type);
-							if (res) {
-								intersect.push(res);
-							}
-						}
-					} else {
-						intersect = data.caTypeList;
-					}
-					this.caTypeListGridData = intersect;
+					this.caTypeListGridData = data.caTypeList;
 				}
 			});
 		} else {
@@ -287,25 +272,24 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			});
 		}
 		prom.then(() => {
-			if (this.caTypeListGridData.length > 1) {
-				showModal(this.caTypeModal.nativeElement);
-			} else if (this.caTypeListGridData.length == 1) {
+			if (this.caTypeListGridData.length == 1) {
 				this.createCaWithCaType(this.caTypeListGridData[0]);
 			} else {
-				this.tipSharedService.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, MESSAGE_DIALOG_BOX.OK);
+				showModal(this.caTypeModal.nativeElement);
 			}
 		});
 	}
 
-	initNc(): Promise<caTypeRelations> {
+	initNc(): Promise<CaTypeRelations> {
 		let params: NcTypeCaRelationRequestDTO = {
-			"businessUnit": this.userData.businessUnit,
-			"ncType":       this.params.parentRecord.ncType
+			"businessUnit":	this.userData.businessUnit,
+			"ncType":		this.params.parentRecord.ncType,
+			"ncTypeRev":	this.params.moduleRev
 		};
 		return firstValueFrom(this.tipSharedService.angularDataService.getNcTypeCaRelation(params).pipe(map(response => response.body)));
 	}
 
-	initFme(): Promise<caTypeRelations> {
+	initFme(): Promise<CaTypeRelations> {
 		let params: FmeTypeCaRelationRequestDTO = {
 			"businessUnit": this.userData.businessUnit,
 			"fmeType":      this.params.parentRecord.fmeType,
@@ -314,16 +298,17 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		return firstValueFrom(this.tipSharedService.angularDataService.getFmeTypeCaRelation(params).pipe(map(response => response.body)));
 	}
 
-	initRsk(): Promise<caTypeRelations> {
+	initRsk(): Promise<CaTypeRelations> {
 		let params: RskTypeCaRelationRequestDTO = {
-			"businessUnit": this.userData.businessUnit,
-			"rskType":      this.params.parentRecord.rskType,
-			"rskTypeRev":   this.params.moduleRev
+			"businessUnit":  this.userData.businessUnit,
+			"rskType":       this.params.parentRecord.rskType,
+			"rskTypeRev":    this.params.moduleRev,
+			"maxRiskImpact": this.params.parentRecord.maxRiskImpact
 		};
 		return firstValueFrom(this.tipSharedService.angularDataService.getRskTypeCaRelation(params).pipe(map(response => response.body)));
 	}
 
-	initCm(): Promise<caTypeRelations> {
+	initCm(): Promise<CaTypeRelations> {
 		let params: CmTypeCaRelationRequestDTO = {
 			"businessUnit": this.userData.businessUnit,
 			"cmType":       this.params.parentRecord.cmType,
