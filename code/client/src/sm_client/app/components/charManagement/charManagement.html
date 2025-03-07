@@ -65,7 +65,7 @@
     </div>
 
     
-    <tip-operation-find-form [lang]="vari[0]" [lookupParams]="findFormParams" *ngIf="domain.operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+    <tip-operation-find-form [lang]="vari[0]" *ngIf="domain.operationFindForm.componentLoaded" (onOkClicked)="operationFindGridClickOK($event)"></tip-operation-find-form>
     <tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="processFindFormGridClickOK($event)"></tip-process-find-form>
     <tip-customer-find-form [lang]="vari[0]" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
     <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
