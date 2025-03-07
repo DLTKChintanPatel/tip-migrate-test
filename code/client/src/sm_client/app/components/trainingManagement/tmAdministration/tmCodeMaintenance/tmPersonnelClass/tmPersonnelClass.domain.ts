@@ -1,23 +1,16 @@
 // LINT_TAG 7DACEFDD6BEE16C786AD89CF8D0B74AECC660D05860D27E8F871B59AFFA26B86
 'use strict';
 import { Injectable } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 import {EventQueueService} from '../../../../../appEvent/event.queue.service';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-export type TmPersonnelClassDomainEventTypes = 'CREATE_DATA' |
-    'RECORD_CHANGED' |
-    'CANCEL_DATA' |
-    'SAVE_DATA' | 
-    'DELETE_DATA';
 
+export type TmPersonnelClassDomainEventTypes = 'CREATE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'SAVE_DATA' | 'DELETE_DATA';
 
-const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
-export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDomainEventTypes, any> implements DomainInterface{
-    memoMap: Map<any,any>;
+export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDomainEventTypes, any> implements DomainInterface {
     active: boolean;
     queryData:  Query;
     originalGridData: (TmPersonnelClass) [];
@@ -26,22 +19,22 @@ export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDo
     currentSelectedRecord: TmPersonnelClass;
     saveDataDisable: boolean;
     currentRecordIndex: number;
-    newRecord: any;
+    newRecord: boolean;
     createNewDisable: boolean;
-    deleteDisable: boolean;
-    module: any;
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
-
-    recordEdited: any;
+    recordEdited: boolean;
     usingChildren: boolean;
-    viewOnly: boolean;
+    screenIsViewOnly: boolean;
+    recordIsViewOnly: boolean;
+
     constructor() {
         super();
         this.clear();
     }
+
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
@@ -112,6 +105,7 @@ export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDo
         this.originalGridData = [];
         this.currentGridResults = [];
         this.usingChildren = false;
+        this.recordIsViewOnly = true;
     }
 }
 interface Query {
