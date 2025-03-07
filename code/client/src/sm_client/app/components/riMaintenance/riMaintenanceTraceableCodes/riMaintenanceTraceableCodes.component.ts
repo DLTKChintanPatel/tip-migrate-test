@@ -18,6 +18,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ManufacturerFindFormComponent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { RiMaintenanceSerialNumber } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
 	templateUrl: './riMaintenanceTraceableCodes.html'
@@ -83,6 +84,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         this.findFormLoaded = {};
 
         this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
+			this.gridDataSource.setFirstLoad(true);
             this.initializeRiTraceableCodesFields();
         });
 
@@ -253,7 +255,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
         //dataGrid.selectRows([this.domain.currentSelectedTraceableCode], false);
-        dataGrid.selectRowsByIndexes([this.domain.currentTraceableCodesIndex]);
+        dataGrid.selectRows([this.domain.currentTraceableCodesGridResults[this.domain.currentTraceableCodesIndex]], false);
     }
 
     allowFirstTraceableCode() {
@@ -265,7 +267,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
 
     allowNextTraceableCode() {
-        return this.domain.currentTraceableCodesIndex !=this.domain.riMaintenanceTraceableCodesListData.length - 1 &&this.domain.riMaintenanceTraceableCodesListData.length;
+        return this.domain.currentTraceableCodesIndex != this.domain.riMaintenanceTraceableCodesListData.length - 1 && this.domain.riMaintenanceTraceableCodesListData.length;
     }
 
     allowLastTraceableCode() {
@@ -308,7 +310,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
 
     canDeleteTraceableCode() {
-        return this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
+        return !listNullOrEmpty(this.domain.currentRICriteriaGridResults) && this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
     }
 
     deleteTraceableCode() {
@@ -330,11 +332,9 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
-                                if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
-                                   this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
-                                }
-                            }
+							this.domain.riMaintenanceTraceableCodesListData = this.domain.riMaintenanceTraceableCodesListData
+																				.filter(data => data.riTransactSn !== this.domain.currentSelectedTraceableCode.riTransactSn);
+							this.domain.currentTraceableCodesGridResults.splice(this.domain.currentTraceableCodesIndex, 1);
 
                             setTimeout(() => {
                                 if (this.domain.currentTraceableCodesIndex > 0) {
