@@ -1756,8 +1756,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             if (this.caData.caTypes.typeFlwPopup == 81) {
                 let params = {
                     "isStatusViewOnly": this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== "WFL",
-                    "caRecord": this.caRecord,
-                    "caLineItem": this.caLineItem
+                    "caRecord": this.caRecord
                 };
 
                 this.ca6mPopUpFindForm.loadComponent().then((element) => {
