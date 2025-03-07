@@ -7637,7 +7637,8 @@ public class ReceivingInspectionService {
             return response;
         }
         RiSkipLotTmpl record = riSkipLotTmplDAO.getRiSkipLotTmpl(session, req.getRiSkipLotTmplRecord().getBusinessUnit(), req.getRiSkipLotTmplRecord().getPartGroup());
-        if(!req.isIsNew()) {
+
+        if (!req.isIsNew()) {
             if(isNull(record)) {
                 response.setMessage("RI_SKIP_LOT_TEMPLATE_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -7670,7 +7671,7 @@ public class ReceivingInspectionService {
                     return response;
                 }
             } else {
-                record = new RiSkipLotTmpl();req.getRiSkipLotTmplRecord();
+                record = new RiSkipLotTmpl();
                 copyProperties(req.getRiSkipLotTmplRecord(), record);
                 record.setRiSkipLotTmplPk(0);
             }
