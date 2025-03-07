@@ -136,11 +136,17 @@ export class SupplierCommAdmin extends SupplierCommAdminCommonController impleme
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (data.isSuccess) {
-                    this.domain.commAdminMemoData.updateAddressText = false;
-                    this.domain.commAdminMemoData.updateIntroText = false;
-                    this.domain.commAdminMemoData.updateTrendsText = false;
-                    this.domain.commAdminMemoData.updateGoalsText = false;
-                    this.domain.commAdminMemoData.updateCloseText = false;
+                    let mtsnFlagMap = new Map<string, string>();
+                    mtsnFlagMap.set("addressMtsn", "updateAddressText");
+                    mtsnFlagMap.set("introMtsn", "updateIntroText");
+                    mtsnFlagMap.set("trendsMtsn", "updateTrendsText");
+                    mtsnFlagMap.set("goalsMtsn", "updateGoalsText");
+                    mtsnFlagMap.set("closeMtsn", "updateCloseText");
+                    mtsnFlagMap.forEach((mtsn, flag) => {
+                        this.domain.currentSelectedRecord[mtsn] = this.domain.commAdminMemoData[flag] ?
+                            data.letterSetup[mtsn] : this.domain.currentSelectedRecord[mtsn];
+                        this.domain.commAdminMemoData[flag] = false;
+                    })
                     if (this.domain.newRecord) {
                         this.domain.letterSetupQmData = data.letterSetupQm;
                         this.domain.currentSelectedRecord = data.letterSetup;
