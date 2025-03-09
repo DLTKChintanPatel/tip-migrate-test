@@ -482,7 +482,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 canSave = true;
             }
         }
-        if (this.domain.getCaRecord() && this.domain.getCaRecord()?.caStatus && this.domain.getCaRecord()?.caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" && this.isEditingRecord()) {
+        if (this.domain.getCaRecord() && this.domain.getCaRecord()?.caStatus && this.domain.getCaRecord()?.caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336?.accessType == "V" && this.isEditingRecord()) {
             canSave = true;
         }
         return canSave;

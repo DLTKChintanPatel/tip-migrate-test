@@ -82,8 +82,9 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         this.domain.header.loginId = this.userData.loginId;
         this.domain.header.firstName = this.userData.firstName;
         this.domain.header.lastName = this.userData.lastName;
-        this.domain.header.deptNum = this.userData.deptNum;
-        this.domain.header.workShift = this.userData.workShift;
+        this.domain.header.deptNum = this.userData.deptResp;
+        // TODO: workShift isn't available in the userData. Need to populate workShift properly.
+        // this.domain.header.workShift = this.userData.workShift;
         this.viewOnly = false;
         if ( this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 && this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType != "E") {
             this.viewOnly = true;

@@ -19,5 +19,5 @@ export interface FindPartNumberRequestDTO extends PaginatedGridQueryType {
     traceBySerialNumber?: string;
     intervalControlledItem?: string;
     availableForMtbf?: string;
-    supplierSiteCodeMap?: Map<string, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }
