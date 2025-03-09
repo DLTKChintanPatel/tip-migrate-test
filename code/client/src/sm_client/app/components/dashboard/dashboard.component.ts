@@ -952,20 +952,6 @@ export class DashboardComponent
         // return !!this.addChart.title && !!this.addChart.chartType ? false : true;
     }
 
-    normalizeSQMDashboardQueries(sqmdashboardQueries) {
-        let dashboardQueries = [];
-        try {
-            if (sqmdashboardQueries && sqmdashboardQueries.length) {
-                dashboardQueries = sqmdashboardQueries.map((item) => {
-                    return JSON.parse(item.queryDetails);
-                });
-            }
-        } catch (e) {
-            // do nothing.. this is added because JSON.parse() can throw exception if the data is inappropriate
-        }
-        return dashboardQueries;
-    }
-
     fetchDashboardPreferences(userType): Promise<void> {
         //        let userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
 

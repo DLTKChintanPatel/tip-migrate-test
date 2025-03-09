@@ -29,5 +29,5 @@ export interface CmTrackingReportRequestDTO {
     changeClassification?: string;
     changeDisposition?: string;
     changePriority?: string;
-    supplierSiteCodeMap?: Map<String, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

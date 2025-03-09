@@ -36,6 +36,7 @@ import { GSetupModule } from './common/dataservice/dto/gSetupModule.model';
 import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
 import  CheckBox  from "devextreme/ui/check_box";
 import { off } from 'devextreme/events';
+import { UserData } from './common/user/user';
 
  let context1: AppComponent;
 @Component({
@@ -46,7 +47,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    userData: any;
+    userData: UserData;
     domain: any
     vari: any;
     newBU: string;
@@ -1101,7 +1102,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     launchNewTab() {
         window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
-        window.localStorage.setItem('isSamlUser', this.userData.samlUser);
+        window.localStorage.setItem('isSamlUser', this.userData.samlUser?.toString());
         window.open("index.spa.html#!/app/transfer", '_blank');
     }
 
@@ -1442,7 +1443,6 @@ export default class AppComponent extends BaseComponentController implements OnI
             let languagePromise = this.vari ? Promise.resolve() : this.initLanguage();
             languagePromise.then(() => {
                 this.prepareParamsAndNavigateToTransfer();
-                this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
                 this.buHomeScreenAttachSettings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
                 this.buHomeScreenAttachSettings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
@@ -1705,9 +1705,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             return false;
         } else if (clickedItem.moduleName == "GT") {
             // GT Needs to be handled on its own due to favorites not knowing what gt type is selected on page load. Checkin and out needs to check all page parameters.
-            if ((this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType && this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType != "N") ||
-                (clickedItem.moduleAccess && clickedItem.moduleAccess == "GTfrmCheckIn" && (this.userData.gtData.gtAccessMap['GTfrmCheckInCustomer233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckInEmp233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckInSupplier233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmTransferInEmp233'] != 'N' )) ||
-                (clickedItem.moduleAccess && clickedItem.moduleAccess == "GTfrmCheckOut" && (this.userData.gtData.gtAccessMap['GTfrmCheckOutCustomer233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutEmp233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmCheckOutSupplier233'] != 'N' || this.userData.gtData.gtAccessMap['GTfrmTransferOutEmp233'] != 'N' ))) {
+            if ((this.userData.gtData.gtAccessMap[clickedItem.moduleAccess]?.accessType != "N") ||
+                (clickedItem.moduleAccess == "GTfrmCheckIn" && (this.getMenuAccessMatch('GTfrmCheckInCustomer233') != 'N' || this.getMenuAccessMatch('GTfrmCheckInEmp233') != 'N' || this.getMenuAccessMatch('GTfrmCheckInSupplier233') != 'N' || this.getMenuAccessMatch('GTfrmTransferInEmp233') != 'N' )) ||
+                (clickedItem.moduleAccess == "GTfrmCheckOut" && (this.getMenuAccessMatch('GTfrmCheckOutCustomer233') != 'N' || this.getMenuAccessMatch('GTfrmCheckOutEmp233') != 'N' || this.getMenuAccessMatch('GTfrmCheckOutSupplier233') != 'N' || this.getMenuAccessMatch('GTfrmTransferOutEmp233') ))) {
                 console.log("You have permission to launch the selected link!");
                 let accessType = this.userData.gtData.gtAccessMap[clickedItem.moduleAccess] ? this.userData.gtData.gtAccessMap[clickedItem.moduleAccess].accessType : "";
                 this.selectedFavorite.accessType = accessType
@@ -6324,19 +6324,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         return this.getMenuAccessMatch(match) && this.getMenuAccessMatch(match) != 'N';
     }
 
-    getMenuAccessMatch (match) {
-        if (this.userData && this.userData.menuAccessMap) {
-            let key = Object.keys(this.userData.menuAccessMap).find(name => name.includes(match));
-            if (key) {
-                return this.userData.menuAccessMap[key].accessType;
-            } else {
-                return 'N';
-            }
-        } else {
-            return 'N';
-        }
-    }
-
     userCanViewPageForGt(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
         return (!objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].accessType != 'N');
@@ -6346,20 +6333,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         return (!objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem])
             && this.userData.gtData.gtAccessMap[menuItem].accessType == 'E');
     }
-
-    normalizeSQMDashboardQueries(sqmdashboardQueries) {
-        var dashboardQueries = [];
-        try {
-            if (sqmdashboardQueries && sqmdashboardQueries.length) {
-                dashboardQueries = sqmdashboardQueries.map(item => {
-                    return JSON.parse(item.queryDetails);
-                });
-            }
-        } catch (e) {
-            // do nothing.. this is added because JSON.parse() can throw exception if the data is inappropriate
-        }
-        return dashboardQueries;
-    };
 
     isModuleEnabled(moduleName) {
         var moduleEnabled = this.userData.clientModuleList.filter(obj => {
