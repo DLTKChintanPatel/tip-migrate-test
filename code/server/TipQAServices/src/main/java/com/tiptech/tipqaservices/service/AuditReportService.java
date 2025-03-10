@@ -127,7 +127,7 @@ public class AuditReportService {
         boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
         relationData = auditDAO.AmTypesForCaRelation(request, businessUnits, activeBySiteCode);
         for(AmToCaRelationDTO temp : relationData){
-            List<Correct> caList = auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits);
+            List<Correct> caList = auditDAO.getCaForAmRelation(temp.getAmsn(), businessUnits);
             timeZoneConvertService.convertTimeZoneForCorrect(caList);
             temp.setCaList(caList);
         }
