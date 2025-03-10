@@ -38,7 +38,7 @@ export class SupplierCommAdminDomain implements DomainInterface {
     constructor() {
         this.menuAccessKey = 'SRfrmSrLetterText468';
         this.tabInfoList = this.getCustomTabInfoList();
-        this.setMtsnToUpdateFlagMap();
+        this.prepareMtsnFlagMap();
         this.clear();
     }
 
@@ -298,7 +298,7 @@ export class SupplierCommAdminDomain implements DomainInterface {
         this.currentSelectedRecord.showGoalSummary = "F";
     }
 
-    setMtsnToUpdateFlagMap(): void {
+    prepareMtsnFlagMap(): void {
         this.mtsnFlagMap.set("addressMtsn", "updateAddressText");
         this.mtsnFlagMap.set("introMtsn", "updateIntroText");
         this.mtsnFlagMap.set("trendsMtsn", "updateTrendsText");
