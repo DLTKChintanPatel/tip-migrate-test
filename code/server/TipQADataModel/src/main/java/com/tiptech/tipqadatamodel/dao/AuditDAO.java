@@ -3349,7 +3349,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     } 
     
-    public List<Correct> getCaForAmRelation(Long amsn, String pn, List<String> businessUnit){
+    public List<Correct> getCaForAmRelation(Long amsn, List<String> businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"modLinkSn", amsn));
         conditions.add(new QueryCondition(ConditionType.EQ,"modLinkFrom", "AM"));
