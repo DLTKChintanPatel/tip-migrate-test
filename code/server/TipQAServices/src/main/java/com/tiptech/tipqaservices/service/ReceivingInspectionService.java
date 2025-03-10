@@ -1600,11 +1600,11 @@ public class ReceivingInspectionService {
         critReq.setPoLine(riRecord.getLineNumber());
         critReq.setManufacturer(riRecord.getManufacturer());
         if(!isFromInterface) {
-        if(!isNull(userInfo.getRestrictCustomer())) {
-            critReq.setCustomer(userInfo.getRestrictCustomer());
-        } else {
-            critReq.setCustomer(riRecord.getCustomerNumber());
-        }
+            if(!isNull(userInfo.getRestrictCustomer())) {
+                critReq.setCustomer(userInfo.getRestrictCustomer());
+            } else {
+                critReq.setCustomer(riRecord.getCustomerNumber());
+            }
         }
         critReq.setPartGroup(riRecord.getPartGroup());
         critReq.setCommodity(riRecord.getCommRefNum());
