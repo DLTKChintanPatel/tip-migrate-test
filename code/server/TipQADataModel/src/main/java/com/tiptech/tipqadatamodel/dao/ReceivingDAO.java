@@ -1476,7 +1476,7 @@ public class ReceivingDAO extends BaseDAO {
                 try {
                     return new InspectionPlanDTO(item);
                 } catch (Exception e) {
-                    throw new RuntimeException("Failed to create Inspection Plan", e);
+                    throw new RuntimeException(e.getMessage(), e);
                 }
             }).forEachOrdered((dto) -> {
                 response.add(dto);
