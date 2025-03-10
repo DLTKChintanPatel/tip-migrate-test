@@ -338,13 +338,12 @@ public class CaTypeService {
         }
 
         if(!StringHelper.isNullorEmpty(request.getCaTypeApprGroupRelRecord().getLocateCode())) {
-            GLocationCodes locationRecord = locationDAO.getLocationCodeByModule(businessUnits, "CA", request.getCaTypeApprGroupRelRecord().getLocateCode().toUpperCase());
-            boolean locationExist = !isNull(locationRecord);
-            if (!locationExist) {
+            GLocationCodes locationRecord = locationDAO.getLocationCodeByModule(businessUnits, "CA",
+                    request.getCaTypeApprGroupRelRecord().getLocateCode().toUpperCase());
+            if (isNull(locationRecord)) {
                 response.setMessage("INVALID_LOCATION_CODE");
                 return response;
             }
-
         }
 
         if(request.isIsNew()) {
