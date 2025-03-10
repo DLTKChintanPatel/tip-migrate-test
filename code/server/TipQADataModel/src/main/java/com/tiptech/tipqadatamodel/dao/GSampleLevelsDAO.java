@@ -25,6 +25,7 @@ import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
@@ -128,10 +129,15 @@ public class GSampleLevelsDAO extends BaseDAO{
     public GSampleLevelsExt getInspectionLevelExt( long GSampleLevelsPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "gSampleLevelsExtId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "GSampleLevelsPk", GSampleLevelsPk, "gSampleLevelsExtId"));
-        GSampleLevelsExt resultList = querySingle(session, GSampleLevelsExt.class, conditions);
-        return resultList;
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateRevised"));
+        List<GSampleLevelsExt> result =  queryList(GSampleLevelsExt.class, conditions, orders, session, 1);
+        if (!isListNullOrEmpty(result) ) {
+            return result.get(0);
+        }
+        return null;
     }
 
     public List<GSampleLevels> getGSampleLevelList(List<String> sampleLevelList, List<String> businessUnitList) {
