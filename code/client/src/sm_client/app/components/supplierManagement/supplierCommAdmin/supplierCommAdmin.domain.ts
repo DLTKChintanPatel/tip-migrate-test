@@ -38,11 +38,7 @@ export class SupplierCommAdminDomain implements DomainInterface {
     constructor() {
         this.menuAccessKey = 'SRfrmSrLetterText468';
         this.tabInfoList = this.getCustomTabInfoList();
-        this.mtsnFlagMap.set("addressMtsn", "updateAddressText");
-        this.mtsnFlagMap.set("introMtsn", "updateIntroText");
-        this.mtsnFlagMap.set("trendsMtsn", "updateTrendsText");
-        this.mtsnFlagMap.set("goalsMtsn", "updateGoalsText");
-        this.mtsnFlagMap.set("closeMtsn", "updateCloseText");
+        this.setMtsnToUpdateFlagMap();
         this.clear();
     }
 
@@ -302,6 +298,13 @@ export class SupplierCommAdminDomain implements DomainInterface {
         this.currentSelectedRecord.showGoalSummary = "F";
     }
 
+    setMtsnToUpdateFlagMap(): void {
+        this.mtsnFlagMap.set("addressMtsn", "updateAddressText");
+        this.mtsnFlagMap.set("introMtsn", "updateIntroText");
+        this.mtsnFlagMap.set("trendsMtsn", "updateTrendsText");
+        this.mtsnFlagMap.set("goalsMtsn", "updateGoalsText");
+        this.mtsnFlagMap.set("closeMtsn", "updateCloseText");
+    }
 }
 
 type LetterSetupQmDataType = {
