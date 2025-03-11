@@ -318,7 +318,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                 };
             }
             if ( e.parentType == 'dataRow' && e.dataField == "allowCreate" ) {
-                if(self.domain.currentSelectedRecord.allowDenyNcType && self.domain.currentSelectedRecord.allowDenyNcType=='D'){
+                if(lodash.get(self, 'domain.currentSelectedRecord.allowDenyNcType') === 'D'){
                     e.editorOptions.readOnly = true;
                 } else {
                     e.editorOptions.onValueChanged = function ( args ) {
@@ -334,7 +334,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                 }
             }
             if ( e.parentType == 'dataRow' && e.dataField == "allowEdit" ) {
-                if(self.domain.currentSelectedRecord.allowDenyNcType && self.domain.currentSelectedRecord.allowDenyNcType=='D'){
+                if(lodash.get(self, 'domain.currentSelectedRecord.allowDenyNcType') === 'D'){
                     e.editorOptions.readOnly = true;
                 } else {
                     e.editorOptions.onValueChanged = function ( args ) {
@@ -350,7 +350,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                 }
             }
             if ( e.dataField == "allowView" ) {
-                if(self.domain.currentSelectedRecord.allowDenyNcType && self.domain.currentSelectedRecord.allowDenyNcType=='D'){
+                if(lodash.get(self, 'domain.currentSelectedRecord.allowDenyNcType') === 'D'){
                     e.editorOptions.readOnly = true;
                 } else {
                     e.editorOptions.onValueChanged = function ( args ) {
@@ -362,7 +362,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                 }
             }
             if ( e.dataField == "allowClose" ) {
-                if(self.domain.currentSelectedRecord.allowDenyNcType && self.domain.currentSelectedRecord.allowDenyNcType=='D'){
+                if(lodash.get(self, 'domain.currentSelectedRecord.allowDenyNcType') === 'D'){
                     e.editorOptions.readOnly = true;
                 } else {
                     e.editorOptions.onValueChanged = function ( args ) {
@@ -532,7 +532,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
 
             this.angularDataService.updateSecGrpToNcTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
                 if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.secGrpToNcTypeRelationGridData = data.securityGrpToNcTypeRelList;
                     this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.secGrpToNcTypeRelationGridData);
@@ -550,7 +550,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         );
 
         if (isDuplicate) {
-            const warningMessage = this.vari[0].DUPLICATE_NC_TYPE_REL_EXIST;
+            const warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_REL_EXIST");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
