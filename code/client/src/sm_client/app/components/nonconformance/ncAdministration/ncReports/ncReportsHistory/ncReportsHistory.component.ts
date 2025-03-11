@@ -206,7 +206,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
 
     chooseDownloadReportType() {
         if (!this.record.ncType || this.record.ncType.length == 0 || status.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING;
+            this.warningMessage = this.getVariMessage("PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING");
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
