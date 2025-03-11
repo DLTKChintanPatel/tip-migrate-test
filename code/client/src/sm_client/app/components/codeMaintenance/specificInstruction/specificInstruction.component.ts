@@ -667,18 +667,18 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     // }
 
     isCreateButtonDisabled() {
-        return this.domain.accessType != 'E' || this.domain.createNewDisable || this.isDisabledFromMfgPlan();
+        return this.domain.accessType != 'E' || this.domain.createNewDisable || (this.isFromMfgPlan && this.isDisabledFromMfgPlan());
     }
 
     isDeleteButtonDisabled() {
-        return this.domain.accessType != 'E' || this.domain.deleteDisable || this.isDisabledFromMfgPlan() || !this.canCurrentSelectedRecordBeDeleted();
+        return this.domain.accessType != 'E' || this.domain.deleteDisable || (this.isFromMfgPlan && this.isDisabledFromMfgPlan()) || !this.canCurrentSelectedRecordBeDeleted();
     }
 
     isDisabledFromMfgPlan() {
-        return (this.isFromMfgPlan && (lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', null) != 'NEW'
+        return  lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', null) != 'NEW'
             || lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.rStatus', null) != 'A'
-            || lodash.get(this, 'userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType', null) != 'E')
-			|| isObjectNullOrEmpty(this.domain.selectedStep));
+            || lodash.get(this, 'userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType', null) != 'E'
+			|| isObjectNullOrEmpty(this.domain.selectedStep);
     }
  }
 
