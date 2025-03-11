@@ -226,7 +226,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     refreshData() {
         $log.info('refresh Data');
         if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
-            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
+            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             this.purchasingDetailService.getDefaultPurchaseData(this.angularDataService.getUser().getUserData());
         } else {
             this.purchasingDetailService.getPurchaseData();

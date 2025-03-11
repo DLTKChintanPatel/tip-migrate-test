@@ -411,19 +411,19 @@ export class NonconformanceCommonController extends BaseComponentController {
             pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
         }
         //If menu item access is 'N' for goingTo state then keep the user in same screen
-        if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCauseCorrect349) || this.userData.menuAccessMap.NCtsCauseCorrect349 == 'N')) {
+        if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && this.getMenuAccessMatch('NCtsCauseCorrect349') == 'N') {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
-        if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsDisposition349) || this.userData.menuAccessMap.NCtsDisposition349 == 'N')) {
+        if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && this.getMenuAccessMatch('NCtsDisposition349') == 'N') {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
-        if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsApprovals349) || this.userData.menuAccessMap.NCtsApprovals349 == 'N')) {
+        if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && this.getMenuAccessMatch('NCtsApprovals349') == 'N') {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
-        if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsClosure349) || this.userData.menuAccessMap.NCtsClosure349 == 'N')) {
+        if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && this.getMenuAccessMatch('NCtsClosure349') == 'N') {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }

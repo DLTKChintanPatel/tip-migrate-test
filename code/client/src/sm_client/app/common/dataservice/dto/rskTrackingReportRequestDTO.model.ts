@@ -28,5 +28,5 @@ export interface RskTrackingReportRequestDTO {
     includeInactiveTypes?: string;
     isReportTypePDF?: string;
     businessUnit?: string;
-    supplierSiteCodeMap?: Map<String, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }
