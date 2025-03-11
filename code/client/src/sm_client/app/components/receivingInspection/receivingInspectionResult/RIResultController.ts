@@ -544,7 +544,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (this.name == "nonTraceableResultRI") {
                     return true;
                 } else if (this.name == "traceableResultRI") {
-                    if (isNullOrEmpty(criteria.serialNum) && !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode)) {
+                    if (isNullOrEmpty(criteria.serialNum) && (
+                        !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode) 
+                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().heatCode) 
+                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().dateCode))
+                    ) {
                         return true;
                     } else if (this.domain.riSetup.requireSerialMeasurements == 'F') {
                         return true;

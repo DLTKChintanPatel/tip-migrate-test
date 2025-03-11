@@ -755,7 +755,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     cancelClicked() {
         if (this.module == "RI") {
-            this.domain.RICriteriaListData = lodash.cloneDeep(this.origInspectionCriteriaListData);
             this.riToolUsageData = lodash.cloneDeep(this.origAllAssetsRecordedData);
         } else if (this.module == "IP") {
             this.domain.inspectDetails.specificCriteriaDTOList = lodash.cloneDeep(this.origInspectionCriteriaListData);
