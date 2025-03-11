@@ -316,7 +316,7 @@ public class CmTypeDAO extends BaseDAO {
         return querySingle(CmTypeCaTypeRel.class, conditions);
     }
 
-    public List<CaRelationDTO> getCmTypeCaRelation(List<String> businessUnitList, String cmType) throws Exception{
+    public List<CaRelationDTO> getCmTypeCaRelation(List<String> businessUnitList, String cmType) {
         List<CaRelationDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2048);
         sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +

@@ -13,6 +13,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class RskTypeCaRelationRequestDTO extends BaseRequestDTO{
     private String rskType;
     private long rskTypeRev;
+    private String maxRiskImpact;
 
     public String getRskType() {
         return rskType;
@@ -35,5 +36,13 @@ public class RskTypeCaRelationRequestDTO extends BaseRequestDTO{
 
     public void setRskTypeRev(long rskTypeRev) {
         this.rskTypeRev = rskTypeRev;
+    }
+
+    public String getMaxRiskImpact() {
+        return maxRiskImpact;
+    }
+
+    public void setMaxRiskImpact(String maxRiskImpact) {
+        this.maxRiskImpact = maxRiskImpact;
     }
 }
