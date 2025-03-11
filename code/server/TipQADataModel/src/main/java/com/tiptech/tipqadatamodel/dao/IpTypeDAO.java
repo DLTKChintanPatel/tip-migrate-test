@@ -121,7 +121,7 @@ public class IpTypeDAO {
     public List<IpType> getLatestIpTypes(List<String> typeCodeList, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder();
-        sb.append("SELECT * FROM IP_TYPE MAIN_TABLE\n")
+        sb.append("SELECT MAIN_TABLE.* FROM IP_TYPE MAIN_TABLE\n")
                 .append(" INNER JOIN (\n")
                 .append("  SELECT MAX(TYPE_REV) TYPE_REV, TYPE_CODE, BUSINESS_UNIT\n")
                 .append("  FROM IP_TYPE\n")
