@@ -236,7 +236,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		})
 
         if (this.domain.isShopFloorNc && this.domain.externalDomain 
-            && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
+            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N' 
             && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }

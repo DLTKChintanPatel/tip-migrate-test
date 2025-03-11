@@ -29,5 +29,5 @@ export interface NcListingReportRequestDTO extends BaseInterface{
     withInactiveTypes?: boolean;
     withLineAndDesc?: boolean;
     isReportTypePDF?: boolean;
-    supplierSiteCodeMap?: Map<string, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }
