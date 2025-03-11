@@ -574,14 +574,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (this.lookUpUIElementById) {
-                if(this.params?.auditApproved == 'T')
-                {
-                    this.lookUpUIElementById.get("resultText").isReadOnly = true;
-                    this.resultAttachSettings.isViewOnly = true;
-                } else{
-                    this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
-                    this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
-                }  
+                this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
+                this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly; 
             }
         };
 
