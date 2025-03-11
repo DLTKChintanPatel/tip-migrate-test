@@ -671,7 +671,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                     resolve(data);
                 });
             } else {
-                if (this.userData.restrictSupplier && this.userData.restrictAccessToCustomer == null) {
+                if (this.userData.restrictSupplier && this.userData.restrictCustomer == null) {
                     this.getSupplierQuery();
                 } else if (this.userData.restrictSupplier == null && this.userData.restrictCustomer) {
                     this.getCustomerQuery();
@@ -1622,8 +1622,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             $log.info("defaultSuppliers: " + data);
             if (data) {
                 $log.info("vnumbers: " + data.vnumbers.length);
-                this.angularDataService.getUser().getUserData().suppliers = new Set(data.vnumbers);
-                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
+                this.angularDataService.getUser().getUserData().suppliers = data.vnumbers;
+                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             }
         });
     }

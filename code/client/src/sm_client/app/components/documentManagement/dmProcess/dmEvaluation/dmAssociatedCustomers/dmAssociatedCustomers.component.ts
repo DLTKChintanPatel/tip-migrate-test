@@ -201,7 +201,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 row.address4 = null;
             }
             row.dateModified = dateToFrmtDate(this.todayDate);
-            row.whoModified = this.userData.loginID;
+            row.whoModified = this.userData.loginId;
         } else {
             row.customerName = null;
             row.customerPk = null;
@@ -212,7 +212,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             row.address3 = null;
             row.address4 = null;
             row.dateModified = dateToFrmtDate(this.todayDate);
-            row.whoModified = this.userData.loginID;
+            row.whoModified = this.userData.loginId;
         }
     }
 
@@ -422,7 +422,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this.gridData[this.selectedRelationIndex].address3 = res[0].address3;
         this.gridData[this.selectedRelationIndex].address4 = res[0].address4;
         this.gridData[this.selectedRelationIndex].dateModified = dateToFrmtDate(this.todayDate);
-        this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginID;
+        this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginId;
         this.domain.relationDataEdited = true;
     }
 }

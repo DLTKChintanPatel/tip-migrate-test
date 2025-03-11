@@ -55,9 +55,6 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
         super.activate();
 
-        let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
-        let frcPasswordChg = 0;
-
         this.setLanguage()
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {

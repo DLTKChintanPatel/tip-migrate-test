@@ -986,7 +986,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.domain.setHeaderInfo( this.caData.caResults );
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsClosure336) || this.userData.menuAccessMap.CAtsClosure336 == 'N') {
+                if (this.getMenuAccessMatch('CAtsClosure336') == 'N') {
                     this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
                 } else {
                     this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caclosure', {} );
@@ -1438,7 +1438,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return {};
                 } else {
-                    return { ...data.standardTexts[0], "moduleType": "CA" } || {};
+                    return { ...data.standardTexts[0], "moduleType": "CA" };
                 }
             } );
     }
@@ -1462,7 +1462,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return {};
                 } else {
-                    return { ...data.standardTextList[0], "moduleType": "G" } || {};
+                    return { ...data.standardTextList[0], "moduleType": "G" };
                 }
             } );
     }

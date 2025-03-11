@@ -194,7 +194,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
-            "securityGroup": this.userData.securityGroup,
             "businessUnit":  this.userData.businessUnit,
             "moduleType":    'TCM'
         };
