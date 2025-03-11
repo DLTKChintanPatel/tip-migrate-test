@@ -240,7 +240,7 @@
                                 <label>&nbsp;</label>
                             </div>
                             <div class="col-sm-9">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="disabledNCCreate || inspectionViewOnly" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="!isTraceableAndSerialNumberAssigned() || disabledNCCreate || inspectionViewOnly" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
                             </div>
                         </div>
                     </div>
@@ -500,7 +500,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="clickCancelSerialCompletionModal()">{{vari[0].CANCEL}}</button>
                 <button type="button" [disabled]="domain.assignedSerialNumbers?.length < 1" class="btn btn-sm btn-primary" (click)="clickSubmitSNBeforeValidation()">{{vari[0].OK}}</button>
             </div>
         </div>

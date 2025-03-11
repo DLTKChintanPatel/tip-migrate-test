@@ -696,6 +696,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
                 this.stepQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
 
+                if (this.stateParams.isCreateFromOtherMod) {
+                    this.assignDataFromOtherModToNc();
+                }
+
                 this.setPartExtendedCost();
                 this.locationFactoryWorkCenterChanged();
                 this.getWorkOrder();
