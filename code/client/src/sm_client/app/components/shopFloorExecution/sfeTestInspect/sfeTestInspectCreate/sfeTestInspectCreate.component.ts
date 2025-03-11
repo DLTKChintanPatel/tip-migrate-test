@@ -2691,7 +2691,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     isTraceableAndSerialNumberAssigned(): boolean {
-        return this.dataObject.isTraceBySerialNumber && this.dataObject.selectedSerials && this.dataObject.selectedSerials.length > 0;
+        return !this.dataObject.isTraceBySerialNumber || (this.dataObject.isTraceBySerialNumber && this.dataObject.selectedSerials && this.dataObject.selectedSerials.length > 0);
     }
 
     clickCancelSerialCompletionModal(): void {
