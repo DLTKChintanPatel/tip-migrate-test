@@ -33,8 +33,8 @@ export class RevisionHistoryService {
                 "alignment": 'center',
                 "dataField": 'revisionDate',
                 "caption": lang['DATE_REVISED'],
-                "dataType": 'date',
-                "format": 'MM/dd/yyyy hh:mm:ss'
+                "dataType": 'datetime',
+                //"format": 'MM/dd/yyyy hh:mm:ss'
 
             },
             {
