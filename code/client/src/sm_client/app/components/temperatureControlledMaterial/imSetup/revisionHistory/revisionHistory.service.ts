@@ -34,7 +34,6 @@ export class RevisionHistoryService {
                 "dataField": 'revisionDate',
                 "caption": lang['DATE_REVISED'],
                 "dataType": 'datetime',
-                //"format": 'MM/dd/yyyy hh:mm:ss'
 
             },
             {
