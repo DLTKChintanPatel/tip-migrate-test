@@ -46,7 +46,6 @@ import { AmAuditToPartNumTabDTO } from 'src/sm_client/app/common/dataservice/dto
 import { AmAuditToProcTabDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToProcTabDTO.model';
 import { AmAuditToPgrpTabDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToPgrpTabDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { CaTypesForAmRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesForAmRequestDTO.model';
 import { AmApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amApprovalRequestDTO.model';
 import { AuditResultAddRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
@@ -64,6 +63,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -2276,17 +2276,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     generatingCaSelectOKClick() {
         let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
         let selectedCriterias = dataGrid.getSelectedRowsData();
-        if (selectedCriterias && selectedCriterias.length > 0) {
+        if (selectedCriterias?.length > 0) {
             hideModal('#generateCaSelect');
             this.caTypeListGridData = [];
             this.caTypeListGridConfig = this.getCaTypeListGrid();
-            let request: CaTypesForAmRequestDTO = {
-                "amType":       this.auditCriteriaAndDetails.amType.auditTypeCode,
-                "amTypeRev":    this.auditCriteriaAndDetails.amType.typeRev,
+            let request: CaTypesRequestDTO = {
+                "moduleCode":   "AM",
+                "typeCode":     this.auditCriteriaAndDetails.amType.auditTypeCode,
+                "typeRev":      this.auditCriteriaAndDetails.amType.typeRev,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.auditResultService.getCaTypesListForCaGeneration(request)
+            this.auditResultService.getCaTypesToGenerateCA(request)
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -2295,8 +2296,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         this.caTypeListGridData = data.caTypes;
                         showModal('#CaTypeSelect');
                     }
-                    for (let i = 0; i < selectedCriterias.length; i++) {
-                        this.getCriteriaSectionMemoText(selectedCriterias[i]);
+                    for (let selectedCrit of selectedCriterias) {
+                        this.getCriteriaSectionMemoText(selectedCrit);
                     }
                 });
         }

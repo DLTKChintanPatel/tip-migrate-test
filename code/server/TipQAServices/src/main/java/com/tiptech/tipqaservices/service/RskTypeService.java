@@ -25,7 +25,6 @@ import com.tiptech.tipqadatamodel.domain.RskTypeProcessReportRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateRequestDTO;
@@ -33,8 +32,6 @@ import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
@@ -63,8 +60,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -512,16 +507,6 @@ public class RskTypeService {
         } else {
             rskTypeDAO.deleteObject(rskTypePotAreaOfImpact);
         }
-        return response;
-    }
-
-    public RskTypeCaRelationResponseDTO getRskTypeCaRelation(RskTypeCaRelationRequestDTO request) {
-        RskTypeCaRelationResponseDTO response = new RskTypeCaRelationResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        RskTypeHist rskType = rskTypeDAO.getRskTypeHist(request.getRskType(), request.getRskTypeRev(), businessUnitList);
-        List<CaRelationDTO> caRelationList = rskTypeDAO.getRskTypeCaRelation(businessUnitList, request.getRskType(), request.getMaxRiskImpact());
-        List<CaType> caTypeList = correctiveActionService.getAllowedCaTypesToLink(businessUnitList, caRelationList, rskType.getUseRskTypeToCaTypeRel());
-        response.setCaTypeList(caTypeList);
         return response;
     }
 

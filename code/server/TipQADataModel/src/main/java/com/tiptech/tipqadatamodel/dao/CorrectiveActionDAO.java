@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSuprecPopDetailDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
@@ -101,6 +102,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -4602,5 +4604,21 @@ public class CorrectiveActionDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         Correct caRecord = (Correct)query.uniqueResult();
         return caRecord;
+    }
+
+    public Set<String> getRelatedCaTypes(CaTypesRequestDTO req, List<String> buList) {
+        String sql = "SELECT CA_TYPE FROM " + req.getModuleCode() + "_TYPE_CA_TYPE_REL WHERE " +
+                req.getModuleCode() + "_TYPE = :typeValue AND BUSINESS_UNIT IN (:buList)";
+        if (!isNullorEmpty(req.getMaxRiskImpact())) {
+            sql += "AND RISK_IMPACT = :maxRiskImpact";
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<String> query = session.createNativeQuery(sql, String.class);
+        query.setParameter("typeValue", req.getTypeCode());
+        query.setParameter("buList", buList);
+        if (!isNullorEmpty(req.getMaxRiskImpact())) {
+            query.setParameter("maxRiskImpact", req.getMaxRiskImpact());
+        }
+        return new HashSet<>(query.list());
     }
 }
