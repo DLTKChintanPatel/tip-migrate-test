@@ -62,7 +62,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     ncNumberMRUValues: string[];
     allOpenStatusSelected: boolean;
     toggleBtn: string;
-    ncTypes: (NcTypeExtDTO) [];
+    ncTypes: string[];
     processCodeFieldLevel: string;
 
     operationParams: { appliesTo: string; };
@@ -216,20 +216,11 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         this.ncTypes = [];
-        let params: any = {
-            'businessUnit': this.userData.businessUnit
-        }
-        this.ncReportsParetoService.getNcTypeList(params)
-        .subscribe( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncTypes = data.ncTypeList;
-                    this.record.ncType = lodash.get(data,"ncTypeList",[]).map((element) => element.typeCode);
-                }
-            } );
+
+        this.getNcTypes().then(() => {
+            this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = lodash.cloneDeep(this.ncTypes);
+        });
     }
 
     isValid(record) {
