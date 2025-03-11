@@ -20,6 +20,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
+
 /**
  *
  * @author Paul
@@ -74,27 +76,19 @@ public class GSampleLettersDAO extends BaseDAO{
         
         return response;
     }
-    
+
     public GSampleLettersExt getGSampleLettersExt(String busUnit, long GSampleLettersPk) {
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<GSampleLettersExt> criteria = builder.createQuery(GSampleLettersExt.class);
-        Root<GSampleLettersExt> root = criteria.from(GSampleLettersExt.class);
-
-        criteria.select(root).where(
-                builder.equal(root.get("businessUnit"), busUnit),
-                builder.equal(root.get("GSampleLettersPk"), GSampleLettersPk)
-        );
-        GSampleLettersExt response = null;
-        try{
-            response = session.createQuery(criteria).getSingleResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GSampleLettersPk", GSampleLettersPk));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateRevised"));
+        List<GSampleLettersExt> result =  queryList(GSampleLettersExt.class, conditions, orders, session, 1);
+        if (!isListNullOrEmpty(result) ) {
+            return result.get(0);
         }
-        catch (NoResultException nre){
-            //returned no results  
-        }
-        
-
-        return response;
+        return null;
     }
 
     public GSampleLetters getGSampleLettersByIdentifier(long gSampleLettersPk) {
