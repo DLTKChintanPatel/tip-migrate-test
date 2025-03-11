@@ -1632,6 +1632,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     showSerials(): void {
+        this.domain.originalSerialNumbers = lodash.cloneDeep(this.domain.serialNumbers);
+        this.domain.originalAssignedSerialNumbers = lodash.cloneDeep(this.domain.assignedSerialNumbers);
         showModal("#serialCompletionModal");
     }
 
@@ -2686,5 +2688,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+
+    isTraceableAndSerialNumberAssigned(): boolean {
+        return this.dataObject.isTraceBySerialNumber && this.dataObject.selectedSerials && this.dataObject.selectedSerials.length > 0;
+    }
+
+    clickCancelSerialCompletionModal(): void {
+        this.domain.serialNumbers = lodash.cloneDeep(this.domain.originalSerialNumbers);
+        this.domain.assignedSerialNumbers = lodash.cloneDeep(this.domain.originalAssignedSerialNumbers);
     }
 }
