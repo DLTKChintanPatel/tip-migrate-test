@@ -2,6 +2,11 @@
 import $log from 'hlog';
 import { UserLoginResponseDTO } from '../dataservice/dto/userLoginResponseDTO.model';
 import lodash from 'lodash';
+import { LicenseResponseDTO } from '../dataservice/dto/licenseResponseDTO.model';
+import { MenuItemDTO } from '../dataservice/dto/menuItemDTO.model';
+import { GtPwadmin } from '../dataservice/domain/gtPwadmin.model';
+import { GtType } from '../dataservice/domain/gtType.model';
+import { AcGtAccess } from '../dataservice/domain/acGtAccess.model';
 
 /*
 TODO: Figure out a better syncLocal strategy
@@ -11,10 +16,10 @@ use a watch or something?
 
 export class User {
 
-    userData: UserLoginResponseDTO;
+    userData: UserData;
     businessUnit: string;
 
-    constructor(data: UserLoginResponseDTO){
+    constructor(data: UserData){
         this.userData = data;
     }
 
@@ -22,7 +27,7 @@ export class User {
         return this.userData;
     }
 
-    setUserData(newUserData: UserLoginResponseDTO){
+    setUserData(newUserData: UserData){
         this.userData = newUserData;
     }
 
@@ -105,3 +110,20 @@ export class User {
     }
 }
 
+export interface UserData extends Omit<UserLoginResponseDTO, "licenseInfo"> {
+    gtData?: GtData;
+    licenseInfo?: LicenseResponseDTO & {
+        licenseType?: string;
+    };
+}
+
+export interface GtData {
+    gtTypeObj?: GtType,
+    gtype?: string,
+    stockRoom?: string,
+    gtAccessMap?: { [key: string]: MenuItemDTO },
+    gtPwadmin?: GtPwadmin,
+    stockRoomDesc?: string,
+    gtTypeDesc?: string,
+    stockRoomList?: AcGtAccess[],
+}

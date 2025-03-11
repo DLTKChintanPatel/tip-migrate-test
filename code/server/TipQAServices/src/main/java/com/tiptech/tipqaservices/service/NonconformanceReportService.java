@@ -3276,17 +3276,21 @@ public class NonconformanceReportService {
         NcTypesForReportResponseDTO response = new NcTypesForReportResponseDTO();
         List<String> allowedNCTypes = utilService.getViewAllowedTypeList("NCTypesView");
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        List<NcTypeExtDTO> activeNcTypeRecords = null;
+        List<NcTypeExtDTO> activeNcTypeRecords = new ArrayList<>();
         if(utilService.isSupplierRestricted()) {
-            activeNcTypeRecords = ncTypeDAO.getNcTypeList(businessUnitList, allowedNCTypes);
+            if(!isNull(allowedNCTypes) && !allowedNCTypes.isEmpty()) {
+                activeNcTypeRecords = ncTypeDAO.getNcTypeList(businessUnitList, allowedNCTypes);
+            }
         } else {
             activeNcTypeRecords = ncTypeDAO.getNcTypeList(businessUnitList);
         }
         List<String> activeNcTypes = activeNcTypeRecords.stream().map(NcTypeExtDTO::getTypeCode).distinct().sorted().collect(Collectors.toList());
         response.setActiveNcTypes(activeNcTypes);
-        List<NcTypeHist> inactiveNcTypeRecords = null;
+        List<NcTypeHist> inactiveNcTypeRecords = new ArrayList<>();
         if(utilService.isSupplierRestricted()) {
-            inactiveNcTypeRecords = ncTypeDAO.getNcTypeHistoryList(businessUnitList, allowedNCTypes);
+            if(!isNull(allowedNCTypes) && !allowedNCTypes.isEmpty()) {
+                inactiveNcTypeRecords = ncTypeDAO.getNcTypeHistoryList(businessUnitList, allowedNCTypes);
+            }
         } else {
             inactiveNcTypeRecords = ncTypeDAO.getNcTypeHistoryList(businessUnitList, null);
         }

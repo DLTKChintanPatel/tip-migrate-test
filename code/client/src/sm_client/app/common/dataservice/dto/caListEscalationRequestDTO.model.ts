@@ -5,5 +5,5 @@ export interface CaListEscalationRequestDTO {
     selectedNcStatus?: string[];
     selectedCaType?: string[];
     businessUnit?: string;
-    supplierSiteCodeMap?: Map<string, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

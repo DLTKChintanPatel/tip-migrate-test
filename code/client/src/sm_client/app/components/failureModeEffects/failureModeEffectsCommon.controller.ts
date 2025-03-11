@@ -71,8 +71,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             "CUSTOM_FIELDS_VALIDATION_SUCCESS": 'CUSTOM_FIELDS_VALIDATION_SUCCESS'
         };
 
-        let menuAccess = this.getMenuAccess('FMEfrmFmeProcess');
-        if (menuAccess != 'N') {
+        let menuAccess = this.getMenuAccess('FMEfrmFmeProcess1098');
+        if (menuAccess && menuAccess.accessType != 'N') {
             this.domain.userHasEditAccess = menuAccess.accessType == 'E';
         } else {
             // access state error, you shouldn't have gotten here
@@ -481,11 +481,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     isViewOnlyUIConfig() {
         let menuAccess = this.getMenuAccess('FMEfrmFmeType');
-        if (menuAccess && menuAccess != 'N') {
-            return menuAccess.accessType != 'E';
-        } else {
-            return true;
-        }
+        return menuAccess?.accessType != 'E';
     }
 
     getListQueryConditions() {
