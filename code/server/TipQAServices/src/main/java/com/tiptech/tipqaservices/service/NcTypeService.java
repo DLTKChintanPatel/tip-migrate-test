@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
@@ -132,6 +133,9 @@ public class NcTypeService {
     
     @Autowired
     private  DefectCodesDAO  defectCodesDAO;
+
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
         NcTypeHistoryListResponseDTO response = new NcTypeHistoryListResponseDTO();
@@ -141,19 +145,18 @@ public class NcTypeService {
         return response;
     }
     
-    public NcTypeCaRelationResponseDTO getNcTypeCaRelation(NcTypeCaRelationRequestDTO request) throws Exception{
+    public NcTypeCaRelationResponseDTO getNcTypeCaRelation(NcTypeCaRelationRequestDTO request) {
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response.setCaRelation(ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType()));
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
-        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
-            CaType caType1 = (CaType) o1;
-            CaType caType2 = (CaType) o2;
-            return (caType1.getType().compareTo(caType2.getType()));
-        });
-        response.setCaTypeList(caTypes);
+        List<CaRelationDTO> caRelationList = ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType());
+        response.setCaRelation(caRelationList);
+        String useTypeToCaTypeRel = "F";
+        if (request.getNcTypeRev() > 0) {
+            NcTypeHist ncType = ncTypeDAO.getNcTypeHist(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+            useTypeToCaTypeRel = ncType.getUseTypeToCaTypeRel();
+        }
+        List<CaType> caTypeList = correctiveActionService.getAllowedCaTypesToLink(businessUnitList, caRelationList, useTypeToCaTypeRel);
+        response.setCaTypeList(caTypeList);
         return response;
     }
   

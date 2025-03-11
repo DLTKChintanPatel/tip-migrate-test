@@ -143,6 +143,7 @@ import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaSuprecPopDetailDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateDeleteRequestDTO;
@@ -266,6 +267,7 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -5015,5 +5017,21 @@ public class CorrectiveActionService extends BaseDAO {
         }
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaMarineLocationPopupList());
         return new BaseDTO();
+    }
+
+    public List<CaType> getAllowedCaTypesToLink(List<String> buList, List<CaRelationDTO> caRelationList, String useTypeToCaTypeRel) {
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        String module = StringUtils.isNotEmpty(userInfo.getRestrictSupplier()) ? "PS" : "";
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, buList, module);
+        caTypes.sort(Comparator
+                .comparing(CaType::getTypeOrder, Comparator.nullsLast(Comparator.naturalOrder()))
+                .thenComparing(CaType::getType));
+        if ("T".equals(useTypeToCaTypeRel)) {
+            caTypes = caTypes.stream().filter(caType ->
+                    caRelationList.stream().anyMatch(caRelation ->
+                            caType.getType().equals(caRelation.getType()))).toList();
+        }
+        return caTypes;
     }
 }
