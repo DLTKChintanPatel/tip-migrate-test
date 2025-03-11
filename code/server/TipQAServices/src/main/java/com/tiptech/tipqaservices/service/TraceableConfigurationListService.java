@@ -2319,6 +2319,7 @@ public class TraceableConfigurationListService {
                             ncTreeListItem.setNcsn(nc.getNcsn());
                             ncTreeListItem.setNcnumber(nc.getNcnumber());
                             ncTreeListItem.setNcStatus(nc.getNcStatus());
+                            ncTreeListItem.setNcDateCls(nc.getNcDateCls());
                             ncTreeListItem.setResp(nc.getNcWhoResp());
                             ncTreeListItem.setParentId(lowerList1.getLlsn() * -1);
                             //Issue was occurring when tc had same part number with different serial numbers in tree view. Both part/sn combos were in
@@ -2419,6 +2420,7 @@ public class TraceableConfigurationListService {
                         ncTreeListItem.setNcnumber(nc.getNcnumber());
                         ncTreeListItem.setNcStatus(nc.getNcStatus());
                         ncTreeListItem.setNcsn(nc.getNcsn());
+                        ncTreeListItem.setNcDateCls(nc.getNcDateCls());
                         ncTreeListItem.setParentId(req.getUlsn());
                         ncTreeListItem.setKeyId(Long.valueOf(req.getUlsn()+""+nc.getNcsn()));
                         responseTree.add(0, ncTreeListItem);
