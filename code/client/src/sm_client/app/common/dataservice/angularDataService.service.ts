@@ -1,4 +1,3 @@
-// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
@@ -1164,12 +1163,6 @@ import { NonconformanceCleanupRequestDTO } from './dto/nonconformanceCleanupRequ
 import { MassReassignCommNcCaRequestDTO } from './dto/massReassignCommNcCaRequestDTO.model';
 import { MassReassCommNcCaReesponseDTO } from './dto/massReassCommNcCaReesponseDTO.model';
 import { MassRecordLockRequestDTO } from './dto/massRecordLockRequestDTO.model';
-import { FmeTypeCaRelationRequestDTO } from './dto/fmeTypeCaRelationRequestDTO.model';
-import { RskTypeCaRelationRequestDTO } from './dto/rskTypeCaRelationRequestDTO.model';
-import { CmTypeCaRelationRequestDTO } from './dto/cmTypeCaRelationRequestDTO.model';
-import { CmTypeCaRelationResponseDTO } from './dto/cmTypeCaRelationResponseDTO.model';
-import { RskTypeCaRelationResponseDTO } from './dto/rskTypeCaRelationResponseDTO.model';
-import { FmeTypeCaRelationResponseDTO } from './dto/fmeTypeCaRelationResponseDTO.model';
 import { ChCustomDataGetResponseDTO } from './dto/chCustomDataGetResponseDTO.model';
 import { ChCustomDataGetRequestDTO } from './dto/chCustomDataGetRequestDTO.model';
 import { CreateMultiNcDTO } from './dto/createMultiNcDTO.model';
@@ -2086,7 +2079,6 @@ import { AmTypeToCaTypeListRequestDTO } from './dto/amTypeToCaTypeListRequestDTO
 import { AmApprovalRequestDTO } from './dto/amApprovalRequestDTO.model';
 import { AmApprovalResponseDTO } from './dto/amApprovalResponseDTO.model';
 import { AuditResultAddRequestDTO } from './dto/auditResultAddRequestDTO.model';
-import { CaTypesForAmRequestDTO } from './dto/caTypesForAmRequestDTO.model';
 import { CreateLinkedCAFromAMRequestDTO } from './dto/createLinkedCAFromAMRequestDTO.model';
 import { CriteriaDetailsResponseDTO } from './dto/criteriaDetailsResponseDTO.model';
 import { DeleteBlankResultRequestDTO } from './dto/deleteBlankResultRequestDTO.model';
@@ -2925,6 +2917,7 @@ import { SerialNumberByStepRequestDTO } from './dto/serialNumberByStepRequestDTO
 import { WorkinstructionListForWorkOrderRequestDTO } from './dto/workinstructionListForWorkOrderRequestDTO.model';
 import { SnToolUsageListDTO } from './dto/snToolUsageListDTO.model';
 import { SupplierPartNumberRelResponseDTO } from './dto/supplierPartNumberRelResponseDTO.model';
+import { CaTypesRequestDTO } from './dto/caTypesRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -7341,18 +7334,6 @@ export class AngularDataService {
         return this.doPut<RecordLockingResponseDTO>("performMassRecordLock", params, true);
     }
 
-    getFmeTypeCaRelation(params: FmeTypeCaRelationRequestDTO) {
-        return this.doPut<FmeTypeCaRelationResponseDTO>('fme/getFmeTypeCaRelation', params);
-    }
-
-    getRskTypeCaRelation(params: RskTypeCaRelationRequestDTO) {
-        return this.doPut<RskTypeCaRelationResponseDTO>('rsk/getRskTypeCaRelation', params);
-    }
-
-    getCmTypeCaRelation(params: CmTypeCaRelationRequestDTO) {
-        return this.doPut<CmTypeCaRelationResponseDTO>('cm/getCmTypeCaRelation', params);
-    }
-
     getSavedCustomElementDataForCh(params: ChCustomDataGetRequestDTO) {
         return this.doPut<ChCustomDataGetResponseDTO>('ch/dataCapture/getSavedData', params);
     }
@@ -10137,10 +10118,6 @@ export class AngularDataService {
 
     createLinkedCA(params: CreateLinkedCAFromAMRequestDTO) {
         return this.doPut<CorrectiveActionResponseDTO>('ca/createLinkedCA', params);
-    }
-
-    getCaTypesListForCaGeneration(params: CaTypesForAmRequestDTO) {
-        return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromAM', params);
     }
 
     saveCa6MPopupData(params: Ca6MPopupDataDTO) {
@@ -13608,5 +13585,9 @@ saveOrUpdateAccessControlModule(params) {
 
     snDeleteToolList(params: SnToolUsageListDTO) {
         return this.doPut<BaseDTO>('sn/deleteToolList', params);
+    }
+
+    getCaTypesToGenerateCA(params: CaTypesRequestDTO): Observable<HttpResponse<CaTypesResponseDTO>> {
+        return this.doPut<CaTypesResponseDTO>('ca/getCaTypesToGenerateCA', params);
     }
 }

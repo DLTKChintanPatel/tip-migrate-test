@@ -21,10 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GSecToCmType;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelListResponseDTO;
@@ -52,10 +49,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -414,16 +408,6 @@ public class CmTypeService {
         } else {
             cmTypeDAO.deleteObject(cmTypeCaTypeRel);
         }
-        return response;
-    }
-
-    public CmTypeCaRelationResponseDTO getCmTypeCaRelation(CmTypeCaRelationRequestDTO request) {
-        CmTypeCaRelationResponseDTO response = new CmTypeCaRelationResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(request.getCmType(), request.getTypeRev(), buList);
-        List<CaRelationDTO> caRelationList = cmTypeDAO.getCmTypeCaRelation(buList, request.getCmType());
-        List<CaType> caTypeList = correctiveActionService.getAllowedCaTypesToLink(buList, caRelationList, cmType.getUseCmTypeToCaTypeRel());
-        response.setCaTypeList(caTypeList);
         return response;
     }
 
