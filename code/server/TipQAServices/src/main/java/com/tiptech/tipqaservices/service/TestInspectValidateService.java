@@ -615,8 +615,6 @@ public class TestInspectValidateService {
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
-                List<String> failedFieldsList = new ArrayList<>(failedFields);
-                responseDTO.setFailedFields(failedFieldsList);
             } else {
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
                 ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
@@ -634,10 +632,10 @@ public class TestInspectValidateService {
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
-                List<String> failedFieldsList = new ArrayList<>(failedFields);
-                responseDTO.setFailedFields(failedFieldsList);
             }
         }
+        List<String> failedFieldsList = new ArrayList<>(failedFields);
+        responseDTO.setFailedFields(failedFieldsList);
         return responseDTO;
     }
 
