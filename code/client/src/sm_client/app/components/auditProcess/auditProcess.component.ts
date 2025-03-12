@@ -126,7 +126,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
 		this.domain.previousState = fromState;
         this.loadAndPopulateCodesInDomain();
-        this.setPwadmin();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         super.activate();
     }
@@ -707,11 +706,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.headerImage = this.processReport.headerImage;
         if (this.processReport.reportOption == "selectedAm") {
-            let selectedRows = this.domain.getSelectedRowDataAcrossPages();
-            params.amsnList = selectedRows.map(item => item.amsn);  
+            let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
+            params.amsnList = selectedRows.map(item => item.rowData.amsn);  
         }else if(this.processReport.reportOption == "selectedHeaderAm"){
-            const matchedRow = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.find(row => row.rowIndex == this.domain.gridStateInfo.selectedHeaderRowIndex);
-            params.amsnList = matchedRow?.rowData?.amsn;  
+          //  const matchedRow = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.find(row => row.rowIndex == this.domain.gridStateInfo.selectedHeaderRowIndex);
+            const headerRow = this.domain.gridStateInfo?.selectedHeaderRow;
+            const matchedRow = this.domain.gridStateInfo.allSelectedRows?.find(row => row.rowIndex == headerRow?.rowIndex);
+            params.amsnList = matchedRow?.rowData.amsn;  
         }else if (!this.processReport || !this.processReport.reportOption) {
             params.amsn = this.domain.selectedListRow.amsn;
         } else {
@@ -851,27 +852,41 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.domain.dispatchEvent("POP_UP_DATA_CANCEL_CLICKED");
     }
 
-    async navigationClicked(data){
-        if(data.index > -1){
-            this.domain.gridStateInfo = data.currentGridState;
-            if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
-                this.domain.allSelectedRecordIndex = data.index;
-                if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList && this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex])
-                    {
-                        this.domain.currentAuditRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].rowIndex;
-                        if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].pageIndex !== this.domain.currentPageIndex){
-                             this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
-                        } 
-                    }
-            }else{
-                this.domain.currentAuditRecordIndex = data.index;
-            }
-            await this.setRecord(data.record);
+    // async navigationClicked(data){
+    //     if(data.index > -1){
+    //         this.domain.gridStateInfo = data.currentGridState;
+    //         if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+    //             this.domain.allSelectedRecordIndex = data.index;
+    //             if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList && this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex])
+    //                 {
+    //                     this.domain.currentAuditRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].rowIndex;
+    //                     if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].pageIndex !== this.domain.currentPageIndex){
+    //                          this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+    //                     } 
+    //                 }
+    //         }else{
+    //             this.domain.currentAuditRecordIndex = data.index;
+    //         }
+    //         await this.setRecord(data.record);
+    //         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
+    //             this.domain.dispatchEvent("AM_RECORD_CHANGED");
+    //         }
+    //     }
+    // }
+
+    navigationClicked(data): void {
+        this.selectGridRow(data);
+    }
+
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            // this.unlockNc(this.domain.ncData.ncsn);
+            this.domain.currentAuditRecordIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
                 this.domain.dispatchEvent("AM_RECORD_CHANGED");
             }
         }
     }
    
-    
 }

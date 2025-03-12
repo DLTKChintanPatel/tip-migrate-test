@@ -208,8 +208,13 @@
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                        <input type="date" class="form-control" [(ngModel)]="critDate" id="critDate" [disabled]="true" name="critDate" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:21')" >
+                        <tip-date-field
+                            inputId="critDate"
+                            className="form-control"
+                            [(value)]="critDate"
+                            [readOnly]="true"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:21')">
+                        </tip-date-field>
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>

@@ -5,5 +5,5 @@ export interface RskVoidDataRequestDTO {
     rskLn?: number;
     rskStatus?: string[];
     partNumber?: string;
-    supplierSiteCodeMap?: Map<String,Set<String>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

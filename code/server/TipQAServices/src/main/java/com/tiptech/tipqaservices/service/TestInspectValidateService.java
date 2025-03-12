@@ -40,7 +40,9 @@ import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -109,7 +111,7 @@ public class TestInspectValidateService {
         // ToDo: Add Exclusion: not implementing this yet
         // If OperationCode > '' and BU.InterfaceType = 'DELTEK' and ActivateOutboundIpInspect then ...
         //  Check.. GET_OPERATION_CONTROL(_FROM_HIST)
-        if(requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty() && !requestDTO.getSkipRetestValidation() && requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
+        if(requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty() && !requestDTO.getSkipRetestValidation() && !isNull(requestDTO.getRetestInsp()) && requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())) {
             // Add warning that this is a retest - mcRetestWarning - yes/no continue?
             response.setAskToContinue(true);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -577,7 +579,7 @@ public class TestInspectValidateService {
         TestInspectValidationDTO responseDTO = new TestInspectValidationDTO();
         DefectCodeDTO defectCode;
 
-
+        Set<String> failedFields = new LinkedHashSet<>();
         for(TestInspectComponentsDTO component : components) {
             if(isFailure && (("0".equals(component.getDefectCode())) || (isNullorEmpty(component.getDefectCode())))) {
                 responseDTO.setIsSuccessful(false);
@@ -587,7 +589,6 @@ public class TestInspectValidateService {
 
             defectCode = getDefectCodeFromList(defectCodeList, component.getDefectCode());
 
-            List<String> failedFields = new ArrayList<>();
             if(forceComponentDataEntry(defectCode)) {
                 if(isNullorEmpty(component.getPartNumber()) || isNullorEmpty(component.getRefDesignator())) {
                     responseDTO.setIsSuccessful(false);
@@ -614,10 +615,6 @@ public class TestInspectValidateService {
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
-                responseDTO.setFailedFields(failedFields);
-                if(!resultPair.isSuccessful) {
-                    return responseDTO;
-                }
             } else {
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
                 ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
@@ -635,12 +632,10 @@ public class TestInspectValidateService {
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
-                responseDTO.setFailedFields(failedFields);
-                if(!resultPair.isSuccessful) {
-                    return responseDTO;
-                }
             }
         }
+        List<String> failedFieldsList = new ArrayList<>(failedFields);
+        responseDTO.setFailedFields(failedFieldsList);
         return responseDTO;
     }
 

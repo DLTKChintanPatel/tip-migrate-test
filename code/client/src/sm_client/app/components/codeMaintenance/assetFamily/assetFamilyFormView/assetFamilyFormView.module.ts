@@ -8,6 +8,7 @@ import { AssetFamilyFormView } from './assetFamilyFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -17,6 +18,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         assetFamilyFormViewState

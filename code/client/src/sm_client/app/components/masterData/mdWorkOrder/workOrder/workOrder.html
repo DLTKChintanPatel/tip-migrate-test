@@ -67,8 +67,14 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="adddate">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-                <input id='workOrder1' type="date" class="form-control input-sm" [(ngModel)]="workOrderData.adddate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
-                (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:6')" >
+                <tip-date-field
+                    inputId="workOrder1"
+                    className="form-control input-sm"
+                    [(value)]="workOrderData.adddate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="viewOnlyState" 
+                    (onFocusIn)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:6')">
+                </tip-date-field>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="subjobNum">{{vari[0].SUB_JOB_NUMBER}}</label>
@@ -92,8 +98,14 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vari[0].DATE_RELEASED}}</label>
-                <input id='workOrder3' type="date" class="form-control input-sm" [(ngModel)]="workOrderData.jobdate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
-                (focus)="helpModalListener(vari[0].DATE_RELEASED, 'Date_Released', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:10')" >
+                <tip-date-field
+                    inputId="workOrder3"
+                    className="form-control input-sm"
+                    [(value)]="workOrderData.jobdate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="viewOnlyState" 
+                    (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED, 'Date_Released', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:10')">
+                </tip-date-field>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
@@ -245,13 +257,25 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label>{{vari[0].CONF_EFFECTIVE_DATE}}</label>
-                <input id='workOrder21' type="date" [(ngModel)]="workOrderData.configEffDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control input-sm" max="9999-12-31"
-                (focus)="helpModalListener(vari[0].CONF_EFFECTIVE_DATE, 'Configuration_Effective_Date', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:28')" >
+                <tip-date-field
+                    inputId="workOrder21"
+                    className="form-control input-sm"
+                    [(value)]="workOrderData.configEffDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="viewOnlyState" 
+                    (onFocusIn)="helpModalListener(vari[0].CONF_EFFECTIVE_DATE, 'Configuration_Effective_Date', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:28')">
+                </tip-date-field>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="schCompleteDate">{{vari[0].DATE_COMPLETION_SCHEDULED}}</label>
-                <input id='workOrder22' type="date" class="form-control input-sm" [(ngModel)]="workOrderData.schCompleteDate" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" max="9999-12-31"
-                (focus)="helpModalListener(vari[0].DATE_COMPLETION_SCHEDULED, 'Date_Completion_Scheduled', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:11')" >
+                <tip-date-field
+                    inputId="workOrder22"
+                    className="form-control input-sm"
+                    [(value)]="workOrderData.schCompleteDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="viewOnlyState" 
+                    (onFocusIn)="helpModalListener(vari[0].DATE_COMPLETION_SCHEDULED, 'Date_Completion_Scheduled', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:11')">
+                </tip-date-field>
             </div>
             <!-- Should not be on Form View tab only on query -->
             <!-- <div class="col-sm-12 col-md-4 col-lg-4">

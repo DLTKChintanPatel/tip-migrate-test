@@ -222,7 +222,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
                         e.component.selectRows([this.selectedRelation], false);
                         this.selectedRelationIndex = e.row.rowIndex; 
                     } else {
-                        args.component.option('value', !args.value);
+                        e.setValue(!args.value);
                         e.cancel = true;
                     }
                 };

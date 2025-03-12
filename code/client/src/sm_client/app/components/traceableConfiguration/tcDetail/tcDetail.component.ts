@@ -1,5 +1,4 @@
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { TcDetailService } from './tcDetail.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
@@ -442,8 +441,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
            this.gridCanEdit = this.userCanEditLower;
        }
 
-       $log.info( "gridCanEdit: ", this.gridCanEdit );
-
        this.selectBOMPartRevContainer = "selectBOMPartRevContainerForTc";
     
        this.tcLowerAuditList = [];
@@ -557,9 +554,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
  
             if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( (this.domain.externalDomain.currentOperationInfo.operation) && ( this.domain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
-                console.log( 'view a Traceable Configuration record' );
             } else {
-                console.log( "user can't view a Traceable Configuration record" );
                 this.warningMessage = "You can't view selected Traceable Configuration";
                 this.tipSharedService.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
             }
@@ -701,7 +696,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( this.domain.snSetup && this.domain.snSetup.lockUlConfgCmnt == 'F' ) {
             isLockUlConfigCmnt = false;
         }
-        //console.log( 'lockUlConfigCmnt' );
         return ( ( ( ( typeof ( configurationComplete ) == "undefined" ) || ( configurationComplete == false ) ) && isLockUlConfigCmnt == false ) ? false : true );
     }
 
@@ -725,7 +719,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( this.domain.snSetup && this.domain.snSetup.lockPartRev == 'F' ) {
             isLockPartRev = false;
         }
-        //console.log( 'lockPartRev' );
         return ( ( ( ( typeof ( configurationComplete ) == "undefined" ) || ( configurationComplete == false ) ) && isLockPartRev == false ) ? false : true );
     }
 
@@ -1263,7 +1256,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
            
             let promise = new Promise((resolve)=>{
                 resolve([]);
@@ -1298,10 +1290,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     }
                 }, 0);
             });
-            // }
 
-            let element = this.lookUpUIElementById?.get('lowerLevelComments');
-            element.isReadOnly = this.isLowerCommentReadOnly();
+            if (this.lookUpUIElementById?.get("lowerLevelComments")) {
+                this.lookUpUIElementById.get("lowerLevelComments").isReadOnly = this.isLowerCommentReadOnly();
+            }
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<TcLowerLevel, number>) => {
@@ -1386,7 +1378,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<TcLowerLevel, number>) => {
-            $log.info( 'onRowUpdating', e );
             this.oldTcLowerLevel = lodash.cloneDeep(e.oldData);
             for (let column of gridConfig.columns) {
                 if (column['allowEditing']) {
@@ -1415,10 +1406,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
             this.performSnUpperLevelRevValidation();
             this.tcDetailService.rowUpdating(e, this);
-        };
-
-        gridConfig.onRowClick = ( e ) =>{
-            $log.info( 'onRowClick', e );
         };
 
         gridConfig.onRowUpdated = ( e: RowUpdatedEvent<TcLowerLevel, number> ) => {
@@ -1452,7 +1439,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
 
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onCellPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "llSerialNumber") {
                 if (this.shouldPaintCellBackgroundInBlue(e.data.traceBySerialNumber, e.data.llComponentType)) {
                     e.cellElement.classList.add('tip-required-traceability-blue-background');
@@ -1735,7 +1721,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
           
         };
         this.tcDetailService.filterTraceableConfiguration( params ).subscribe( data => {
-            $log.info( "getTcLowerLevelList: ", data );
             let message = data.message;
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1846,7 +1831,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     tcShowData ( data: TcGetResponseDTO ): string {
         let self = this;
-        $log.info( "getTcLowerLevelList: ", data );
         if ( data.message ) {
             return data.message;
         } else {
@@ -1897,6 +1881,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
            setTimeout(() => {
                 this.filterChange();
             }, 1000, true, self );
+            self.initializeUILayout();
             if (self.snUpperLevel && self.snUpperLevel.ulsn > 0) {
                 if (!self.isScreenViewOnly || self.userCanEditLower) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -2089,7 +2074,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
-        $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
@@ -2135,7 +2119,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         params.ulsn = this.snUpperLevel.ulsn;
         var self = this;
         this.tcDetailService.getTcUpperLevelAudit( params ).subscribe ( data => {
-            $log.info( "getTcUpperLevelAudit: ", data );
             let message = data.message;
             if ( message ) {
                 self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
@@ -2189,10 +2172,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             var self = this;
 
             this.tcDetailService.getTcLowerLevelAudit( params ).subscribe ( data => {
-                $log.info( "getTcLowerAudit: ", data );
                 let message = data.message;
                 if ( message ) {
-                    console.log( 'message', message );
                 } else {
                     self.tcLowerAuditList = data.lowerLevelHistList ? data.lowerLevelHistList : [];
                     this.loadLowerLevelAuditCommentAttachments( self.tcLowerAuditList[0] );
@@ -2441,7 +2422,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     checkDeviceApprovalForUpperLevel(selectedUpperLevel) {
-        $log.info('onclickExceptions Onclick');
         let param = {
             "loginId":             this.userData.loginId,
             "businessUnit":        this.userData.businessUnit,
@@ -2509,7 +2489,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady');
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -2565,7 +2544,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         return this.tcDetailService.getSnPwAdmin( params )
             .subscribe( data => {
-                $log.info( 'getSnPwAdmin: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
                   
@@ -2655,7 +2633,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         params.partNumber = row.llPartNumber;
         var self = this;
         this.tcDetailService.getTcLowerAudit( params ).subscribe ( data => {
-            $log.info( "getTcLowerAudit: ", data );
             let message = data.message;
             if ( message ) {
                 self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
@@ -2933,13 +2910,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             if (!success) {
                                 return;
                             }
-                            console.log( self.snUpperLevel );
                             let params = {
                                 "snUpperLevel": self.snUpperLevel,
                                 "businessUnit": self.userData.businessUnit
                             };
                             self.tcDetailService.completeTraceableConfigureation( params ).subscribe( data => {
-                                $log.info( "getTcLowerLevelList: ", data );
                                 let message = data.message;
                                 if ( message ) {
                                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
@@ -3090,7 +3065,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     updateLowerLevelCommentsText () {
-        $log.info( 'updateTaskPlanText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
             row.isModified = true;
@@ -3102,7 +3076,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     saveLowerLevelAttachments ( attachmentGrp ) {
-        $log.info( 'updateTaskPlanText ' );
         let row = this.getSelectedRow();
         if (this.targetRow) {
             row = this.targetRow;
@@ -3116,10 +3089,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     updateUpperLevelCommentsText () {
-        $log.info( 'updateUpperLevelCommentsText' );
         this.snUpperLevel.upperLevelComments = this.domain.upperLevelComments;
         this.isUpperLevelCommentsChange = true;
-        console.log( this.snUpperLevel );
         //$("#saveSFETcDetailFrom").removeAttr("disabled");
         this.dataModified();
     }
@@ -3233,7 +3204,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     // Navigation
     prevRecord () {
-        $log.info( 'prevRecord' );
         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
             this.loadChangedTcRecord();
@@ -3241,7 +3211,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     nextRecord () {
-        $log.info( 'nextRecord' );
         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1 ) {
             this.domain.currentRecordIndex++;
             this.loadChangedTcRecord();
@@ -3249,7 +3218,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     firstRecord () {
-        $log.info( 'firstRecord' );
         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
             this.domain.currentRecordIndex = 0;
             this.loadChangedTcRecord();
@@ -3257,7 +3225,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     lastRecord () {
-        $log.info( 'lastRecord' );
         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.loadChangedTcRecord();
@@ -3329,9 +3296,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "caption":   this.lang.OPERATION_CODE_DESC
             }
             ],
-            "onContentReady": (e) => {
-                $log.info("onContentReady up: ", e);
-            },
             "masterDetail": {
                 "enabled":  true,
                 "template": function (container, options) {
@@ -3354,9 +3318,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             "columnAutoWidth": true,
                             "onRowClick":      (info) => {
                                 info.jQueryEvent.stopPropagation();
-                            },
-                            "onInitialized": (e) => {
-                                $log.info("onInitialized in: ", e);
                             },
                             "columns": [ {
                                 "alignment": 'center',
@@ -4260,7 +4221,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -4271,7 +4231,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let BOMPartRevRowSelectedData = e.data;
                 if ( BOMPartRevRowSelectedData ) {
@@ -4370,7 +4329,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     clickAddLower() {
-        $log.info("clickAddLower");
         let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
         dataGrid.saveEditData().then(() => {
             const newRecord = this.setNewRowValues();
@@ -4386,7 +4344,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     clickDeleteLower() {
-        $log.info("clickDeleteLower");
         let dataGrid = this.tcLowerLevelGrid?.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         let indices = dataGrid.getSelectedRowKeys().map(function(key) {
@@ -4419,7 +4376,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     setNewRowValues() {
-        $log.info("setNewRowValues");
         let data = this.tcDetailService.getTcNewDataRowObjDefaults(this.domain.tcSelectedRow.ulsn, this.domain.tcSelectedRow.businessUnit, this.domain.tcSelectedRow.ulQuantity, this.userData.loginId);
         data.id = this.nextId++;
         data.allowRevDifference = (this.snSetupObj && this.snSetupObj.defaultAllowRevDiffValue == 'T') ? 'T' : 'F';
@@ -4463,7 +4419,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 200;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
@@ -4494,7 +4449,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 200;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
@@ -4528,7 +4482,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
@@ -4542,7 +4495,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
@@ -4557,7 +4509,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 150;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
@@ -4577,7 +4528,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         editorConfig.height = 150;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
@@ -5084,12 +5034,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         this.domain.uiLayout = result;
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
-                        }
-                    } else {
-                        if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                 });
@@ -6019,7 +5964,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
              
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                console.log(data.message);
             } else {
                 if (data.itemMaster) {
                     options.data.partDesc = data.itemMaster.partDesc;

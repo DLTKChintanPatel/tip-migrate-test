@@ -73,7 +73,7 @@
                 </div>
                 <div [hidden]="domain.hideField.planNumber" class="equal-margin has-feedback" >
                     <label>{{ vari[0].PLAN_NUMBER}}</label>
-                    <input id='specificInstruction1' type="text" validate-number max="999999999" min="0" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planNumber" readonly
+                    <input id='specificInstruction1' type="text" validate-number max="999999999" min="0" class="form-control" [ngModel]="domain.currentSelectedSpecificInstructionRecord.planNumber" readonly
                     (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:4')" >
                 </div>
                 <div class="equal-margin margin-btn-rows" >
@@ -105,12 +105,12 @@
                 </div>
                 <div [hidden]="domain.hideField.approvalStatus" class="equal-margin has-feedback" >
                     <label>{{ vari[0].APPROVAL_STATUS}}</label>
-                    <input id='specificInstruction6' type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly
+                    <input id='specificInstruction6' type="text" class="form-control" [ngModel]="domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly
                     (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:9')" >
                 </div>
                 <div [hidden]="domain.hideField.approvalType" class="equal-margin has-feedback" >
                     <label>{{ vari[0].APPROVAL_TYPE}}</label>
-                    <input id='specificInstruction7' type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly
+                    <input id='specificInstruction7' type="text" class="form-control" [ngModel]="domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly
                     (focus)="helpModalListener(vari[0].APPROVAL_TYPE, 'APPROVAL_TYPE', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:10')" >
                 </div> 
             </div>
@@ -142,7 +142,7 @@
                 </div>
                 <div [hidden]="domain.hideField.planRevision" class="equal-margin has-feedback" >
                     <label>{{ vari[0].PLAN_REVISION}}</label>
-                    <input id='specificInstruction10' type="text" class="form-control" [value]="domain.currentSelectedSpecificInstructionRecord.planRevision" readonly
+                    <input id='specificInstruction10' type="text" class="form-control" [ngModel]="domain.currentSelectedSpecificInstructionRecord.planRevision" readonly
                     (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:14')" >
                 </div>
             </div>

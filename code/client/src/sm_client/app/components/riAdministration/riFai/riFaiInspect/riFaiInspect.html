@@ -8,8 +8,14 @@
                         <label class="pull-right" attr.title="{{vari[0].DATE_FAI}}">{{vari[0].DATE_FAI}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input id='riFaiInspect1' type="date" class="form-control" [(ngModel)]="domain.currentRecord.firstDate" (ngModelChange)="valChanged()" [disabled]="userViewOnly"
-                        (focus)="helpModalListener(vari[0].DATE_FAI, 'Date_first_article', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:0')" >
+                        <tip-date-field
+                            inputId="riFaiInspect1"
+                            className="form-control"
+                            [(value)]="domain.currentRecord.firstDate"
+                            (onValueChanged)="valChanged()"
+                            [readOnly]="userViewOnly" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_FAI, 'Date_first_article', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:0')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -134,8 +140,13 @@
                         <label class="pull-right" attr.title="{{vari[0].DATE_COMPLETED}}">{{vari[0].DATE_COMPLETED}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input id='riFaiInspect9' type="date" class="form-control" [(ngModel)]="domain.currentRecord.dateCompleted"
-                                readonly (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:12')" >
+                        <tip-date-field
+                            inputId="riFaiInspect9"
+                            className="form-control"
+                            [(value)]="domain.currentRecord.dateCompleted"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:12')" 
+                            readOnly="true">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -193,8 +204,13 @@
                                     <label class="pull-right" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
                                 </div>
                                 <div class="col-md-5">
-                                    <input id='riFaiInspect11' type="date" class="form-control" [(ngModel)]="domain.currentRecord.dateModified" readonly
-                                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:15')" >
+                                    <tip-date-field
+                                        inputId="riFaiInspect11"
+                                        className="form-control"
+                                        [(value)]="domain.currentRecord.dateModified"
+                                        (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:15')" 
+                                        readOnly="true">
+                                    </tip-date-field>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -234,8 +250,13 @@
                                     <label class="pull-right" attr.title="{{vari[0].DATE_REVIEWED}}">{{vari[0].DATE_REVIEWED}}</label>
                                 </div>
                                 <div class="col-md-5">
-                                    <input id='riFaiInspect14' type="date" class="form-control" [(ngModel)]="domain.currentRecord.reviewDate" readonly
-                                    (focus)="helpModalListener(vari[0].DATE_REVIEWED, 'Date_Revised_or_Date_Reviewed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:18')" >
+                                    <tip-date-field
+                                        inputId="riFaiInspect14"
+                                        className="form-control"
+                                        [(value)]="domain.currentRecord.reviewDate"
+                                        (onFocusIn)="helpModalListener(vari[0].DATE_REVIEWED, 'Date_Revised_or_Date_Reviewed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:18')"
+                                        readOnly="true">
+                                    </tip-date-field>
                                 </div>
                             </div>
                         </fieldset>

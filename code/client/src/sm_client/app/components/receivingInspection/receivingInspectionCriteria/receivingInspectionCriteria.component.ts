@@ -840,15 +840,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
-                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
-                    && this.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !this.canEditQtyFields(e.row.data)) {
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
-                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
-                    && this.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !this.canEditQtyFields(e.row.data)) {
                     e.cancel = true;
                     return;
                 }
@@ -1102,6 +1098,21 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         gridConfig.toolbar = this.receivingInspectionCriteriaGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
+
+	canEditQtyFields(data: any): boolean {
+		return (data.sampleSize >= 0
+			&& (!this.isNonBlankAttributeCriteria(data) || (data.measurementType == 'A' && data.sampleSize > 1) 
+				|| this.isMeasureRequiredForVariableCriteria(data))
+			&& this.countRIResultRows(data.riResultPk) == 1);
+	}
+
+	isNonBlankAttributeCriteria(criteria: any): boolean {
+		return criteria.measurementType == 'A' && criteria.critType !== 'X';
+	}
+
+	isMeasureRequiredForVariableCriteria(criteria: any): boolean {
+		return criteria.measurementType == 'V' && criteria.measurementReq == 'T';
+	}
 
     changeSelectedRow(){
         this.dataGrid?.getGridInstance().selectRows([this.domain.selectedCriteria], false );

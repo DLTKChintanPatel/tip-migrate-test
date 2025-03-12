@@ -38,7 +38,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     smListGridContainer: string;
     smListGenericName: string;
     caTypeListGridContainer: string;
-    vnumbers: string;
     pivotGridConfig: TipPivotGridConfig = {};
     smListGridConfig: any;
     loadPivotGrid: boolean;
@@ -72,7 +71,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
         }
         this.caTypeListGridContainer = 'caTypeListGridContainer';
-        this.vnumbers = this.userData.suppliers;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
         let self = this;
@@ -269,8 +267,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             $log.info("defaultSuppliers: " + data);
             if ( data ) {
                 $log.info("vnumbers: " + data.vnumbers.length);
-                this.angularDataService.getUser().getUserData().suppliers = new Set(data.vnumbers);
-                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
+                this.angularDataService.getUser().getUserData().suppliers = data.vnumbers;
+                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             }
         });
     }

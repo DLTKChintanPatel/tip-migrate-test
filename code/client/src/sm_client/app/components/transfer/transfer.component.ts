@@ -360,7 +360,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
             this.setStateParamsForSaml();
         }
 
-        console.log("<<===== These are the stateParams ====>>"+this.stateParams.state);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && this.stateParams) {
                 let state = this.stateParams.state;
@@ -717,7 +716,17 @@ export class TransferComponent extends BaseComponentController implements OnInit
     }
 
     reAuthAttemptNo() {
-        window.localStorage.clear();
+        if(window.localStorage.getItem("chgPwNextLogin") && window.localStorage.getItem("loginIdModify")) {
+            window.localStorage.removeItem('chgPwNextLogin');
+            window.localStorage.removeItem('confirmpassword');
+            window.localStorage.removeItem('loginIdModify');
+            window.localStorage.removeItem('loginIdToChangePassword');
+            window.localStorage.removeItem('newpassword');
+            window.localStorage.removeItem('password');
+        } else {
+            window.localStorage.clear();
+        }
+        
 		setTimeout(() => {
             window.close();
         }, 2000);
@@ -1376,7 +1385,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
     forceChangePasswordOrDoTransfer(): void {
         this.forcePasswordChange = this.userData.forcePasswordChange;
-        $log.info("forcePasswordChange: " + this.forcePasswordChange);
         if ( this.forcePasswordChange === 'T' ) {
             this.openForcePassword();
         } else {

@@ -9,4 +9,5 @@ export interface FindFormProjectListRequestDTO extends BaseRequestDTO {
     contractType?: string;
     useProgramToProject?: string;
     programCode?: string;
+    fromContractFindForm?: boolean;
 }

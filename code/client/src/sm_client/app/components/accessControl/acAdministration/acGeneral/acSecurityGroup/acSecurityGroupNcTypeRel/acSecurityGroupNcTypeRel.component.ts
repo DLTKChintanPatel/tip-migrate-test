@@ -88,7 +88,10 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             if (self.domain.currentSelectedRecord.securityGroup) {
-                self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
+                if(!this.checkDuplicateNcType()) {
+                    self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
+                    this.changeAccessType();
+                }
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -302,17 +305,9 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
             } else if (index == self.selectedRelationIndex) {
                 self.oldRecord.gsecToNcTypePk = e.data.gsecToNcTypePk;
             }
-            // self.gridDataCopyBeforeInserting = angular.copy(self.secGrpToNcTypeRelationGridData);
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
-            // if (!e.row) {
-            //     return;
-            // }
-            // self.selectedRelationIndex = e.row.rowIndex;
-            // self.selectedRow = self.secGrpToNcTypeRelationGridData[self.selectedRelationIndex];
-            // e.component.selectRowsByIndexes( this.selectedRelationIndex );
 
             if ( e.dataField == "ncType" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
@@ -323,44 +318,60 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                 };
             }
             if ( e.parentType == 'dataRow' && e.dataField == "allowCreate" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.allowCreate = args.value == true ? 'T' : 'F';
-                    self.selectedRelation.allowCreate = e.row.data.allowCreate;
-                    if (self.selectedRelation.allowCreate == 'T') {
-                        e.row.data.allowEdit = 'T';
-                        self.selectedRelation.allowEdit = 'T';
-                    }
-                    self.dataModified(true, false);
-                };
+                if(lodash.get(self, 'domain.currentSelectedRecord.allowDenyNcType') === 'D'){
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.allowCreate = args.value == true ? 'T' : 'F';
+                        self.selectedRelation.allowCreate = e.row.data.allowCreate;
+                        if (self.selectedRelation.allowCreate == 'T') {
+                            e.row.data.allowEdit = 'T';
+                            self.selectedRelation.allowEdit = 'T';
+                        }
+                        self.dataModified(true, false);
+                    };
+                }
             }
             if ( e.parentType == 'dataRow' && e.dataField == "allowEdit" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.allowEdit = args.value == true ? 'T' : 'F';
-                    self.selectedRelation.allowEdit = e.row.data.allowEdit;
-                    if (self.selectedRelation.allowCreate == 'T') {
-                        e.row.data.allowEdit = 'T';
-                        self.selectedRelation.allowEdit = 'T';
-                    }
-                    self.dataModified(true, false);
-                };
+                if(lodash.get(self, 'domain.currentSelectedRecord.allowDenyNcType') === 'D'){
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.allowEdit = args.value == true ? 'T' : 'F';
+                        self.selectedRelation.allowEdit = e.row.data.allowEdit;
+                        if (self.selectedRelation.allowCreate == 'T') {
+                            e.row.data.allowEdit = 'T';
+                            self.selectedRelation.allowEdit = 'T';
+                        }
+                        self.dataModified(true, false);
+                    };
+                }
             }
             if ( e.dataField == "allowView" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.allowView = args.value == true ? 'T' : 'F';
-                    self.selectedRelation.allowView = e.row.data.allowView;
-                    self.dataModified(true, false);
-                };
+                if(lodash.get(self, 'domain.currentSelectedRecord.allowDenyNcType') === 'D'){
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.allowView = args.value == true ? 'T' : 'F';
+                        self.selectedRelation.allowView = e.row.data.allowView;
+                        self.dataModified(true, false);
+                    };
+                }
             }
             if ( e.dataField == "allowClose" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.allowClose = args.value == true ? 'T' : 'F';
-                    self.selectedRelation.allowClose = e.row.data.allowClose;
-                    self.dataModified(true, false);
-                };
+                if(lodash.get(self, 'domain.currentSelectedRecord.allowDenyNcType') === 'D'){
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        $log.info( 'onValueChanged', args );
+                        e.row.data.allowClose = args.value == true ? 'T' : 'F';
+                        self.selectedRelation.allowClose = e.row.data.allowClose;
+                        self.dataModified(true, false);
+                    };
+                }
             }
         };
 
@@ -502,6 +513,49 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         let currentDate:any = new Date();
         currentDate = dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    changeAccessType() {
+        if(this.domain.currentSelectedRecord.allowDenyNcType == 'D') {
+            this.secGrpToNcTypeRelationGridData.forEach(row => {
+                row.allowCreate = 'F';
+                row.allowClose = 'F';
+                row.allowView = 'F';   
+                row.allowEdit = 'F'; 
+            });
+        
+            let params:SecGrpToNcTypeRelSaveRequestDTO = {
+                "secGrpToNcTypeRelList": this.secGrpToNcTypeRelationGridData,
+                "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
+                "businessUnit":           this.userData.businessUnit
+            };
+
+            this.angularDataService.updateSecGrpToNcTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.secGrpToNcTypeRelationGridData = data.securityGrpToNcTypeRelList;
+                    this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.secGrpToNcTypeRelationGridData);
+                    this.secGrpToNcTypeGridComponent.getGridInstance().refresh();
+                }
+            });
+        } 
+    } 
+
+    checkDuplicateNcType(): boolean {
+        const data = lodash.cloneDeep(this.selectedRelation);
+        if (!data?.ncType) return false;
+        const isDuplicate = this.gridDataCopyBeforeInserting.some(
+            item => item.ncType === data.ncType && this.relationNewRecord
+        );
+
+        if (isDuplicate) {
+            const warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_REL_EXIST");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+    
+        return false;
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

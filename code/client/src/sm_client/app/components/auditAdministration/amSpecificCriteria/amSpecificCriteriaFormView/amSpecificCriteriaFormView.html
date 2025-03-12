@@ -73,8 +73,14 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED }}</label>
-                <input id='amSpecificCriteriaFormView6' type="date" [ngModel]="domain.record.critDate" class="form-control" tabindex="32001" readonly
-                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:8')" />                
+                <tip-date-field
+                    inputId="amSpecificCriteriaFormView6"
+                    className="form-control"
+                    [ngModel]="domain.record.critDate" 
+                    tabindex="32001" 
+                    (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:8')" 
+                    readOnly="true">
+                </tip-date-field>                
             </div>
             <div class="col-sm-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].REVISED_BY }}</label>
@@ -98,17 +104,17 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].MINIMUM }}</label>
-                            <input id='amSpecificCriteriaFormView9' type="text" validate-number [(ngModel)]="domain.record.minScore" [disabled]="readOnly" class="form-control"
+                            <input id='amSpecificCriteriaFormView9' type="text" validate-number makeValidFloatingPointData [integerLen]="6" [floatLen]="1" [(ngModel)]="domain.record.minScore" [disabled]="readOnly" class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:12')" />                
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].MAXIMUM }}</label>
-                            <input id='amSpecificCriteriaFormView10' type="text" validate-number [(ngModel)]="domain.record.maxScore" [disabled]="readOnly" class="form-control"
+                            <input id='amSpecificCriteriaFormView10' type="text" validate-number makeValidFloatingPointData [integerLen]="6" [floatLen]="1" [(ngModel)]="domain.record.maxScore" [disabled]="readOnly" class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:13')"/>                
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].WEIGHT }}</label>
-                            <input id='amSpecificCriteriaFormView11' type="text" validate-number [(ngModel)]="domain.record.weight" [disabled]="readOnly"  class="form-control"
+                            <input id='amSpecificCriteriaFormView11' type="text" validate-number makeValidFloatingPointData [integerLen]="6" [floatLen]="1" [(ngModel)]="domain.record.weight" [disabled]="readOnly"  class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].WEIGHT, 'Weight_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:14')"/>                
                         </div>
                     </div>       

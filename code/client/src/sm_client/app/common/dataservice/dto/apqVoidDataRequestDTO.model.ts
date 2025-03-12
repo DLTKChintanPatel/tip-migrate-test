@@ -4,5 +4,5 @@ export interface ApqVoidDataRequestDTO  {
     apqPo?: string;
     apqLn?: number;
     apqStatus?: string[];
-    supplierSiteCodeMap?: Map<string, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

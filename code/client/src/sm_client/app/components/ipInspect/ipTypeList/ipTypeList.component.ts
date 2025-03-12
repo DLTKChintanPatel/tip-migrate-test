@@ -1,6 +1,4 @@
-// LINT_TAG 1BEF52B77F601A7895C6A9B859DC1038ECFB51BF029C8E97AE003381A790D69C
 'use strict';
-import $log from 'hlog';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {IpTypeListService} from "./ipTypeList.service";
@@ -48,7 +46,6 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
     getIpTypeList () {
         if ( !this.domain.ipTypes ) {
             this.ipTypeListService.getIpTypeList().subscribe( data => {
-                $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data.message } );
                 } else {
@@ -69,18 +66,13 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( [0] );
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.navigateToIdentificationTab( e.data );
             }
@@ -89,7 +81,6 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
     }
 
     navigateToIdentificationTab ( typeData ) {
-        $log.info( 'navigateToIpIdentification', typeData );
         this.domain.clear();
         this.domain.setIpType( typeData );
         this.domain.setIsStateFromIpUIConfig( true );

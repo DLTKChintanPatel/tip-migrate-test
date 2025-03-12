@@ -1,8 +1,5 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
-
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableElementTransactionsListService } from './traceableElementTransactionsList.service';
 import {TraceableElementTransactionsDomain, TraceableElementTransactionsDomainEventTypes} from '../traceableElementTransactions.domain';
@@ -84,7 +81,6 @@ export class TraceableElementTransactionsList extends BaseComponentController im
             };
             this.traceableElementTransactionsListService.getTransactionsHistory( params )
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {

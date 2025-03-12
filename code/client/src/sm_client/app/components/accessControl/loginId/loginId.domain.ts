@@ -79,12 +79,18 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
 
     constructor() {
         super();
+        this.userData = {};
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(userData: any): void {
+        this.setUserData(userData);
+    }
+
+    setUserData(userData: any): void {
         this.userData = userData;
     }
+
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }

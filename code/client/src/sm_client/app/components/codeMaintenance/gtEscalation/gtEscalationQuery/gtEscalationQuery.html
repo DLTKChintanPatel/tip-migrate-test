@@ -19,14 +19,23 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                     <label class="wrap-lablel">{{vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
-                    <input id='gtEscalationQuery2' type="date" class="form-control" [(ngModel)]="domain.queryData.escCalibDate" name="none" (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                    <tip-date-field
+                        inputId="gtEscalationQuery2"
+                        className="form-control"
+                        [(value)]="domain.queryData.escCalibDate"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                    </tip-date-field>
                 </div><br />
             </div>
 
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                     <label class="wrap-lablel">{{vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
-                    <input id='gtEscalationQuery3' type="date" class="form-control" [(ngModel)]="domain.queryData.escTransDate" name="none">
+                    <tip-date-field
+                        inputId="gtEscalationQuery3"
+                        className="form-control"
+                        [(value)]="domain.queryData.escTransDate">
+                    </tip-date-field>
                 </div><br />
             </div>
         </div>

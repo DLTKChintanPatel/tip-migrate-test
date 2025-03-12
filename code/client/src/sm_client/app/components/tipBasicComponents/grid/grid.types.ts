@@ -191,6 +191,7 @@ export type TipGridConfigPreparationParams = {
 	"isListGrid"?: boolean,
 	"performTaskAfterQueryFunc": () => void,
 	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
+	"isMultiSelect"?: boolean,
 }
 
 export type TipPaginatedGridStateInfo = {
@@ -204,7 +205,6 @@ export type TipPaginatedGridStateInfo = {
 	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
 	"listQueryInitiated"?: boolean,
     "rowKey"?: string,
-    "loadOptions"?: { [key: string]: string; },
 
 	// below properties are to be removed along with the usages
     "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>,

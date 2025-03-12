@@ -94,7 +94,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     addCol: {[key: string]: QueryBuilderField;};
     allSelectedListRows: AuditListResultDTO[];
     auditListGridData: AuditListResultDTO[];
-    loadOptions:  Map<string, string> | { [key: string]: string };
+    loadOptions: { [key: string]: string };
     currentPageIndex: number;
     pageSize: number;
     selectedRowKeys: any[] = [];
@@ -112,6 +112,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     navigationList: any[];
     navigationIndex: number | undefined;
     navigationAcrossPagesFlag: boolean = false;
+    isPivotGridUpdated: boolean;
 
     constructor() {
         super();
@@ -139,6 +140,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     }
 
     clear() {
+        this.amPwadmin = {};
+        this.clearAndInitiate();
     }
 
     clearAndInitiate(clearAddCol: boolean = true) {
@@ -164,15 +167,16 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     }
 
     initGridStateInfo() {
-            if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-                    || !this.previousState.includes('app.auditprocess') || isObjectNullOrEmpty(this.lastQuery)) {
-                this.gridStateInfo = {};
-                this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
-                this.gridStateInfo.pageData = new Map<number, any[]>();
-                this.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
-                this.gridStateInfo.selectedRowDataAcrossPagesList = [];
-				this.gridStateInfo.allSelectedRows = [];
-            }
+        const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
+
+        if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
+                || !this.previousState.includes('auditprocess') || isObjectNullOrEmpty(this.lastQuery)) {
+            this.gridStateInfo = {};
+            this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+            this.gridStateInfo.pageData = new Map<number, any[]>();
+            this.gridStateInfo.allSelectedRows = [];
+            this.gridStateInfo.listQueryInitiated = listQueryInitiated;
+        }
     }
 
     setCurrentGridResults(results: AuditListResultDTO[]) {

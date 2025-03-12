@@ -157,10 +157,18 @@
                     <label>{{lang.DATE_ADDED_TO_SYSTEM}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <input id='workOrderFindForm21' type="date" class="form-control" [(ngModel)]="findFormData.adddate" />
+                    <tip-date-field
+                        inputId="workOrderFindForm21"
+                        className="form-control"
+                        [(value)]="findFormData.adddate">
+                    </tip-date-field>
                 </div>
                 <div class="col-sm-4">
-                    <input id='workOrderFindForm22' type="date" class="form-control" [(ngModel)]="findFormData.adddate2" />
+                    <tip-date-field
+                        inputId="workOrderFindForm22"
+                        className="form-control"
+                        [(value)]="findFormData.adddate2">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -168,10 +176,18 @@
                     <label>{{lang.DATE_RELEASED}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <input id='workOrderFindForm23' type="date" class="form-control" [(ngModel)]="findFormData.jobdate" />
+                    <tip-date-field
+                        inputId="workOrderFindForm23"
+                        className="form-control"
+                        [(value)]="findFormData.jobdate">
+                    </tip-date-field>
                 </div>
                 <div class="col-sm-4">
-                    <input id='workOrderFindForm24' type="date" class="form-control" [(ngModel)]="findFormData.jobdate2" />
+                    <tip-date-field
+                        inputId="workOrderFindForm24"
+                        className="form-control"
+                        [(value)]="findFormData.jobdate2">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -179,10 +195,18 @@
                     <label>{{lang.DATE_COMPLETE_SCHED}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <input id='workOrderFindForm25' type="date" class="form-control" [(ngModel)]="findFormData.schCompleteDate" />
+                    <tip-date-field
+                        inputId="workOrderFindForm25"
+                        className="form-control"
+                        [(value)]="findFormData.schCompleteDate">
+                    </tip-date-field>
                 </div>
                 <div class="col-sm-4">
-                    <input id='workOrderFindForm26' type="date" class="form-control" [(ngModel)]="findFormData.schCompleteDate2" />
+                    <tip-date-field
+                        inputId="workOrderFindForm26"
+                        className="form-control"
+                        [(value)]="findFormData.schCompleteDate2">
+                    </tip-date-field>
                 </div>
             </div>
 

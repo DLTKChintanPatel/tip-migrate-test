@@ -6,6 +6,7 @@ import { MotdQuery } from "./motdQuery.component";
 import { motdQueryState } from "./motdQuery.state";
 import { FormsModule } from "@angular/forms";
 import { DxCheckBoxModule } from "devextreme-angular";
+import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
@@ -14,6 +15,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
         FormsModule,
 		TipTrimSpaceModule,
         DxCheckBoxModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 motdQueryState

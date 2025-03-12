@@ -1,4 +1,3 @@
-// LINT_TAG 9147E9B65653A8BFAF59DD28BE7715F49EF126CDD022B0F1C889F75C11AF9535
 /**
  * Base controller class
  */
@@ -23,9 +22,8 @@ import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 import { map } from 'rxjs/operators';
 import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
-import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
+import { dateToFrmtDateDetailed, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
-import { ValueChangedEvent } from 'devextreme/ui/check_box';
 import { Enums, MESSAGE_DIALOG_BOX } from './common/enums-angular';
 import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
@@ -34,7 +32,7 @@ import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUs
 import { NotificationService } from '../common/notification/notification.service';
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
-
+import { UserData } from '../common/user/user';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -50,7 +48,7 @@ const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", 
 
 class BaseComponentController {
     vari:any;
-    userData: any;
+    userData: UserData;
     messageHandler: any;
     stateTransitionList: string[];
     stateToList: string[];
@@ -376,12 +374,10 @@ class BaseComponentController {
 
     removeOrAddListeners(add) {
         if (window.addEventListener) {
-            $log.info("removeOrAddListeners remove: " + "window");
             window.removeEventListener("message", this.messageHandler, false);
             window.removeEventListener("beforeunload", this.beforeunloadHandler, false);
             window.removeEventListener("unload", this.unloadHandler, false);
         } else {
-            $log.info("removeOrAddListeners remove: " + "no window");
             (<any>window).detachEvent("onmessage", this.messageHandler);
             (<any>window).detachEvent("onunload", this.unloadHandler);
             (<any>window).detachEvent("onbeforeunload", this.beforeunloadHandler);
@@ -389,12 +385,10 @@ class BaseComponentController {
 
         if (add) {
             if (window.addEventListener) {
-                $log.info("removeOrAddListeners add: " + "window");
                 window.addEventListener("message", this.messageHandler, false);
                 window.addEventListener("beforeunload", this.beforeunloadHandler, false);
                 window.addEventListener("unload", this.unloadHandler, false); //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
             } else {
-                $log.info("removeOrAddListeners add: " + "no window");
                 (<any>window).attachEvent("onmessage", this.messageHandler);
                 (<any>window).attachEvent("onunload", this.unloadHandler);
                 (<any>window).attachEvent("onbeforeunload", this.beforeunloadHandler);
@@ -437,12 +431,12 @@ class BaseComponentController {
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
-        $log.info("Component CleanUp");
         switch (eventType) {
             case "tip:download":
                 break;
             case "tip:logout":
             case "unloadHandler":
+				sessionStorage.clear();
                 this.removeOrAddListeners(false);
                 break;
         }
@@ -921,6 +915,10 @@ class BaseComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+    getMenuAccessMatch(match: string): string {
+        return this.getMenuAccess(match).accessType;
     }
 
     getMenuAccess (match) {

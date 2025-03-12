@@ -17,6 +17,7 @@ import { MachineCodeFindFormModule } from "../../../../common/findFormAngular/ma
 import { LoginIdFindFormModule } from "../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { WorkCenterFindFormModule } from "../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
@@ -34,6 +35,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
       LoginIdFindFormModule,
       WorkCenterFindFormModule,
       TipAttributeDirectivesModule,
+      TipDateFieldModule,
       UIRouterModule.forChild({
         states: [
             spcPastResultsQueryState

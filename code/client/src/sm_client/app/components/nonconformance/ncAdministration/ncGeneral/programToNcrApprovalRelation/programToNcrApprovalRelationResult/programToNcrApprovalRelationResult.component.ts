@@ -383,7 +383,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
                         "ncProgramToLoginPk": data[i].ncProgramToLoginPk ? data[i].ncProgramToLoginPk : 0,
                         "programCode":        this.domain.currentSelectedRecord.programCode,
                         "loginid":            loginid,
-                        "whoModified":        this.userData.loginid,
+                        "whoModified":        this.userData.loginId,
                         "dateModified":       this.getCurrentDate(),
                         "businessUnit":       this.userData.businessUnit,
                         "origBusinessUnit":   this.userData.businessUnit,

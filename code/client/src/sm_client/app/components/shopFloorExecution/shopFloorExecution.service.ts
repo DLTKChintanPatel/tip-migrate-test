@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import moment from "moment";
 import { ActionItemHistoryRequestDTO } from "../../common/dataservice/domain/actionItemHistoryRequestDTO.model";
 import { ActionItemSaveUpdateRequestDTO } from "../../common/dataservice/dto/actionItemSaveUpdateRequestDTO.model";
@@ -238,7 +237,6 @@ export class ShopFloorExecutionService {
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-        $log.info("getAllCustomElements");
         return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
     }
 

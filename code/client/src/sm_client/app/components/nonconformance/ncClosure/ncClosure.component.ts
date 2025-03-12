@@ -11,7 +11,6 @@ import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
-import $log from 'hlog';
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
@@ -181,7 +180,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            $log.info("CANCEL_DATA");
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
 
@@ -886,7 +884,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     processToNextStatus(): void {
-        $log.info('processToNextStatus');
         let params: NcProcessToNextStatusRequestDTO = {
             "ncsn":                    this.ncRecord.ncsn,
             "businessUnit":            this.userData.businessUnit,
@@ -1006,7 +1003,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     setActiveRecord(index: number): void {
-        $log.info('setActiveRecord');
         if (!isNullOrEmpty(this.ncData.nclinesCls) && index != this.currentLetterScope.currentNumber && index >= 0 && index < this.ncData.nclinesCls.length) {
             // No need to hit the server if nothing changed
             if (this.domain.isNcUpdating) {
@@ -1052,7 +1048,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     clickCancel(): void {
-        $log.info('clickCancel');
         // let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
         this.ncLineItem = this.ncData.nclinesCls[this.currentLetterScope.currentNumber] = jQuery.extend(true, {}, this.ncLineItemOrig);
         this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
@@ -1070,19 +1065,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 result = this.ncData.nclinesCls[index];
             }
         }
-        $log.info("getNCLine: ", result);
         return result;
     }
 
     updateViews(): Promise<void> {
-        $log.info('updateViews ncLineItem: ', this.ncLineItem);
         this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
         // this.formatDate();
         this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
         return this.loadMemoTextForLetter().then(() => {
-            $log.info("assignViewDataSources ncLineItem: ", this.ncLineItem);
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.standardView, this.NCDrawerView, this.popupView);
             this.updateUiElementDataSource();
         });
@@ -1095,7 +1087,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     loadMemoTextForLetter(): Promise<void> {
-        $log.info("loadMemoTextForLetter start ncLineItem: ", this.ncLineItem);
         let descriptionMemoReqDto: MemoRequestDTO = {
             "moduleType":   "NC",
             "rStatus":      "A",
@@ -1107,19 +1098,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
             if (clMemoText) {
                 this.ncLineItem.clsCommentsText = clMemoText;
-                $log.info("loadMemoTextForLetter end ncLineItem: ", this.ncLineItem);
                 return Promise.resolve();
             } else {
                 return firstValueFrom(this.ncClosureService.getMemoText(descriptionMemoReqDto))
                     .then(data => {
                         this.ncLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
-                        $log.info("loadMemoTextForLetter end ncLineItem: ", this.ncLineItem);
                     });
             }
         } else {
             this.ncLineItem.clsCommentsText = "";
-            $log.info("loadMemoTextForLetter end ncLineItem: ", this.ncLineItem);
             return Promise.resolve();
         }
     }
@@ -1131,7 +1119,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     updateClsCommentsText(): void {
-        console.log("updateClsCommentsText");
         this.ncLineItem.isTextRevised = 'T';
         this.dataModified();
     }
@@ -1185,7 +1172,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.popupView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.standardView, this.NCDrawerView, this.popupView ]);
                         if (uiLayoutObj.generalView) {
@@ -1204,11 +1190,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (uiLayoutObj.popupView) {
                             this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
                         }
-                    }
-                } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + ncType);
-                    if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.standardView, this.NCDrawerView, this.popupView);
@@ -1285,7 +1266,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     openTaskPlanning(): void {
-        $log.info('openTaskPlanning');
         this.saveData().then(() => {
             let params = {
                 "currentLetter":    this.ncLineItem.ncLetter,
@@ -1349,7 +1329,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1374,18 +1353,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
         };
         gridConfig.paging = {
             "pageSize": 10
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
         };
         gridConfig.export = {
             "enabled": false
@@ -1411,13 +1383,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "showCheckBoxesMode": 'always'
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClickForTrace', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setDataToGlobalVar(e.component.getSelectedRowsData());
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             this.setDataToGlobalVar(e.component.getSelectedRowsData());
         };
         gridConfig.export = {
@@ -1442,13 +1412,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "showCheckBoxesMode": 'always'
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClickForAssign', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setDataToGlobalVar(e.component.getSelectedRowsData());
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             this.setDataToGlobalVar(e.component.getSelectedRowsData());
         };
         gridConfig.export = {
@@ -1615,7 +1583,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.standardClosureModalValue = '';
         this.ncClosureService.getStandardClosureData()
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
                 } else {
@@ -1630,7 +1597,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         gridConfig.columns = this.ncClosureService.getStandardClosureGridColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
             let keys = e.component.getSelectedRowKeys();
@@ -1642,7 +1608,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0])) {
                 this.getStandardClosureMemoText(e.selectedRowsData[0]);
             }
@@ -1654,7 +1619,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     getStandardClosureMemoText(selectedRowData: GStandardClosure): void {
-        $log.info('getStandardClosureMemo()', JSON.stringify(selectedRowData));
         let standardClosureMemoReqDto: MemoRequestDTO = {
             "moduleType":   "NC",
             "rStatus":      "A",
@@ -1758,7 +1722,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -1772,13 +1735,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "pageSize": 10
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick getLoginIdGridConfig', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
             "enabled": false
@@ -1815,7 +1774,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -1841,7 +1799,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                     this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
                             || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
@@ -1868,7 +1825,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveData(true);

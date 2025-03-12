@@ -1891,7 +1891,8 @@ public class ChangeManagementService {
     @Transactional
     public ResultDTO voidCmDocument(CmVoidRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
-        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(req.getCmType(), req.getTypeRev(), businessUnitList);
 
