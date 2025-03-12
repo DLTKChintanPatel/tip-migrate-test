@@ -359,6 +359,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				}
 				let filter =  dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+				this.mapSource.filter(filter ? filter : null);
+                this.mapSource.sort(sortOptions ? sortOptions : null);
 				this.caApprovalsGridResult = (this.mapSource.store() as any)._array.slice();
 				if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{
@@ -910,6 +912,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.apprModelClear();
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
+					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
 					this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' });
 				}
 			});
