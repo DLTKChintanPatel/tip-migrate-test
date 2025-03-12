@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -225,6 +226,34 @@ public class PaginationUtilDAO extends BaseDAO {
         }
 
         return filterString.toString();
+    }
+    /**
+     * Removes null nodes from the given filter option. E.g.: [null, 'or', ['amsn', '=', 105]]
+     *
+     * @param filterOption The filter option to remove null nodes from.
+     * @return The filter option with null nodes removed.
+     */
+    public JsonNode removeNullFromFilterOption(JsonNode filterOption) {
+        ArrayNode arrayNode = (ArrayNode) filterOption;
+        for (int i = 0; i < arrayNode.size(); i++) {
+            if (isLogicalOperator(arrayNode.get(i).asText())) {
+                boolean isNullFound = false;
+                if (i > 0 && arrayNode.get(i - 1).isNull()) {
+                    arrayNode.remove(i - 1);
+                    isNullFound = true;
+                    i--;
+                }
+                if ( i + 1 < arrayNode.size() && arrayNode.get(i + 1).isNull()) {
+                    arrayNode.remove(i + 1);
+                    isNullFound = true;
+                }
+                if (isNullFound) {
+                    arrayNode.remove(i);
+                    i++;
+                }
+            }
+        }
+        return arrayNode;
     }
 
     public String getFilterConditionSqlString(String tableName, List<String> columnNames) {
