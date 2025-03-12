@@ -652,7 +652,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 					return {};
 				} else {
 					this.discrepSourceModule = "CA";
-					return { ...result.standardTexts[0], "moduleType": this.discrepSourceModule } || {};
+					return { ...result.standardTexts[0], "moduleType": this.discrepSourceModule };
 				}
 			});
 	}
@@ -677,7 +677,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 					return {};
 				} else {
 					this.discrepSourceModule = "G";
-					return { ...result.standardTextList[0], "moduleType": this.discrepSourceModule } || {};
+					return { ...result.standardTextList[0], "moduleType": this.discrepSourceModule };
 				}
 			});
 	}

@@ -1,19 +1,16 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TransactionLogQueryService } from './transactionLogQuery.service';
 import {TransactionLogDomain} from '../transactionLog.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GTransactLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTransactLogRequestDTO.model';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { validateDateYear } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'transaction-log-query',
@@ -54,29 +51,6 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
     }
 
     queryData(){
-        // Validate date inputs using the shared date validation function
-        if (this.domain.queryData.fromDate) {
-            const validation = validateDateYear(this.domain.queryData.fromDate);
-            if (!validation.isValid) {
-                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                    this.vari[0]['INVALID_DATE_YEAR'] : 
-                    validation.errorMessage;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-        }
-        
-        if (this.domain.queryData.toDate) {
-            const validation = validateDateYear(this.domain.queryData.toDate);
-            if (!validation.isValid) {
-                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                    this.vari[0]['INVALID_DATE_YEAR'] : 
-                    validation.errorMessage;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-        }
-        
         let params : GTransactLogRequestDTO = {
             loginId: this.domain.queryData.loginId,
             businessUnit: this.userData.businessUnit,

@@ -73,8 +73,13 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel">{{vari[0].DATA_CUSTOMER_LAST_LOGGED_IN}}</label>
-                    <input id='customerMasterGeneral7' type="date" class="form-control" [(ngModel)]="generalDataObj.dateLastLogin" readonly
-                           (focus)="helpModalListener(vari[0].DATA_CUSTOMER_LAST_LOGGED_IN, 'Date_Last_Logged_In', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:6')">
+                    <tip-date-field
+                        inputId="customerMasterGeneral7"
+                        className="form-control"
+                        [(value)]="generalDataObj.dateLastLogin"
+                        (onFocusIn)="helpModalListener(vari[0].DATA_CUSTOMER_LAST_LOGGED_IN, 'Date_Last_Logged_In', '397596a37d6ad6c1f2cec8beb4dfbcf75bd056c346495bfceef73bf72e5663dc:6')" 
+                        readOnly="true">
+                    </tip-date-field>
                 </div>
             </div>
         </div>

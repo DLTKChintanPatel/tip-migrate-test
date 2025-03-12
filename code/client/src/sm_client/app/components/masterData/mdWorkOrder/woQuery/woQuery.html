@@ -106,13 +106,21 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
-                            <input id='woQuery9' type="date" class="form-control" [(ngModel)]="dataObject.mdDateAddedToSystemFrom"
-                            (focus)="helpModalListener(vari[0].FROM, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:10')" >
+                            <tip-date-field
+                                inputId="woQuery9"
+                                className="form-control"
+                                [(value)]="dataObject.mdDateAddedToSystemFrom"
+                                (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:10')">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
-                            <input id='woQuery10' type="date" class="form-control" [(ngModel)]="dataObject.mdDateAddedToSystemTo"
-                            (focus)="helpModalListener(vari[0].TO, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:11')" >
+                            <tip-date-field
+                                inputId="woQuery10"
+                                className="form-control"
+                                [(value)]="dataObject.mdDateAddedToSystemTo"
+                                (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:11')">
+                            </tip-date-field>
                         </div>
                     </div>
                 </fieldset>
@@ -123,13 +131,21 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
-                            <input id='woQuery11' type="date" class="form-control" [(ngModel)]="dataObject.mdDateReleasedFrom"
-                            (focus)="helpModalListener(vari[0].FROM, 'Date_Released', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:12')" >
+                            <tip-date-field
+                                inputId="woQuery11"
+                                className="form-control"
+                                [(value)]="dataObject.mdDateReleasedFrom"
+                                (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Released', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:12')">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
-                            <input id='woQuery12' type="date" class="form-control" [(ngModel)]="dataObject.mdDateReleasedTo"
-                            (focus)="helpModalListener(vari[0].TO, 'Date_Released', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:13')" >
+                            <tip-date-field
+                                inputId="woQuery12"
+                                className="form-control"
+                                [(value)]="dataObject.mdDateReleasedTo"
+                                (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Released', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:13')">
+                            </tip-date-field>
                         </div>
                     </div>
                 </fieldset>
@@ -140,13 +156,21 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
-                            <input id='woQuery13' type="date" class="form-control" [(ngModel)]="dataObject.mdDateCompletionScheduledFrom"
-                            (focus)="helpModalListener(vari[0].FROM, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:14')" >
+                            <tip-date-field
+                                inputId="woQuery13"
+                                className="form-control"
+                                [(value)]="dataObject.mdDateCompletionScheduledFrom"
+                                (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:14')">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
-                            <input id='woQuery14' type="date" class="form-control" [(ngModel)]="dataObject.mdDateCompletionScheduledTo"
-                            (focus)="helpModalListener(vari[0].TO, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:15')">
+                            <tip-date-field
+                                inputId="woQuery14"
+                                className="form-control"
+                                [(value)]="dataObject.mdDateCompletionScheduledTo"
+                                (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Completion_Scheduled', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:15')">
+                            </tip-date-field>
                         </div>
                     </div>
                 </fieldset>

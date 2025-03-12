@@ -53,9 +53,19 @@
             <div class="col-sm-9">
                 <div class="row margin-btn-rows form-inline">
                     <label class="wrap-lablel">{{lang.DATE_FROM}}</label>
-                    <input id='complaintFindForm5' type="date" class="form-control" (change)="dateChanged('chDateCreatFrom')" [(ngModel)]="findFormData.chDateCreatFrom" />
+                    <tip-date-field
+                        inputId="complaintFindForm5"
+                        className="form-control"
+                        [(value)]="findFormData.chDateCreatFrom"
+                        (onValueChanged)="dateChanged('chDateCreatFrom')">
+                    </tip-date-field>
                     <label class="wrap-lablel">{{lang.DATE_TO}}</label>
-                    <input id='complaintFindForm6' type="date" class="form-control" (change)="dateChanged('chDateCreatTo')" [(ngModel)]="findFormData.chDateCreatTo" />
+                    <tip-date-field
+                        inputId="complaintFindForm6"
+                        className="form-control"
+                        [(value)]="findFormData.chDateCreatTo"
+                        (onValueChanged)="dateChanged('chDateCreatTo')">
+                    </tip-date-field>
                 </div>
             </div>
         </div>
@@ -66,9 +76,19 @@
             <div class="col-sm-9">
                 <div class="row margin-btn-rows form-inline">
                         <label class="wrap-lablel">{{lang.DATE_FROM}}</label>
-                        <input id='complaintFindForm7' type="date" class="form-control" (change)="dateChanged('dateModifiedFrom')" [(ngModel)]="findFormData.dateModifiedFrom" />
+                        <tip-date-field
+                            inputId="complaintFindForm7"
+                            className="form-control"
+                            [(value)]="findFormData.dateModifiedFrom"
+                            (onValueChanged)="dateChanged('dateModifiedFrom')">
+                        </tip-date-field>
                         <label class="wrap-lablel">{{lang.DATE_TO}}</label>
-                        <input id='complaintFindForm8' type="date" class="form-control" (change)="dateChanged('dateModifiedTo')" [(ngModel)]="findFormData.dateModifiedTo" />
+                        <tip-date-field
+                            inputId="complaintFindForm8"
+                            className="form-control"
+                            [(value)]="findFormData.dateModifiedTo"
+                            (onValueChanged)="dateChanged('dateModifiedTo')">
+                        </tip-date-field>
                 </div>
             </div>
         </div>

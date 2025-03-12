@@ -2029,7 +2029,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                         criteria.setResultCommentsDTO(utilService.getMemoTextForReportDTO(resultComment));
                         criteria.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(instructionComment));
                         if (criteria.getResultAttachmentGrp() != 0) {
-                            criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "RI"));
+                            criteria.setResultAttList(fillAttachments(measure.getBusinessUnit(), BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "RI"));
                             if(request.isIncludeInspectionCriteria()) {
                                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
                                 atReq.setAttachmentGrp(criteria.getResultAttachmentGrp());
@@ -2047,7 +2047,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             }
                         }
                         if (criteria.getInstAttachmentGrp() != 0) {
-                            criteria.setInstructionAttList(fillAttachments(request,
+                            criteria.setInstructionAttList(fillAttachments(measure.getOriginatingBusinessUnit(),
                                     BigDecimal.valueOf(criteria.getInstAttachmentGrp()), "RI"));
                             if(request.isIncludeInspectionCriteria()) {
                                 AttachmentRequestDTO atReq = new AttachmentRequestDTO();
@@ -2269,20 +2269,23 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(ReceivingInspectionRecordRequestDTO req, BigDecimal attachmentGr)throws Exception {
-        return fillAttachments(req, attachmentGr, "RI");
+        return fillAttachments(req.getBusinessUnit(), attachmentGr, "RI");
     }
     private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(ReceivingInspectionRecordRequestDTO req, BigDecimal attachmentGr, String moduleType)throws Exception {
+        return fillAttachments(req.getBusinessUnit(), attachmentGr, "RI");
+    }
+
+    private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(String businessUnit, BigDecimal attachmentGr, String moduleType)throws Exception {
         List<ReceivingInspectionAttachmentReportDTO> response =  new ArrayList<>();
-        List<String> fileNameList = reportService.getAttachmentFileNameList(attachmentGr.longValue(), req.getBusinessUnit(), "A", moduleType);
+        List<String> fileNameList = reportService.getAttachmentFileNameList(attachmentGr.longValue(), businessUnit, "A", moduleType);
         if(fileNameList != null) {
             for(String fileName: fileNameList) {
                 ReceivingInspectionAttachmentReportDTO record = new ReceivingInspectionAttachmentReportDTO();
-                record.setBusinessUnit(req.getBusinessUnit());
+                record.setBusinessUnit(businessUnit);
                 record.setFilename(fileName);
                 response.add(record);
             }
         }
-//        response = riRecordDAO.getRiAttachmentsList(req, attachmentGr);
         return response;
     }
 

@@ -236,7 +236,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		})
 
         if (this.domain.isShopFloorNc && this.domain.externalDomain 
-            && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
+            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N' 
             && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
@@ -766,42 +766,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     updateListView(): void {
         this.isDetailView = (this.listViewType == 'detail');
-    }
-
-    loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
-        if (this.domain.sfeWorkOrder != workOrder) {
-            this.domain.sfeWorkOrder = workOrder;
-            let params: QueryBuilderQueryType = {};
-            let tempCondition = {
-                "relation":   "AND",
-                "conditions": [
-                    {
-                        "columnValue":    121,
-                        "operationValue": "1",
-                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
-                    },
-                    {
-                        "columnValue":    132,
-                        "operationValue": "20",
-                        "criteriaValue":  [ "VD" ]
-                    }
-                ]
-            };
-
-            params.queryType = "NC";
-            params.conditions = JSON.stringify(tempCondition);
-            params.ignoreSupplierRestriction = true;
-
-            this.domain.setNcList([]);
-            this.domain.currentGridResults = [];
-			this.domain.initGridStateInfo();
-            this.domain.lastQuery = params;
-        }
-        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
-        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
-        this.domain.externalCreateFlag = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord 
-            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' 
-            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
     }
 
     openMassCommentReass(additionalAction?: string): void {

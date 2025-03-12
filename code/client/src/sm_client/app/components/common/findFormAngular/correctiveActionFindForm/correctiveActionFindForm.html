@@ -113,7 +113,11 @@
                 <label for="CorrectiveAction">{{lang.DATE_CREATED}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='correctiveActionFindForm11' type="date" class="form-control input-sm " capitalize="true" [(ngModel)]="findFormData.dateCreated" />
+                <tip-date-field
+                    inputId="correctiveActionFindForm11"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.dateCreated">
+                </tip-date-field>
             </div>
         </div>
         <div class="row">
@@ -121,7 +125,11 @@
                 <label for="CorrectiveAction">{{lang.DATE_CLOSED}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='correctiveActionFindForm12' type="date" class="form-control input-sm " capitalize="true" [(ngModel)]="findFormData.dateClosed" />
+                <tip-date-field
+                    inputId="correctiveActionFindForm12"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.dateClosed">
+                </tip-date-field>
             </div>
         </div>
         <div class="row">
@@ -129,7 +137,11 @@
                 <label for="CorrectiveAction">{{lang.DATE_MODIFIED}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='correctiveActionFindForm13' type="date" class="form-control input-sm " capitalize="true" [(ngModel)]="findFormData.dateModified" />
+                <tip-date-field
+                    inputId="correctiveActionFindForm13"
+                    className="form-control input-sm "
+                    [(value)]="findFormData.dateModified">
+                </tip-date-field>
             </div>
         </div>
         <div class="row">

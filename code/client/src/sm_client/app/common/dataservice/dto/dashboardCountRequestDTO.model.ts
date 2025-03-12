@@ -3,5 +3,5 @@ export interface DashboardCountRequestDTO extends RequestDTO {
     loginid?: string;
     viewSupervised?: boolean;
     businessUnit?: string;
-    supplierSiteCodeMap?: Map<string, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

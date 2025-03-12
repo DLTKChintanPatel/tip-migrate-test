@@ -7,6 +7,7 @@ import { AuditObjectiveCommentsFormView } from './auditObjectiveCommentsFormView
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module'; 
 import { DxHtmlEditorModule } from 'devextreme-angular';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     DxHtmlEditorModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         auditObjectiveCommentsFormViewState

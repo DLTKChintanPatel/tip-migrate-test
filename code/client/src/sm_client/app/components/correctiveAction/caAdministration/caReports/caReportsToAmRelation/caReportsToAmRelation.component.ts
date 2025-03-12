@@ -104,7 +104,7 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
         params.caPartNumber = this.record.caPartNumber;
         params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType == "PDF";
-        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap as Map<String, Set<string>>;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
     }
 
