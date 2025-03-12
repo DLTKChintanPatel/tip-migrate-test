@@ -8,6 +8,7 @@ import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { Subscription } from "rxjs";
 import { WorkInstructionDomain, WorkOrderQueryResultMod } from "../workInstruction.domain";
 import { SfeWorkInstructionListService } from "./workInstructionList.service";
 import $log from 'hlog';
@@ -37,6 +38,10 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     isGridFirstLoad: boolean;
     sortOptions: any;
     filter: any;
+    
+    // MEMORY LEAK FIX: Track resources for cleanup
+    private timeoutIds: number[] = [];
+    private httpSubscriptions: Subscription[] = [];
     
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
     @ViewChild("routeListGrid") routeListGridComponent: GridComponent;
@@ -80,6 +85,23 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
      }
 
     ngOnDestroy(): void {
+        // MEMORY LEAK FIX: Clean up timeouts
+        if (this.timeoutIds && this.timeoutIds.length > 0) {
+            this.timeoutIds.forEach(id => clearTimeout(id));
+            this.timeoutIds = [];
+        }
+        
+        // MEMORY LEAK FIX: Clean up HTTP subscriptions
+        if (this.httpSubscriptions && this.httpSubscriptions.length > 0) {
+            this.httpSubscriptions.forEach(subscription => {
+                if (subscription && typeof subscription.unsubscribe === 'function') {
+                    subscription.unsubscribe();
+                }
+            });
+            this.httpSubscriptions = [];
+        }
+        
+        // Call super for event queue subscription cleanup
         super.onDestroy();
     }
 
@@ -316,15 +338,19 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         let dataGrid = this.getDataGrid();
         if (this.domain.workInstructions.queryType == 'routing') {
             dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false).then(() => {
-                setTimeout(()=> {
+                // MEMORY LEAK FIX: Track timeout ID for cleanup
+                const timeoutId = setTimeout(()=> {
                     GridHelper.scrollToSelectedListRowAndPage(this.routeListGridComponent.getGridInstance(), this.domain.workInstructions.selectedRoutingIndex, this.domain.workInstructions.selectedRouting);
                 }, 300);
+                this.timeoutIds.push(timeoutId);
             });
         } else {
             dataGrid.selectRows(this.domain.workInstructions.selectedWo, false ).then(() => {
-                setTimeout(()=> {
+                // MEMORY LEAK FIX: Track timeout ID for cleanup
+                const timeoutId = setTimeout(()=> {
                     GridHelper.scrollToSelectedListRowAndPage(this.woListGridComponent.getGridInstance(), this.domain.workInstructions.selectedWoIndex, this.domain.workInstructions.selectedWo);
                 }, 300);
+                this.timeoutIds.push(timeoutId);
             });
         }
         // dataGrid.refresh();
@@ -668,7 +694,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             "routeCode":    routeCode ? ( routeCode ).toUpperCase() : routeCode,
             "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.getPartNumberList( params ).subscribe( data =>{
+        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
+        const subscription = this.angularDataService.getPartNumberList( params ).subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal( '#generalWorkInstructionListWarningModal' );
@@ -689,7 +716,9 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 }
                 deferred.resolve();
             }
-        } );
+        });
+        // Add to tracking array for proper cleanup
+        this.httpSubscriptions.push(subscription);
         return deferred.promise;
     }
 }
