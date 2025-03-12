@@ -6,5 +6,5 @@ export interface CAToAMRelationRequestDTO {
     caPartNumber?: string;
     showSqlQuery?: boolean;
     isReportTypePDF?: boolean;
-    supplierSiteCodeMap?: Map<String, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

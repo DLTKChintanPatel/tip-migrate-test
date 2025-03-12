@@ -81,8 +81,14 @@
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" attr.title="{{vari[0].DATE_OF_EXPECTED_RETURN}}">{{vari[0].DATE_OF_EXPECTED_RETURN}}</label>
-                                <input id='assetTransactionFormView8' type="date" class="form-control" [(ngModel)]="record.dueDate" (ngModelChange)="domain.recordIsEdited()"
-                                    id="dateOfExpectedReturn" readonly  (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:7')" >
+                                <tip-date-field
+                                    inputId="assetTransactionFormView8"
+                                    className="form-control"
+                                    [(value)]="record.dueDate"
+                                    (onValueChanged)="domain.recordIsEdited()"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:7')" 
+                                    readOnly="true">
+                                </tip-date-field>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -293,18 +299,28 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" attr.title="{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}">{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
-                            <input id='assetTransactionFormView26' type="date" maxlength="20" class="form-control" [(ngModel)]="record.contractAuthDate" (ngModelChange)="domain.recordIsEdited()"
-                                id="contractAuthDate" [disabled]="isScreenReadOnly || record.gtStatusCode != 'IC'"
-                                (focus)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:26')">
+                            <tip-date-field
+                                inputId="assetTransactionFormView26"
+                                className="form-control"
+                                [(value)]="record.contractAuthDate"
+                                (onValueChanged)="domain.recordIsEdited()"
+                                [readOnly]="isScreenReadOnly || record.gtStatusCode != 'IC'" 
+                                (onFocusIn)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:26')">
+                            </tip-date-field>
     
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" attr.title="{{vari[0].DATE_CONTRACT_POSTED}}">{{vari[0].DATE_CONTRACT_POSTED}}</label>
-                            <input id='assetTransactionFormView27' type="date" maxlength="20" class="form-control" [(ngModel)]="record.contractDate" (ngModelChange)="domain.recordIsEdited()"
-                                id="dateContractPosted" [disabled]="isScreenReadOnly || record.gtStatusCode != 'IC'"
-                                (focus)="helpModalListener(vari[0].DATE_CONTRACT_POSTED, 'Date_Contract_Posted', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:27')" >
+                            <tip-date-field
+                                inputId="assetTransactionFormView27"
+                                className="form-control"
+                                [(value)]="record.contractDate"
+                                (onValueChanged)="domain.recordIsEdited()"
+                                [readOnly]="isScreenReadOnly || record.gtStatusCode != 'IC'" 
+                                (onFocusIn)="helpModalListener(vari[0].DATE_CONTRACT_POSTED, 'Date_Contract_Posted', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:27')">
+                            </tip-date-field>
                         </div>
                     </div>
                 </fieldset>

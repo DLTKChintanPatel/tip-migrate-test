@@ -81,8 +81,14 @@
                     <label>{{vari[0].DATE_TRANSFERRED_OUT}}</label>
                 </div>
                 <div class="col-md-4">
-                    <input id='outToTransfer3' type="datetime-loca" [(ngModel)]="domain.outToTransferInfo.dateTransferOut" class="form-control" readonly
-                        (focus)="helpModalListener(vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:3')" >
+                    <tip-date-field
+                        type="datetime"
+                        inputId="outToTransfer3"
+                        className="form-control"
+                        [(value)]="domain.outToTransferInfo.dateTransferOut"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:3')" 
+                        readOnly="true">
+                    </tip-date-field>
                 </div>
             </fieldset>
         </div>

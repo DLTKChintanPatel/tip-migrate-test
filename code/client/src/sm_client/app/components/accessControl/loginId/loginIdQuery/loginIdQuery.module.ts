@@ -13,6 +13,7 @@ import { SecurityGroupFindFormModule } from "../../../common/findFormAngular/sec
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { LoginIdQueryComponent } from "./loginIdQuery.component";
 import { loginIdQueryState } from "./loginIdQuery.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import { loginIdQueryState } from "./loginIdQuery.state";
         SupplierFindFormModule,
         CustomerFindFormModule,
         DxCheckBoxModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 loginIdQueryState

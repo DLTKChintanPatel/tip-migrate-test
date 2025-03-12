@@ -6,5 +6,5 @@ export interface FmeVoidDataRequestDTO  {
     fmePo?: string;
     fmeLn?: number;
     fmeStatus?: string[];
-    supplierSiteCodeMap?: Map<String, Set<String>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

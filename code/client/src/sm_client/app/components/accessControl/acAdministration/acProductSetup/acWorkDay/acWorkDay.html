@@ -1,10 +1,5 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance titleLabel="WORK_DAY" [lang]="vari[0]" [domain]="domain">
-    
-    <!-- <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
-        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
-    </tip-code-maintenance-header-button-row> -->
-
     <div headerButtonRow class="pull-right">
         <button id='acWorkDayButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button id='acWorkDayButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -35,13 +30,21 @@
                             <label for="sdate" [attr.title]="vari[0].DATE_FROM">{{vari[0].DATE_FROM}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="date" id="sdate" class="form-control input-sm" [(ngModel)]="newStart" max="9999-01-01"/>
+                            <tip-date-field
+                                inputId="sdate"
+                                className="form-control input-sm"
+                                [(value)]="newStart">
+                            </tip-date-field>
                         </div>
                         <div class="col-md-4">
                             <label for="edate" [attr.title]="vari[0].DATE_TO">{{vari[0].DATE_TO}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="date" id="edate" class="form-control input-sm" [(ngModel)]="newEnd" max="9999-01-01"/>
+                            <tip-date-field
+                                inputId="edate"
+                                className="form-control input-sm"
+                                [(value)]="newEnd">
+                            </tip-date-field>
                         </div>
                     </div>
                     <fieldset class="scheduler-border"> 

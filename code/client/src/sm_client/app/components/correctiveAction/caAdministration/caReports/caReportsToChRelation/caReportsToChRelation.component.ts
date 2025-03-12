@@ -81,7 +81,7 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
         params.caLocation = this.record.caLocation ? this.record.caLocation : "";
         params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType == "PDF" ? true : false;
-        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap as Map<String, Set<string>>;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
     }
 

@@ -3,8 +3,8 @@ import {BaseRequestDTO} from "./baseRequestDTO.model";
 export interface RiMaintainLocByInspListRequestDTO extends BaseRequestDTO {
     receiverNum?: string;
     partNumber?: string;
-    dateRecFrom?: Date;
-    dateRecTo?: Date;
+    dateRecFrom?: Date | string;
+    dateRecTo?: Date | string;
     supplier?: string;
     siteCode?: string;
     poNumber?: string;

@@ -55,7 +55,10 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
+
+	reactivateSelectedRecord() {
+		this.deleteOrReactivateSelectedRecord(true);
+	}            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
@@ -65,7 +68,9 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
             },
             "isNew": false
         };
-        params.riSkipLotTmplRecord.rstatus = isReactivating == true ? "A" : "I";
+
+		params.riSkipLotTmplRecord.rstatus = isReactivating == true ? "A" : "I";
+
         this.riSkipLotGeneralService.updateSaveRiSkipLotTmpl(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;

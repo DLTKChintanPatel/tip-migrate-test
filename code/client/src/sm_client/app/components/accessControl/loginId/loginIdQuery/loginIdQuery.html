@@ -79,15 +79,25 @@
                         <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input id="lidQueryDateFrom" type="date" class="form-control" max="9999-12-31" [(ngModel)]="domain.loginIdQuery.lastLoggedInDateFrom" (ngModelChange)="dateChanged('lastLoggedInDateFrom')"
-                        (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:13')">
+                        <tip-date-field
+                            inputId="lidQueryDateFrom"
+                            className="form-control"
+                            [(value)]="domain.loginIdQuery.lastLoggedInDateFrom"
+                            (onValueChanged)="dateChanged('lastLoggedInDateFrom')"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_FROM, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:13')">
+                        </tip-date-field>
                     </div>
                     <div class="col-sm-1">
                         <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
                     </div>
                     <div class="col-sm-5" style="padding-left: 0 !important;">
-                        <input id="lidQueryDateTo" type="date" class="form-control" max="9999-12-31" [(ngModel)]="domain.loginIdQuery.lastLoggedInDateTo" (blur)="dateChanged('lastLoggedInDateTo')"
-                        (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:14')">
+                        <tip-date-field
+                            inputId="lidQueryDateTo"
+                            className="form-control"
+                            [(value)]="domain.loginIdQuery.lastLoggedInDateTo"
+                            (onValueChanged)="dateChanged('lastLoggedInDateTo')" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_TO, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:14')">
+                        </tip-date-field>
                     </div>
                 </div>
             </div>

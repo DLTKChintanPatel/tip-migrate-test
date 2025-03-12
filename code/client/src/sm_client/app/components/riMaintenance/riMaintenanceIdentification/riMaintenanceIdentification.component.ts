@@ -2141,7 +2141,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "elementType":             "searchableinput",
                 "displayLabelID":          "CUSTOMER",
                 "isVisible":               true,
-                "isReadOnly":              this.userData.restrictCustomer || this.domain.isFieldsReadOnly,
+                "isReadOnly":              !!this.userData.restrictCustomer || this.domain.isFieldsReadOnly,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,

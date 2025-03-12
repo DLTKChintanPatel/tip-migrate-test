@@ -194,7 +194,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
-            "securityGroup": this.userData.securityGroup,
             "businessUnit":  this.userData.businessUnit,
             "moduleType":    'TCM'
         };
@@ -202,7 +201,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.sfeListService.getModuleSetupData(params).subscribe(result => {
             let data = result;
             if (data) {
-                self.domain.moduleSetup = lodash.isEmpty(data.tcmPwadmin.conditionalFormattingAllowance);
+                self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
 
                 if (data.tcmPwadmin) {
                     setTimeout(()=>{

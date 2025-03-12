@@ -14,6 +14,7 @@ import { AssetNumberFindFormModule } from '../../../common/findFormAngular/asset
 import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { CategoryCodeFindFormModule } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.module';
 import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -29,6 +30,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         assetRepairQueryState
