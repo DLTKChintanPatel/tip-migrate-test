@@ -1084,7 +1084,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
         
         sql.append("WHERE DM_DOCUMENT.DM_TYPE_CODE IN ( :dmTypes ) \n");
-        sql.append("AND DM_DOCUMENT.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("AND DM_DOCUMENT.BUSINESS_UNIT = :businessUnit\n");
         
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
@@ -1110,6 +1110,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         query.setParameterList("dmTypes", dmTypes);
         query.setParameterList("buList", buList);
+        query.setParameter("businessUnit", businessUnit);
 
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
