@@ -141,6 +141,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     popupOkClickedData: popupOkClickType;
     isRecordRefreshing: boolean = false;
     previousLock: boolean = false;
+    nextRowIndex: number = -1;
    
     
     constructor () {

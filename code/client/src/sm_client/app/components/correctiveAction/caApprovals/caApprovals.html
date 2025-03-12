@@ -227,7 +227,7 @@
 </div>
 
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="CA_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
-
+<tip-info-drill-down *ngIf="infoDrillDownComponent.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <ng-template #approvedbyDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvedby}}
