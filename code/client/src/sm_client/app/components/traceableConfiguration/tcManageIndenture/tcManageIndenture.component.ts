@@ -67,6 +67,12 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     traceableItemsOnly: boolean;
     tcManageIndentureTabUrlMap: Map<string, string>;
     isFromShopFloor: boolean;
+    
+    // MEMORY LEAK FIX: Arrays to track resources that need cleanup when component is destroyed
+    // Store all Observable subscriptions so they can be unsubscribed in ngOnDestroy
+    private subscriptions: any[] = [];
+    // Store all setTimeout handles so they can be cleared in ngOnDestroy
+    private timeoutHandles: any[] = [];
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
@@ -107,18 +113,51 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.generateMap(this.tcIndenturedNodeList);
         this.getSnSetup();
 
-        this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
-            if (this.domain.isShopFloorTc) {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
-            }
-        });
+        // MEMORY LEAK FIX: Track event queue subscriptions for proper cleanup
+        // This prevents memory leaks by ensuring these listeners don't remain active after component destruction
+        this.subscriptions.push(
+            this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
+                if (this.domain.isShopFloorTc) {
+                    this.uiRouter.stateService.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
+                }
+            })
+        );
 
-        this.subscribeToEventQueueService(this.domain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
-            this.getIndenturedList();
-        });
+        this.subscriptions.push(
+            this.subscribeToEventQueueService(this.domain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
+                this.getIndenturedList();
+            })
+        );
     }
 
     ngOnDestroy(): void {
+        // MEMORY LEAK FIX: Proper cleanup when component is destroyed
+        
+        // 1. Clean up all Observable subscriptions to prevent memory leaks
+        // This includes HTTP calls, event subscriptions, etc.
+        if (this.subscriptions && this.subscriptions.length > 0) {
+            this.subscriptions.forEach(subscription => {
+                if (subscription && typeof subscription.unsubscribe === 'function') {
+                    subscription.unsubscribe();
+                }
+            });
+            // Clear array to help with garbage collection
+            this.subscriptions = [];
+        }
+        
+        // 2. Clean up all timeout handles to prevent background processing
+        // This ensures no setTimeout callbacks run after component is destroyed
+        if (this.timeoutHandles && this.timeoutHandles.length > 0) {
+            this.timeoutHandles.forEach(handle => {
+                if (handle) {
+                    clearTimeout(handle);
+                }
+            });
+            // Clear array to help with garbage collection
+            this.timeoutHandles = [];
+        }
+        
+        // 3. Call parent class cleanup for any inherited cleanup logic
         super.onDestroy();
     }
 
@@ -133,13 +172,16 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     getSnSetup(): void {
-        this.tcManageIndentureService.getSnSetup().subscribe(data => {
+        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
+        const subscription = this.tcManageIndentureService.getSnSetup().subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
                 this.snSetup = data.snSetup;
             }
         });
+        // Add to subscriptions array for proper cleanup in ngOnDestroy
+        this.subscriptions.push(subscription);
     }
 
     getIndenturedList(): void {
@@ -147,7 +189,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             "businessUnit": this.userData.businessUnit,
             "ulsn":         this.domain.tcSelectedRow.ulsn,
         };
-        this.tcManageIndentureService.getTcManageIndentureList(params).subscribe(data => {
+        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
+        const subscription = this.tcManageIndentureService.getTcManageIndentureList(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -158,12 +201,17 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 this.populateGridWithCustomDataSegments();
             }
         });
+        // Add to subscriptions array for proper cleanup in ngOnDestroy
+        this.subscriptions.push(subscription);
     }
 
     showEventIntervalSegmentsChanged(): void {
-        setTimeout(() => {
+        // MEMORY LEAK FIX: Track setTimeout handle for cleanup
+        const timeoutHandle = setTimeout(() => {
             this.populateGridWithCustomDataSegments();
         }, 0);
+        // Store timeout handle for proper cleanup in ngOnDestroy
+        this.timeoutHandles.push(timeoutHandle);
     }
 
     clickOk(): void {
@@ -375,7 +423,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             };
         }
 
-        this.tcManageIndentureService.getTraceableIndenturedLists(params).subscribe(data => {
+        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
+        const subscription = this.tcManageIndentureService.getTraceableIndenturedLists(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -389,6 +438,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 }
             }
         });
+        // Add to subscriptions array for proper cleanup in ngOnDestroy
+        this.subscriptions.push(subscription);
     }
 
     getMemoData(): void {
@@ -398,7 +449,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             "mtsn":         this.domain.manageIndenturedListsData.serialRelation.custSnMtsn,
             "businessUnit": this.domain.manageIndenturedListsData.serialRelation.businessUnit
         };
-        this.tcManageIndentureService.getMemoText(params).subscribe(data => {
+        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
+        const subscription = this.tcManageIndentureService.getMemoText(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -406,6 +458,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 this.domain.dispatchEvent('tcManageIndentureRowChange');
             }
         });
+        // Add to subscriptions array for proper cleanup in ngOnDestroy
+        this.subscriptions.push(subscription);
     }
 
     populateGridWithCustomDataSegments(): void {

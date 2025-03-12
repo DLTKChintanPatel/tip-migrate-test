@@ -1,4 +1,5 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, OnDestroy, Output, ViewChild } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReportRequestDTO.model';
 import { BaseReportDTO } from 'src/sm_client/app/common/dataservice/dto/baseReportDTO.model';
@@ -33,7 +34,7 @@ export type EmailDataType = {
   selector: 'tip-email-report',
   templateUrl: './tip-email-report.component.html'
 })
-export class TipEmailReportComponent implements OnInit {
+export class TipEmailReportComponent implements OnInit, OnDestroy {
 
   @Input() vari: any[];
   @Output() reportSelectChoice = new EventEmitter<any>()
@@ -45,6 +46,9 @@ export class TipEmailReportComponent implements OnInit {
   private userData: any;
   private enums = new Enums();
   private emailClassAndParams: EmailClassParamsType;
+  
+  // MEMORY LEAK FIX: Array to track subscriptions for proper cleanup
+  private subscriptions: Subscription[] = [];
 
   constructor(private angularDataService: AngularDataService,
     private messageDialogBoxService: MessageDialogBoxService) {
@@ -52,6 +56,20 @@ export class TipEmailReportComponent implements OnInit {
   }
 
   ngOnInit(): void {
+  }
+
+  // MEMORY LEAK FIX: Implement OnDestroy to clean up resources
+  ngOnDestroy(): void {
+    // Clean up all subscriptions to prevent memory leaks
+    if (this.subscriptions && this.subscriptions.length > 0) {
+      this.subscriptions.forEach(subscription => {
+        if (subscription && typeof subscription.unsubscribe === 'function') {
+          subscription.unsubscribe();
+        }
+      });
+      // Clear array to help with garbage collection
+      this.subscriptions = [];
+    }
   }
 
 
@@ -62,7 +80,8 @@ export class TipEmailReportComponent implements OnInit {
   emailReportSendFunction() {
     if (this.validateInfo()) {
       let params = this.prepParamsForReport();
-      this.angularDataService.emailReport(params)
+      // MEMORY LEAK FIX: Track HTTP subscription for cleanup
+      const subscription = this.angularDataService.emailReport(params)
         .subscribe(data => {
           if (data.body.message) {
             this.messageDialogBoxService.show(data.body.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -71,6 +90,8 @@ export class TipEmailReportComponent implements OnInit {
             return data.body;
           }
         });
+      // Add to subscriptions array for proper cleanup in ngOnDestroy
+      this.subscriptions.push(subscription);
     }
   }
 
