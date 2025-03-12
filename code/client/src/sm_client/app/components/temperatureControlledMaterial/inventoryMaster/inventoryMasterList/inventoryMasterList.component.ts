@@ -6,6 +6,7 @@ import { InventoryMasterCommonController, keyValueType } from "../inventoryMaste
 import { InventoryMasterListService } from "./inventoryMasterList.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Subscription } from "rxjs";
 import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
@@ -46,6 +47,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     attachmentSettings: TipAttachmentSettings;
     valsrc: any;
     colsrc: any;
+    
+    // MEMORY LEAK FIX: Track HTTP subscriptions that don't use the base controller's tracking
+    private httpSubscriptions: Subscription[] = [];
     requalificationEnabled: boolean;
     increaseRemRoomMins: boolean;
     decreaseRemRoomMins: boolean;
@@ -124,6 +128,17 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     ngOnDestroy(): void {
+        // MEMORY LEAK FIX: Clean up direct HTTP subscriptions
+        if (this.httpSubscriptions && this.httpSubscriptions.length > 0) {
+            this.httpSubscriptions.forEach(subscription => {
+                if (subscription && typeof subscription.unsubscribe === 'function') {
+                    subscription.unsubscribe();
+                }
+            });
+            this.httpSubscriptions = [];
+        }
+        
+        // Call parent cleanup for event queue subscriptions and other resources
         super.onDestroy();
     }
 
@@ -144,13 +159,16 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     getCurrentDate() {
-        this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
+        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
+        const subscription = this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
             if (data.message) {
                 this.currentDate = new Date();
             } else {
                 this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
             }
         });
+        // Add to tracking array for proper cleanup
+        this.httpSubscriptions.push(subscription);
     }
 
     loadAttachmentSettings() {
@@ -203,7 +221,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         params.containerOpened = this.domain.containerOpened;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
-        this.inventoryMasterService.getTcmInventoryList(params)
+        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
+        const subscription = this.inventoryMasterService.getTcmInventoryList(params)
             .subscribe(data => {
                 this.domain.isDataLoading = false;
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
@@ -223,6 +242,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     }
                 }
             });
+        // Add to tracking array for proper cleanup
+        this.httpSubscriptions.push(subscription);
     }
 
     clearQuery() {
