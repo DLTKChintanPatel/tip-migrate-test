@@ -46,6 +46,7 @@ export class TipGridDataSource<T> {
         if (!objectIsEmpty(originalList)) {
             let keys = dataGrid.getSelectedRowKeys();
             if (this.firstLoad) {
+				this.refreshMapSource();
                 this.firstLoad = false;
                 const resultantList = this.getStoredArrayInMapSource();
                 this.setResultantList(resultantList);
@@ -170,4 +171,8 @@ export class TipGridDataSource<T> {
         }
         return currentSelectedIndex;
     }
+
+	setFirstLoad(val: boolean): void {
+		this.firstLoad = val;
+	}
 }

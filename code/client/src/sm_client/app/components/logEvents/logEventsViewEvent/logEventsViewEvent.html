@@ -61,7 +61,13 @@
                         </div>
                         <div class="col-md-6">
                             <label attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
-                            <input id='logEventsViewEvent4' type="datetime-local" class="form-control" max="2999-12-31T23:59:59" [disabled]="recordViewOnly" [(ngModel)]="record.eventDate" name="none" autocomplete="off"/>
+                            <tip-date-field
+                                type="datetime"
+                                inputId="logEventsViewEvent4"
+                                className="form-control"
+                                [(value)]="record.eventDate"
+                                [readOnly]="recordViewOnly">
+                            </tip-date-field>
                         </div>
                     </div>
                 </fieldset>
@@ -242,7 +248,13 @@
                                         </div>
                                         <div class="col-md-6">
                                             <label attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
-                                            <input id='logEventsViewEvent12' type="datetime-local" class="form-control" max="2999-12-31T23:59:59" [disabled]="recordViewOnly" [(ngModel)]="record.eventDate" name="none" autocomplete="off"/>
+                                            <tip-date-field
+                                                type="datetime"
+                                                inputId="logEventsViewEvent12"
+                                                className="form-control"
+                                                [(value)]="record.eventDate"
+                                                [readOnly]="recordViewOnly">
+                                            </tip-date-field>
                                         </div>
                                         <div class="col-md-6">
                                             <label attr.title="{{vari[0].EVENT_REVISION}}">{{vari[0].EVENT_REVISION}}</label>

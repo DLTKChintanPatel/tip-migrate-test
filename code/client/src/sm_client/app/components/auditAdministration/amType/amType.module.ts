@@ -13,10 +13,12 @@ import { AmTypeValidationModule } from "./amTypeValidation/amTypeValidation.modu
 import { AmTypeCommentsModule } from "./amTypeComments/amTypeComments.module";
 import { AmTypeRelationsModule } from "./amTypeRelations/amTypeRelations.module";
 import { AmTypeUiConfigModule } from "./amTypeUiConfig/amTypeUiConfig.module";
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
     imports: [ 
         CommonModule,
+        FormsModule,
         UIRouterModule.forChild({
             states: [
                 amTypeState

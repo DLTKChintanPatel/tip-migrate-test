@@ -3,7 +3,6 @@ import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
-import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
@@ -425,6 +424,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     firstPaneSize: number;
     secondPaneSize: number;
 
+    originalSerialNumbers: string[];
+    originalAssignedSerialNumbers: string[];
+
     constructor() {
         super();
         this.clear();
@@ -552,7 +554,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     }
     addData(tiData: any): void {
         TIC.set(this, lodash.merge(TIC.get(this), tiData));
-        this.dumpToLog();
     }
 
     getData(): any {
@@ -562,11 +563,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     setTiCreateObj(dto: any): void {
         this.addData({ "tiCreateObj": null });
         this.addData({ "tiCreateObj": dto });
-        $log.info('ticDomain::tiCreateObj', dto);
-    }
-
-    dumpToLog(): void {
-        $log.info('testInspectCreate', TIC.get(this));
     }
 
     clearDomainForClearScreen(): void {

@@ -28,6 +28,7 @@ import { TcDetail } from "./tcDetail.component";
 import { TcDetailState } from "./tcDetail.state";
 import { DxTextBoxModule } from 'devextreme-angular';
 import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 
@@ -60,7 +61,7 @@ import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOp
     TipRiTraceSelectModule,
     DxTextBoxModule,
     TipSfeIncompleteOperationModule,
-
+    TipDateFieldModule,
     UIRouterModule.forChild({
         states: [
             TcDetailState

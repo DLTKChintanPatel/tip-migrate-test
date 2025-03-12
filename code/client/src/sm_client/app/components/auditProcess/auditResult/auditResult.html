@@ -220,7 +220,15 @@
                                         siblingSelectorToNegate="#dateApprovedElmnt" 
                                         fontClass="normal-font-weight" 
                                         extraSpace="10">
-                                    </tip-qa-ui-label>&nbsp;<input id="dateApprovedElmnt" type="datetime" readonly [(ngModel)]="params.dateApproved" (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved')"></div>
+                                    </tip-qa-ui-label>&nbsp;
+                                    <tip-date-field
+                                        type="datetime"
+                                        inputId="dateApprovedElmnt"
+                                        [(value)]="params.dateApproved"
+                                        (onFocusIn)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved')" 
+                                        readOnly="true">
+                                    </tip-date-field>
+                                </div>
                             </fieldset>
                         </div>
                     </div>

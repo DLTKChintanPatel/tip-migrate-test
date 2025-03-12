@@ -104,7 +104,7 @@ export class TipEmailReportComponent implements OnInit {
       "emailTo": this.emailData.emailTo,
       "emailCc": this.emailData.emailCc,
       "emailSubject": this.emailData.emailSubject,
-      "emailBody": this.emailData.bodyHeader ? this.appendBodyHeader() : this.emailData.emailBody,
+      "emailBody": this.emailData.bodyHeader ? this.appendBodyHeader() : (this.emailData.emailBody ? this.emailData.emailBody : ""),
       "businessUnit": this.userData.businessUnit,
       "emailFrom": this.emailData.emailFrom ? this.emailData.emailFrom : null
 

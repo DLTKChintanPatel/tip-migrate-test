@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
 import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { CommonModule } from '@angular/common';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -19,6 +20,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewModule,
     LoginIdFindFormModule,
     TipInfoDrilldownModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         fmeEscalationFormViewState

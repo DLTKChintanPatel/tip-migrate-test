@@ -15,6 +15,7 @@ import {SerialAssignFindFormModule} from "../../../../common/findFormAngular/ser
 import {ProjectFindFormModule} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.module";
 import {ContractFindFormModule} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import {CustomerFindFormModule} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import {CustomerFindFormModule} from "../../../../common/findFormAngular/custome
         FormsModule,
 		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 internalCustSerialNumRelQueryState

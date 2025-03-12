@@ -215,7 +215,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             let params: any = {
                 "dmsn":         data.dmsn,
                 "pageHeader":   rptHeader,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "unAuthorizedDmViewer": this.isUnauthorizedDmViewer
             };
             this.tipDownloadFileComponent.downloadFileFromServer(
                 {method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(data));
@@ -255,6 +256,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                     this.dmTreeGridList = data.documentFamilyTreeView;
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
+                    this.showChartView = 'T';
                     showModal('#viewDocumentFamily');
                 }
             });

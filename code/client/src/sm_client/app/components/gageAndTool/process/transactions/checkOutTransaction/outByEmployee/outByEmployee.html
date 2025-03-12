@@ -21,9 +21,6 @@
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
                     <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <!-- <input id='outByEmployee1' (ngModelChange)="valueChanged()" class="form-control" type="datetime-local"
-                        id="calDueDatebyEmployee" [(ngModel)]="currentSelectedRecord.calDueDate" [disabled]="true"
-                        (focus)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')" /> -->
                     <tip-date-field
                         (onValueChanged)="valueChanged()"
                         className="form-control"
@@ -147,9 +144,6 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <!-- <input type="date" id="datetime-local" class="form-control" [(ngModel)]="domain.outByEmployeeInfo.dateTaken"
-                        [disabled]="domain.gtSetup.allowModDtTaken == 'F'"
-                        (focus)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')" > -->
                         <tip-date-field
                             type="datetime"
                             inputId="datetime-local"
@@ -168,8 +162,6 @@
                         <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <!-- <input type="date" id="dateOfExpectedReturnForUI" class="form-control" [(ngModel)]="domain.outByEmployeeInfo.dateOfExpectedReturn"
-                        (focus)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:8')" > -->
                         <tip-date-field
                             type="datetime"
                             inputId="dateOfExpectedReturnForUI"

@@ -5,7 +5,7 @@ export type TipRStatus = "A" | "I";
 export type UpdateKind = 'Insert'| 'Update'| 'Delete'| 'MoveGroup';
 
 export type SupplierRestrictionObj = {
-    supplierSiteCodeMap?: string;
+    supplierSiteCodeMap?: { [key: string]: string[] };
     supplierRestricted?: boolean;
     hasMultipleSupplier?: boolean;
     defaultSupplier?: string;

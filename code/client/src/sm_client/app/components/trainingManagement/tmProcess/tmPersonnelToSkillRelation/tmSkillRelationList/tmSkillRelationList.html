@@ -139,7 +139,13 @@
                         <input id='tmSkillRelationList12' type="text" class="form-control" [(ngModel)]="testModalRecord.dateTested" attr.title="{{testModalRecord.dateTested}}"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:10')">
                     </div>
                     <div class="col-md-4">
-                        <input id='tmSkillRelationList13' type="date" class="form-control" [(ngModel)]="testModalRecord.newDateTested" max="{{currentDate}}" (focus)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:11')">
+                        <tip-date-field
+                            inputId="tmSkillRelationList13"
+                            className="form-control"
+                            [(value)]="testModalRecord.newDateTested"
+                            max="{{currentDate}}" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:11')">
+                        </tip-date-field>
                     </div>
                 </div>
             </div>

@@ -10,6 +10,7 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     declarations: [RiMasterRelationFirstReceipt],
@@ -21,6 +22,7 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
         DxCheckBoxModule,
         CommonModule,
         GridModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 riMasterRelationFirstReceiptState

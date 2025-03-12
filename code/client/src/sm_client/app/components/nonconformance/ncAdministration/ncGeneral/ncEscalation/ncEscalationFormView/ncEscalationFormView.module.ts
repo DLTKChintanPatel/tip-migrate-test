@@ -10,6 +10,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
+import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -21,6 +22,7 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
     CommonModule,
     LoginIdFindFormModule,
     TipInfoDrilldownModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         ncEscalationFormViewState

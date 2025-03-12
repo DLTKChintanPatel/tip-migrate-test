@@ -48,7 +48,7 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openGridCorrectCodeFindForm(options.rowIndex)"></i>
+            (click)="openGridCorrectiveActionFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -58,6 +58,6 @@
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCorrectCodeValueChanged($event)">
         </dx-text-box>
         <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openGridCorrectCodeFindForm(options.rowIndex)"></i>
+            (click)="openGridCorrectiveActionFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>

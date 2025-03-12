@@ -13,6 +13,7 @@ import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/fi
 import { SourceCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/sourceCodeFindForm/sourceCodeFindForm.module';
 import { CustomerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module';
 import { ComplaintFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/complaintFindForm/complaintFindForm.module';
+import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -26,6 +27,7 @@ import { ComplaintFindFormModule } from 'src/sm_client/app/components/common/fin
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         chVoidComplaintQueryState

@@ -10,6 +10,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
 import { ContractFindFormModule } from '../contractFindForm/contractFindForm.module';
 import { ProjectFindFormModule } from '../projectFindForm/projectFindForm.module';
 import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -23,6 +24,7 @@ import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.
         ContractFindFormModule,
         ProjectFindFormModule,
         TipInfoDrilldownModule,
+        TipDateFieldModule
     ],
     declarations: [
         WorkOrderFindFormComponent

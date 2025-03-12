@@ -9,6 +9,7 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { ComplaintFindFormModule } from "../../../common/findFormAngular/complaintFindForm/complaintFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -19,6 +20,7 @@ import { ComplaintFindFormModule } from "../../../common/findFormAngular/complai
     GenericCodeMaintenanceQueryModule,
     ComplaintFindFormModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         chEscalationQueryState

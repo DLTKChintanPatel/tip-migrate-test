@@ -15,7 +15,6 @@ import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { NcCostPopupRequestDTO } from "../../common/dataservice/dto/ncCostPopupRequestDTO.model";
 import { GDllForms } from "../../common/dataservice/domain/gDllForms.model";
 import { NcCostPopup } from "../../common/dataservice/domain/ncCostPopup.model";
-import $log from 'hlog';
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { Ncline } from '../../common/dataservice/domain/ncline.model';
@@ -72,6 +71,8 @@ import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { ShopFloorWorkOrderItem } from "../shopFloorExecution/shopFloorExecution.types";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -275,7 +276,6 @@ export class NonconformanceCommonController extends BaseComponentController {
 
             return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
                 .then(data => {
-                    $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -294,7 +294,6 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.nonconformanceService.getCaPwAdmin(params).subscribe(data => {
-                $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -414,19 +413,19 @@ export class NonconformanceCommonController extends BaseComponentController {
             pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
         }
         //If menu item access is 'N' for goingTo state then keep the user in same screen
-        if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCauseCorrect349) || this.userData.menuAccessMap.NCtsCauseCorrect349 == 'N')) {
+        if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && this.getMenuAccessMatch('NCtsCauseCorrect349') == 'N') {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
-        if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsDisposition349) || this.userData.menuAccessMap.NCtsDisposition349 == 'N')) {
+        if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && this.getMenuAccessMatch('NCtsDisposition349') == 'N') {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
-        if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsApprovals349) || this.userData.menuAccessMap.NCtsApprovals349 == 'N')) {
+        if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && this.getMenuAccessMatch('NCtsApprovals349') == 'N') {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
-        if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsClosure349) || this.userData.menuAccessMap.NCtsClosure349 == 'N')) {
+        if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && this.getMenuAccessMatch('NCtsClosure349') == 'N') {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
@@ -736,7 +735,6 @@ export class NonconformanceCommonController extends BaseComponentController {
         };
         this.nonconformanceService.getNcPopup67Data(params)
             .subscribe(data => {
-                $log.info('NcPopup67Data: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -755,7 +753,6 @@ export class NonconformanceCommonController extends BaseComponentController {
         let params = { ...this.popup67Obj };
         this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body))
             .subscribe(data => {
-                $log.info('popUp75PnList: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -777,7 +774,6 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     getClockState(): void {
         this.tipSharedService.angularDataService.getSfeClockState().subscribe(data => {
-            $log.info('getClockState: ', data);
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1364,7 +1360,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     isCustomElementValid(element: TipQaUiElement): void {
-        $log.info("isElementValid --> " + element);
         let key = this.ncLineItem.ncLetter + (this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : '');
         let customElementData = this.customElementDataByLetter.get(key);
         if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
@@ -1466,7 +1461,6 @@ export class NonconformanceCommonController extends BaseComponentController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
@@ -1484,7 +1478,6 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.ncTypeSelectOkClick(gridComponent);
@@ -1518,7 +1511,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     ncTypeSelectOkClick(gridComponent: GridComponent): void {
-        $log.info('Submit NC type');
         let dataGrid = gridComponent.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let pass = true;
@@ -1631,7 +1623,6 @@ export class NonconformanceCommonController extends BaseComponentController {
             },
             "update": () => {
                 if (this.receiving) {
-                    console.log("RECEIVING");
                     view.map((i)=> {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
@@ -1969,7 +1960,6 @@ export class NonconformanceCommonController extends BaseComponentController {
 
             this.nonconformanceService.saveNcIdentification(ncRecordParams)
                 .subscribe(data => {
-                    $log.info('saveNcDataToDb Received: ', data);
                     let message = data.message;
                     if (message) {
                         if (handleValidationErrors) {
@@ -2318,5 +2308,41 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     doesPwAdminAllowEditWithoutRevese(status: string): boolean {
         return status === 'CLS' ? this.domain.getPwAdmin().alwEditWoRevCls === 'T' : this.domain.getPwAdmin().alwEditWoRev === 'T';
+    }
+
+    loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
+        if (this.domain.sfeWorkOrder != workOrder) {
+            this.domain.sfeWorkOrder = workOrder;
+            let params: QueryBuilderQueryType = {};
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
+                        "operationValue": "1",
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
+
+            params.queryType = "NC";
+            params.conditions = JSON.stringify(tempCondition);
+            params.ignoreSupplierRestriction = true;
+
+            this.domain.setNcList([]);
+            this.domain.currentGridResults = [];
+			this.domain.initGridStateInfo();
+            this.domain.lastQuery = params;
+        }
+        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
+        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
+        this.domain.externalCreateFlag = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord 
+            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' 
+            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
     }
 }

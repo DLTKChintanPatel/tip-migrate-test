@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { StateParams } from '@uirouter/core';
-import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ComponentRefDesFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model';
@@ -61,13 +60,7 @@ export class SfeTestInspectCreateService {
                     tempResponseData.defectFCChildNum = 0;
                     tempResponseData.inspPartRevision = null;
                     tempResponseData.toolUsageData = [];
-                    let blankItem = { "defectCode": null, "defLongDesc": null };
-                    let defaultItem = { "defectCode": '0', "defLongDesc": 'No Defect' };
-                    tempResponseData.defectCodeList.unshift(defaultItem);
-                    tempResponseData.defectCodeList.unshift(blankItem);
-
-                    tempResponseData.selectedDefectCode = JSON.stringify(defaultItem);
-                    tempResponseData.defectQty = null;
+                    tempResponseData.defectQty = 0;
                     tempResponseData.defectCodeDesc = 'No Defect';
                     tempResponseData.tIPopup = {
                         "chamber": null,

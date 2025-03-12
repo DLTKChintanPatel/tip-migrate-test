@@ -3,7 +3,7 @@ import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
 import CustomStore from "devextreme/data/custom_store"
 import dxSelectBox from "devextreme/ui/select_box";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import lodash from 'lodash'
@@ -93,29 +93,23 @@ export class TipDxListHelper {
             "savingTimeout": 0,
             "type": 'custom',
             "customLoad": () => {
-                if (!setSelectedRowKeysEmpty) {
-                    return !objectIsEmpty(predefinedState) 
-                        ? Promise.resolve(predefinedState) 
-                        : this.getGridLayout().then((state) => {
-                            //state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
-                            state.pageSize = state.pageSize != null ? state.pageSize : 20;  // Default pageSize
-                            return state;
-                        });
-                } else {
-                    return !objectIsEmpty(predefinedState) 
-                        ? Promise.resolve(predefinedState) 
-                        : this.getGridLayout().then((state)=> {
-                            state.selectedRowKeys = [];
-                            // state.pageIndex = state.pageIndex !== undefined ? state.pageIndex : 0;
-                            state.pageSize = state.pageSize != null ? state.pageSize : 20;  // Default pageSize
-                            return state;
-                        });
-                }
+                const sessionState = sessionStorage.getItem(this.genericConfigName);
+				if (sessionState) {
+					const state = JSON.parse(sessionState);
+					state.pageSize = !isNullOrEmpty(state.pageSize) ? state.pageSize : 20;
+					return Promise.resolve(state);
+				}
+
+                return this.getGridLayout().then((state) => {
+					state.pageSize = !isNullOrEmpty(state.pageSize) ? state.pageSize : 20; 
+					return state;
+				});
                 
             },
             "customSave": (e) => {
-              //  e.pageIndex = e.pageIndex !== undefined ? e.pageIndex : 0;
-                e.pageSize = e.pageSize != null ? e.pageSize : 20;  
+                e.pageSize = !isNullOrEmpty(e.pageSize) ? e.pageSize : 20; 
+				sessionStorage.setItem(this.genericConfigName, JSON.stringify(e));
+
                 return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);
             }
         };

@@ -30,7 +30,8 @@
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input id="sfeTestInspectCreate5" type="checkbox" [(ngModel)]="isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly"> {{vari[0].RETEST_REINSPECTION}}
+                    <dx-check-box id="testInspectCreate1" [(value)]="isRetest" (onValueChanged)="checkBoxToggled($event)" [disabled]="disableRetestCheckbox || inspectionViewOnly"></dx-check-box>
+                    <label>{{vari[0].RETEST_REINSPECTION}}</label>
                 </label>
             </div>
             <div class="col-sm-2">
@@ -80,7 +81,7 @@
                         </a>
                     </h4>
                 </div>
-                <div id="collapse1" class="panel-collapse collapse">
+                <div id="collapse1" class="panel-collapse collapse in">
                     <div class="row margin-btn-rows" style="margin-left: 0px; margin-right: 0px; margin-bottom: 5px">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
@@ -239,7 +240,7 @@
                                 <label>&nbsp;</label>
                             </div>
                             <div class="col-sm-9">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="disabledNCCreate || inspectionViewOnly" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="!isTraceableAndSerialNumberAssigned() || disabledNCCreate || inspectionViewOnly" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
                             </div>
                         </div>
                     </div>
@@ -499,7 +500,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="clickCancelSerialCompletionModal()">{{vari[0].CANCEL}}</button>
                 <button type="button" [disabled]="domain.assignedSerialNumbers?.length < 1" class="btn btn-sm btn-primary" (click)="clickSubmitSNBeforeValidation()">{{vari[0].OK}}</button>
             </div>
         </div>

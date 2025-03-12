@@ -7,6 +7,7 @@ import { SampleAdjustFormView } from './sampleAdjustFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import {BrowserModule} from "@angular/platform-browser";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -14,7 +15,8 @@ import {BrowserModule} from "@angular/platform-browser";
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
-      BrowserModule,
+    BrowserModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         sampleAdjustFormViewState

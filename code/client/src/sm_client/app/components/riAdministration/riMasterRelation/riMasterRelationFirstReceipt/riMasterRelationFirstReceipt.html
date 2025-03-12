@@ -18,8 +18,14 @@
                         <label class="wrap-lablel" style="float: right">{{vari[0].DATE_OF_FIRST_RECEIPT}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input id='riMasterRelationFirstReceipt2' type="date" class="form-control" [(ngModel)]="domain.record.firstDate" (ngModelChange)="actuallyDataChanged()" [disabled]="domain.readOnly"
-                        (focus)="helpModalListener(vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:1')">
+                        <tip-date-field
+                            inputId="riMasterRelationFirstReceipt2"
+                            className="form-control"
+                            [(value)]="domain.record.firstDate"
+                            (onValueChanged)="actuallyDataChanged()"
+                            [readOnly]="domain.readOnly" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:1')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

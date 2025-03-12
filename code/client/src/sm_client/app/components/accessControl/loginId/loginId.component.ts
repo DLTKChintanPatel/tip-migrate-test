@@ -21,7 +21,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
 
     constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService) {
         super("loginId", loginIdService, domain, tipSharedService);
-
+        this.domain.setUserData(this.userData);
         super.activate();
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
