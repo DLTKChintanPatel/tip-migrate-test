@@ -208,6 +208,8 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                     if (this.domain.amTypeGridResults.length) {
                         this.domain.currentRecordIndex = 0;
                         this.setRecord(this.domain.amTypeGridResults[0]);
+                    } else {
+                        this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
                     this.tipSharedService.uiRouter.stateService.go('app.amtype.amtypelist');

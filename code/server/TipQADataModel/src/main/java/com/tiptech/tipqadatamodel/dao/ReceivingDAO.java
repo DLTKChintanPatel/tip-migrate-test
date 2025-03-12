@@ -1472,7 +1472,13 @@ public class ReceivingDAO extends BaseDAO {
 
             List<Object[]> qryResponse = query.list();
 
-            qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
+            qryResponse.stream().map((item) -> {
+                try {
+                    return new InspectionPlanDTO(item);
+                } catch (Exception e) {
+                    throw new RuntimeException(e.getMessage(), e);
+                }
+            }).forEachOrdered((dto) -> {
                 response.add(dto);
             });
 //        }

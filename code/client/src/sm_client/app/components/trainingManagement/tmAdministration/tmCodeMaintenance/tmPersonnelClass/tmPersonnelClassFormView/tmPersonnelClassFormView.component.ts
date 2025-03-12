@@ -1,8 +1,7 @@
 // LINT_TAG D9654274E40177285C6B02E897F56097514008B4D166E4D71B4701F63DB3323
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmPersonnelClassFormViewService } from './tmPersonnelClassFormView.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
@@ -15,8 +14,8 @@ import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tm
 @Component({
 	selector: 'tm-personnel-class-form-view',
 	templateUrl: './tmPersonnelClassFormView.html'
-  })
-  export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
+})
+export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -37,12 +36,13 @@ import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tm
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.record = {};
-        this.setAccess();
+
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else if(this.domain.newRecord && !this.record) {
             this.changeRecordTo(this.getNewTmPersonnelClassRecord());
         }
+        this.setRecordAccess();
 
         if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
@@ -92,12 +92,7 @@ import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tm
 
     changeRecordTo(record: TmPersonnelClass) {
         this.record = lodash.cloneDeep(record);
-        if (this.userData.menuAccessMap.TMfrmTMPersonnelClass575 &&  this.userData.menuAccessMap.TMfrmTMPersonnelClass575.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
-            this.domain.viewOnly = false;
-        } 
-         else {
-            this.domain.viewOnly = true;
-        }
+        this.setRecordAccess();
     }
 
     dateToFrmtDateDetailedWithoutAmPmValue(dateValue?: Date) {

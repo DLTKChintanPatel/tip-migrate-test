@@ -10,6 +10,7 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
 import { AssetNumberFindFormModule } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { StockRoomLocFindFormModule } from '../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.module';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
@@ -22,6 +23,7 @@ import { StockRoomLocFindFormModule } from '../../../common/findFormAngular/stoc
     SupplierFindFormModule,
     StockRoomLocFindFormModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         assetInventoryQueryState

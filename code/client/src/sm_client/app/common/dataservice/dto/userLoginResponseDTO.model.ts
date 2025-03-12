@@ -5,7 +5,9 @@ import { BaseDTO } from './baseDTO.model';
 import { BusinessUnitDTO } from './businessUnitDTO.model';
 import { GridConfigAccessDTO } from './gridConfigAccessDTO.model';
 import { GSetupModule } from './gSetupModule.model';
+import { InterfaceProfileToBuDTO } from './interfaceProfileToBuDTO.model';
 import { LicenseResponseDTO } from './licenseResponseDTO.model';
+import { MenuItemDTO } from './menuItemDTO.model';
 import { SQMDashboardQueryDTO } from './sQMDashboardQueryDTO.model';
 
 export interface UserLoginResponseDTO extends BaseDTO {
@@ -14,21 +16,20 @@ export interface UserLoginResponseDTO extends BaseDTO {
     masterBusinessUnit?: string;
     restrictCustomer?: string;
     restrictSupplier?: string;
-    suppliers?: Set<string>;
+    suppliers?: string[];
     restrictSupplierSite?: string;
     vendorName?: string;
     activateSupplierBySiteCode?: boolean;
     loginId?: string;
     isWebAdmin?: boolean;
-    isDmViewerOnly?: boolean;
+    dmViewerOnly?: boolean;
     canEnableLanguages?: boolean;
     isSupplier?: boolean;
     lastName?: string;
     firstName?: string;
     forcePasswordChange?: string;
-    securityGroupMap?: Map<any, any>; // Need to update the types of the Maps after checking the servers
-    menuAccessMap?: Map<any, any>;
-    allowDenyMap?: Map<any, any>;
+    menuAccessMap?: { [key: string]: MenuItemDTO };
+    allowDenyMap?: { [key: string]: string[] };
     securityGroups?: string[];
     consolidatedSecurityGroup?: AcSecurityGroupDTO;
     businessUnitObj?: BusinessUnitDTO;
@@ -39,9 +40,9 @@ export interface UserLoginResponseDTO extends BaseDTO {
     loginSessionID?: number;
     deptResp?: string;
     secGrpToGridConfig?: GridConfigAccessDTO[];     
-    supplierSiteCodeMap?: Map<any, any>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
     SQMDashboardQueries?: SQMDashboardQueryDTO[];   
-    approvalGroups?: Map<string, Set<string>>;
+    approvalGroups?: { [key: string]: string[] };
     showDashboard?: boolean;
     moduleId?: string;
     empSkillLevel?: string[];
@@ -51,10 +52,10 @@ export interface UserLoginResponseDTO extends BaseDTO {
     showPartCost?: string;
     motdList?: GMotd[]; 
     personnelId?: string;
-    interfaceProfileListForCurrentBU?: string;
+    interfaceProfileListForCurrentBU?: InterfaceProfileToBuDTO[];
     primarySecurityGroup?: string;
     samlUser?: boolean;
-    userParameters?: Map<string, string>;
+    userParameters?: { [key: string]: string };
     //Extra field added used in UserService
     subStepOrder?: number;
     serials?: string[];

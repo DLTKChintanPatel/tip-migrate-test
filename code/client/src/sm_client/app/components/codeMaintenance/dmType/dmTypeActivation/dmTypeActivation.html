@@ -166,9 +166,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                        <input id='dmTypeActivation8' type="date" class="form-control" [(ngModel)]="revisionDate"
-                            [disabled]="screenIsViewOnly" readonly 
-                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:13')" />
+                        <tip-date-field
+                            inputId="dmTypeActivation8"
+                            className="form-control"
+                            [(value)]="revisionDate"
+                            [readOnly]="true" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:13')">
+                        </tip-date-field>
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>

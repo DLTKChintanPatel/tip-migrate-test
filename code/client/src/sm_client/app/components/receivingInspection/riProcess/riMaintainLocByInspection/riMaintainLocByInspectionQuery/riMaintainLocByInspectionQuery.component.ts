@@ -20,6 +20,7 @@ import {WarehouseFindFormComponent} from "../../../../common/findFormAngular/war
 import {FactoryFindFormComponent} from "../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import {RiMaintainLocByInspListRequestDTO} from "../../../../../common/dataservice/dto/riMaintainLocByInspListRequestDTO.model";
 import {SupplierNameRequestDTO} from "../../../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'ri-maintain-loc-by-inspection-queryData',
@@ -92,8 +93,8 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
             "location":     this.domain.queryData.location,
             "warehouse":    this.domain.queryData.warehouse,
             "factoryCode":  this.domain.queryData.factoryCode,
-            "dateRecFrom":  this.domain.queryData.dateRecFrom,
-            "dateRecTo":    this.domain.queryData.dateRecTo
+            "dateRecFrom":  dateToFrmtDate(this.domain.queryData.dateRecFrom),
+            "dateRecTo":    dateToFrmtDate(this.domain.queryData.dateRecTo)
         };
 
         this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList( params )

@@ -22,6 +22,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() modalTitle: string;
     @Input() moduleType: any;
+	@Output() onOkClicked = new EventEmitter<void>();
     angularDataService: AngularDataService;
     userData: any;
     name: string;
@@ -81,6 +82,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+					this.onOkClicked.emit();
                     hideModal('#popup5WhyForm');
                 }
             });

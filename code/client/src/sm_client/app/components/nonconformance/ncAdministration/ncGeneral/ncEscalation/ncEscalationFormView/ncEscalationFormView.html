@@ -21,8 +21,14 @@
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_NEXT_ESC_DUE}}</label>
-                        <input id='ncEscalationFormView3' type="date" class="form-control" [(ngModel)]="record.nextEscDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.isViewOnly()"
-                        (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '4cc1b9716a15526010d84416f94552380a6a3b1c3c3a0d30a12df8b4eacf12bd:2')" >
+                        <tip-date-field
+                            inputId="ncEscalationFormView3"
+                            className="form-control"
+                            [(value)]="record.nextEscDate"
+                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [readOnly]="domain.isViewOnly()" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '4cc1b9716a15526010d84416f94552380a6a3b1c3c3a0d30a12df8b4eacf12bd:2')">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">

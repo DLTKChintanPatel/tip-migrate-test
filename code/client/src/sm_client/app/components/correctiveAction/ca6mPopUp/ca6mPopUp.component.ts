@@ -1,6 +1,6 @@
 import { CaLineItem } from './../correctiveActionCommon.controller';
 import { ExtendedCaRecord } from './../correctiveAction.domain';
-import { AfterViewInit, Component, OnInit, ViewChild, Input } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
@@ -20,6 +20,8 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
+	@Output() onOkClicked = new EventEmitter<void>();
+
     angularDataService: AngularDataService;
     userData: any;
     vari: any[];
@@ -137,6 +139,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
+				this.onOkClicked.emit();
                 hideModal('#ca6mPopUpForm');
             }
         });
@@ -340,7 +343,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
         }
     }
 
-    openCa6mPopUp(params: {isStatusViewOnly: boolean, caRecord: ExtendedCaRecord, caLineItem: CaLineItem}) {
+    openCa6mPopUp(params: {isStatusViewOnly: boolean, caRecord: ExtendedCaRecord, caLineItem?: CaLineItem}) {
         this.isStatusViewOnly = params.isStatusViewOnly;
         this.caRecord = params.caRecord;
         this.caLineItem = params.caLineItem;

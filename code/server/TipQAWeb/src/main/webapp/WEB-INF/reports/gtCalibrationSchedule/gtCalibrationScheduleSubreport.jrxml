@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationScheduleSubreport" pageWidth="920" pageHeight="572" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationScheduleSubreport" pageWidth="752" pageHeight="572" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6105100000000008"/>
 	<property name="ireport.x" value="283"/>
@@ -36,7 +36,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="12" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Tool Type: " + $F{gType}]]></textFieldExpression>
 			</textField>
@@ -45,7 +45,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="12" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room: " + $F{stockRoom}]]></textFieldExpression>
 			</textField>
@@ -54,7 +54,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="12" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[($F{groupBy} == null ? " " : ( $F{groupType} + ": ")) + ($F{groupBy} == null ? " " : $F{groupBy})]]></textFieldExpression>
 			</textField>
@@ -63,12 +63,12 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="12" isBold="true"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{groupByDesc} == null ? " " : $F{groupByDesc}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="50" width="130" height="50" uuid="dc3abc10-f7cc-4f3d-be7f-6077c29d4129">
+				<reportElement x="0" y="50" width="100" height="50" uuid="dc3abc10-f7cc-4f3d-be7f-6077c29d4129">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -76,108 +76,24 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
+					<font size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Asset Number /    Location Code / Location Comments]]></text>
+				<text><![CDATA[Asset Number / Location Code / Location Comments]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="130" y="50" width="80" height="50" uuid="729183ed-8c75-4efb-89c7-432a6933983f">
+				<reportElement x="100" y="50" width="65" height="50" uuid="729183ed-8c75-4efb-89c7-432a6933983f">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
+					<font size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Description]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="780" y="50" width="70" height="50" uuid="864ef87d-0d9c-4a60-8b44-ddcd62e32b16">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Login ID]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="720" y="50" width="60" height="50" uuid="2b5632a2-0f92-444b-baf9-b08cfecd95af">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Asset Status]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="640" y="50" width="80" height="50" uuid="d5c5e8ae-f0f9-4614-97f3-5574c685c8ac">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Calibration Status]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="600" y="50" width="40" height="50" uuid="40f03b60-26a9-459e-a7ea-4f025dbf0de3">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Uses]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="540" y="50" width="60" height="50" uuid="1d8336de-34db-434a-b171-fa96f873fd12">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Frequency]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="480" y="50" width="60" height="50" uuid="25e5d867-cddc-456c-9f3b-9df42a616717">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Calibrate (I)nternal (E)xternal]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="400" y="50" width="80" height="50" uuid="469a0666-bee3-4a1f-a402-6573455363ff">
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Date Calibration Due]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="210" y="50" width="50" height="50" uuid="4754f1b6-7c88-4f66-92c4-6057865e9cda">
+				<reportElement x="165" y="50" width="45" height="50" uuid="4754f1b6-7c88-4f66-92c4-6057865e9cda">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -185,36 +101,130 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
+					<font size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Category Code]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="260" y="50" width="70" height="50" uuid="aa6b860d-afd7-41e2-94a2-3c89a8565c6c">
+				<reportElement x="210" y="50" width="55" height="50" uuid="aa6b860d-afd7-41e2-94a2-3c89a8565c6c">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
+					<font size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Procedure Code]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="330" y="50" width="70" height="50" uuid="4b5e8ed4-4a7f-4636-9ab3-c62e52975c1b">
+				<reportElement x="265" y="50" width="55" height="50" uuid="4b5e8ed4-4a7f-4636-9ab3-c62e52975c1b">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
+					<font size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Calibration Standard]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="320" y="50" width="75" height="50" uuid="469a0666-bee3-4a1f-a402-6573455363ff">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Calibration Due]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="395" y="50" width="50" height="50" uuid="25e5d867-cddc-456c-9f3b-9df42a616717">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Calibrate  (I)nternal (E)xternal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="445" y="50" width="50" height="50" uuid="1d8336de-34db-434a-b171-fa96f873fd12">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Frequency]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="495" y="50" width="30" height="50" uuid="40f03b60-26a9-459e-a7ea-4f025dbf0de3">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Uses]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="525" y="50" width="50" height="50" uuid="d5c5e8ae-f0f9-4614-97f3-5574c685c8ac">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Calibration Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="575" y="50" width="40" height="50" uuid="2b5632a2-0f92-444b-baf9-b08cfecd95af">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Asset Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="615" y="50" width="75" height="50" uuid="864ef87d-0d9c-4a60-8b44-ddcd62e32b16">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Login ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="690" y="50" width="62" height="50" uuid="bcc50b41-888f-4e10-b83a-6d1cef83c013"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Work Center]]></text>
+			</staticText>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="100" width="920" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="100" width="752" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{calibrationScheduleObj})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["gtCalibrationScheduleObjreport.jasper"]]></subreportExpression>
 			</subreport>
@@ -225,16 +235,6 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Sub Count: " + $F{subCount}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="850" y="50" width="70" height="50" uuid="bcc50b41-888f-4e10-b83a-6d1cef83c013"/>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Work Center]]></text>
-			</staticText>
 		</band>
 	</detail>
 </jasperReport>

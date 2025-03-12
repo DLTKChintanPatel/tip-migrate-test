@@ -27,7 +27,12 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" [attr.title]="vari[0].DATE_NEXT_ESC_DUE">{{vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input id='rskEscalationQuery2' type="date" class="form-control" [ngModel]="domain.queryData.nextEscDate | date:'yyyy-MM-dd'" (ngModelChange)="domain.queryData.nextEscDate = $event" (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:2')" />
+                    <tip-date-field
+                        inputId="rskEscalationQuery2"
+                        className="form-control"
+                        [(value)]="domain.queryData.nextEscDate" 
+                        (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:2')">
+                    </tip-date-field>
                     <!-- <tip-date-field type="date" class-name="form-control" 
                         [(ngModel)]="domain.queryData.nextEscDate"
                         min="1900-01-01"

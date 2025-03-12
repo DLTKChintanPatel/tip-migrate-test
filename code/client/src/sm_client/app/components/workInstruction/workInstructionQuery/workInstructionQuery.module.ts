@@ -29,6 +29,7 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
 
 import { workInstructionQueryState } from "./workInstructionQuery.state"
 import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -55,6 +56,7 @@ import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
         SkillLevelFindFormModule,
         WorkOrderTypeFindFormModule,
         TipInfoDrilldownModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 workInstructionQueryState

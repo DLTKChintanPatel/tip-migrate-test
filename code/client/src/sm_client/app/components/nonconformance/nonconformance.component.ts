@@ -334,6 +334,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
         this.incompleteOpCodeGridId = "incompleteOpModal";
+
+        if (this.domain.isShopFloorNc && this.domain.externalDomain 
+            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N'
+            && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
+            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+        }
     }
     
     ngAfterViewInit() {
@@ -835,7 +841,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     cancelChanges(): void {
         // Display confirmation message if there are unsaved changes
         if (this.isEditingRecord()) {
-            this.tipSharedService.messageDialogBoxService.show("You have not saved your data yet. Do you still want to continue without saving?", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.processCancelChanges();
                 }

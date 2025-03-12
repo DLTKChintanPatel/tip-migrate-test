@@ -1,6 +1,4 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-
 import {UIRouter} from '@uirouter/angular';
 import {TmPersonnelClassDomain} from './tmPersonnelClass.domain';
 import BaseComponentController from '../../../../baseComponent.controller';
@@ -21,18 +19,26 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
         this.tmPersonnelClassService = tmPersonnelClassService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
-    setAccess() {
+
+    setScreenAccess() {
         this.validateUnAuthorizedAccess("TMfrmTMPersonnelClass575", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.TMfrmTMPersonnelClass575 && this.userData.menuAccessMap.TMfrmTMPersonnelClass575.accessType == 'E') {
-            if (this.domain.currentSelectedRecord && this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
-                this.domain.viewOnly = true;
-            } else {
-                this.domain.viewOnly = false;
-            }
+            this.domain.screenIsViewOnly = false;
         } else {
-            this.domain.viewOnly = true;
+            this.domain.screenIsViewOnly = true;
         }
     }
+    
+    setRecordAccess() {
+        if(this.domain.newRecord) {
+            this.domain.recordIsViewOnly = false;
+        } else if (this.domain.currentSelectedRecord && this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
+            this.domain.recordIsViewOnly = true;
+        } else {
+            this.domain.recordIsViewOnly = false;
+        }
+    }
+
     navToListTab() {
         this.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelclass.tmpersonnelclasslist');
     }
@@ -44,10 +50,7 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
     navToFormViewTab() {
         this.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview');
     }
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.dispatchEvent('RECORD_CHANGED');
-    }
+
     saveData(record) {
         record = lodash.cloneDeep(record);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
