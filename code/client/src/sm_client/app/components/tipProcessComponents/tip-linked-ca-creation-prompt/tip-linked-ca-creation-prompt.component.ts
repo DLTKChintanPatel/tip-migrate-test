@@ -235,7 +235,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"maxRiskImpact": this.params.parentRecord.maxRiskImpact,
 			"businessUnit":  this.userData.businessUnit
 		};
-		this.angularDataService.getCaTypesToGenerateCA(request).pipe(map(response => response.body)).subscribe(data => {
+		this.angularDataService.getCaTypesToGenerateCa(request).pipe(map(response => response.body)).subscribe(data => {
 			if (data.message) {
 				this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
 			} else {

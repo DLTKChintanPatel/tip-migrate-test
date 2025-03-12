@@ -2340,15 +2340,15 @@ public class CorrectiveActionController {
         return response;
     }
 
-    @PutMapping("/ca/getCaTypesToGenerateCA")
-    public CaTypesResponseDTO getCaTypesToGenerateCA(@RequestBody CaTypesRequestDTO req) {
+    @PutMapping("/ca/getCaTypesToGenerateCa")
+    public CaTypesResponseDTO getCaTypesToGenerateCa(@RequestBody CaTypesRequestDTO req) {
         CaTypesResponseDTO response = new CaTypesResponseDTO();
         try {
             Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
             String[] menuAccessMapValues = {"CAfrmCaProcess1"};
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
-                    response = correctiveActionService.getCaTypesToGenerateCA(req);
+                    response = correctiveActionService.getCaTypesToGenerateCa(req);
                 }
             } else {
                 throw new IllegalStateException("Unauthorized Access");

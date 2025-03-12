@@ -96,8 +96,8 @@ export class AuditResultService {
         );
     }
 
-    getCaTypesToGenerateCA(request: CaTypesRequestDTO): Observable<CaTypesResponseDTO> {
-        return this.angularDataService.getCaTypesToGenerateCA(request).pipe(map(res => res.body));
+    getCaTypesToGenerateCa(request: CaTypesRequestDTO): Observable<CaTypesResponseDTO> {
+        return this.angularDataService.getCaTypesToGenerateCa(request).pipe(map(res => res.body));
     }
 
     getSavedCustomElementDataForAm(request: AmCustomDataGetRequestDTO) {
