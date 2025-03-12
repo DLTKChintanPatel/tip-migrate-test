@@ -2287,7 +2287,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.auditResultService.getCaTypesToGenerateCA(request)
+            this.auditResultService.getCaTypesToGenerateCa(request)
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;

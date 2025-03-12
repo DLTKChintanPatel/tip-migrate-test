@@ -13587,7 +13587,7 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<BaseDTO>('sn/deleteToolList', params);
     }
 
-    getCaTypesToGenerateCA(params: CaTypesRequestDTO): Observable<HttpResponse<CaTypesResponseDTO>> {
-        return this.doPut<CaTypesResponseDTO>('ca/getCaTypesToGenerateCA', params);
+    getCaTypesToGenerateCa(params: CaTypesRequestDTO): Observable<HttpResponse<CaTypesResponseDTO>> {
+        return this.doPut<CaTypesResponseDTO>('ca/getCaTypesToGenerateCa', params);
     }
 }

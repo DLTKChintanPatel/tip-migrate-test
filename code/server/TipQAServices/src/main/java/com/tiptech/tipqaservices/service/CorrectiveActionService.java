@@ -4942,7 +4942,7 @@ public class CorrectiveActionService extends BaseDAO {
         return new BaseDTO();
     }
 
-    public CaTypesResponseDTO getCaTypesToGenerateCA(CaTypesRequestDTO req) {
+    public CaTypesResponseDTO getCaTypesToGenerateCa(CaTypesRequestDTO req) {
         CaTypesResponseDTO response = new CaTypesResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         String useTypeToCaTypeRel;
