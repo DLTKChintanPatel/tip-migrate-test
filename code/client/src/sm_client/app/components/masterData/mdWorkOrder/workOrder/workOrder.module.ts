@@ -16,6 +16,7 @@ import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrd
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { WorkOrderComponent } from "./workOrder.component";
 import { workOrderState } from "./workOrder.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -33,6 +34,7 @@ import { workOrderState } from "./workOrder.state";
         LoginIdFindFormModule,
         ProductSubGroupFindFormModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 workOrderState

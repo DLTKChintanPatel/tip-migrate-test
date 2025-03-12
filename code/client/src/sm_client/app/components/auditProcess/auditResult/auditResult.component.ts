@@ -1266,7 +1266,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "supplier":                   this.userData.loginId,
             "businessUnit":               this.userData.businessUnit,
             "amsn":                       this.uiDataSource.amsn,
-            "siteCode":                   this.userData.defaultSiteCode,
+            "siteCode":                   this.userData.businessUnitObj.defaultSiteCode,
             "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
         };
         $log.info("UI Layout save obj:", params);

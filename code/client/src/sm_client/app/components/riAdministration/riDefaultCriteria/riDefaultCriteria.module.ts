@@ -9,6 +9,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -19,6 +20,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
     GridModule,
     DxTextBoxModule,
     TipAttachmentBarModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         riDefaultCriteriaState

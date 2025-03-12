@@ -8,6 +8,7 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { EmailIntegrationEventViewerComponent } from "./emailIntegrationEventViewer.component";
 import { emailIntegrationEventViewerState } from "./emailIntegrationEventViewer.state";
+import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 
@@ -19,6 +20,7 @@ import { emailIntegrationEventViewerState } from "./emailIntegrationEventViewer.
         GridModule,
         LoginIdFindFormModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 emailIntegrationEventViewerState

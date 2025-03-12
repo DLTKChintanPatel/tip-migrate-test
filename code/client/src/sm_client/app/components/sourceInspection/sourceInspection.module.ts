@@ -17,6 +17,7 @@ import { sourceInspectionState } from "./sourceInspection.state";
 import { SourceListModule } from "./sourceList/sourceList.module";
 import { SourceNcCriteriaSelectModule } from "./sourceNcCriteriaSelect/sourceNcCriteriaSelect.module";
 import { SourceResultsModule } from "./sourceResults/sourceResults.module";
+import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -35,6 +36,7 @@ import { SourceResultsModule } from "./sourceResults/sourceResults.module";
         SourceIdentificationModule,
         SourceNcCriteriaSelectModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 sourceInspectionState

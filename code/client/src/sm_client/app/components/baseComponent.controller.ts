@@ -1,4 +1,3 @@
-// LINT_TAG 9147E9B65653A8BFAF59DD28BE7715F49EF126CDD022B0F1C889F75C11AF9535
 /**
  * Base controller class
  */
@@ -23,9 +22,8 @@ import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 import { map } from 'rxjs/operators';
 import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
-import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
+import { dateToFrmtDateDetailed, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
-import { ValueChangedEvent } from 'devextreme/ui/check_box';
 import { Enums, MESSAGE_DIALOG_BOX } from './common/enums-angular';
 import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
@@ -34,7 +32,7 @@ import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUs
 import { NotificationService } from '../common/notification/notification.service';
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
-
+import { UserData } from '../common/user/user';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -50,7 +48,7 @@ const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", 
 
 class BaseComponentController {
     vari:any;
-    userData: any;
+    userData: UserData;
     messageHandler: any;
     stateTransitionList: string[];
     stateToList: string[];
@@ -917,6 +915,10 @@ class BaseComponentController {
         const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
 
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+    getMenuAccessMatch(match: string): string {
+        return this.getMenuAccess(match).accessType;
     }
 
     getMenuAccess (match) {

@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -12,7 +11,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, validateDateYear } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
 
@@ -66,19 +65,6 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         }
-        
-        // Validate date format for Date Priority Ends field using shared validation function
-        if (this.record.clearDateText) {
-            const validation = validateDateYear(this.record.clearDateText);
-            if (!validation.isValid) {
-                let warningMessage = this.vari[0]['INVALID_DATE_YEAR'] ? 
-                    this.vari[0]['INVALID_DATE_YEAR'] : 
-                    validation.errorMessage;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                return false;
-            }
-        }
-        
         return true;
     }
 

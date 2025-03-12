@@ -14,6 +14,7 @@ import DataSource from 'devextreme/data/data_source';
 import { AmType } from './../../../../common/dataservice/domain/amType.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
 	selector: 'am-type-list',
@@ -130,16 +131,17 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
                         .then((items) => {
                             $log.info('My filtered datasource', items);
                             this.domain.amTypeGridResults = items;
-                            if (!this.domain.firstLoad) {
-                                let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
-                                if (newCurrentRecordIndex === -1) {
+                            let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
+                            if (newCurrentRecordIndex === -1 ) {
+                                if (!listNullOrEmpty(this.domain.amTypeGridResults)) {
                                     this.domain.currentRecordIndex = 0;
                                     this.setRecord(this.domain.amTypeGridResults[this.domain.currentRecordIndex]);
                                     this.changeSelectedRow();
+                                } else {
+                                    this.domain.currentRecordIndex = -1;
+                                    this.domain.currentSelectedRecord = {};
                                 }
-                            } else {
-                                this.domain.firstLoad = false;
-                            }
+                            } 
                         });
                 }
             }

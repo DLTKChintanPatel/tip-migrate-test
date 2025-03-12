@@ -10,6 +10,7 @@ import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFin
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { SourceCreateComponent } from "./sourceCreate.component";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
@@ -23,6 +24,7 @@ import { SourceCreateComponent } from "./sourceCreate.component";
         PoNumberFindFormModule,
         SupplierFindFormModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule
     
     ],
     declarations: [ SourceCreateComponent],
