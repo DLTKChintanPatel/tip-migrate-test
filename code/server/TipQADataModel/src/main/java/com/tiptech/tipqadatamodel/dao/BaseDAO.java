@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
@@ -34,6 +35,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 public class BaseDAO {
     
@@ -723,5 +726,10 @@ public class BaseDAO {
                 session.evict(entity);
             }
         }
+    }
+    public boolean isInterfaceDbTypeMSSQL(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        String databaseType = isNull(interfaceProfile) ? null : interfaceProfile.getInterfaceDbType();
+        return EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue().equals(databaseType);
     }
 }
