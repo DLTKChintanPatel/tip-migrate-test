@@ -346,7 +346,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					if (this.domain.nextRowIndex != -1) {
 						this.selectAndUpdateRecord(e, this.domain.nextRowIndex);
 						this.domain.nextRowIndex = -1;
-					}else {
+					} else {
 						if (keys.length == 0) {
 							this.selectAndUpdateRecord(e, 0);
 						}
