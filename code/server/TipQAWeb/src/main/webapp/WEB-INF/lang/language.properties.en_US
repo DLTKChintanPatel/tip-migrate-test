@@ -12292,3 +12292,4 @@ TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
 RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.
 PRINT_CURRENT_AUDIT=Print Current Record.
 WARNING_ENTER_CUSTOMER_COUNTRY=Please enter a Customer Contry before continuing
+PLEASE_ENTER_ONE_OR_MORE_COMMA_DELIMITED_SPECIAL_CHARACTERS_BEFORE_CONTINUING=Please enter one or more comma delimited Special Characters before continuing
