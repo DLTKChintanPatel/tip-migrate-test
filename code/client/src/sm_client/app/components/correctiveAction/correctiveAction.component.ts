@@ -174,6 +174,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		this.domain.pwadminLoaded = this.getPwadmin();
         this.setCaTypeAllowEdit();
         this.getSubscriptionIdentifiers();
+		this.subscribeToEventQueueService(this.domain, "REVERSE_CA", (queryArg) => {
+            this.doReverseCa(queryArg.payload.comments, queryArg.payload.assignTo);
+        });
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
         this.moduleName = "CA";
     }
@@ -379,6 +382,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     documentReversalClickOk () {
         let comments = this.documentReversalCommentModel;
+        this.domain.reverseComments = comments;
         if ( this.domain.getCaData().caTypes && this.domain.getCaData()?.caTypes?.rvrsCmntPrmpt === 'T' ) {
             if ( this.domain.getCaData()?.caTypes?.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -423,8 +427,12 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
             this.correctiveActionService.reverseCa( params ).subscribe( data => {
                 if ( data?.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-					this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message == 'ASSIGN_LOGIN') {
+                        this.domain.dispatchEvent('OPEN_FORCE_LOGIN_MODAL', data.loginIdList);
+                    } else {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     if ( data.isCreateApprovalGroup ) {
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
