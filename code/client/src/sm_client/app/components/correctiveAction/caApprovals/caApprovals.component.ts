@@ -84,6 +84,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	reqApprRejectComment: boolean;
 	apprRejectCommentConfirmed: boolean;
 	mapSource: DataSource;
+	isReverse: boolean = false;
 
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 
@@ -151,6 +152,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			this.activate();
         });
+
+		this.subscribeToEventQueueService(this.domain, "OPEN_FORCE_LOGIN_MODAL", (queryArg) => {
+			this.forceLoginIdOpen(queryArg.payload);
+			this.isReverse = true;
+		})
 
 		this.activate();
 		config({
@@ -1222,7 +1228,13 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.assignToTemp = selectedRows[0].loginid;
 		hideModal('#forceLoginIdModal');
 		console.log("parent", this.assignToTemp);
-		this.domain.dispatchEvent('CA_RECORD_PROCESS', { "assignTo": this.assignToTemp });
+		if (this.isReverse) {
+			this.domain.dispatchEvent("REVERSE_CA", {"comments": this.domain.reverseComments, "assignTo": this.assignToTemp});
+		} else {
+			this.domain.dispatchEvent('CA_RECORD_PROCESS', { "assignTo": this.assignToTemp });
+
+		}
+		
 	}
 
 	getDefaultContacts(): void {
