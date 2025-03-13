@@ -6,7 +6,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { DocumentViewerListService } from './documentViewerList.service';
 import {DocumentViewerDomain, DocumentViewerDomainEventTypes} from '../documentViewer.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import { Subscription } from 'rxjs';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -57,9 +56,6 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     treeViewListGridContainer: string = "treeViewListGridContainer";
     isUnauthorizedDmViewer: boolean = false;
     dmViewerGridConfigString: string;
-    
-    // MEMORY LEAK FIX: Track HTTP subscriptions for cleanup
-    private httpSubscriptions: Subscription[] = [];
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -137,8 +133,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
 
     setGridConfigForUnauthorizedUser() {
         let params = {};
-        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
-        const subscription = this.documentViewerListService.getDmViewerGridConfigFromGSetup(params).subscribe(data => {
+        this.documentViewerListService.getDmViewerGridConfigFromGSetup(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -150,23 +145,10 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 }
             }
         });
-        // Add to tracking array for proper cleanup
-        this.httpSubscriptions.push(subscription);
         
     }
 
     ngOnDestroy(): void {
-        // MEMORY LEAK FIX: Clean up HTTP subscriptions
-        if (this.httpSubscriptions && this.httpSubscriptions.length > 0) {
-            this.httpSubscriptions.forEach(subscription => {
-                if (subscription && typeof subscription.unsubscribe === 'function') {
-                    subscription.unsubscribe();
-                }
-            });
-            this.httpSubscriptions = [];
-        }
-        
-        // Call super for event queue subscription cleanup
         super.onDestroy();
     }
 
@@ -176,8 +158,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             "dmType":       this.domain.currentSelectedRecord.dmTypeCode,
             "unAuthorizedDmViewer": true,
         };
-        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
-        const subscription = this.documentViewerListService.getDmType(params).subscribe(data => {
+        this.documentViewerListService.getDmType(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -216,8 +197,6 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 }
             }
         });
-        // Add to tracking array for proper cleanup
-        this.httpSubscriptions.push(subscription);
     }
 
     showDownloadWarning(): void {
@@ -269,8 +248,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             "unAuthorizedDmViewer": objectIsEmpty(this.userData)
         };
 
-        // MEMORY LEAK FIX: Track HTTP subscription for cleanup
-        const subscription = this.documentViewerListService.getDMFamilyViewerList(params)
+        this.documentViewerListService.getDMFamilyViewerList(params)
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -282,8 +260,6 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                     showModal('#viewDocumentFamily');
                 }
             });
-        // Add to tracking array for proper cleanup
-        this.httpSubscriptions.push(subscription);
     }
     
     showNodeView() {
