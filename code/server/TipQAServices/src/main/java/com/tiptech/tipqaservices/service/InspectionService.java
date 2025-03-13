@@ -5854,6 +5854,11 @@ public class InspectionService {
                 else{
                     ipCritRecord.setError("F");
                 }
+                IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
+                String message = validateIpCriteria( ipCritRecord, ipSetup, true, request.getUserAcceptedWarnings() );
+                if ( StringUtils.isNotEmpty( message ) ) {
+                    response.setMessage( message );
+                }
                 ipCritList.add(ipCritRecord);
             }
             if(duplicateFound){
