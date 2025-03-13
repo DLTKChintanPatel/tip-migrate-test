@@ -30,7 +30,9 @@ import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
-export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED" | "TIP_POPUP_OK_CLICKED" | "RECORD_REFRESHED";
+export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" 
+                        | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED" | "TIP_POPUP_OK_CLICKED" | "RECORD_REFRESHED"
+                        | "OPEN_FORCE_LOGIN_MODAL" | "REVERSE_CA";
 
 export type CaProcessHeaderInfo = {
     canumber?: string,
@@ -142,6 +144,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     isRecordRefreshing: boolean = false;
     previousLock: boolean = false;
     nextRowIndex: number = -1;
+    reverseComments: string;
    
     
     constructor () {
