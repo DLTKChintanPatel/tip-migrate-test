@@ -12291,4 +12291,5 @@ DOCUMENT_LIST_PART_NUMBER_ASSOCIATION_DELETED=Document List that contain the Par
 TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
 RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.
 PRINT_CURRENT_AUDIT=Print Current Record.
-WARNING_ENTER_CUSTOMER_COUNTRY=Please enter a Customer Contry before continuing
+WARNING_ENTER_CUSTOMER_COUNTRY=Please enter a Customer Contry before continuing.
+CM_ESCALATION=Escalation
