@@ -70,11 +70,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     customeDatawarningMessage:  string;
     customElementInstSaveData: SfeSnCustomElementDataDTO[];
     dataSegmentSupOverrideGridHelper: GridHelper;
-    
-    // MEMORY LEAK FIX: Arrays to track resources that need cleanup when component is destroyed
-    private subscriptions: any[] = [];
-    private intervalTimers: any[] = [];
-    private timeoutHandles: any[] = [];
 
     fillElements: any;
     fillElementsCounter: number;
@@ -121,108 +116,55 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
         var self = this;
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
-        
-        // MEMORY LEAK FIX: Track all event queue subscriptions for proper cleanup
-        this.subscriptions.push(
-            this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (arg) => {
-                let doNotResetBatch: boolean = lodash.get(arg, "payload.doNotResetBatch", false);
-                self.getSpecificInstructions(doNotResetBatch);
-                self.getOperationNotesData();
-            })
-        );
+        this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (arg) => {
+            let doNotResetBatch: boolean = lodash.get(arg, "payload.doNotResetBatch", false);
+            self.getSpecificInstructions(doNotResetBatch);
+            self.getOperationNotesData();
+        })
 
-        this.subscriptions.push(
-            this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
-                self.getSpecificInstructions();
-            })
-        );
 
-        this.subscriptions.push(
-            this.subscribeToEventQueueService(this.domain, "LOAD_OPERATIONS", () => {
-                self.getSpecificInstructions();
-            })
-        );
+        this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
+            self.getSpecificInstructions();
+        })
 
-        this.subscriptions.push(
-            this.subscribeToEventQueueService(this.domain, "BATCH_NUMBER_UPDATE", () => {
-                self.customElementInstData = {};
-                self.buildCustomDataInstElement();
-                self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch);
-            })
-        );
+        this.subscribeToEventQueueService(this.domain, "LOAD_OPERATIONS", () => {
+            self.getSpecificInstructions();
+        })
+
+        this.subscribeToEventQueueService(this.domain, "BATCH_NUMBER_UPDATE", () => {
+            self.customElementInstData = {};
+            self.buildCustomDataInstElement();
+            self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch);
+            
+        })
 
         if ( !this.vari ) {
-            this.subscriptions.push(
-                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
-                    self.vari = self.angularDataService.returnLanguage();
-                })
-            );
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
+                self.vari = self.angularDataService.returnLanguage();
+            } );
         }
 
-        this.subscriptions.push(
-            this.subscribeToEventQueueService(this.domain, "FOCUS_ON_INSTRUCTION_DATA_SEGMENT", () => {
-                self.setFocusFromBarcode();
-            })
-        );
+        this.subscribeToEventQueueService(this.domain, "FOCUS_ON_INSTRUCTION_DATA_SEGMENT", () => {
+            self.setFocusFromBarcode();
+        })
 
-        this.subscriptions.push(
-            this.subscribeToEventQueueService(this.domain, "BATCH_LOCKED", () => {
-                self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, true, true);
-            })
-        );
 
-        this.subscriptions.push(
-            this.subscribeToEventQueueService(this.domain, "OP_STEP_READONLY_LOGIC_CHANGED", (arg) => {
-                let isReadOnly = lodash.get(arg, "payload.opStepReadOnly", false);
-                self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, isReadOnly, true);
-            })
-        );
+        this.subscribeToEventQueueService(this.domain, "BATCH_LOCKED", () => {
+            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, true, true);
+        })
 
-        this.subscriptions.push(
-            this.subscribeToEventQueueService(this.domain, "BATCH_RECORD_CANCELED",  () => {
-                self.cancelInstCustomElementsData();
-            })
-        );
+        this.subscribeToEventQueueService(this.domain, "OP_STEP_READONLY_LOGIC_CHANGED", (arg) => {
+            let isReadOnly = lodash.get(arg, "payload.opStepReadOnly", false);
+            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, isReadOnly, true);
+        })
+
+        this.subscribeToEventQueueService(this.domain, "BATCH_RECORD_CANCELED",  () => {
+            self.cancelInstCustomElementsData();
+        })
         
     }
 
     ngOnDestroy(): void {
-        // MEMORY LEAK FIX: Proper cleanup when component is destroyed
-        
-        // 1. Clean up all Observable subscriptions to prevent memory leaks
-        if (this.subscriptions && this.subscriptions.length > 0) {
-            this.subscriptions.forEach(subscription => {
-                if (subscription && typeof subscription.unsubscribe === 'function') {
-                    subscription.unsubscribe();
-                }
-            });
-            // Clear array to help with garbage collection
-            this.subscriptions = [];
-        }
-        
-        // 2. Clean up any interval timers to prevent background processing
-        if (this.intervalTimers && this.intervalTimers.length > 0) {
-            this.intervalTimers.forEach(intervalTimer => {
-                if (intervalTimer) {
-                    intervalTimer.unsubscribe();
-                }
-            });
-            // Clear array to help with garbage collection
-            this.intervalTimers = [];
-        }
-        
-        // 3. Clean up any timeout handles to prevent delayed callbacks after destruction
-        if (this.timeoutHandles && this.timeoutHandles.length > 0) {
-            this.timeoutHandles.forEach(handle => {
-                if (handle) {
-                    clearTimeout(handle);
-                }
-            });
-            // Clear array to help with garbage collection
-            this.timeoutHandles = [];
-        }
-        
-        // 4. Call parent class cleanup for any inherited cleanup logic
         super.onDestroy();
     }
 
@@ -311,8 +253,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 'goperationHistPk':       this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
             };
 
-            // MEMORY LEAK FIX: Track HTTP subscription for cleanup
-            const subscription = this.sfeInstructionsService.getSFEInstructionData( request )
+            this.sfeInstructionsService.getSFEInstructionData( request )
                 .subscribe( data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.$state.go( 'error', { "data": data.message } );
@@ -331,9 +272,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
                     });
                 } );
-            
-            // Add subscription to array for proper cleanup in ngOnDestroy
-            this.subscriptions.push(subscription);
             this.setInstructionHeader();
         } else {
             this.instructionData = { "instructionData": [] };
