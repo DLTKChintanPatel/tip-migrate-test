@@ -301,7 +301,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                             this.handleFocus(warningMessage);
                         });
                     } else {
-                        this.handleValidationErrors( data.message );
+                        this.handleValidationErrors( data.message, this.saveDataToDb);
                     }
 
 					return false;
@@ -339,7 +339,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         this.domain.record.charDimensionProperties = JSON.stringify(charDimProperties);
     }
 
-    handleValidationErrors (message: string) {
+    handleValidationErrors (message: string, callbackFunc: Function) {
         let errors;
         let isJson = true;
         try {
@@ -392,12 +392,12 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
-                this.showNextWarningMessage();
+                this.showNextWarningMessage(callbackFunc);
             }
         }
     }
 
-    showNextWarningMessage () {
+    showNextWarningMessage (callbackFunc: Function) {
         if (this.domain.savedDataWarningMsgs.length ) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
@@ -413,17 +413,21 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     } else {
                         this.domain.savedDataWarningMsgs.shift();
                         this.domain.userAcceptedWarnings.push( this.domain.focusId );
-                        this.showNextWarningMessage();
+                        this.showNextWarningMessage(callbackFunc);
                     }
                 });
             return false;
         } else {
-            this.saveDataToDb();
+            if(callbackFunc != null) {
+                callbackFunc();
+            } else {
+                this.saveDataToDb();
+            }
             return true;
         }
     }
 
-    handleFocus(warningMessage: string, yesNo: boolean=false) {
+    handleFocus(warningMessage: string, yesNo: boolean=false, callbackFunc: Function = null) {
         switch ( warningMessage ) {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
                 this.doFocus('critCode');
@@ -452,7 +456,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                         this.domain.savedDataWarningMsgs.splice( index, 1 );
                         this.domain.userAcceptedWarnings.push( this.domain.focusId );
                     }
-                    this.showNextWarningMessage();
+                    this.showNextWarningMessage(callbackFunc);
                     break;
                 }
         }
