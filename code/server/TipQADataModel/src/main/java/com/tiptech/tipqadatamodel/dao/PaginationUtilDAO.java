@@ -228,7 +228,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return filterString.toString();
     }
     /**
-     * Removes null nodes from the given filter option. E.g.: [null, 'or', ['amsn', '=', 105]]
+     * Removes null nodes from the given filter option. E.g.: [null, 'or', ['amsn', '=', 105]] -> [['amsn', '=', 105]]
      *
      * @param filterOption The filter option to remove null nodes from.
      * @return The filter option with null nodes removed.
