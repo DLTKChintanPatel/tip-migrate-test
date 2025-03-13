@@ -7063,6 +7063,8 @@ export class AngularDataService {
     }
 
     getSerialNumberRange(params: SerialNumberRangeRequestDTO) {
+        params.activateSnSpecialChars = this.getUser().getUserData().businessUnitObj.activateSnSpecialChars == "T";
+        params.specialCharacters = this.getUser().getUserData().businessUnitObj.activateSnSpecialChars == "T" ? this.getUser().getUserData().businessUnitObj.specialCharacters : null
         return this.doPut<SerialNumberRangeResponseDTO>('getSerialNumberRange', params);
     }
 
