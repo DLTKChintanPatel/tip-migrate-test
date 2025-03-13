@@ -212,7 +212,7 @@ public class PaginationUtilDAO extends BaseDAO {
             return baseResultInfo.toString();
         }
         StringBuilder filterString = new StringBuilder();
-
+        filterOptions = removeNullFromFilterOption(filterOptions);
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
