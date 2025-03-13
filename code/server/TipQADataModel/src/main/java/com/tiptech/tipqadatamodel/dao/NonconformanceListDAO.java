@@ -571,10 +571,10 @@ public class NonconformanceListDAO extends BaseDAO {
             Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
         }
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
