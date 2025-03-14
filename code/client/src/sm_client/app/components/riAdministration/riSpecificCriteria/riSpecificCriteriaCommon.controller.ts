@@ -31,7 +31,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     inspectionLevelDisable: boolean;
 
     constructor(name: string, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, riSpecificCriteriaService: any) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riSpecificCriteriaDomain, tipSharedService);
         this.domain = riSpecificCriteriaDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
@@ -240,7 +240,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                         }
                     });
                 } else {
-                    this.customToleranceWarning(saveToDb, false, record);
+                    this.customToleranceWarning(saveToDb, true, record);
                 }
             } else {
                 this.customToleranceWarning(saveToDb, true, record);

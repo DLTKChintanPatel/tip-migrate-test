@@ -30,7 +30,6 @@ import jakarta.annotation.PreDestroy;
 import jakarta.servlet.ServletContext;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -1961,29 +1960,6 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
     // method to check view version in views with TIME_STAMP column in view
     public Boolean isViewVersionMatch(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
                                       String viewName, Date lastRan, AgentInfoDTO agentInfo, String mainfestViewVersion) {
-        Boolean isViewVersionMatched = true;
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT TIPQA_VIEW_VERSION FROM ");
-        sql.append(viewName);
-        Session session = null;
-        List<String> hostRecords;
-        try {
-            session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            hostRecords = query.list();
-            if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {
-                String viewVersion =  hostRecords.get(0);
-                    if (viewVersion.equals(mainfestViewVersion)) {
-                        isViewVersionMatched =true;
-                    } else {
-                        isViewVersionMatched = false;
-                    }
-            }
-            return isViewVersionMatched;
-        } finally {
-            if(session != null) {
-                session.close();
-            }
-        }
+        return isViewVersionMatch(sessionFactory, viewName, lastRan, agentInfo, mainfestViewVersion);
     }
 }

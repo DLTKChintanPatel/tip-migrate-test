@@ -1567,7 +1567,7 @@ public class AdvProductQualityService extends BaseDAO {
             taskPlanFromReq.setScheduledStartDate(dateToday);
         }
         evaluateScheduleStatus(taskPlanFromReq, headerTaskPlanStatus,
-                !StringHelper.areEqual(taskPlanFromReq.getScheduleStatus(), taskPlanOrig.getScheduleStatus()), true);
+                !StringHelper.areEqualMatchIfNullAndEmpty(taskPlanFromReq.getScheduleStatus(), taskPlanOrig.getScheduleStatus()), true);
     }
 
     private void updateTaskPlanMemoText(ApqTaskPlanDTO taskPlan, boolean isNew) {

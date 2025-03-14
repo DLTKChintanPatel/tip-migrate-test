@@ -5137,7 +5137,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.checkedStatus = this.currentPhysAccountability.checkedStatus;
         this.currentPhysAccountability = {};
         hideModal('#physicalAccountabilityModal');
-        if (this.currentPhysUpdate == true) {
+        if (this.currentPhysUpdate == true && !this.domain.isNcCreating) {
             this.domain.isNcUpdating = true;
         }
 

@@ -588,10 +588,10 @@ public class NonconformanceListDAO extends BaseDAO {
             filterString = filterString.replace("NC_HOLD_REL.IS_ON_HOLD <> 'T'", falsyOnHoldQuery);
             filterString = filterString.replace("NC_HOLD_REL.IS_ON_HOLD = 'F'", falsyOnHoldQuery);
         }
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
