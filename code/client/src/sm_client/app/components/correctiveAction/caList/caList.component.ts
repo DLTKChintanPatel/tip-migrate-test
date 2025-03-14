@@ -649,7 +649,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.CORRECTIVE_ACTION);
         let getterMap: Map<string, Function> = new Map();
         getterMap.set(conditionalFormatMap.get("caNextEscDate").columnValue, (data) => data.nextEscDate);
-        getterMap.set(conditionalFormatMap.get("caPriority").columnValue, (data) => data.Priority);
+        getterMap.set(conditionalFormatMap.get("caPriority").columnValue, (data) => data.caPriority);
         getterMap.set(conditionalFormatMap.get("caStatus").columnValue, (data) => data.caStatus);
         this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.CORRECTIVE_ACTION);
     }

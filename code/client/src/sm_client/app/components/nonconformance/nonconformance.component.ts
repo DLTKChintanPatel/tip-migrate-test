@@ -334,6 +334,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
         this.incompleteOpCodeGridId = "incompleteOpModal";
+
+        if (this.domain.isShopFloorNc && this.domain.externalDomain 
+            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N'
+            && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
+            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+        }
     }
     
     ngAfterViewInit() {

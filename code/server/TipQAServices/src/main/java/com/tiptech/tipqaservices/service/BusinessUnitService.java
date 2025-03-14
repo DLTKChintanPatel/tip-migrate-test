@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnitExt;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
@@ -832,21 +833,29 @@ public class BusinessUnitService {
     
     private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws Exception{
         Date currDate =  dateUtils.getCurrentUTCDate();
-//        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
         if (!"T".equals(businessUnitObj.getBuIsMasterBu())) {
             String businessUnit = businessUnitObj.getBusinessUnit();
             ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
             GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default",
-                                "F", "F", dateUtils.getCurrentUTCDate(), businessUnitObj.getRevisedBy(),
-                                                "T", "T", Long.valueOf(0), Long.valueOf(1), Long.valueOf(0), businessUnit, "F",
-                                                            "F", "F", "F", "F", "F", 0,
-                                                                    "F", "A", "T", "1", 0, "F", Long.valueOf(0), "F", "F", "F", "F");
+                    "F", "F", dateUtils.getCurrentUTCDate(), businessUnitObj.getRevisedBy(),
+                    "T", "T", 0L, 1L, 0L, businessUnit, "F",
+                    "F", "F", "F", "F", "F", 0,
+                    "F", "A", "T", "1", 0, "F",
+                    0L, "F", "F", "F", "F");
             businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
             businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
+            this.saveGtDefaultCriteriaHist(gtCrit, session);
             handleDefaultGtStatusesForChildBusinessUnit(businessUnitObj, currDate, session);
         } else {
             createDefaultGtStatus(getDefaultGtStatusListForCreatingANewBu(businessUnitObj.getBusinessUnit(), currDate), session);
         }
+    }
+
+    private void saveGtDefaultCriteriaHist(GtCalCriteria gtCalCriteria, Session session) throws Exception {
+        String[] excluded = {"gtCommCritPk"}; // when updating, also update the excluded list in GtCalCriteriaSpecificCalibrationDAO.saveOrUpdate
+        GtCalCriteriahst gtCommCriteriaHist = new GtCalCriteriahst();
+        BeanUtils.copyProperties(gtCalCriteria, gtCommCriteriaHist, excluded);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(gtCommCriteriaHist, session);
     }
 
     private void handleTcmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws Exception {

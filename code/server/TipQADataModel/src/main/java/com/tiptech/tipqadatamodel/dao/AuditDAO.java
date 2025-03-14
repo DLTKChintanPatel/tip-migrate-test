@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 //import com.fasterxml.jackson.databind.JsonArray;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
@@ -1170,7 +1171,7 @@ public class AuditDAO extends BaseDAO{
             currentDate = "SYSDATE";
         }
 
-        if(loadOptions.containsKey("sort")){
+        if(loadOptions != null && loadOptions.containsKey("sort")){
             String sortOptionsString = loadOptions.get("sort");
             try {
                 JsonNode rootNode = objectMapper.readTree(sortOptionsString);
@@ -1189,7 +1190,7 @@ public class AuditDAO extends BaseDAO{
             }
         }
 
-        if(loadOptions.containsKey("filter")){
+        if(loadOptions != null && loadOptions.containsKey("filter")){
             try{
                 JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
                 filterString = parseFilterOptionsToSqlString(rootNode);
@@ -1783,7 +1784,7 @@ public class AuditDAO extends BaseDAO{
             return baseResultInfo.toString();
         }
         StringBuilder filterString = new StringBuilder();
-
+        filterOptions = paginationUtilDAO.removeNullFromFilterOption(filterOptions);
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
@@ -1798,6 +1799,7 @@ public class AuditDAO extends BaseDAO{
 
         return filterString.toString();
     }
+
 
 //    private static boolean isComparisonOperator(String operator) {
 //        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");

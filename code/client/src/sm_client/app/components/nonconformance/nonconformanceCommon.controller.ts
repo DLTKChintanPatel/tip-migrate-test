@@ -71,6 +71,8 @@ import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { ShopFloorWorkOrderItem } from "../shopFloorExecution/shopFloorExecution.types";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -2306,5 +2308,41 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     doesPwAdminAllowEditWithoutRevese(status: string): boolean {
         return status === 'CLS' ? this.domain.getPwAdmin().alwEditWoRevCls === 'T' : this.domain.getPwAdmin().alwEditWoRev === 'T';
+    }
+
+    loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
+        if (this.domain.sfeWorkOrder != workOrder) {
+            this.domain.sfeWorkOrder = workOrder;
+            let params: QueryBuilderQueryType = {};
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
+                        "operationValue": "1",
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
+
+            params.queryType = "NC";
+            params.conditions = JSON.stringify(tempCondition);
+            params.ignoreSupplierRestriction = true;
+
+            this.domain.setNcList([]);
+            this.domain.currentGridResults = [];
+			this.domain.initGridStateInfo();
+            this.domain.lastQuery = params;
+        }
+        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
+        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
+        this.domain.externalCreateFlag = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord 
+            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' 
+            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
     }
 }
