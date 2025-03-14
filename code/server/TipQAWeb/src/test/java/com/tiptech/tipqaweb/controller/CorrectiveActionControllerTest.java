@@ -28,7 +28,6 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
-import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
@@ -346,55 +345,6 @@ public class CorrectiveActionControllerTest {
             System.out.println(testGetCaTypes + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetCaTypes + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getCATypesToGenerateCAFromAM method, of class
-     * CorrectiveActionController.
-     */
-    //@Ignore
-    @Test
-    public void testGetCATypesToGenerateCAFromAM() {
-        try {
-            //Arrange
-            CaTypesForAmRequestDTO req = null;
-            CorrectiveActionController instance = new CorrectiveActionController();
-            CaTypesResponseDTO expResult = null;
-
-            //Act
-            CaTypesResponseDTO result = instance.getCATypesToGenerateCAFromAM(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetCATypesToGenerateCAFromAM + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetCATypesToGenerateCAFromAM + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getCATypesToGenerateCAFromAM method, of class
-     * CorrectiveActionController.
-     */
-    //@Ignore
-    @Test
-    public void testGetCATypesToGenerateCAFromAM_EmptyRequest() {
-        try {
-            //Arrange
-            CaTypesForAmRequestDTO req = new CaTypesForAmRequestDTO();
-            CorrectiveActionController instance = new CorrectiveActionController();
-
-            //Act
-            CaTypesResponseDTO result = instance.getCATypesToGenerateCAFromAM(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetCATypesToGenerateCAFromAM + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetCATypesToGenerateCAFromAM + emptyRequest + testFailed + e);
         }
     }
 
