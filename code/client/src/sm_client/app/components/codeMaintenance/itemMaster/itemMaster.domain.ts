@@ -107,6 +107,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     navigationList: any[];
     navigationIndex: number | undefined;
     navigationAcrossPagesFlag: boolean = false;
+    isPivotGridUpdated: boolean;
 
     constructor() {
         super();
