@@ -32,8 +32,6 @@ import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
@@ -62,8 +60,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -94,10 +90,8 @@ public class RskTypeService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
-
     @Autowired
     private SecurityDAO securityDAO;
-
 
     @Autowired
     private DateUtils dateUtils;
@@ -114,9 +108,8 @@ public class RskTypeService {
     @Autowired
     private UserService userService;
 
-
-//    @Autowired
-//    private BusinessUnitDAO businessUnitDAO;
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
 
     public RskTypeResponseDTO getRskTypeList(BaseRequestDTO request) {
         RskTypeResponseDTO response = new RskTypeResponseDTO();
@@ -514,28 +507,6 @@ public class RskTypeService {
         } else {
             rskTypeDAO.deleteObject(rskTypePotAreaOfImpact);
         }
-        return response;
-    }
-
-    public RskTypeCaRelationResponseDTO getRskTypeCaRelation(RskTypeCaRelationRequestDTO request) throws Exception{
-        RskTypeCaRelationResponseDTO response = new RskTypeCaRelationResponseDTO();
-
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        RskTypeHist rskType = rskTypeDAO.getRskTypeHist(request.getRskType(), request.getRskTypeRev(), businessUnitList);
-        if("T".equals(rskType.getUseRskTypeToCaTypeRel())) {
-            response.setCaRelation(rskTypeDAO.getRskTypeCaRelation(businessUnitList, request.getRskType()));
-        } else {
-            response.setCaRelation(new ArrayList<>());
-        }
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
-        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
-            CaType caType1 = (CaType) o1;
-            CaType caType2 = (CaType) o2;
-            return (caType1.getType().compareTo(caType2.getType()));
-        });
-        response.setCaTypeList(caTypes);
         return response;
     }
 
