@@ -346,7 +346,8 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             "moduleType":   "GT",
             "rStatus":      "A",
             "mtsn":         this.critRecord.instMtsn,
-            "businessUnit": this.critRecord.businessUnit
+            "businessUnit": this.critRecord.businessUnit,
+            "useHistory":   'T'
         };
         return new Promise<void>((resolve) => {
             if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
