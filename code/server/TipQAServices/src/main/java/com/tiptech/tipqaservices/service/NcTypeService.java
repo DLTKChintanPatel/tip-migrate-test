@@ -35,7 +35,6 @@ import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeCaRelationResponseDTO;
@@ -72,11 +71,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import static java.util.Objects.isNull;
@@ -148,15 +144,8 @@ public class NcTypeService {
     public NcTypeCaRelationResponseDTO getNcTypeCaRelation(NcTypeCaRelationRequestDTO request) {
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<CaRelationDTO> caRelationList = ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType());
-        response.setCaRelation(caRelationList);
-        String useTypeToCaTypeRel = "F";
-        if (request.getNcTypeRev() > 0) {
-            NcTypeHist ncType = ncTypeDAO.getNcTypeHist(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
-            useTypeToCaTypeRel = ncType.getUseTypeToCaTypeRel();
-        }
-        List<CaType> caTypeList = correctiveActionService.getAllowedCaTypesToLink(businessUnitList, caRelationList, useTypeToCaTypeRel);
-        response.setCaTypeList(caTypeList);
+        response.setCaRelation(ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType()));
+        response.setCaTypeList(correctiveActionService.getAllowedCaTypes(businessUnitList, null, "F"));
         return response;
     }
   
