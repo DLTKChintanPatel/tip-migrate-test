@@ -20,6 +20,7 @@ export class ViewTransactionsDomain extends EventQueueService<ViewTransactionsDo
     viewTransactionsListGridData: ViewTransactionDTO[];       
     viewTransactionsListGridDataResult: ViewTransactionDTO[]; 
     gridSettings: any;
+    moduleSetup: boolean;
 
     constructor () {
         super();
