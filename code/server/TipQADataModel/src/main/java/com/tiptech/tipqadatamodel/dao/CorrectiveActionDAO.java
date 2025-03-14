@@ -1397,16 +1397,18 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"caType", caType));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         QueryCondition nullCode = new QueryCondition(ConditionType.NULL, "locateCode", null);
+        QueryCondition emptyCode = new QueryCondition(ConditionType.EQ, "locateCode", "");
         List<QueryCondition> queryConditionList = new ArrayList();
         queryConditionList.add(nullCode);
+        if (isMSSQLDatabase()) {
+            queryConditionList.add(emptyCode);
+        }
         if(isEnableApprovalByLocateCode){
             QueryCondition locCode = new QueryCondition(ConditionType.EQ,"locateCode", locateCode);
            // LogicalExpression orExp = Restrictions.or(nullCode,locCode);
             queryConditionList.add(locCode);
             GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, queryConditionList);
             groupQueryConditionsList.add(groupQueryCondition);
-        }else{
-            conditions.add(nullCode);
         }
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"asmntOrder"));
         List<CaApprovals> caApprovals = queryList(CaApprovals.class, conditions, orders, groupQueryConditionsList);
