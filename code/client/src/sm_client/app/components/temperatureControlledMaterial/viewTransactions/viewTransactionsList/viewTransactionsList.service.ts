@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from './../../../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
+import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -23,6 +24,10 @@ export class ViewTransactionsListService {
         return this.angularDataService.getMaterialExpirViewOverrideList(params).pipe((
             map(response => response.body)
         ))
+    }
+
+    getModuleSetupData(params: ModuleSetupRequestDTO) {
+        return this.angularDataService.getModuleSetupData(params).pipe(map(response => response.body));
     }
 
     getMaterialExpirViewOverrideGridColumns(lang: Map<string, string>): TipGridColumn[] {
