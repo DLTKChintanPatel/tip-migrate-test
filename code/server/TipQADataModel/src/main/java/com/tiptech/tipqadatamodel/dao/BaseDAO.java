@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
@@ -50,6 +51,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
 
 public class BaseDAO {
     
@@ -980,6 +982,12 @@ public class BaseDAO {
                 .append("WHERE RankedQuery.rn = 1");
 
         return cte;
+    }
+
+    public boolean isInterfaceDbTypeMSSQL(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        String databaseType = isNull(interfaceProfile) ? null : interfaceProfile.getInterfaceDbType();
+        return EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue().equals(databaseType);
     }
 
     public String getTransformedFilterWithNestedQuery(String filter, String fieldName, String replaceQuery) {

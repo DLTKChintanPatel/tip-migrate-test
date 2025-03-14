@@ -3071,6 +3071,8 @@ public class ReceivingInspectionService {
                         if ("X".equals(receiverResult.getCritType())) {
                             critRec.setCritDesc(receiverResult.getBlankCritDesc());
                         }
+                        critRec.setGdtPrimary(dto.getGdtPrimary());
+                        critRec.setGdtDescription(dto.getGdtDescription());
                         recList.add(critRec);
                     }
                 }

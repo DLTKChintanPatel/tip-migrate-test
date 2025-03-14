@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
 //import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -184,7 +185,11 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataTestName = (String) item[47];
             this.accountability = !isNull(item[48]) ? item[48].toString() : null;
             if (item.length > 49) {
-                this.charDimensionProperties = StringHelper.clobToString((Clob) item[49]);
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    this.charDimensionProperties = (String) item[49];
+                } else {
+                    this.charDimensionProperties = StringHelper.clobToString((Clob) item[49]);
+                }
                 this.gdtPrimary = (String) item[50];
                 this.gdtDescription = (String) item[51];
                 if(!isNull(item[52])) {

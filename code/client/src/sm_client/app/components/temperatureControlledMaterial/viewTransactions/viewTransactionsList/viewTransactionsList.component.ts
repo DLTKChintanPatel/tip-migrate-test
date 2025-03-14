@@ -27,6 +27,7 @@ import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 
 @Component({
     selector: 'view-transactions-list',
@@ -126,6 +127,34 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         }
     }
 
+    getTcmImSetup(e: any): void  {
+            let params: ModuleSetupRequestDTO = {
+                "businessUnit":  this.userData.businessUnit,
+                "moduleType":    'TCM'
+            };
+            let self = this;
+            this.viewTransactionsListService.getModuleSetupData(params).subscribe(result => {
+                let data = result;
+                if (data) {
+                    self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
+    
+                    if (data.tcmPwadmin) {
+                        setTimeout(()=>{
+                            e.component.option({
+                                "disabled": !self.domain.moduleSetup
+                            });
+                        }, 0);
+                    } else {
+                        setTimeout(()=>{
+                            e.component.option({
+                                "disabled": false
+                            });
+                        }, 0);
+                    }
+                }
+            });
+        }
+
     getCurrentDate() {
         this.angularDataService.getCurrentDBTime().subscribe(data => {
             if (data.message) {
@@ -197,7 +226,9 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
         gridConfig.stateStoring = this.viewTransactionsListGridHelper.initGridStateStoring(this.domain.getGridSetting);
         gridConfig.toolbar = this.viewTransactionsListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
+            this.getTcmImSetup(e);
+        }));
         gridConfig.onRowPrepared = (e) => {
             this.formatRows(e);
         };
