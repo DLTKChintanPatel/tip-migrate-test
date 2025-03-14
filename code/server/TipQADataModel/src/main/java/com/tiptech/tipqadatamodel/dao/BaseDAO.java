@@ -44,6 +44,9 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -977,5 +980,64 @@ public class BaseDAO {
                 .append("WHERE RankedQuery.rn = 1");
 
         return cte;
+    }
+
+    public String getTransformedFilterWithNestedQuery(String filter, String fieldName, String replaceQuery) {
+        String regex = "\\b" + fieldName + "\\s*(=|!=|>|<|>=|<=|IN|LIKE)\\s*(\\(?[^)]+\\)?)";
+        Pattern pattern = Pattern.compile(regex, Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(filter);
+
+        StringBuffer result = new StringBuffer();
+
+        while (matcher.find()) {
+            String operator = matcher.group(1);
+            String value = matcher.group(2).trim();
+
+            boolean hasClosingParen = value.charAt(value.length() - 1) == ')';
+            if (hasClosingParen) {
+                value = value.replaceAll("[()]", "");
+            }
+
+            String replacement = String.format(
+                    "EXISTS(%s %s %s)%s", replaceQuery, operator, value, hasClosingParen ? ")" : ""
+            );
+
+            matcher.appendReplacement(result, replacement);
+        }
+        matcher.appendTail(result);
+
+        return result.toString();
+    }
+
+    public static String getTransformBooleanValues(String query, String columnName) {
+        String[] truePrefixes = {"t", "tr", "tru", "true"};
+        String[] falsePrefixes = {"f", "fa", "fal", "fals", "false"};
+
+        String trueRegex = String.join("|", truePrefixes); // t|tr|tru|true
+        String falseRegex = String.join("|", falsePrefixes); // f|fa|fal|fals|false
+
+        String regex = "(?i)(LOWER\\(\\s*" + columnName + "\\s*\\)\\s+LIKE\\s+LOWER\\('\\%(" + trueRegex + "|" + falseRegex + ")\\%\\)')|"
+                + "(?i)(" + columnName + "\\s+LIKE\\s+'\\%(" + trueRegex + "|" + falseRegex + ")\\%')";
+
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(query);
+
+        return matcher.replaceAll(match -> {
+            String matchedText = match.group();
+
+            for (String prefix : truePrefixes) {
+                if (matchedText.toLowerCase().contains(prefix)) {
+                    matchedText = matchedText.replaceAll("(?i)" + prefix, "T");
+                }
+            }
+
+            for (String prefix : falsePrefixes) {
+                if (matchedText.toLowerCase().contains(prefix)) {
+                    matchedText = matchedText.replaceAll("(?i)" + prefix, "F");
+                }
+            }
+
+            return matchedText;
+        });
     }
 }
