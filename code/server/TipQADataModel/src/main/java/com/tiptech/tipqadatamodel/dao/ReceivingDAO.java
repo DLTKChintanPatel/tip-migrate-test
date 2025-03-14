@@ -3534,7 +3534,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     public RiNumCustDataCalcHist getLatestRiNumCustomDataCalcHist(Session session, long riNumResultFk) {
-        Long maxRevision = getMaxRiNumCustomRevision(session, riNumResultFk);
+        long maxRevision = getMaxRiNumCustomRevision(session, riNumResultFk);
 
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "riNumResultFk", riNumResultFk));
@@ -3551,8 +3551,7 @@ public class ReceivingDAO extends BaseDAO {
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("riNumResultFk", riNumResultFk);
         Long max = (Long)query.uniqueResult();
-        max = isNull(max) ? 0L : max;
-        return max;
+        return isNull(max) ? 0 : max.longValue();
     }
 
     @Transactional
