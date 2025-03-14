@@ -403,18 +403,6 @@ public class AuditDAO extends BaseDAO{
         return amRecord; 
     }
     
-    public List<String> getCaTypesBasedOnAmType(String amType, List<String> businessUnits){
-        String sql = " SELECT CA_TYPE FROM AM_TYPE_CA_TYPE_REL WHERE AM_TYPE = :amType AND BUSINESS_UNIT IN (:businessUnits)";
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("amType", amType);
-        query.setParameter("businessUnits", businessUnits);
-        
-        List<String> caTypes = query.list();
-        return caTypes; 
-    }
-    
     public List<AmType> getAmType(String supplierStatus, List<String> businessUnits){
 
         List<QueryCondition> conditions = new ArrayList<>();
