@@ -46,7 +46,7 @@
                 </a>
             </li>
             <li id="indentureEh" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].EVENT_HISTORY}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory" [hidden]="isFromShopFloor" aria-controls="tab_disposition" role="tab">
+                <a attr.title="{{vari[0].EVENT_HISTORY}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory" [hidden]="isFromShopFloor || getMenuAccessMatch('SNfrmSnLogEvents5') == 'N'" aria-controls="tab_disposition" role="tab">
                     {{vari[0].EVENT_HISTORY}}
                 </a>
             </li>
