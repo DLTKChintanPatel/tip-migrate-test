@@ -160,10 +160,19 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <input id='tcList5' type="date" class="form-control input-sm" [(ngModel)]="shelfLifeUpdateModalData.manufactureDate" (change)="calculateShelfLifeExpirationDate()"/>
+                        <tip-date-field
+                            inputId="tcList5"
+                            className="form-control input-sm"
+                            [(value)]="shelfLifeUpdateModalData.manufactureDate"
+                            (onValueChanged)="calculateShelfLifeExpirationDate()">
+                        </tip-date-field>
                     </div>
                     <div class="col-md-6">
-                        <input id='tcList6' type="date" class="form-control input-sm required-field" [(ngModel)]="shelfLifeUpdateModalData.shelfLifeExpirationDate"/>
+                        <tip-date-field
+                            inputId="tcList6"
+                            className="form-control input-sm required-field"
+                            [(value)]="shelfLifeUpdateModalData.shelfLifeExpirationDate">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">

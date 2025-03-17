@@ -52,7 +52,11 @@
                 <label for="serialAssign">{{lang.DATE_OF_OPERATION}}</label>
             </div>
             <div class="col-sm-9">
-                <input id='serialAssignFindForm5' type="date" max="2999-12-31" class="form-control input-sm " [(ngModel)]="findForm.dateOfOperation" />
+                <tip-date-field
+                    inputId="serialAssignFindForm5"
+                    className="form-control input-sm "
+                    [(value)]="findForm.dateOfOperation">
+                </tip-date-field>
             </div>
         </div>
         <div class="row">

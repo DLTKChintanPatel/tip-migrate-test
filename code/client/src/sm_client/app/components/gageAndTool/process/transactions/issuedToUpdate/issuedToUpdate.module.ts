@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { NgModule } from '@angular/core'; 
 import { IssuedToUpdate } from './issuedToUpdate.component';
@@ -18,6 +19,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         LoginIdFindFormModule,
         WorkOrderFindFormModule,
         AssetNumberFindFormModule,
@@ -34,7 +36,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         }),
     ],
     declarations: [IssuedToUpdate],
-    entryComponents: [],
+    
 })
 
 export class IssuedToUpdateModule { };

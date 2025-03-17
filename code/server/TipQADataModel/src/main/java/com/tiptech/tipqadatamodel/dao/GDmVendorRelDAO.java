@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRelHist;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
+import com.tiptech.tipqadatamodel.util.Pair;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -77,6 +78,24 @@ public class GDmVendorRelDAO extends BaseDAO {
         return isSuccess;
     }
 
+    public void deleteGDmVendorRelList(List<Pair<GDmVendorRel, Long>> gDmVendorList, String revisedBy, Date dateRevised) {
+        try (Session session = sessionFactory.openSession()) {
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for (Pair<GDmVendorRel, Long> gDmVendorRelPair : gDmVendorList) {
+                GDmVendorRelHist gDmVendorRelHist = makeHistoryObjectForDmVendorRel(gDmVendorRelPair.getLeft(), gDmVendorRelPair.getRight(), true);
+                gDmVendorRelHist.setDateModified(dateRevised);
+                gDmVendorRelHist.setWhoModified(revisedBy);
+                session.persist(gDmVendorRelHist);
+                session.remove(gDmVendorRelPair.getLeft());
+            }
+            tx.commit();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            throw e;
+        }
+    }
+
     private GDmVendorRelHist makeHistoryObjectForDmVendorRel(GDmVendorRel gDmVendorRel, long supplierRevision, boolean delete) {
         GDmVendorRelHist vendorRelHist = new GDmVendorRelHist();
         BeanUtils.copyProperties(gDmVendorRel, vendorRelHist);
@@ -120,7 +139,7 @@ public class GDmVendorRelDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT GDMV.G_DM_VENDOR_REL_PK,GDMV.DMSN,GDMV.SUPPLIER,GDMV.SITE_CODE ,GDMV.BUSINESS_UNIT,GDMV.WHO_MODIFIED,GDMV.DATE_MODIFIED,GDMV.DMSN_BUSINESS_UNIT,GV.V_NAME,GV.SR_CATEGORY,GV.V_TYPE  FROM G_DM_VENDOR_REL GDMV,G_VENDOR GV WHERE GDMV.SUPPLIER=GV.V_NUMBER AND GDMV.DMSN=:DMSN AND GDMV.DMSN_BUSINESS_UNIT=:DMSN_BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        Query nativequerySQLQuery = session.createNativeQuery(sql.toString());
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
         nativequerySQLQuery.setParameter("DMSN", dmsn);
         nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
@@ -141,7 +160,7 @@ public class GDmVendorRelDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<Object[]> resultList = new ArrayList<>();
 
-        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        Query nativequerySQLQuery = session.createNativeQuery(sql.toString());
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
         nativequerySQLQuery.setParameter("DMSN", dmsn);
         nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);
@@ -168,7 +187,7 @@ public class GDmVendorRelDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         //List<Object[]> resultList = new ArrayList<>();
 
-        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        Query nativequerySQLQuery = session.createNativeQuery(sql.toString());
         List<GDmVendorRelationRequestDTO> result = new ArrayList<>();
         nativequerySQLQuery.setParameter("DMSN", dmsn);
         nativequerySQLQuery.setParameter("DMSN_BUSINESS_UNIT", businessUnit);

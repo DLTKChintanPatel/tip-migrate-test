@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang" modalClass="modal2" modalTitle="{{lang.FIND_PART_NUMBER}}">
+<find-form [lang]="lang" modalTitle="{{lang.FIND_PART_NUMBER}}">
 
     <div query (keyup)="$event.keyCode == 13 && findPartNumbers()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="partNumberGridClickCancel()"
@@ -48,6 +48,16 @@
                 <datalist id="commodityCodeMRUList">
                     <option *ngFor="let mruData of commodityCodeMRUValues" [value]="mruData"></option>
                 </datalist>
+            </div>
+        </div>
+        <div class="row" [hidden]="params?.fromScreen != 'smpartcertification'">
+            <div class="col-sm-4">
+                <label>{{lang.ALT_MFG_PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-8 input-group add-on">
+                <input id='partNumberFindForm9' type="text" class="form-control input-sm"
+                    [(ngModel)]="findFormData.altMfgPart" capitalize="true" name="altMfgPart"
+                    autocomplete="off" />
             </div>
         </div>
         <div class="row margin-btn-rows">

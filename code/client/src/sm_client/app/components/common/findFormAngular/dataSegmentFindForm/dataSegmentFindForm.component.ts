@@ -19,6 +19,7 @@ export class DataSegmentFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DataSegmentFindFormEvent>();
     multiSelect: boolean = false;
+    firstLoad: boolean = true;
     findFormData: DataSegmentFindFormType;
     userData: any;
     gridInfo: FindFormGridInfo<CustomElementDTO> = {};
@@ -41,13 +42,7 @@ export class DataSegmentFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.segmentTypeList = this.getSegmentTypeList();
-        if (this.embeddedHtml) {
-            this.findFormData.dataCaptureLevel = "O";
-            this.fromEmbeded = true;
-        } else {
-            this.fromEmbeded = false;
-        }
+        this.setUp();
         this.setDefaultValues();
         this.prepareGridInfo();
     }
@@ -271,7 +266,8 @@ export class DataSegmentFindFormComponent implements OnInit {
             "forEventBusinessUnit":     this.forEventBusinessUnit,
             "dataCaptureLevel":         this.findFormData.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,
-            "machineCapable":           null
+            "machineCapable":           null,
+            "RStatus":                  'A'
         };
         this.angularDataService.findCustomElement(params)
             .subscribe(data =>{
@@ -374,6 +370,12 @@ export class DataSegmentFindFormComponent implements OnInit {
     }
 
     showFindForm(params: {appliesTo?: string, disableAppliesToOperation?: boolean, forEventType?: string, forEventBusinessUnit?: string, fromEngr?: boolean },fromOperationCode?: boolean, fromSpecificInstruction?: boolean, embedded?: boolean, multiSelect?: boolean) {
+        // Reload grid configuration on first load to detect multiSelect value.
+        if(this.firstLoad && multiSelect) {
+            this.firstLoad = false;
+            this.multiSelect = multiSelect;
+            this.prepareGridInfo();
+        }
         this.findFormComponent.showFindForm();
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
@@ -392,8 +394,18 @@ export class DataSegmentFindFormComponent implements OnInit {
         this.disableAppliesToOperation = params && params.disableAppliesToOperation;
         this.forEventType = params && params.forEventType ? params.forEventType : null;
         this.forEventBusinessUnit = params && params.forEventBusinessUnit ? params.forEventBusinessUnit : null;
-        this.getSegmentTypeList(params.fromEngr);
+        this.setUp(params.fromEngr);
         this.setDefaultValues();
+    }
+
+    setUp(fromEngr?: boolean): void {
+        this.segmentTypeList = this.getSegmentTypeList(fromEngr);
+        if (this.embeddedHtml) {
+            this.findFormData.dataCaptureLevel = "O";
+            this.fromEmbeded = true;
+        } else {
+            this.fromEmbeded = false;
+        }
     }
 }
 

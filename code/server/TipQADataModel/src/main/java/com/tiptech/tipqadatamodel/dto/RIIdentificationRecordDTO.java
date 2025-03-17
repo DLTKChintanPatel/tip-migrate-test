@@ -16,7 +16,6 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private RiRecord riRecord;
     private Long risn;
     private String businessUnit;
-    private boolean completeInspection;
     private boolean inspectorMemoChanged;
     private boolean approvalToggle;
     private String partIsOnHold;
@@ -39,6 +38,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private Date calculatedShelfLifeExpirationDate;
     private boolean validationNotRequired = false;
     private String editClosedComment;
+    private boolean fromRiMaint;
 
     public String getEditClosedComment() {
         return editClosedComment;
@@ -75,14 +75,6 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-
-    public boolean isCompleteInspection() {
-        return completeInspection;
-    }
-
-    public void setCompleteInspection(boolean completeInspection) {
-        this.completeInspection = completeInspection;
     }
 
     public boolean isInspectorMemoChanged() {
@@ -245,13 +237,20 @@ public class RIIdentificationRecordDTO extends BaseDTO {
         this.traceByInventoryItemNumber = traceByInventoryItemNumber;
     }
 
+    public boolean isFromRiMaint() {
+        return fromRiMaint;
+    }
+
+    public void setFromRiMaint(boolean fromRiMaint) {
+        this.fromRiMaint = fromRiMaint;
+    }
+
     @Override
     public String toString() {
         return "RIIdentificationRecordDTO{" +
                 "riRecord=" + riRecord +
                 ", risn=" + risn +
                 ", businessUnit='" + businessUnit + '\'' +
-                ", completeInspection=" + completeInspection +
                 ", inspectorMemoChanged=" + inspectorMemoChanged +
                 ", approvalToggle=" + approvalToggle +
                 ", partIsOnHold='" + partIsOnHold + '\'' +

@@ -43,15 +43,14 @@ export class TcManageIndentureService {
                 "caption":      "TC",
                 "alignment":    "center",
                 "cellTemplate": (container, options) => {
-                    container = $(container);
                     if (((options.data.hoursLifeLimited == 'T' || options.data.hoursLifeLimited == true) && options.data.hoursLifeLimitWarnAt && options.data.currentIntervalHours >= options.data.hoursLifeLimitWarnAt) ||
                         ((options.data.useLifeLimited == 'T' || options.data.useLifeLimited == true) && options.data.useLifeLimitWarnAt && options.data.currentIntervalUse >= options.data.useLifeLimitWarnAt)) {
-                        container.css("background-color", "#FF7F00");
-                        container.append('L');
+                        $(container).css("background-color", "#FF7F00");
+                        $(container).append('L');
                         options.data.warningLimit = 'L';
                     } else if (options.data.currentIntervalHours > options.data.hoursWarnAt || options.data.currentIntervalUse > options.data.useWarnAt) {
-                        container.css("background-color", "#FFFF00");
-                        container.append('W');
+                        $(container).css("background-color", "#FFFF00");
+                        $(container).append('W');
                         options.data.warningLimit = 'W';
                     }
                 }
@@ -91,8 +90,9 @@ export class TcManageIndentureService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateNcClosed',
-                "caption":   lang['DATE_NC_CLOSED']
+                "dataField": 'ncDateCls',				
+                "dataType":  "date",
+                "caption":   lang['DATE_NC_CLOSED'],
             },
             {
                 "alignment":          'center',

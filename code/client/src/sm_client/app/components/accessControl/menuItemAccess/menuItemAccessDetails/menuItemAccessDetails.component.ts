@@ -32,7 +32,6 @@ import { TemperatureControlledInventoryModuleComponent } from '../../../common/m
 import { SupplierRatingModuleComponent } from '../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.component';
 import { StatisticalProcessControlModuleComponent } from '../../../common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.component';
 import { ShopFloorExecutionModuleComponent } from '../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.component';
-import { element } from 'angular';
 import { RiskManagementModuleComponent } from '../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
 import { GageAndToolModuleComponent } from '../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.component';
 import { InProcessInspectionModuleComponent } from '../../../common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.component';
@@ -461,10 +460,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                     //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list
                     let tempMenuItemAccessList = [ 860, 861, 939 ];
                     let filterMenuItemAccessList = data.menuItemAccessList.filter(element => !tempMenuItemAccessList.includes(element.menuId));
-                    if (!this.userData.licenseInfo.fleetManagement) {
-                        let filteredOut = [ 'frmSnLogEvents', 'frmSnEvents', 'frmMTBFReporting' ];
-                        filterMenuItemAccessList = filterMenuItemAccessList.filter(element => !filteredOut.includes(element.menuItem));
-                    }
                     this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList as ExtendedAcMenuItemDTO[]);
                     this.currentGridResults = this.menuItemAccessGridData;
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);

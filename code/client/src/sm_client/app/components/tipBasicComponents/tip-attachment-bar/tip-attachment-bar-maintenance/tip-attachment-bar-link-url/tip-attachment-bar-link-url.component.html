@@ -1,10 +1,10 @@
 <!-- --ignore-html-conversion -->
 <ng-template #inputModal>
     <div class="modal-header">
-        {{forFileUrl ? vari[0].ENTER_A_FILE_ADDRESS : vari[0].ENTER_A_WEB_ADDRESS}}
+        {{forFileUrl ? vari[0].ENTER_FILE_LOCATION : vari[0].ENTER_A_WEB_ADDRESS}}
     </div>
     <div class="modal-body">
-        {{vari[0].URL}}
+        {{vari[0].FILE_LOCATION}}
         <input id='tip-attachment-bar-link-url.component1' type="text" class="form-control" [(ngModel)]="url" name="none" autocomplete="off" />
     </div>
     <div class="modal-footer">

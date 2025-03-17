@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { RiMasterRelationQueryModule } from './riMasterRelationQuery/riMasterRelationQuery.module';
@@ -22,6 +23,7 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     UIRouterModule.forChild({
       states: [
         riMasterRelationState
@@ -42,7 +44,7 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
     TipInfoDrilldownModule,
   ],
   declarations: [ RiMasterRelation ],
-  entryComponents: []
+  
 })
 class RiMasterRelationModule { }
 

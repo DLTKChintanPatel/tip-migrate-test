@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riSpecificCriteriaQueryState } from './riSpecificCriteriaQuery.state';
 import { RiSpecificCriteriaQuery } from './riSpecificCriteriaQuery.component';
@@ -14,11 +15,13 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
 import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryModule,
@@ -29,6 +32,7 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
     ManufacturerFindFormModule,
     LoginIdFindFormModule,
     SkillLevelFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         riSpecificCriteriaQueryState

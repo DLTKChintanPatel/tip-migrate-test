@@ -90,33 +90,7 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
     }
 
     performQuery(): void {
-        let params: RiCommonCritQueryRequestDTO = {
-            "critCode":            this.domain.queryObject.critCode,
-            "critDesc":            this.domain.queryObject.critDesc,
-            "classification":      this.domain.queryObject.classification,
-            "revisedBy":           this.domain.queryObject.revisedBy,
-            "skillLevel":          this.domain.queryObject.skillLevel,
-            "accountabilityType":  this.domain.queryObject.accountabilityType,
-            "revisedDateFrom":     this.domain.queryObject.revisedDateFrom ? dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
-            "revisedDateTo":       this.domain.queryObject.revisedDateTo ?  dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
-            "includeChildBu":      this.domain.includeChildBu,
-            "businessUnit":        this.userData.businessUnit,
-            "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId
-        };
-        this.riCommonCriteriaQueryService.getRiCommonCriteriaList(params).subscribe(data =>{
-            if (data.message) {
-                this.showOkWarningMessage(data.message);
-            } else {
-                this.domain.clear();
-                this.domain.criteriaGridData = data.riCommCritList;
-                this.domain.criteriaGridData = this.domain.criteriaGridData.map((data) => {
-                    return this.fixDecimalPrecision(data);
-                });
-                this.domain.newQueryExecuted = true;
-                this.domain.modifiedCritRecord = null;
-                this.uiRouter.stateService.go( 'app.ricommoncriteria.ricommoncriterialist' );
-            }
-        });
+        this.queryAndPopulateListGrid();
     }
 
     openCommonCriteriaFindForm(): void {

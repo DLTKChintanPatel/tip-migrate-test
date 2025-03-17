@@ -107,7 +107,6 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
@@ -137,7 +136,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -148,21 +147,22 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -320,29 +320,6 @@ public class CorrectiveActionController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = correctiveActionService.getCaTypesToCreate(req);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
-        } catch (Exception e) {
-            response = new CaTypesResponseDTO();
-            //System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/ca/getCATypesToGenerateCAFromAM", method = RequestMethod.PUT)
-    public @ResponseBody
-    CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody CaTypesForAmRequestDTO req) {
-        CaTypesResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
-        try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null && req.validate()) {
-                    response = correctiveActionService.getCATypesToGenerateCAFromAM(req);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
@@ -2363,4 +2340,23 @@ public class CorrectiveActionController {
         return response;
     }
 
+    @PutMapping("/ca/getCaTypesToGenerateCa")
+    public CaTypesResponseDTO getCaTypesToGenerateCa(@RequestBody CaTypesRequestDTO req) {
+        CaTypesResponseDTO response = new CaTypesResponseDTO();
+        try {
+            Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+            String[] menuAccessMapValues = {"CAfrmCaProcess1"};
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCaTypesToGenerateCa(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
  }

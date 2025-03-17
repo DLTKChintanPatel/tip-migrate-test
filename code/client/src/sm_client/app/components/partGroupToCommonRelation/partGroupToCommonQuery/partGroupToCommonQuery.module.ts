@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular"; 
 
 import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -14,6 +15,7 @@ import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupF
     imports: [
       CommonModule,
       FormsModule,
+		TipTrimSpaceModule,
       TipAttributeDirectivesModule,
       GenericCodeMaintenanceQueryModule,
       GenericCodeMaintenanceQueryButtonRowModule,

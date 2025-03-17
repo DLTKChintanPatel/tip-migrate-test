@@ -12,10 +12,8 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -40,13 +38,19 @@ public class CaTaskPlanDAO extends BaseDAO {
 
     public List<CaTaskPlan> getCaTaskPlans(String businessUnit, Long casn,List<String> letters ){
         List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
         //If there is no letter in list, then return task plan for all letter
         if(letters != null){
             conditions.add(new QueryCondition(ConditionType.IN, "caLetter", letters));
         }
-        return queryList(CaTaskPlan.class, conditions);
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "caLetter"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "taskSequence"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "correctCode"));
+        
+        return queryList(CaTaskPlan.class, conditions, orders);
     }
      
     public Set getLetterByTaskPlan(String businessUnit, Long casn){

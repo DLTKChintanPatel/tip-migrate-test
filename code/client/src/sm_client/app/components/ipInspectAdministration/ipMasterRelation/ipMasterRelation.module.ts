@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 
@@ -18,6 +19,7 @@ import { IpMasterRelationSamplingModule } from "./ipMasterRelationSampling/ipMas
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     UIRouterModule.forChild({
       states: [
         ipMasterRelationState
@@ -34,7 +36,7 @@ import { IpMasterRelationSamplingModule } from "./ipMasterRelationSampling/ipMas
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ IpMasterRelation ],
-  entryComponents: []
+  
 })
 class IpMasterRelationModule { }
 

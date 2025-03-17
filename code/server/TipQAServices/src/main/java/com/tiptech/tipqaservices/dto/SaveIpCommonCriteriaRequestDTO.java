@@ -25,6 +25,7 @@ public class SaveIpCommonCriteriaRequestDTO extends BaseRequestDTO {
     private List<IpCritRequiredTools> requiredToolsList;
     private CustomElementCreateRequestDTO customElement;
     private boolean isFromApi;
+    private boolean isReactivating;
 
     public IpCommCritWithText getCritRecord () {
         return critRecord;
@@ -88,5 +89,13 @@ public class SaveIpCommonCriteriaRequestDTO extends BaseRequestDTO {
 
     public void setIsFromApi(boolean isFromApi) {
         this.isFromApi = isFromApi;
+    }
+
+    public boolean getIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
     }
 }

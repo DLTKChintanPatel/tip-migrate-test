@@ -1,4 +1,6 @@
-export interface FindPartNumberRequestDTO {
+import { PaginatedGridQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+
+export interface FindPartNumberRequestDTO extends PaginatedGridQueryType {
     businessUnit?: string;
     partNumber?: string;
     partGroup?: string;
@@ -17,5 +19,5 @@ export interface FindPartNumberRequestDTO {
     traceBySerialNumber?: string;
     intervalControlledItem?: string;
     availableForMtbf?: string;
-    supplierSiteCodeMap?: Map<string, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

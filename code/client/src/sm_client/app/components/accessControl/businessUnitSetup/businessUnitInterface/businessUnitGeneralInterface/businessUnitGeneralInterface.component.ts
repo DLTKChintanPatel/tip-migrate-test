@@ -204,7 +204,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             } else {
                 this.interfaceProfiles = data.interfaceProfileToBuDTO as InterfaceProfileToBuDTOExt[];
                 if (this.domain.currentBuRecord.businessUnit == this.userData.businessUnit) {
-                    this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(this.interfaceProfiles);
+                    this.userData.interfaceProfileListForCurrentBU = data.interfaceProfileToBuDTO;
                 }
                 if (this.interfaceProfiles) {
                     this.interfaceProfiles = this.interfaceProfiles.map(row => {
@@ -528,7 +528,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         const params: DbConnectionRequestDTO = {
             "dbConnUrl":      this.queryData.dbConnUrl,
             "schemaName":     this.queryData.schemaName,
-            "schemaPassword": this.queryData.schemaPassword
+            "schemaPassword": this.queryData.schemaPassword,
+            "dbType":         this.queryData.interfaceDbType
         };
 
         this.businessUnitGeneralInterfaceService.testDbConnection(params).subscribe(data => {

@@ -15,7 +15,7 @@ import { apqTypeUiConfigApqClosureState } from './uiConfigApqClosure.state';
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class ApqTypeUiConfigApqClosureModule { }
 

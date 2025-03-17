@@ -115,7 +115,7 @@
                 attr.title="{{vari[0].COMMENTS_CHECK_IN}}">{{vari[0].COMMENTS_CHECK_IN}}</label>
             <dx-html-editor id='checkInTransactionHTMLEditor2' #checkInTransactionMemoContainer
                 [(value)]="domain.commentsInMemoText"
-                [readOnly]=false>
+                [readOnly]=!allowEdit()>
             </dx-html-editor>
         </div>
     </div>

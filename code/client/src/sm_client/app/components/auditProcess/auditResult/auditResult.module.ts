@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { auditResultState } from "./auditResult.state";
@@ -16,12 +17,16 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { DxNumberBoxModule } from "devextreme-angular";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         GridModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [auditResultState]
         }),
@@ -36,6 +41,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
         TipUiSortableModule,
         TipQaUiLabelModule,
         TipQaUiModule,
+        DxNumberBoxModule,
     ],
     declarations: [AuditResultComponent]
 })

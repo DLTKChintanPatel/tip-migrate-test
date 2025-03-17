@@ -41,8 +41,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -141,7 +141,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" END;");
 
             SessionImpl sessionImpl = (SessionImpl) sessionOra;
-            Connection conn = sessionImpl.connection();
+            Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection();
             CallableStatement query = conn.prepareCall(sql.toString());
             query.setString("sourceCode","TIPQA");
             query.setLong("sourceHeaderId",1L);
@@ -4138,7 +4138,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session session = sessionFactory.getCurrentSession();
         Map<String, Integer> highestStepOrder = new HashMap<String, Integer>();
         StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT WORK_ORDER ,MAX(STEP_ORDER) FROM G_WORK_ORDER_OPERATION_STEPS "
+        sql.append(" SELECT WORK_ORDER ,MAX(STEP_ORDER) FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString()
                 + " WHERE  BUSINESS_UNIT = :BUSINESS_UNIT GROUP BY WORK_ORDER ");
         NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
         sqlQuery.setParameter("BUSINESS_UNIT",BUSINESS_UNIT);

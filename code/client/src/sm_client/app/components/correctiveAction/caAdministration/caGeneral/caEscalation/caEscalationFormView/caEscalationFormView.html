@@ -21,25 +21,49 @@
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_ACTION_DUE}}</label>
-                        <input id='caEscalationFormView3' type="date" class="form-control" [ngModel]="record.caFlwActionDue" readonly (focus)="helpModalListener(vari[0].DATE_ACTION_DUE, 'Date_Action_Due', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:2')" >
+                        <tip-date-field
+                            inputId="caEscalationFormView3"
+                            className="form-control"
+                            [value]="record.caFlwActionDue" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_ACTION_DUE, 'Date_Action_Due', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:2')" 
+                            readOnly="true">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_RESPONSE_DUE}}</label>
-                        <input id='caEscalationFormView4' type="date" class="form-control" [ngModel]="record.caDateReq" readonly (focus)="helpModalListener(vari[0].DATE_RESPONSE_DUE, 'Date_Response', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:3')" >
+                        <tip-date-field
+                            inputId="caEscalationFormView4"
+                            className="form-control"
+                            [value]="record.caDateReq" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_RESPONSE_DUE, 'Date_Response', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:3')" 
+                            readOnly="true">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].DATE_EXTENDED}}</label>
-                        <input id='caEscalationFormView5' type="date" class="form-control" [ngModel]="record.caExtension" readonly (focus)="helpModalListener(vari[0].DATE_EXTENDED, 'Date_Extension', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:4')" >
+                        <tip-date-field
+                            inputId="caEscalationFormView5"
+                            className="form-control"
+                            [value]="record.caExtension" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_EXTENDED, 'Date_Extension', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:4')" 
+                            readOnly="true">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel">{{vari[0].CUSTOMER_DUE_DATE}}</label>
-                        <input id='caEscalationFormView6' type="date" class="form-control" [ngModel]="record.customerDueDate" readonly (focus)="helpModalListener(vari[0].CUSTOMER_DUE_DATE, 'Customer_Due_Date', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:5')" >
+                        <tip-date-field
+                            inputId="caEscalationFormView6"
+                            className="form-control"
+                            [value]="record.customerDueDate" 
+                            (onFocusIn)="helpModalListener(vari[0].CUSTOMER_DUE_DATE, 'Customer_Due_Date', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:5')" 
+                            readOnly="true">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">

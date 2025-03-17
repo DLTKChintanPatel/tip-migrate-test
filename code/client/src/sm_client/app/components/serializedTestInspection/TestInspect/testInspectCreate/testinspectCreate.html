@@ -29,17 +29,16 @@
                         (click)="defectToggle('multiple')" (focus)="helpModalListener(vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Multiple_Defects')"> {{vari[0].MULTIPLE_DEFECTS}}
                 </label>
                 <label>&nbsp;</label>
-                <label class="checkbox-inline">
-                    <input id="testInspectCreate1" type="checkbox" [(ngModel)]="isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly" (focus)="helpModalListener(vari[0].REINSPECTION_CB, 'Reinspection')"> {{vari[0].RETEST_REINSPECTION}}
-                </label>
+                <dx-check-box id="testInspectCreate1" [(value)]="dataObject.isRetest" (onValueChanged)="checkBoxToggled($event)" [disabled]="disableRetestCheckbox || inspectionViewOnly"></dx-check-box>
+                <label>{{vari[0].RETEST_REINSPECTION}}</label>
             </div>
             <div class="col-sm-2">
                 <div id="Serial-NonSerial">
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(true)" id="Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly" [value]="true"> {{vari[0].SERIAL_ONLY}}
+                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(true)" id="Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || serialWorkOrderSelectionLock" [value]="true"> {{vari[0].SERIAL_ONLY}}
                     </label>
                     <label class="radio-inline remove-left-margin">
-                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(false)" id="Non-Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly" [value]="false"> {{vari[0].WORK_ORDER_ONLY}}
+                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(false)" id="Non-Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || dataObject.isRetest || serialWorkOrderSelectionLock" [value]="false"> {{vari[0].WORK_ORDER_ONLY}}
                     </label>
                 </div>
             </div>
@@ -80,7 +79,7 @@
                         </a>
                     </h4>
                 </div>
-                <div id="collapse1" class="panel-collapse collapse">
+                <div id="collapse1" class="panel-collapse collapse in">
                     <div class="row margin-btn-rows" style="margin-left: 0px; margin-right: 0px; margin-bottom: 5px">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
@@ -94,7 +93,7 @@
                             </div>        
                             <div class="has-feedback">
                                 <label style="display: block">{{vari[0].OPERATION_CODE}}</label>
-                                <input type="text" id="operationCode" class="form-control uppercase" [(ngModel)]="dataObject.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (blur)="operationCodeBlurred()" name="none" autocomplete="off" capitalize="true">
+                                <input type="text" id="operationCode" class="form-control uppercase" [(ngModel)]="dataObject.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (blur)="operationCodeBlurred()" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" capitalize="true">
                                 <span (click)="!inspectionViewOnly && openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -102,11 +101,11 @@
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
                                 <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
-                                <input id="testInspectCreate5" type="text" class="form-control uppercase"  (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()"  autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate5" type="text" class="form-control uppercase"  (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()" (ngModelChange)="updateSkipRetestValidation()" autocomplete="off" capitalize="true">
                             </div>
                             <div *ngIf="!dataObject.isSerialOnly" class="has-feedback">
                                 <label>{{vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
-                                <input id="testInspectCreate6" type="text" class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="dataObject.workOrder" [disabled]="inspectionViewOnly" (blur)="validateWorkOrder()" name="none" autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate6" type="text" class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="dataObject.workOrder" [disabled]="inspectionViewOnly" (blur)="validateWorkOrder()" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" capitalize="true">
                                 <datalist id="workOrderMRUList" [disabled]="inspectionViewOnly">
                                     <option *ngFor="let workOrderMRUData of workOrderMRUValues" [value]="workOrderMRUData"></option>
                                 </datalist>
@@ -123,7 +122,7 @@
                             </div>
                             <div>
                                 <label>{{vari[0].STEP_ORDER}}</label>
-                                <input id="testInspectCreate8" type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrder" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
+                                <input id="testInspectCreate8" type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrder" [disabled]="inspectionViewOnly" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
                                 <label>{{vari[0].ENDING_SN}}</label>
@@ -138,11 +137,11 @@
                             </div>
                             <div>
                                 <label>{{vari[0].SUB_STEP_ORDER}}</label>
-                                <input id="testInspectCreate11" type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrderSub" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
+                                <input id="testInspectCreate11" type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrderSub" [disabled]="inspectionViewOnly" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
                             </div>
                             <div class="has-feedback">
                                 <label>{{vari[0].PART_NUMBER}}</label> <span class="required"> *</span>
-                                <input id="testInspectCreate12" type="text" class="form-control uppercase" [(ngModel)]="dataObject.partNumber" list="partNumberMRUList" [disabled]="inspectionViewOnly || dataObject.snSetup.snUniqueOrSnPn == 'S'" (blur)="getPartNumber()" name="none" autocomplete="off" capitalize="true">
+                                <input id="testInspectCreate12" type="text" class="form-control uppercase" [(ngModel)]="dataObject.partNumber" list="partNumberMRUList" [disabled]="inspectionViewOnly || dataObject.snSetup.snUniqueOrSnPn == 'S'" (blur)="getPartNumber()" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" capitalize="true">
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                 </datalist>
@@ -211,7 +210,7 @@
                             [disabled]="recordIsViewOnly || disableStandardRemarkButton || inspectionViewOnly">{{vari[0].STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly">
                         {{vari[0].TIMESTAMP}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" [disabled]="shopDataDisabled || inspectionViewOnly" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" [disabled]="shopDataDisabled || inspectionViewOnly || okButtonDisable()" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!this.isDateCodeEntryVisible" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
                 </div>
             </div>

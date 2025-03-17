@@ -87,7 +87,7 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
         return this.selectedListRow;
     }
     setSelectedListRow(data: ExtendedSnSetupDTO): void {
-        this.selectedListRow = data;
+        this.selectedListRow = lodash.cloneDeep(data);
     }
     getCurrentSnParamsRecordIndex(): number {
         return this.currentSnParamsRecordIndex;

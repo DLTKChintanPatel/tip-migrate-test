@@ -268,8 +268,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
 
             List<Object[]> queryResponse = query.list();
 
-            for (Object item[] : queryResponse) {
-                response.add(new FmeListResultDTO(item, selects));
+            for (Object[] item: queryResponse) {
+                response.add(new FmeListResultDTO(item, selects, dateUtils));
             }
         }
         return response;
@@ -788,32 +788,32 @@ public class FailureModeEffectsDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM FME_APPR WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM FME_APPR WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("fmesn", fmesn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM FME_CUSTOM_DATA WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM FME_CUSTOM_DATA WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("fmesn", fmesn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM FME_RECORD_HIST WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM FME_RECORD_HIST WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("fmesn", fmesn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM FME_SUBSCRIPTION_RELATION WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM FME_SUBSCRIPTION_RELATION WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("fmesn", fmesn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM FME_TASK_PLAN WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM FME_TASK_PLAN WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("fmesn", fmesn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM FME_TASK_PLAN_HIST WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM FME_TASK_PLAN_HIST WHERE FMESN = :fmesn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("fmesn", fmesn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();

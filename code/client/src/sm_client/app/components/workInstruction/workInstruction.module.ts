@@ -1,12 +1,13 @@
 'use strict';
 // Generic
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular"; 
 import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirectives/tipAttributeDirectives.module';''
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
-import { DxCheckBoxModule } from "devextreme-angular";
+import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 // Module
 import { WorkInstructionController } from "./workInstruction.component";
 import { workInstructionState } from "./workInstruction.state";
@@ -25,11 +26,14 @@ import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFind
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { MassUpdateRouteModule } from "./workInstructionModals/massUpdateRoute/massUpdateRoute.module";
 import { MassUpdateWorkOrderModule } from "./workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.module";
+import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm.module";
 
 @NgModule({
     imports: [
       CommonModule,
       FormsModule,
+		TipTrimSpaceModule,
       TipAttributeDirectivesModule,
       GridModule,
       //child modules
@@ -49,6 +53,9 @@ import { MassUpdateWorkOrderModule } from "./workInstructionModals/massUpdateWor
       MassUpdateRouteModule,
       MassUpdateWorkOrderModule,
       DxCheckBoxModule,
+      DxHtmlEditorModule,
+      TipAttachmentBarModule,
+      TipZoomMemoFormModule,
       UIRouterModule.forChild({
         states: [
             workInstructionState

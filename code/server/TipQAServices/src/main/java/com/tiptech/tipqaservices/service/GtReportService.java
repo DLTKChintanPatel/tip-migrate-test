@@ -110,7 +110,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -588,7 +588,7 @@ public class GtReportService {
         } else if("A".equals(req.getOrderBy())){
             parameters.put("orderBy", "Asset Number");
         } else {
-            parameters.put("orderBy", "Date Calibration Due");
+            parameters.put("orderBy", "Date PM Due");
         }
 
         long start = System.currentTimeMillis();
@@ -599,7 +599,7 @@ public class GtReportService {
         if(req.isIsReportTypePDF()) {
             reportService.exportToPdf(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
+            reportService.exportToExcel(jasperPrint, response, "Preventive Maintenance Schedule.xls");
         }
 
         return response;

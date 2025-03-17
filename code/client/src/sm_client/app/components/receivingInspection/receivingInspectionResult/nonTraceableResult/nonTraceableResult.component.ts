@@ -43,7 +43,7 @@ import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponent
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -232,6 +232,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.isConfigurationCreatedForCurrentRecord();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.loadNonTraceableResultGridData();
+            this.loadData();
+        });
     }
 
     ngAfterViewInit(): void {
@@ -251,6 +256,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         } else if(this.tipSharedService.uiRouter.globals.params.reload) {
             this.loadNonTraceableResultGridData();
             this.loadData();
+        } else if(!objectIsEmpty(this.domain.currentSelectedRI)) {
+            this.loadNonTraceableResultGridData();
+            this.loadData();
         } else {
             this.loadNonTraceableResultGridData();
         }
@@ -267,7 +275,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.clear();
         }
 
-        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        this.elementComponentList.changes.subscribe(() => {
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+        });
 
         if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
             && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
@@ -755,7 +765,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "displayLabelID":    "COUNTRY_OF_ORIGIN",
             "maxlength":         3,
             "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly,
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "country",
             "ngChangeEvent":     this.valueChanged.bind(this),
@@ -766,7 +776,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "displayLabelID":    "COUNTRY_OF_MELT",
             "maxlength":         3,
             "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly,
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "countryOfMelt",
             "ngChangeEvent":     this.valueChanged.bind(this),

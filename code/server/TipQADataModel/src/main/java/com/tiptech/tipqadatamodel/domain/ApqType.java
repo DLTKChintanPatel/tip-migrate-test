@@ -84,8 +84,11 @@ public class ApqType extends DomainBase {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date nextRunDate;
+    private String requireCommentOnDateExtended;
 
     private String validateAssignedToDueDateWp;
+    private String customerNameValidate;
+    private String lockCustomerName;
 
     public long getApqTypePk() {
         return apqTypePk;
@@ -649,5 +652,29 @@ public class ApqType extends DomainBase {
 
     public void setValidateAssignedToDueDateWp(String validateAssignedToDueDateWp) {
         this.validateAssignedToDueDateWp = validateAssignedToDueDateWp;
+    }
+
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
+
+    public String getLockCustomerName() {
+        return lockCustomerName;
+    }
+
+    public void setLockCustomerName(String lockCustomerName) {
+        this.lockCustomerName = lockCustomerName;
     }
 }

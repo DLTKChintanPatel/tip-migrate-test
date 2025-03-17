@@ -1,0 +1,448 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.Pair;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
+
+@Repository(value = "paginationUtilDAO")
+@Transactional
+public class PaginationUtilDAO extends BaseDAO {
+
+    final static Logger logger = LogManager.getLogger(UtilDAO.class);
+    public ObjectMapper objectMapper = new ObjectMapper();
+
+    public static CteQueryResponseDTO getCountryCodeByLoginIdCTE(String cteName, String lockString) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT COUNTRY_CODE \n" +
+                "    FROM AC_ID_COUNTRY_CODE_REL " + lockString + " \n" +
+                "    WHERE LOGINID = :loginId \n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    public static CteQueryResponseDTO getBusinessUnitsCTE(String cteName, String lockString) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT DISTINCT BUSINESS_UNIT \n" +
+                "    FROM G_BUSINESS_UNIT " + lockString + "\n" +
+                "    WHERE BUSINESS_UNIT IN (:buList) \n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+
+
+    // Retrieve item master information and categorize items based on country code and proprietary status
+    public static CteQueryResponseDTO getItemMastersCTE(String cteName, String lockString, String tableName, String pnColumnName, boolean isOrigBu,  String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT \n" +
+                "        PART_NUMBER,\n" +
+                "        COUNTRY_CODE,\n" +
+                "        PROPRIETARY,\n" +
+                "        CASE \n" +
+                "            WHEN COUNTRY_CODE IS NULL OR COUNTRY_CODE = '' THEN 0\n" +
+                "            ELSE 1\n" +
+                "        END AS HAS_COUNTRY_CODE\n" +
+                "    FROM G_ITEM_MASTER " + lockString + "\n" +
+                "    WHERE PART_NUMBER IN (SELECT " + pnColumnName + " FROM " + tableName + " " + lockString + " ");
+        if (isOrigBu) {
+            sql.append("                        WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+        } else {
+            sql.append("                        WHERE BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+        }
+        sql.append("    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n");
+        sql.append(")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Retrieve relevant export license information
+    public static CteQueryResponseDTO getExportLicensesCTE(String cteName, String lockString, String currentDate, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT DISTINCT\n" +
+                "        EL.EXPORT_LICENSE,\n" +
+                "        ELD.PART_NUMBER,\n" +
+                "        ELD.COUNTRY_CODE,\n" +
+                "        EL.EXPORT_DATE_VALID,\n" +
+                "        ELD.PERMISSION,\n" +
+                "        ELD.RECORD_TYPE,\n" +
+                "        ELD.LOGINID,\n" +
+                "        CASE \n" +
+                "            WHEN ELD.PART_NUMBER IS NULL OR ELD.PART_NUMBER = '' THEN 1 -- Global license\n" +
+                "            ELSE 0 -- Specific license\n" +
+                "        END AS IS_GLOBAL_LICENSE\n" +
+                "    FROM AC_EXPORT_LICENSE EL " + lockString + "\n" +
+                "    LEFT JOIN AC_EXPORT_LICENSE_DETAIL ELD " + lockString + " ON (ELD.BUSINESS_UNIT = EL.BUSINESS_UNIT AND ELD.ELSN = EL.ELSN)\n" +
+                "    WHERE EL.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                "    AND EL.R_STATUS = 'A'\n" +
+                "    AND EL.IS_LICENSE_DELETED = 'F'\n" +
+                "    AND EL.EXPORT_DATE_VALID >= " + currentDate + "\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+
+    // Check if export control is active
+    public static CteQueryResponseDTO getExportControlActiveCTE(String cteName, String lockString) {
+        StringBuilder sql = new StringBuilder(2048);
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" " + cteName + " AS (\n" +
+                    "    SELECT TOP 1 CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+                    "    FROM G_SETUP " + lockString + "\n" +
+                    "    ORDER BY GSETUP_SN DESC\n" +
+                    ")");
+        } else {
+            sql.append(" " + cteName + " AS (\n" +
+                    "    SELECT CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
+                    "    FROM G_SETUP " + lockString + "\n" +
+                    "    WHERE ROWNUM = 1\n"+
+                    "    ORDER BY GSETUP_SN DESC\n" +
+                    ")");
+        }
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    public static CteQueryResponseDTO getSecurityGroupInfoCTE(String cteName, String lockString) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT \n" +
+                "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS \n" +
+                "    FROM AC_SECURITY_GROUP " + lockString + "\n" +
+                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL " + lockString + " WHERE LOGINID = :loginId) \n" +
+                "    AND BUSINESS_UNIT =:businessUnit AND R_Status = 'A' \n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+
+    // Determine if access is managed by site code
+    public static CteQueryResponseDTO getManageBySiteCodeCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" " + cteName + " AS (\n" +
+                    "    SELECT TOP 1 ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                    "    FROM G_BUSINESS_UNIT " + lockString + " \n" +
+                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " "+ lockString + ")\n" +
+                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                    ")");
+        } else {
+            sql.append(" " + cteName + " AS (\n" +
+                    "    SELECT ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                    "    FROM G_BUSINESS_UNIT " + lockString + " \n" +
+                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                    "    AND ROWNUM = 1\n"+
+                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                    ")");
+        }
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Check if the supplier is restricted
+    public static CteQueryResponseDTO getRestrictSupplierCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT RESTRICT_SUPPLIER AS restrictSupplier\n" +
+                "    FROM AC_IDS_BUM "+lockString+"\n" +
+                "    WHERE LOGINID = :loginId \n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Retrieve supplier site codes for the logged-in user
+    public static CteQueryResponseDTO getSupplierSiteCodesCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT SUPPLIER_NUMBER, SITE_CODE\n" +
+                "    FROM AC_ID_SUPPLIER_REL "+lockString+"\n" +
+                "    WHERE LOGINID = :loginId \n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
+                && isComparisonOperator(filterOptions.get(1).asText())) {
+            StringBuilder dbColumnInfo = new StringBuilder();
+            StringBuilder baseResultInfo = new StringBuilder();
+            String operator = filterOptions.get(1).asText();
+
+            Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(columnMapping, filterOptions.get(0));
+
+            dbColumnInfo.append(getFilterConditionSqlString(filteringTableAndColumns.getLeft(), filteringTableAndColumns.getRight()));
+            String filterValue = getFilterValue(operator, filterOptions.get(2));
+            if ("contains".equals(operator)) {
+                baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ");
+            } else {
+                if ("'null'".equals(filterValue)) {
+                    filterValue = "NULL";
+                    operator = "=".equals(operator) ? "IS" : "<>".equals(operator) ? "IS NOT" : operator;
+                }
+                baseResultInfo.append(dbColumnInfo + " " + operator + " " + filterValue);
+            }
+
+            return baseResultInfo.toString();
+        }
+        StringBuilder filterString = new StringBuilder();
+        filterOptions = removeNullFromFilterOption(filterOptions);
+        for (int i = 0; i < filterOptions.size(); i++) {
+            JsonNode element = filterOptions.get(i);
+
+            if (element.isTextual() && isLogicalOperator(element.asText())) {
+                // Logical operator (and/or)
+                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
+            } else if (element.isArray()) {
+                // Recursively handle nested arrays
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping)).append(")");
+            }
+        }
+
+        return filterString.toString();
+    }
+    /**
+     * Removes null nodes from the given filter option. E.g.: [null, 'or', ['amsn', '=', 105]] -> [['amsn', '=', 105]]
+     *
+     * @param filterOption The filter option to remove null nodes from.
+     * @return The filter option with null nodes removed.
+     */
+    public JsonNode removeNullFromFilterOption(JsonNode filterOption) {
+        ArrayNode arrayNode = (ArrayNode) filterOption;
+        for (int i = 0; i < arrayNode.size(); i++) {
+            if (isLogicalOperator(arrayNode.get(i).asText())) {
+                boolean isNullFound = false;
+                if (i > 0 && arrayNode.get(i - 1).isNull()) {
+                    arrayNode.remove(i - 1);
+                    isNullFound = true;
+                    i--;
+                }
+                if ( i + 1 < arrayNode.size() && arrayNode.get(i + 1).isNull()) {
+                    arrayNode.remove(i + 1);
+                    isNullFound = true;
+                }
+                if (isNullFound) {
+                    arrayNode.remove(i);
+                    i++;
+                }
+            }
+        }
+        return arrayNode;
+    }
+
+    public String getFilterConditionSqlString(String tableName, List<String> columnNames) {
+        StringBuilder sql = new StringBuilder();
+        if (columnNames.size() > 1) {
+            List<String> filterColStrList = new ArrayList<>();
+
+            for (int i = 0; i < columnNames.size(); i++) {
+                StringBuilder filterStr = new StringBuilder();
+                filterStr.append("COALESCE(")
+                    .append(tableName)
+                    .append(".")
+                    .append(columnNames.get(i))
+                    .append(", '')");
+
+                if (i < columnNames.size() - 1) {
+                    filterColStrList.add(getSqlToAddSpaceAfterNonNullValue(filterStr.toString()).toString());
+                } else {
+                    filterColStrList.add(filterStr.toString());
+                }
+            }
+
+            sql.append(getNestedConcatString(filterColStrList));
+        } else {
+            sql.append(tableName).append(".").append(columnNames.get(0));
+        }
+        return sql.toString();
+    }
+
+    private String getFilterValue(String operator, JsonNode filterValueNode) {
+        String filterValue = "";
+        // Handle numbers and strings
+        if (filterValueNode.isNumber()) {
+            if ("contains".equals(operator)) {
+                filterValue = "'%" + filterValueNode.asText() + "%'";
+            } else {
+                filterValue = filterValueNode.asText();
+            }
+        } else {
+            if ("contains".equals(operator)) {
+                filterValue = "'%" + filterValueNode.asText() + "%'";
+            } else {
+                filterValue = "'" + filterValueNode.asText() + "'";
+            }
+        }
+        return filterValue;
+    }
+
+    private Pair<String, List<String>> getTableAndColumnsNameForFiltering(Map<String, Map<String, String>> columnMapping,
+                                                                          JsonNode filterOptions) {
+        String tableName = "";
+        List<String> columnNames = new ArrayList<>();
+        Map<String, String> tempMappedColumn = columnMapping.get(filterOptions.asText());
+        if (tempMappedColumn == null) {
+            tempMappedColumn = DynamicColumnManager.getDynamicColumnProperties(filterOptions.asText());
+        }
+        if (tempMappedColumn!= null) {
+            final Map<String, String> mappedColumn = tempMappedColumn;
+            tableName = mappedColumn.get("dbName");
+            mappedColumn.keySet()
+                    .stream()
+                    .sorted()
+                    .forEach(key -> {
+                        if (key.contains("columnName")) {
+                            columnNames.add(mappedColumn.get(key));
+                        }
+                    });
+        }
+        return new Pair<>(tableName, columnNames);
+    }
+
+    public static boolean isComparisonOperator(String operator) {
+        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+    }
+
+    public static boolean isLogicalOperator(String operator) {
+        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
+    }
+
+    public Pair<String, String> getSortOptions(String sortOptionsString) {
+        Pair<String, String> result = new Pair<>();
+        try {
+            JsonNode rootNode = objectMapper.readTree(sortOptionsString);
+            String sortOrder = "";
+            if (rootNode.isArray() && rootNode.size() > 0) {
+                JsonNode firstElement = rootNode.get(0);
+
+                String sortSelector = firstElement.get("selector").asText();
+                boolean desc = firstElement.get("desc").asBoolean();
+                if (desc) {
+                    sortOrder = "DESC";
+                } else {
+                    sortOrder = "ASC";
+                }
+                result = new Pair<>(sortSelector, sortOrder);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    public String getFilterString(String filterOption, Map<String, Map<String,String>> columnMapping) {
+        String filterString = "";
+        try {
+            JsonNode rootNode = objectMapper.readTree(filterOption);
+            filterString = parseFilterOptionsToSqlString(rootNode, columnMapping);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return filterString;
+    }
+
+    public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias) {
+        Pair<List<String>, List<String>> aliasAndColumnNames = getAliasAndColumnNames(columnInfo);
+        List<String> sortingColumn = aliasAndColumnNames.getRight();
+        if (aliasAndColumnNames.getLeft().size() > 0) {
+            sortingColumn = aliasAndColumnNames.getLeft();
+        }
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("ORDER BY ");
+        if (sortingColumn.size() == 1) {
+            sql.append(mainResultAlias + "." + sortingColumn.get(0) + " " + sortOrder + "\n");
+        } else {
+            List<String> sortColStrList = new ArrayList<>();
+            for (int idx = 0; idx < sortingColumn.size(); idx++) {
+                String columnName = sortingColumn.get(idx);
+                StringBuilder sortStr = new StringBuilder();
+
+                sortStr.append("COALESCE(" + mainResultAlias + "." + columnName + ", '')");
+                if (idx < sortingColumn.size() - 1) {
+                    sortColStrList.add(getSqlToAddSpaceAfterNonNullValue(sortStr.toString()).toString());
+                } else {
+                    sortColStrList.add(sortStr.toString());
+                }
+            }
+
+            sql.append(getNestedConcatString(sortColStrList));
+            sql.append(" " + sortOrder + "\n");
+        }
+        return sql.toString();
+    }
+
+    private Pair<List<String>, List<String>> getAliasAndColumnNames(Map<String, String> columnInfo) {
+        List<String> aliasNames = new ArrayList<>();
+        List<String> columnNames = new ArrayList<>();
+        if (columnInfo != null) {
+            columnInfo.keySet()
+                    .stream()
+                    .sorted()
+                    .forEach(key -> {
+                        if (key.contains("aliasName")) {
+                            aliasNames.add(columnInfo.get(key));
+                        } else if (key.contains("columnName")) {
+                            columnNames.add(columnInfo.get(key));
+                        }
+                    });
+        }
+        return new Pair<>(aliasNames, columnNames);
+    }
+
+    public void getSkipAndTakeRowQueryString(Map<String, String> loadOptions,StringBuilder sql) {
+        sql.append(" OFFSET :skipRows ROWS ");
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+        }
+    }
+
+    public String getPaginatedResultsQueryString(String lockString, String finalResultCte, String aliasName) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT " + aliasName + ".*, \n");
+        sql.append(" COUNT(*) OVER () AS TotalCount \n");
+        sql.append(" FROM " + finalResultCte + " " + aliasName + " " + lockString + "\n");
+        return sql.toString();
+    }
+
+    public void updateEnumWithCustomFields(List<SelectDTO> selectDTOList) {
+        for (SelectDTO entry: selectDTOList) {
+            String[] dbProperties = entry.getDbField().split("\\.");
+            System.out.println("entry dbProperties"+dbProperties[0]);
+            System.out.println("entry dbProperties"+dbProperties[1]);
+            if (dbProperties.length == 2) {
+                String dbField = dbProperties[0];
+                String dbColumn = dbProperties[1];
+                DynamicColumnManager.addDynamicColumn(entry.getDisplayKey(), Map.of("dbName", dbField, "columnName1", dbColumn, "aliasName1", entry.getSelectAs()));
+            }
+        }
+
+    }
+
+}

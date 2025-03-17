@@ -1,9 +1,6 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import { TraceableElementTransactionsQueryService } from './traceableElementTransactionsQuery.service';
 import {TraceableElementTransactionsDomain} from '../traceableElementTransactions.domain';
@@ -91,6 +88,11 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.workCenterFindForm.componentSetter(e);
     }
 
+    nextWorkCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild('nextWorkCenterFindFormComponentId') set nextWorkCenterFindFormInit(e: WorkCenterFindFormComponent) {
+        this.nextWorkCenterFindFormComponent.componentSetter(e);
+    }
+
     factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
         this.factoryFindFormComponent.componentSetter(element);
@@ -153,7 +155,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("traceableElementTransactionsQuery tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -205,6 +206,9 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         }
         if (this.domain.queryData.component) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.component);
+        }
+        if(this.domain.queryData.nextWorkCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.nextWorkCenter);
         }
         let params:TraceElemTransactionsQueryRequestDTO = {
             "businessUnit":                this.userData.businessUnit,
@@ -259,7 +263,8 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
             "workOrderStatus":             this.domain.queryData.workOrderStatus,
             "priority":                    this.domain.queryData.priority,
             "workShift":                   this.domain.queryData.workShift,
-            "groupNumber":                 this.domain.queryData.groupNumber
+            "groupNumber":                 this.domain.queryData.groupNumber,
+            "nextWorkCenter":              this.domain.queryData.nextWorkCenter,
         };
         this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).subscribe(data =>{
             if (data.message) {
@@ -507,5 +512,16 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     checkBoxToggled(event: any): void { 
         triStateCheckBoxToggled(event);
+    }
+
+    openNextWorkCenterFindFormModal() {
+        this.nextWorkCenterFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+    nextWorkCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent) {
+        if (selectedListRow) {
+            this.domain.queryData.nextWorkCenter = selectedListRow[0].workCenter;
+        }
     }
 }

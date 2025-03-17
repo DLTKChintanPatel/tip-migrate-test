@@ -16,7 +16,7 @@ export default class MessageDialogBoxService {
     constructor(public modalService: BsModalService, public angularDataService: AngularDataService) {
     }
 
-    show(key, modalMode, modalHeader?, { isHtmlMessage, onModalReady } = { "isHtmlMessage": false,"onModalReady": null }) : Promise<string> {
+    show(key, modalMode, modalHeader?, { isHtmlMessage, onModalReady } = { "isHtmlMessage": false,"onModalReady": null }, preserveSpace?: boolean) : Promise<string> {
         return new Promise<string>((resolve) => {
             let modalMessage: string = key.trim();
             if (!this.vari || this.vari.length <= 0) {
@@ -31,6 +31,7 @@ export default class MessageDialogBoxService {
                 modalHeader: modalHeader,
                 isHtmlMessage: isHtmlMessage,
                 vari: this.vari,
+                preserveSpace: preserveSpace,
             };
 
             this.bsModalRef = this.modalService.show(MessageDialogBox, {
@@ -39,6 +40,17 @@ export default class MessageDialogBoxService {
                 animated: false,
                 initialState: currentInitialState
             });
+
+            setTimeout(() => {
+                const modals = document.querySelectorAll('.modal');
+                if (modals.length > 0) {
+                    const topModal = modals[modals.length - 1] as HTMLElement; // Get the latest modal
+                    if (topModal) {
+                        topModal.style.zIndex = `${1050 + modals.length * 10}`; // Increment z-index dynamically
+                        topModal.focus(); // Bring to focus
+                    }
+                }
+            }, 0);
 
             if (onModalReady) {
                 onModalReady(this.bsModalRef);

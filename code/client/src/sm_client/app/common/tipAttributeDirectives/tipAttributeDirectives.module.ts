@@ -8,6 +8,7 @@ import { ValidateNumber } from "./validateNumber/validateNumber.directive";
 import { MakeValidFloatingPointData } from "./makeValidFloatingPointData/makeValidFloatingPointData.directive";
 import { NgInitDirective } from "./ngInit/ngInit.directive";
 import { AlphabetOnlyDirective } from "./alphabetOnly/alphabetOnly.directive";
+import { TrimCommaSeparatedDirective } from "./trimCommaSeparatedString/trimCommaSeparatedString.directive";
 
 @NgModule({
     imports: [
@@ -21,6 +22,7 @@ import { AlphabetOnlyDirective } from "./alphabetOnly/alphabetOnly.directive";
         MakeValidFloatingPointData,
         NgInitDirective,
         AlphabetOnlyDirective,
+        TrimCommaSeparatedDirective
     ],
     exports: [
         CapitalizeDirective,
@@ -30,6 +32,7 @@ import { AlphabetOnlyDirective } from "./alphabetOnly/alphabetOnly.directive";
         MakeValidFloatingPointData,
         NgInitDirective,
         AlphabetOnlyDirective,
+        TrimCommaSeparatedDirective
     ]
 })
 class TipAttributeDirectivesModule { }

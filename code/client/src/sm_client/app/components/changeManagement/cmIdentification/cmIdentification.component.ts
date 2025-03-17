@@ -38,9 +38,10 @@ import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 import { map } from "rxjs/operators";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
+import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
-    supplierList?: TipQaDropDownSelectOptions[],
-    siteCodeList?: TipQaDropDownSelectOptions[],
+    supplierList?: string[],
+    siteCodeList?: string[],
 }
 type CmTypeFieldConfigs = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; canFlowOverField: string; }
 
@@ -319,7 +320,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             return false;
         }
         let supplierFieldId = [ "cmSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "cmContract", "cmProject", "customerNumber" ];
+        let disableWhenSupRestricted = [ "siteCode", "cmContract", "cmProject", "customerNumber", "customerName" ];
         const elementStr = "" + element;
         if ((supplierFieldId.includes(elementStr) && !this.domain?.supplierRestrictionObj?.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(elementStr) ) {
@@ -598,13 +599,12 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (this.cmRecord) {
             this.cmRecord.supplierList = [];
             this.cmRecord.siteCodeList = [];
-            let supplierList: string[] = [];
             if (this.userData.suppliers ) {
-                supplierList = lodash.cloneDeep(this.userData.suppliers);
+                this.cmRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
                     if (this.cmRecord.supplierList.length == 1 && this.isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier)) {
-                        this.cmRecord.cmSupplier = supplierList[0];
+                        this.cmRecord.cmSupplier = this.cmRecord.supplierList[0];
                         this.lookUpUIElementById.get("cmSupplier").isReadOnly = true;
                     } else if (this.cmRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1
                                     && isNullOrEmpty(this.cmRecord.cmSupplier)) {
@@ -613,7 +613,6 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 }
             }
             this.cmRecord.supplierList.sort();
-            this.cmRecord.supplierList = supplierList.map(r => ({id: r, name: r}));
             this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
@@ -622,13 +621,12 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (this.cmRecord) {
             if (this.userData.restrictSupplier && isNullOrEmpty(this.cmRecord.siteCode)) {
                 this.cmRecord.siteCodeList = [];
-                let siteCodeList: string[] = [];
                 let cmSupplier = this.cmRecord.cmSupplier;
-                siteCodeList = lodash.cloneDeep(this.userData.supplierSiteCodeMap[cmSupplier]);
+                this.cmRecord.siteCodeList = lodash.cloneDeep(this.userData.supplierSiteCodeMap[cmSupplier]);
                 if (siteCodeReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
                     if (this.cmRecord.supplierList.length == 1 && this.cmRecord.siteCodeList.length == 1) {
-                        this.cmRecord.siteCode = siteCodeList[0];
+                        this.cmRecord.siteCode = this.cmRecord.siteCodeList[0];
                         this.lookUpUIElementById.get("siteCode").isReadOnly = true;
                     } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
                         //Auto select default site code if there is multiple available in list
@@ -636,10 +634,9 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                     }
                 }
                 //Clear the sitecode on supplier number change
-                if (siteCodeList && this.cmRecord.siteCode && siteCodeList.indexOf(this.cmRecord.siteCode) < 0) {
+                if (this.cmRecord.siteCodeList && this.cmRecord.siteCode && this.cmRecord.siteCodeList.indexOf(this.cmRecord.siteCode) < 0) {
                     this.cmRecord.siteCode = "";
                 }
-                this.cmRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -874,7 +871,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    openCustomerFindForm(): void {
+    openCustomerFindForm(focusId: string): void {
+        this.focusId = focusId;
         this.customerFindForm.loadComponent()
             .then(element => {
                 element.showFindForm();
@@ -884,8 +882,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
         if (this.cmRecord) {
             this.cmRecord.customerNumber = selectedRow[0].customer;
+            this.cmRecord.customerName = selectedRow[0].customerName;
             this.dataModified();
-            this.focusId = "customerNumber";
             this.doFocus();
         }
     }
@@ -1025,6 +1023,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             "cmCommodity":          this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverCommodityCode"),
             "cmModelNumber":        this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverEndUsePartModelNumber"),
             "partDescription":      this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartDescription"),            
+            "customerName":         this.makeCmTypeFieldConfigsObject("lockCustomerName", "customerNameValidate", null, null, null),
         };
     }
 
@@ -1048,6 +1047,26 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSource":              this.cmRecord,
+                "bindValue":               "customerName",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerName"),
+                "ngChangeEvent":           this.tipUiDataModified.bind(this),
+                "maxlength":               80,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "isFlowOverIconVisible":   false,
+                "helpdoc_key":             "CUSTOMER_NAME"
             }
         ];
         this.criticalView = [
@@ -1663,8 +1682,9 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "isReadOnly":              false,
                 "dataSource":              this.cmRecord,
                 "bindValue":               "customerNumber",
-                "ngClickEvent":            this.openCustomerFindForm.bind(this),
+                "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerNumber"),
                 "ngChangeEvent":           this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.cmRecord, this.angularDataService),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,

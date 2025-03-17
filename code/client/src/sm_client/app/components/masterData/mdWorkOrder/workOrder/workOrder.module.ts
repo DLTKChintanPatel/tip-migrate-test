@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -15,11 +16,13 @@ import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrd
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { WorkOrderComponent } from "./workOrder.component";
 import { workOrderState } from "./workOrder.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipInfoDrilldownModule,
         WorkOrderFindFormModule,
         PartNumberFindFormModule,
@@ -31,6 +34,7 @@ import { workOrderState } from "./workOrder.state";
         LoginIdFindFormModule,
         ProductSubGroupFindFormModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 workOrderState
@@ -41,7 +45,7 @@ import { workOrderState } from "./workOrder.state";
     declarations: [
         WorkOrderComponent
     ],
-    entryComponents: []
+    
 })
 class WorkOrderModule {};
 

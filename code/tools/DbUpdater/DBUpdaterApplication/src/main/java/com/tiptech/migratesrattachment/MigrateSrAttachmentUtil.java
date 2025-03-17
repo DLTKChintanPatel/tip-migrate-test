@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.domain.SrPnCertAudit;
 import com.tiptech.tipqadatamodel.domain.SrPnCertAuditExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.util.GetSessionFactoryForConfiguration;
 import javafx.util.Pair;
 import org.hibernate.Session;
@@ -18,6 +19,9 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 
+import java.sql.Blob;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -36,7 +40,7 @@ public class MigrateSrAttachmentUtil {
     private Map<Long, SrPnCert> srPnCertPkMap = new HashMap<>();
     private Map<Long, SrPnCertAuditExt> srPnCertAndAuditMap = new HashMap<>();
     private Map<Pair<Long, String>, List<SrPnCertAudit>> srPnCertAuditMap = new HashMap<>();
-    private HashSet<Pair<Long, String>> srGrpToAttachMSet = new HashSet<>();
+    private Map<Pair<Long, String>, Long> srGrpToAttachMap = new HashMap<>();
     private List<GVendor> gVendorUpdateList = new ArrayList<>();
     private List<GVendorHist> gVendorHistUpdateList = new ArrayList<>();
     private List<SrPnCert> srPnCertUpdateList = new ArrayList<>();
@@ -44,6 +48,7 @@ public class MigrateSrAttachmentUtil {
     private List<SrCritAttach> srCritAttachUpdateList = new ArrayList<>();
     private List<SrGrpToAttach> srGrpToAttachUpdateList = new ArrayList<>();
     private HashMap<ZNextKey, ZNextId> zNextIdHashMap = new HashMap<>();
+    private Map<Long, byte[]> attachmentBytesMap = new HashMap<>();
 
     public boolean isSrAttachmentMigrated (ConnectionSettings connectionSettings) throws Exception{
         try {
@@ -52,10 +57,9 @@ public class MigrateSrAttachmentUtil {
             session.beginTransaction();
             StringBuilder sql = getAttachmentCntBeforeMigrationSql();
             NativeQuery query = session.createNativeQuery(sql.toString());
-            return query.list().isEmpty();
+            long value = ((Number) query.uniqueResult()).longValue();
+            return value == 0;
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
             return false;
         } finally {
             session.close();
@@ -63,13 +67,6 @@ public class MigrateSrAttachmentUtil {
         }
     }
 
-    /*
-    SELECT * FROM SR_SETUP_HIST ssh
-inner join
-(select * from SQL_UPDATE where UPDATE_FILENAME like '_200327b') su
-on ssh.REVISION_DATE < su.COMPLETED
-where ssh.ATTACHMENT_GRP > 0;
-     */
     private StringBuilder getAttachmentCntBeforeMigrationSql() {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("Select count(*) \n");
@@ -91,14 +88,38 @@ where ssh.ATTACHMENT_GRP > 0;
             long value = ((Number)query.uniqueResult()).longValue();
             return value == 0;
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
             return false;
         } finally {
             session.close();
             sessionFactory.close();
         }
     }
+
+    private boolean isSrCritAttachAndSrGrpExistsInZNext(ConnectionSettings connectionSettings) throws Exception {
+        try {
+            sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            session = sessionFactory.openSession();
+            session.beginTransaction();
+
+            // SQL query to count rows
+            String sql = "SELECT COUNT(*) FROM Z_NEXT_ID WHERE TABLE_NAME IN ('SR_GRP_TO_ATTACH', 'SR_CRIT_ATTACH')";
+
+            NativeQuery query = session.createNativeQuery(sql);
+            long value = ((Number) query.uniqueResult()).longValue();
+
+            return value == 0;
+        } catch (Exception e) {
+            return false;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+            if (sessionFactory != null) {
+                sessionFactory.close();
+            }
+        }
+    }
+
 
     private Date getScriptCompletionDate (ConnectionSettings connectionSettings, String fileName) throws Exception{
         try {
@@ -111,11 +132,9 @@ where ssh.ATTACHMENT_GRP > 0;
             sql.append("    WHERE UPDATE_FILENAME like :fileName \n");
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("fileName", fileName);
-            Date value = (Date)query.getSingleResult();
-            return value;
+            List<Date> results = query.getResultList();
+            return results.isEmpty() ? null : results.get(0);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
             return null;
         } finally {
             session.close();
@@ -128,17 +147,14 @@ where ssh.ATTACHMENT_GRP > 0;
         sql.append("    select SUM(counts) from  \n");
         sql.append("    ( select count(*) as counts from SR_CRIT_ATTACH  \n");
         sql.append("    union all  \n");
-        sql.append("    select count(*) as counts from SR_GRP_TO_ATTACH) as temp \n");
+        sql.append("    select count(*) as counts from SR_GRP_TO_ATTACH) temp \n");
         return sql;
     }
 
     public void transferAttachmentsAfterMigration(ConnectionSettings connectionSettings) throws Exception{
-
-        String oldBusinessUnit = "";
-        long lastGroup = 0l;
-        long nextAtSn = 0l;
-        long nextGroup = 0l;
-        List<SrAttachments> srAttachmentsList = getSrAttachments(connectionSettings);
+        AttachmentGroupState state = new AttachmentGroupState("", 0l, 0l, 0l, 0l, 0l);
+        int batchSize = 1000;  // Process 1000 records at a time
+        int offset = 0;
         //get SR_ATTACHMENT migration script completion datetime
         Date srAttachmentScriptCompletionDate = getScriptCompletionDate(connectionSettings, "_200327b");
         //get G_VENDOR_HIST migration script completion datetime
@@ -148,13 +164,31 @@ where ssh.ATTACHMENT_GRP > 0;
         //get all new records from sr_grp_to_attach which is not related to sr_setup
         getSrGrpToAttach(connectionSettings);
 
-        createZNextIdHashMap(connectionSettings);
+        while (true) {
+            //load/reload ZNext map
+            createZNextIdHashMap(connectionSettings);
+            List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize, offset);
+            if (attachments == null || attachments.isEmpty()){
+                break;
+            }
+            offset += batchSize;
+            transferAttachments(connectionSettings, attachments, state, srAttachmentScriptCompletionDate, gVendorScriptCompletionDate);
+            //clear ZNext map
+            zNextIdHashMap.clear();
+            // Clear processed data to Free Memory
+            clearProcessedBatchCollection();
+        }
+    }
 
+    private void transferAttachments(
+            ConnectionSettings connectionSettings, List<SrAttachments> srAttachmentsList, AttachmentGroupState state,
+            Date srAttachmentScriptCompletionDate, Date gVendorScriptCompletionDate
+    ) throws Exception {
         for (SrAttachments srAttachment : srAttachmentsList) {
-            if (lastGroup == srAttachment.getAttachmentGrp() && oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
-                nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+            if (state.getLastGroup() == srAttachment.getAttachmentGrp() && state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
+                state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), state.getLastAtRev());
+                addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), state.getLastAtRev());
             } else {
                 Pair<Long, String> pair = new Pair<>(srAttachment.getAttachmentGrp(), srAttachment.getBusinessUnit());
                 //checks if srAttachment exists in GVendorHist and added to the Sr_Attachment table before migration
@@ -165,55 +199,65 @@ where ssh.ATTACHMENT_GRP > 0;
                     //attachment group in GVendor is equal to the GVendorHist table. attachment group might be updated after migration
                     if (gVendor.getAttachmentGrp() == srAttachment.getAttachmentGrp()) {
                         //checks if same attachment group exists in srPnCertAudit table or not. if exists in srPnCertAudit(updated after migration so there must be entries in srGrpToAttach for srPnCert) or srGrpToAttach has no data for this attachment group, that's mean attachment group of gvendor is not updated after migration. so create new rows.
-                        if (srPnCertAuditMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
-                            nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                            nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
-                            addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                            addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                        if (srPnCertAuditMap.containsKey(pair) || !srGrpToAttachMap.containsKey(pair)) {
+                            state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                            state.setNextGroup(getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP"));
+                            addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), 0l);
+                            addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), 0l);
+                            state.setLastAtRev(0l);
 
-                            addCorrespondingGVendorRecordForUpdate(srAttachment, nextGroup);
+                            addCorrespondingGVendorRecordForUpdate(srAttachment, state.getNextGroup());
                             //if srGrpToAttach has data that means it updated after migration so just merge the attachments
-                        } else if (srGrpToAttachMSet.contains(pair)) {
-                            nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                            nextGroup = gVendor.getAttachmentGrp();
-                            addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                            addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                        } else if (srGrpToAttachMap.containsKey(pair)) {
+                            state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                            state.setNextGroup(gVendor.getAttachmentGrp());
+                            state.setLastAtRev(srGrpToAttachMap.get(pair));
+                            addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), state.getLastAtRev());
+                            addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), state.getLastAtRev());
                         }
                         //attachment group of gVendor updated after migration. merge srAttachment to the existing entry
                     } else if (gVendor.getAttachmentGrp() > 0){
-                        nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                        nextGroup = gVendor.getAttachmentGrp();
-                        addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                        addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                        state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                        state.setNextGroup(gVendor.getAttachmentGrp());
+                        state.setLastAtRev(srGrpToAttachMap.getOrDefault(pair, 0l));
+                        addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), state.getLastAtRev());
+                        addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), state.getLastAtRev());
                     }
                 } else if (srPnCertAuditMap.containsKey(pair) && isSrAttachmentBelongsToPnCert(pair, srAttachmentScriptCompletionDate)) {
                     SrPnCertAudit srPnCertAudit = srPnCertAuditMap.get(pair).get(0);
                     long pnCertAuditPk = srPnCertAudit.getSrPnCertAuditPk();
-                    long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
-                    SrPnCert pnCert = srPnCertPkMap.get(pnCertPk);
-                    if (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp()) {
-                        if (gVendorHistMap.containsKey(pair) || !srGrpToAttachMSet.contains(pair)) {
-                            nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                            nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
-                            addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                            addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
-                            addCorrespondingPnCertRecordForUpdate(srAttachment, nextGroup);
-                        }  else if (srGrpToAttachMSet.contains(pair)) {
-                            nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                            nextGroup = pnCert.getPnCertAttachmentGrp();
-                            addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                            addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                    SrPnCert pnCert = null;
+                    if (srPnCertAndAuditMap.get(pnCertAuditPk) != null) {
+                        long pnCertPk = srPnCertAndAuditMap.get(pnCertAuditPk).getSrPnCertPk();
+                        pnCert = srPnCertPkMap.get(pnCertPk);
+                    }
+
+                    if (pnCert == null || (pnCert.getPnCertAttachmentGrp() == srAttachment.getAttachmentGrp())) {
+                        if (gVendorHistMap.containsKey(pair) || !srGrpToAttachMap.containsKey(pair)) {
+                            state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                            state.setNextGroup(getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP"));
+                            addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), 0l);
+                            addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), 0l);
+                            state.setLastAtRev(0l);
+                            addCorrespondingPnCertRecordForUpdate(srAttachment, state.getNextGroup());
+                        }  else if (srGrpToAttachMap.containsKey(pair)) {
+                            state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                            state.setNextGroup(srAttachment.getAttachmentGrp());
+                            state.setLastAtRev(srGrpToAttachMap.get(pair));
+                            addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), state.getLastAtRev());
+                            addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), state.getLastAtRev());
                         }
                     } else if (pnCert.getPnCertAttachmentGrp() > 0){
-                        nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                        nextGroup = pnCert.getPnCertAttachmentGrp();
-                        addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                        addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                        state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                        state.setNextGroup(pnCert.getPnCertAttachmentGrp());
+                        state.setLastAtRev(srGrpToAttachMap.getOrDefault(pair, 0l));
+                        addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), state.getLastAtRev());
+                        addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), state.getLastAtRev());
                     }
                 }
             }
-            oldBusinessUnit = srAttachment.getBusinessUnit();
-            lastGroup = srAttachment.getAttachmentGrp();
+            state.setOldBusinessUnit(srAttachment.getBusinessUnit());
+            state.setLastGroup(srAttachment.getAttachmentGrp());
         }
         inserOrUpdateZNextId(connectionSettings);
         insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
@@ -225,7 +269,7 @@ where ssh.ATTACHMENT_GRP > 0;
         if (gVendorHistMap.containsKey(pair)) {
             List<GVendorHist> gVendorHistList = gVendorHistMap.getOrDefault(pair, new ArrayList<>());
             for (GVendorHist gVendorHist : gVendorHistList) {
-                if (gVendorHist.getDateModified().compareTo(gVendorScriptCompletionDate) <= 0) {
+                if ((gVendorHist.getDateModified() == null) || (gVendorHist.getDateModified().compareTo(gVendorScriptCompletionDate) <= 0)) {
                     return true;
                 }
             }
@@ -237,7 +281,7 @@ where ssh.ATTACHMENT_GRP > 0;
         if (srPnCertAuditMap.containsKey(pair)) {
             List<SrPnCertAudit> srPnCertAuditList = srPnCertAuditMap.getOrDefault(pair, new ArrayList<>());
             for (SrPnCertAudit srPnCertAudit : srPnCertAuditList) {
-                if (srPnCertAudit.getChangeDate().compareTo(srAttachmentScriptCompletionDate) <= 0) {
+                if ((srPnCertAudit.getChangeDate() == null) || (srPnCertAudit.getChangeDate().compareTo(srAttachmentScriptCompletionDate) <= 0)) {
                     return true;
                 }
             }
@@ -248,56 +292,75 @@ where ssh.ATTACHMENT_GRP > 0;
 
 
     public void executeSRAttachmentMigration(ConnectionSettings connectionSettings) throws Exception {
-        List<SrAttachments> srAttachmentsList;
-        String oldBusinessUnit = "";
-        long lastAtSn = 0l;
-        long lastGroup = 0l;
-        srAttachmentsList = getSrAttachments(connectionSettings);
-        if (isSrCritAttachAndSrGrpToAttachEmpty(connectionSettings)) {
-            for (SrAttachments srAttachment : srAttachmentsList) {
-                if (!oldBusinessUnit.isEmpty() && !oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
-                    addToZNextIdHashMap(oldBusinessUnit, "SR_CRIT_ATTACH", "ATTACHMENT", lastAtSn);
-                    addToZNextIdHashMap(oldBusinessUnit, "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", lastGroup);
-                }
-                oldBusinessUnit = srAttachment.getBusinessUnit();
-                lastAtSn = srAttachment.getAtSn();
-                lastGroup = srAttachment.getAttachmentGrp();
-                addSrGrpToAttachToUpdateList(connectionSettings, lastGroup, lastAtSn, oldBusinessUnit);
-                addSrCritAttachToUpdateList(connectionSettings, srAttachment, lastAtSn);
+        AttachmentGroupState state = new AttachmentGroupState("", 0l, 0l, 0l, 0l, 0l);
+        int batchSize = 1000;  // Process 1000 records at a time
+        int offset = 0;
+
+        boolean isTableEmpty = isSrCritAttachAndSrGrpToAttachEmpty(connectionSettings);
+        boolean isTablesExistsInZNext = isSrCritAttachAndSrGrpExistsInZNext(connectionSettings);
+        if(!(isTableEmpty && isTablesExistsInZNext)) {
+            createDataMapsForMigration(connectionSettings, false);
+        }
+        while (true) {
+            //load/reload ZNext map
+            createZNextIdHashMap(connectionSettings);
+            List<SrAttachments> attachments = getSrAttachmentsInBatch(connectionSettings, batchSize, offset);
+            if (attachments == null || attachments.isEmpty()){
+                break;
             }
-            if (!oldBusinessUnit.isEmpty()) {
-                addToZNextIdHashMap(oldBusinessUnit, "SR_CRIT_ATTACH", "ATTACHMENT", lastAtSn);
-                addToZNextIdHashMap(oldBusinessUnit, "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", lastGroup);
+            offset += batchSize;
+            migrateSRAttachments(connectionSettings, attachments, state, (isTableEmpty && isTablesExistsInZNext));
+            isTableEmpty = false;
+            isTablesExistsInZNext = false;
+            //clear ZNext map
+            zNextIdHashMap.clear();
+            // Clear processed data to Free Memory
+            clearProcessedBatchCollection();
+        }
+    }
+
+    private void migrateSRAttachments(
+            ConnectionSettings connectionSettings, List<SrAttachments> srAttachmentsList, AttachmentGroupState state,
+            boolean isTableEmpty
+    ) throws Exception {
+        if (isTableEmpty) {
+            for (SrAttachments srAttachment : srAttachmentsList) {
+                if (!state.getOldBusinessUnit().isEmpty() && !state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
+                    addToZNextIdHashMap(state.getOldBusinessUnit(), "SR_CRIT_ATTACH", "ATTACHMENT", state.getLastAtSn());
+                    addToZNextIdHashMap(state.getOldBusinessUnit(), "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", state.getLastGroup());
+                }
+                state.setOldBusinessUnit(srAttachment.getBusinessUnit());
+                state.setLastAtSn(srAttachment.getAtSn());
+                state.setLastGroup(srAttachment.getAttachmentGrp());
+                addSrGrpToAttachToUpdateList(state.getLastGroup(), state.getLastAtSn(), state.getOldBusinessUnit(), 0l);
+                addSrCritAttachToUpdateList(srAttachment, state.getLastAtSn(), 0l);
+            }
+            if (!state.getOldBusinessUnit().isEmpty()) {
+                addToZNextIdHashMap(state.getOldBusinessUnit(), "SR_CRIT_ATTACH", "ATTACHMENT", state.getLastAtSn());
+                addToZNextIdHashMap(state.getOldBusinessUnit(), "SR_GRP_TO_ATTACH", "ATTACHMENT_GRP", state.getLastGroup());
             }
             inserOrUpdateZNextId(connectionSettings);
             insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
         } else {
             // SR_CRIT_ATTACH or SR_GRP_TO_ATTACH has pre-existing data
-            createDataMapsForMigration(connectionSettings, false);
-            createZNextIdHashMap(connectionSettings);
-            oldBusinessUnit = "";
-            lastGroup = 0l;
-            long nextAtSn = 0l;
-            long nextGroup = 0l;
-            int count = 1;
             for (SrAttachments srAttachment : srAttachmentsList) {
-                if (lastGroup == srAttachment.getAttachmentGrp() && oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
-                    nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
+                if (state.getLastGroup() == srAttachment.getAttachmentGrp() && state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
+                    state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
                 } else {
-                    nextAtSn = getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT");
-                    nextGroup = getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP");
+                    state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                    state.setNextGroup(getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP"));
                 }
-                addSrGrpToAttachToUpdateList(connectionSettings, nextGroup, nextAtSn, srAttachment.getBusinessUnit());
-                addSrCritAttachToUpdateList(connectionSettings, srAttachment, nextAtSn);
+                addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), 0l);
+                addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), 0l);
 
                 //update attachment group of the corresponding record(g_vendor/g_vendor_hist/pn_cert/pn_cert_audit)
-                if (lastGroup != srAttachment.getAttachmentGrp() || !oldBusinessUnit.equals(srAttachment.getBusinessUnit())) {
-                    addCorrespondingGVendorRecordForUpdate(srAttachment, nextGroup);
-                    addCorrespondingPnCertRecordForUpdate(srAttachment, nextGroup);
+                if (state.getLastGroup() != srAttachment.getAttachmentGrp() || !state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
+                    addCorrespondingGVendorRecordForUpdate(srAttachment, state.getNextGroup());
+                    addCorrespondingPnCertRecordForUpdate(srAttachment, state.getNextGroup());
                 }
 
-                oldBusinessUnit = srAttachment.getBusinessUnit();
-                lastGroup = srAttachment.getAttachmentGrp();
+                state.setOldBusinessUnit(srAttachment.getBusinessUnit());
+                state.setLastGroup(srAttachment.getAttachmentGrp());
             }
             inserOrUpdateZNextId(connectionSettings);
             insertRecordToSrCritAttachAndSrGrpToAttach(connectionSettings);
@@ -333,18 +396,31 @@ where ssh.ATTACHMENT_GRP > 0;
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
+            session.doWork(connection -> connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED)); // Set lower isolation level
             Transaction tx = session.beginTransaction();
             tx.setTimeout(5000);
-            for (SrGrpToAttach srGrpToAttach: srGrpToAttachUpdateList) {
-                session.save(srGrpToAttach);
+            int batchSize = 500;
+            int count = 0;
+
+            for (SrGrpToAttach srGrpToAttach : srGrpToAttachUpdateList) {
+                session.persist(srGrpToAttach);
+                if (++count % batchSize == 0) {
+                    session.flush();
+                    session.clear();
+                }
             }
-            for (SrCritAttach srCritAttach: srCritAttachUpdateList) {
-                session.save(srCritAttach);
+
+            count = 0;
+            for (SrCritAttach srCritAttach : srCritAttachUpdateList) {
+                session.persist(srCritAttach);
+                if (++count % batchSize == 0) {
+                    session.flush();
+                    session.clear();
+                }
             }
             tx.commit();
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
+            throw e;
         } finally {
             session.close();
             sessionFactory.close();
@@ -355,24 +431,52 @@ where ssh.ATTACHMENT_GRP > 0;
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
+            session.doWork(connection -> connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED)); // Set lower isolation level
             Transaction tx = session.beginTransaction();
             tx.setTimeout(5000);
-            for (GVendor gVendor: gVendorUpdateList) {
-                session.update(gVendor);
+            int batchSize = 500;
+            int count = 0;
+
+            // Batch process GVendor updates
+            for (GVendor gVendor : gVendorUpdateList) {
+                updateGVendorRecord(gVendor);
+                if (++count % batchSize == 0) {
+                    session.flush();
+                    session.clear();
+                }
             }
-            for (GVendorHist gVendorHist: gVendorHistUpdateList) {
-                session.update(gVendorHist);
+
+            // Batch process GVendorHist updates
+            count = 0;
+            for (GVendorHist gVendorHist : gVendorHistUpdateList) {
+                updateGVendorHistRecord(gVendorHist);
+                if (++count % batchSize == 0) {
+                    session.flush();
+                    session.clear();
+                }
             }
-            for (SrPnCert srPnCert: srPnCertUpdateList) {
-                session.update(srPnCert);
+            // Batch process SrPnCert updates
+            count = 0;
+            for (SrPnCert srPnCert : srPnCertUpdateList) {
+                updateSrPnCertRecord(srPnCert);
+                if (++count % batchSize == 0) {
+                    session.flush();
+                    session.clear();
+                }
             }
-            for (SrPnCertAudit srPnCertAudit: srPnCertAuditUpdateList) {
-                session.update(srPnCertAudit);
+
+            // Batch process SrPnCertAudit updates
+            count = 0;
+            for (SrPnCertAudit srPnCertAudit : srPnCertAuditUpdateList) {
+                updateSrPnCertAuditRecord(srPnCertAudit);
+                if (++count % batchSize == 0) {
+                    session.flush();
+                    session.clear();
+                }
             }
             tx.commit();
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
+            throw e;
         } finally {
             session.close();
             sessionFactory.close();
@@ -428,30 +532,29 @@ where ssh.ATTACHMENT_GRP > 0;
             }
             tx.commit();
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
+            throw e;
         } finally {
             session.close();
             sessionFactory.close();
         }
     }
 
-    private void addSrGrpToAttachToUpdateList(ConnectionSettings connectionSettings, long attachment_grp, long at_sn, String business_unit){
+    private void addSrGrpToAttachToUpdateList(long attachment_grp, long at_sn, String business_unit, long atRev){
         SrGrpToAttach srGrpToAttach = new SrGrpToAttach();
         srGrpToAttach.setAttachmentGrp(attachment_grp);
         srGrpToAttach.setAtSn(at_sn);
-        srGrpToAttach.setAtRev(0);
+        srGrpToAttach.setAtRev(atRev);
         srGrpToAttach.setRStatus("A");
         srGrpToAttach.setBusinessUnit(business_unit);
         srGrpToAttachUpdateList.add(srGrpToAttach);
     }
 
-    private void addSrCritAttachToUpdateList(ConnectionSettings connectionSettings, SrAttachments srAttachment, long atSn) {
+    private void addSrCritAttachToUpdateList(SrAttachments srAttachment, long atSn, long atRev) throws SQLException {
         SrCritAttach srCritAttach = new SrCritAttach();
         srCritAttach.setAtSn(atSn);
-        srCritAttach.setAtRev(0);
+        srCritAttach.setAtRev(atRev);
         srCritAttach.setFilename(srAttachment.getFilename());
-        srCritAttach.setStoreFile(srAttachment.getStoreFile());
+        srCritAttach.setStoreFile(srAttachment.getStoreFile() != null? srAttachment.getStoreFile(): "T");
         srCritAttach.setBusinessUnit(srAttachment.getBusinessUnit());
         srCritAttach.setStoreDoc(srAttachment.getStoreDoc());
         srCritAttach.setDmsn(srAttachment.getDmsn());
@@ -459,31 +562,59 @@ where ssh.ATTACHMENT_GRP > 0;
         srCritAttach.setDocRev(srAttachment.getDocRev());
         srCritAttach.setDocViewed(srAttachment.getDocViewed());
         srCritAttach.setProprietary(srAttachment.getProprietary());
-        srCritAttach.setAttachment(srAttachment.getAttachment());
+        //convert byte[] to blob and remove the byte[] from map
+        byte[] bytes = attachmentBytesMap.get(srAttachment.getSrAttachmentsPk());
+        Blob blob = null;
+        if (bytes != null) {
+            blob = FileUtils.convertBytesToBlob( bytes );
+        }
+        srCritAttach.setAttachment(blob);
+        attachmentBytesMap.remove(srAttachment.getSrAttachmentsPk());
         srCritAttachUpdateList.add(srCritAttach);
     }
 
 
-    private List<SrAttachments> getSrAttachments(ConnectionSettings connectionSettings) throws Exception {
+    private List<SrAttachments> getSrAttachmentsInBatch(ConnectionSettings connectionSettings, int batchSize, int offset) throws Exception {
         StringBuilder sql  = new StringBuilder();
         sql.append(" SELECT * \n");
         sql.append(" FROM SR_ATTACHMENTS \n");
         sql.append(" WHERE R_STATUS = 'A' \n");
         sql.append(" ORDER BY BUSINESS_UNIT, ATTACHMENT_GRP, AT_SN  \n");
 
-        List<SrAttachments> srAttachmentsList = queryList(connectionSettings, sql.toString(), SrAttachments.class);
-        return srAttachmentsList;
+        try {
+            sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+            session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(5000);
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.addEntity(SrAttachments.class);
+            query.setFirstResult(offset);
+            query.setMaxResults(batchSize);
+            List<SrAttachments> srAttachmentsList = query.list();
+            for(SrAttachments srAttachment: srAttachmentsList) {
+                byte[] attachment = FileUtils.convertBlobToBytesAndFreeBlob(srAttachment.getAttachment());
+                attachmentBytesMap.put(srAttachment.getSrAttachmentsPk(), attachment); // Materialize into byte[]
+                srAttachment.setAttachment(null);
+            }
+            return srAttachmentsList;
+        } catch (Exception e) {
+            return new ArrayList<>();
+        } finally {
+            session.close();
+            sessionFactory.close();
+        }
     }
 
     private List<SrGrpToAttach> getSrGrpToAttach(ConnectionSettings connectionSettings) throws Exception {
         StringBuilder sql  = new StringBuilder();
-        sql.append(" SELECT * FROM SR_GRP_TO_ATTACH sgta \n");
+        sql.append(" SELECT SR_GRP_TO_ATTACH_PK, ATTACHMENT_GRP, AT_SN, AT_REV, R_STATUS, BUSINESS_UNIT FROM SR_GRP_TO_ATTACH sgta \n");
         sql.append(" WHERE not exists \n");
         sql.append(" ( SELECT * from SR_SETUP_HIST ssh where sgta.ATTACHMENT_GRP = ssh.ATTACHMENT_GRP and sgta.BUSINESS_UNIT = ssh.BUSINESS_UNIT ) \n");
 
         List<SrGrpToAttach> srGrpToAttachList = queryList(connectionSettings, sql.toString(), SrGrpToAttach.class);
         for (SrGrpToAttach srGrpToAttach : srGrpToAttachList) {
-            srGrpToAttachMSet.add(new Pair(srGrpToAttach.getAttachmentGrp(), srGrpToAttach.getBusinessUnit()));
+            srGrpToAttachMap.put(new Pair(srGrpToAttach.getAttachmentGrp(), srGrpToAttach.getBusinessUnit()), srGrpToAttach.getAtRev());
         }
         return srGrpToAttachList;
     }
@@ -505,8 +636,7 @@ where ssh.ATTACHMENT_GRP > 0;
                 zNextIdHashMap.put(zNextKey, zNextId);
             }
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
+            throw e;
         } finally {
             session.close();
             sessionFactory.close();
@@ -516,35 +646,24 @@ where ssh.ATTACHMENT_GRP > 0;
 
     private void createDataMapsForMigration(ConnectionSettings connectionSettings, boolean createPnCertAuditExtMap) throws Exception {
         //sql for G_VENDOR
-        StringBuilder sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM G_VENDOR \n");
-        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        StringBuilder sql = selectQueryForGVendor();
         createGVendorsMap(connectionSettings, sql.toString());
+
         //sql for G_VENDOR_HIST
-        sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM G_VENDOR_HIST \n");
-        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        sql = selectQueryForGVendorHist();
         createGVendorHistMap(connectionSettings, sql.toString());
+
         //sql for SR_PN_CERT
-        sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM SR_PN_CERT \n");
-        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        sql = selectQueryForSrPnCert();
         createSrPnCertMap(connectionSettings, sql.toString());
+
         //sql for SR_PN_CERT_AUDIT
-        sql  = new StringBuilder();
-        sql.append(" SELECT * \n");
-        sql.append(" FROM SR_PN_CERT_AUDIT \n");
-        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        sql = selectQueryForSrPnCertAudit();
         createSrPnCertAuditMap(connectionSettings, sql.toString());
 
         if (createPnCertAuditExtMap) {
             //sql for SR_PN_CERT_AUDIT_EXT
-            sql  = new StringBuilder();
-            sql.append(" SELECT * \n");
-            sql.append(" FROM SR_PN_CERT_AUDIT_EXT \n");
+            sql = selectQueryForSrPnCertAuditExt();
             createSrPnCertAndAuditExtMap(connectionSettings, sql.toString());
         }
     }
@@ -555,16 +674,54 @@ where ssh.ATTACHMENT_GRP > 0;
             session = sessionFactory.openSession();
             session.beginTransaction();
             NativeQuery query = session.createNativeQuery(sql);
-            query.addEntity(domain);
-            return query.list();
+            List<Object[]> queryResponse = query.list();
+            return setDomainFromQueryResponse(domain, queryResponse);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while getting session factory", e);
-            e.printStackTrace();
             return new ArrayList<>();
         } finally {
             session.close();
             sessionFactory.close();
         }
+    }
+
+    private <T> List<T> setDomainFromQueryResponse(Class<T> domain, List<Object[]> queryResponse) throws Exception {
+        String className = domain.getSimpleName();
+        List response = new ArrayList<>();
+        switch (className) {
+            case "GVendor":
+                for (Object[] item : queryResponse) {
+                    response.add(new GVendor(item));
+                }
+                break;
+            case "GVendorHist":
+                for (Object[] item : queryResponse) {
+                    response.add(new GVendorHist(item));
+                }
+                break;
+            case "SrPnCert":
+                for (Object[] item : queryResponse) {
+                    response.add(new SrPnCert(item));
+                }
+                break;
+            case "SrPnCertAudit":
+                for (Object[] item : queryResponse) {
+                    response.add(new SrPnCertAudit(item));
+                }
+                break;
+            case "SrPnCertAuditExt":
+                for (Object[] item : queryResponse) {
+                    response.add(new SrPnCertAuditExt(item));
+                }
+                break;
+            case "SrGrpToAttach":
+                for (Object[] item : queryResponse) {
+                    response.add(new SrGrpToAttach(item));
+                }
+                break;
+            default:
+                return new ArrayList<>();
+        }
+        return response;
     }
 
 
@@ -614,4 +771,101 @@ where ssh.ATTACHMENT_GRP > 0;
         }
     }
 
+    private StringBuilder selectQueryForGVendor() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT G_VENDOR_PK, V_NUMBER, V_NAME, V_STATUS, V_LAST_REC, V_BUSS_CODE, V_LABOR_TYPE, V_QUALITY_RATE, V_DELIVER_RATE, V_PRICE_RATE, \n");
+        sql.append(" V_OTHER_RATE, V_OVERALL, V_OVERALL3, V_OVERALL12, V_QUALITY, V_QUALITY3, V_QUALITY12, V_PERCENT_GOAL, V_NUMBER_GOAL, V_TYPE, \n");
+        sql.append(" SUPPLIER_MTSN, DOCK_DATE, R_STATUS, RATEMONTH, RATEYEAR, V_BUSS_TYPE, ACTIVITY, V_OVERALL6, V_QUALITY6, BUSINESS_UNIT, ATTACHMENT_GRP, \n");
+        sql.append(" SR_CATEGORY, PO_YR_TO_DATE_AMT, PYMNT_YR_TO_DATE_AMT, PREVS_YR_PO_TOTAL_AMT, SUPPLIER_STATUS, APPLIES_TO_FRACAS, PARENT_V_NUMBER, \n");
+        sql.append(" ISSUING_AGENCY_CODE, ENTERPRISE_IDENTIFIER, FROM_HOST, HOST_MRP_TYPE, HOST_ORGANIZATION, HOST_LAST_IMPORT_DATE, DATE_LAST_LOGIN, \n");
+        sql.append(" TOOL_MFG_ONLY, SUBTIER_TYPE, RI_ACTIVITY, PO_ACTIVITY, NC_ACTIVITY \n");
+        sql.append(" FROM G_VENDOR \n");
+        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForGVendorHist() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT G_VENDOR_HIST_PK, G_VENDOR_PK, SUPPLIER_REVISION, WHO_MODIFIED, DATE_MODIFIED, V_NUMBER, V_NAME, V_STATUS, V_LAST_REC, V_BUSS_CODE, V_LABOR_TYPE, V_QUALITY_RATE, V_DELIVER_RATE, V_PRICE_RATE, \n");
+        sql.append(" V_OTHER_RATE, V_OVERALL, V_OVERALL3, V_OVERALL12, V_QUALITY, V_QUALITY3, V_QUALITY12, V_PERCENT_GOAL, V_NUMBER_GOAL, V_TYPE, \n");
+        sql.append(" SUPPLIER_MTSN, DOCK_DATE, R_STATUS, RATEMONTH, RATEYEAR, V_BUSS_TYPE, ACTIVITY, V_OVERALL6, V_QUALITY6, BUSINESS_UNIT, ATTACHMENT_GRP, \n");
+        sql.append(" SR_CATEGORY, PO_YR_TO_DATE_AMT, PYMNT_YR_TO_DATE_AMT, PREVS_YR_PO_TOTAL_AMT, SUPPLIER_STATUS, APPLIES_TO_FRACAS, PARENT_V_NUMBER, \n");
+        sql.append(" ISSUING_AGENCY_CODE, ENTERPRISE_IDENTIFIER, FROM_HOST, HOST_MRP_TYPE, HOST_ORGANIZATION, HOST_LAST_IMPORT_DATE, DATE_LAST_LOGIN, \n");
+        sql.append(" TOOL_MFG_ONLY, SUBTIER_TYPE, RI_ACTIVITY, PO_ACTIVITY, NC_ACTIVITY \n");
+        sql.append(" FROM G_VENDOR_HIST \n");
+        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForSrPnCert() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SR_PN_CERT_PK, SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, \n");
+        sql.append(" PN_CERT_ATTACHMENT_GRP, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION \n");
+        sql.append(" FROM SR_PN_CERT \n");
+        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForSrPnCertAudit() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SR_PN_CERT_AUDIT_PK, SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, \n");
+        sql.append(" PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION \n");
+        sql.append(" FROM SR_PN_CERT_AUDIT \n");
+        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForSrPnCertAuditExt() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SR_PN_CERT_AUDIT_PK, SR_PN_CERT_PK, SUPPLIER_REVISION \n");
+        sql.append(" FROM SR_PN_CERT_AUDIT_EXT \n");
+        return sql;
+    }
+
+    private void updateGVendorRecord(GVendor gVendor) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE G_VENDOR SET ATTACHMENT_GRP = :attachmentGrp WHERE G_VENDOR_PK = :gVendorPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("attachmentGrp", gVendor.getAttachmentGrp());
+        query.setParameter("gVendorPk", gVendor.getGVendorPk());
+        query.executeUpdate();
+    }
+
+    private void updateGVendorHistRecord(GVendorHist gVendorHist) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE G_VENDOR_HIST SET ATTACHMENT_GRP = :attachmentGrp WHERE G_VENDOR_HIST_PK = :gVendorHistPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("attachmentGrp", gVendorHist.getAttachmentGrp());
+        query.setParameter("gVendorHistPk", gVendorHist.getGVendorHistPk());
+        query.executeUpdate();
+    }
+
+    private void updateSrPnCertRecord(SrPnCert srPnCert) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE SR_PN_CERT SET PN_CERT_ATTACHMENT_GRP = :pnCertAttachmentGrp WHERE SR_PN_CERT_PK = :srPnCertPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("pnCertAttachmentGrp", srPnCert.getPnCertAttachmentGrp());
+        query.setParameter("srPnCertPk", srPnCert.getSrPnCertPk());
+        query.executeUpdate();
+    }
+
+
+    private void updateSrPnCertAuditRecord(SrPnCertAudit srPnCertAudit) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE SR_PN_CERT_AUDIT SET ATTACHMENT_GRP = :pnCertAttachmentGrp WHERE SR_PN_CERT_AUDIT_PK = :srPnCertAuditPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("pnCertAttachmentGrp", srPnCertAudit.getPnCertAttachmentGrp());
+        query.setParameter("srPnCertAuditPk", srPnCertAudit.getSrPnCertAuditPk());
+        query.executeUpdate();
+    }
+
+    private void clearProcessedBatchCollection() {
+        attachmentBytesMap.clear();
+        srGrpToAttachUpdateList.clear();
+        srCritAttachUpdateList.clear();
+        gVendorUpdateList.clear();
+        gVendorHistUpdateList .clear();
+        srPnCertUpdateList.clear();
+        srPnCertAuditUpdateList.clear();
+    }
 }

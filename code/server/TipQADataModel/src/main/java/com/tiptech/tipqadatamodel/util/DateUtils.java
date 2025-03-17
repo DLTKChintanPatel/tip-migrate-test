@@ -4,6 +4,8 @@ package com.tiptech.tipqadatamodel.util;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,8 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
@@ -53,8 +57,20 @@ public class DateUtils {
     @Autowired
     BusinessUnitDAO businessUnitDAO;
 
+    @Autowired
+    UserTimeZoneInfo timeZoneInfo;
+
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
 
+    private static final List<String> DATE_FORMATS = List.of(
+            "yyyy-MM-dd",
+            "dd-MM-yyyy",
+            "MM/dd/yyyy",
+            "dd/MM/yyyy",
+            "yyyy/MM/dd",
+            "yyyy-MM-dd HH:mm:ss",
+            "dd-MM-yyyy HH:mm:ss"
+    );
 
     private static enum GAgeHoursEnum {
         H1(0), //12:00 AM
@@ -477,7 +493,7 @@ public class DateUtils {
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
         long msTo = cal.getTimeInMillis();
-        long diffDays = (msTo - msFrom) / (24 * 60 * 60 * 1000);        
+        long diffDays = (msTo - msFrom) / (24 * 60 * 60 * 1000);
         return diffDays;
     };
 
@@ -737,6 +753,10 @@ public class DateUtils {
         if(!shouldConvertTimeZone(date)) {
             return date;
         }
+        return convertToTimeZone(date, sourceTimeZoneId, targetTimeZoneId);
+    }
+
+    public Date convertToTimeZone(Date date, String sourceTimeZoneId, String targetTimeZoneId)  {
         ZoneId fromTimeZone = ZoneId.of(sourceTimeZoneId);
         ZoneId toTimeZone = ZoneId.of(targetTimeZoneId);
 
@@ -881,7 +901,7 @@ public class DateUtils {
         LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
         return Timestamp.valueOf(startOfDay);
     }
-    
+
     public Date getMaxDate(Date date1, Date date2) {
         if(date1 == null && date2 == null) {
             return null;
@@ -892,7 +912,7 @@ public class DateUtils {
         }
         return date1.after(date2) ? date1 : date2;
     }
-    
+
     public Date parseDateFromJSON(String dateString) {
         if(isNullorEmpty(dateString)) {
             return null;
@@ -928,5 +948,69 @@ public class DateUtils {
         return calendar.getTime();
     }
 
+    public Date formatToCurrentBuTimeZoneTime(Date date, String businessUnit) {
+        date = removeTime(date);
+        Date currentBuTimeZoneDate = getCurrentBuTimeZoneDate(businessUnit);
+
+        return addDateTimeToNextDate(currentBuTimeZoneDate,date);
+    }
+
+    public Date convertToUTCTimezone(Date date) {
+        date = ((timeZoneInfo == null || timeZoneInfo.getTimeZone() == null) ? date : convertToTimeZone(date, timeZoneInfo.getTimeZone(), "UTC"));
+        return date;
+    }
+
+    public Object convertDateTimeOfCustomDataSegmentToBuTime(String customDataName, Object customValue, String businessUnit) {
+        if(isNull(customValue)) {
+            return customValue;
+        } else if (isValidDate(customValue)) {
+            if (customDataName.contains("DATE_TIME")) {
+                String buTimeZoneId = businessUnitDAO.getBuTimeZone(businessUnit);
+                Date customDate = this.convertToBuTimeZone((Date) customValue, buTimeZoneId);
+                SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                return sdf.format(customDate);
+            } else {
+                Date customDate = (Date) customValue;
+                SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                return sdf.format(customDate);
+            }
+        } else {
+            return customValue;
+        }
+    }
+
+    public Date getStartOfDay (Date date) {
+        return removeTime(date);
+    }
+
+    public static boolean isValidDate(Object date) {
+        if (date instanceof Date) {
+            return true;
+        } else if (!(date instanceof String)) {
+            return false;
+        }
+
+        String dateStr = (String) date;
+        for (String pattern : DATE_FORMATS) {
+            if (isValidDateWithFormat(dateStr, pattern)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean isValidDateWithFormat(String dateStr, String pattern) {
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+            if (pattern.contains("HH") || pattern.contains("mm") || pattern.contains("ss")) {
+                LocalDateTime.parse(dateStr, formatter);
+            } else {
+                LocalDate.parse(dateStr, formatter);
+            }
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
 }
 

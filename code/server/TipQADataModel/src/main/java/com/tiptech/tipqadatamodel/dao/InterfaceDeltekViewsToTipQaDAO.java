@@ -25,12 +25,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
-import javax.servlet.ServletContext;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.servlet.ServletContext;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -571,7 +570,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "BLD_PROJ_ABBRV, " +
                 "SASY_INVT_ABBRV, " +
                 "RM_INVT_ABBRV, " +
-                "CS_INVT_ABBRV FROM ");
+                "CS_INVT_ABBRV, " +
+                "HOST_ORDER_PRIORITY_NO FROM ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!isNull(workOrder)) {
@@ -1960,29 +1960,6 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
     // method to check view version in views with TIME_STAMP column in view
     public Boolean isViewVersionMatch(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
                                       String viewName, Date lastRan, AgentInfoDTO agentInfo, String mainfestViewVersion) {
-        Boolean isViewVersionMatched = true;
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT TIPQA_VIEW_VERSION FROM ");
-        sql.append(viewName);
-        Session session = null;
-        List<String> hostRecords;
-        try {
-            session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
-            hostRecords = query.list();
-            if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {
-                String viewVersion =  hostRecords.get(0);
-                    if (viewVersion.equals(mainfestViewVersion)) {
-                        isViewVersionMatched =true;
-                    } else {
-                        isViewVersionMatched = false;
-                    }
-            }
-            return isViewVersionMatched;
-        } finally {
-            if(session != null) {
-                session.close();
-            }
-        }
+        return isViewVersionMatch(sessionFactory, viewName, lastRan, agentInfo, mainfestViewVersion);
     }
 }

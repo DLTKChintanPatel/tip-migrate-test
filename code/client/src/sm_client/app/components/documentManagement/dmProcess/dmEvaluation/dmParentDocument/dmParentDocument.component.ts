@@ -210,7 +210,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain,
         public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService) {
-        super("dmParentDocument", domain, tipSharedService, dmProcessService);
+        super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService);
         this.domain = domain;
         this.notificationService = notificationService;
         this.angularDataService = angularDataService;
@@ -804,7 +804,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
                         this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
                             if (data.message && data.message != "AUTO_PROCESS") {
-                                this.handleValidationErrors(data.message);
+                                this.handleValidationErrors(data.message, false, [], true);
                             } else if (data.dmDocument) {
                                 this.updateDmWhereUsedList(data.dmDocument);
                                 if (!this.domain.dmData.dmRecord.dmsn) {
@@ -812,6 +812,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                     this.domain.getCurrentGridResults().push(data.dmDocument);
                                     this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
                                     this.domain.selectedListRow = data.dmDocument;
+                                    this.subscribeRecordLockUpdate(data.dmDocument);
+                                    this.domain.viewOnlyMethod = this.setScreenViewOnly.bind(this);
                                 }
                                 this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,
                                     data.dmDocument);
@@ -835,7 +837,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                     this.tipSharedService.angularDataService.linkDmAttachmentToRi(dmToRiAttachmentUpdateParams);
                                 }
                                 if (!doNotUnlock && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
-                                    this.unlockDocument(this.domain.dmData.dmRecord.dmsn > 0);
+                                    this.unlockDocument(false);
                                 }
                                 // TODO: shouldn't we clean this.domain.dmData.attachments?
                                 this.domain.makeDmCopy();
@@ -945,7 +947,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         };
         let paramsNotification: DmNotificationListRequestDTO = {
             "dmsn":  this.domain.dmData.dmRecord.dmsn,
-            "docRev":  this.domain.dmData.dmRecord.docRev,
             "businessUnit": this.userData.businessUnit
         }
         if (this.isFromUIConfiguration) {
@@ -1198,7 +1199,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
             let params: DmNotificationListRequestDTO = {
                 "dmsn":  this.domain.dmData.dmRecord.dmsn,
-                "docRev":  this.domain.dmData.dmRecord.docRev,
                 "businessUnit": this.domain.dmData.dmRecord.businessUnit
             }
             this.refreshNotificationListAfterDownload(params);
@@ -3262,7 +3262,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 ((this.domain.copyDmData && this.domain.copyDmData.dmRecord) ? this.domain.copyDmData.dmRecord.dmsn : 0))
         };
         $log.info('params: ' + params);
-        this.tipSharedService.angularDataService.unlockDocument(params, cleanup);
+        this.tipSharedService.angularDataService.unlockDocument(params, cleanup).subscribe(() => {});
         this.domain.lockedDmsn = 0;
     }
 

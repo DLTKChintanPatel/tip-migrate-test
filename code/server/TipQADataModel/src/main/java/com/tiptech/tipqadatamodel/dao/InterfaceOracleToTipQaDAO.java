@@ -73,8 +73,10 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.servlet.ServletContext;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -4851,6 +4853,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setInspOrigin("R");
                         hostRecordDateList.add((Date) queryResult[10]);
                         asnFlag = (String) queryResult[33];
+                        stgReceiver.setCountry((String) queryResult[34]);
                     } else {
                         stgReceiver.setReleaseNum( Long.parseLong(queryResult[5].toString()));
                         BigDecimal orderNumber = (BigDecimal) queryResult[3];
@@ -4909,22 +4912,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String transactionType = (String) queryResult[11-salesOrderIndex];
                     if("RECEIVE".equals(transactionType)) {
                         BigDecimal lineShipToLocationId = (BigDecimal) queryResult[15-salesOrderIndex];
-                        StgLocationCodes stgLocationCodes = stgLocationCodesDAO.getLocationById(lineShipToLocationId.longValue(), agentInfo.getBusinessUnit());
-                        if(isNull(stgLocationCodes)) {
-                            BigDecimal headerShipToLocationId = (BigDecimal) queryResult[14-salesOrderIndex];
-                            stgLocationCodes = stgLocationCodesDAO.getLocationById(headerShipToLocationId.longValue(), agentInfo.getBusinessUnit());
-                            if(!isNull(stgLocationCodes)) {
-                                location = stgLocationCodes.getLocationCode();
-                            } else {
-                                List<Object[]> locationCodesByIdList = getHostLocationCodeByID(
-                                        sessionFactoryORA, lineShipToLocationId.longValue(), headerShipToLocationId.longValue(), orgIds);
-                                if(locationCodesByIdList != null && locationCodesByIdList.size() > 0) {
-                                    Object[] LocationCodeRecord = locationCodesByIdList.get(0);
-                                    location = LocationCodeRecord[2] != null ? (String)LocationCodeRecord[2] : null;
+                        BigDecimal headerShipToLocationId = (BigDecimal) queryResult[14-salesOrderIndex];
+                        List<Object[]> locationCodesByIdList = getHostLocationCodeByID(
+                                sessionFactoryORA, lineShipToLocationId.longValue(), headerShipToLocationId.longValue(), orgIds);
+                        if(locationCodesByIdList != null && locationCodesByIdList.size() > 0) {
+                            Object[] LocationCodeRecord = locationCodesByIdList.get(0);
+                            if(locationCodesByIdList.size() > 1) {
+                                long locationId = utilDAO.getLongValueWithNullCheck(locationCodesByIdList.get(1)[4]);
+                                if(locationId == lineShipToLocationId.longValue()) {
+                                    LocationCodeRecord = locationCodesByIdList.get(1);
                                 }
                             }
-                        } else{
-                            location = stgLocationCodes.getLocationCode();
+                            location = LocationCodeRecord[2] != null ? (String)LocationCodeRecord[2] : null;
                         }
                     }
                     stgReceiver.setLocation(location);
@@ -4953,7 +4952,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String wdsProject = null;
                     if("RECEIVE".equals(transactionType)) {
                         customerNumber = getCustomerForReceiver(sessionFactoryORA, hostOrderNumber, projectViewName);
-                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getReceiptNum(), orgIds, isSalesOrder);
+                        wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getHostOrderNumber(), orgIds, isSalesOrder);
                     }
 
                     stgReceiver.setDateRec((Date) queryResult[10-salesOrderIndex]);
@@ -5070,7 +5069,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     "       from (select TRANSACTION_ID " +
                     "             from APPS.RCV_TRANSACTIONS RCV2 " +
                     "             where PO_HEADER_ID = :poHeaderId " +
-                    "             order by RCV2.CREATION_DATE ASC) RNLU) RNV " +
+                    "             order by RCV2.CREATION_DATE ASC, RCV2.TRANSACTION_ID ASC) RNLU) RNV " +
                     " where RNV.TRANSACTION_ID = :hostOrderNumber ");
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("poHeaderId", poHeaderId);
@@ -5124,7 +5123,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewColumns.append(" WORK_ORDER, ");
             viewColumns.append(" STEP_ORDER, ");
             viewColumns.append(" STEP_ORDER_DESC, ");
-            viewColumns.append(" ASN_FLAG ");
+            viewColumns.append(" ASN_FLAG, ");
+            viewColumns.append(" COUNTRY_OF_ORIGIN ");
         } else if("TIPQA_INTERNAL_RECEIVER_V".equals(viewName)) {
             viewColumns.append(" LAST_UPDATE_DATE, ");
             viewColumns.append(" RECEIPT_NUM, ");
@@ -5231,7 +5231,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return customerNumber;
     }
 
-    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String receiptNum, List<String> orgIds, boolean isSalesOrder) {
+    private String getWdsProjectForReceiver(SessionFactory sessionFactoryORA, String hostOrderNumber, List<String> orgIds, boolean isSalesOrder) {
         Session session = null;
         String wdsProject = null;
         try {
@@ -5244,10 +5244,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             projectSql.append(" AND R.ORDER_NUMBER = P.PO_NUMBER ");
             projectSql.append(" AND R.SHIPMENT_NUM = P.SHIPMENT_NUM ");
             projectSql.append(" AND R.RELEASE_NUM = P.RELEASE_NUM ");
-            projectSql.append(" AND R.RECEIPT_NUM  = :receiptNum ");
+            projectSql.append(" AND R.HOST_ORDER_NUMBER  = :hostOrderNumber ");
             projectSql.append(" AND R.ORGANIZATION_ID IN :orgIds ");
             NativeQuery projectQuery = session.createNativeQuery(projectSql.toString());
-            projectQuery.setParameter("receiptNum", receiptNum);
+            projectQuery.setParameter("hostOrderNumber", hostOrderNumber);
             projectQuery.setParameterList("orgIds", orgIds);
             List<String> projectQueryResult = projectQuery.list();
 

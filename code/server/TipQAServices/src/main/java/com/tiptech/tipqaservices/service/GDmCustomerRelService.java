@@ -70,35 +70,36 @@ public class GDmCustomerRelService {
 
     public ResultDTO saveOrUpdateCustomerRel(GDmCustomerRelRequestDTO req) throws Exception, Throwable {
         ResultDTO response = new ResultDTO();
-        
-        //String success = "";
         GDmCustomerRel gDmCustomerRel = null;
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
 
         for (GDmCustomerRel gDmCustomerRelObj : req.getDmCustomerRelList()) {
-            boolean isNew = false;
-            if(gDmCustomerRelObj.getDmDocumentPk() == 0){
-                isNew = true;
-            }
+            boolean isNew = (gDmCustomerRelObj.getDmDocumentPk() == 0);
 
             if(gDmCustomerRelObj.getSiteId()>0){
-              GCustomerSites customerSites  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId(),gDmCustomerRelObj.getBusinessUnit());
-              if(customerSites == null){
-                   response.setMessage("INVALID_CUSTOMER");
-                   return response;
-              }
+                GCustomerSites customerSites  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId(),gDmCustomerRelObj.getBusinessUnit());
+                if(customerSites == null){
+                    response.setMessage("INVALID_CUSTOMER");
+                    return response;
+                }
             }
-            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+
             GCustomer customer = StringHelper.isNullorEmpty(gDmCustomerRelObj.getCustomer()) ? null : customerDAO.getCustomerRecord(gDmCustomerRelObj.getCustomer(), businessUnitList);
             if(customer == null){
                 response.setMessage("INVALID_CUSTOMER");
                 return response;
             }
+
+            // These 2 lines need to be here before the query. Otherwise, hibernate will throw TransientObjectException.
             gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerPk());
             gDmCustomerRelObj.setDmDocumentPk(req.getDmDocumentPk());
-
-
-            gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(gDmCustomerRelObj.getgDmCustomerRelId().getDmDocument(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getgDmCustomerRelId().getgCustomer(), gDmCustomerRelObj.getBusinessUnit());
-            if (gDmCustomerRel != null && gDmCustomerRelObj.getDmDocumentPk()== 0) {
+            gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(
+                    gDmCustomerRelObj.getgDmCustomerRelId().getDmDocument(),
+                    gDmCustomerRelObj.getSiteId(),
+                    gDmCustomerRelObj.getgDmCustomerRelId().getgCustomer(),
+                    gDmCustomerRelObj.getBusinessUnit()
+            );
+            if (gDmCustomerRel != null && isNew) {
                 response.setMessage("WARRING_DUPLICATE_CUSTOMER_RECORD");
                 return response;
             } 
@@ -126,12 +127,6 @@ public class GDmCustomerRelService {
 //        com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties(req, gDmCustomerRel); // todo need to remove few varibales for copying orginal bean
         isDeleted = gDmCustomerRelDAO.deleteGDmCustomersRel(req);
         if (isDeleted) {
-            DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            if(dmDocument != null && dmDocument.getDmStatus().equals("WR")) {
-                dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(req.getDmsn(), "", req.getBusinessUnit(), "",  req.getCustomer());
-                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
-            }
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -182,13 +177,12 @@ public class GDmCustomerRelService {
                 for(DmNotifications dmNotification: dmNotificationsList){
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmNotification.getApprovalGroup(), "", false);
-                    notifiedLogins.add(dmNotification.getApprovalGroup());
+                            dmNotification.getApprovalGroup(), "", false, notifiedLogins);
                 }
             }
 
         }
-        return dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn());
+        return dmDocumentDAO.getDmNotificationsList(null, req.getBusinessUnit(), req.getDmsn());
     }
 
 }

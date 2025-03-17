@@ -114,7 +114,7 @@ export class FactoryFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params: FindFormFactoryCodeRequestDTO = {
-            "factoryCode":  this.findFormData.factoryCode,
+            "factoryCode":  this.findFormData.factoryCode ? this.findFormData.factoryCode.toUpperCase() : "",
             "description":  this.findFormData.description,
             "moduleType":   this.moduleType,
             "businessUnit": this.userData.businessUnit,

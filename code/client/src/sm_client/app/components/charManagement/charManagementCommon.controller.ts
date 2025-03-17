@@ -34,7 +34,6 @@ export class CharManagementCommonController extends BaseComponentController {
     fromModule: string;
     stateParams: StateParams;
     activeBubbleColor: string;
-    findFormParams: {};
 
     constructor(name: string,charManagementService: CharManagementService, uiRouter : UIRouter, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, uiRouter, null, tipSharedService);
@@ -826,20 +825,17 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openOperationFindForm() {
-        this.findFormParams = {};
         this.domain.operationFindForm.loadComponent()
         .then(component => {
             component.showFindForm();
         });
     }
 
-    selectOperationFind(selectedRow: OperationFindFormEvent) {
-        if (selectedRow && selectedRow[0]) {
-            if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
-                this.domain.formViewScope.partNumberFindFormGridClickOK(selectedRow);
-            } else {
-                this.domain.queryData.operationCode = selectedRow[0].operationCode;
-            }
+    operationFindGridClickOK(selectedRow: OperationFindFormEvent) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
+            this.domain.formViewScope.operationFindGridClickOK(selectedRow);
+        } else {
+            this.domain.queryData.operationCode = selectedRow[0].operationCode;
         }
     }
 

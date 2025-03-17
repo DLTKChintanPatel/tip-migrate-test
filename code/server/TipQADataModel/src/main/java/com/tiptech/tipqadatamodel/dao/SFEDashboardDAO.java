@@ -34,62 +34,103 @@ public class SFEDashboardDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(SFEDashboardDAO.class);
     final static String KEY_SEPARATOR = "#";
     public void getSFEDashboardOperatorListForSfeClock(String loginId, String businessUnit, Set<String> alreadyIncludedLoginId, List<SFEDashboardOperatorDataDTO> operatorList) {
+        String durationCalc = isMSSQLDatabase()
+                ? "CAST(SUM(DATEDIFF(MINUTE, CLOCKIN, ISNULL(CLOCKOUT, GETUTCDATE()))) AS DECIMAL(10, 2))"
+                : "CAST(SUM(((COALESCE(CLOCKOUT, CAST(SYS_EXTRACT_UTC(SYSTIMESTAMP) AS DATE)) - CLOCKIN) * 1440)) AS DECIMAL(10, 2))";
+        String maxClockOut = isMSSQLDatabase()
+                ? "ISNULL(CLOCKOUT, '2999-12-31')"
+                : "NVL(CLOCKOUT, TO_DATE('2999-12-31', 'YYYY-MM-DD'))";
+        String operatorName = isMSSQLDatabase()
+                ? "AI.FIRSTNAME + ' ' + AI.LASTNAME"
+                : "AI.FIRSTNAME || ' ' || AI.LASTNAME";
+        String standard = isMSSQLDatabase() ? "ISNULL(W.OPERATION_HOURS, 0) * 60" : "COALESCE(W.OPERATION_HOURS, 0) * 60";
+        String operationHours = isMSSQLDatabase() ? "ISNULL(W.OPERATION_HOURS, 0)" : "COALESCE(W.OPERATION_HOURS, 0)";
+        String maxClockOutCondition = isMSSQLDatabase() ? "'2999-12-31'" : "TO_DATE('2999-12-31', 'YYYY-MM-DD')";
+        String rowPartition = isMSSQLDatabase() ? ", AI.FIRSTNAME + ' ' + AI.LASTNAME" : "";
+
+        String sql = """
+            WITH ClockData AS (
+                SELECT 
+                    LOGINID,
+                    WORK_ORDER,
+                    OPERATION_CODE,
+                    STEP_ORDER,
+                    STEP_ORDER_SUB,
+                    CLOCK_IN_OUT_TIME AS CLOCKIN,
+                    TRANSACT_TYPE,
+                    LEAD(CLOCK_IN_OUT_TIME) OVER (
+                        PARTITION BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB
+                        ORDER BY CLOCK_IN_OUT_TIME
+                    ) AS CLOCKOUT
+                FROM SFE_CLOCK %s
+                WHERE BUSINESS_UNIT = :businessUnit
+            ),
+            AggregatedData AS (
+                SELECT 
+                    LOGINID,
+                    WORK_ORDER,
+                    OPERATION_CODE,
+                    STEP_ORDER,
+                    STEP_ORDER_SUB,
+                    %s AS DURATION,
+                    MAX(CLOCKIN) AS MAX_CLOCKIN,
+                    MAX(%s) AS MAX_CLOCKOUT
+                FROM ClockData
+                WHERE TRANSACT_TYPE = 'I'
+                GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB
+            ),
+            FinalData AS (
+                SELECT 
+                    Z.LOGINID,
+                    %s AS OPERATOR_NAME,
+                    Z.OPERATION_CODE,
+                    Z.WORK_ORDER,
+                    GWO.PART_NUMBER,
+                    Z.MAX_CLOCKIN AS MAX_CLOCK_IN,
+                    Z.STEP_ORDER,
+                    Z.STEP_ORDER_SUB,
+                    Z.DURATION,
+                    %s AS STANDARD,
+                    CASE WHEN %s = 0 THEN 0 ELSE 
+                        CAST(Z.DURATION / (%s * 60) * 100 AS DECIMAL(10, 2)) END AS PERCENTDATA,
+                    CASE WHEN Z.MAX_CLOCKOUT = %s THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT,
+                    %s AS operationHours,
+                    ROW_NUMBER() OVER (PARTITION BY Z.LOGINID %s ORDER BY Z.MAX_CLOCKIN DESC) AS RN
+                FROM G_WORK_ORDER_OPERATION_STEPS W %s
+                INNER JOIN AggregatedData Z
+                    ON W.WORK_ORDER = Z.WORK_ORDER
+                    AND W.OPERATION_CODE = Z.OPERATION_CODE
+                    AND W.STEP_ORDER = Z.STEP_ORDER
+                    AND W.STEP_ORDER_SUB = Z.STEP_ORDER_SUB
+                INNER JOIN AC_IDS AI ON AI.LOGINID = Z.LOGINID
+                INNER JOIN G_WORK_ORDERS GWO 
+                    ON GWO.WORK_ORDER = Z.WORK_ORDER
+                    AND W.ROUTE_REV >= GWO.ROUTE_REV
+                    AND GWO.BUSINESS_UNIT = W.BUSINESS_UNIT
+                INNER JOIN AC_IDS_BUM AIB ON AIB.LOGINID = Z.LOGINID
+                WHERE AIB.SUPERVISOR = :loginId
+            )
+            SELECT * 
+            FROM FinalData
+            WHERE RN = 1
+            ORDER BY LOGINID, OPERATOR_NAME, MAX_CLOCK_IN
+        """;
+        sql = sql.formatted(
+                getNolockString(),      // For SFE_CLOCK
+                durationCalc,
+                maxClockOut,
+                operatorName,
+                standard,
+                operationHours,
+                operationHours,
+                maxClockOutCondition,
+                operationHours,
+                rowPartition,
+                getNolockString()       // For G_WORK_ORDER_OPERATION_STEPS
+        );
+
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(2048);
-
-        sql.append("SELECT * FROM ( \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("SELECT Z.LOGINID, AI.FIRSTNAME + ' ' + AI.LASTNAME as OPERATOR_NAME, \n");
-        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-          sql.append("SELECT Z.LOGINID, AI.FIRSTNAME || ' ' || AI.LASTNAME as OPERATOR_NAME, \n");
-        }
-        sql.append("Z.OPERATION_CODE,Z.WORK_ORDER,GWO.PART_NUMBER, \n");
-        sql.append("Z.MAX_CLOCKIN AS MAX_CLOCK_IN,  \n");
-        sql.append("Z.STEP_ORDER,Z.STEP_ORDER_SUB,Z.DURATION , \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("ISNULL(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
-            sql.append("case when ISNULL(W.OPERATION_HOURS,0) = 0 then 0 else \n");
-            sql.append("CAST(Z.DURATION/(ISNULL(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
-            sql.append("CASE WHEN Z.MAX_CLOCKOUT='2999-12-31' THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
-            sql.append("ISNULL(W.OPERATION_HOURS,0) AS operationHours, \n");
-            sql.append("ROW_NUMBER() OVER(PARTITION BY Z.LOGINID, AI.FIRSTNAME + ' ' + AI.LASTNAME ORDER BY Z.MAX_CLOCKIN DESC) AS RN \n");
-        }
-        else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("COALESCE(W.OPERATION_HOURS,0) * 60 AS STANDARD, \n");
-            sql.append("case when COALESCE(W.OPERATION_HOURS,0) = 0 then 0 else \n");
-            sql.append("CAST(Z.DURATION/(COALESCE(W.OPERATION_HOURS,0) * 60)*100 AS DECIMAL(10,2)) end AS PERCENTDATA, \n");
-            sql.append("CASE WHEN Z.MAX_CLOCKOUT=TO_DATE('2999-12-31', 'YYYY-MM-DD') THEN NULL ELSE Z.MAX_CLOCKOUT END AS MAX_CLOCKOUT, \n");
-            sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
-            sql.append("ROW_NUMBER() OVER(PARTITION BY Z.LOGINID ORDER BY Z.MAX_CLOCKIN DESC) AS RN \n");
-        }
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W \n");
-        sql.append("INNER JOIN ( \n");
-        sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, \n");
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("CAST(SUM(DATEDIFF(MINUTE, X.CLOCKIN,ISNULL(X.CLOCKOUT, GETUTCDATE())))AS DECIMAL(10,2)) AS DURATION,\n");
-            sql.append("MAX(CLOCKIN) AS MAX_CLOCKIN, MAX(ISNULL(CLOCKOUT, '2999-12-31')) AS MAX_CLOCKOUT \n");
-        }  else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("CAST(SUM((((COALESCE(X.CLOCKOUT, CAST(sys_extract_utc(SYSTIMESTAMP) AS DATE)))- X.CLOCKIN) *1440))AS DECIMAL(10,2)) AS DURATION,\n");
-            sql.append("MAX(CLOCKIN) AS MAX_CLOCKIN, MAX(NVL(CLOCKOUT, TO_DATE('2999-12-31', 'YYYY-MM-DD'))) AS MAX_CLOCKOUT \n");
-        }
-        sql.append("FROM ( \n");
-        sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, CLOCK_IN_OUT_TIME AS CLOCKIN, TRANSACT_TYPE, \n");
-        sql.append("LEAD(CLOCK_IN_OUT_TIME) OVER(PARTITION BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB ORDER BY CLOCK_IN_OUT_TIME)  AS CLOCKOUT \n");
-        sql.append("FROM SFE_CLOCK \n");
-        sql.append("WHERE BUSINESS_UNIT=:businessUnit \n");
-        sql.append(") X \n");
-        sql.append("WHERE TRANSACT_TYPE='I' \n");
-        sql.append("GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB) Z \n");
-        sql.append("ON W.WORK_ORDER = Z.WORK_ORDER and W.OPERATION_CODE = Z.OPERATION_CODE and W.STEP_ORDER=Z.STEP_ORDER AND W.STEP_ORDER_SUB = Z.STEP_ORDER_SUB \n");
-        sql.append("INNER join AC_IDS AI on AI.LOGINID = Z.LOGINID \n");
-        sql.append("INNER JOIN G_WORK_ORDERS GWO ON GWO.WORK_ORDER = Z.WORK_ORDER AND W.ROUTE_REV >= GWO.ROUTE_REV  " +
-                "AND GWO.BUSINESS_UNIT = W.BUSINESS_UNIT\n");
-        sql.append("INNER join AC_IDS_BUM AIB on AIB.LOGINID = Z.LOGINID \n");
-        sql.append("WHERE AIB.SUPERVISOR=:loginId ) P \n");
-        sql.append("WHERE RN=1 \n");
-        sql.append("ORDER BY LOGINID, OPERATOR_NAME, MAX_CLOCK_IN \n");
-
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResult = query.list();
@@ -112,30 +153,45 @@ public class SFEDashboardDAO extends BaseDAO {
 
     //Get all operators that do not have records in SFE_CLOCK but have records in G_OPERATION_WORK_STEPS table.
     public void getSFEDashboardOperatorListForNonSfeClock (String loginId, String businessUnit, Set<String> alreadyIncludedLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
+        String sql = """
+            WITH maxStepSnSubQuery AS (
+                SELECT 
+                    OPERATOR, 
+                    MAX(STEP_SN) AS STEP_SN
+                FROM G_WORK_ORDER_OPERATION_STEPS %s
+                WHERE BUSINESS_UNIT = :businessUnit
+                GROUP BY OPERATOR
+            )
+            SELECT 
+                ai.LOGINID, 
+                CONCAT(CONCAT(ai.FIRSTNAME, ' '), ai.LASTNAME) AS OPERATOR_NAME,
+                gwoos.OPERATION_CODE, 
+                gwoos.WORK_ORDER,  
+                gwo.PART_NUMBER, 
+                gwoos.STEP_ORDER, 
+                gwoos.STEP_ORDER_SUB, 
+                gwoos.OPERATOR,
+                gwoos.OPERATION_HOURS
+            FROM G_WORK_ORDER_OPERATION_STEPS gwoos %s
+            INNER JOIN maxStepSnSubQuery 
+                ON gwoos.STEP_SN = maxStepSnSubQuery.STEP_SN 
+               AND gwoos.OPERATOR = maxStepSnSubQuery.OPERATOR
+            LEFT JOIN AC_IDS ai %s ON ai.LOGINID = gwoos.OPERATOR
+            LEFT JOIN AC_IDS_BUM aib %s ON aib.LOGINID = gwoos.OPERATOR
+            LEFT JOIN G_WORK_ORDERS gwo %s ON gwo.WORK_ORDER = gwoos.WORK_ORDER
+               AND gwoos.ROUTE_REV <= gwo.ROUTE_REV
+               AND gwoos.BUSINESS_UNIT = gwo.BUSINESS_UNIT
+            WHERE aib.SUPERVISOR = :loginId
+        """;
+        sql = sql.formatted(
+                getNolockString(),      // For G_WORK_ORDER_OPERATION_STEPS
+                getNolockString(),      // For G_WORK_ORDER_OPERATION_STEPS
+                getNolockString(),      // For AC_IDS
+                getNolockString(),      // For AC_IDS_BUM
+                getNolockString()       // For G_WORK_ORDERS
+        );
 
         Session session = sessionFactory.getCurrentSession();
-
-        StringBuilder sql = new StringBuilder(2048);
-        String concatOperator = "+";
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            concatOperator = "||";
-        }
-        sql.append("SELECT ai.loginId, ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME ,gwoos.OPERATION_CODE , gwoos.WORK_ORDER ,  gwo.PART_NUMBER, gwoos.STEP_ORDER, gwoos.STEP_ORDER_SUB, gwoos.OPERATOR, \n" +
-                "gwoos.OPERATION_HOURS \n" +
-                "FROM G_WORK_ORDER_OPERATION_STEPS gwoos  \n" +
-                "INNER JOIN (\n" +
-                "    SELECT OPERATOR , MAX(STEP_SN) STEP_SN \n" +
-                "    FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n" +
-                "    WHERE BUSINESS_UNIT =:businessUnit\n" +
-                "    GROUP BY OPERATOR \n" +
-                ") b ON gwoos.STEP_SN  = b.STEP_SN AND gwoos.OPERATOR  = b.OPERATOR\n" +
-                "\n" +
-                "LEFT join AC_IDS ai on ai.LOGINID = gwoos.OPERATOR \n" +
-                "LEFT JOIN AC_IDS_BUM aib on aib.LOGINID = gwoos.OPERATOR\n" +
-                "LEFT  JOIN G_WORK_ORDERS gwo on gwo.WORK_ORDER = gwoos.WORK_ORDER  AND gwoos.ROUTE_REV <= gwo.ROUTE_REV" +
-                " AND gwoos.BUSINESS_UNIT = gwo.BUSINESS_UNIT  \n" +
-                "WHERE aib.SUPERVISOR =:loginId ");
-
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         query.setParameter("businessUnit", businessUnit);
@@ -163,17 +219,15 @@ public class SFEDashboardDAO extends BaseDAO {
 
     //Get all operators that do not have records in the SFE_CLOCK and G_OPERATION_WORK_STEPS table.
     public void getSFEDashboardOperatorListForOnlyOperator (String loginId, Set<String> alreadyIncludedLoginId,  List<SFEDashboardOperatorDataDTO> operatorList) {
+        String sql = """
+            SELECT ai.LOGINID, 
+                   CONCAT(CONCAT(ai.FIRSTNAME, ' '), ai.LASTNAME) AS OPERATOR_NAME
+            FROM AC_IDS ai %s
+            LEFT JOIN AC_IDS_BUM aib ON ai.LOGINID = aib.LOGINID
+            WHERE aib.SUPERVISOR = :loginId
+        """.formatted(getNolockString());
+
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder();
-
-        String concatOperator = "+";
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            concatOperator = "||";
-        }
-        sql.append("select ai.LOGINID , ai.FIRSTNAME " + concatOperator + " ' ' " + concatOperator + " ai.LASTNAME as OPERATOR_NAME from AC_IDS ai \n" +
-                "LEFT JOIN AC_IDS_BUM aib on ai.LOGINID = aib.LOGINID \n" +
-                "WHERE aib.SUPERVISOR =:loginId");
-
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
@@ -241,7 +295,7 @@ public class SFEDashboardDAO extends BaseDAO {
             sql.append("COALESCE(W.OPERATION_HOURS,0) AS operationHours, \n");
         }
         sql.append("W.BUSINESS_UNIT \n");
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS W "+getNolockString()+"\n");
         sql.append("INNER JOIN ( \n");
         sql.append("SELECT LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB,\n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -290,7 +344,7 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("NONCONFORM.NC_WHO_RESP AS RESPONSIBLE,NONCONFORM.NC_DATE_CREAT AS DATE_CREATED,NONCONFORM.WORK_ORDER, NONCONFORM.BUSINESS_UNIT, \n");
         sql.append("NONCONFORM.NC_STATUS, NTP.TASK_CODE, NTP.ASSIGN_TO \n");
         sql.append("FROM NONCONFORM \n");
-        sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
+        sql.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS "+getNolockString()+" ON WOS.WORK_ORDER = NONCONFORM.WORK_ORDER \n");
         sql.append("LEFT JOIN NC_TASK_PLAN NTP ON NTP.NCSN = NONCONFORM.NCSN AND NTP.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND  \n");
         sql.append("NONCONFORM.NC_STATUS = 'WCL' AND NTP.TASK_COMPLETE = 'F'  \n");
         sql.append(" WHERE WOS.BUSINESS_UNIT=:businessUnit AND ( NONCONFORM.NC_INSPECTOR =:loginId OR NONCONFORM.NC_WHO_RESP =:loginId OR NTP.ASSIGN_TO = :loginId ) \n");
@@ -342,11 +396,15 @@ public class SFEDashboardDAO extends BaseDAO {
         sql.append("SELECT DISTINCT WOS.G_WORK_ORDER_OPER_STEPS_PK, WOS.OPERATOR,WOS.OPERATION_CODE, WO.PART_NUMBER,WO.WORK_ORDER,GOS.SKILL_LEVEL,WOS.WORK_CENTER, \n");
         sql.append("WO.SCH_COMPLETE_DATE,SP.PRIORITY,WO.ORDER_QTY,WOS.STEP_ORDER_DESC,WOS.STEP_ORDER,WOS.STEP_ORDER_SUB,SWOP.PRIORITY_SEQUENCE,WOS.LAUNCH_EXTERNAL_TYPE, \n");
         sql.append("WOS.BUSINESS_UNIT \n");
-        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS \n");
-        sql.append("LEFT JOIN G_WORK_ORDERS WO ON  WOS.WORK_ORDER =WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN SFE_PRIORITY SP ON WO.WORK_ORDER = SP.WORK_ORDER AND WOS.BUSINESS_UNIT = SP.BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN SFE_WORK_ORDER_PRIORITY SWOP ON SP.PRIORITY = SWOP.PRIORITY \n");
-        sql.append("LEFT JOIN G_OPERATION_TO_SKILL GOS ON WOS.OPERATION_CODE =GOS.OPERATION_CODE AND WOS.BUSINESS_UNIT = GOS.BUSINESS_UNIT \n");
+        sql.append("FROM G_WORK_ORDER_OPERATION_STEPS WOS").append(getNolockString()).append("\n");
+        sql.append("LEFT JOIN G_WORK_ORDERS WO").append(getNolockString()).append("\n")
+                .append("ON WOS.WORK_ORDER = WO.WORK_ORDER AND WOS.BUSINESS_UNIT = WO.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN SFE_PRIORITY SP").append(getNolockString()).append("\n")
+                .append("ON WO.WORK_ORDER = SP.WORK_ORDER AND WOS.BUSINESS_UNIT = SP.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN SFE_WORK_ORDER_PRIORITY SWOP").append(getNolockString()).append("\n")
+                .append("ON SP.PRIORITY = SWOP.PRIORITY \n");
+        sql.append("LEFT JOIN G_OPERATION_TO_SKILL GOS").append(getNolockString()).append("\n")
+                .append("ON WOS.OPERATION_CODE =GOS.OPERATION_CODE AND WOS.BUSINESS_UNIT = GOS.BUSINESS_UNIT \n");
         sql.append(" AND  WOS.PLAN_NUMBER = GOS.PLAN_NUMBER AND WOS.PLAN_REVISION = GOS.PLAN_REVISION ");
         sql.append(" WHERE  WOS.BUSINESS_UNIT=:businessUnit AND WOS.OPERATION_STATUS='W'\n");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {

@@ -4,7 +4,7 @@
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  attr.title="{{vari[0].SPECIFIC_CRIT_CODE}}">{{vari[0].COMMON_CRITERIA_CODE }}</label>
             <input maxlength="20" type="text" id="critCode" [disabled]="!ipCommonCriteriaDomain.recordCreationInProcess" [(ngModel)]="critRecord.critCode" class="form-control"
-            (ngModelChange)="dataChanged()" capitalize="true" [ngClass]="{'required-field': drawRedBorder}" name="critCode" autocomplete="off"
+            (ngModelChange)="dataChanged()" (blur)="onCritCodeEdit()" capitalize="true" [ngClass]="{'required-field': drawRedBorder}" name="critCode" autocomplete="off"
             (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:0')" />
         </div>
         <div class="col-md-3">
@@ -287,7 +287,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <button id='ipCommonCriteriaDetailButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
+                        <button id='ipCommonCriteriaDetailButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction() || !critRecord.ipCommCritPk" (click)="loadCustomElements()">
                             {{vari[0].CUSTOM}}
                         </button>
                     </div>
@@ -420,7 +420,7 @@
                             <div class="row">
                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                 
-                                    <tip-grid
+                                    <tip-grid #requiredToolsDataGrid
                                     [gridContainer]="requiredToolsGridContainer"
                                     [gridConfig]="requiredToolsGridConfig"
                                     [results]="ipCommonCriteriaDomain.requiredToolsList"
@@ -888,7 +888,7 @@
             <div class="modal-body">
                 <div class="row">
                         <div class='col-xs-12'>
-                            <tip-grid
+                            <tip-grid #customDataCalcDataGrid
                             [gridContainer]="customDataCalcGridContainer"
                             [gridConfig]="customDataCalcGridConfig"
                             [results]="customDataCalcGridData"

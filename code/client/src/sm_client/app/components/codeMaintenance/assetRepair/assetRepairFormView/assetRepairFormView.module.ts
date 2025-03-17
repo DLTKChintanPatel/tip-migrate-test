@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { UIRouterModule } from "@uirouter/angular";
@@ -15,12 +16,14 @@ import { CategoryCodeFindFormModule } from '../../../common/findFormAngular/cate
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     LoginIdFindFormModule,
     WorkOrderFindFormModule,
     AssetNumberFindFormModule,
@@ -32,6 +35,7 @@ import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/link
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     LinkedNcCreationPromptModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         assetRepairFormViewState

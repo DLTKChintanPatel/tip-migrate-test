@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 
@@ -6,7 +7,7 @@ import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
-import { DxHtmlEditorModule, DxCheckBoxModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxCheckBoxModule, DxTextBoxModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -41,11 +42,13 @@ import { TipZoomZoomImageModule } from "../common/tipZoomZoomImage/tipZoomZoomIm
 import { TipSfeMultiOpClockModule } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.module";
 import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm/projectFindForm.module";
+import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         BrowserModule,
         TipDownloadFileModule,
         TipSfeClockModule,
@@ -83,6 +86,8 @@ import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm
         TipSfeMultiOpClockModule,
         WorkCenterFindFormModule,
         ProjectFindFormModule,
+        TipAttributeDirectivesModule,
+        DxTextBoxModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

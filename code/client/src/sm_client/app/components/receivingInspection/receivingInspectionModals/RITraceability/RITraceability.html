@@ -51,17 +51,12 @@
                                     <label>{{vari[0].SHELF_LIFE_EXPIRATION}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input id="tShelfExpireDate" type="date" [disabled]="domain.riSetup.editExpirDate != 'T' || isViewOnly" class="form-control input-sm uppercase"
-                                        [(ngModel)]="shelfLifeExpire" />
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <label>{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input id="tInventoryItemNumber" type="text" [disabled]="hostInventoryItemNumber || isViewOnly || disableInventoryItemNumberField" class="form-control input-sm uppercase" autocomplete="off"
-                                        [(ngModel)]="inventoryItemNumber" />
+                                    <tip-date-field
+                                        inputId="tShelfExpireDate"
+                                        className="form-control input-sm"
+                                        [(value)]="shelfLifeExpire"
+                                        [readOnly]="domain.riSetup.editExpirDate != 'T' || isViewOnly">
+                                    </tip-date-field>
                                 </div>
                             </div>
                             <div class="row" *ngIf="!isSerialized()">

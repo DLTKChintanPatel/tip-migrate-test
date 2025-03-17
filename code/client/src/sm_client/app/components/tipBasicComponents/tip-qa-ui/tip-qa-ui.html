@@ -55,13 +55,18 @@
 				(click)="element.machineEvent && element.machineEvent($event, element)"> {{ lang["MACHINE"] }}</button>
 			<button id='tip-qa-uiButton2' style="float: right; margin: 3px;" class="btn btn-md btn-sm btn-primary" [hidden] = "!element.isMachineCapable || !element.isInPollingMode" 
 				(click)="element.acceptPolingValueEvent && element.acceptPolingValueEvent($event, element)"> {{ lang["ACCEPT"] }}</button>
+			<!--
+				! The capitalize directive is not working as expected in this element.
+				! Should the "readonly" property be used with this directive?
+				! Whatever the "readonly" value is, it is being treated as string, which evaluates to true.
+			-->
 			<input id="{{element.id}}" type="text" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
 				[(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
 				[ngClass]="{'required-field': element.drawRedBorder  || element.isRequired}" capitalize="{{element.isReadOnly}}" 
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
-				autocomplete="off" name="{{element.id}}"/>
+				autocomplete="off" name="{{element.id}}" [attr.title]="lang[element.title]"/>
 			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" 
 				style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i>
 			</span>
@@ -193,6 +198,11 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<!--
+				! The capitalize directive is not working as expected in this element.
+				! Should the "readonly" property be used with this directive?
+				! Whatever the "readonly" value is, it is being treated as string, which evaluates to true.
+			-->
 			<input id="{{element.id}}" type="text" maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" 
 				class="form-control {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" capitalize="{{element.isReadOnly}}" 
@@ -292,12 +302,17 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 			<div style="float: right;" *ngIf="element.typeCodeSetup"></div>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<input id="{{element.id}}" type="text" readonly maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant, 'input-white-bk': !element.isLookupReadOnly}" (change)="element.ngChangeEvent()" (blur)="element.ngBlurEvent()" autocomplete="off" name="{{element.id}}" ng-focus="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
+			<input id="{{element.id}}" type="text" readonly maxlength="{{element.maxlength}}" autocomplete="off" name="{{element.id}}"
+				class="form-control {{element.cssClass}}" 
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant, 'input-white-bk': !(element.isLookupReadOnly || element.isReadOnly)}"
+				[(ngModel)]="element.dataSource[element.bindValue]"
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent()"
+				(blur)="element.ngBlurEvent && element.ngBlurEvent()"
+				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
 			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
 				<i class="glyphicon glyphicon-info-sign"></i>
 			</span>
-			<span (click)="!element.isLookupReadOnly && element.ngClickEvent()" *ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+			<span (click)="!(element.isLookupReadOnly || element.isReadOnly) && element.ngClickEvent($event, element)" *ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
 				<i class="fa fa-ellipsis-v"></i>
 			</span>
 		</div>
@@ -773,6 +788,28 @@
 	</div>
 </div>
 
+<div *ngIf="element.elementType == 'checkboxgroup' && !element.embeddedHtml" [hidden]="!element.isVisible">
+	<div class="row form-inline">
+		<div class="col-sm-12"  [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<div style="border: 1px solid rgb(229,229,229);border-radius: 4px;padding: 1px;text-align: left;">
+				<span *ngFor="let option of element.checkBoxGroupOptions">
+					<div>
+						<input id="{{element.id}}" type="checkbox" [(ngModel)]="element.dataSource[option.bindValue]" [readonly]="option.isReadOnly" 
+							[disabled]="option.isReadOnly || option.isDisabled" 
+							(ngModelChange)="option.ngChangeEvent && option.ngChangeEvent($event, option); option.ngClickEvent && option.ngClickEvent($event, option);" 
+							tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(option.displayLabelID, option.helpdoc_key, option.helpdoc_key)"/>
+						<tip-qa-ui-label [element]="option" [lang]="lang" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
+							[ngClass]="{'tipui-checkbox-label-required':option.isRequired}" siblingSelectorToNegate="#{{option.id}}" 
+							extraSpace="{{option.isRequired ? 12: 0}}">
+						</tip-qa-ui-label>
+					</div>
+				</span>
+			</div>	 
+		</div>
+	</div>
+</div>
+						
 <!-- input: Tri State Check Box
 	Extra button/icons:
 		ValidationSetup - UI Config
@@ -925,7 +962,8 @@
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
 				(onContentReady)="htmlEditorOnContentReady($event)"
-				name="{{element.bindValue}}" [readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]" 
+				name="{{element.bindValue}}" [readOnly]="element.isReadOnly" [(value)]="element.dataSource[element.bindValue]"
+				[stylingMode]="(element.isReadOnly && element.stylingMode) ? element.stylingMode : 'outlined'"
 			></dx-html-editor>
 		</div>
 	</div>
@@ -1025,13 +1063,6 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<!-- <input id="{{element.id}}" type="date"  max="{{element.max || '2999-12-31'}}" min="{{element.min ||'1753-01-01'}}" 
-				[(ngModel)]="element.dataSource[element.bindValue]" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
-				class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
-				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
-				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/> -->
 			<tip-date-field 
 				inputId="{{element.id}}"
 				type="date"
@@ -1084,11 +1115,6 @@
 				</span>			
 			</div>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<!-- <input id="{{element.id}}" type="datetime-local"  max="2999-12-31T23:59:59" min="1753-01-01T00:00:00" 
-				[(ngModel)]="element.dataSource[element.bindValue]" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 			<tip-date-field 
 				inputId="{{element.id}}"
 				type="datetime"
@@ -1133,12 +1159,6 @@
 	</div>
 	<div class="row">
 		<div class="col-sm-9">
-			<!-- <input id="{{element.id}}" type="datetime-local" placeholder="dd/mm/yy hh:mm AM/PM" 
-				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
-				[(ngModel)]="element.dataSource[element.bindValue]" [attr.title]="dateToFrmtDateDetailedCorrectHours(element.dataSource[element.bindValue])"
-				 class="form-control col-md-6 {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-				 (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" 
-				 [readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 			<tip-date-field 
 				inputId="{{element.id}}"
 				type="datetime"
@@ -1183,9 +1203,6 @@
 		<div class="col-sm-6">
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-6" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
-			<!-- <input id="{{element.id}}" type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 			<tip-date-field 
 				inputId="{{element.id}}-from"
 				type="date"
@@ -1202,9 +1219,6 @@
 		<div class="col-sm-6">
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-6" class="tipui-label" alternateLabelId="element.displayLabelID_2"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
-			<!-- <input id="{{element.id}}" type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue2]" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 			<tip-date-field 
 				inputId="{{element.id}}-to"
 				type="date"
@@ -1232,10 +1246,6 @@
 	<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 	<div class="row no-gutters">
 		<div class="col-xs-6 col-sm-6 col-lg-6 col-md-6">
-			<!-- <input id="{{element.id}}" type="date" max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
-				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
-				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/> -->
-				
 			<tip-date-field 
 				inputId="{{element.id}}"
 				type="date"
@@ -1288,13 +1298,6 @@
 	<div class="row has-feedback">
 		<div class="row" style="margin-bottom: 5px;">
 			<div class="col-sm-6">
-				<!-- <input id="{{element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" 
-					(click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
-					[(ngModel)]="element.dataSource[element.bindValue2]" [attr.title]="element.dataSource[element.bindValue2]" 
-					class="form-control col-md-6 {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-					(blur)="element.startDateFieldChangeEvent && element.startDateFieldChangeEvent($event, element, true)" [readonly]="element.isReadOnly" 
-					(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 				<tip-date-field 
 					inputId="{{element.id}}+'input1'"
 					type="datetime"
@@ -1335,13 +1338,6 @@
 		</div>
 		<div class="row" style="margin-bottom: 5px;">
 			<div class="col-sm-6">
-				<!-- <input id="{{element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" 
-					(click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
-					[(ngModel)]="element.dataSource[element.bindValue3]" [attr.title]="element.dataSource[element.bindValue3]" 
-					class="form-control col-md-6 {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-					(blur)="element.stopDateFieldChangeEvent && element.stopDateFieldChangeEvent($event, element, true)" [readonly]="element.isReadOnly" 
-					(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 				<tip-date-field 
 					inputId="{{element.id}}+'input2'"
 					type="datetime"
@@ -1883,7 +1879,7 @@
 		<input id='tip-qa-ui20' type="checkbox" [disabled]="element.isRequiredCheckboxDisabled" [(ngModel)]="element.isRequired" />
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
-	<span id="{{element.elementId}}" contenteditable="false" [(ngModel)]="input" [ngClass]="{'elem-span': element.updateElement }">
+	<span id="{{element.elementId}}" contenteditable="false" [ngClass]="{'elem-span': element.updateElement }">
 		<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
 			(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
 			{{lang[element.displayLabelID] || element.label}}
@@ -2007,12 +2003,6 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<!-- <input id="{{element.id}}" type="date"  max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" 
-			(click)="element.ngClickEvent && element.ngClickEvent($event, element)" class="customElementInputBox" 
-			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [readonly]="element.isReadOnly" 
-			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
-			(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)"/> -->
 		<tip-date-field 
 			inputId="{{element.id}}"
 			type="date"
@@ -2053,13 +2043,6 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<!-- <input id="{{element.id}}" type="datetime-local"  max="2999-12-31" [(ngModel)]="element.dataSource[element.bindValue]" 
-			(click)="element.ngClickEvent && element.ngClickEvent($event, element)" class="customElementInputBox" 
-			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [readonly]="element.isReadOnly" 
-			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" 
-			(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/> -->
-			
 		<tip-date-field 
 			inputId="{{element.id}}"
 			type="datetime"
@@ -2165,13 +2148,6 @@
 				{{lang[element.displayLabelID] || element.label}}
 			</label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
-			<!-- <input id="{{element.id}}" type="datetime-local" placeholder="dd/mm/yy hh:mm AM/PM" 
-				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
-				[(ngModel)]="element.dataSource[element.bindValue]" [attr.title]="element.dataSource[element.bindValue]" 
-				class="customElementInputBox {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" [readonly]="element.isReadOnly" 
-				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 			<tip-date-field 
 				inputId="{{element.id}}"
 				type="datetime"
@@ -2314,14 +2290,6 @@
 	<span class="row has-feedback">
 		<span style="margin-bottom: 5px; display: block;">
 			<span>
-				<!-- <input id="{{element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" 
-					(click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
-					[(ngModel)]="element.dataSource[element.bindValue2]" [attr.title]="element.dataSource[element.bindValue2]" style="width: 200px;" 
-					class="customElementInputBox {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-					(blur)="element.startDateFieldChangeEvent && element.startDateFieldChangeEvent($event, element, true)" 
-					[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
-					
 				<tip-date-field 
 					inputId="{{element.id}}+'input1'"
 					type="datetime"
@@ -2363,13 +2331,6 @@
 		</span>
 		<span style="margin-bottom: 5px; display: block;">
 			<span>
-				<!-- <input id="{{element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" 
-					(click)="element.ngClickEvent && element.ngClickEvent($event, element)" maxlength="{{element.maxlength}}" 
-					[(ngModel)]="element.dataSource[element.bindValue3]" [attr.title]="element.dataSource[element.bindValue3]" style="width: 200px;" 
-					class="customElementInputBox {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-					(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-					(blur)="element.stopDateFieldChangeEvent && element.stopDateFieldChangeEvent($event, element, true)" 
-					[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/> -->
 				<tip-date-field 
 					inputId="{{element.id}}+'input2'"
 					type="datetime"

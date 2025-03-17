@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [showActiveCheckBox]="false" [showChildQueryCheckBox]="true" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [showActiveCheckBox]="true" [showChildQueryCheckBox]="true" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -115,8 +115,12 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_REVISED }}</label>
-                    <input id='specificCriteriaQuery12' type="date" [(ngModel)]="domain.queryData.dateRevised" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
-                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Revised_By_or_Reviewed_By', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:12')" />
+                    <tip-date-field
+                        inputId="specificCriteriaQuery12"
+                        className="form-control"
+                        [(value)]="domain.queryData.dateRevised"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Revised_By_or_Reviewed_By', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:12')">
+                    </tip-date-field>
                 </div>
                 <div class="equal-margin">
                         <label class="wrap-lablel" style="width:160px;">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
@@ -139,13 +143,21 @@
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_APPROVED }}</label>
-                        <input id='specificCriteriaQuery13' type="date" [(ngModel)]="domain.queryData.dateApproved" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
-                        (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:15')" />
+                        <tip-date-field
+                            inputId="specificCriteriaQuery13"
+                            className="form-control"
+                            [(value)]="domain.queryData.dateApproved"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:15')">
+                        </tip-date-field>
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:160px;">{{vari[0].DATE_COMPLETED }}</label>
-                        <input id='specificCriteriaQuery14' type="date" [(ngModel)]="domain.queryData.dateCompleted" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
-                        (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:16')" />
+                        <tip-date-field
+                            inputId="specificCriteriaQuery14"
+                            className="form-control"
+                            [(value)]="domain.queryData.dateCompleted"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:16')">
+                        </tip-date-field>
                     </div>
                     <div class="equal-margin">
                         <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="approved" name="approved" [(value)]="domain.queryData.approved" text={{vari[0].APPROVED}}

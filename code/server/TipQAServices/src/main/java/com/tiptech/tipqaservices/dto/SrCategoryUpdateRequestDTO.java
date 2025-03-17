@@ -52,6 +52,7 @@ public class SrCategoryUpdateRequestDTO {
     private long valueForNoActiv;
     private String carryoverForNoRecpt;
     private long valueForNoRecpt;
+    private String integrateSmPartStatusDm;
     //Corrective Action
     private BigDecimal caPoints;
     private BigDecimal caLatePoints;
@@ -59,6 +60,7 @@ public class SrCategoryUpdateRequestDTO {
     private String includeLateTasks;
      private String caStatusRate;
      private String ncAllowNegative;
+     private String useCaCcaCode;
 
     //Receiving
     private String winOrScaleDel;
@@ -967,6 +969,22 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setNcAllowNegative(String ncAllowNegative) {
         this.ncAllowNegative = ncAllowNegative;
+    }
+
+    public String getIntegrateSmPartStatusDm() {
+        return integrateSmPartStatusDm;
+    }
+
+    public void setIntegrateSmPartStatusDm(String integrateSmPartStatusDm) {
+        this.integrateSmPartStatusDm = integrateSmPartStatusDm;
+    }
+
+    public String getUseCaCcaCode() {
+        return useCaCcaCode;
+    }
+
+    public void setUseCaCcaCode(String useCaCcaCode) {
+        this.useCaCcaCode = useCaCcaCode;
     }
 
     public boolean validate() throws Exception {

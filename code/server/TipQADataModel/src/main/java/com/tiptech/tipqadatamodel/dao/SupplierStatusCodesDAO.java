@@ -15,13 +15,11 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -120,10 +118,10 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return supplierStatusCodes;
     }
 
-    public SrValidStatus getSupplierStatusCode(String statusCode, String businessUnit){
+    public SrValidStatus getSupplierStatusCode(String supplierStatus, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", statusCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         SrValidStatus supplierStatusCode = querySingle(session, SrValidStatus.class, conditions);
         return supplierStatusCode;
@@ -173,7 +171,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         }
         sql.append(" ORDER BY SC.C_DATETIME DESC");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
@@ -288,6 +286,10 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         } 
         return isSuccess;
     }
+
+    public List<GHostVendorStatus> getVendorApprovalRecords(String businessUnit) {
+        return getVendorApprovalRecords(businessUnit, null);
+    }
     
     public List<GHostVendorStatus> getVendorApprovalRecords(String businessUnit, String hostOrganization) {
         List<String> hostOrganizationList = new ArrayList<>();
@@ -295,16 +297,20 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
         }
         StringBuilder sb = new StringBuilder();
-        sb.append(" SELECT * \n")
+        sb.append(" SELECT s.* \n")
             .append(" FROM G_HOST_VENDOR_STATUS s, G_VENDOR g\n")
             .append(" WHERE S.V_NUMBER = g.V_NUMBER AND s.BUSINESS_UNIT = g.BUSINESS_UNIT\n")
-            .append("  AND g.FROM_HOST = 'T' AND s.BUSINESS_UNIT = :businessUnit AND s.TRANSTAT = 'R' AND s.HOST_ORGANIZATION in :hostOrganization\n")
-//            .append(" GROUP BY s.TRANS_ID, s.V_NUMBER, s.V_STATUS\n" )
-            .append(" ORDER BY s.TRANS_ID");
+            .append("  AND g.FROM_HOST = 'T' AND s.BUSINESS_UNIT = :businessUnit AND s.TRANSTAT = 'R' \n");
+        if(hostOrganization != null) {
+            sb.append(" AND s.HOST_ORGANIZATION in :hostOrganization \n");
+        }
+        sb.append(" ORDER BY s.TRANS_ID");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString(), GHostVendorStatus.class);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameterList("hostOrganization", hostOrganizationList);
+        if(hostOrganization != null) {
+            query.setParameterList("hostOrganization", hostOrganizationList);
+        }
         List<GHostVendorStatus> response = query.list();
         for(GHostVendorStatus status: response) {
             session.detach(status);

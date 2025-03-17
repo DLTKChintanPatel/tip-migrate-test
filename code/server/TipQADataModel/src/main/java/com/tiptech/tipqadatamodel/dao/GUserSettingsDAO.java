@@ -10,15 +10,16 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.engine.jdbc.ClobProxy;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaDelete;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaDelete;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
@@ -87,7 +88,11 @@ public class GUserSettingsDAO extends BaseDAO{
         }
         if (gUserSettings == null) {
             gUserSettings = new GUserSettings();
-            gUserSettings.setLoginid(loginId);
+            if("7".equals(settingType)){
+                gUserSettings.setLoginid(null);
+            }else{
+                gUserSettings.setLoginid(loginId);
+            }
             gUserSettings.setModule(MODULE);
             gUserSettings.setSettingType(settingType);
             gUserSettings.setGenericName(genericName);
@@ -96,7 +101,7 @@ public class GUserSettingsDAO extends BaseDAO{
             // rjw: saving as hibernate, we need to convert to clob
 //                Clob clob = new SerialClob(ldata.toCharArray());
 //                gUserSettings.setLData(clob);
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+            Clob clob = ClobProxy.generateProxy(ldata);
 
             gUserSettings.setLData(clob);
             session.save(gUserSettings);
@@ -188,7 +193,7 @@ public class GUserSettingsDAO extends BaseDAO{
                 gUserSettings.setSpecificName(SplitterSpecificName);
                 gUserSettings.setSData(configName);
                 gUserSettings.setVersion(Version);
-                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+                Clob clob = ClobProxy.generateProxy(ldata);
                 gUserSettings.setLData(clob);
                 session.save(gUserSettings);
                 return true;
@@ -301,11 +306,18 @@ public class GUserSettingsDAO extends BaseDAO{
 
     @Transactional
     public boolean unlockStaleRecords(Date currentDateMinusTwelveHours) {
+        List<String> loginIds = getLoginIdsFromAudit();
+        List<String> loginIdsWithQuote = new ArrayList<>();
+        for (String loginId : loginIds) {
+            loginIdsWithQuote.add(StringHelper.stringToSQLString(loginId));
+        }
         int deleteCount = 0;
         try {
             StringBuilder sb = new StringBuilder(1024);
             sb.append("DELETE FROM G_LOCK_FILE \n");
-            sb.append(" WHERE (LOCK_BY NOT IN (SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT) AND LOCK_BY != 'system')\n");
+            sb.append(" WHERE (\n");
+            sb.append(getNotInClause("LOCK_BY", loginIdsWithQuote));
+            sb.append(" AND  LOCK_BY != 'system') \n");
             sb.append(" OR (LOCK_BY = 'system' AND LOCK_DATE <= :lastDayTime)\n");
 
             Session session = sessionFactory.getCurrentSession();
@@ -321,11 +333,18 @@ public class GUserSettingsDAO extends BaseDAO{
 
     @Transactional
     public List<String> getBusinessUnitListForLockFile(Date currentDateMinusTwelveHours) {
+        List<String> loginIds = getLoginIdsFromAudit();
+        List<String> loginIdsWithQuote = new ArrayList<>();
+        for (String loginId : loginIds) {
+            loginIdsWithQuote.add(StringHelper.stringToSQLString(loginId));
+        }
         List<String> businessUnitList;
         try {
             StringBuilder sb = new StringBuilder(1024);
             sb.append("SELECT BUSINESS_UNIT FROM G_LOCK_FILE \n");
-            sb.append(" WHERE (LOCK_BY NOT IN (SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT) AND LOCK_BY != 'system')\n");
+            sb.append(" WHERE (\n");
+            sb.append(getNotInClause("LOCK_BY", loginIdsWithQuote));
+            sb.append(" AND  LOCK_BY != 'system') \n");
             sb.append(" OR (LOCK_BY = 'system' AND LOCK_DATE <= :lastDayTime)\n");
 
             Session session = sessionFactory.getCurrentSession();
@@ -393,7 +412,7 @@ public class GUserSettingsDAO extends BaseDAO{
         gUserSettings.setSpecificName(specificName);
         gUserSettings.setSData(configName);
         gUserSettings.setVersion(version);
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+        Clob clob = ClobProxy.generateProxy(ldata);
         gUserSettings.setLData(clob);
         return gUserSettings;
     }
@@ -416,5 +435,21 @@ public class GUserSettingsDAO extends BaseDAO{
 
     private boolean isLoginId(String loginId) {
         return loginId.equals(loginId.toLowerCase());
+    }
+
+    @Transactional
+    public List<String> getLoginIdsFromAudit() {
+        List<String> loginIdList = new ArrayList<>();
+        try {
+            StringBuilder sb = new StringBuilder(1024);
+            sb.append("SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT \n");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sb.toString());
+            loginIdList = query.list();
+        } catch (Exception ex) {
+            logger.error(ex);
+            throw ex;
+        }
+        return loginIdList;
     }
 }

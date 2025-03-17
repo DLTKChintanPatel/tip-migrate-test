@@ -25,19 +25,17 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -177,8 +175,10 @@ public class GtProcessDAO extends BaseDAO {
             sql.append("\n");
         }
 
+        sql.append(" ORDER BY GT_MASTER.GT_MASTER_PK \n");
+
         logger.debug("queryGtProcessList: " + sql.toString());
-        
+
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("busUnit", buList.get(0));
@@ -607,13 +607,14 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM \n");
         sql.append("FROM GT_MASTER \n" );
         sql.append("LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM AND GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) ");
+        sql.append("WHERE GT_MASTER.BUSINESS_UNIT = :businessUnit \n");
         if (isGtsn) {
-            sql.append("WHERE GT_CAL_RECORD.GTSN = :gtsn \n");
+            sql.append("AND GT_CAL_RECORD.GTSN = :gtsn \n");
+            sql.append("ORDER BY GT_CAL_RECORD.GTSN \n");
+        } else {
+            sql.append("AND GT_MASTER.TOOL_NUM = :toolNum \n");
+            sql.append("ORDER BY GT_MASTER.TOOL_NUM \n");
         }
-        else {
-            sql.append("WHERE GT_MASTER.TOOL_NUM = :toolNum \n");    
-        }
-        sql.append("AND GT_MASTER.BUSINESS_UNIT = :businessUnit \n");
         
         return sql.toString();
     }

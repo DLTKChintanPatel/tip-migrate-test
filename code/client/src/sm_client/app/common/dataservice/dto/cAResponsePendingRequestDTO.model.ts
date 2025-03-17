@@ -8,5 +8,5 @@ export interface CAResponsePendingRequestDTO {
     showSqlQuery?: boolean;
     isIsReportTypePDF?: boolean;
     reportOptionResponse?: boolean;
-    supplierSiteCodeMap?: Map<String, Set<string>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

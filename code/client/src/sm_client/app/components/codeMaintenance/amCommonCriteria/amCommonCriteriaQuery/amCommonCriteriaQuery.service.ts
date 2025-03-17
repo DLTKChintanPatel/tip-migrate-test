@@ -16,10 +16,4 @@ export class AmCommonCriteriaQueryService {
     this.angularDataService = angularDataService;
   }
 
-  getAmCommonCriteriaList(params: GetAuditCommonCriteriaListRequestDTO) {
-    return this.angularDataService.findCommonCritForAudit(params).pipe(
-      map(response => response.body)
-    );
-}
-
 }

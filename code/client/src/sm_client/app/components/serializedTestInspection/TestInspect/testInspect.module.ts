@@ -22,7 +22,7 @@ import { TestInspectionNcCreateModule } from "./testInspectNcCreate/testInspectN
       }),
     ],
     declarations: [ TestInspectComponent ],
-    entryComponents: []
+    
   })
   export class TestInspectModule { }
   

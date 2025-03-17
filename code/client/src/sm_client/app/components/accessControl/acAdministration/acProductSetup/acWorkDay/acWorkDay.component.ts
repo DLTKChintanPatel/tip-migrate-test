@@ -22,20 +22,17 @@ import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/work
 	selector: 'ac-work-day',
     templateUrl: './acWorkDay.html'
   })
-export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
+export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayService: AcWorkDayService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: AcWorkDayDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     
     showNewButton: boolean = true;
     showDeleteButton: boolean = true;
     showSaveCancelButton: boolean = true;
-    sampleType: any;
 
     newStart: string;
     newEnd: string;
@@ -70,9 +67,6 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         super.onDestroy();
     }
 
-    ngAfterViewInit(): void {
-        this.sampleType = this.headerButtonRowComponent.sampleType;
-    }
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
@@ -163,12 +157,12 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     }
 
     isNewDisable() {
-        return this.domain.isRecordEdited() || this.domain.isViewOnly() || this.isDisabledForSampling();
+        return this.domain.isRecordEdited() || this.domain.isViewOnly();
     }
 
     isDeleteDisable() {
         return this.domain.isRecordEdited() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
-            || this.checkBusinessUnit() || this.isDisabledForSampling();
+            || this.checkBusinessUnit();
     }
 
     isSaveDisable() {
@@ -236,13 +230,6 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         return false;
     }
 
-    isDisabledForSampling() {
-        if (this.domain && this.sampleType && this.domain[this.sampleType] != 'AUTO') {
-            return true;
-        }
-        return false;
-    }
-
     setRecord(record: any) {
         this.domain.setCurrentSelectedRecord(record);
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
@@ -254,7 +241,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
             this.domain.setCurrentSelectedRecord(null);
-            this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.acworkday.acworkdaylist");
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }

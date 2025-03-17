@@ -17,7 +17,7 @@ import { CaTypeIntegration } from "./integration.component";
     }),
   ],
   declarations: [ CaTypeIntegration ],
-  entryComponents: []
+  
 })
 class CaTypeIntegrationModule { }
 

@@ -1,4 +1,3 @@
-// LINT_TAG 7898C7E05205483101F7E01257071EE3D543318D889ED44C39EFBEC65B8AC189
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
@@ -10,7 +9,7 @@ import { SecGrpToAmTypeRelSaveRequestDTO } from '../../../../../../common/datase
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
-import BaseComponentController from '../../../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
@@ -96,14 +95,6 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
-            if (self.relationDataEdited) {
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
             }
         });
 
@@ -352,6 +343,10 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowCreate = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowCreate = e.row.data.allowCreate;
+                    if (self.selectedRelation.allowCreate == 'T') {
+                        e.row.data.allowEdit = 'T';
+                        self.selectedRelation.allowEdit = 'T';
+                    }
                     self.dataModified(true, false);
                 };
             }
@@ -360,6 +355,10 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
                     $log.info( 'onValueChanged', args );
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowEdit = e.row.data.allowEdit;
+                    if (self.selectedRelation.allowCreate == 'T') {
+                        e.row.data.allowEdit = 'T';
+                        self.selectedRelation.allowEdit = 'T';
+                    }
                     self.dataModified(true, false);
                 };
             }
@@ -528,5 +527,15 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         this.activeInactiveAuditTypeList = list.filter((item, index) => {
             return list.map(item => item.auditTypeCode).indexOf(item.auditTypeCode) == index;
         });
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
     }
 }

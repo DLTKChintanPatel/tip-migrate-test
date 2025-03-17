@@ -97,9 +97,8 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import static java.util.Objects.isNull;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.util.AESUtil;
-
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -239,12 +238,7 @@ public class UserService {
         //If login is restricted to a single loginid
         if("T".equals(gSetup.getRestrictAccess()) && !loginId.equals(gSetup.getRestrictAccessId())) {
             userLoginResponseDTO.setLoginId(loginId);
-            AcIds allowedId = businessUnitDAO.getAcIds(gSetup.getRestrictAccessId());
-            String errorMessage = "Users other than "
-                    + allowedId.getLoginid()
-                    +"[" +allowedId.getFirstname()
-                    +" "+allowedId.getLastname()+"] "
-                    +"are restricted access to the application. Refer \"Global Product Parameters\" setup.";
+            String errorMessage = "Access to the Application is currently restricted. Please contact your Systems Administrator if access is required.";
             userLoginResponseDTO.setMessage(errorMessage); //TODO
             return userLoginResponseDTO;
         }
@@ -409,6 +403,7 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
+        licenseRequestDTO.setDenyOverMaxCnt(gSetup.getDenyOverMaxCnt());
 
         //For iFrame, pbly we can set to WEB for now
         switch(applicationId) {
@@ -529,7 +524,7 @@ public class UserService {
         // Adding menu security
         //userLoginResponseDTO.setSecurityGroupMap(consolidatedSecurityGroupMap);
         MenuAccessDataDTO menuData = securityDAO.getMenuAccess(securityGroupList, businessUnitName, null, null);
-        Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
+        Map<String, MenuItemDTO> menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
         /**
@@ -1189,13 +1184,13 @@ public class UserService {
      * @param menuAccessDataDTO
      * @return Map
      */
-    private Map getConsolidatedBestMenuItemAccessMap(MenuAccessDataDTO menuAccessDataDTO) {
-        Map result = new HashMap(200);
+    private Map<String, MenuItemDTO> getConsolidatedBestMenuItemAccessMap(MenuAccessDataDTO menuAccessDataDTO) {
+        Map<String, MenuItemDTO> result = new HashMap<>(200);
         for(MenuItemDTO newMenuItem : menuAccessDataDTO.getMenuItem()) {
             //Same menu item can belongs to many module so use module type and menu item combination for a hashmap key
             String key = newMenuItem.getModuleType() + newMenuItem.getMenuItem() + newMenuItem.getParentMenuId();
             if(result.containsKey(key)) {
-                MenuItemDTO currentMenuItem = (MenuItemDTO)result.get(key);
+                MenuItemDTO currentMenuItem = result.get(key);
                 AccessPrivilege currentAP = AccessPrivilege.fromString(currentMenuItem.getAccessType());
                 AccessPrivilege newAP = AccessPrivilege.fromString(newMenuItem.getAccessType());
                 AccessPrivilege bestAP = AccessPrivilege.getBestAccess(currentAP, newAP);
@@ -1243,9 +1238,7 @@ public class UserService {
         ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         boolean hasSkill = true;
-        boolean clockOn = false;
         hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
-        clockOn = sfeClockDao.getClockOnOrOffStateForOperation(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getLoginid());
         if(!hasSkill) {
             List<GSkillLevelOverride> skillOverrides = shopFloorDao.getOverriddedSkill(req.getBusinessUnit(), "SN", req.getStepSn(), req.getLoginid());
             hasSkill = !skillOverrides.isEmpty();
@@ -1280,7 +1273,6 @@ public class UserService {
         }
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
-        response.setClockOn(clockOn);
 
         //Decision on disabling Reverse button on shop floor header
         response.setDisableReverseButton(shopFloorService.decideDisableLogicForReverseFunction(req));

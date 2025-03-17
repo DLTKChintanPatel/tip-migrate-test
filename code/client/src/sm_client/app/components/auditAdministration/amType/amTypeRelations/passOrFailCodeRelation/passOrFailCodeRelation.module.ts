@@ -21,7 +21,7 @@ import { PassOrFailCodeRelationComponent } from "./passOrFailCodeRelation.compon
     }),
   ],
   declarations: [PassOrFailCodeRelationComponent],
-  entryComponents: []
+  
 })
 class PassOrFailCodeRelationModule { }
 

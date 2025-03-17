@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { riSpecificCriteriaFormViewState } from './riSpecificCriteriaFormView.state';
@@ -13,10 +14,12 @@ import { AssetNumberFindFormModule } from '../../../common/findFormAngular/asset
 import { AssetFamilyFindFormModule } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module';
 import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     DxCheckBoxModule,
@@ -28,6 +31,7 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
     AssetFamilyFindFormModule,
     PartNumberFindFormModule,
     TipInfoDrilldownModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         riSpecificCriteriaFormViewState

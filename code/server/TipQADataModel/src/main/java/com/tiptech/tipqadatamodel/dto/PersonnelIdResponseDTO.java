@@ -30,6 +30,7 @@ public class PersonnelIdResponseDTO {
     private long tmPersonnelPk;
     private long tmPersonnelBumPk;
     private String loginIdAlias;
+    private String allowBuAccess;
 
     public PersonnelIdResponseDTO(Object[] element) {
         this.personnelId = (String)element[0];
@@ -52,6 +53,7 @@ public class PersonnelIdResponseDTO {
         this.tmPersonnelPk = ((Number)element[17]).longValue();
         this.tmPersonnelBumPk = ((Number)element[18]).longValue();
         this.loginIdAlias = (String) element[19];
+        this.allowBuAccess = (String) element[20];
     }
     
     
@@ -215,5 +217,13 @@ public class PersonnelIdResponseDTO {
 
     public void setLoginIdAlias(String loginIdAlias) {
         this.loginIdAlias = loginIdAlias;
+    }
+
+    public String getAllowBuAccess() {
+        return allowBuAccess;
+    }
+
+    public void setAllowBuAccess(String allowBuAccess) {
+        this.allowBuAccess = allowBuAccess;
     }
 }

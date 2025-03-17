@@ -19,7 +19,9 @@ export interface TestInspectValidationRequestDTO {
     inspectionQty?: number;
     skipPartValidation?: boolean;
     skipSupplierValidation?: boolean;
+    skipRetestValidation?: boolean;
     planNumber?: number;
     planRevision?: number;
     goperationHistPk?: number;
+    isMultipleDefect?: boolean;
 }

@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -9,11 +10,13 @@ import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillL
 import { ToolTypeFindFormModule } from "../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
 import { SpecificCalibrationQueryComponent } from "./specificCalibrationQuery.component";
 import { specificCalibrationQueryState } from "./specificCalibrationQuery.state";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         UIRouterModule.forChild({
@@ -24,6 +27,7 @@ import { specificCalibrationQueryState } from "./specificCalibrationQuery.state"
         SkillLevelFindFormModule,
         ToolTypeFindFormModule,
         AssetNumberFindFormModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
     ],
     declarations: [SpecificCalibrationQueryComponent]
 })

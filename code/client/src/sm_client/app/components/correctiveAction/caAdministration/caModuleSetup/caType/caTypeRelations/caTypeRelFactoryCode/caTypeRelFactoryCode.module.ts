@@ -22,7 +22,7 @@ import { FactoryFindFormModule } from "../../../../../../common/findFormAngular/
     }),
   ],
   declarations: [ CaTypeRelFactoryCode ],
-  entryComponents: []
+  
 })
 class CaTypeRelFactoryCodeModule { }
 

@@ -383,6 +383,8 @@ public class NcTypeExtDTO {
     private String editReportableOnDispTab;
     private String useLocationFactoryRel;
     private String useLocationWorkCenterRel;
+    private String customerNameValidate;
+    private String lockCustomerName;
     // ext only fields
     private String lockCommodity;
     private String lockPnRevFldGen;
@@ -433,7 +435,9 @@ public class NcTypeExtDTO {
 
     private String validateAssignedToDueDateWcl;
 
-    
+    private String requireCommentOnDateExtended;
+
+
     public NcTypeExtDTO() {
     }
 
@@ -3709,5 +3713,28 @@ public class NcTypeExtDTO {
     
     public void setForceEndItemSn(String forceEndItemSn) {
         this.forceEndItemSn = forceEndItemSn;
+    }
+    public String getRequireCommentOnDateExtended() {
+        return requireCommentOnDateExtended;
+    }
+
+    public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
+        this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
+    public String getCustomerNameValidate() {
+        return customerNameValidate;
+    }
+
+    public void setCustomerNameValidate(String customerNameValidate) {
+        this.customerNameValidate = customerNameValidate;
+    }
+
+    public String getLockCustomerName() {
+        return lockCustomerName;
+    }
+
+    public void setLockCustomerName(String lockCustomerName) {
+        this.lockCustomerName = lockCustomerName;
     }
 }

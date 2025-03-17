@@ -6,16 +6,16 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 
 /**
  *
  * @author Dhaivat
  */
 public class CreateOrUpdateItemMasterHoldRequestDTO extends BaseDTO{
-    private GItemMaster gItemMaster;
+    private ItemMasterDTO gItemMaster;
     private GItemMasterHold gItemMasterHold;
     private String operationType;
     private boolean isCreating;
@@ -53,11 +53,11 @@ public class CreateOrUpdateItemMasterHoldRequestDTO extends BaseDTO{
         this.operationType = operationType;
     }
 
-    public GItemMaster getgItemMaster() {
+    public ItemMasterDTO getgItemMaster() {
         return gItemMaster;
     }
 
-    public void setgItemMaster(GItemMaster gItemMaster) {
+    public void setgItemMaster(ItemMasterDTO gItemMaster) {
         this.gItemMaster = gItemMaster;
     }
 

@@ -44,11 +44,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
@@ -310,7 +310,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
-    public RiCustomData getAlreadyRiSavedDataForElement(long elementId, long risn, String businessUnit) {
+    public RiCustomData getAlreadyRiSavedDataForElement(long elementId, long risn, String businessUnit, String screenName) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiCustomData> criteria = builder.createQuery(RiCustomData.class);
@@ -320,6 +320,7 @@ public class CustomElementDAO extends BaseDAO {
         List<Predicate> subPredicates = new ArrayList<>();
         subPredicates.add(builder.equal(subRoot.get("elementId"), elementId));
         subPredicates.add(builder.equal(subRoot.get("risn"), risn));
+        subPredicates.add(builder.equal(subRoot.get("screenName"), screenName));
         subquery.select(builder.max(subRoot.get("revision"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
 
         Root<RiCustomData> root = criteria.from(RiCustomData.class);
@@ -328,6 +329,7 @@ public class CustomElementDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("risn"), risn));
         predicates.add(builder.equal(root.get("revision"), subquery));
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("screenName"), screenName));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         RiCustomData result = session.createQuery(criteria).uniqueResult();
         return result;
@@ -465,7 +467,6 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<SnCustomData> getSnCustomElementsDataAll(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName, String rStatus) {
-        logger.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
@@ -494,7 +495,6 @@ public class CustomElementDAO extends BaseDAO {
         }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        logger.error("TWJ-8760: SQLquery " + sql);
         query.addEntity(SnCustomData.class);
         query.setParameter("businessUnit", businessUnit);
         //query.setParameterList("elementIdList", elementIdList);
@@ -509,7 +509,6 @@ public class CustomElementDAO extends BaseDAO {
             query.setParameter("rStatus", rStatus);
         }
         List<SnCustomData> result = query.list();
-        logger.error("TWJ-8760: End of getSnCustomElementsDataAll " + result);
         return result;
     }
 
@@ -556,24 +555,6 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameterList("elementIdList", elementIdList);
         List<NcCustomData> result = query.list();
         return result;
-    }
-
-    public List<NcCustomData> getNcCustomElementDataListForAudit(long ncSn, String ncLetter, long ncLine, String screenName, List<Long> elementIdList, String businessUnit) {
-        List<NcCustomData> ncCustomAuditDataList = new ArrayList<>();
-        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncsn", ncSn));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "screenName", screenName));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "elementId", elementIdList));
-        if (!isNullorEmpty(ncLetter)) {
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncLetter", ncLetter));
-        }
-        if(ncLine != 0) {
-            conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncLine", ncLine));
-        }
-        ncCustomAuditDataList = queryList(NcCustomData.class, conditions);
-
-        return ncCustomAuditDataList;
     }
 
     public List<ChCustomData> getChCustomElementsData(long chSn, String chLetter, String screenName, List<Long> elementIdList, String businessUnit) {
@@ -718,19 +699,21 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
-    public List<RiCustomData> getRiCustomElementsData(long risn, List<Long> elementIdList, String businessUnit) {
+    public List<RiCustomData> getRiCustomElementsData(long risn, List<Long> elementIdList, String businessUnit, String screenName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM RI_CUSTOM_DATA A\n" +
                         "LEFT JOIN RI_CUSTOM_DATA B\n" +
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                        "AND A.RISN        = B.RISN\n" );
+                        "AND A.RISN        = B.RISN\n " +
+                        "AND A.SCREEN_NAME = B.SCREEN_NAME\n " );
         sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                         "AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.RISN = :risn \n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit \n");
+                        "AND A.BUSINESS_UNIT = :businessUnit \n " +
+                        "AND (A.SCREEN_NAME = :screenName)\n ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -738,6 +721,7 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("risn", risn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("elementIdList", elementIdList);
+        query.setParameter("screenName", screenName);
         List<RiCustomData> result = query.list();
         return result;
     }
@@ -836,7 +820,6 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public GUiCustomRecords getMaxVersionedCustomRecord(Session session, long moduleFk, long moduleRev, String moduleName) {
-        logger.error("TWJ-8760: Starting  getMaxVersionedCustomRecord ");
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GUiCustomRecords> criteria = builder.createQuery(GUiCustomRecords.class);
 
@@ -858,7 +841,6 @@ public class CustomElementDAO extends BaseDAO {
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
                 .orderBy(builder.desc(root.get("moduleRev")));
         List<GUiCustomRecords> result = session.createQuery(criteria).getResultList();
-        logger.error("TWJ-8760: End of getMaxVersionedCustomRecord ");
         if (result.isEmpty()) {
             return null;
         } else {
@@ -936,11 +918,9 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public GUiElements getUiElementByPk(Session session, long elementPk) {
-        logger.error("TWJ-8760: Starting  getUiElementByPk ");
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ,"GUiElementsPk", elementPk));
         GUiElements result = querySingle(session, GUiElements.class, conditions);
-        logger.error("TWJ-8760: End of getUiElementByPk ");
         return result;
     }
 
@@ -971,11 +951,9 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<GUiElements> getAllElementsByPk(Session session, List<Long> gUiElementsPk) {
-        logger.error("TWJ-8760: Starting  getAllElementsByPk ");
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.IN,"GUiElementsPk", gUiElementsPk));
         List<GUiElements> result = queryList(GUiElements.class, conditions, session);
-        logger.error("TWJ-8760: End of getAllElementsByPk ");
         return result;
     }
 
@@ -985,7 +963,6 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<GUiElements> getLatestElementsByIds(Session session, Set<Long> elementIdList) {
-        logger.error("TWJ-8760: Starting  getLatestElementsByIds ");
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n")
                 .append("FROM G_UI_ELEMENTS A\n")
@@ -995,11 +972,9 @@ public class CustomElementDAO extends BaseDAO {
                 .append("WHERE B.REVISION IS NULL\n")
                 .append("AND A.ELEMENT_ID IN (:elementIdList)\n");
         NativeQuery query = session.createNativeQuery(sql.toString());
-        logger.error("TWJ-8760: SqlQuery " + sql);
         query.addEntity(GUiElements.class);
         query.setParameterList("elementIdList", elementIdList);
         List<GUiElements> result = query.list();
-        logger.error("TWJ-8760: End of getLatestElementsByIds ");
         return result;
     }
 
@@ -1009,14 +984,12 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<GUiElementsRevisions> getAllElementsPkByModuleSn(Session session, long moduleSn, String businessUnit, String moduleName) {
-        logger.error("TWJ-8760: Starting  getAllElementsPkByModuleSn ");
         //marker
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ,"moduleSn", moduleSn, "gUiElementsRevisionsId"));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit, "gUiElementsRevisionsId"));
         conditions.add(new QueryCondition(ConditionType.EQ,"moduleName", moduleName, "gUiElementsRevisionsId"));
         List<GUiElementsRevisions> result = queryList(GUiElementsRevisions.class, conditions, session);
-        logger.error("TWJ-8760: End of getAllElementsPkByModuleSn ");
         return result;
     }
 
@@ -1055,7 +1028,7 @@ public class CustomElementDAO extends BaseDAO {
 
     public boolean createCustomElement(Session session, GUiElements uiEelement, String attributes) {
         if(attributes != null){
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
+            Clob clob = session.getLobHelper().createClob(attributes);
             uiEelement.setAttributes(clob);
         }
         Boolean success = false;
@@ -1358,7 +1331,6 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<GUiRecordsToElements> getElementsByCustomRecord(Session session, long guiCustomRecordsPk, String screenName) {
-        logger.error("TWJ-8760: Starting  getElementsByCustomRecord ");
         List<QueryCondition> conditions = new ArrayList();
        // Criteria cr = session.createCriteria(GUiRecordsToElements.class);
         conditions.add(new QueryCondition(ConditionType.EQ,"GUiCustomRecordsPk", guiCustomRecordsPk, "gUiRecordsToElementsId"));
@@ -1367,7 +1339,6 @@ public class CustomElementDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ,"screenName", screenName, "gUiRecordsToElementsId"));
         }
         List<GUiRecordsToElements> result = queryList(GUiRecordsToElements.class, conditions, session);
-        logger.error("TWJ-8760: End of getElementsByCustomRecord ");
         return result;
     }
 
@@ -1439,11 +1410,9 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public GUiElements getGUiElementOfSpecificRevision(Session session, long elementId, Long elementRev) {
-        logger.error("TWJ-8760: Starting getGUiElementOfSpecificRevision  ");
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "elementId", elementId));
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", elementRev == null ? 0 : elementRev));
-        logger.error("TWJ-8760: End of getGUiElementOfSpecificRevision ");
         if(session != null) {
             return querySingle(session, GUiElements.class, conditions);
         } else {
@@ -1455,7 +1424,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
+        sb.append(" SELECT A.* FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA");
@@ -1492,7 +1461,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
+        sb.append(" SELECT A.* FROM OPERATION_TIME_LAPSE_DATA A");
         sb.append(" INNER JOIN ");
         sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA X");
@@ -1527,7 +1496,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT *\n");
+        sb.append(" SELECT A.*\n");
         sb.append(" FROM OPERATION_TIME_LAPSE_DATA A\n");
         sb.append(" WHERE A.MODULE_PK  in (:modulePkList)\n");
         sb.append(" AND A.OP_CODE_REVISION  = (\n");
@@ -1547,7 +1516,7 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * FROM G_UI_ELEMENTS A");
+        sb.append(" SELECT A.* FROM G_UI_ELEMENTS A");
         sb.append(" LEFT JOIN G_UI_RECORDS_TO_ELEMENTS B");
         sb.append(" on A.ELEMENT_ID = B.G_UI_ELEMENTS_PK");
         sb.append(" and A.REVISION = B.G_UI_ELEMENTS_REVISION");
@@ -1599,7 +1568,7 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public SnCustDataCalcHist saveSnCustDataCalcHist(Session session, SnCustDataCalcHist snCustData, String customDataCalc) {
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        Clob clob = session.getLobHelper().createClob(customDataCalc);
         snCustData.setCustomDataCalc(clob);
         boolean success = saveObject(snCustData);
         if(success) {
@@ -1612,7 +1581,7 @@ public class CustomElementDAO extends BaseDAO {
     public void saveOrUpdateGUiElement(GUiElements uiElement, String attributes) {
         Session session = sessionFactory.openSession();
         if(attributes != null) {
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(attributes);
+            Clob clob = session.getLobHelper().createClob(attributes);
             uiElement.setAttributes(clob);
         }
         try {
@@ -1623,7 +1592,6 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<TimeLapseBatchSelectListRecordDTO> getTimeLapseOperationCollectionBatchListRecords (long snsn, String businessUnit, Boolean isFromWarning) {
-        logger.error("TWJ-8760: Starting  getTimeLapseOperationCollectionBatchListRecords ");
         Session session = sessionFactory.getCurrentSession();
         List<TimeLapseBatchSelectListRecordDTO> response = new ArrayList<>();
 
@@ -1653,7 +1621,6 @@ public class CustomElementDAO extends BaseDAO {
         }
 
         NativeQuery query = session.createNativeQuery(sb.toString());
-        logger.error("TWJ-8760: SqlQuery " + sb);
         query.setParameter("snsn", snsn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
@@ -1669,12 +1636,10 @@ public class CustomElementDAO extends BaseDAO {
             dto.setSerialNumber((String) item[index++] );
             response.add(dto);
         }
-        logger.error("TWJ-8760: End of getTimeLapseOperationCollectionBatchListRecords ");
         return response;
     }
 
     public List<OperationTimeLapseBatchDataDTO> getOperationTimeLapseBatchList(long gOperationPk, long gUiElementPk, long opCodeRevision, long snsn, Long modulePk) {
-        logger.error("TWJ-8760: Starting  getOperationTimeLapseBatchList ");
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(1024);
@@ -1719,7 +1684,6 @@ public class CustomElementDAO extends BaseDAO {
         }
 
         NativeQuery query = session.createNativeQuery(sb.toString());
-        logger.error("TWJ-8760: SQLQUERY  " + sb);
         query.setParameter("gOperationPk", gOperationPk);
         query.setParameter("gUiElementPk", gUiElementPk);
         query.setParameter("opCodeRevision", opCodeRevision);
@@ -1754,7 +1718,6 @@ public class CustomElementDAO extends BaseDAO {
             index++;
             result.add(dto);
         }
-        logger.error("TWJ-8760: End of getOperationTimeLapseBatchList ");
         return result;
     }
 
@@ -2281,7 +2244,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append(" where SNSN = :snsn ");
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("snsn", snsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         Number result = (Number) query.uniqueResult();
@@ -2370,14 +2333,23 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     private <T> String getCustomDataTableName(Class<T> className) {
-        if(CmCustomData.class.equals(className)) {
+        if (CmCustomData.class.equals(className)) {
             return "CM_CUSTOM_DATA";
+        } else if (ImCustomData.class.equals(className)) {
+            return "IM_CUSTOM_DATA";
+        } else if (NcCustomData.class.equals(className)) {
+            return "NC_CUSTOM_DATA";
         }
         return null;
     }
+
     private <T> String getCustomDataSnColumnName(Class<T> className) {
-        if(CmCustomData.class.equals(className)) {
+        if (CmCustomData.class.equals(className)) {
             return "CMSN";
+        } else if (ImCustomData.class.equals(className)) {
+            return "G_ITEM_MASTER_PK";
+        } else if (NcCustomData.class.equals(className)) {
+            return "NCSN";
         }
         return null;
     }
@@ -2388,23 +2360,28 @@ public class CustomElementDAO extends BaseDAO {
         return null;
     }
 
-    public <T> List<T> getCustomElementsData(Class<T> className, long sn, String screenName, List<Long> elementIdList, String businessUnit) throws Exception {
+    public <T> List<T> getCustomElementsData(Class<T> className, long sn, String screenName, List<Long> elementIdList,
+                                             String businessUnit, boolean fromAudit) {
         StringBuilder sql = new StringBuilder(2048);
         String tableName = getCustomDataTableName(className);
         String snColumnName = getCustomDataSnColumnName(className);
         if(isNullorEmpty(tableName) || isNullorEmpty(snColumnName)) {
-            throw new Exception("Table name or Sn column name for custom data not found for the class Name: " + className.getName());
+            throw new IllegalArgumentException("Table name or Sn column name for custom data not found for the class Name: " + className.getName());
         }
         sql.append("SELECT A.*\n" +
-                "FROM " + tableName + " A\n" +
-                "LEFT JOIN "+ tableName + " B\n" +
-                "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
-                "AND A."+ snColumnName + " = B."+ snColumnName + "\n" +
-                "AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
-                "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
-                "AND A.REVISION < B.REVISION\n" +
-                "WHERE B.REVISION IS NULL\n" +
-                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "FROM " + tableName + " A\n");
+        if (fromAudit) {
+            sql.append("WHERE 1 = 1\n");
+        } else {
+            sql.append("LEFT JOIN "+ tableName + " B\n" +
+                    "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
+                    "AND A."+ snColumnName + " = B."+ snColumnName + "\n" +
+                    "AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                    "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
+                    "AND A.REVISION < B.REVISION\n" +
+                    "WHERE B.REVISION IS NULL\n");
+        }
+        sql.append("AND A.ELEMENT_ID IN (:elementIdList)\n" +
                 "AND A."+ snColumnName + " = :sn \n" +
                 "AND A.BUSINESS_UNIT = :businessUnit \n" +
                 "AND (A.SCREEN_NAME = :screenName)\n");

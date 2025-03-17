@@ -14,7 +14,7 @@ import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 import { dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from '../../utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
@@ -30,6 +30,8 @@ import { FmeSubscriptionComponent } from './fmeSubscription/fme-subscription.com
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getCustomerName } from '../../utils/customerUtils';
+import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
 
 type ProcessReportOption = {
     reportType?: any;
@@ -275,17 +277,19 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         hideModal('#fmeTypeSelectId');
         let fmeType = this.fmeTypeSelect;
         let fmeData = this.getEmptyFmeData();
-        fmeData.fmeRecord = this.getNewFmeRecord(fmeType);
-        fmeData.fmeType = fmeType;
-        fmeData.isFmeViewOnly = false;
-        this.setOriginalCurrentFmeRecord();
-        this.domain.selectedFmeListRow = {};
-        this.setDomainFlagsForFmeCreation();
-        this.setFmeDataInScreen(fmeData);
-        this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_FME);
+        this.getNewFmeRecord(fmeType).then(fmeRecord => {
+            fmeData.fmeRecord = fmeRecord;
+            fmeData.fmeType = fmeType;
+            fmeData.isFmeViewOnly = false;
+            this.setOriginalCurrentFmeRecord();
+            this.domain.selectedFmeListRow = {};
+            this.setDomainFlagsForFmeCreation();
+            this.setFmeDataInScreen(fmeData);
+            this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_FME);
+        });
     }
 
-    getNewFmeRecord(fmeType: FmeType) {
+    getNewFmeRecord(fmeType: FmeType): Promise<FmeRecord> {
         let newFmeRecord = {
             "revision":       1,
             "fmeStatus":      'NEW',
@@ -300,9 +304,22 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             "fmeRev":         'A',
             "fmeType":        fmeType ? fmeType.type : null,
             "typeRev":        fmeType ? fmeType.typeRev : null,
-            "customerNumber": this.userData.restrictCustomer
+            "customerNumber": this.userData.restrictCustomer,
+            "customerName":   ""
         };
-        return newFmeRecord;
+        return new Promise((resolve) => {
+            if(!isNullOrEmptyString(newFmeRecord.customerNumber)) {
+                getCustomerName(newFmeRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                    newFmeRecord.customerName = customerName;
+                    resolve(newFmeRecord);
+                })
+                .catch(error => {
+                    resolve(newFmeRecord);
+                });
+            } else {
+                resolve(newFmeRecord);
+            }
+        });
     }
 
     showFmeTypeModal() {

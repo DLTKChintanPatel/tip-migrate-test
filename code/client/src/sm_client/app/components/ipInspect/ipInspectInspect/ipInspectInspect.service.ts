@@ -1,6 +1,4 @@
-// LINT_TAG C2C7D68C4D2BFD927C4B738B2F9ECD6746DA8F455AEB4F9B56E245307DC5DE6A
 'use strict';
-import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import {IpFaiDetaillistRequestDTO} from "../../../common/dataservice/dto/ipFaiDetaillistRequestDTO.model";
 import {map} from "rxjs/operators";
@@ -140,7 +138,6 @@ export  class IpInspectInspectService {
             "reasonModified":      "I",
             "ipResultToolUsagePk": 0
         };
-        $log.info('New Tool entered. ', newTool);
         //Save to database
         return this.saveTool(newTool).subscribe(result => {
             if (result.ipToolUsage) {
@@ -255,7 +252,7 @@ export  class IpInspectInspectService {
 				"id":	'ipInspectInspectGrid12',
                 "alignment": "center",
                 "dataField": 'reason',
-                "caption":   lang["REASON_FOR_PARTIAL"]
+                "caption":   lang["FAI_FULL_PARTIAL_REASON"]
             },
             {
 				"id":	'ipInspectInspectGrid13',
@@ -286,7 +283,7 @@ export  class IpInspectInspectService {
 				"id":	'ipInspectInspectGrid17',
                 "alignment": "center",
                 "dataField": 'ipsn',
-                "caption":   lang["SEQUENCE_NUMBER"]
+                "caption":   lang["FAI_IDENTIFIER"]
             },
             {
 				"id":	'ipInspectInspectGrid18',
@@ -906,7 +903,14 @@ export  class IpInspectInspectService {
                         container[0].innerText = '';
                     }
                 }
-            }
+			},
+			{
+				"alignment":    'center',
+				"dataField":    'mean',
+				"caption":      lang['MEAN'],
+				"allowEditing": false,
+				"cssClass":     'readonly'
+			},
         ];
 
         return columns;

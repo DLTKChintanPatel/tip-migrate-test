@@ -7,7 +7,6 @@ import $log from 'hlog';
 import { GageRRCommonController } from "./gageRRCommon.controller";
 import { GageRRDomain } from "./gageRR.domain";
 import { GageRRService } from "./gageRR.service";
-import angular from "angular";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { CustomerFindFormComponent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
@@ -24,6 +23,7 @@ import { GtRrResults } from "src/sm_client/app/common/dataservice/domain/gtRrRes
 import lodash from "lodash";
 import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GageRrAnalysisReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRrAnalysisReportRequestDTO";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'gage-rr',
@@ -104,7 +104,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
             $log.info("GageRRController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (isNullOrUndefined(doLogout) ) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -315,7 +315,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
             } else {
                 this.clearChanged();
                 this.domain.details = data.details;
-                this.domain.origDetails = angular.copy(this.domain.details);
+                this.domain.origDetails = lodash.cloneDeep(this.domain.details);
                 if (isNew) {
                     this.domain.currentGridResults.push(data.header);
                     this.lastRecord( "save" );
@@ -329,7 +329,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
 
     setRecord ( record, flag ) {
         this.domain.currentSelectedRecord = record;
-        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.domain.recordCreationInProcess = false;
         this.clearChanged();
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);

@@ -143,6 +143,22 @@
             </div>
         </fieldset>
     </div>
+    <div class="col-md-6">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border" [attr.title]="vari[0].TASK_PLANNING">
+                {{vari[0].TASK_PLANNING}}</legend>
+            <div class="tipitem">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <input type="checkbox" id="requireCommentOnDateExtended" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                        [(ngModel)]="domain.dmType.requireCommentOnDateExtended" (ngModelChange)="domain.setEditedDMType('requireCommentOnDateExtended', domain.dmType.requireCommentOnDateExtended);"
+                        (focus)="helpModalListener(vari[0].REQUIRE_COMMENT_ON_DATE_EXTENDED, 'Restrict_TaskIsnpComp_Editing_to', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:43')" />
+                        <label>{{vari[0].REQUIRE_COMMENT_ON_DATE_EXTENDED}}</label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="tipitem margin-betn-divs">
@@ -150,9 +166,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
-                        <input id='dmTypeActivation8' type="date" class="form-control" [(ngModel)]="revisionDate"
-                            [disabled]="screenIsViewOnly" readonly 
-                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:13')" />
+                        <tip-date-field
+                            inputId="dmTypeActivation8"
+                            className="form-control"
+                            [(value)]="revisionDate"
+                            [readOnly]="true" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c4213b15e963d9758cd1612d0c0f02abecb9f5b41fde708e7ff2025b6848e23c:13')">
+                        </tip-date-field>
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>

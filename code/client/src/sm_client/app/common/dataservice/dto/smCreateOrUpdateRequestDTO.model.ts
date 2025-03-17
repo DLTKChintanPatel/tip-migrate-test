@@ -32,4 +32,6 @@ export interface SmCreateOrUpdateRequestDTO {
     vpercentGoal?: number;
     vnumberGoal?: number;
     acceptWarning?: boolean;
+    calibrationSupplier?: string;
+    suppressEscalationEmail?: string;
 }

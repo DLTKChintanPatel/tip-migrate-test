@@ -97,8 +97,13 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_CREATED}}</label>
-                    <input id='repairOrderQuery8' type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.dateCreated"
-                    (focus)="helpModalListener(vari[0].DATE_CREATED, 'Date_Created', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:9')" >
+                    <tip-date-field
+                        type="datetime"
+                        inputId="repairOrderQuery8"
+                        className="form-control"
+                        [(value)]="domain.queryData.dateCreated"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_CREATED, 'Date_Created', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:9')">
+                    </tip-date-field>
                 </div>
             </div>
         </div>
@@ -106,8 +111,13 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_CLOSED}}</label>
-                    <input id='repairOrderQuery9' type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.dateClosed"
-                    (focus)="helpModalListener(vari[0].DATE_CLOSED, 'Date_Closed', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:10')" >
+                    <tip-date-field
+                        type="datetime"
+                        inputId="repairOrderQuery9"
+                        className="form-control"
+                        [(value)]="domain.queryData.dateClosed"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_CLOSED, 'Date_Closed', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:10')">
+                    </tip-date-field>
                 </div>
             </div>
         </div>
@@ -115,8 +125,13 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].RESOLVE_BY_DATE}}</label>
-                    <input id='repairOrderQuery10' type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.resolveByDate"
-                    (focus)="helpModalListener(vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:11')" >
+                    <tip-date-field
+                        type="datetime"
+                        inputId="repairOrderQuery10"
+                        className="form-control"
+                        [(value)]="domain.queryData.resolveByDate"
+                        (onFocusIn)="helpModalListener(vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:11')">
+                    </tip-date-field>
                 </div>
             </div>
         </div>
@@ -124,8 +139,13 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].PROMISE_DATE}}</label>
-                    <input id='repairOrderQuery11' type="datetime-local" class="form-control" [(ngModel)]="domain.queryData.promiseDate"
-                    (focus)="helpModalListener(vari[0].PROMISE_DATE, 'Promise_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:12')" >
+                    <tip-date-field
+                        type="datetime"
+                        inputId="repairOrderQuery11"
+                        className="form-control"
+                        [(value)]="domain.queryData.promiseDate"
+                        (onFocusIn)="helpModalListener(vari[0].PROMISE_DATE, 'Promise_Date', '920b301e9b4c0c610c4edefec926cc9f3a99cd781120e606e438e9b2206be720:12')">
+                    </tip-date-field>
                 </div>
             </div>
         </div>

@@ -133,6 +133,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
             this.initializeUILayout();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.subscribeForRecordLockNotification();
+            this.initializeApqProcessingFields();
+        });
     }
 
     ngOnDestroy(): void {
@@ -508,11 +513,14 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 }
             } else {
                 this.updateDmWhereUsedList();
-                this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
-                this.subscribeForRecordLockNotification();
-                this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
-                this.saveCustomElementsData(this.domain.getApqRecord())
-                    .then(() => this.initializeApqProcessingFields());
+				let apqData = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
+                this.saveCustomElementsData(apqData)
+                    .then(() => {
+                    this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
+                    this.subscribeForRecordLockNotification();
+                    this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
+                    this.initializeApqProcessingFields()
+                });
             }
         });
     }

@@ -9,7 +9,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -30,6 +30,11 @@ import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCusto
 import { viewAllocationsState } from '../temperatureControlledMaterial/viewAllocations/viewAllocations.state';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
+import { ViewChild } from '@angular/core';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { Subscription } from 'rxjs';
+import { PopupAdditionalParamsType } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { AmRecord } from '../../common/dataservice/domain/amRecord.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
@@ -44,7 +49,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
-
+    
     constructor(public name: string, 
         public auditProcessService: AuditProcessService,
         public domain: AuditProcessDomain,
@@ -60,7 +65,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     setPwadmin() {
-        if (!this.domain.amPwadmin) {
+        if (objectIsEmpty(this.domain.amPwadmin)) {
             return firstValueFrom(this.auditProcessService.getAMPwadmin()).then(data => {
                 $log.info('get AMPWADMIN: ', data);
                 if (data.message) {
@@ -385,12 +390,17 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings(isFieldsReadOnly);
-            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
         if(isFieldsReadOnly){
             uiLayoutUtils.updateVlidationIconAndFlowOverIconStatus(elementToView, isAdminDrawerElement);
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataModified();
     }
     
     getAttachmentSettings(isFieldsReadOnly: boolean) {
@@ -618,6 +628,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number) {
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
@@ -648,7 +659,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.updateLockStatus(lockSn, false);
                     }
                 } else {
-                    this.updateLockStatus(0, false);
+                    if(previouslock) {
+                        this.domain.isRecordRefreshing = true;
+                        this.domain.dispatchEvent("RECORD_REFRESHED");
+                    }
+                    this.updateLockStatus(0, false)
                 }
 
                 return data;
@@ -724,5 +739,50 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     setCaRequired(val) {
         this.domain.caRequired = val;
+    }
+
+    isReocredReadOnly(): boolean {
+        if ( this.domain.lockedByOther || this.domain.isAuditReadOnly
+            || ( this.domain?.getSelectedListRow()?.RStatus == "I")
+            || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit)
+            || (this.domain?.getSelectedListRow()?.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getSelectedListRow().assignedTo, "AM")))
+            || (this.domain?.getSelectedListRow()?.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
+            return true;
+        }
+        return false;
+    }
+
+    openAmPopup(popupId: number, isScreenViewOnly: boolean, amRecord: AmRecord, isRequired: boolean, additionalParams: PopupAdditionalParamsType) : Promise<string> {
+        return new Promise((resolve, reject) => {
+            this.domain.tipPopupComponent.loadComponent().then((element) => {
+                let params = {
+                    popupId: popupId,
+                    screenIsViewOnly : isScreenViewOnly,
+                    moduleSn : amRecord.amsn,
+                    record : amRecord,
+                    isRequired : isRequired,
+                    additionalParams: additionalParams ? additionalParams : {}	
+                };
+                element.openTipPopup(params);
+                resolve('');
+             });
+        });
+    }
+
+    setupNavigationParameters(){
+        if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+            this.domain.navigationList = this.domain.getSelectedRowDataAcrossPages();
+            this.domain.navigationIndex = this.domain.allSelectedRecordIndex;
+            this.domain.navigationAcrossPagesFlag = true;
+        }else if(this.domain.getListGridHeaderPageResults()) {
+            this.domain.navigationList = this.domain.getListGridHeaderPageResults();
+            this.domain.navigationIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+            this.domain.navigationAcrossPagesFlag = false;
+        }else{
+            this.domain.navigationList = [];
+            this.domain.navigationIndex = -1;
+            this.domain.navigationAcrossPagesFlag = false;
+        } 
     }
 }

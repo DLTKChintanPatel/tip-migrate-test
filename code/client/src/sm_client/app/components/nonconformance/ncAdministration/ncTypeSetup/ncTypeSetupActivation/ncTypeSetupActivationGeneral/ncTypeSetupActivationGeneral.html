@@ -35,11 +35,14 @@
                 (ngModelChange)="domain.setEditedNcType('typeOrder', domain.ncType.typeOrder);"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:3')" >
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin form-group has-feedback">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
                 <input id='ncTypeSetupActivationGeneral3' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.ncType.typeAdmin" [disabled]="screenIsViewOnly"
                 (ngModelChange)="domain.setEditedNcType('typeAdmin', domain.ncType.typeAdmin);"  name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:4')" >
+                <span [hidden]="screenIsViewOnly" (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REPORT_TITLE}}">{{vari[0].REPORT_TITLE}}</label>
@@ -311,6 +314,12 @@
                 (focus)="helpModalListener(vari[0].NCTYPE_RESTRICT_TASK_COMPLETE, 'Restrict_TaskIsnpComp_Editing_to', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:43')" />
                 <label>{{vari[0].NCTYPE_RESTRICT_TASK_COMPLETE}}</label>
             </div>
+            <div>
+                <input type="checkbox" id="requireCommentOnDateExtended" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
+                [(ngModel)]="domain.ncType.requireCommentOnDateExtended" (ngModelChange)="domain.setEditedNcType('requireCommentOnDateExtended', domain.ncType.requireCommentOnDateExtended);"
+                />
+                <label>{{vari[0].REQUIRE_COMMENT_ON_DATE_EXTENDED}}</label>
+            </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}">{{vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
                 <select id='ncTypeSetupActivationGeneralDropdown4' class="form-control" [(ngModel)]="domain.ncType.reqAssignBeforeComplete" style="max-width:140px" [disabled]="screenIsViewOnly"
@@ -360,7 +369,7 @@
                         <input type="radio" value="K" [(ngModel)]="domain.ncType.splitNcWithTaskPlan" [disabled]="screenIsViewOnly" id="splitNcWithTaskPlanK"
                         (ngModelChange)="domain.setEditedNcType('splitNcWithTaskPlan', domain.ncType.splitNcWithTaskPlan)"
                         (focus)="helpModalListener(vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K, 'When_Splitting_an_NC', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:47')" >
-                        <label class="ng-binding">{{vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K}} - {{domain.ncType.splitNcWithTaskPlan}}</label>
+                        <label class="ng-binding">{{vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K}}</label>
                     </div>
                     <div class="col-xs-12">
                         <input type="radio" value="P" [(ngModel)]="domain.ncType.splitNcWithTaskPlan" [disabled]="screenIsViewOnly" id="splitNcWithTaskPlanP"
@@ -393,3 +402,5 @@
         </div>
     </div>
 </div>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

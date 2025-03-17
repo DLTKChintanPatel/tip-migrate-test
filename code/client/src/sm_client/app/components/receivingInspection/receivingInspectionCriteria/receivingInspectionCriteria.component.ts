@@ -39,7 +39,7 @@ import { RICriteriaAuxRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { EditorPreparingEvent, RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { RIInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIInspectSaveRequestDTO.model';
 import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
@@ -230,6 +230,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.userAcceptedWarnings = [];
 
         this.firstLoad = true;
+        if(this.domain.isInitiationCompleting) {
+            this.domain.clearRiInitiateFlags();
+        }
         this.setEditingStatus()
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_RECORD_CHANGED", (event) => {
             this.firstLoad = true;
@@ -242,7 +245,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         this.canEditCriteriaGridAndResults = false;
         this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
-        if (!objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
+        if (!objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria && !this.domain.isInitiationStarted) {
             this.setEditingStatus();
             this.loadData();
         }
@@ -320,6 +323,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteria = this.domain.RICriteriaListData[0] ?? {};
             this.domain.selectedCriteriaIndex = 0;
             this.currentModifiedRICriteriaPKList = [];
+            if(this.domain.isInitiationCanceled) {
+                this.domain.RICriteriaListData = [];
+                this.dataGrid.getGridInstance().refresh();
+            }
             this.changeSelectedRow();
             this.loadInspectionData();
         });
@@ -491,6 +498,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.setEditingStatus();
         }
         this.setMeasurementFailed();
+        this.riCriteriaGridDataSource.refreshMapSource();
         this.loadAuxillaryData().then(() => {
             this.domain.previewCriteria = false;
             this.domain.initiationCriteria = false;
@@ -769,10 +777,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             "mode": 'none'
         };
         gridConfig.height = 300;
-        gridConfig.onRowPrepared = ( e ) => {
+        gridConfig.onRowPrepared = (e: RowPreparedEvent<RICriteriaRecordDTO, RICriteriaRecordDTO>) => {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
-                if (this.domain.riSetup.activateFirstArticle == 'T' && e.data.firstarticle == 'T') {
+                if (e.data.intCritType == 'U') {
                     $log.info( 'faiComplete', e );
                     $(e.rowElement).addClass('tip-yellow-background');
                 }
@@ -832,15 +840,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
-                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
-                    && this.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                if (e.dataField == 'passQty' && e.parentType == 'dataRow' && !this.canEditQtyFields(e.row.data)) {
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !(e.row.data.sampleSize >= 0
-                    && (e.row.data.measurementType == 'A' || (e.row.data.measurementType == 'V' && e.row.data.measurementReq == 'T'))
-                    && this.countRIResultRows(e.row.data.riResultPk) == 1)) {
+                if (e.dataField == 'failQty' && e.parentType == 'dataRow' && !this.canEditQtyFields(e.row.data)) {
                     e.cancel = true;
                     return;
                 }
@@ -1095,6 +1099,21 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         return gridConfig;
     }
 
+	canEditQtyFields(data: any): boolean {
+		return (data.sampleSize >= 0
+			&& (!this.isNonBlankAttributeCriteria(data) || (data.measurementType == 'A' && data.sampleSize > 1) 
+				|| this.isMeasureRequiredForVariableCriteria(data))
+			&& this.countRIResultRows(data.riResultPk) == 1);
+	}
+
+	isNonBlankAttributeCriteria(criteria: any): boolean {
+		return criteria.measurementType == 'A' && criteria.critType !== 'X';
+	}
+
+	isMeasureRequiredForVariableCriteria(criteria: any): boolean {
+		return criteria.measurementType == 'V' && criteria.measurementReq == 'T';
+	}
+
     changeSelectedRow(){
         this.dataGrid?.getGridInstance().selectRows([this.domain.selectedCriteria], false );
     }
@@ -1126,7 +1145,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
 
         if (!this.canEditCriteriaGridAndResults) {
-            if (this.domain.getFlagChange()) {
+            if (this.domain.getFlagChange() && !this.domain.isInitiationStarted) {
                 // This case will never arise but just to be safe we added it if data was edited by any means.
                 this.domain.cancelChanges();
                 if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
@@ -1160,7 +1179,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         } else if (selectedRowsData.length > 0) {
             let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
             if (futureRowIndex != this.domain.selectedCriteriaIndex) {
-                if (this.domain.selectedCriteria.riResultPk != this.domain.RICriteriaListData[futureRowIndex].riResultPk) {
+                if (this.domain.selectedCriteria.riResultPk != this.domain.RICriteriaListData[futureRowIndex].riResultPk
+                    && this.domain.selectedCriteria.critCode != this.domain.RICriteriaListData[futureRowIndex].critCode
+                ) {
                     let rows: RICriteriaRecordDTO[] = [];
                     for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
                         if (this.domain.RICriteriaListData[i].riResultPk == this.domain.selectedCriteria.riResultPk) {

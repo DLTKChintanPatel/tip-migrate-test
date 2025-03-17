@@ -28,12 +28,14 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   @Input() type?: AllowedTypes = 'date';
   /**
    * In format: yyyy-MM-dd | yyyy-MM-dd hh:mm a. E.g 2021-06-30, 2021-06-30 02:50 PM
+   * Default is '1753-01-01'
    */
-  @Input() min?: string;
+  @Input() min?: string = "1753-01-01";
   /**
    * In format: yyyy-MM-dd | yyyy-MM-dd hh:mm a. E.g 2021-06-30, 2021-06-30 02:50 PM
+   * Default is '9999-12-31'
    */
-  @Input() max?: string;
+  @Input() max?: string = "9999-12-31";
   /**
    * The message that will be shown when the date is out of the min-max range. The following static method can be used to generate this type of message: getDefaultDateOutOfRangeMessage and this is called by default
    */
@@ -41,9 +43,9 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   /**
    * Whether the date out of range warning should be shown in modal.
    * If false, then a red popover warning will be shown just below the date box.
-   * By default false.
+   * By default true.
    */
-  @Input() showMessageInModal?: boolean;
+  @Input() showMessageInModal?: boolean = true;
   /**
    * The css class for the dx date box element
    */
@@ -52,6 +54,8 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
    * Alternate of ngClass
    */
   @Input() cssClassMap?: any;
+
+  @Input() cssStyle?: string;
   /**
    * If true, then the date box will be read-only
    */
@@ -68,6 +72,10 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
    * If showSeconds is true, then the datetime field will show seconds
    */
   @Input() showSeconds?: boolean;
+  /**
+   * dx-date-box's width
+   */
+  @Input() width?: string;
   @Output() valueChange = new EventEmitter<any>();
   @Output() onValueChanged = new EventEmitter<any>();
   @Output() onFocusOut = new EventEmitter<any>();

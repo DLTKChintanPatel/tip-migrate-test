@@ -1,6 +1,4 @@
-// LINT_TAG 9F8C2F13E54ED86909D934F39BF6AB6D3C141C8C2310053B7092D18F116B1439
 'use strict';
-import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
@@ -29,6 +27,7 @@ import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { LoginIdQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -163,6 +162,10 @@ export class ipInspectResultService {
         return this.angularDataService.saveLabelData(params).pipe(
             map(response => response.body)
         );
+    }
+
+    getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
     }
 
     getDispositionListColumns ( lang, self) {
@@ -807,6 +810,12 @@ export class ipInspectResultService {
             map(response => response.body)
         );
     }
+
+    getLinkedNCCount ( params: GetTotalNcQtyForLinkedNCRequestDTO ) {
+         return this.angularDataService.getLinkedNCCount(params).pipe(
+             map(response => response.body)
+         );
+     }
 
 }
 

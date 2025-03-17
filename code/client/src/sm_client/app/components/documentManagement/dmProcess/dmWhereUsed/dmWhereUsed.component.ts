@@ -10,6 +10,7 @@ import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
 import { DmWhereUsed } from "src/sm_client/app/common/dataservice/domain/dmWhereUsed.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 
 @Component({
     selector: 'dm-where-used',
@@ -25,8 +26,8 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
     @ViewChild("dmWhereUsedGrid") dmWhereUsedGrid: GridComponent;
 
     constructor(private dmWhereUsedService: DmWhereUsedService, dmProcessService: DmProcessService, 
-        domain: DmProcessDomain, tipSharedService: TipSharedService) {
-        super('dmWhereUsed', domain, tipSharedService, dmProcessService);
+        domain: DmProcessDomain, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super('dmWhereUsed', domain, tipSharedService, dmProcessService, notificationService);
     }
 
     ngOnInit(): void {
@@ -57,7 +58,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         if (this.domain.dmData.dmRecord) {
             let params: DmDocumentManagementRequestDTO = {
                 "dmsn":         this.domain.dmData.dmRecord.dmsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.dmData.dmRecord.businessUnit
             };
             this.dmWhereUsedService.getDmWhereUsedList(params).subscribe(data => {
                 if (data.message) {

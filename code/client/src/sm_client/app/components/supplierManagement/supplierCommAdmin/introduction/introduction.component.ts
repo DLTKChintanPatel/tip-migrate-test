@@ -59,10 +59,6 @@ export class Introduction extends SupplierCommAdminCommonController implements O
         return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showIntroMtsn == 'F';
     }
 
-    isShowTodaysDateDisabled() {
-        return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showTodaysDate == 'F';
-    }
-
     isShowAttentionDisabled() {
         return this.isFieldReadOnly() || this.domain.currentSelectedRecord.showAttention == 'F';
     }

@@ -40,7 +40,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { getRestrictSupplierParamInfoObj } from 'src/sm_client/app/utils/tipUtils';
+import { getRestrictSupplierParamInfoObj, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 export type AttachmentUploadDTO = {
@@ -77,7 +77,6 @@ export class DmProcessCommonController extends BaseComponentController {
     isFromUIConfiguration: boolean;
     goToApprovals: boolean;
     receiving: boolean;
-    notificationService: NotificationService;
     goingToStateWithoutSaving: string;
     userAcceptedAllWarnings: boolean;
     focusId: string;
@@ -87,14 +86,16 @@ export class DmProcessCommonController extends BaseComponentController {
     isRecordLockProcessing: boolean = false;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
-            public dmProcessService: DmProcessService) {
+            public dmProcessService: DmProcessService, public notificationService: NotificationService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;      
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.returnLanguage();
-	if (!this.domain.startMs) {
+	    if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
-        }    } 
+        }    
+        this.notificationService = notificationService;
+    } 
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
@@ -237,6 +238,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
@@ -394,9 +396,14 @@ export class DmProcessCommonController extends BaseComponentController {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = this.dataUpdated.bind(this);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
         }
         return elementToView;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.dataUpdated();
     }
 
     dataUpdated(): void {
@@ -632,6 +639,9 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     listGridSelect(rowData: DmDocument, nav: boolean = false, override: boolean = false, ignoreRowDataUse = false): void {
+        if(this.domain.isFetchingDmRecord) {
+            return;
+        }
         $log.info('listGridSelect', rowData);
         if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
@@ -651,8 +661,10 @@ export class DmProcessCommonController extends BaseComponentController {
                 "loginId":      self.userData.loginId,
                 "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
             };
+            this.domain.isFetchingDmRecord = true;
             this.dmProcessService.getDmRecord(request)
                 .subscribe(data => {
+                    this.domain.isFetchingDmRecord = false;
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
                         this.uiRouter.stateService.go('app.dashboard');
@@ -687,6 +699,7 @@ export class DmProcessCommonController extends BaseComponentController {
     refreshSelectedRecord(): void {
         
         let self = this;
+        this.domain.isRecordRefreshing = true;
 
         let request: DmRecordGetRequestDTO = {
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
@@ -706,8 +719,8 @@ export class DmProcessCommonController extends BaseComponentController {
                         this.domain.setScreenViewOnly(this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
                     }
                     self.domain.setDmData(data);
-
                     this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                    this.domain.dispatchEvent("RECORD_REFRESHED");
 
                     if(this.isDifferentBusinessUnit()) {
                         this.domain.setScreenViewOnly(true);
@@ -791,7 +804,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "dmsn":         this.domain.dmData.dmRecord.dmsn
             };
             $log.info('params: ' + params);
-            this.dmProcessService.unlockDocument(params, cleanup);
+            this.dmProcessService.unlockDocument(params, cleanup).subscribe(() => {});
             this.updateLockStatus(0, false);
         }
     }
@@ -829,7 +842,7 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    handleValidationErrors(message: string, validationFailed?: boolean, validateOwnerAuthor?: string[]): void  {
+    handleValidationErrors(message: string, validationFailed?: boolean, validateOwnerAuthor?: string[], lookUpValidations?: boolean): void  {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
@@ -894,9 +907,45 @@ export class DmProcessCommonController extends BaseComponentController {
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
-                    this.showNextWarningMessage(savedDataWarningMsgs);
+                    if (lookUpValidations) {
+                        this.showNextWarningMessageForLookUp(savedDataWarningMsgs);
+                    } else {
+                        this.showNextWarningMessage(savedDataWarningMsgs);
+                    }
                 }
             }
+        }
+    }
+
+    showNextWarningMessageForLookUp(savedDataWarningMsgs: string[]): void {
+        if (savedDataWarningMsgs.length > 0) {
+            let fieldName = savedDataWarningMsgs[0];
+            let notFoundFieldLabels: string[] = [];
+            savedDataWarningMsgs.forEach(fieldName => {
+                let label = '';
+                if (this.lookUpUIElementById) {
+                    label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
+                } else {
+                    label = this.getDisplayLabel(fieldName);
+                }
+                notFoundFieldLabels.push(this.vari[0][label]);
+            });
+            let errorMsg = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        savedDataWarningMsgs = [];
+                        this.showNextWarningMessageForLookUp(savedDataWarningMsgs);
+                    } else {
+                        this.focusId = fieldName;
+                        if (this.warningClickOk != null) {
+                            this.warningClickOk();
+                        }
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData();
         }
     }
 
@@ -1130,9 +1179,7 @@ export class DmProcessCommonController extends BaseComponentController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    if (this.notificationService) {
-                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
-                    }
+                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
                 }
             }
         });

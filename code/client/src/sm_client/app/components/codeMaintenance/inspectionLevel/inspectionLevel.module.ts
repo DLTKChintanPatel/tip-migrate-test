@@ -24,7 +24,7 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ InspectionLevel ],
-  entryComponents: []
+  
 })
 class InspectionLevelModule { }
 

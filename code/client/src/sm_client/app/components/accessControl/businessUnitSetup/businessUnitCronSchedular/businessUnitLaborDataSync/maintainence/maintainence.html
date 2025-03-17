@@ -44,12 +44,17 @@
                     <span class="slider round"></span>
                 </label>
                 <label>{{vari[0].ERRORS}}</label>
+
+                <label class="switch">
+                    <input id="showAll" type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleSwitchToShowRecords('SHOWALL')" 
+                        [checked]="showAllRecords" />
+                    <span class="slider round"></span>
+                </label>
+                <label>{{vari[0].SHOW_ALL}}</label>
             </div>
         </div>
     </div>
     <div class="row">
-        <!-- ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" -->
-
         <div class="col-xs-12" *ngFor="let agent of agentGrids; let i = index;">  
             <label style="margin-top: 10px;">{{gridLabel[agent.grid]}}</label>
             <div>

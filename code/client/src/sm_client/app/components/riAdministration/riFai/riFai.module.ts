@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -11,11 +12,13 @@ import { riFaiState } from "./riFai.state";
 import { RiFaiInspectModule } from "./riFaiInspect/riFaiInspect.module";
 import { RiFaiListModule } from "./riFaiList/riFaiList.module";
 import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 
 @NgModule({
     imports: [
       FormsModule,
+		TipTrimSpaceModule,
       CommonModule,
       PartNumberFindFormModule,
       SupplierFindFormModule,
@@ -24,6 +27,7 @@ import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
       RiFaiQueryModule,
       RiFaiListModule,
       RiFaiInspectModule,
+      TipDownloadFileModule,
       UIRouterModule.forChild({
           states: [
             riFaiState

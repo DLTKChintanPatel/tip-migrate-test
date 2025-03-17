@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { sampleMethodFormViewState } from './sampleMethodFormView.state';
@@ -11,6 +12,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   imports: [
     DxCheckBoxModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     UIRouterModule.forChild({

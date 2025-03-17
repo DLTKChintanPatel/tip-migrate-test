@@ -83,6 +83,13 @@
     <drop></drop>
   </database-object>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_USER_SETTINGS006" ON "G_USER_SETTINGS" ("LOGINID", "MODULE", "GENERIC_NAME", "SPECIFIC_NAME", "S_DATA", "VERSION")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>

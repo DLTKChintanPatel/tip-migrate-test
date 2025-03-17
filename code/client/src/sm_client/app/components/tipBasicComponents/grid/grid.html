@@ -47,13 +47,22 @@
     (onFocusedCellChanged)="gridConfig.onFocusedCellChanged && gridConfig.onFocusedCellChanged($event)"
     (onKeyDown)="gridConfig.onKeyDown && gridConfig.onKeyDown($event)"
     >
-
+   
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
         [mode]="gridConfig.columnChooser.mode" [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
+        <dxo-search
+        [enabled]="true"
+       ></dxo-search>
+  
+      <dxo-selection
+        [allowSelectAll]="true"
+        [selectByClick]="true"
+        [recursive]="false"
+      ></dxo-selection>
     </dxo-column-chooser>
-
+    
     <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating" 
     [allowDeleting]="gridConfig.editing.allowDeleting" [allowAdding]="gridConfig.editing.allowAdding" 
     [texts]="gridConfig.editing.texts ?? {}" [confirmDelete]="gridConfig.editing.confirmDelete ?? true"
@@ -87,6 +96,7 @@
         [showCheckBoxesMode]="getShowCheckBoxesMode()">
     </dxo-selection>
 
+
     <dxo-paging *ngIf="gridConfig.paging" [pageSize]="gridConfig.paging.pageSize" [enabled]="gridConfig.paging.enabled">
     </dxo-paging>
 
@@ -109,8 +119,10 @@
     [showPageSizeSelector]="gridConfig.pager.showPageSizeSelector"
     [showInfo]="gridConfig.pager.showInfo"
     [showNavigationButtons]="gridConfig.pager.showNavigationButtons"
+    [infoText]="gridConfig.pager.infoText"
     >
     </dxo-pager>
+    
     <dxo-master-detail *ngIf="gridConfig.masterDetail" [enabled]="gridConfig.masterDetail.enabled" [template]="gridConfig.masterDetail.template"></dxo-master-detail>
     <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
                 [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
@@ -126,6 +138,12 @@
             </div>
         </ng-container>
     </ng-container>
+    <dxo-load-panel
+        [text]="gridConfig.loadPanel.text"
+        [showIndicator]="gridConfig.loadPanel.showIndicator"
+        [showPane]="gridConfig.loadPanel.showPane">
+  </dxo-load-panel>
+  
 </dx-data-grid>
 
 <div id="{{gridContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">

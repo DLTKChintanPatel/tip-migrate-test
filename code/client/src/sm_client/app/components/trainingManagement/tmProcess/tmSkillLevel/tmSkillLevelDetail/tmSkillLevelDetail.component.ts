@@ -152,6 +152,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
             this.domain.deleteDisable = true;
             this.domain.recordEdited = true;
         }
+        
     }
 
     loadData(): void {

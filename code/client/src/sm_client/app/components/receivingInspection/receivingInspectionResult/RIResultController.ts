@@ -34,13 +34,17 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
-import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { RICriteriaRecordDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 // For handling the common functionality
 @Component({
@@ -108,6 +112,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     zoomElement: ZoomElementDataType;
     acceptingRiTransactPkList: number[];
     changedNonTraceableOpenQuantity: number;
+    linkedNCExist: boolean;
     
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
@@ -170,7 +175,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_RECEIVING_INSPECTION_CHANGES', () => {
             this.isInspectionComplete = false;
-            this.saveRiResult();
+            this.saveRiResult(this);
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
             this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec) ?? {};
@@ -304,13 +309,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
         this.defaultUiFields();
         this.loadUiExisting().then(()=>{
-            let uiView = this.getUILayoutView();
-            this.domain.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(uiView);
-            this.initUISortingOptions();
-            this.loadCustomElementsData();
+            let uiView: TipQaUiElement[][] = this.getUILayoutView();
             uiView.forEach(view => {
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
             });
+            this.domain.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(uiView);
+            this.initUISortingOptions();
+            this.loadCustomElementsData();
             if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
@@ -524,7 +529,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.riFaTrans = data.riFaTrans ? data.riFaTrans : [];
                 if (this.riFirstArticle.faiComplete == 'T') {
                     this.isInspectionComplete = true;
-                    this.saveRiResult();
+                    this.saveRiResult(this);
                 } else {
                     this.initializeFaiCompletion();
                 }
@@ -537,13 +542,28 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     isFailingCriteriaNullOrEmptyChildNcsn(criteria: RICriteriaRecordDTO): boolean {
-        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn) && (this.name == "nonTraceableResultRI" || (this.name == "traceableResultRI" && criteria.serialNum)) &&
-            ((criteria.measurementType == 'A' && criteria.attribute == 'FAIL')
-                || (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)))) {
-            return true;
-        } else {
-            return false;
+        if (criteria.failQty > 0 && isNullOrEmpty(criteria.childNcsn)) {
+            if (criteria.measurementType == 'A' && criteria.attribute == 'FAIL') {
+                return true;
+            } else if (criteria.measurementType == "V" && criteria.measure !== null && !this.isMeasurementPass(criteria.measure, criteria.specMin, criteria.specMax, criteria.target, criteria.toleranceType)) {
+                if (this.name == "nonTraceableResultRI") {
+                    return true;
+                } else if (this.name == "traceableResultRI") {
+                    if (isNullOrEmpty(criteria.serialNum) && (
+                        !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode) 
+                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().heatCode) 
+                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().dateCode))
+                    ) {
+                        return true;
+                    } else if (this.domain.riSetup.requireSerialMeasurements == 'F') {
+                        return true;
+                    } else if (this.domain.riSetup.requireSerialMeasurements == 'T' && !isNullOrEmpty(criteria.serialNum)) {
+                        return true;
+                    }
+                }
+            }
         }
+        return false;
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
@@ -570,7 +590,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.performInspectionComplete(ignoreRequiredToolValidation);
                 }
             }).catch(err => { });
-        }   
+        } else {
+            this.performInspectionComplete(ignoreRequiredToolValidation);
+        }  
     }
 
     performInspectionComplete(ignoreRequiredToolValidation?: boolean){
@@ -598,7 +620,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             } else {
                                 this.submitSpcData().then(() => {
                                     this.isInspectionComplete = true;
-                                    this.saveRiResult();
+                                    this.saveRiResult(this);
                                 }).catch((err) => {
                                     this.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
                                 });
@@ -615,7 +637,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         if (ignoreRequiredToolValidation || this.domain.riSetup.toolNumbersEntered == "N" || this.validateRequiredTools()) {
                             this.submitSpcData().then(() => {
                                 this.isInspectionComplete = true;
-                                this.saveRiResult();
+                                this.saveRiResult(this);
                             }).catch((err) => {
                                 let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1030,44 +1052,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
     }
 
-    validateRiResult(fai) {
-        let focusId = '';
-        let message = '';
-        let softUmMessage = '';
-
-        if (this.domain.riSetup.reqInspectorRemarks == 'P' && (!this.domain.modifiedRiIdentRec.riRecord.resultText || this.domain.modifiedRiIdentRec.riRecord.resultText == '')) {
-            message += this.getVariMessage('INSPECT_REMARKS_HARD') + '\n';
-            focusId = 'lotResult';
-        }
-
-        if (this.domain.riSetup.reqInspectorRemarks == 'M' && !this.resultAcceptedWarnings.includes('lotResult') && (!this.domain.modifiedRiIdentRec.riRecord.resultText || this.domain.modifiedRiIdentRec.riRecord.resultText == '')) {
-            softUmMessage += this.getVariMessage('INSPECT_REMARKS_SOFT') + '\n';
-            focusId = 'lotResult';
-        }
-
-        // this is validated on the server side. does not need to be validated on both
-        // if (this.domain.riSetup.reqInspectorAttach == 'T' && !this.domain.modifiedRiIdentRec.riRecord.attachmentGrp) {
-        //     message += this.getVariMessage('REQ_ONE_ATTACHMENT') + '\n';
-        //     focusId = 'lotResult';
-        // }
-
-        if (message) {
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
-                this.doFocus(focusId);
-            });
-        } else if (softUmMessage) {
-            this.messageDialogBoxService.show(softUmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.resultAcceptedWarnings.push('lotResult');
-                    this.saveRiResult(fai);
-                } else {
-                    this.doFocus(focusId);
-                }
-            });
-        }
-        return message == '' && softUmMessage == '';
-    }
-
     validateFai() {
         let isValid = true;
         if (!this.riFirstArticle.faiType || this.riFirstArticle.faiType == "") {
@@ -1076,94 +1060,128 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.doFocus('faiType');
             });
         }
-        if ((this.riFirstArticle.faiType == "P") && (!this.riFirstArticle.reason || this.riFirstArticle.reason == "")) {
+        if ((!this.riFirstArticle.reason || this.riFirstArticle.reason == "")) {
             isValid = false;
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 this.doFocus('faiPartialReason');
             });
         }
         return isValid;
     }
 
-    saveRiResult(fai?, approvalToggle?) {
-        if (fai && !this.validateFai()) {
+    getLinkedNCCount (): Promise<void> {
+        let params: GetTotalNcQtyForLinkedNCRequestDTO = {
+            "modLinkFrom":  "RI",
+            "modLinkSN":    this.domain.currentSelectedRI.risn,
+            "businessUnit": this.domain.currentSelectedRI.businessUnit
+        };
+        return firstValueFrom(this.receivingInspectionService.getLinkedNCCount( params )).then(data => {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if( data.linkedNcCount > 0 ){
+                    this.linkedNCExist = true;
+                    this.messageDialogBoxService.show(this.vari[0].FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                        this.doFocus('faiComplete');
+                    });
+                }
+            }
+        });
+    }
+
+    async saveRiResult(self: RIResultController, fai?: boolean, approvalToggle?: boolean): Promise<void> {
+        if (fai && !self.validateFai()) {
             return;
         }
 
-        if (this.resultAcceptedWarnings.length == 0 && this.isInspectionComplete) {
-            this.resultAcceptedWarnings = [];
-            // this.validateRiResult(fai);  //All validation already happens at the server, so we don't need to validate now
+        self.linkedNCExist = false;
+        if ( self.riFirstArticle.faiComplete == 'T' ) {
+            if ( self.domain.currentSelectedRI && self.domain.currentSelectedRI.risn ) {
+                await self.getLinkedNCCount().then(() => {});
+            }
         }
-        this.faiSave = fai ? true : false;
+
+        if (self.linkedNCExist) {
+            return;
+        }
+
+        if (self.resultAcceptedWarnings.length == 0 && self.isInspectionComplete) {
+            self.resultAcceptedWarnings = [];
+        }
+        self.faiSave = fai ? true : false;
         let params: RiResultSaveRequestDTO = {
-            "risn":                 lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord.risn),
-            "businessUnit":         lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord.businessUnit),
-            "riRecord":             lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord),
+            "risn":                 lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord.risn),
+            "businessUnit":         lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord.businessUnit),
+            "riRecord":             lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord),
             "inspectorMemoChanged": false,
-            "transactList":         lodash.cloneDeep(this.convertDateForRiTransactRecord(this.domain.currentRITraceableResultList)),
-            "userAcceptedWarnings": lodash.cloneDeep(this.resultAcceptedWarnings),
+            "transactList":         lodash.cloneDeep(self.convertDateForRiTransactRecord(self.domain.currentRITraceableResultList)),
+            "userAcceptedWarnings": lodash.cloneDeep(self.resultAcceptedWarnings),
             "approvalToggle":       approvalToggle ? true : false
         };
-        // this.resultAcceptedWarnings = [];
-        if ((this.isInspectionComplete || fai) && !approvalToggle) {
+        // self.resultAcceptedWarnings = [];
+        if ((self.isInspectionComplete || fai) && !approvalToggle) {
             params.completeInspection = true;
         }
 
-        if (this.name == "nonTraceableResultRI") {
-            params.riRecord.qtyAccepted = this.quantities.qtyAcceptedNew;
-            params.riRecord.qtyRejected = this.quantities.qtyRejectedNew;
-            params.riRecord.qtyMrb = this.quantities.qtyMrbNew;
-            params.riRecord.qtyScrap = this.quantities.qtyScrapNew;
-            params.riRecord.qtyDestroyed = this.quantities.qtyDestroyedNew;
-            params.riRecord.qtyOpen = this.quantities.qtyOpenNew;
+        if (self.name == "nonTraceableResultRI") {
+            params.riRecord.qtyAccepted = self.quantities.qtyAcceptedNew;
+            params.riRecord.qtyRejected = self.quantities.qtyRejectedNew;
+            params.riRecord.qtyMrb = self.quantities.qtyMrbNew;
+            params.riRecord.qtyScrap = self.quantities.qtyScrapNew;
+            params.riRecord.qtyDestroyed = self.quantities.qtyDestroyedNew;
+            params.riRecord.qtyOpen = self.quantities.qtyOpenNew;
         }
-        if(this.domain.editClosedComment) {
-            params.editClosedComment = this.domain.editClosedComment;
-            this.domain.editClosedComment = "";
+        if(self.domain.editClosedComment) {
+            params.editClosedComment = self.domain.editClosedComment;
+            self.domain.editClosedComment = "";
         }
         params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
         params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
         params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
-        if (this.domain.modifiedRiIdentRec.riRecord.resultText != this.domain.riIdentRec.riRecord.resultText) {
-            params.inspectorMemoText = this.domain.modifiedRiIdentRec.riRecord.resultText;
+        if (self.domain.modifiedRiIdentRec.riRecord.resultText != self.domain.riIdentRec.riRecord.resultText) {
+            params.inspectorMemoText = self.domain.modifiedRiIdentRec.riRecord.resultText;
             params.inspectorMemoChanged = true;
         }
         if (fai) {
-            this.riFirstArticle.faiOrgCode = this.riFirstArticle.vnumber;
-            params.riFirstArticle = this.riFirstArticle;
+            self.riFirstArticle.faiOrgCode = self.riFirstArticle.vnumber;
+            params.riFirstArticle = self.riFirstArticle;
             params.faiScopeMemoChanged = false;
-            if (this.actualScopeMemoText != this.scopeMemoText) {
-                params.faiScopeMemoText = this.scopeMemoText;
+            if (self.actualScopeMemoText != self.scopeMemoText) {
+                params.faiScopeMemoText = self.scopeMemoText;
                 params.faiScopeMemoChanged = true;
             }
-            params.faTransList = this.riFaTrans;
+            params.faTransList = self.riFaTrans;
         }
         let promiseValidation ;
         if (params.completeInspection == true) {
-            promiseValidation = this.validateInspectionCompleteForInventoryList(params);
+            promiseValidation = self.validateInspectionCompleteForInventoryList(params);
         } else {
             promiseValidation = new Promise(res => {
                 res([]);
             });
         }
         promiseValidation.then(() => {
-            this.receivingInspectionService.saveRiResult(params).subscribe(data => {
+            self.receivingInspectionService.saveRiResult(params).subscribe(data => {
                 if (data.message) {
-                    this.handleValidationErrors(data.message);
+                    self.handleValidationErrors(data.message);
                 } else {
-                    this.updateDmWhereUsedList();
-                    this.resultAcceptedWarnings = [];
-                    // angular.element('#faiCompletionModal').modal('hide');
-                    hideModal(this.faiCompletionModal.nativeElement);
-                    this.domain.setFlagChange(false);
-                    if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                        this.unlockRecord(this.domain.currentSelectedRI.risn);
-                    }
-                    // this.scope.$broadcast('RELOAD_RI_RESULT');
-                    this.domain.dispatchEvent("RELOAD_RI_RESULT");
+					self.updateDmWhereUsedList();
+                    self.saveCustomElementsData().then(() => {
+                        self.resultAcceptedWarnings = [];
+                        // angular.element('#faiCompletionModal').modal('hide');
+                        hideModal(self.faiCompletionModal.nativeElement);
+                        self.domain.setFlagChange(false);
+                        if (self.domain.currentSelectedRI && self.domain.currentSelectedRI.risn > 0) {
+                            self.unlockRecord(self.domain.currentSelectedRI.risn);
+                        }
+                        // self.scope.$broadcast('RELOAD_RI_RESULT');
+                        self.domain.dispatchEvent("RELOAD_RI_RESULT");
+                    });
                 }
             });
         }).catch(err => {
+            console.log("RIResultController.saveRiResult failure : " + err);
         });
     }
 
@@ -1315,7 +1333,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             return false;
         } else {
             this.domain.focusId = "";
-            this.saveRiResult(this.faiSave);
+            this.saveRiResult(this, this.faiSave);
             return true;
         }
     }
@@ -1421,7 +1439,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         return deferred.promise;
     }
 
-    loadCriteriaData() {
+    loadCriteriaData(): Promise<void>{
         let params = {
             "businessUnit": this.userData.businessUnit,
             "risn":         this.domain.currentSelectedRI.risn
@@ -1431,10 +1449,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return warningMessage;
+                return Promise.reject(warningMessage);
             } else {
                 this.domain.actualCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
-                return [];
+                return Promise.resolve();
             }
         });
     }
@@ -1678,7 +1696,56 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
     }
 
-    actuallyGenerateNc(qtyInsp, qtyMrb, isSerialNumValidated?) {
+    async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        criteriaList.forEach(criterion => {           
+            let attachListToCombine: AttachmentRequestDTO[] = [];
+            if(this.domain.riSetup.critInstToNc == 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0,
+                    businessUnit:   criterion.originatingBusinessUnit ? criterion.originatingBusinessUnit : "",
+                    moduleType:     "RI"
+                };
+                attachListToCombine.push(attachment);
+            }
+            if(this.domain.riSetup.critRmrkToNc == 'T') {
+                let attachment = {
+                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
+                    businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
+                    moduleType:     "RI"
+                }
+                attachListToCombine.push(attachment);
+            }
+            if(!listNullOrEmpty(attachListToCombine)) {
+                let list: CombineAttachmentRequestDTO = {
+                    attachListToCombine: attachListToCombine,
+                    destBusinessUnit:    criterion.businessUnit,
+                    destModuleType:      "NC"
+                }
+                allAttachListToCombine.push(list);
+            }
+        });
+        if(allAttachListToCombine.length > 0) {
+            let params: AllCombineAttachmentRequestDTO = {
+                allAttachListToCombine: allAttachListToCombine,
+            }
+            const data = await firstValueFrom(this.receivingInspectionService.getCombinedAttachmentGrp(params));
+            if(!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let combinedAttachGrpList = data.combinedAttachmentGrpList;
+                for ( let i = 0; i < criteriaList.length; i++) {
+                    listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
+                }
+            }
+            return Promise.resolve();
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    async actuallyGenerateNc(qtyInsp, qtyMrb, isSerialNumValidated?) {
         let evaluations = [];
         var uniqueCriterias = getUniqueCriterias(lodash.cloneDeep(this.selectedFailedCriteria));
         let mrbSerials = this.getSelectedMrbSerials();
@@ -1691,9 +1758,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             evaluations.push({
                 "letter":     this.getLetterFromNumber(i),
                 "defectCode": uniqueCriterias[i].defectCode,
-                "ncDesc":     this.getInstructionsText(uniqueCriterias[i]) + this.getResultsText(uniqueCriterias[i]) + this.getCriteriaText(uniqueCriterias[i])
+                "ncDesc":     this.getInstructionsText(uniqueCriterias[i]) + this.getResultsText(uniqueCriterias[i]) + this.getCriteriaText(uniqueCriterias[i]),
             });
         }
+
+        await this.createInstResultCombinedAttachmentGrp(evaluations, uniqueCriterias);
+
         let riRecord = Object.assign({}, this.domain.riIdentRec.riRecord);
         riRecord.qtyInsp = qtyInsp;
         riRecord.qtyMrb = qtyMrb;
@@ -1853,7 +1923,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.saveMultiRow([ criterion ]);
         }
         this.isInspectionComplete = false;
-        this.saveRiResult();
+        this.saveRiResult(this);
         this.loadData();
         setTimeout(() => {
             this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
@@ -1997,7 +2067,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     markRiApproved() {
-        this.saveRiResult(false, true);
+        this.saveRiResult(this, false, true);
     }
 
     saveConfiguration() {

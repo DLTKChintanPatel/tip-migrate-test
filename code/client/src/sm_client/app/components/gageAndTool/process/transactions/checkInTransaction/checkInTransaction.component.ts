@@ -22,7 +22,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Observable } from 'rxjs';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -670,9 +670,13 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     checkInTransactionDataResponse(params: TransactionInRequestDTO): Observable<TransactionInResponseDTO> {
         if (this.domain.screenName == "FromSupplier") {
-            let dateFields: string[] = ["shipperDate", "lastCalDate", "dueDate", "outDate", "contractAuthDate", "supplierAuthDate", "calDueDate", "inDateCompleted","inDate"];
+            let dateFields: string[] = ["shipperDate", "lastCalDate", "contractAuthDate", "supplierAuthDate", "calDueDate", "inDateCompleted","inDate"];
+            let dateTimeFields: string[] = ["outDate", "dueDate"];
             params.transactionList.forEach(transactRecord => {
                 this.convertStringToDateFieldForSpecificFields(transactRecord, dateFields);
+            });
+            params.transactionList.forEach(transactRecord => {
+                this.convertFieldsToDateTimeFormat(transactRecord, dateTimeFields);
             });
             return this.checkInTransactionService.saveGtTransactionInFromSupplier(params as SaveGtTransactionInFromSupplierRequestDTO);
         } else if (this.domain.screenName == "TransferIn") {
@@ -682,10 +686,14 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             });
             return this.checkInTransactionService.saveGtTransactionInTransferIn(params as SaveGtTransactionInTransferInRequestDTO);
         } else if (this.domain.screenName == "ByEmployee") {
-            let dateFields: string[] = ["outDate", "dueDate", "calDueDate", "inDate"];
+            let dateFields: string[] = ["calDueDate", "inDate"];
+            let dateTimeFields: string[] = ["outDate", "dueDate"];
             params.transactionList.forEach(transactRecord => {
                 this.convertStringToDateFieldForSpecificFields(transactRecord, dateFields);
-            })
+            });
+            params.transactionList.forEach(transactRecord => {
+                this.convertFieldsToDateTimeFormat(transactRecord, dateTimeFields);
+            });
             return this.checkInTransactionService.checkInTransactionInByEmployee(params as SaveGtTransactionInByEmployeeRequestDTO);
         } else if (this.domain.screenName == "FromCustomer") {
             let dateFields: string[] = ["statusCodeDate", "recalcCalStatusDate", "contractAuthDate", "contractPostDate", "calDueDate", "inDate"];
@@ -700,7 +708,15 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     convertStringToDateFieldForSpecificFields(object: any, dateFieldList: string[]) {
         dateFieldList.forEach(dateFieldKey => {
             if(!lodash.isUndefined(object[dateFieldKey])) {
-                object[dateFieldKey] = frmtDateToDate(object[dateFieldKey]); 
+                object[dateFieldKey] = dateToFrmtDate(object[dateFieldKey]); 
+            }
+        })
+    }
+
+    convertFieldsToDateTimeFormat(object: any, dateFieldList: string[]) {
+        dateFieldList.forEach(dateFieldKey => {
+            if(!lodash.isUndefined(object[dateFieldKey])) {
+                object[dateFieldKey] = dateToFrmtDateDetailed(object[dateFieldKey]); 
             }
         })
     }
@@ -762,6 +778,10 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     allowCancelCheckIn(): boolean {
         return !this.domain.recordEdited && lodash.size(this.domain.originalTreeListData) > 0;
+    }
+
+    allowEdit(): boolean {
+        return lodash.size(this.domain.selectedRows) > 0;
     }
 
     cancelCheckInTransaction(): void {

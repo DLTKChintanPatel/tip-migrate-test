@@ -1,11 +1,12 @@
 import {BrowserModule} from '@angular/platform-browser';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
 // import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 // import {UpgradeModule} from '@angular/upgrade/static';
 import { ComponentModule } from './components/components.module';
 import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { httpInterceptorProviders} from './common/dataservice/http-interceptor-providers'
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { MessageDialogBoxModule } from './components/messageDialogBox/messageDialogBox.module';
@@ -35,51 +36,47 @@ import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
 import { MotdPopUpModule } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.module';
 
-@NgModule({
-  imports: [
-    BrowserModule,
-    HttpClientModule,
-    // UpgradeModule,
-    // UIRouterUpgradeModule,
-    CommonModule,
-    FormsModule,
-    ComponentModule,
-    MessageDialogBoxModule,
-    AssetTypeStockRoomSelectModule,
-    TipSfeClockModule,
-    TipSfeMultiOpClockModule,
-    TipTreeListModule,
-    TipAttachmentBarModule,
-    OperationFindFormModule,
-    TipDownloadFileModule,
-    DxLoadPanelModule,
-    DxHtmlEditorModule,
-    TipMenuItemComponentsModule,
-    AppStateModule,
-    GtNotificationTemplateModule,
-    MotdPopUpModule,
-    ModalModule.forRoot(),
-    UIRouterModule.forRoot({
-        states: [
-            appState
-        ],
-        useHash: true
-      }),
-  ],
-  providers: [
-    httpInterceptorProviders,
-    {
-      provide: APP_INITIALIZER,
-      useFactory: initializeApp,
-      deps: [RestService, AngularDataService, UserService],
-      multi: true,
-    },
-  ],
-  bootstrap: [AppComponent],
-  declarations: [AppComponent],
-  entryComponents: [ SpecInstWithDataSegmentsComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
-})
+@NgModule({ 
+    bootstrap: [AppComponent],
+    declarations: [AppComponent],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA], 
+    imports: [BrowserModule,
+        // UpgradeModule,
+        // UIRouterUpgradeModule,
+        CommonModule,
+        FormsModule,
+		TipTrimSpaceModule,
+        ComponentModule,
+        MessageDialogBoxModule,
+        AssetTypeStockRoomSelectModule,
+        TipSfeClockModule,
+        TipSfeMultiOpClockModule,
+        TipTreeListModule,
+        TipAttachmentBarModule,
+        OperationFindFormModule,
+        TipDownloadFileModule,
+        DxLoadPanelModule,
+        DxHtmlEditorModule,
+        TipMenuItemComponentsModule,
+        AppStateModule,
+        GtNotificationTemplateModule,
+        MotdPopUpModule,
+        ModalModule.forRoot(),
+        UIRouterModule.forRoot({
+            states: [
+                appState
+            ],
+            useHash: true
+        })], providers: [
+        httpInterceptorProviders,
+        {
+            provide: APP_INITIALIZER,
+            useFactory: initializeApp,
+            deps: [RestService, AngularDataService, UserService],
+            multi: true,
+        },
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 
 export class AppNgModule {
 

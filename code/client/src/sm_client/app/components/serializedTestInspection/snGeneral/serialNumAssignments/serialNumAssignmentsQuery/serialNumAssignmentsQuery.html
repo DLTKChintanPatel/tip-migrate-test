@@ -196,7 +196,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].ASSET_NUMBER}}" >{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='serialNumAssignmentsQuery21' type="text" class="form-control"  [(ngModel)]="domain.queryObject.assetNumber"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:20')">
+                                <input id='serialNumAssignmentsQuery21' type="text" class="form-control" validate-number min="0" max="999999999" [(ngModel)]="domain.queryObject.assetNumber"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:20')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

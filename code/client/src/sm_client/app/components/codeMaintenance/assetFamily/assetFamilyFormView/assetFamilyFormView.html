@@ -139,8 +139,14 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label>{{vari[0].DATE_REVISED}}</label>
-                    <input id='assetFamilyFormView10' type="datetime" class="form-control" [(ngModel)]="record.dateModified" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:11')" >
+                    <tip-date-field
+                        type="datetime"
+                        inputId="assetFamilyFormView10"
+                        className="form-control"
+                        [(value)]="record.dateModified"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '3cf9f50c8a2ee97ee60a243081c70d39a02cc47ceacbf348fc126aa4251483cc:11')" 
+                        readOnly="true">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="col-md-2 col-sm-6">

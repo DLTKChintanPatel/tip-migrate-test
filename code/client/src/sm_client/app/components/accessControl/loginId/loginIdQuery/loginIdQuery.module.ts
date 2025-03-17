@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -12,11 +13,13 @@ import { SecurityGroupFindFormModule } from "../../../common/findFormAngular/sec
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { LoginIdQueryComponent } from "./loginIdQuery.component";
 import { loginIdQueryState } from "./loginIdQuery.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         SupplierFindFormModule,
         SecurityGroupFindFormModule,
@@ -26,6 +29,7 @@ import { loginIdQueryState } from "./loginIdQuery.state";
         SupplierFindFormModule,
         CustomerFindFormModule,
         DxCheckBoxModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 loginIdQueryState

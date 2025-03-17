@@ -12,6 +12,7 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { IpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/ipCritRequiredTools.model';
 import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
 import { IpPwadmin } from 'src/sm_client/app/common/dataservice/domain/ipPwadmin.model';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
 
@@ -186,6 +187,9 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: IpCriteria) {
+        if (isNullOrUndefined(currentSelectedRecord)) {
+            currentSelectedRecord  = {};
+        }
         this.currentSelectedRecord = currentSelectedRecord;
         this.record = lodash.cloneDeep(this.currentSelectedRecord);
     }

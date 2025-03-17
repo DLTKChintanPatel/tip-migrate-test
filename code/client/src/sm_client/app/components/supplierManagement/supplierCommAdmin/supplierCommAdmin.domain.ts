@@ -33,10 +33,12 @@ export class SupplierCommAdminDomain implements DomainInterface {
     origCommAdminMemoData: any;
     origLetterSetupQmData: any;
     customTabSettings: CustomTabInfoListSettings;
+    mtsnFlagMap = new Map<string, string>();
 
     constructor() {
         this.menuAccessKey = 'SRfrmSrLetterText468';
         this.tabInfoList = this.getCustomTabInfoList();
+        this.prepareMtsnFlagMap();
         this.clear();
     }
 
@@ -296,6 +298,13 @@ export class SupplierCommAdminDomain implements DomainInterface {
         this.currentSelectedRecord.showGoalSummary = "F";
     }
 
+    prepareMtsnFlagMap(): void {
+        this.mtsnFlagMap.set("addressMtsn", "updateAddressText");
+        this.mtsnFlagMap.set("introMtsn", "updateIntroText");
+        this.mtsnFlagMap.set("trendsMtsn", "updateTrendsText");
+        this.mtsnFlagMap.set("goalsMtsn", "updateGoalsText");
+        this.mtsnFlagMap.set("closeMtsn", "updateCloseText");
+    }
 }
 
 type LetterSetupQmDataType = {

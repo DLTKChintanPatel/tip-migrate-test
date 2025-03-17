@@ -73,10 +73,10 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!gridCanEdit || screenReadOnly" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="!gridCanEdit || screenReadOnly" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
@@ -89,9 +89,6 @@
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button id='caTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button"  [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="resequence()">{{vari[0].RESEQUENCE_PLAN}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="!canCompleteReopen || screenReadOnly">Complete/Reopen</button>
@@ -183,7 +180,7 @@
 
 <ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="options.setValue($event.value)">
+        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressValueChanged(options, $event)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
@@ -200,7 +197,7 @@
 
 <ng-template #completeByEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="options.setValue($event.value)">
+        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressValueChanged(options, $event)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
     </div>
@@ -210,3 +207,4 @@
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [approvalOnly]="false" [parentScope]="thisContext" ></tip-reassignee-find-form>
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>

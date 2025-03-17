@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riSkipLotGeneralQueryState } from './riSkipLotGeneralQuery.state';
 import { RiSkipLotGeneralQuery } from './riSkipLotGeneralQuery.component';
@@ -13,6 +14,7 @@ import { PartGroupFindFormModule } from "../../../common/findFormAngular/partGro
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

@@ -44,13 +44,21 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label class="wrap-lablel">{{vari[0].FROM}}</label>
-                                    <input id='riMaintainLocByInspectionQuery3' type="date" class="form-control" max="9999-12-31" [(ngModel)]="domain.queryData.dateRecFrom"
-                                        (focus)="helpModalListener(vari[0].FROM, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:2')" >
+                                    <tip-date-field
+                                        inputId="riMaintainLocByInspectionQuery3"
+                                        className="form-control"
+                                        [(value)]="domain.queryData.dateRecFrom"
+                                        (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:2')">
+                                    </tip-date-field>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="wrap-lablel">{{vari[0].TO}}</label>
-                                    <input id='riMaintainLocByInspectionQuery4' type="date" class="form-control" max="9999-12-31" [(ngModel)]="domain.queryData.dateRecTo"
-                                        (focus)="helpModalListener(vari[0].TO, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:3')" >
+                                    <tip-date-field
+                                        inputId="riMaintainLocByInspectionQuery4"
+                                        className="form-control"
+                                        [(value)]="domain.queryData.dateRecTo"
+                                        (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:3')">
+                                    </tip-date-field>
                                 </div>
                             </div>
                         </fieldset>
@@ -132,7 +140,7 @@
                         <div class="input-group add-on" style="width: 100%;">
                             <input id='riMaintainLocByInspectionQuery9' type="text" class="form-control" list="factoryMRUList" [(ngModel)]="domain.queryData.factoryCode" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:9')" >
-                            <span (click)="openFactoryFindForm()" ng-hide="readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                            <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                             <datalist id="factoryMRUList">

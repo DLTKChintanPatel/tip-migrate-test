@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { serverLogMaintenanceState } from './serverLogMaintenance.state';
@@ -13,6 +14,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         GridModule,

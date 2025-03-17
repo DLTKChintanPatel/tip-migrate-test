@@ -1,4 +1,5 @@
 import { TipDownloadFileModule } from './../../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TcmWorkOrderRelationComponent } from './tcmWorkOrderRelation.component'
 import { UIRouterModule } from '@uirouter/angular';
 import { tcmWorkOrderRelationState } from './tcmWorkOrderRelation.state';
@@ -12,6 +13,7 @@ import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/fin
     imports: [ 
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipDownloadFileModule,
         WorkOrderFindFormModule,
         UIRouterModule.forChild({
@@ -22,7 +24,7 @@ import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/fin
         TcmWorkOrderRelationListModule
     ],
     declarations: [TcmWorkOrderRelationComponent],
-    entryComponents: []
+    
 })
 class TcmWorkOrderRelationModule { }
 export { TcmWorkOrderRelationModule };

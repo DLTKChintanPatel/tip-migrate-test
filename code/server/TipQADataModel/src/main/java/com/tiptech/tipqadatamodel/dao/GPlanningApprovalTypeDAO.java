@@ -28,7 +28,11 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
         sql.append("	G_PLANNING_APPROVAL_TYPE.BUSINESS_UNIT, \n");
         sql.append("	G_PLANNING_APPROVAL_TYPE.WHO_MODIFIED, \n");
         sql.append("	G_PLANNING_APPROVAL_TYPE.DATE_MODIFIED, \n");
-        sql.append("	G_PLANNING_APPROVAL_TYPE.REQUIRE_COMPLETE_CM \n");
+        sql.append("	G_PLANNING_APPROVAL_TYPE.REQUIRE_COMPLETE_CM, \n");
+        sql.append("	G_PLANNING_APPROVAL_TYPE.SEND_EMAIL_AT_STATUS_WAITING, \n");
+        sql.append("	G_PLANNING_APPROVAL_TYPE.ACTIVATE_PARALLEL_EMAIL, \n");
+        sql.append("	G_PLANNING_APPROVAL_TYPE.MFG_PLAN_NOTI_TEMPLT, \n");
+        sql.append("	G_PLANNING_APPROVAL_TYPE.WORK_ORDER_NOTI_TEMPLT \n");
         sql.append("FROM \n");
         sql.append("	G_PLANNING_APPROVAL_TYPE \n");
         sql.append("LEFT JOIN G_PLAN_APPR_TYPE_APPR_GRP ON \n");
@@ -102,6 +106,10 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
             type.setWhoModified((String)item[5]);
             type.setDateModified(item[6] != null ? (Date)item[6] : null);
             type.setRequireCompleteCm((String)item[7]);
+            type.setSendEmailAtStatusWaiting((String)item[8]);
+            type.setActivateParallelEmail((String)item[9]);
+            type.setMfgPlanNotiTemplt((String)item[10]);
+            type.setWorkOrderNotiTemplt((String)item[11]);
             response.add(type);
         }
         return response;

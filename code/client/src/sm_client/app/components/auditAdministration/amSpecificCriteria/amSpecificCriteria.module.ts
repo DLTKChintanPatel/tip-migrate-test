@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { AmSpecificCriteriaQueryModule } from './amSpecificCriteriaQuery/amSpecificCriteriaQuery.module';
@@ -22,6 +23,7 @@ import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirect
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     UIRouterModule.forChild({
       states: [
         amSpecificCriteriaState
@@ -42,7 +44,7 @@ import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirect
     TipAttributeDirectivesModule,
   ],
   declarations: [ AmSpecificCriteria ],
-  entryComponents: []
+  
 })
 class AmSpecificCriteriaModule { }
 

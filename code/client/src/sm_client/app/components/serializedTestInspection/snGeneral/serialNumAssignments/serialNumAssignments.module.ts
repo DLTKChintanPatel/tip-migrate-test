@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { SerialNumAssignmentsQueryModule } from './serialNumAssignmentsQuery/serialNumAssignmentsQuery.module';
@@ -13,8 +14,7 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
 import { DxHtmlEditorModule } from "devextreme-angular";
 
 @NgModule({
-  imports: [
-    CommonModule,
+  imports: [TipTrimSpaceModule, CommonModule,
     UIRouterModule.forChild({
       states: [
         SerialNumAssignmentsState
@@ -30,7 +30,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
     DxHtmlEditorModule
   ],
   declarations: [ SerialNumAssignments ],
-  entryComponents: []
+  
 })
 class SerialNumAssignmentsModule { }
 

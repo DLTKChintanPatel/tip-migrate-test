@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -18,6 +19,7 @@ import { gtOverdueAssetsState } from './gtOverdueAssets.state';
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     SupplierFindFormModule,
     LocationFindFormModule,
     ToolTypeFindFormModule,
@@ -34,7 +36,7 @@ import { gtOverdueAssetsState } from './gtOverdueAssets.state';
     })
   ],
   declarations: [ GtOverdueAssets ],
-  entryComponents: []
+  
 })
 class GtOverdueAssetsModule { }
 

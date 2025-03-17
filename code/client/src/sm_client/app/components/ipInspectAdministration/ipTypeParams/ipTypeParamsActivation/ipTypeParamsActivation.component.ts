@@ -1,6 +1,6 @@
 // LINT_TAG DBF2F4A51E624D9658B5DAFFABF59873D22AD8CC30A63CA07463077202634747
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpTypeParamsActivationService } from './ipTypeParamsActivation.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
@@ -9,6 +9,9 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 
 @Component({
 	selector: 'ip-type-params-activation',
@@ -22,12 +25,16 @@ export class IpTypeParamsActivation extends IpTypeParamsCommonController impleme
     messageDialogBoxService: MessageDialogBoxService;
     displayInspMenuItemsArray: BasicDropdownElement[];
 
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
+
     constructor(ipTypeParamsActivationService: IpTypeParamsActivationService, ipTypeParamsDomain: IpTypeParamsDomain, 
         ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService) {
         super("ipTypeParamsActivation", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
         this.domain = ipTypeParamsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -69,6 +76,17 @@ export class IpTypeParamsActivation extends IpTypeParamsCommonController impleme
 
     ipTypeChanged() {
         this.domain.allowIpTypeValidation = true;
+        this.dataChanged();
+    }
+    
+    openLoginIdFindForm(): void {
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+    
+    loginIdFindFormGridClickOK(rows: FindFormLoginIdDTO[]): void {
+        this.domain.selectedListRow.typeAdmin = rows[0].loginId;
         this.dataChanged();
     }
 

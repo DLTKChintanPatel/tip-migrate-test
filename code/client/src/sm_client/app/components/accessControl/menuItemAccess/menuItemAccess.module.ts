@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 
@@ -12,6 +13,7 @@ import { MenuItemAccessDetailsModule } from "../menuItemAccess/menuItemAccessDet
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     SecurityGroupListModule,
     MenuItemAccessDetailsModule,
     UIRouterModule.forChild({
@@ -21,7 +23,7 @@ import { MenuItemAccessDetailsModule } from "../menuItemAccess/menuItemAccessDet
     }),
   ],
   declarations: [ MenuItemAccess ],
-  entryComponents: []
+  
 })
 class MenuItemAccessModule { }
 

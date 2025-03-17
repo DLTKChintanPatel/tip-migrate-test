@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { charManagementFormViewState } from './charManagementFormView.state';
@@ -19,11 +20,13 @@ import { TipAdminUiDrawerModule } from '../../tipBasicComponents/tip-admin-ui-dr
 import { SpecificCriteriaFormViewModule } from '../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.module';
 import { RiSpecificCriteriaFormViewModule } from '../../riAdministration/riSpecificCriteria/riSpecificCriteriaFormView/riSpecificCriteriaFormView.module';
 import { DxCheckBoxModule, DxLoadIndicatorModule } from 'devextreme-angular';
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     GridModule,
     TipAttributeDirectivesModule,
@@ -33,6 +36,7 @@ import { DxCheckBoxModule, DxLoadIndicatorModule } from 'devextreme-angular';
     RiSpecificCriteriaFormViewModule,
     SpecificCriteriaFormViewModule,
     DxLoadIndicatorModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         charManagementFormViewState

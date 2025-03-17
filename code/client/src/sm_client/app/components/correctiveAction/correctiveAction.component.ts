@@ -46,6 +46,7 @@ import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { copyLinkToClipboard } from "../../utils/clipboardUtils";
 import { caIdentificationState } from "./caIdentification/caIdentification.state";
 import { ClipboardLinkParamsType } from "../../utils/utilTypes";
+import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -101,6 +102,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     reassignmentSupplier: string;
     isCreateApprovalGroup: boolean;
     caTaskPlanGridData: CaTaskPlanDTO[];
+    moduleName: string;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -125,6 +127,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
         this.domain.popup5WhyComponent.componentSetter(element);
     }
+    @ViewChild(TipPopupComponent) set tipPopupInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
+    }
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -133,6 +138,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
+
+    @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {
+        this.domain.tipPopupComponent.componentSetter(element);
+    }
 
 	constructor(public uiRouter: UIRouter,
 		public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
@@ -165,7 +174,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		this.domain.pwadminLoaded = this.getPwadmin();
         this.setCaTypeAllowEdit();
         this.getSubscriptionIdentifiers();
+		this.subscribeToEventQueueService(this.domain, "REVERSE_CA", (queryArg) => {
+            this.doReverseCa(queryArg.payload.comments, queryArg.payload.assignTo);
+        });
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
+        this.moduleName = "CA";
     }
 
     ngOnDestroy(): void {
@@ -369,6 +382,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     documentReversalClickOk () {
         let comments = this.documentReversalCommentModel;
+        this.domain.reverseComments = comments;
         if ( this.domain.getCaData().caTypes && this.domain.getCaData()?.caTypes?.rvrsCmntPrmpt === 'T' ) {
             if ( this.domain.getCaData()?.caTypes?.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -413,8 +427,12 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
             this.correctiveActionService.reverseCa( params ).subscribe( data => {
                 if ( data?.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-					this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message == 'ASSIGN_LOGIN') {
+                        this.domain.dispatchEvent('OPEN_FORCE_LOGIN_MODAL', data.loginIdList);
+                    } else {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     if ( data.isCreateApprovalGroup ) {
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
@@ -472,7 +490,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 canSave = true;
             }
         }
-        if (this.domain.getCaRecord() && this.domain.getCaRecord()?.caStatus && this.domain.getCaRecord()?.caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" && this.isEditingRecord()) {
+        if (this.domain.getCaRecord() && this.domain.getCaRecord()?.caStatus && this.domain.getCaRecord()?.caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336?.accessType == "V" && this.isEditingRecord()) {
             canSave = true;
         }
         return canSave;
@@ -1630,5 +1648,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 this.domain.dispatchEvent("CA_RECORD_PROCESS")
             });
         }
+    }
+
+    tipPopupOkClicked(data: popupOkClickType) : void {
+        this.domain.popupOkClickedData = data;
+        this.domain.dispatchEvent("TIP_POPUP_OK_CLICKED");
     }
 }

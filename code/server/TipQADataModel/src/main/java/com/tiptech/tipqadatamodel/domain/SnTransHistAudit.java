@@ -112,6 +112,7 @@ public class SnTransHistAudit  extends DomainBase {
 
      private String workOrderStatus;
     private Long mfgPercentageCmplt;
+    private String nextWorkCenter;
 
     public SnTransHistAudit() {
     }
@@ -798,6 +799,14 @@ public class SnTransHistAudit  extends DomainBase {
 
     public Long getMfgPercentageCmplt() {
         return mfgPercentageCmplt;
+    }
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
     }
 
     public void setMfgPercentageCmplt(Long mfgPercentageCmplt) {
