@@ -28,7 +28,7 @@ import { DuplicateInventoryForSingleUseItemNumberResultDTO } from 'src/sm_client
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AddMaterialAllocationToGridRequestDTO } from 'src/sm_client/app/common/dataservice/dto/addMaterialAllocationToGridRequestDTO.model';
 import { ValidateInventoryForSingleUseItemNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateInventoryForSingleUseItemNumberRequestDTO.model';
-import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DeleteMaterialAllocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteMaterialAllocationRequestDTO.model';
 import { SaveMaterialAllocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMaterialAllocationRequestDTO.model';
 import { MaterialAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/materialAllocationDTO.model';
@@ -71,7 +71,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     workingQty: number;
     pnList: string[];
     expireWarining: string;
-    lowerGridDataListByInvItemNumber: ExtdAddMaterialAllocationToGridResponseDTO;
+    lowerGridDataByInvItemNumber: ExtdAddMaterialAllocationToGridResponseDTO;
     overrideComments: string;
     drawRedBorder: boolean;
     materialExpirSupOverrideFlag: boolean;
@@ -345,18 +345,27 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.keyExpr = [ 'imMaterialAllocationPk', 'workOrder' ];
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if (this.domain.lowerGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.domain.currentLowerSelectedRecord;
-                if (isObjectNullOrEmpty(lastSelectedRow)) {
+                if (keys.length == 0 && (isObjectNullOrEmpty(lastSelectedRow) || isNullOrUndefined(lastSelectedRow.imMaterialAllocationPk))) {
                     e.component.selectRowsByIndexes([0]);
-                    this.domain.currentLowerSelectedRecord = e.component.getSelectedRowsData()[0];
                 } else {
-                    e.component.selectRows([this.domain.currentLowerSelectedRecord], false);
+                    let newLowerSelectedRecord = !isNullOrUndefined(this.lowerGridDataByInvItemNumber) ?
+                                                  this.lowerGridDataByInvItemNumber.materialAllocation 
+                                                : this.domain.currentLowerSelectedRecord;
+                    let key = {
+                        'imMaterialAllocationPk': newLowerSelectedRecord.imMaterialAllocationPk,
+                        'workOrder':              newLowerSelectedRecord.workOrder
+                    }
+                    e.component.selectRows([key], false);
+                    this.lowerGridDataByInvItemNumber = null;
                 }
             }
         };
@@ -623,8 +632,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                                             });
                                         }
                                     } else {
-                                        this.lowerGridDataListByInvItemNumber = result;
-                                        this.addToLowerGrid(this.lowerGridDataListByInvItemNumber);
+                                        this.lowerGridDataByInvItemNumber = result;
+                                        this.addToLowerGrid(this.lowerGridDataByInvItemNumber);
                                     }
                                     this.clearInventoryItemNumber();
                                     this.doFocus('invItemNumberMaterialAllocation');
