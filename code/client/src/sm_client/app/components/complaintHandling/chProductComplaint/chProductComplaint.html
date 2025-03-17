@@ -29,6 +29,14 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button 
+                            id='preFillClosureCommentsButtonId'
+                            class="btn btn-sm btn-primary btn-md" 
+                            type="button" 
+                            *ngIf="isPreFillClosureButtonVisible()"
+                            [disabled]="isPreFillClosureButtonDisabled()"
+                            (click)="openClosureComments()" 
+                        >{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                         <button id='chProductComplaintButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
@@ -40,13 +48,6 @@
                     </div>
                 </div>
             </div>
-
-<!--             <div class="col-sm-3">
-                <label>{{vari[0].REVISED_BY}}</label><input id='chProductComplaint1' type="text" class="form-control" [(ngModel)]="chLineItem.loginid" readonly name="none" autocomplete="off">
-            </div>
-            <div class="col-sm-3">
-                <label>{{vari[0].DATE_REVISED}}</label><input id='chProductComplaint2' type="text" class="form-control" [(ngModel)]="chLineItem.ndate" readonly name="none" autocomplete="off">
-            </div> -->
         </div>
         <tip-admin-ui-drawer 
             connectWith="#CHProductComplaintParentId .tipitem"
@@ -165,11 +166,6 @@
             &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
             &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
         </div>
-        <!-- <div class="fixed-footer-button" ng-show="domain.isFromChUIConfig && userData.isWebAdmin && chTypeDomain && !chTypeDomain.showHistory && userData.menuAccessMap.CHfrmChType506.accessType == 'E'">
-            <div class="div-display-inline">
-                <button id='chProductComplaintButton11' class="btn btn-primary btn-md" type="button" name="button" (click)="saveConfiguration()">{{vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
     </div>
 </div>
 
@@ -207,9 +203,7 @@
     aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
+            <div class="modal-body" style="white-space:pre-wrap;">{{warningMessage}}</div>
             <div class="modal-footer">
                 <button id='chProductComplaintButton15' type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYesValidation()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
@@ -236,9 +230,6 @@
         </div>
     </div>
 </div>
-
-<!-- Reassign and Find Assignee model -->
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm'></tipreassigneefindform> -->
 
 <!-- loginIdModal model -->
 <div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -303,7 +294,6 @@
                                 [readOnly]="true"
                                 [disabled]="false"
                             ></dx-html-editor>
-                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly [(ngModel)]="standardDispoModalValue"></textarea> -->
                         </div>
                     </div>
                 </div>
@@ -418,17 +408,45 @@
     </div>
 </div>
 
+<div class="modal" id="closureCommentsModal" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].CLOSURE_COMMENTS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">
+                    <dx-html-editor id='closureCommentsHTMLEditor' #closureCommentsEditorComponent
+                        [(value)]="closureCommentsModel"
+                        [readOnly]="getIsStatusViewOnly()"
+                    ></dx-html-editor>
+                </div>
+                <div class="row">
+                    <tip-attachment-bar #closureAttachmentBarComponent
+                        [vari]="vari"
+                        [(settings)]="closureAttachmentSettings"
+                        (saveAttachmentGrp)="saveClosureAttachment($event)"
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='saveClosureCommentsButtonId' type="button" class="btn btn-default" 
+                    (click)="saveClosureComments()"
+                >{{vari[0].OK}}</button>
+                <button id='cancelClosureCommentsButtonId' type="button" class="btn btn-primary" 
+                    data-dismiss="modal" ng-mousedown="cancelClosureComments()"
+                >{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindFormComponent.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
 
-<!-- Part Number Find Form -->
 <tip-part-number-find-form #partNumberFindFormFromChProdComp [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform> -->
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->
-
-<!-- Data segment find form -->
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
 <tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
@@ -437,7 +455,5 @@
 <tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
 <tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindFormComponent.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
 <tip-program-find-form [lang]="vari[0]" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-<!-- <tipstandardtextfindform lang="vari[0]" pagescope="vm" *ngIf='domain.findFormLoaded.tipstandardtextfindform'></tipstandardtextfindform> -->
-<!-- <tiploginidfindform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tiploginidfindform'></tiploginidfindform> -->
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 

@@ -23,7 +23,7 @@ import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassi
     }),
   ],
   declarations: [DmTypeApprovalGroup],
-  entryComponents: []
+  
 })
 class DmTypeApprovalGroupModule { }
 

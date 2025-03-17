@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -14,12 +15,15 @@ import {SerialAssignFindFormModule} from "../../../../common/findFormAngular/ser
 import {ProjectFindFormModule} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.module";
 import {ContractFindFormModule} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import {CustomerFindFormModule} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 internalCustSerialNumRelQueryState

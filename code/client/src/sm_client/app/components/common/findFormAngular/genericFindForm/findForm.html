@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div #findFormElement [className]="modalClass" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 660px;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 *ngIf="modalTitle" class="modal-title text-center">{{modalTitle}}</h5>
@@ -9,12 +9,12 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li #queryTabMenuItem role="presentation" class="tablinks active" [hidden]="gridOnlyFindForm">
-                        <a [attr.title]="lang['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab()">
+                        <a [attr.title]="lang['QUERY']" class="inner_tab wrap-lablel" (click)="navigateToQueryTab(true)">
                             {{lang["QUERY"]}}
                         </a>
                     </li>
                     <li #listTabMenuItem role="presentation" class="tablinks" [hidden]="gridOnlyFindForm">
-                        <a [attr.title]="lang['LIST']" class="inner_tab wrap-lablel" (click)="navigateToListTab()">
+                        <a [attr.title]="lang['LIST']" class="inner_tab wrap-lablel" (click)="navigateToListTab(true)">
                             {{lang["LIST"]}}
                         </a>
                     </li>

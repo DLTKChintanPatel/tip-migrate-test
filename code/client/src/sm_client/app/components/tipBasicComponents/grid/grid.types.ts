@@ -1,5 +1,5 @@
 import { DxDataGridComponent } from "devextreme-angular";
-import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoPagingComponent, DxoRowDraggingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
+import { DxoColumnChooserComponent, DxoEditingComponent, DxoExportComponent, DxoFilterRowComponent, DxoGroupingComponent, DxoGroupPanelComponent, DxoHeaderFilterComponent, DxoLoadPanelComponent, DxoPagingComponent, DxoRowDraggingComponent, DxoScrollingComponent, DxoSelectionComponent, DxoSortingComponent, DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent,
     ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent,
@@ -7,8 +7,10 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
     EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
-import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
-import DevExpress from "devextreme";
+import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
+import { GridHelper } from "./gridHelper.util";
+import { LoadOptions } from "devextreme/data";
+
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
     id?: string;
@@ -70,6 +72,13 @@ export type PagingConfig = {
     pageSize?: DxoPagingComponent["pageSize"]
  
 }
+
+export type GridLoadingPanelConfig = {
+    showIndicator?: DxoLoadPanelComponent["showIndicator"];
+    showPane?: DxoLoadPanelComponent["showPane"];
+    text?: DxoLoadPanelComponent["text"];
+}
+
 export type ScrollingConfig = {
     mode?: DxoScrollingComponent["mode"];
     showScrollbar?: DxoScrollingComponent["showScrollbar"];
@@ -159,11 +168,56 @@ export type TipGridConfig<TRowData> = {
     stateStoring?: StateStoringConfig,
     toolbar?: ToolbarConfig,
     rowDragging?: RowDraggingConfig,
-    masterDetail?: MasterDetailConfig
+    masterDetail?: MasterDetailConfig,
+    loadPanel?: GridLoadingPanelConfig,
     // preLoadEnabled?: PreLoadEnabled
+    
 }
 
 export type TipGridDropdownDTO = {
     "key": string,
     "value": string
+}
+
+export type TipGridRowCickTrackerType = {
+	"clickTimerId"?: number,
+	"lastRowClickedId"?: any,
+}
+
+export type TipGridConfigPreparationParams = {
+	"dataSource": any, 
+	"gridContainer"?: string, 
+	"gridHelper"?: GridHelper,
+	"isListGrid"?: boolean,
+	"performTaskAfterQueryFunc": () => void,
+	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
+	"isMultiSelect"?: boolean,
+}
+
+export type TipPaginatedGridStateInfo = {
+	"currentPageIndex"?: number,
+    "pageSize"?: number,
+    "pageCount"?: number,
+    "totalCount"?: number,
+	"pageData"?: Map<number, any[]>, // do we need a map or just tracking the current page is enough?
+	"shouldUpdateSelectionOnNextLoad"?: boolean,	
+	"allSelectedRows"?: TipPaginatedGridRowMetaData[],
+	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
+	"listQueryInitiated"?: boolean,
+    "rowKey"?: string,
+
+	// below properties are to be removed along with the usages
+    "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>,
+    "selectedRowDataAcrossPagesList"?: TipPaginatedGridRowMetaData[],
+	"selectedRowIndexesInPage"?: Map<number, number[]>,
+	"selectedHeaderRowIndex"?: number,
+	"selectedHeaderRowPageIndex"?: number,
+   
+}
+
+export type TipPaginatedGridRowMetaData = {
+	"rowKey"?: any,
+    "rowIndex"? : number,
+    "pageIndex"? : number,
+    "rowData"? : any
 }

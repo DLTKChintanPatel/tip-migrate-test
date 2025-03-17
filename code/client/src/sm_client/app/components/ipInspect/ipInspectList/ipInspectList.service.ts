@@ -1,6 +1,4 @@
-// LINT_TAG E9D4112343945CE370978CE132F27249D71BC5D45B61C532D107421DCF0EE60F
 'use strict';
-import $log from 'hlog';
 import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
@@ -316,6 +314,11 @@ export class ipInspectListService {
                 "alignment": "center",
                 "dataField": 'customerNumber',
                 "caption":   lang.CUSTOMER_NUM
+            },
+            {
+                "alignment": "center",
+                "dataField": 'customerName',
+                "caption":   lang.CUSTOMER_NAME
             },
             {
                 "alignment": "center",

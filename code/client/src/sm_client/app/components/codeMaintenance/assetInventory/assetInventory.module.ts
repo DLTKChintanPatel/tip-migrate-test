@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
@@ -13,6 +14,7 @@ import { assetInventoryState } from './assetInventory.state';
     imports: [
       CommonModule,
       FormsModule,
+		TipTrimSpaceModule,
       UIRouterModule.forChild({
         states: [
           assetInventoryState
@@ -23,7 +25,7 @@ import { assetInventoryState } from './assetInventory.state';
       AssetNumberFindFormModule
     ],
     declarations: [ AssetInventory ],
-    entryComponents: []
+    
   })
   class AssetInventoryModule { }
   

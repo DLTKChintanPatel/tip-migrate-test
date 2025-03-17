@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 
 import { viewAllocationsListState } from './viewAllocationsList.state';
@@ -25,6 +26,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     TipDateFieldModule,
     TipAttributeDirectivesModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipDownloadFileModule,
     TipConditionFormatModule,
     DxHtmlEditorModule,

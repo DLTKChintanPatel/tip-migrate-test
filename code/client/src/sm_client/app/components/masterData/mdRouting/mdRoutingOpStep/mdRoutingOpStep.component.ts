@@ -8,7 +8,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
-import BaseComponentController from '../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
@@ -22,6 +22,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { MassUpdateWorkOrderComponent } from './massUpdateWorkOrder/massUpdateWorkOrder.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
 @Component({
     selector: 'md-routing-op-step',
@@ -143,13 +144,6 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 }
                 self.opRecordedEdited = false;
 
-        });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
-            if (self.domain.recordEdited && !self.forceNavigateToRouteTab) {
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                showModal("#generalRoutingOpWarningModal");
-            }
         });
 
     }
@@ -822,10 +816,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 "dataType":      'number',
                 "caption":       lang["STEP_ORDER"],
                 "allowEditing":  !this.domain.isRouteReadOnly,
-                "editorOptions": {
-                    "max": 9999999999,
-                    "min": -9999999999
-                }
+                "editorOptions": positiveIntegerValidation
             },
             {
                 "alignment":    'center',
@@ -840,10 +831,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 "dataType":      'number',
                 "caption":       lang["SUB_STEP_ORDER"],
                 "allowEditing":  !this.domain.isRouteReadOnly,
-                "editorOptions": {
-                    "max": 9999999999,
-                    "min": -9999999999
-                }
+                "editorOptions": positiveIntegerValidation
             },
             {
                 "alignment":    'center',
@@ -1204,14 +1192,14 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         }
     }
 
-    cleanup(eventType, transitionInfo) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState);
-                if (this.opRecordedEdited || this.domain.applyOrCancelShow) {
+                if ((this.opRecordedEdited || this.domain.applyOrCancelShow) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
                 }

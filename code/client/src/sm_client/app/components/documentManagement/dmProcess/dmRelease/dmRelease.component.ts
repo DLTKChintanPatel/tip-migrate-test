@@ -26,6 +26,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../commo
 import { DmCustomersDTO } from '../../../../common/dataservice/dto/dmCustomersDTO.model';
 import { DmSupplierDTO } from '../../../../common/dataservice/dto/dmSupplierDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     templateUrl: './dmRelease.html',
@@ -65,9 +66,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 	
 	constructor (private dmReleaseService: DmReleaseService, tipSharedService: TipSharedService,
-		domain: DmProcessDomain, dmProcessService: DmProcessService ) {
-		super( 'dmRelease', domain, tipSharedService, dmProcessService);    
-
+		domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService ) {
+		super( 'dmRelease', domain, tipSharedService, dmProcessService, notificationService);    
+        this.notificationService = notificationService;
     }
 
 	ngOnInit(): void {
@@ -103,6 +104,10 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
             this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
         });
 	}
 	
@@ -326,7 +331,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     this.selectedRelationIndex = 0;
                     e.component.selectRowsByIndexes( [0] );
                 } else {
-                    e.component.selectRowsByIndexes([this.notificationSelectedIndex]);
+                    e.component.selectRows([this.notificationSelectedData], false);
                 }
             }
         };
@@ -348,10 +353,12 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (!this.notificationEdited) {
-                this.notificationSelectedData = e.selectedRowsData[0];
-                this.notificationSelectedIndex = this.dmReleaseGridData.indexOf(this.notificationSelectedData);
+                if(e.selectedRowsData?.length > 0) {
+                    this.notificationSelectedData = e.selectedRowsData[0];
+                    this.notificationSelectedIndex = this.dmReleaseGridData.indexOf(this.notificationSelectedData);
+                }
             } else {
-                e.component.selectRowsByIndexes([this.notificationSelectedIndex]);
+                e.component.selectRows([this.notificationSelectedData], false);
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
@@ -361,6 +368,15 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     e.row.data.approvalGroup = args.value;
                     this.notificationEdited = true;
                 };
+            }
+        };
+        gridConfig.onCellPrepared = (e) => {
+            if (e?.rowType == "data") {
+                if(!this.isFromCurrentRelease(e.data?.docRev)) {
+                    if(e.cellElement) {
+                        e.cellElement.className = 'readonly'
+                    }
+                }
             }
         };
         return gridConfig;
@@ -380,8 +396,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         }
     }
 
-    openDmCategoryFormView(index: number): void {
+    openDmCategoryFormView(data: DmNotifications): void {
         if (this.domain.selectedListRow.dmStatus != 'VD') {
+            let index: number = this.dmReleaseGridData.indexOf(data);
             this.gridKey = this.dmReleaseGridData[index];
 			this.domain.reassignFindFormSettings = {
 				fromModule: "DM_RELEASE",
@@ -450,7 +467,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
                 if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
-                    this.unlockDocument(this.domain.dmData.dmRecord.dmsn > 0);
+                    this.unlockDocument();
                 }
                 this.domain.makeDmCopy();
                 if (this.notificationEdited) {
@@ -564,6 +581,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     cancelNotification(): void {
         this.notificationEdited = false;
+        this.notificationSelectedIndex = this.dmReleaseGridData.findIndex(item => item.dmNotificationsPk === this.notificationSelectedData.dmNotificationsPk);
         if (this.notificationSelectedData.dmNotificationsPk == 0) {
             this.dmReleaseGridData.splice(this.notificationSelectedIndex, 1);
             if (this.dmReleaseGridData.length > 0) {
@@ -703,5 +721,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 break;
         }
         return doLogout;
+    }
+
+    isFromCurrentRelease(docRev: string): boolean {
+        return this.domain?.dmData?.dmRecord?.docRev === docRev;
     }
 }

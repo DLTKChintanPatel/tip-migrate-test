@@ -82,11 +82,8 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 	}
 
     loadListData() {
-        if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 ) {
-            if (!this.domain.snParamsGridData) {
-                this.domain.snParamsGridData = [];
-            }
-        } else {
+        if (!this.domain.snParamsGridData || this.domain.snParamsGridData.length == 0 
+            || !this.tipSharedService.stateInfoService.getPreviousState().includes('app.snparams')) {
             this.snParamsHistListService.getSnParamsHistList().subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -96,8 +93,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                     this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
                     if (this.domain.snParamsGridData.length > 0) {
                         this.domain.currentSnParamsRecordIndex = 0;
-                        this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+                        this.setRecord(this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex]);
                         this.changeSelectedRow();
                     }
                     this.gridDataSource.refreshMapSource();
@@ -134,8 +130,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                     this.navigateToValidationPage();
                 } else {
                     this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
-                    this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+                    this.setRecord(this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex]);
                     this.changeSelectedRow();
                 }
             }

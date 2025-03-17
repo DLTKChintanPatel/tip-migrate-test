@@ -725,6 +725,12 @@ export class DashboardComponent
         return firstValueFrom(this.dashboardService.getActionCountData(params)).then((data) => {
             self.totalDashboardAssingedRecord = [];
             self.actionCountGridData = data.dashboardAssignedToCountList;
+
+            if((!self.actionCountGridData || self.actionCountGridData.length == 0) && params.viewSupervised) {
+                const message = this.getVariMessage("NO_SUPERVISED_USER_BY_ID").replace("%1%", params.loginid);
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+
             self.totalDashboardAssingedRecord = self.getAssingedRecordsCount(
                 self.actionCountGridData,
                 null
@@ -944,20 +950,6 @@ export class DashboardComponent
     isAddChartToDashboardModalSubmitBtnDisabled() {
         return false;
         // return !!this.addChart.title && !!this.addChart.chartType ? false : true;
-    }
-
-    normalizeSQMDashboardQueries(sqmdashboardQueries) {
-        let dashboardQueries = [];
-        try {
-            if (sqmdashboardQueries && sqmdashboardQueries.length) {
-                dashboardQueries = sqmdashboardQueries.map((item) => {
-                    return JSON.parse(item.queryDetails);
-                });
-            }
-        } catch (e) {
-            // do nothing.. this is added because JSON.parse() can throw exception if the data is inappropriate
-        }
-        return dashboardQueries;
     }
 
     fetchDashboardPreferences(userType): Promise<void> {

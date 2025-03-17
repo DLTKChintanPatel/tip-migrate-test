@@ -67,6 +67,7 @@ public class CaTaskPlanDTO {
     private Long taskSequence;
     private String followupText;
     private String taskPlanText;
+    private String reasonDateExtended;
 
     public int getIndex() {
         return index;
@@ -362,6 +363,14 @@ public class CaTaskPlanDTO {
 
     public void setTaskPlanText(String taskPlanText) {
         this.taskPlanText = taskPlanText;
+    }
+
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
     }
 
     @Override

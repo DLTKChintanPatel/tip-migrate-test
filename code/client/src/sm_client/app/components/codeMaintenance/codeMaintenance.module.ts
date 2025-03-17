@@ -266,7 +266,7 @@ import { CodeMaintenanceComponent } from "./codeMaintenance.component";
       ]
   }),
   ],
-  entryComponents: [],
+  
   declarations: [CodeMaintenanceComponent],
 })
 class CodeMaintenanceModule { }

@@ -41,6 +41,7 @@ import { FmeTypeDomain } from '../fmeAdministration/moduleSetup/fmeType/fmeType.
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
     selector: 'fme-identification',
@@ -304,7 +305,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             return false;
         }
         let supplierFieldId = [ "fmeSupplier" ];
-        let disableWhenSupRestricted = [ "siteCode", "fmeContract", "fmeProject", "customerNumber" ];
+        let disableWhenSupRestricted = [ "siteCode", "fmeContract", "fmeProject", "customerNumber", "customerName" ];
         if ((supplierFieldId.includes(element) && !lodash.get(this.domain, 'supplierRestrictionObj.hasMultipleSupplier', false))
             || disableWhenSupRestricted.includes(element) ) {
             return true;
@@ -355,12 +356,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     setValidationTypeBasedOnPoNumber() {
         this.lookUpUIElementById.get('fmeLn').validationType = this.lookUpUIElementById.get('fmePo').validationType;
+        this.lookUpUIElementById.get('releaseNum').validationType = this.lookUpUIElementById.get('fmePo').validationType;
     }
 
     setIsRequiredBasedOnPoNumber() {
-        this.lookUpUIElementById.get('fmePo').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
-        this.lookUpUIElementById.get('fmeLn').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
-        this.lookUpUIElementById.get('releaseNum').isRequired = this.domain.getFmeType().poNumberValidate == 'V';
+        this.lookUpUIElementById.get('fmePo').isRequired = this.lookUpUIElementById.get('fmePo').validationType == 'V';
+        this.lookUpUIElementById.get('fmeLn').isRequired = this.lookUpUIElementById.get('fmePo').validationType == 'V';
+        this.lookUpUIElementById.get('releaseNum').isRequired = this.lookUpUIElementById.get('fmePo').validationType == 'V';
     }
 
     loadUILayoutIdentification() {
@@ -824,7 +826,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-    openCustomerFindForm() {
+    openCustomerFindForm(focusId: string) {
+        this.focusId = focusId;
         this.customerFindForm.loadComponent().then(component => {
             component.showFindForm()
         });
@@ -833,8 +836,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent) {
         if (this.fmeRecord && selectedRows && selectedRows.length > 0) {
             this.fmeRecord.customerNumber = selectedRows[0].customer;
+            this.fmeRecord.customerName = selectedRows[0].customerName;
             this.dataModified();
-            this.focusId = "customerNumber";
             this.doFocus();
         }
     }
@@ -981,7 +984,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             "fmeProgramcode": this.makeFmeTypeValidationFieldsObject("lockProgramFld", "programValidate", null),
             "planner":        this.makeFmeTypeValidationFieldsObject("lockPlannerFld", null, null),
             "fmeBuyer":       this.makeFmeTypeValidationFieldsObject("lockBuyerFld", null, null),
-            "customerNumber": this.makeFmeTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null)
+            "customerNumber": this.makeFmeTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null),
+            "customerName":   this.makeFmeTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null)
         };
     }
 
@@ -1004,6 +1008,25 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
+            },
+            {
+                "id":                      "customerName",
+                "elementType":             "mixedcasesearchableinputnouserentry",
+                "displayLabelID":          "CUSTOMER_NAME",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSource":              this.fmeRecord,
+                "bindValue":               "customerName",
+                "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerName"),
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "maxlength":               80,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "helpdoc_key":             "CUSTOMER_NAME"
             }
         ];
         this.criticalView = [
@@ -1602,8 +1625,9 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "isReadOnly":              false,
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "customerNumber",
-                "ngClickEvent":        this.openCustomerFindForm.bind(this),
+                "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerNumber"),
                 "ngChangeEvent":       this.dataModified.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.fmeRecord, this.angularDataService),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,

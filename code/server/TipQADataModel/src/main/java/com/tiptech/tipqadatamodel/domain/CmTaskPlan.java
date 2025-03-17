@@ -57,6 +57,7 @@ public class CmTaskPlan extends DomainBase {
     private BigDecimal effectiveness;
     private long daysRequired;
     private long cmTaskPlanPk;
+    private String reasonDateExtended;
 
     public long getTpsn() {
         return tpsn;
@@ -353,4 +354,11 @@ public class CmTaskPlan extends DomainBase {
     public void setCmTaskPlanPk(long cmTaskPlanPk) {this.cmTaskPlanPk = cmTaskPlanPk;
     }
 
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
+
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 }

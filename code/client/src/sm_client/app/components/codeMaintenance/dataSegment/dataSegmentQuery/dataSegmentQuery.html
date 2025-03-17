@@ -145,9 +145,9 @@
                         <label attr.title="{{vari[0].SERIALIZED_TEST_AND_INSPECTION}}">{{vari[0].SN_MODULE}}</label>
                     </div>
                 </div>
-                <hr style="background: #ddd; height: 2px; margin: 5px 0;" [hidden]="!userData.licenseInfo.fleetManagement">
+                <hr style="background: #ddd; height: 2px; margin: 5px 0;">
                 <div class="row">
-                    <div class="col-sm-12 col-md-12" [hidden]="!userData.licenseInfo.fleetManagement">
+                    <div class="col-sm-12 col-md-12">
                         <dx-check-box id="appliesToFleetManagement"
                             [value]="undefined"
                             (onValueChanged)="checkBoxToggled($event)"

@@ -224,4 +224,6 @@ export interface AcItemMasterUiConfig extends DomainBase {
     validateSoftwareType?: string;
     validateDurationOnlyLabel?: string;
     validateTraceByLabel?: string;
+    lockPartType?: string;
+    validatePartType?: string;
 }

@@ -53,7 +53,6 @@ export class TipConditionFormatComponent implements AfterViewInit {
             "moduleType": this.moduleType
         };
         this.tipSharedService.angularDataService.getConditionalFormatSetup(params).pipe(map(response => response.body)).subscribe(data => {
-            $log.info("getSetup: ", data);
             if (data.message) {
                 this.showWarningModal(data.message);
             } else {
@@ -78,7 +77,6 @@ export class TipConditionFormatComponent implements AfterViewInit {
             "moduleType": this.moduleType
         };
         this.tipSharedService.angularDataService.getConditionalFormatList(params).pipe(map(response => response.body)).subscribe(data => {
-            $log.info("getConditionalFormatList: ", data);
             if (data.message) {
                 hideModal(this.conditionFormatModal.nativeElement);
                 this.showWarningModal(data.message);
@@ -184,15 +182,15 @@ export class TipConditionFormatComponent implements AfterViewInit {
     cloneCondition(condition: ConditionalFormatItem): void {
         let conditionFormatParams = {
             "condition":    condition,
-            "function":     "add",
+            "function":     "clone",
             "columns":  this.columns
         }
+        this.isNew = true;
         this.showList = false;
         this.conditionFormatDetailComponent.activate(conditionFormatParams);
     }
 
     setupConditionFormat() {
-        $log.info("setupConditionFormat");
         this.getSetup();
     }
     

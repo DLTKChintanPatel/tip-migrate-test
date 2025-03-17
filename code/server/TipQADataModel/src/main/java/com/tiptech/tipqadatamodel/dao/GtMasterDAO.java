@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -432,9 +433,16 @@ public class GtMasterDAO extends BaseDAO {
         }
     
     }
-    
+
     public void gtMasterSelect(StringBuilder sql) {
-        sql.append("SELECT DISTINCT ");
+        gtMasterSelect(sql, 0);
+    }
+
+    public void gtMasterSelect(StringBuilder sql, int limit) {
+        sql.append("SELECT DISTINCT  ");
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("TOP(:maxRecordCount) \n");
+        }
         sql.append("GT_MASTER.ACCURACY, \n");                                   // 0
         sql.append("GT_MASTER.ASSOCIATED_TO, \n");
         sql.append("GT_MASTER.ATTACHMENT_GRP, \n");
@@ -842,7 +850,7 @@ public class GtMasterDAO extends BaseDAO {
                 CustomDataDTO data = new CustomDataDTO();
                 data.setName(s.getSelectAs());
                 data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(item[i]);
+                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], newRec.getBusinessUnit()));
                 addFields.add(data);
             }
         }
@@ -860,7 +868,10 @@ public class GtMasterDAO extends BaseDAO {
         
         List<GtMasterDTO> records = new ArrayList<>();
 
-        gtMasterSelect( sql );
+        List<String> pMDueDateQoptionGtMasterCriteriaList = new ArrayList<>();
+
+        sql.append("WITH GtMasterQuery AS ( ");
+        gtMasterSelect( sql, limit);
         sql.append(", \n");
         sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
         sql.append(", G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT \n");
@@ -913,24 +924,59 @@ public class GtMasterDAO extends BaseDAO {
                 break;
             }
         }
-        
+
+        boolean firstRow = true;
+        boolean firstCriteria = true;
+        for (String crit : qOptions.getCriteria()) {
+            if (firstRow) {
+                sql.append(crit).append(" 1 = 1 \n");
+                firstRow = false;
+                continue;
+            }
+
+            if (firstCriteria && !startsWithAndOr(crit)) {
+                crit = "AND " + crit;
+                firstCriteria = false;
+            }
+
+            if (crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE")) {
+                pMDueDateQoptionGtMasterCriteriaList.add(
+                        crit.replace("GT_PREVENT_MAINTENANCE.PM_DUE_DATE", "FIRST_PM_DUE_DATE")
+                );
+            }  else if(crit.contains("GT_MASTER.")) {
+                pMDueDateQoptionGtMasterCriteriaList.add(
+                    crit.replaceAll("GT_MASTER.", "GtMasterQuery.")
+                );
+            } else {
+                sql.append(crit);
+                sql.append("\n");
+            }
+        }
+
+
+
+
         if(!isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.STOCK_ROOM = :stockRoom \n" );
         }
         if(!isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.GTYPE = :toolType \n" );
         }
-        for(String crit : qOptions.getCriteria()) {
+
+        sql.append(" )\n");
+        sql.append(" SELECT * FROM GtMasterQuery \n");
+        sql.append(" WHERE 1 = 1 \n");
+        for(String crit : pMDueDateQoptionGtMasterCriteriaList) {
             sql.append(crit);
             sql.append("\n");
         }
 
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append( "AND ROWNUM <= :maxRecordCount \n" );
+        }
         logger.debug("queryGtMaster: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if(limit > 0L) {
-            query.setMaxResults(limit);
-        }
         query.setParameter("busUnit", buList.get(0));
         query.setParameter("active", active);
         query.setParameterList("securityGroups", securityGroups);
@@ -951,6 +997,9 @@ public class GtMasterDAO extends BaseDAO {
         for(String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
         }
+        if (limit > 0) {
+            query.setParameter("maxRecordCount", limit);
+        }
 
         List<Object[]> queryResponse = query.list();
 
@@ -960,7 +1009,9 @@ public class GtMasterDAO extends BaseDAO {
         }
         
         return records;
-    } 
+    }
+
+
 
     public GtMaster getGtMasterByPk(long gtMasterPk) {
         Session session = sessionFactory.getCurrentSession();
@@ -1720,7 +1771,7 @@ public class GtMasterDAO extends BaseDAO {
 
     public List<GtMaster> getGtMasterRecordWithAssocaitedStatusParamPreventModUsedNotCheckedByToolNum(String toolNum, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * \n");
+        sb.append(" SELECT GT_MASTER.* \n");
         sb.append(" FROM GT_MASTER \n");
         sb.append(" LEFT JOIN GT_STATUS \n");
         sb.append(" ON GT_MASTER.GT_STATUS_CODE = GT_STATUS.GT_STATUS_CODE \n");

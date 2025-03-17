@@ -31,33 +31,33 @@ public class NcTaskPlan  extends DomainBase {
     private long attachGrpTaskPlan;
     private String isTaskPlanTextRevised;
     private String taskComplete;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateCompleted;
     private String completedBy;
     private String inspectComplete;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateInspected;
     private String inspectedBy;
     private long revision;
     private String whoModified;
-    @JsonSerialize(using= UTCDateSerializer.class)
-    @JsonDeserialize(using= UTCDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModified;
     private Long taskId;
     private Long predecessorId;
     private Long ncLetterOrd;
     private String assignTo;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateActionDue;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateExtended;
     private String extendedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)    
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private Long taskSequence;
@@ -66,6 +66,8 @@ public class NcTaskPlan  extends DomainBase {
     private String isResultTextRevised;
     private String skillLevel;
     private Long escsn;
+
+    private String reasonDateExtended;
 
     public NcTaskPlan() {
     }
@@ -379,9 +381,13 @@ public class NcTaskPlan  extends DomainBase {
         this.escsn = escsn;
     }
 
+    public String getReasonDateExtended() {
+        return reasonDateExtended;
+    }
 
-
-
+    public void setReasonDateExtended(String reasonDateExtended) {
+        this.reasonDateExtended = reasonDateExtended;
+    }
 }
 
 

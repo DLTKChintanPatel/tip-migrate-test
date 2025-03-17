@@ -7,15 +7,13 @@ import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { ChartWizardService } from "./ChartWizard.service";
 import $log from 'hlog';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
 import { CellClickEvent } from "devextreme/ui/data_grid";
 import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
 import Globalize from "jquery/globalize";
 import lodash from "lodash";
 import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
-
-
+import { Observable } from "rxjs";
 
 @Component({
     selector: 'chart-wizard',
@@ -37,8 +35,6 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     chartTypes: { displayLabel: string; value: string; }[];
     yAxisColumn: any;
 
-
-
     constructor(private chartWizardService: ChartWizardService, tipSharedService: TipSharedService) {
         super("chartWizard", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
     }
@@ -58,9 +54,6 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this.addingChart = false;
 
         super.activate();
-
-        let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
-        let frcPasswordChg = 0;
 
         this.setLanguage()
 
@@ -114,7 +107,6 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             "allowUpdating": false,
             "allowDeleting": true
         }
-
         gridConfig.filterRow = {
             "visible": true
         };
@@ -184,22 +176,16 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
                     this.addChart.chartPointsToPlot = chartDetails.chartPointsToPlot;
                     this.chartModified();
 
-                    this
-                        .chartWizardService
-                        .getQueryDetails({
-                            "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
-                        })
-                        .subscribe(data => {
-                            var queryDetails = data;
-                            this
-                                .fetchFieldsForQueryType(queryDetails.queryType)
-                                .then( (data) => {
-                                    this.fieldsForQueryType = data;
-                                   
-                                    this.addingChart = false;
-                                   showModal("#AddChartWizardModal");
-                                });
+                    this.chartWizardService.getQueryDetails({
+                        "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
+                    }).subscribe(data => {
+                        let queryDetails = data;
+                        this.fetchFieldsForQueryType(queryDetails.queryType).subscribe( (data) => {
+                            this.fieldsForQueryType = data;
+                            this.addingChart = false;
+                            showModal("#AddChartWizardModal");
                         });
+                    });
                 }
             });
     }
@@ -235,25 +221,19 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
     onChangeOfDataset(): void {
         console.log(this.addChart.queryId);
-        var selectedQuery = this.queries.filter((rec) => {
-            return rec.itemId === this.addChart.queryId;
+        let selectedQuery = this.queries.filter((rec) => {
+            return rec.itemId === Number(this.addChart.queryId);
         })[0];
-        this
-            .chartWizardService
-            .getQueryDetails({
-                "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
-            })
-            .subscribe(data => {
-                var queryDetails = data;
-                this.addChart.chartPointsToPlot = data.pointsToPlot;
-                this
-                    .fetchFieldsForQueryType(queryDetails.queryType)
-                    .then((data1) => {
-                        this.fieldsForQueryType = data1;
-                       
-                        this.chartModified();
-                    });
+        this.chartWizardService.getQueryDetails({
+            "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
+        }).subscribe(data => {
+            let queryDetails = data;
+            this.addChart.chartPointsToPlot = data.pointsToPlot;
+            this.fetchFieldsForQueryType(queryDetails.queryType).subscribe((data1) => {
+                this.fieldsForQueryType = data1;
+                this.chartModified();
             });
+        });
     }
 
     loadChartTypes(): void {
@@ -273,12 +253,8 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         ];
     }
 
-    fetchFieldsForQueryType(queryType: string): Promise<QFieldDTO[]> {
-        return  firstValueFrom(this
-            .chartWizardService
-            .getFieldsForQueryType({
-                "queryType": queryType
-            }));
+    fetchFieldsForQueryType(queryType: string): Observable<QFieldDTO[]> {
+        return this.chartWizardService.getFieldsForQueryType({ "queryType": queryType });
     }
 
     addChartMethod(): void {

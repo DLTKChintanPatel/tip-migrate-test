@@ -178,6 +178,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.initializeMruAndTypes();
+        this.record.caSupplier = this.userData.restrictSupplier;
     }
 
     ngOnDestroy(): void {

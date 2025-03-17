@@ -3,7 +3,6 @@ import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
-import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
@@ -20,7 +19,7 @@ import {
     SfeTipQaUiElement,
     SetWorkingQuantityParam,
     SfeTimeLapseBatchSelectListRecordDTO,
-    SfeTcLowerLevel
+    TcLowerLevel
 } from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
@@ -32,7 +31,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { ItemMasterControlFindFormComponent } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
 import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { OperationFindFormComponent } from "../common/findFormAngular/operationFindForm/operationFindForm.component";
@@ -43,14 +42,12 @@ import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNum
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
-import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
 import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
 import { SfeBatchToSerialNums } from "../../common/dataservice/dto/sfeBatchToSerialNums.model";
 import { TimeLapseOperationDataForAllBatchesResponseDTO } from "../../common/dataservice/dto/timeLapseOperationDataForAllBatchesResponseDTO.model";
 import { GUiAssetSpecData } from "../../common/dataservice/domain/gUiAssetSpecData.model";
-import { CustomElementGetResponseDTO } from "../../common/dataservice/dto/customElementGetResponseDTO.model";
 import { SFEInstructionDataResponseDTO } from "../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { SnAssetCustomData } from "../../common/dataservice/domain/snAssetCustomData.model";
 import { SFEClockOnValidationsResponseDTO } from "../../common/dataservice/dto/sfeClockOnValidationsResponseDTO.model";
@@ -68,7 +65,6 @@ import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegm
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { TipSfeIncompleteOperationComponent } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component";
 import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
 import { SnPwadmin } from "../../common/dataservice/domain/snPwadmin.model";
 import { SnSetupDTO } from "../../common/dataservice/dto/snSetupDTO.model";
@@ -109,10 +105,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     fullScreenDisable: boolean;
     isFromDashboard: boolean;
     moduleSetup: boolean;
-    allowAlternateGrpInTheList: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
-    messageDialogBoxService: MessageDialogBoxService;
     currentTestInspection: any;
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;
@@ -161,7 +155,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     operationNotes: any;
     userHasSkill: boolean;
     disableWOButtons: boolean;
-    showGroupOp: any;
     ncData: any;
     workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
@@ -298,7 +291,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     offClockOffWarn: boolean;
     stepOrderChangeNotification: boolean;
     tabSaved: boolean;
-    isStepInfoListForGroupCreationWoSpecific: boolean;
     timeLapseSerializedBatchPromptFirstLoad: boolean;
     allShopToolsGridData: SFEToolUsageDTO[];
     critReqToolListingData: OpCritRequiredToolsExtended[];
@@ -320,7 +312,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     focusWoTabWoCell: boolean;
     focusWoTabSerialCell: boolean;
     groupInfoSet: boolean;
-    serializedGroupOpVerified: boolean;
     allowGroupManagementWoGridCellEdit: boolean;
     woTabWoCellFocusCount: number;
     lastEditedWoTabGridCell: string;
@@ -411,7 +402,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     operationFindFormParams: any;
     reassignFindFormSettings: any;
 
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     opMapSource: DataSource;
     preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
     serialNumbersClickOK: Function;
@@ -428,10 +418,14 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    showDataCapture?: boolean = false;
 
-    tcLowerLevelList: SfeTcLowerLevel[];
-    tcLowerLevelListCopy: SfeTcLowerLevel[];
+    tcLowerLevelList: TcLowerLevel[];
+    tcLowerLevelListCopy: TcLowerLevel[];
+    firstPaneSize: number;
+    secondPaneSize: number;
+
+    originalSerialNumbers: string[];
+    originalAssignedSerialNumbers: string[];
 
     constructor() {
         super();
@@ -560,7 +554,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     }
     addData(tiData: any): void {
         TIC.set(this, lodash.merge(TIC.get(this), tiData));
-        this.dumpToLog();
     }
 
     getData(): any {
@@ -570,11 +563,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     setTiCreateObj(dto: any): void {
         this.addData({ "tiCreateObj": null });
         this.addData({ "tiCreateObj": dto });
-        $log.info('ticDomain::tiCreateObj', dto);
-    }
-
-    dumpToLog(): void {
-        $log.info('testInspectCreate', TIC.get(this));
     }
 
     clearDomainForClearScreen(): void {
@@ -639,10 +627,6 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         }
         // The preset objects do not hold showRouteOperation
         this.current.showRouteOperations = showRouteOperations; 
-    }
-
-    setGroupOp(op: any): void {
-        this.showGroupOp = op;
     }
 
     setSfePwadmin(pwadmin: any): void {

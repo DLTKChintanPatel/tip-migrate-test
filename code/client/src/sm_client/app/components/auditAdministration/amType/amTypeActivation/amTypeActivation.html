@@ -33,14 +33,18 @@
                             (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:2')" 
                         />
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-3 form-group has-feedback">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].ADMINISTRATOR">{{vari[0].ADMINISTRATOR }}</label>
                         <input id='amTypeActivation3' type="text" class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.typeAdmin"
                             [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataChanged()"
-                         name="none" autocomplete="off" maxlength="8"
-                         (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:3')" />
+                            name="none" autocomplete="off" maxlength="8"
+                            (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '99ceb4d830bff39fcddb4346e2e06abb97111e0885a18a77d505cf0b87989908:3')"
+                        />
+                        <span [hidden]="domain.isScreenReadOnly" (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 40px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>       
             </div>
@@ -304,3 +308,5 @@
     [moduleType]="moduleType" 
     (onOkClicked)="notificationTemplateGridClickOK($event)">
 </tip-notification-template-find-form>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

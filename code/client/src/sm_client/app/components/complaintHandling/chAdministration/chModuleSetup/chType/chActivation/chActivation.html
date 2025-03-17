@@ -43,7 +43,7 @@
                             (ngModelChange)="dataModified()" maxlength="8" [(ngModel)]="domain.currentSelectedRecord.typeAdmin"
                             toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADMINISTRATOR,
                             'Administrator', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:3')" >
-                        <span (click)="openPersonApprovalGroupModal('typeAdmin')" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span (click)="openLoginIdFindForm('typeAdmin')" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -327,9 +327,7 @@
     (onOkClicked)="loginIdFindFormGridClickOK($event)">
 </tip-login-id-find-form>
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindFormComponent.componentLoaded"
-    [personOnlyFindForm]="reassigneeFindFormSettings.personOnlyFindForm"
     [fromModuleScreen]="reassigneeFindFormSettings.fromModuleScreen"
-    [viewApprovalGroupOnly]="reassigneeFindFormSettings.viewApprovalGroupOnly"
     [forceCloseOperationWhenNoData]="reassigneeFindFormSettings.forceCloseOperationWhenNoData"
     [parentScope]="reassigneeFindFormSettings.parentScope"
     [approvalOnly]="reassigneeFindFormSettings.approvalOnly"

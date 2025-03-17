@@ -9,12 +9,15 @@ package com.tiptech.tipqadatamodel.dto;
 //import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 import java.util.Objects;
 
@@ -36,7 +39,7 @@ public class InspectionPlanDTO extends BaseDTO {
     private BigDecimal sampleSize;
     private String measurementReq;
     private String manufacturer;
-    private long instMtsn;
+    private Long instMtsn;
     private String receiverNum;
     private Long critCodeOrder;
     private String inspectionLevel;
@@ -85,13 +88,16 @@ public class InspectionPlanDTO extends BaseDTO {
     private BigDecimal negativeTolerance;
     private BigDecimal bilateralTolerance;
     private BigDecimal positiveTolerance;
-
     private String accountability;
+    private String intCritType;
+    private String faiComplete;
+    private String blankCritDesc;
+    private String originatingBusinessUnit;
 
     public InspectionPlanDTO() {
     }
 
-    public InspectionPlanDTO(Object[] item) {
+    public InspectionPlanDTO(Object[] item) throws Exception {
         this.critCode = !isNull(item[0]) ? item[0].toString() : "";
         this.critDesc = !isNull(item[1]) ? item[1].toString() : null;
         this.critType = !isNull(item[2]) ? item[2].toString() : null;
@@ -179,7 +185,11 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataTestName = (String) item[47];
             this.accountability = !isNull(item[48]) ? item[48].toString() : null;
             if (item.length > 49) {
-                this.charDimensionProperties = (String) item[49];
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    this.charDimensionProperties = (String) item[49];
+                } else {
+                    this.charDimensionProperties = StringHelper.clobToString((Clob) item[49]);
+                }
                 this.gdtPrimary = (String) item[50];
                 this.gdtDescription = (String) item[51];
                 if(!isNull(item[52])) {
@@ -296,11 +306,11 @@ public class InspectionPlanDTO extends BaseDTO {
         this.manufacturer = manufacturer;
     }
 
-    public long getInstMtsn() {
+    public Long getInstMtsn() {
         return instMtsn;
     }
 
-    public void setInstMtsn(long instMtsn) {
+    public void setInstMtsn(Long instMtsn) {
         this.instMtsn = instMtsn;
     }
 
@@ -662,6 +672,38 @@ public class InspectionPlanDTO extends BaseDTO {
 
     public void setAccountability(String accountability) {
         this.accountability = accountability;
+    }
+
+    public String getIntCritType() {
+        return intCritType;
+    }
+
+    public void setIntCritType(String intCritType) {
+        this.intCritType = intCritType;
+    }
+
+    public String getFaiComplete() {
+        return faiComplete;
+    }
+
+    public void setFaiComplete(String faiComplete) {
+        this.faiComplete = faiComplete;
+    }
+
+    public String getBlankCritDesc() {
+        return blankCritDesc;
+    }
+
+    public void setBlankCritDesc(String blankCritDesc) {
+        this.blankCritDesc = blankCritDesc;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
     }
 
     @Override

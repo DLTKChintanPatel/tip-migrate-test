@@ -1,9 +1,6 @@
-// LINT_TAG 127FF7A8DA18F1B1794EE488924C753A5DEACC9307ED189507E4CD3CFBCF5C81
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import BaseComponentController from '../../baseComponent.controller';
 import { DocumentViewerQueryService } from './tcList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
@@ -23,6 +20,7 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
+import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
 
 @Component({
 	selector: 'tc-list',
@@ -111,7 +109,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     
        this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
-           $log.info("getTcList OPERATION_CHANGED");
            self.getTcList();
        });
 
@@ -171,7 +168,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        }
 
        this.subscribeToEventQueueService(this.domain, "SEND_QB_PREP", (event) => {
-           $log.info("Broadcast for prep_querybuilder")
            this.domain.dispatchEvent("PREP_QUERYBUILDER", self.queryArg);
        });
        this.activate();
@@ -203,6 +199,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         );
         this.loadMapSource();
         this.tcListGridConfig = this.getListGridConfig();
+        this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
     }
    
 
@@ -217,7 +214,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     // Navigation
     prevRecord () {
-        $log.info( 'prevRecord' );
         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
             this.loadChangedTcRecord();
@@ -225,7 +221,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     nextRecord () {
-        $log.info( 'nextRecord' );
         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1 ) {
             this.domain.currentRecordIndex++;
             this.loadChangedTcRecord();
@@ -233,7 +228,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     firstRecord () {
-        $log.info( 'firstRecord' );
         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
             this.domain.currentRecordIndex = 0;
             this.loadChangedTcRecord();
@@ -241,7 +235,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     lastRecord () {
-        $log.info( 'lastRecord' );
         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.loadChangedTcRecord();
@@ -345,7 +338,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             e.component.endUpdate();
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
                     this.navigateDetailsPage();
@@ -528,11 +520,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcCompletionApprovalGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.vari[0], this);
         gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("TC Mass Completeion onContentReady");
             superOnContentReady(e);
         };
 
@@ -652,7 +642,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
             this.getLowerLevelListForMassCompleteTc(listToComplete).then(() => {
                 listToComplete.forEach(record => {
-                    validationPromises.push(this.completeValidations(this, record, true, false).then( e => {
+                    validationPromises.push(this.completeValidations(record, true, false).then( e => {
                         if (e) {
                             tcToCompleteList.push(record);
                         } else {
@@ -710,15 +700,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 this.domain.tcDetailListForUpperLevel = data.tcDetailListForUpperLevel;
             }
         });
-    }
-
-    getTcLowerLevelListForUpperLevel(ulsn) {
-        let index = this.domain.tcDetailListForUpperLevel.findIndex(row => row.snUpperLevel.ulsn == ulsn);
-        if (index > -1) {
-            return this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList ? this.domain.tcDetailListForUpperLevel[index].lowerConfigurationList : [];
-        } else {
-            return [];
-        }
     }
 
     clearPassFailColumn() {
@@ -811,7 +792,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
@@ -900,6 +880,31 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.tipSharedService.uiRouter.stateService.go(navigateToState, params);
        
        }
+
+       checkRecordLockStatus(lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "SN"
+        };
+        return firstValueFrom(this.tcListService.recordLockStatus(params)).then( result => {
+            if (result && result) {
+                if ( !(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId)) {
+                    this.refreshData();
+                } 
+                return result;
+            }
+
+            return null;
+        });
+    }
+
+    refreshData() {
+        if(this.domain.lastQuery) {
+            this.getTcList(this.domain.lastQuery);
+        }
+    }
 }
 
 

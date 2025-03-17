@@ -7,6 +7,11 @@ import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -14,13 +19,11 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,135 +44,159 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public List<GtCalCriteria> getSpecificCalibration(List<String> businessUnits, GtCalCriteriaSpecificCalibrationRequestDTO req) {
-        List<QueryCondition> conditions = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtCalCriteriahst> criteria = builder.createQuery(GtCalCriteriahst.class);
+        Root<GtCalCriteriahst> root = criteria.from(GtCalCriteriahst.class);
+        final List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<Long> maxRevisionSubquery = criteria.subquery(Long.class);
+        Root<GtCalCriteriahst> subRoot = maxRevisionSubquery.from(GtCalCriteriahst.class);
+        maxRevisionSubquery
+                .select(builder.max(subRoot.get("critRev")))
+                .where(builder.and(
+                        builder.equal(subRoot.get("critSn"), root.get("critSn")),
+                        builder.equal(subRoot.get("businessUnit"), root.get("businessUnit"))
+                ));
+        predicates.add(builder.equal(root.get("critRev"), maxRevisionSubquery));
+
         if (!StringHelper.isNullorEmpty(req.getToolNum())) {
             if (req.getToolNum().contains("%") || req.getToolNum().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "toolNum", req.getToolNum()));
+                predicates.add(builder.like(root.get("toolNum"), req.getToolNum()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", req.getToolNum()));
+                predicates.add(builder.equal(root.get("toolNum"), req.getToolNum()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getCritCode())) {
             if (req.getCritCode().contains("%") || req.getCritCode().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "critCode", req.getCritCode()));
+                predicates.add(builder.like(root.get("critCode"), req.getCritCode()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "critCode", req.getCritCode()));
+                predicates.add(builder.equal(root.get("critCode"), req.getCritCode()));
             }
+        } else {
+            predicates.add(builder.not(builder.equal(root.get("critCode"), "DFLT")));
         }
 
         if (!StringHelper.isNullorEmpty(req.getCritDesc())) {
             if (req.getCritDesc().contains("%") || req.getCritDesc().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "critDesc", req.getCritDesc()));
+                predicates.add(builder.like(root.get("critDesc"), req.getCritDesc()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "critDesc", req.getCritDesc()));
+                predicates.add(builder.equal(root.get("critDesc"), req.getCritDesc()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getClassification())) {
             if (req.getClassification().contains("%") || req.getClassification().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "classification", req.getClassification()));
+                predicates.add(builder.like(root.get("classification"), req.getClassification()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "classification", req.getClassification()));
+                predicates.add(builder.equal(root.get("classification"), req.getClassification()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getSkillLevel())) {
             if (req.getSkillLevel().contains("%") || req.getSkillLevel().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "skillLevel", req.getSkillLevel()));
+                predicates.add(builder.like(root.get("skillLevel"), req.getSkillLevel()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", req.getSkillLevel()));
+                predicates.add(builder.equal(root.get("skillLevel"), req.getSkillLevel()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getNewArticle())) {
             if (req.getNewArticle().contains("%") || req.getNewArticle().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "newArticle", req.getNewArticle()));
+                predicates.add(builder.like(root.get("newArticle"), req.getNewArticle()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "newArticle", req.getNewArticle()));
+                predicates.add(builder.equal(root.get("newArticle"), req.getNewArticle()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getCalArticle())) {
             if (req.getCalArticle().contains("%") || req.getCalArticle().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "calArticle", req.getCalArticle()));
+                predicates.add(builder.like(root.get("calArticle"), req.getCalArticle()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "calArticle", req.getCalArticle()));
+                predicates.add(builder.equal(root.get("calArticle"), req.getCalArticle()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmNewArticle())) {
             if (req.getAppliesToPmNewArticle().contains("%") || req.getAppliesToPmNewArticle().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToPmNewArticle", req.getAppliesToPmNewArticle()));
+                predicates.add(builder.like(root.get("appliesToPmNewArticle"), req.getAppliesToPmNewArticle()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmNewArticle", req.getAppliesToPmNewArticle()));
+                predicates.add(builder.equal(root.get("appliesToPmNewArticle"), req.getAppliesToPmNewArticle()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmWeekly())) {
             if (req.getAppliesToPmWeekly().contains("%") || req.getAppliesToPmWeekly().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToPmWeekly", req.getAppliesToPmWeekly()));
+                predicates.add(builder.like(root.get("appliesToPmWeekly"), req.getAppliesToPmWeekly()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmWeekly", req.getAppliesToPmWeekly()));
+                predicates.add(builder.equal(root.get("appliesToPmWeekly"), req.getAppliesToPmWeekly()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmMonthly())) {
             if (req.getAppliesToPmMonthly().contains("%") || req.getAppliesToPmMonthly().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToPmMonthly", req.getAppliesToPmMonthly()));
+                predicates.add(builder.like(root.get("appliesToPmMonthly"), req.getAppliesToPmMonthly()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmMonthly", req.getAppliesToPmMonthly()));
+                predicates.add(builder.equal(root.get("appliesToPmMonthly"), req.getAppliesToPmMonthly()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmQuarterly())) {
             if (req.getAppliesToPmQuarterly().contains("%") || req.getAppliesToPmQuarterly().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToPmQuarterly", req.getAppliesToPmQuarterly()));
+                predicates.add(builder.like(root.get("appliesToPmQuarterly"), req.getAppliesToPmQuarterly()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmQuarterly", req.getAppliesToPmQuarterly()));
+                predicates.add(builder.equal(root.get("appliesToPmQuarterly"), req.getAppliesToPmQuarterly()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmSemiAnnual())) {
             if (req.getAppliesToPmSemiAnnual().contains("%") || req.getAppliesToPmSemiAnnual().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToPmSemiAnnual", req.getAppliesToPmSemiAnnual()));
+                predicates.add(builder.like(root.get("appliesToPmSemiAnnual"), req.getAppliesToPmSemiAnnual()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmSemiAnnual", req.getAppliesToPmSemiAnnual()));
+                predicates.add(builder.equal(root.get("appliesToPmSemiAnnual"), req.getAppliesToPmSemiAnnual()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmAnnual())) {
             if (req.getAppliesToPmAnnual().contains("%") || req.getAppliesToPmAnnual().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToPmAnnual", req.getAppliesToPmAnnual()));
+                predicates.add(builder.like(root.get("appliesToPmAnnual"), req.getAppliesToPmAnnual()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmAnnual", req.getAppliesToPmAnnual()));
+                predicates.add(builder.equal(root.get("appliesToPmAnnual"), req.getAppliesToPmAnnual()));
             }
         }
 
         if (!StringHelper.isNullorEmpty(req.getAppliesToPmUses())) {
             if (req.getAppliesToPmUses().contains("%") || req.getAppliesToPmUses().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToPmUses", req.getAppliesToPmUses()));
+                predicates.add(builder.like(root.get("appliesToPmUses"), req.getAppliesToPmUses()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPmUses", req.getAppliesToPmUses()));
+                predicates.add(builder.equal(root.get("appliesToPmUses"), req.getAppliesToPmUses()));
             }
         }
-        /*if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
-            if (req.getBusinessUnit().contains("%") || req.getBusinessUnit().contains("_")) {
-                cr.add(Restrictions.like("businessUnit", req.getBusinessUnit()));
-            } else {
-                cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-            }
-        }*/
-        if(StringHelper.isNullorEmpty(req.getCritCode())){
-            conditions.add(new QueryCondition(ConditionType.NE, "critCode", "DFLT"));
-        }
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
 
-        List<GtCalCriteria> list = queryList(GtCalCriteria.class, conditions);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+
+        List<String> excludedProperties = new ArrayList<>();
+        excludedProperties.add("gtCalCriteriahstPk");
+        if(req.isActive()) {
+            predicates.add(builder.not(builder.isNull(root.get("gtCalCriteriaPk"))));
+        } else {
+            predicates.add(builder.isNull(root.get("gtCalCriteriaPk")));
+            excludedProperties.add("gtCalCriteriaPk");
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GtCalCriteriahst> criteriaHistList = session.createQuery(criteria).getResultList();
+        List<GtCalCriteria> list = new ArrayList<>();
+        for(GtCalCriteriahst critHist : criteriaHistList) {
+            GtCalCriteria calCriteria = new GtCalCriteria();
+            BeanUtils.copyProperties(critHist, calCriteria, excludedProperties.toArray(new String[excludedProperties.size()]));
+            list.add(calCriteria);
+        }
         return list;
 
     }
-    
+
     public GtCalCriteriahst getCommonCalibration(String businessUnit, long critRev, long critSn) {
         //snippet to get the latest revision from history table
         /*List<GtCommCritHist> gtCommCritHist = (List<GtCommCritHist>) cr.list();
@@ -188,7 +215,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         logger.log(Level.INFO, "12. Finished checking GtCalCriteriahst uniqueness :\n"+calCrit);
         return calCrit;
     }
-    
+
     public GtCalCriteriahst getSpecCalibrationHist(List<String> businessUnitList, String critCode, String toolNum) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
@@ -200,6 +227,17 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         List<GtCalCriteriahst> queryList = queryList(GtCalCriteriahst.class, conditions, orders, 1);
         GtCalCriteriahst calCrit = !isNull(queryList) && queryList.size() > 0 ? queryList.get(0) : null;
         logger.log(Level.INFO, "14. Finished checking GtCalCriteriahst uniqueness :\n"+calCrit);
+        return calCrit;
+    }
+
+    public GtCalCriteriahst getSpecCalibrationHistHighestRevision(List<String> businessUnitList, Long critSn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "critRev"));
+        List<GtCalCriteriahst> queryList = queryList(GtCalCriteriahst.class, conditions, orders, 1);
+        GtCalCriteriahst calCrit = !isListNullOrEmpty(queryList) ? queryList.get(0) : null;
         return calCrit;
     }
 
@@ -252,9 +290,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             } else {
                 session.update(gtCalCriteria);
             }
-             List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(gtCalCriteria.getBusinessUnit());
-            String[] excluded = {"gtCommCritPk"};
+            String[] excluded = {"gtCommCritPk"}; // when updating, also update the excluded list in businessUnitService.saveGtDefaultCriteriaHist
             GtCalCriteriahst gtCommCritHist = new GtCalCriteriahst();
             BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);
             gtCommCritHist.setInstMtsn(memoHistMtsn);

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -12,14 +13,17 @@ import { CustomerFindFormModule } from "../../../common/findFormAngular/customer
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         GridModule,
         QueryBuilderModule,
         TipPivotGridModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [gtMasterGridViewState]
         }),

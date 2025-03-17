@@ -1,6 +1,4 @@
-// LINT_TAG 4A702D3599D768CEED83F9CFBD2B96EF7175F4AD614C4C51F8A20A92DBA4419C
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import clone from 'clone';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -40,6 +38,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -201,10 +200,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.cancelIpIdent();
         });
 
-        this.subscribeToEventQueueService(this.domain, "IP_FOCUS", (event) => {
-            $log.info( "IP_FOCUS", event );
-        });
-
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "SAVE_CONFIGURATION", (event) => {
             this.saveConfiguration();
         });
@@ -217,6 +212,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setLanguageFromUiConfiguration();
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.unlockIP(false);
+            this.getData();
+        });
     }
 
     ngOnDestroy(): void {
@@ -263,7 +262,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             // } else {
 
             this.getInspectionData().then(data => {
-                $log.info("getData: ", data);
                 if (this.domain.ncHoldStatusWorkflow != true) {
                     this.checkNcWorkFlowValidation().then(() => {
                         this.loadUiLayOutAandSetEnumTypes();
@@ -380,7 +378,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     if ( result && lodash.isString( result.layoutObject ) ) {
                         let uiLayoutObj = JSON.parse( result.layoutObject );
                         if ( uiLayoutObj ) {
-                            $log.info( "Loading custom layout from server" );
                             let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView,  uiLayoutObj.adminDrawerView ]);
                             let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView,  this.adminDrawerView ]);
                             if (uiLayoutObj.criticalView) {
@@ -389,15 +386,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                             if (uiLayoutObj.adminDrawerView) {
                                 this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                             }
-                        }
-                        // else {
-                        //     this.defaultUiFields();
-                        // }
-                    } else {
-                        // this.defaultUiFields();
-                        $log.info( "using default UI Layout for screen:" + params.screenName );
-                        if ( result && result.message ) {
-                            $log.warn( "Error from server on uiLoad: ", result.message );
                         }
                     }
 
@@ -490,7 +478,22 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PROJECT_DESC"
-            }
+            },
+            {
+                "id":                "customerName",
+                "maxlength":         80,
+                "elementType":       "mixedcasesearchableinputnouserentry",
+                "displayLabelID":    "CUSTOMER_NAME",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.domain.inspectDetails.ipRec,
+                "bindValue":         "customerName",
+                "ngClickEvent":      this.openCustomerFind.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this),
+                "helpdoc_key":       "CUSTOMER_NAME"
+            },
         ];
 
         this.criticalView = [
@@ -525,7 +528,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "elementType":       "dropdownOper",
                 "displayLabelID":    "DEFAULT_INSPECTION_TYPE",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                "dataSource":    this.domain.inspectDetails.ipRec,
@@ -929,10 +932,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+                "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "customerNumber",
-                "ngClickEvent":  this.openCustomerFind.bind(this),
-                "ngChangeEvent": this.valChanged.bind(this),
+                "ngClickEvent":      this.openCustomerFind.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this),
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService),
                 "helpdoc_key":       "CUSTOMER_NUM"
             },
             {
@@ -1218,7 +1222,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     enableDisableShowHideFields ( self ) {
-        $log.info( "enableDisableShowHideFields", this.myType );
 
         // set default readonly and change...
         Object.keys( this.lookUpUIElementById ).forEach( function ( key ) {
@@ -1301,6 +1304,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 this.lookUpUIElementById.get("operationCode").isReadOnly = true;
                 this.lookUpUIElementById.get("currentOperDesc").isReadOnly = true;
                 this.lookUpUIElementById.get("customerNumber").isReadOnly = true;
+                this.lookUpUIElementById.get("customerName").isReadOnly = true;
                 this.lookUpUIElementById.get("lotQty").isReadOnly = true;
                 this.lookUpUIElementById.get("startedBy").isReadOnly = true;
                 this.lookUpUIElementById.get("dueDate").isReadOnly = true;
@@ -1346,7 +1350,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     initUISortingOptions () {
-        $log.info( "initUISortingOptions" );
         this.sortableOptionsAdminDrawer = {
             "stop":        () => {
                 this.updateIpType();
@@ -1408,7 +1411,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -1440,7 +1442,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 if ( result && lodash.isString( result.layoutObject ) ) {
                     let uiLayoutObj = JSON.parse( result.layoutObject );
                     if ( uiLayoutObj ) {
-                        $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView && uiLayoutObj.criticalView.length > 0) {
@@ -1452,10 +1453,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
                     }
                 } else {
-                    $log.info( "using default UI Layout for screen:" + params.screenName );
-                    if ( result && result.message ) {
-                        $log.warn( "Error from server on uiLoad: ", result.message );
-                    }
                     //need to create ui layout for create
                     adminDrawerView = this.ipIdentService.defaultUiFieldsAdmin(this.ipTypeParamsDomain);
                     criticalView = this.ipIdentService.defaultUiFieldsCrit(this.isInitiating, this.domain, this.isSerialized);
@@ -1519,7 +1516,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -1765,12 +1761,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
     }
 
-    openZoomMemoForm ( element ) {
+    openZoomMemoForm (e: Event, element: TipQaUiElement) {
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     saveIpIdent () {
-        $log.info( "saveIpIdent" );
         var self = this;
 
         let params = lodash.cloneDeep(this.domain.inspectDetails);
@@ -1783,11 +1778,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.domain.editClosedComment = "";
         }
         this.ipIdentService.saveIPInspectDTO( params ).subscribe( data => {
-            $log.info( "saveIpIdent: ", data );
             if ( data.message ) {
                 this.setLookupObj( this.lookUpUIElementById );
                 this.setIpDto( this.domain.inspectDetails );
-                this.handleValidationErrors( data.message );
+                this.handleValidationErrors( data.message, true, true );
             } else {
                 if ( data ) {
                     if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
@@ -1815,7 +1809,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     cancelIpIdent () {
-        $log.info( "cancelIpIdent" );
         this.unlockIP( false );
         this.domain.inspectDetails = lodash.cloneDeep( this.domain.origDetails );
         this.domain.setFlagChange( false );
@@ -1843,19 +1836,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoved', e );
-        };
-
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-
         return gridConfig;
     }
 
@@ -1931,19 +1912,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoved', e );
-        };
-
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-
         return gridConfig;
     }
 

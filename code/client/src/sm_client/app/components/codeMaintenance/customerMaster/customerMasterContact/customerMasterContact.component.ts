@@ -16,6 +16,7 @@ import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import $log from "hlog";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'customer-master-contact',
@@ -127,7 +128,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     }
 
     setScreenData() : void {
-        if (this.domain.selectedCustomerSiteData.length > 0) {
+        if (!listNullOrEmpty(this.domain.selectedCustomerSiteData)) {
             this.siteDataList = lodash.cloneDeep(this.domain.selectedCustomerSiteData);
             this.siteIndex = 0;
             this.siteData = this.siteDataList[this.siteIndex];

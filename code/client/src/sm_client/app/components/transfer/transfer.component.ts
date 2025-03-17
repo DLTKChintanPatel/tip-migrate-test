@@ -14,7 +14,7 @@ import { CaAppr } from '../../common/dataservice/domain/caAppr.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { StateParams, UIRouter } from '@uirouter/core';
-import { isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { getSFEMenuList } from '../../app.component';
 import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
 import { ChIdentification } from '../../common/dataservice/domain/chIdentification.model';
@@ -59,6 +59,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	nextStatusAssignee: string;
 	frcPasswordChange: boolean;
     stateParams: StateParams;
+    shouldPreventGeneralWarnOk: boolean = false;
+    licenseWarningMessage: String;
 
 	@ViewChild("skillLevelResultsAttachment") skillLevelResultsAttachment: TipAttachmentBarComponent;
 	@ViewChild(TipInfoDrilldownComponent) infoDrillDown: TipInfoDrilldownComponent;
@@ -84,6 +86,24 @@ export class TransferComponent extends BaseComponentController implements OnInit
 		this.initAttachmentBars();
         super.activate();
         this.angularDataService.readMRUItems();
+
+        const storedParams = sessionStorage.getItem("overageCountExceededParams");
+        sessionStorage.removeItem("overageCountExceededParams");
+        const params = JSON.parse(storedParams); 
+        let overageCountExceededMessage: String = params && params.overageCountExceeded ? params.overageCountExceeded : "";
+        let overageDelayInSeconds: number =  params && params.overageDelayInSeconds ? params.overageDelayInSeconds : 0;
+
+        if(!isNullOrEmpty(overageCountExceededMessage)) {
+            this.licenseWarningMessage = overageCountExceededMessage;
+            showModal('#licenseWarnOk');
+            if(overageDelayInSeconds && overageDelayInSeconds > 0) {
+                this.shouldPreventGeneralWarnOk = true;
+                setTimeout(() => {
+                    this.shouldPreventGeneralWarnOk = false;
+                },overageDelayInSeconds*1000);
+            }
+        }
+
 		let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
 		if (!hasLangObj || (!this.angularDataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
 			let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
@@ -130,18 +150,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
         });
 
 		this.currentUserType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
-		this.forcePasswordChange = this.userData.forcePasswordChange;
-        $log.info("forcePasswordChange: " + this.forcePasswordChange);
-        if ( this.forcePasswordChange === 'T' ) {
-            this.openForcePassword();
-        } else {
-            if ( this.vari ) {
-                this.doTransfer();
-            } else {
-				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-					this.vari = this.angularDataService.returnLanguage();
-				});
-            }
+        if(!this.shouldPreventGeneralWarnOk) {
+            this.forceChangePasswordOrDoTransfer();
         }
     }
 
@@ -350,7 +360,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
             this.setStateParamsForSaml();
         }
 
-        console.log("<<===== These are the stateParams ====>>"+this.stateParams.state);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && this.stateParams) {
                 let state = this.stateParams.state;
@@ -518,7 +527,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (workFlowTab == this.enums.MODULE_NAME.SFE) {
             sfeLoadUrl = this.getSFELoadURL();
         }
-        this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
+        if(!this.stateParams.workFlowChangedFromFavorite) {
+            this.navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl);
+        } else {
+            this.tipSharedService.appDomain.dispatchEvent("CHANGE_WORKFLOW_FROM_FAVORITE");
+        }
     }
 
     setStateParamsForSaml() {
@@ -703,7 +716,17 @@ export class TransferComponent extends BaseComponentController implements OnInit
     }
 
     reAuthAttemptNo() {
-        window.localStorage.clear();
+        if(window.localStorage.getItem("chgPwNextLogin") && window.localStorage.getItem("loginIdModify")) {
+            window.localStorage.removeItem('chgPwNextLogin');
+            window.localStorage.removeItem('confirmpassword');
+            window.localStorage.removeItem('loginIdModify');
+            window.localStorage.removeItem('loginIdToChangePassword');
+            window.localStorage.removeItem('newpassword');
+            window.localStorage.removeItem('password');
+        } else {
+            window.localStorage.clear();
+        }
+        
 		setTimeout(() => {
             window.close();
         }, 2000);
@@ -1345,5 +1368,33 @@ export class TransferComponent extends BaseComponentController implements OnInit
             businessUnit: this.userData.businessUnit
         }
         this.infoDrillDown.showInfoDrilldown(caption, params);
+    }
+
+    licenseWarnOkClicked(): void {
+        if(!this.shouldPreventGeneralWarnOk) {
+            hideModal('#licenseWarnOk');
+            this.forceChangePasswordOrDoTransfer();
+        }
+    }
+
+    licenseHandleKeydown(event): void {
+        if (event.key === 'Escape') {
+          this.licenseWarnOkClicked();
+      }
+    }
+
+    forceChangePasswordOrDoTransfer(): void {
+        this.forcePasswordChange = this.userData.forcePasswordChange;
+        if ( this.forcePasswordChange === 'T' ) {
+            this.openForcePassword();
+        } else {
+            if ( this.vari ) {
+                this.doTransfer();
+            } else {
+				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+					this.vari = this.angularDataService.returnLanguage();
+				});
+            }
+        }
     }
 }

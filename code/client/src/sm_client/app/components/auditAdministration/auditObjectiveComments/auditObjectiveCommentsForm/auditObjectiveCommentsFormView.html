@@ -22,8 +22,14 @@
                         name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:1')">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input id='auditObjectiveCommentsFormView3' type="datetime" class="form-control" readonly [(ngModel)]="record.dateModified"
-                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:2')">
+                    <tip-date-field
+                        type="datetime"
+                        inputId="auditObjectiveCommentsFormView3"
+                        className="form-control"
+                        [(value)]="record.dateModified"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e20978348e9c687eee2cc7a33127d5546dcb9e2a12413f5c20beea60ac36a216:2')" 
+                        readOnly="true">
+                    </tip-date-field>
                 </div>
             </div>
         </div>

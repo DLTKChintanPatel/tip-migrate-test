@@ -5,25 +5,23 @@ import NonconformanceDomain from '../nonconformance.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NcListService } from './ncList.service';
 import NonconformanceService from '../nonconformance.service';
-import $log from 'hlog'
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfigPreparationParams, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryConditionType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { NcSQMListDTO } from 'src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
-import DataSource from 'devextreme/data/data_source';
 import lodash from 'lodash';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcMultipleNcsnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncMultipleNcsnRequestDTO.model';
-import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
+import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -37,10 +35,11 @@ import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicCompo
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecution.types';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
-import { storeState } from 'src/sm_client/app/utils/tipUtils';
+import CustomStore from 'devextreme/data/custom_store';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     templateUrl: './ncList.html',
@@ -62,7 +61,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     selectedCheckedStatus: string = null;
     clickTimer: any = null;
     lastRowCLickedId: number = null;
-    loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
     firstLoad: boolean;
@@ -74,14 +72,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
     autoLoad: boolean;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
-    ncListGridData: NcSQMListDTO[];
     gridCanExport: boolean;
     ncTypeKeyList: Map<string, NcTypeExtDTO>;
     hidePhysicalAccountability: boolean;
     disablePhysicalAccountability: boolean;
-    ncMapSource: DataSource;
     ncRowData: NcSQMListDTO;
-    autoSelectFirst: boolean;
     physAcctStatus: string;
     physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
     isDetailView: boolean;
@@ -95,6 +90,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
     massProcessEnable: boolean;
     massReverseEnable: boolean;
     pwAdminLoaded: Promise<boolean>;
+	ncListGridCustomStore: CustomStore;
+	isExporting: boolean = false;
+    lastSelectedRow: any;	
+	isPivotGridUpdated: boolean = false;
+	selectionUpdated: boolean = false;
+
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
     }
@@ -119,8 +120,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public shopfloorexecutiondomain: ShopFloorExecutionDomain,
         public nonconformanceService: NonconformanceService, public ncListService: NcListService) {
-		super('ncList', domain, tipSharedService, notificationService, nonconformanceService);
-    
+		super('ncList', domain, tipSharedService, notificationService, nonconformanceService);    
 
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_LIST_GENERIC_NAME;
@@ -142,8 +142,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.sfeOperation = {};
         }
 
-        this.loadPivotGrid = true;
-        this.firstLoad = true;
         this.listViewType = 'summary';
         this.queryButton = false;
         
@@ -173,15 +171,28 @@ export class NcListComponent extends NonconformanceCommonController implements O
         super.onInit();
         this.currentScope = this;
         this.pwAdminLoaded = objectIsEmpty(this.domain.getPwAdmin()) ? this.getPwAdmin() : Promise.resolve(true);
+		const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
+		this.domain.previousState = fromState;
+
+		this.domain.gridStateInfo.listQueryInitiated  = false;
+		this.selectionUpdated = false;
+		this.isPivotGridUpdated = false;
+		this.domain.isPivotGridUpdated = false;
+
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
-            $log.info("passedQuery: ", this.passedQuery);
         }
+
+		if(!isNullOrUndefined(this.domain.getSelectedListRow()) && !fromState.includes('nclist'))
+		{
+			this.lastSelectedRow = this.domain.getSelectedListRow();
+		}
+
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             let ncTypeCode = this.domain.ncData.ncType;
             let ncTypeRevision = this.domain.ncData.ncTypeRev;
-            this.changeSelectedRow();
+            this.changeSelectedRow(true);
             this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
         });
 
@@ -194,56 +205,50 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         });
 
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.refreshData();
+        });
+        if(this.domain.isRecordRefreshing) {
+            this.refreshData();
+        }
+
     }
 
     ngOnDestroy(): void {
+		if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+		}
+
         super.onDestroy();
     }
 
     ngAfterViewInit(): void {
         this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
-        if (this.vari) {
-            this.ncListGridConfig = this.listGetGridConfig();
-            this.pwAdminLoaded.then(() => {
-                this.setGridOptions();
-            });
-        } else {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.ncListGridConfig = this.listGetGridConfig();
-                this.pwAdminLoaded.then(() => {
-                    this.setGridOptions();
-                });
-            });
-        }
+        this.pwAdminLoaded.then(() => {
+			if (this.vari) {
+				this.ncListGridConfig = this.listGetGridConfig();
+			} else {
+				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+					this.vari = this.tipSharedService.angularDataService.returnLanguage();
+					this.ncListGridConfig = this.listGetGridConfig();
+				});
+			}
+		})
 
         if (this.domain.isShopFloorNc && this.domain.externalDomain 
-            && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
+            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N' 
             && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         
-        this.ncListGridData = [];
         this.activate();
         if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
             this.refreshData();
         } else if (this.passedQuery) {
             this.loadNcListGrid(this.passedQuery);
             this.passedQuery = null;
-        } else if (!listNullOrEmpty(this.domain.getNcList())) {
-            this.ncListGridData = this.domain.getNcList();
-            this.ncMapSource = new DataSource( {
-                "store":    this.ncListGridData,
-                "paginate": false,
-                "pageSize": 8
-            } );
-            this.updatePivotDataSource();
-            setTimeout(() => {
-                this.buildAdditionalGridColumns();
-            }, 0);
-            this.domain.setCurrentGridResults(this.ncListGridData);
         } else if (!this.objectIsNullOrEmpty(this.domain.lastQuery)) {
             this.queryArg.autoLoad = false;
             this.loadNcListGrid(this.domain.lastQuery);
@@ -253,6 +258,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.getNcTypeKeyList();
         }
         this.conditionFormatComponent.setupConditionFormat();
+
+		if (this.domain.getListGridCurrentPageResults().length > this.domain.currentNcRecordIndex) {
+			this.lockStatusCheck(this.domain.getListGridCurrentPageResults()[this.domain.currentNcRecordIndex].ncsn);
+		}        
     }
 
     getCurrentModule(current: string): string {
@@ -263,6 +272,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     queryNc($event: QueryParamsType): void {
+		this.domain.gridStateInfo.listQueryInitiated = true;
+		this.domain.isPivotGridUpdated = false;
         this.loadNcListGrid($event.params, $event.querySource);
     }
 
@@ -273,7 +284,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     getNcTypeKeyList(): void {
         this.nonconformanceService.getNcTypeList()
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -282,30 +292,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     data.ncTypeList.forEach(code => {
                         typesProcessed++;
                         this.ncTypeKeyList.set(code.typeCode, code);
-                        if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(this.domain.allSelectedListRows)) {
-                            this.setPhysAcctButtons(this.domain.allSelectedListRows);
-                            this.setMassProcessAndReverseButtons(this.domain.allSelectedListRows);
+                        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+                        if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(allSelectedListRows)) {
+                            this.setPhysAcctButtons(allSelectedListRows);
+                            this.setMassProcessAndReverseButtons(allSelectedListRows);
                         }
                     });
                 }
             });
-    }
-    
-    setGridOptions(): void {
-        let datagrid = this.ncListGrid.getGridInstance();
-        if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T') {
-            datagrid.option("export.enabled", true);
-            datagrid.option("export.allowExportSelectedData", true);
-        } else {
-            datagrid.option("export.enabled", false);
-            datagrid.option("export.allowExportSelectedData", false);
-        }
-        if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessRptPrint == 'T') {
-            datagrid.option("selection.mode", "multiple");
-        } else {
-            datagrid.option("selection.mode", "single");
-        }
-        datagrid.repaint();
     }
 
     drillDownAssignedTo(index: number): void {
@@ -378,251 +372,161 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
+	prepareGetGridConfigParams(): TipGridConfigPreparationParams {
+		return {
+			"isListGrid": true,
+			"dataSource": this.ncListGridCustomStore,
+			"gridContainer": this.ncListGridContainer,
+			"gridHelper": this.ncListGridHelper,
+			"performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+			"isMultiSelect": this.domain.pwAdmin.alwProcessRptPrint == 'T'
+		} as TipGridConfigPreparationParams;
+	}
+
     listGetGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ncListGridContainer);
+        let gridConfig = this.ncListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
+
         gridConfig.export = {
-            "enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
-            "allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
-        };
-        gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 8
-        };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.height = 500;
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('ncList onContentReady', e);
+			"enabled": this.domain.pwAdmin.alwProcessGridExport == 'T',
+			"allowExportSelectedData": this.domain.pwAdmin.alwProcessGridExport == 'T'
+		};
+
+		const superOnIninitialized = gridConfig.onInitialized;
+		gridConfig.onInitialized = (e) => {
+			superOnIninitialized(e);
+		}
+
+        const superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {            
             e.component.beginUpdate();
+
             superOnContentReady(e);
-
-            if (!listNullOrEmpty(this.domain.getNcList()) && this.firstLoad) {
-                this.firstLoad = false;
-                e.component.pageIndex(0);
-                var lastSelectedRow = this.domain.getSelectedListRow();
-                var keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && lastSelectedRow == null) {
-                    e.component.selectRowsByIndexes([0]);
-                    this.ncRowData = e.component.getSelectedRowsData()[0];
-                    this.domain.setSelectedListRow(this.ncRowData);
-                    this.domain.ncDispositionHidden = this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.ncRowData);
-                    this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
-                    this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
-                }
-
-                if (Object.keys(this.domain.getNcData()).length == 0) {
-                    this.ncRowData = this.domain.selectedListRow;
-                    this.domain.setSelectedListRow(this.ncRowData);
-                    this.loadSelectedListRow(this.domain.selectedListRow);
-                }
-
-                if (this.ncListGridData && this.ncListGridData.length == 1 && (!this.domain.lastQuery || this.domain.lastQuery.previewQuery != true) 
-                    && this.autoSelectFirst) {
-                    this.autoSelectFirst = false;
-                    this.listGridSelect(this.ncListGridData[0], true);
-                }
-            } 
-            if (!listNullOrEmpty(this.domain.getNcList())) {
-                let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions)) {
-                    this.sortOptions = newSortOptions;
-                    this.filter = newFilter;
-                    if (this.ncMapSource) {
-                        this.ncMapSource.filter(this.filter ? this.filter : null);
-                        this.ncMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                        this.domain.setCurrentGridResults(this.ncMapSource.store() ? (this.ncMapSource.store() as any)._array : []);
-                        let this_ = this;
-                        if (newFilter || newSortOptions) {
-                            this_.ncMapSource.load()
-                                .then((items) => {
-                                    $log.info('My filtered datasource', items);
-                                    this.domain.setCurrentGridResults(items);
-                                    if (!this.domain.selectedListRow || this.domain.currentGridResults.indexOf(this.domain.selectedListRow) < 0) {
-                                        this.domain.currentNcRecordIndex = 0;
-                                        this.domain.selectedListRow = this.domain.currentGridResults[0];
-                                    }
-                                    this.changeSelectedRow();
-                                });
-                        }
-                    }
-                }
-            }
-            if (this.userData && this.userData.showPartCost === "T") {
-                e.component.columnOption("ncPnCost", "visible", true);
-                e.component.columnOption("partExtendedCost", "visible", true);
-            } else {
-                e.component.columnOption("ncPnCost", "visible", false);
-                e.component.columnOption("partExtendedCost", "visible", false);
-            }
+			this.ncListGridContentReadyHandler(e);
+			
             e.component.endUpdate();
-            storeState(e.component, this.domain.setGridSetting.bind(this.domain));
-            $log.info(`ncList onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            if (!listNullOrEmpty(e.currentDeselectedRowKeys)) {
-                super.unlockNc(e.currentDeselectedRowKeys[0].ncsn, true);
-                if (this.domain.getNcData().ncsn == e.currentDeselectedRowKeys[0].ncsn) {
-                    this.domain.clearSelectedData ();
-                }
-            }
-            this.domain.allSelectedListRows = e.selectedRowsData;
-            this.setPhysAcctButtons(this.domain.allSelectedListRows);
-            this.setMassProcessAndReverseButtons(this.domain.allSelectedListRows);
-            this.listGridSelect(e.currentSelectedRowKeys[0], false);
-        };
-        gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                    clearTimeout(this.clickTimer);
-                    this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    // console.log('double');
-                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        this.listGridSelect(e.data, true);
-                    }
-                } else {
-                    this.lastRowCLickedId = e.rowIndex;
-                    this.clickTimer = setTimeout(() => {
-                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                            this.listGridSelect(e.data, false);
-                        }
-                    }, 350);
-                }
-                this.lastRowCLickedId = e.rowIndex;
-            }
-        };
-        gridConfig.onInitNewRow = (e) => {
-            $log.info('onInitNewRow', e);
-        };
-        gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
-            if (e.rowType == 'data') {
-                this.formatRows(e);
-            }
-        };
-        gridConfig.stateStoring = this.ncListGridHelper.initGridStateStoring(this.domain.getGridSetting());
+
+		const superOnSelectionChanged = gridConfig.onSelectionChanged;
+		gridConfig.onSelectionChanged = (e) => {
+			superOnSelectionChanged(e);
+			this.onSelectionChangedProcess(e);
+		}
+
+        gridConfig.onRowPrepared = (e) => this.ncListGridRowPreparedHandler(e);
+		
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
+
         return gridConfig;
     }
+
+	onSelectionChangedProcess(e: SelectionChangedEvent): void {
+		this.setPhysAcctButtons(e.selectedRowsData);
+		this.setMassProcessAndReverseButtons(e.selectedRowsData);
+	}
+
+	ncListGridContentReadyHandler(e) {
+		if (this.userData && this.userData.showPartCost !== "T") {
+			e.component.columnOption("ncPnCost", "visible", false);
+			e.component.columnOption("partExtendedCost", "visible", false);
+			e.component.columnOption('ncPnCost', 'showInColumnChooser', false);
+			e.component.columnOption('partExtendedCost', 'showInColumnChooser', false);
+		} 
+	}
+
+	ncListGridRowPreparedHandler(e: RowPreparedEvent) {
+
+		if (e.rowType == 'data') {
+			this.formatRows(e);
+		} 
+	}
 
     openConditionalFormattingModal() {
         this.conditionFormatComponent.openConditionFormat();
     }
 
     loadNcListGrid(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
-        if (qsource == 'QF') {
+        if (!isNullOrEmpty(qsource) && qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
+
+		this.domain.isPivotGridUpdated = false;
         this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
         this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;
+
+		this.domain.initGridStateInfo();
+
         if (params) {
             params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-            $log.info(`queryNcList start: ${new Date().getTime() - this.domain.startMs}`);
-            this.ncListService.queryNcList(params as QueryRequestDTO).subscribe(data => {
-                $log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);
-                $log.info('loadNcListGrid Received: ', data);
-                if (data.message && data.messageType != "INFO") {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                    this.pivotGridConfig = {};
-                    this.loadPivotGrid = false;
-                    let datagrid = this.ncListGrid.getGridInstance();
-                    datagrid.beginUpdate();
-                    this.ncListGridData = data.ncList ? data.ncList : [];
-                    this.updatePivotDataSource();
-                    this.updateDateGridColumnsToMapSource();
-                    this.ncMapSource = new DataSource({
-                        "store":    this.ncListGridData,
-                        "paginate": false,
-                        "pageSize": 8
-                    });
-                    this.domain.setCurrentGridResults(this.ncListGridData);
-                    this.domain.pwAdmin = data.ncPwadmin;
-                    this.ncPwAdmin = data.ncPwadmin;
-                    this.setGridOptions();
-                    this.domain.setNcList(this.ncListGridData);
-                    this.domain.currentNcRecordIndex = 0;
-                    this.domain.setSelectedListRow(null);
-                    this.emptyHeaderInfo();
-                    this.ncRowData = null;
-                    this.firstLoad = true;
-                    this.domain.setNcData({});
-                    if (this.ncListGridData && this.ncListGridData.length == 1 && params.previewQuery != true) {
-                        this.autoSelectFirst = true;
-                    }
-                    datagrid.endUpdate();
 
-                    setTimeout(() => {
-                        this.loadPivotGrid = true;
-                        this.setPivotGridConfig();
-                    }, 100);
-                }
-                this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
-            });
+			this.setupCustomStoreForQuery(params);
         }
     }
 
+	performNcListQuery(params: QueryBuilderQueryType, isPrivotGridQuery: boolean = false) {
+		return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO)).then(data => {
+			if (data.message && data.messageType != "INFO") {
+				this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+			} else if (!isPrivotGridQuery) {
+				if (data.message) {
+					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+				}
+				const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
+
+				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
+				this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
+				this.domain.pwAdmin = data.ncPwadmin;
+				this.ncPwAdmin = data.ncPwadmin;
+				this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
+				this.ncRowData = null;
+				if(!lodash.size(this.domain.getNcList())) {
+                    this.domain.setNcData({});
+                } 
+
+				this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
+			} 			
+
+			return Promise.resolve( {
+				"data":       data.ncList,
+				"totalCount": data.totalCount
+			});
+		}).catch(err => {
+			this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+			return Promise.resolve({
+				"data":       [],
+				"totalCount": 0
+			});
+		});;
+	}
+
+	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+        this.domain.gridStateInfo.rowKey = "ncsn";
+		this.ncListGridCustomStore = this.ncListGrid.setupCustomStoreForQuery("ncsn", params, (params) => this.performNcListQuery(params));
+	}
+
     refreshData() {
-        if (this.domain.lastQuery) {
+        if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.loadNcListGrid(this.domain.lastQuery);
+			this.domain.isPivotGridUpdated = false;
         }
     }
 
     listGridSelect(rowData: NcSQMListDTO, navigateToPage: boolean): void {
-        $log.info('listGridSelect', rowData);
-        if ( (rowData && rowData.ncsn != this.domain.headerInfo.ncsn) || 
-        (rowData && navigateToPage && rowData.ncsn == this.domain.headerInfo.ncsn) ) {
-            this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(rowData);
-            this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
-            this.domain.setSelectedListRow(rowData);
-            this.changeSelectedRow();
-            this.domain.setNcType({});
-            this.domain.ncTypeObject = null;
-            setTimeout(() => {
-                let request = {
-                    "loginId":        this.userData.loginId,
-                    "businessUnit":   this.userData.businessUnit,
-                    "ncsn":           rowData.ncsn,
-                    "ncnumber":       rowData.ncNumber,
-                    "securityGroups": this.userData.securityGroups,
-                    "isNcViewOnly":   rowData.isNcViewOnly
-                };
-                this.nonconformanceService.getNcRecord(request)
-                    .subscribe(data => {
-                        if (!data.message || data.messageType === 'INFO') {
-                            this.domain.setNcData(data);
-                            super.setHeaderInfo(data.ncRecord);
-                            this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
-                            this.clearSelectedLetterAndLine();
-                            if (data.ncRecord) {
-                                this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, rowData);
-                            }
-                        }
-                    });
-            }, 600);
-        }
+
+		this.domain.currentNcRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+		this.ncRowData = { ...rowData };
+		this.domain.setSelectedListRow({ ...rowData });
+
+		this.domain.setNcType({});
+		this.domain.ncTypeObject = null;
+		
+		this.changeSelectedRow();
+		this.loadSelectedListRow({ ...rowData }, navigateToPage);
     }
 
     loadNCTypeObject(ncType: string, ncTypeRev: number, navigateToPage?: boolean, rowData?: NcSQMListDTO): void {
@@ -633,21 +537,23 @@ export class NcListComponent extends NonconformanceCommonController implements O
         };
         this.ncListService.nonconformanceGetNcType(params)
             .subscribe( data => {
-                $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.setNcType(data.ncType);
                     this.domain.ncTypeObject = data.ncType;
-                    if (navigateToPage && rowData) {
+                    if (navigateToPage && rowData && !this.domain.isRecordRefreshing) {
                         this.navigateToIdentificationTab(rowData);
                     }
+                    
+                    setTimeout(() => {
+                        this.domain.isRecordRefreshing = false;
+                    },1000);                    
                 }
             });
     }
 
-    loadSelectedListRow(selectedListRow: NcSQMListDTO): void {
-        $log.info("loadSeletedListRow");
+    loadSelectedListRow(selectedListRow: NcSQMListDTO, navigateToPage?: boolean): void {
         if (selectedListRow) {
             let request = {
                 "loginId":        this.userData.loginId,
@@ -665,7 +571,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.domain.setNcData(data);
                         this.clearSelectedLetterAndLine();
                         super.setHeaderInfo(data.ncRecord);
-                        this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev);
+                        if (data.ncRecord) {
+							this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, selectedListRow);                      
+						}
                         this.lockStatusCheck(data.ncRecord.ncsn);
                     }
                 });
@@ -741,35 +649,32 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     checkOutSelected(): void {
-        $log.info("checkOutSelected");
         this.physAcctStatus = "O";
         this.physAcctObj = {};
         showModal('#physicalAccountabilityConfirmation');
     }
 
     checkInSelected(): void {
-        $log.info("checkInSelected");
         this.physAcctStatus = "I";
         this.physAcctObj = {};
         showModal('#physicalAccountabilityConfirmation');
     }
 
     releaseSelected(): void {
-        $log.info("releaseSelected");
         this.physAcctStatus = "R";
         this.physAcctObj = {};
         showModal('#physicalAccountabilityConfirmation');
     }
 
     unReleaseSelected(): void {
-        $log.info("unReleaseSelected");
         this.physAcctStatus = "U";
         this.physAcctObj = {};
         showModal('#physicalAccountabilityConfirmation');
     }
 
     updateSelectedRowPhysAcctStatus() {
-        this.domain.allSelectedListRows.forEach(element => {
+        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+        allSelectedListRows.forEach(element => {
             element.checkedStatus = (this.physAcctStatus == 'U') ? 'O' : this.physAcctStatus;
         })
     }
@@ -798,7 +703,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.data) {
                         this.updateSelectedRowPhysAcctStatus();
-                        this.setPhysAcctButtons(this.domain.allSelectedListRows);
+                        this.setPhysAcctButtons(this.domain.getAllSelectedListRows());
                     } else {
                         this.emptyHeaderInfo();
                         //clear past selected
@@ -820,7 +725,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     navigateToIdentificationTab(rowData: NcSQMListDTO): void {
         this.domain.ncDispositionHidden = this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(rowData);
         let params = { "ncDTO": rowData };
-        $log.info('navigateToCaIdentification', params);
         this.navigateToIdentification(params);
     }
 
@@ -828,16 +732,17 @@ export class NcListComponent extends NonconformanceCommonController implements O
         return rowData && rowData.ncStatus != 'WCL' && rowData.ncStatus != 'CLS';
     }
 
-    changeSelectedRow(): void {
+    changeSelectedRow(shouldUpdateDatagrid: boolean = false): void {
         this.domain.ncDispositionHidden = this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.domain.selectedListRow);
         let dataGrid = this.ncListGrid.getGridInstance();
-        if (dataGrid) {
-            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
-                dataGrid.selectRows(this.domain.allSelectedListRows, false);
+        if (dataGrid && shouldUpdateDatagrid) {
+            let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+            if (allSelectedListRows && allSelectedListRows.length > 1) {
+                dataGrid.selectRows(allSelectedListRows, false);
             } else {
                 dataGrid.selectRows([this.domain.getSelectedListRow()], false);
             }
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentGridResults.indexOf(this.domain.selectedListRow));
+            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
         }
         let ncData = this.domain.getNcData();
         let ncRec = ncData ? ncData.ncRecord : {};
@@ -861,62 +766,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     updateListView(): void {
         this.isDetailView = (this.listViewType == 'detail');
-    }
-
-    loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
-        if (this.domain.sfeWorkOrder != workOrder) {
-            this.domain.sfeWorkOrder = workOrder;
-            let params: QueryBuilderQueryType = {};
-            let tempCondition = {
-                "relation":   "AND",
-                "conditions": [
-                    {
-                        "columnValue":    121,
-                        "operationValue": "1",
-                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
-                    },
-                    {
-                        "columnValue":    132,
-                        "operationValue": "20",
-                        "criteriaValue":  [ "VD" ]
-                    }
-                ]
-            };
-
-            params.queryType = "NC";
-            params.conditions = JSON.stringify(tempCondition);
-            params.ignoreSupplierRestriction = true;
-
-            this.domain.setNcList([]);
-            this.domain.currentGridResults = [];
-            this.domain.lastQuery = params;
-        }
-        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
-        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
-        this.domain.externalCreateFlag = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord 
-            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' 
-            && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
-    }
-
-    updateDateGridColumnsToMapSource(): void {
-        var datagrid = this.ncListGrid.getGridInstance();
-        var columnCount = datagrid.columnCount();
-        var dateFields = [];
-
-        for (var i = 0; i < columnCount; i++) {
-            var column = datagrid.columnOption(i);
-            if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
-                dateFields.push(column.dataField);
-            }
-        }
-
-        for (var j = 0; j < this.ncListGridData.length; j++) {
-            for (var k = 0; k < dateFields.length; k++) {
-                if (this.ncListGridData[j][dateFields[k]]) {
-                    this.ncListGridData[j][dateFields[k]] = new Date(this.ncListGridData[j][dateFields[k]]);
-                }
-            }
-        }
     }
 
     openMassCommentReass(additionalAction?: string): void {
@@ -971,10 +820,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 lodash.merge(row, ncRecord);
             }
         });
-        if (lodash.size(this.ncListGridData)) {
-            let selectedRows: NcSQMListDTO[] = this.ncListGridData.filter(row => {
-                return this.domain.allSelectedListRows.find(item => item.ncsn == row.ncsn && item.businessUnit == row.businessUnit);
-            });
+        if (this.domain.gridStateInfo.pageData.has(this.domain.gridStateInfo.currentPageIndex)) {
+            let selectedRows: NcSQMListDTO[] = this.domain.getCurrentPageSelectedRowsData();
             if (lodash.size(selectedRows)) {
                 let updatedNcData: NonconformanceDTO = updatedNcList.find(item => item.ncsn == selectedRows[0].ncsn && item.businessUnit == selectedRows[0].businessUnit);
                 if (updatedNcData) {
@@ -1050,7 +897,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             };
             this.ncListService.validateApprovedGrp(params)
                 .subscribe(data => {
-                    $log.info( 'Received: ', data );
                     if ( data.message ) {
                         hideModal('#changeApprovalModel');
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1087,6 +933,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.NONCONFORMANCE);
     }
 
+	openPivotGrid() {		
+		if(!this.domain.isPivotGridUpdated) {
+			this.setPivotGridConfig();
+			this.updatePivotDataSource();
+
+			this.domain.isPivotGridUpdated = true;
+		}
+	}
 
     setPivotGridConfig(): void {
         this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
@@ -1094,17 +948,20 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     buildAdditionalGridColumns() {
-        let dataGrid = this.ncListGrid.getGridInstance();
-        let columns = this.ncListService.getListGridColumns(this.vari[0]);
+        const dataGrid = this.ncListGrid.getGridInstance();
+        const columns = this.ncListService.getListGridColumns(this.vari[0]);
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.ncListGridData, columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
 
     updatePivotDataSource() {
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.ncListGridData,
-            this.buildAdditionalGridColumns());
+		const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
+
+		this.performNcListQuery(params, true).then((data) => {
+			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+		})
     }
 
     isDisabledFromSFE() {
@@ -1112,7 +969,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -1137,7 +993,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
                             break;
                     } else {
                         super.cleanup();
-                        $log.info("goingtostate=", transitionInfo.goingToState);
                         // this.saveData();
                         if ((!transitionInfo.goingToState.includes("app.nonconformance"))) {
                             if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
@@ -1153,7 +1008,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 break;
             }
             case "tip:logout": {
-                $log.info("unloadHandler");
                 super.cleanup();
                 if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
                     this.unlockNc(this.domain.getNcData().ncsn, true);

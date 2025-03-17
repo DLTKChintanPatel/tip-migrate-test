@@ -40,7 +40,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
@@ -190,17 +190,10 @@ public class NcTypeController {
     @RequestMapping(value = "nc/getNcTypeCaRelation", method = RequestMethod.PUT)
     public @ResponseBody NcTypeCaRelationResponseDTO getNcTypeCaRelation(@RequestBody NcTypeCaRelationRequestDTO aRequest) {
         NcTypeCaRelationResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"NCfrmNcType372"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (aRequest != null && aRequest.validate()) {
-                    response = ncTypeService.getNcTypeCaRelation(aRequest);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
+            if (aRequest != null && aRequest.validate()) {
+                response = ncTypeService.getNcTypeCaRelation(aRequest);
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NcTypeCaRelationResponseDTO();

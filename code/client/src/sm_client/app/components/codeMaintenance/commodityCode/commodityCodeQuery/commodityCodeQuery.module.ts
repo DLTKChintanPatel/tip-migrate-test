@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { commodityCodeQueryState } from './commodityCodeQuery.state';
 import { CommodityCodeQuery } from './commodityCodeQuery.component';
@@ -13,6 +14,7 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     LoginIdFindFormModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,

@@ -52,6 +52,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     numRegisted: number;
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     expiredSkillSearchForm = new LazyLoadedChildHelper<ExpiredSkillSearchFormComponent>();
+    personnelIdAllowedInCurrentBu: boolean = true;
     
     @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(e: PersonnelIdFindFormComponent) {
         this.personnelIdFindForm.componentSetter(e);
@@ -309,6 +310,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.tmClassSchedulingListData.length - 1]); 
         this.setMemoAndAttachment();
+        this.personnelIdAllowedInCurrentBu = true;
     }
 
     saveData(): void {
@@ -344,7 +346,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                         personnelPresentWithReasonForAbsence = true;
                     }
                 }
-                if (repeatCount <= 1 && keyData.personnelId && keyData.personnelId != "") {
+                if (repeatCount <= 1 && keyData.personnelId && keyData.personnelId != "" && this.personnelIdAllowedInCurrentBu) {
                     if (personnelPresentWithReasonForAbsence) {
                         this.showMessageBox('REASON_FOR_ABSENCE_ONLY_ALLOWED_IF_PERSONNEL_IS_ABSENT_FROM_THE_CLASS', MESSAGE_DIALOG_BOX.OK);
                         return;
@@ -395,6 +397,9 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                 } else if (!keyData.personnelId || keyData.personnelId == "") {
                     this.showMessageBox('PERSONNEL_ID_CAN_NOT_BE_BLANK', MESSAGE_DIALOG_BOX.OK);
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
+                } else if(!this.personnelIdAllowedInCurrentBu) {
+                    this.showMessageBox('PERSONNEL_ID_NOT_ALLOWED_IN_CURRENT_BU_PLEASE_UPDATE_BU_ACCESS', MESSAGE_DIALOG_BOX.OK);
                     this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                 }
             });
@@ -492,6 +497,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             this.gridDataKey.supervisor = selectedRows[0].supervisor;
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
+            this.personnelIdAllowedInCurrentBu = (selectedRows[0].allowBuAccess === 'T' && selectedRows[0].businessUnit === this.userData.businessUnit);
         }
     }
 
@@ -543,6 +549,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     options.data.lastname = personnelIdData.lastname;
                     options.data.supervisor = personnelIdData.supervisor;
                     options.data.loginId = personnelIdData.loginId;
+                    this.personnelIdAllowedInCurrentBu = (personnelIdData.allowBuAccess === 'T' && personnelIdData.businessUnit === this.userData.businessUnit);
                 }
                 this.domain.recordEdited = true;
                 this.domain.saveDataDisable = false;

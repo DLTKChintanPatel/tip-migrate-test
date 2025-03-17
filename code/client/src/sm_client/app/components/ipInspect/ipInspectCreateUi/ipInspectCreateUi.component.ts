@@ -1,6 +1,4 @@
-// LINT_TAG B7C581DABC13FEFC3C35BE7DD11F1ED33A21370AFD5565F0D222109F220C148C
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -14,10 +12,10 @@ import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
 import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {TipQaUiElement} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {TipZoomMemoFormComponent} from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html'
@@ -88,7 +86,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
     }
 
     initUISortingOptions () {
-        $log.info( "initUISortingOptions" );
         this.sortableOptionsAdminDrawer = {
             "stop": () => {
                 this.updateIpType(this);
@@ -150,20 +147,14 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     if ( result && lodash.isString( result.layoutObject ) ) {
                         let uiLayoutObj = JSON.parse( result.layoutObject );
                         if ( uiLayoutObj ) {
-                            $log.info( "Loading custom layout from server" );
                             let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
                             let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
                             if (uiLayoutObj.criticalView) {
-                                this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allDefaultElements, allDefaultElements);
+                                this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                             }
                             if (uiLayoutObj.adminDrawerView) {
-                                this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allDefaultElements, allDefaultElements);
+                                this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                             }
-                        }
-                    } else {
-                        $log.info( "using default UI Layout for screen:" + params.screenName );
-                        if ( result && result.message ) {
-                            $log.warn( "Error from server on uiLoad: ", result.message );
                         }
                     }
 
@@ -281,6 +272,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "dataSource":       this.newRec,
                 "bindValue":        "partNumber",
                 "ngClickEvent":     this.openPartFind.bind(this),
+                "ngChangeEvent":    this.partNumberChanged.bind(this),
                 "ngBlurEvent":      this.partSubLoad.bind(this),
                 "maxlength":        50,
                 "helpdoc_key":      "PART_NUMBER"
@@ -504,6 +496,19 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "maxlength":      10,
                 "helpdoc_key":    "SALES_ORDER_LINE_ITEM"
             },
+            {
+                "id":                "partGroup",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "PART_GROUP",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.domain.inspectDetails.ipRec,
+                "bindValue":         "partGroup",
+                "ngClickEvent":      this.openPartGroupFind.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this) 
+            },
         ];
 
         this.adminDrawerView = [
@@ -556,19 +561,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "commRefNum",
                 "ngClickEventName":  "openCommodityFind",
-                "ngChangeEventName": "valChanged",
-            },
-            {
-                "id":                "partGroup",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "partGroup",
-                "ngClickEventName":  "openPartGroupFind",
                 "ngChangeEventName": "valChanged",
             },
             {
@@ -646,6 +638,21 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "drawRedBorder":     false,
                 "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "customerNumber",
+                "ngClickEventName":  "openCustomerFind",
+                "ngChangeEventName": "valChanged",
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService)
+            },
+            {
+                "id":                "customerName",
+                "maxlength":         80,
+                "elementType":       "mixedcasesearchableinputnouserentry",
+                "displayLabelID":    "CUSTOMER_NAME",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.domain.inspectDetails.ipRec,
+                "bindValue":         "customerName",
                 "ngClickEventName":  "openCustomerFind",
                 "ngChangeEventName": "valChanged"
             },
@@ -928,7 +935,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;

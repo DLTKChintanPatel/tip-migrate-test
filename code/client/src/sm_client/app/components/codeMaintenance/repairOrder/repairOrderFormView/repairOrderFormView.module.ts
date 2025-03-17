@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { repairOrderFormViewState } from './repairOrderFormView.state';
@@ -11,10 +12,12 @@ import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/g
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CustomerFindFormModule } from '../../../common/findFormAngular/customerFindForm/customerFindForm.module';
 import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     DxCheckBoxModule,
@@ -24,6 +27,7 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
     GridModule,
     CustomerFindFormModule,
     PartNumberFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         repairOrderFormViewState

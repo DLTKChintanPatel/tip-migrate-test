@@ -17,9 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -121,7 +121,7 @@ public class IpTypeDAO {
     public List<IpType> getLatestIpTypes(List<String> typeCodeList, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder();
-        sb.append("SELECT * FROM IP_TYPE MAIN_TABLE\n")
+        sb.append("SELECT MAIN_TABLE.* FROM IP_TYPE MAIN_TABLE\n")
                 .append(" INNER JOIN (\n")
                 .append("  SELECT MAX(TYPE_REV) TYPE_REV, TYPE_CODE, BUSINESS_UNIT\n")
                 .append("  FROM IP_TYPE\n")

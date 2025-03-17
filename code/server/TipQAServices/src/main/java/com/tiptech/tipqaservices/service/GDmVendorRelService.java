@@ -9,13 +9,18 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestFromSmDTO;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import org.apache.logging.log4j.LogManager;
@@ -25,13 +30,13 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+
+import java.util.ArrayList;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
-import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import static java.util.Objects.isNull;
-import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import java.util.Set;
 import java.util.HashSet;
@@ -80,17 +85,24 @@ public class GDmVendorRelService {
     @Autowired
     private NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    private SrSetupDAO srSetupDAO;
+
     public GDmVendorRelResponseDTO saveOrUpdateGDmVendorRel(GDmVendorRelRequestDTO req) throws Exception, Throwable {
         GDmVendorRelResponseDTO response = new GDmVendorRelResponseDTO();
         String success = "";
         GDmVendorRel gDmVendorRel = null;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
-
+        response.setMessage("DEFAULT_MESSAGE");
         for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
             GVendor vednor = StringHelper.isNullorEmpty(gDmVendorRelObj.getSupplier()) ? null : gVendorDAO.getGVendor(gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getBusinessUnit());
             if(vednor == null){
                 response.setMessage("SUPPLIER_IS_NOT_VALID");
                 return response;
+            }
+            SrSetup srSetup = srSetupDAO.getActiveCategory( vednor.getSrCategory(), vednor.getBusinessUnit() );
+            if( req.getAutoAssociateSuppliers() != null && req.getAutoAssociateSuppliers() && !srSetup.getIntegrateSmPartStatusDm().equals("T")) {
+                continue;
             }
             if (StringHelper.isNullorEmpty(gDmVendorRelObj.getSiteCode())) {
                 if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
@@ -102,6 +114,9 @@ public class GDmVendorRelService {
             }
             gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
             if (gDmVendorRel != null && gDmVendorRelObj.getGDmVendorRelPk() == 0) {
+                if (req.getIgnoreDuplicate() != null && req.getIgnoreDuplicate()) {
+                    continue;
+                }
                 response.setMessage("DUPLICATE_SUPPLIER");
                 return response;
             } else {
@@ -121,29 +136,62 @@ public class GDmVendorRelService {
 
                 List<DmNotifications> dmNotifications =  updateNotificationGridForGDmVendorRel(req, gDmVendorRel);
                 response.setDmNotifications(dmNotifications);
+                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+                List<DmSupplierDTO> suppliers = dmDocumentDAO.getDmSupplierList(req.getDmsn(), req.getDmsnBusinessUnit(), businessUnits);
+                response.setSuppliers(suppliers);
             }
         }
 
         return response;
     }
 
-    public ResultDTO deleteGDmVendorRel(GDmVendorRel req) {
-        ResultDTO response = new ResultDTO();
-        GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel( req.getDmsn(),
-                req.getSupplier(),
-                req.getSiteCode(),
-                req.getBusinessUnit() );
-        long latestRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
-        boolean isDeleted = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
-        if (isDeleted) {
-            DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-            if(dmDocument != null && dmDocument.getDmStatus().equals("WR")) {
-                dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(req.getDmsn(), "", req.getBusinessUnit(), req.getSupplier(),  "");
-                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
+    public BaseDTO saveGDmVendorRelFromSm(GDmVendorRelRequestFromSmDTO req) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        GVendor vendor = gVendorDAO.getGVendor(req.getSupplier(), req.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        for (GDmVendorRel gDmVendorRelObj : req.getDmVendorRelList()) {
+            if (StringHelper.isNullorEmpty(gDmVendorRelObj.getSiteCode())) {
+                if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                    response.setMessage("SITE_CODE_IS_NOT_VALID");
+                    return response;
+                } else {
+                    gDmVendorRelObj.setSiteCode(userInfo.getDefaultSiteCode());
+                }
             }
-            response.setSuccess(isDeleted);
+            GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(gDmVendorRelObj.getDmsn(), gDmVendorRelObj.getSupplier(), gDmVendorRelObj.getSiteCode(), gDmVendorRelObj.getBusinessUnit());
+            if (gDmVendorRel != null) {
+                continue;
+            }
+            gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
+            gDmVendorRelObj.setDateModified(dateUtils.getCurrentUTCDate());
+            long latestRevision = gVendorDAO.getMaxSupplierRevision(vendor.getVNumber(), vendor.getBusinessUnit());
+            gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRelObj, latestRevision);
+        }
+        response.setMessage("RECORD_SAVE");
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        return response;
+    }
+
+    public ResultDTO deleteGDmVendorRel(GDmVendorRelRequestDTO req) {
+        ResultDTO response = new ResultDTO();
+        List<Pair<GDmVendorRel, Long>> gDmVendorListToDelete = new ArrayList<>();
+        try {
+            for (GDmVendorRel dmVendorRel : req.getDmVendorRelList()) {
+                GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(dmVendorRel.getDmsn(),
+                        dmVendorRel.getSupplier(),
+                        dmVendorRel.getSiteCode(),
+                        dmVendorRel.getBusinessUnit());
+                long latestRevision = gVendorDAO.getMaxSupplierRevision(dmVendorRel.getSupplier(), req.getBusinessUnit());
+                gDmVendorListToDelete.add(new Pair<>(gDmVendorRel, latestRevision));
+            }
+            gDmVendorRelDAO.deleteGDmVendorRelList(gDmVendorListToDelete, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
+            response.setSuccess(true);
             response.setMessage("RECORD_DELETED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } catch (Exception e) {
+            response.setSuccess(false);
+            response.setMessage("ERROR_ENCOUNTERED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -194,12 +242,11 @@ public class GDmVendorRelService {
                 for (DmNotifications dmNotification : dmNotificationsList) {
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmNotification.getApprovalGroup(), "", false);
-                    notifiedLogins.add(dmNotification.getApprovalGroup());
+                            dmNotification.getApprovalGroup(), "", false, notifiedLogins);
                 }
             }
         }
-        return dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn());
+        return dmDocumentDAO.getDmNotificationsList(null, req.getBusinessUnit(), req.getDmsn());
     }
 
 }

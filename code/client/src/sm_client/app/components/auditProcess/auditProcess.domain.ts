@@ -15,10 +15,14 @@ import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDri
 import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
 import { SavedCriteriaListResponseDTO } from "../../common/dataservice/dto/savedCriteriaListResponseDTO.model";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { LoadOptions } from "devextreme/data";
+import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { TipPaginatedGridStateInfo } from "../tipBasicComponents/grid/grid.types";
+import { isObjectNullOrEmpty } from "../../utils/objectUtils";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
-    | "AM_COMPLETE";
+    | "AM_COMPLETE" | "AM_DOWNLOAD_REPORT_ALL_RECORDS_CURR_QUERY" | "RECORD_REFRESHED" | "POP_UP_DATA_OK_CLICKED" | "POP_UP_DATA_CANCEL_CLICKED";
 
 
 type modifiedType = "amRecord";
@@ -90,7 +94,26 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     addCol: {[key: string]: QueryBuilderField;};
     allSelectedListRows: AuditListResultDTO[];
     auditListGridData: AuditListResultDTO[];
-    
+    loadOptions: { [key: string]: string };
+    currentPageIndex: number;
+    pageSize: number;
+    selectedRowKeys: any[] = [];
+    lastSelectedRowData: any;
+    auditListForDownload: any;
+    pageCount: number;
+    totalCount: number;
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
+    popupOkClickedData: popupOkClickType;
+    isRecordRefreshing: boolean = false;
+
+    previousState: string;
+    gridStateInfo?: TipPaginatedGridStateInfo;
+    allSelectedRecordIndex: number;
+    navigationList: any[];
+    navigationIndex: number | undefined;
+    navigationAcrossPagesFlag: boolean = false;
+    isPivotGridUpdated: boolean;
+
     constructor() {
         super();
         this.clearAndInitiate();
@@ -105,6 +128,7 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.caRequired = false;
         this.auditCriteriaAndDetails = null;
         this.recordChanged = false;
+        //this.loadOptions = {};
     }
     
     onBusinessUnitUpdated(userData: any) {
@@ -116,6 +140,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     }
 
     clear() {
+        this.amPwadmin = {};
+        this.clearAndInitiate();
     }
 
     clearAndInitiate(clearAddCol: boolean = true) {
@@ -132,8 +158,24 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
         this.amRecord = {};
+        // this.loadOptions = {};
         if(clearAddCol) {
             this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
+        }
+        this.initGridStateInfo();
+        this.allSelectedListRows = [];
+    }
+
+    initGridStateInfo() {
+        const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
+
+        if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
+                || !this.previousState.includes('auditprocess') || isObjectNullOrEmpty(this.lastQuery)) {
+            this.gridStateInfo = {};
+            this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+            this.gridStateInfo.pageData = new Map<number, any[]>();
+            this.gridStateInfo.allSelectedRows = [];
+            this.gridStateInfo.listQueryInitiated = listQueryInitiated;
         }
     }
 
@@ -166,6 +208,8 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     }
     setSelectedListRow(selectedListRow: AuditListResultDTO) {
         this.selectedListRow = selectedListRow;
+        this.gridStateInfo.selectedHeaderRowIndex = this.currentAuditRecordIndex;
+     //   this.gridStateInfo.selectedHeaderRowPageIndex = this.currentPageIndex;
     }
 
     setAuditList(auditList: AuditListResultDTO[]) {
@@ -206,5 +250,65 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
 
     getAmType() {
         return this.amType;
+    }
+
+    getListGridCurrentPageResults(): AuditListResultDTO[] {
+        if (this.gridStateInfo.pageData.has(this.gridStateInfo.currentPageIndex)) {
+            return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
+        } else {
+            return [];
+        }
+    }
+    
+    getListGridHeaderPageResults() : AuditListResultDTO[] {
+        if (this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+            return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
+        } else {
+            return [];
+        }
+    }
+    
+    getAllSelectedDataAcrossPages() : AuditListResultDTO[] {
+        return [];
+    }
+
+    getCurrentPageSelectedRowsData(): AuditListResultDTO[] {
+        const currentPageIndex = this.gridStateInfo.currentPageIndex;
+        const currentPageData = this.gridStateInfo.pageData.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
+        const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
+
+        const selectedRowsData = [];
+        currentPageData.forEach((data, index) => {
+            if(selectedRowIndexes.includes(index)) {
+                selectedRowsData.push(data);
+            }
+        });
+
+        return selectedRowsData;
+    }
+    updateHeaderRowSelectedIndex(): void {
+        if (this.gridStateInfo.selectedHeaderRowIndex != null || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
+            return;
+        }
+
+        const pageData = this.getListGridHeaderPageResults(); 
+        const selectedRow = pageData[this.gridStateInfo.selectedHeaderRowIndex];
+
+        if (this.selectedListRow.amsn !== selectedRow.amsn) {
+            const selectedIndex = pageData.findIndex(data => data.amsn === this.selectedListRow.amsn);
+            if(selectedIndex != -1) {
+                this.gridStateInfo.selectedHeaderRowIndex = selectedIndex;
+            }
+        }
+    }
+    
+    getSelectedRowDataAcrossPages() : AuditListResultDTO[] {
+        if(this.gridStateInfo?.selectedRowDataAcrossPagesList){
+            const allRowData: AuditListResultDTO[] = this.gridStateInfo.selectedRowDataAcrossPagesList
+                                .map(entry => entry.rowData);
+            return allRowData;
+        }else{
+            return [];
+        }
     }
 }

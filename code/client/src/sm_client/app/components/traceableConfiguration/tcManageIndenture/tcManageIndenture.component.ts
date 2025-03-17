@@ -1,6 +1,5 @@
 
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -135,7 +134,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     getSnSetup(): void {
         this.tcManageIndentureService.getSnSetup().subscribe(data => {
-            $log.info('get snSetup: ', data);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -260,14 +258,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
-            e.component.selectRowsByIndexes([0]);
-        };
-        gridConfig.onRowClick = (e: RowClickEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
-            $log.info('onRowClick', e);
+            if (e.component.getSelectedRowKeys().length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
         };
         gridConfig.onRowPrepared = (e: RowPreparedEvent<ExtendedTcIndentureGrid, ExtendedTcIndentureGrid>) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == 'data') {
                 if (e.data.ncnumber) {
                     if (e.data.ncStatus && e.data.ncStatus == 'CLS') {
@@ -310,23 +305,21 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         };
         let exportButtonIndex = gridConfig.toolbar.items.findIndex(item => item === "exportButton");
         gridConfig.toolbar.items[exportButtonIndex] = exportButtonSettings;
-        if (this.userData.licenseInfo.fleetManagement) {
-            let settings: any = {
-                "location": "after" as ToolbarItemLocation,
-                "widget":   "dxButton" as ToolbarItemComponent,
-                "options":  {
-                    "hint":     this.vari[0].CONDITIONAL_FORMATTING,
-                    "disabled": false,
-                    "icon":     "fa fa-dashboard",
-                    "onClick":  () => {
-                        this.openConditionalFormattingModal();
-                    },
-                    "onInitialized": (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
-                    }
+        let settings: any = {
+            "location": "after" as ToolbarItemLocation,
+            "widget":   "dxButton" as ToolbarItemComponent,
+            "options":  {
+                "hint":     this.vari[0].CONDITIONAL_FORMATTING,
+                "disabled": false,
+                "icon":     "fa fa-dashboard",
+                "onClick":  () => {
+                    this.openConditionalFormattingModal();
+                },
+                "onInitialized": (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
                 }
-            };
-            gridConfig.toolbar.items.unshift(settings);
-        }
+            }
+        };
+        gridConfig.toolbar.items.unshift(settings);
         return gridConfig;
     }
 

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,6 +9,12 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
+import CustomStore from 'devextreme/data/custom_store';
+import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
   selector: 'tip-part-number-find-form',
@@ -28,12 +34,14 @@ export class PartNumberFindFormComponent implements OnInit {
     disableAvailableForMtbf: boolean;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    userData: any;
+    userData: UserData;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GItemMaster> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
+    pnFindFormCustomStore: CustomStore;
+	isExporting: boolean = false;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -58,11 +66,25 @@ export class PartNumberFindFormComponent implements OnInit {
 		let gridContainer = 'partNumberFindFormGridContainer';
         this.gridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickPartNumberOkFunction.bind(this)),
-            "gridData":         []
+            "gridConfig":       this.getGridConfig(gridContainer),
+            "gridData":         this.pnFindFormCustomStore
         }
     }
+
+    getGridConfig (gridContainer: string): TipGridConfig<GItemMaster> {
+        const gridConfig = new FindFormGridUtils()
+							.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
+
+		return gridConfig;
+    }
+
+	prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
+		return {
+			"isListGrid": false,
+			"dataSource": this.pnFindFormCustomStore,
+			"gridContainer": gridContainer,
+		} as TipGridConfigPreparationParams;
+	}
 
     getGridColumns() {
         // Add grid columns here
@@ -151,25 +173,74 @@ export class PartNumberFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'itemMake',
                 "caption":   this.lang.ITEM_MAKE,
-                "dataType":  'boolean'
+                "dataType":  'boolean',
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.itemMake == 'T' || data.itemMake == true) ? true : false;
+                    return cellvalue;
+                },
+                calculateFilterExpression: function (filterValue, selectedFilterOperation) {
+                    if (filterValue === null) {
+                        return [];
+                    } else {
+                        let filterString = filterValue ? "T" : "F";
+                        return ["itemMake", "=", filterString];
+                    }
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'itemBuy',
                 "caption":   this.lang.ITEM_BUY,
-                "dataType":  'boolean'
+                "dataType":  'boolean',
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.itemBuy == 'T' || data.itemBuy == true) ? true : false;
+                    return cellvalue;
+                },
+                calculateFilterExpression: function (filterValue, selectedFilterOperation) {
+                    if (filterValue === null) {
+                        return [];
+                    } else {
+                        let filterString = filterValue ? "T" : "F";
+                        return ["itemBuy", "=", filterString];
+                    }
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspRequired',
                 "caption":   this.lang.INSP_REQUIRED,
-                "dataType":  'boolean'
+                "dataType":  'boolean',
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.inspRequired == 'T' || data.inspRequired == true) ? true : false;
+                    return cellvalue;
+                },
+                calculateFilterExpression: function (filterValue, selectedFilterOperation) {
+                    if (filterValue === null) {
+                        return [];
+                    } else {
+                        let filterString = filterValue ? "T" : "F";
+                        return ["inspRequired", "=", filterString];
+                    }
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'riPlanningRequired',
                 "caption":   this.lang.RI_PLANNING_REQUIRED,
-                "dataType":  'boolean'
+                "dataType":  'boolean',
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.riPlanningRequired == 'T' || data.riPlanningRequired == true) ? true : false;
+                    return cellvalue;
+                }
+                ,
+                calculateFilterExpression: function (filterValue, selectedFilterOperation) {
+                    if (filterValue === null) {
+                        return [];
+                    } else {
+                        let filterString = filterValue ? "T" : "F";
+                        return ["riPlanningRequired", "=", filterString];
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -180,7 +251,19 @@ export class PartNumberFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'customerReportable',
                 "caption":   this.lang.CUSTOMER_REPORTABLE,
-                "dataType":  'boolean'
+                "dataType":  'boolean',
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.customerReportable == 'T' || data.customerReportable == true) ? true : false;
+                    return cellvalue;
+                },
+                calculateFilterExpression: function (filterValue, selectedFilterOperation) {
+                    if (filterValue === null) {
+                        return [];
+                    } else {
+                        let filterString = filterValue ? "T" : "F";
+                        return ["customerReportable", "=", filterString];
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -194,20 +277,27 @@ export class PartNumberFindFormComponent implements OnInit {
 
     findPartNumbers() {
         // Add query method here
-        this.gridInfo.gridData = [];
         if ( this.findFormData.partNumber ) {
             this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
         if ( this.findFormData.commodityCode ) {
             this.angularDataService.addMRUEntry( "commodityCodeMRU", this.findFormData.commodityCode );
         }
-        let params = {
+
+        const params = this.getFindPartNumberQueryParams();
+        this.gridInfo.gridData = this.getCustomStoreForPartNumberQuery(params);
+        this.findFormComponent.navigateToListTab();
+            
+    }
+
+    getFindPartNumberQueryParams (): FindPartNumberRequestDTO {
+        const params: FindPartNumberRequestDTO = {
             "partNumber":             this.findFormData.partNumber,
             "partGroup":              this.findFormData.partGroup,
             "partDesc":               this.findFormData.partDesc,
             "commodityCode":          this.findFormData.commodityCode,
             "routeCode":              this.findFormData.routeCode,
-            "altMfgPart":             null,
+            "altMfgPart":             this.findFormData.altMfgPart,
             "isTypeAhead":            false,
             "itemMake":               prepareCheckboxParams(this.findFormData, "itemMake"),
             "inspRequired":           prepareCheckboxParams(this.findFormData, "inspRequired"),
@@ -218,18 +308,39 @@ export class PartNumberFindFormComponent implements OnInit {
             "availableForMtbf":       prepareCheckboxParams(this.findFormData, "availableForMtbf"),
             "itemType":               this.findFormData.itemType,
             "businessUnit":           this.userData.businessUnit,
-            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap,
+			"exportingData":		  this.isExporting
         };
-        this.angularDataService.getPartNumberList( params ).subscribe( data =>{
-            if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridInfo.gridData = data.gItemMasterList;
-                this.findFormComponent.navigateToListTab();
-            }
-        } );
+
+        return params;
     }
+
+    getCustomStoreForPartNumberQuery (params: FindPartNumberRequestDTO): CustomStore {
+		const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performPartNumberQuery(params));
+
+        return customStore;
+    }
+
+	performPartNumberQuery(params: FindPartNumberRequestDTO) {
+		return firstValueFrom(this.angularDataService.getPartNumberListWithPagination(params)).then((data) => {
+			if (data.message) {
+				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+			}
+
+			return Promise.resolve({
+				"data":       data.gItemMasterList,
+				"totalCount": data.totalCount
+			});
+			
+		}).catch(err => {
+			this.messageDialogBoxService.show(err, new Enums().MESSAGE_DIALOG_BOX.OK);
+			return Promise.resolve({
+				"data":       [],
+				"totalCount": 0
+			});
+		});  
+	}
 
     clickPartNumberOkFunction() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
@@ -243,21 +354,20 @@ export class PartNumberFindFormComponent implements OnInit {
 
     clearFields() {
         this.findFormData = {};
-        this.gridInfo.gridData = [];
         this.handleParameterConditions(this.params);
     }
 
     showFindForm(multiSelect?: boolean, params?: any) {
         this.clearFields();
         this.loadAuxillaryData();
-        this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.params = params? params : {};
+        this.findFormComponent.showFindForm();
         this.handleParameterConditions(this.params);
     }
 
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
 
     checkBoxToggled(event: any): void {
@@ -303,6 +413,7 @@ type FindFormDataType = {
     traceBySerialNumber?: boolean;
     intervalControlledItem?: boolean;
     availableForMtbf?: boolean;
+    altMfgPart?: string;
 }
 
 export type PartNumberFindFormEvent = GItemMaster[];

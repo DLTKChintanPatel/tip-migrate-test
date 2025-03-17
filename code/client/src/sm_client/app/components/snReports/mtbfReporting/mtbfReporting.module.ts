@@ -1,4 +1,5 @@
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { mtbfReportingState } from './mtbfReporting.state';
@@ -19,6 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     TipDateFieldModule,
     TipDownloadFileModule,

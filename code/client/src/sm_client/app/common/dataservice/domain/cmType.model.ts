@@ -58,7 +58,6 @@ export interface CmType extends DomainBase {
     reqChangeDesc?: string;
     reqChangeEffectivity?: string;
     reqChangePriority?: string;
-    reqDmNumber?: string;
     reqReasonForChange?: string;
     alwVdFromNew?: string;
     alwVdFromWp?: string;
@@ -112,4 +111,7 @@ export interface CmType extends DomainBase {
     flowOverPartDescription?: string;
     flowOverPoLineNumber?: string;
     flowOverChangeDescription?: string;
+    requireCommentOnDateExtended?: string;
+    customerNameValidate?: string;
+    lockCustomerName?: string;
 }

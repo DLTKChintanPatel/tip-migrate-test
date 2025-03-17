@@ -16,18 +16,11 @@
         <span class="left-menu-icon">
             <img src="images/icons/black_icons/supplier_management_black.png" title="Supplier Management">
         </span>
-        <!-- ng-focus="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'fcd4e6a1b2de4c237ab93a60fbe7a83af3aeae646d95e20fb920a4cefed372d9:0')" Removed tag from label below -->
         <label>{{vari[0].SUPPLIER}}: </label> 
         <span class="blue-text"  style="display: inline-block;">{{domain.currentSupplier?.supplier}} - {{domain.currentSupplier?.supplierName }}</span>  
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a> 
         <div style="padding-left:.74em;" [hidden]="!activateBySiteCode">
-            {{vari[0].SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{domain.currentSiteCode}}</span> 
-            <!-- <span style="white-space:nowrap; display:inline-block">
-                <button id='supplierMasterButton1' class="btn btn-default btn-xs" title="First Site Code" (click)="moveToFirstSiteCode()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='supplierMasterButton2' class="btn btn-default btn-xs" title="Previous Site Code" (click)="moveToPrevSiteCode()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                <button id='supplierMasterButton3' class="btn btn-default btn-xs" title="Next Site Code" (click)="moveToNextSiteCode()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                <button id='supplierMasterButton4' class="btn btn-default btn-xs" title="Last Site Code" (click)="moveToLastSiteCode()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            </span> -->
+            {{vari[0].SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{domain.currentSiteCode}}</span>
         </div>
         <div style="padding-bottom: 10px">
             <span style="white-space:nowrap; display:inline-block" class="pull-right" style="padding-bottom: 10px">
@@ -42,6 +35,7 @@
                 <button id='supplierMasterButton13' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E'  || domain.dataEdited || domain.currentSupplier == null || domain.viewOnly || domain.currentSupplier?.businessUnit != userData.businessUnit || domain.accessMap.qic == 'V'" [hidden]="domain.currentSupplier?.rStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='supplierMasterButton14' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || !domain.dataEdited || domain.accessMap.qic == 'V'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='supplierMasterButton15' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || !domain.dataEdited || domain.accessMap.qic == 'V'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='supplierMasterButtonReport' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </span>
         </div>
     </div>
@@ -269,4 +263,62 @@
     </div>
 </div>
 
+<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" *ngIf="processReport" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='supplierMasterReportCloseButton' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].SUPPLIER_MASTER}}</h5>
+                <div class="modal-title text-right">
+                    <button id='supplierMasterReportCancelButton' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='supplierMasterReportDownloadButton' type="button" class="btn-sm btn-primary" 
+                    (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='selectedCurSm' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurSm"/>
+                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_SM_RECORD}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='allSmInCq' type="radio" [(ngModel)]="processReport.reportOption" value="allSmInCq"/>
+                                    <label>{{vari[0].PRINT_ALL_SM_RECORDS_IN_THE_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_RATING_HISTORY}}</label>
+                                        <input id='includeRatingHistory' type="checkbox" [(ngModel)]="processReport.includeRatingHistory"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_ALL_AS_ONE_REPORT}}</label>
+                                        <input id='includeAllInOneReport' type="checkbox" [(ngModel)]="processReport.includeAllInOneReport"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tip-supplier-master-audit-trail [vari]="vari" *ngIf="auditTrailModal.componentLoaded"></tip-supplier-master-audit-trail>
+<tip-download-file [vari]="vari"></tip-download-file>

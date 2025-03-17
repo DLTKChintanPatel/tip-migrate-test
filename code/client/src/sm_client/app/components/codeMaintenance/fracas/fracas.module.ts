@@ -20,7 +20,7 @@ import {Fracas} from "./fracas.component";
         FracasFormViewModule
     ],
     declarations: [Fracas],
-    entryComponents: [],
+    
 })
 class FracasModule { }
 

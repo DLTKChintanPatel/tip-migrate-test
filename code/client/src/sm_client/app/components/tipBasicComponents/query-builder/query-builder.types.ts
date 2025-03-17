@@ -85,7 +85,7 @@ export interface QueryBuilderSecurityGroupType extends LoginIdSecurityGroupDTO {
     label?: string;
 }
 
-export interface QueryBuilderQueryType extends QueryRequestDTO {
+export interface QueryBuilderQueryType extends QueryRequestDTO, PaginatedGridQueryType {
     previewQuery?: boolean;
 }
 
@@ -95,6 +95,17 @@ export interface OperationSourceType {
 
 export interface ValueSourceType {
     [key: string]: QueryChoiceDTO[] | string;
+}
+
+export interface PaginatedGridQueryType {
+    skipRows?: number;
+    takeRows?: number;
+    requireTotalCount?: boolean;
+    loadOptions?: { [key: string]: string };
+    sortValue?: string;
+    filterValue?: string;
+    exportingData?: boolean;
+	isAllDataRequired?: boolean;
 }
 
 export type QuerySourceType = 'QB' | 'QF';

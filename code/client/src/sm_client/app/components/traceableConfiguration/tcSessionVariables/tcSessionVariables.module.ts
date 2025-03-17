@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -12,6 +13,7 @@ import { tcSessionVariablesState } from "./tcSessionVariables.state";
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     TipAttributeDirectivesModule,
     OperationFindFormModule,
@@ -22,7 +24,7 @@ import { tcSessionVariablesState } from "./tcSessionVariables.state";
       }),
   ],
   declarations: [ TcSessionVariables ],
-  entryComponents: []
+  
 })
 class TcSessionVariablesModule { }
 

@@ -72,16 +72,26 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DATE_AWARE}}</label>
-                    <input id='chVoidComplaintFormView9' type="date" class="form-control" [(ngModel)]="chDateAware"
-                        [disabled]='true' (focus)="helpModalListener(vari[0].DATE_AWARE, 'Date_Aware', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:8')" />
+                    <tip-date-field
+                        inputId="chVoidComplaintFormView9"
+                        className="form-control"
+                        [(value)]="chDateAware"
+                        [readOnly]="true" 
+                        (onFocusIn)="helpModalListener(vari[0].DATE_AWARE, 'Date_Aware', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:8')">
+                    </tip-date-field>
                 </div>
             </div>
     
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DATE_OF_INCIDENT}}</label>
-                    <input id='chVoidComplaintFormView10' type="date" class="form-control" [(ngModel)]="dateOfIncident"
-                        [disabled]='true' (focus)="helpModalListener(vari[0].DATE_OF_INCIDENT, 'Date_Incident', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:9')" />
+                    <tip-date-field
+                        inputId="chVoidComplaintFormView10"
+                        className="form-control"
+                        [(value)]="dateOfIncident"
+                        [readOnly]="true" 
+                        (onFocusIn)="helpModalListener(vari[0].DATE_OF_INCIDENT, 'Date_Incident', 'd710cc5f834161eca2d698b5b33ebe7c9d08177d839dc06da5d55febad7a0b63:9')">
+                    </tip-date-field>
                 </div>
             </div>
     

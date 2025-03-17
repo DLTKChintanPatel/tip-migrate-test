@@ -66,6 +66,7 @@ public class TraceElementStatusQueryRequestDTO extends BaseRequestDTO{
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompSchedTo;
+    private String nextWorkCenter;
 
     public String getSerialNumber() {
         return serialNumber;
@@ -362,6 +363,12 @@ public class TraceElementStatusQueryRequestDTO extends BaseRequestDTO{
     public void setDateCompSchedTo(Date dateCompSchedTo) {
         this.dateCompSchedTo = dateCompSchedTo;
     }
-    
-    
+
+    public String getNextWorkCenter() {
+        return nextWorkCenter;
+    }
+
+    public void setNextWorkCenter(String nextWorkCenter) {
+        this.nextWorkCenter = nextWorkCenter;
+    }
 }

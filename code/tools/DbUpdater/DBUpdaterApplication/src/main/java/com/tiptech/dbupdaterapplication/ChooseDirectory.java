@@ -32,7 +32,7 @@ public class ChooseDirectory extends JFrame {
             setSize(400,150);
             setTitle("Db Updater");
             setLocationRelativeTo(null);
-            URL iconURL = getClass().getResource("/Images/TIPQA.png");
+            URL iconURL = getClass().getResource("/Images/DeltekTip.png");
             if(iconURL != null) {
                 ImageIcon icon = new ImageIcon(iconURL);
                 setIconImage(icon.getImage());

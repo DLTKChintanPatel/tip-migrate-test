@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { supplierStatusQueryState } from './supplierStatusQuery.state';
 import { SupplierStatusQuery } from './supplierStatusQuery.component';
@@ -14,6 +15,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
     DxCheckBoxModule,
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,

@@ -22,8 +22,6 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelListResponseDTO;
@@ -51,10 +49,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -103,6 +98,9 @@ public class CmTypeService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
 
     public CmTypeListResponseDTO getCmTypeList(BaseRequestDTO request) {
         CmTypeListResponseDTO response = new CmTypeListResponseDTO();
@@ -164,11 +162,7 @@ public class CmTypeService {
         cmType.setDateModified(now);
         cmType.setWhoModified(userInfo.getLoginId());
         cmType.setTypeRev(cmType.getTypeRev() + 1);
-
-        if (cmType.getCmStyle() != null && !cmType.getCmStyle().equals("documentManagementChangeRequest")) {
-            cmType.setReqDmNumber("F");
-        }
-
+        
         if (request.isIsCommentsUpdated()) {
             cmType.setCommentsMtsn(memoService.saveMemo("CM", cmType.getBusinessUnit(), request.getComments(), cmType.getCommentsMtsn()));
         }
@@ -201,7 +195,7 @@ public class CmTypeService {
         //Update the allow deny map in userInfo
         allowDenyMap.put("CMTypesCreate", cmTypesToCreate);
         if (cmTypesToCreate.size() > 0) {
-            List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, request.getBusinessUnit());
+            List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, businessUnitList);
             response.setCmTypeList(cmTypes);
         }
         return response;
@@ -414,28 +408,6 @@ public class CmTypeService {
         } else {
             cmTypeDAO.deleteObject(cmTypeCaTypeRel);
         }
-        return response;
-    }
-
-    public CmTypeCaRelationResponseDTO getCmTypeCaRelation(CmTypeCaRelationRequestDTO request) throws Exception {
-        CmTypeCaRelationResponseDTO response = new CmTypeCaRelationResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(request.getCmType(), request.getTypeRev(), buList);
-
-        if ("T".equals(cmType.getUseCmTypeToCaTypeRel())) {
-            response.setCaRelation(cmTypeDAO.getCmTypeCaRelation(buList, request.getCmType()));
-        } else {
-            response.setCaRelation(new ArrayList<>());
-        }
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, buList, "");
-        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
-            CaType caType1 = (CaType) o1;
-            CaType caType2 = (CaType) o2;
-            return (caType1.getType().compareTo(caType2.getType()));
-        });
-        response.setCaTypeList(caTypes);
         return response;
     }
 

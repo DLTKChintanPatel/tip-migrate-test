@@ -1,8 +1,6 @@
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
-import angular from 'angular';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
@@ -18,7 +16,7 @@ import { TestInspectValidationRequestDTO } from 'src/sm_client/app/common/datase
 import { TestInspectValidationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectValidationResponseDTO.model';
 import { SupplierFromReceiverRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierFromReceiverRequestDTO.model';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
-import { SfeTestInspCreateSetup, ShopFloorWorkOrderStep, ValidateToolNumberPromiseType } from '../../shopFloorExecution.types';
+import { SfeTestInspCreateSetup, ShopFloorWorkOrderStep } from '../../shopFloorExecution.types';
 import { TestInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectSaveRequestDTO.model';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { WorkOrderOperationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderOperationRequestDTO.model';
@@ -32,8 +30,6 @@ import { ValidatePNReqestDTO } from 'src/sm_client/app/common/dataservice/dto/va
 import { ComponentRefDesFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model';
 import { ComponentPartFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentPartFromBOMRequestDTO.model';
 import { SFEToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model';
-import { SFEToolUsageSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageSaveResponseDTO.model';
-import { Observable } from 'rxjs';
 import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 import { SFEToolUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageRequestDTO.model';
 import { TestInspectionCSVGenerateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectionCSVGenerateRequestDTO.model';
@@ -44,6 +40,8 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { SnToolUsageListDTO } from 'src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -119,7 +117,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     hideComponentdetail: boolean;
     forceCompDetail: string;
     hideDateCodeEntry: boolean;
-
     readOnlyPasswordField: boolean;
     $state: any;
     ncCreationDone: boolean;
@@ -128,6 +125,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     standardTextGridData: any;
     skipPartValidation: any;
     skipSupplierValidation: any;
+    skipRetestValidation: boolean;
     validRtn: TestInspectValidationResponseDTO;
     isToolsValidationFail: any;
     validationWarningMessage: any;
@@ -153,6 +151,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     standardTextGridConfig: any;
     tiBOMPartRevGridContainer: string = "tiBOMPartRevGridContainer";
     tiBOMGridContainer: string = "tiBOMGridContainer";
+    shopToolsAdded: SFEToolUsageDTO[];
+    shopToolsDeleted: SFEToolUsageDTO[];
+    isQueryParamsChanged: boolean;
     @ViewChild('multiDefectGrid') multiDefectDataGrid: GridComponent;
     @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
     @ViewChild('tiBOMPartRevGrid ') tiBOMPartRevGrid: GridComponent;
@@ -184,6 +185,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.standardTextGridContainer = 'standardTextGridContainer';
         this.domain.step = this.domain.currentOperationInfo.woOperationStepRecord;
         this.shopToolsGridData = [];
+        this.shopToolsAdded = [];
+        this.shopToolsDeleted = [];
         this.findFormLoaded = {};
         this.multiDefectGridCanEdit = true;
         this.initShowHideFlags();
@@ -196,6 +199,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.hasCanceledAttachmentBars = false;
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
         this.updateOperationStepRow();
+        this.isQueryParamsChanged = true;
+        this.skipRetestValidation = false;
     }
     
     ngOnDestroy(): void {
@@ -234,11 +239,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
-        this.domain.allAttachmentBarComponents = [
-            this.standardRemarkAttachmentComponent,
-            this.resultAttachmentComponent,
-            this.standardRemarkAttachSettings
-        ];
     }
 
     initMiscProperties(): void {
@@ -318,7 +318,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.inspectionViewOnly = true;
         }
 
-        if (this.priorStepOrdersIncomplete() || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
+        if (this.priorStepOrdersIncomplete(null, null, true) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 
@@ -374,6 +374,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         data.snSpecialInstructionHtmlText = stripedHTML;
         $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
         this.dataObject = data ? data : this.dataObject;
+        this.dataObject.selectedDefectCode = this.dataObject.defectCodeList[0];
         if (this.dataObject && objectIsEmpty(this.dataObject.serialNumberList)) {
             this.dataObject.serialNumberList = [];
         }
@@ -462,7 +463,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     getGridConfiguration(): TipGridConfig<any> {
-        $log.info('getGridConfiguration');
         let data = this.dataObject;
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.multiDefectGridContainer); //Load default config from Grid Component
@@ -497,12 +497,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         gridConfig.onEditorPreparing = (e) => {
             this.editorPreparing(e);
         };
-        gridConfig.onEditorPrepared = (e) => {
-            this.editorPrepared(e);
-        };
         gridConfig.height = 250;
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart');
             if (e.key) {
                 this.multiDefectDataGrid.getGridInstance().selectRows(e.key, false);
             }
@@ -512,8 +508,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     clearPartial(): void {
-        $log.info('Reset Partial Data');
-
+        this.isRetest = false;
         this.dataObject.serialNumberList = [];
         this.domain.currentOperationInfo.woOperationStepRecord.workCenter = null;
         this.domain.selectedWorkOrderData.partNumber = null;
@@ -521,25 +516,27 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.resultAttachSettings.attachmentGrp = 0;
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
-        this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.dataObject.selectedDefectCode = this.dataObject.defectCodeList[0];
+        this.selectDefectCode();
+        this.dataObject.inspPartRevision = null;
         this.componentDetails.partNumber = null;
         this.componentDetails.serialNumber = null;
         this.componentDetails.operatorResponsible = null;
         this.componentDetails.refDesignator = null;
         this.componentDetails.dateCode = null;
+        this.componentDetails.heatCode = null;
         this.componentDetails.lotCode = null;
         this.componentDetails.traceCode = null;
         this.componentDetails.supplier = null;
         this.componentDetails.siteCode = null;
-
         this.isMultiple = false; //set to single Defect
         this.dataObject.isPass = true;
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
         this.currentDateCodeEntry = {};
+        this.skipRetestValidation = false;
     }
 
     clearAll(): void {
-        $log.info('Reset All Data');
         this.clearPartial();
         this.dataObject.loginId = this.userData.loginId;//set to current user
         this.dataObject.password = "";
@@ -558,7 +555,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     }
                 }
                 if (found) {
-                    e.cellElement.attr('title', tooltip);
+                    $(e.cellElement).attr('title', tooltip);
                 }
             }
         });
@@ -573,11 +570,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     .attr('title', itemData.defLongDesc);
             };
         }
-    }
 
-    editorPrepared(e) { //! TODO Migrate Latter
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
-            e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
+            e.editorOptions.onValueChanged = (evt) => {
                 let key = e.row.data;
                 for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
                     if (this.dataObject.defectCodeList[i].defectCode == evt.value) {
@@ -594,29 +589,36 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                         e.component.columnOption("isNcRequired", "allowEditing", true);
                     }
                 }
-            });
+            };
         }
         // if user enters a part number and leaves the refDesignator field blank,
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'partNumber' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+            e.editorOptions.onValueChanged = (evt) => {
                 let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
                 key[0].partNumber = evt.value;
                 if ((!e.row.data.refDesignator) && (evt.value)) {
                     this.setGridRefDesFromBOM(e);
                 }
-            });
+            };
         }
         // if user enters a refDesignator and leaves the part number field blank,
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'refDesignator' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
-            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+            e.editorOptions.onValueChanged = (evt) => {
                 let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
                 key[0].refDesignator = evt.value;
                 if ((!e.row.data.partNumber) && (evt.value)) {
                     this.setGridPartFromBOM(e);
                 }
-            });
+            };
+        }
+
+        if (e.parentType == 'dataRow' && e.dataField == 'supplier') {
+            e.editorOptions.onValueChanged = (args) => {
+                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                key[0].supplier = args.value;
+            };
         }
     }
 
@@ -643,7 +645,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     saveResultAttachments(attachmentGrp): void {
-        $log.info('saveResultAttachments');
+        this.resultAttachSettings.attachmentGrp = attachmentGrp;
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
@@ -668,7 +670,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         gridConfig.columns = this.sfeTestInspectCreateService.getStandardRemarkColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
         };
@@ -676,8 +677,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+            if (lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0])) {
                 this.getStandardRemarkMemo(e.selectedRowsData[0]);
             }
         };
@@ -688,7 +688,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     getStandardRemarkMemo(selectedRowData: any): void {
-        $log.info('TestInspectCreateController::getStandardRemarkMemo()', angular.toJson(selectedRowData));
         this.sfeTestInspectCreateService.getStandardRemarkMemo(selectedRowData)
             .subscribe(data => {
                 this.standardRemarkModalValue = (data.text || '');
@@ -745,12 +744,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "fromState": 'app.testinspect.testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        $log.info('navigateToTCList');
         this.uiRouter.stateService.go('app.traceableconfiguration.tclist', { "data": params });
     }
 
     navToTCDetail(): void {
-        $log.info("navToTCDetail");
         this.launchTcDetail();
     }
 
@@ -868,6 +865,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
         setTimeout(() => {
             this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate');
+            this.skipRetestValidation = false;
         }, 250);
     }
 
@@ -878,14 +876,28 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
 
         this.sfeTestInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
-            if (!validRtn.validated) {
+            if (validRtn.askToContinue) {
+                this.warningMessage = this.getVariMessage(validRtn.message) + "\rDo you wish to continue?";
+                if (validRtn.validated) {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                } else if (validRtn.message == "RETEST_INSPECTION_WARNING") {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.allowRetestInspToCreateNC.bind(this));
+                }
+            } else if (!validRtn.validated) {
                 this.warningMessage = validRtn.message;
-                angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
-                this.showOkWarningMessageForTestInspCret(this.warningMessage);
-            } else if (validRtn.validated && validRtn.askToContinue) {
-                this.warningMessage = validRtn.message + "\r Do you wish to continue?";
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this))
-            } else if (validRtn.message && validRtn.messageType == 'ERROR') {
+                if  (validRtn.failedFields?.length > 0) {
+                    let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
+                    for (let i = 1; i < validRtn.failedFields.length; i++) {
+                        stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
+                    }
+                    this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
+                }
+                if (validRtn.message.includes("YES_NO")) {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this));
+                } else {
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                }
+            }  else if (validRtn.message && validRtn.messageType == 'ERROR') {
                 this.warningMessage = validRtn.message;
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
             } else {
@@ -894,8 +906,12 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         });
     }
 
+    allowRetestInspToCreateNC(): void {
+        this.skipRetestValidation = true;
+        this.createNC();
+    }
+
     createNCButtonClick(): void {
-        $log.info("createNCButtonClick");
         if (this.isMultiple) {
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
@@ -956,9 +972,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             row.supplier = row.supplier ? row.supplier.toUpperCase() : row.supplier;
             row.siteCode = row.siteCode ? row.siteCode.toUpperCase() : row.siteCode;
         });
-        let temp = [];
-        this.dataObject.toolUsageData = this.shopToolsGridData;
-        this.dataObject.toolUsageData.forEach(function (item) {
+        const temp: string[] = [];
+        this.dataObject.toolUsageData = this.shopToolsAdded;
+        this.dataObject.toolUsageData.forEach((item) => {
             temp.push(item.toolNum);
         });
 
@@ -984,10 +1000,12 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "inspectionQty":           this.dataObject.inspQty,
             "skipPartValidation":      this.skipPartValidation ? this.skipPartValidation : false,
             "skipSupplierValidation":  this.skipSupplierValidation ? this.skipSupplierValidation : false,
+            "skipRetestValidation":    this.skipRetestValidation,
             "planNumber":              lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
             "planRevision":            lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             "goperationHistPk":        this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk,
             "project":                 this.dataObject.gWorkOrders.project,
+            "isMultipleDefect":       this.isMultiple
         };
     }
     isNeedsFailChain(): boolean {
@@ -1036,14 +1054,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "customPopupRevision": customPopupRevision,
             "itemMasterPartRev":   this.dataObject.gWorkOrders.partRevision,
             "operator":            this.dataObject.loginId,
-            "fromSFE":             true
+            "fromSFE":             true,
+            "controlMfg":          this.domain.currentOperationInfo.operation.controlMfg
         };
         let fullParams: TestInspectSaveRequestDTO = lodash.merge(params, extendParms);
         this.saveTestInspect(fullParams);
     }
 
     okButtonClick(): void {
-        $log.info("okButtonClick");
         if (this.isMultiple) {
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
@@ -1109,10 +1127,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
 
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
-            } else if (validRtn.validated && validRtn.askToContinue) {
-                this.warningMessage = validRtn.message + "\rDo you wish to continue?";
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.pre2DoTestInspectComplete.bind(this));
-            } else if (validRtn.failedField) {
+            } else if (validRtn.askToContinue) {
+                this.warningMessage = this.getVariMessage(validRtn.message) + "\rDo you wish to continue?";
+                if (validRtn.validated) {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.pre2DoTestInspectComplete.bind(this));
+                } else if (validRtn.message == "RETEST_INSPECTION_WARNING") {
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.allowRetestInspToComplete.bind(this));
+                }
+            } else if (validRtn.failedFields?.length > 0) {
                 this.handleComponentDetailsValidation(validRtn);
             } else if (!validRtn.validated && validRtn.message) {
                 this.warningMessage = validRtn.message.includes("YES_NO") ? this.vari[0][validRtn.message] : validRtn.message;
@@ -1130,9 +1152,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         });
     }
 
+    allowRetestInspToComplete(): void {
+        this.skipRetestValidation = true;
+        this.preDoTestInspectComplete();
+    }
+
     handleComponentDetailsValidation(validRtn: TestInspectValidationResponseDTO): void {
         this.warningMessage = this.getVariMessage(validRtn.message);
-        let failedField: string = validRtn.failedField;
+        let failedField: string = validRtn.failedFields[0];
         this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(failedField));
         if (validRtn.validationTypeOfFailure == "L") {
             this.messageDialogBoxService
@@ -1201,7 +1228,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             });
         } else {
             this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
-            angular.element('#warningMess').on('hidden.bs.modal', (e) => {
+            $('#warningMess').on('hidden.bs.modal', (e) => {
                 this.setPartNumberSerialFocus(); 
             });
             showModal('#warningMess');
@@ -1260,7 +1287,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     copyDefectButtonClick(): void {
-        $log.info("copyDefectButtonClick");
         this.saveGridRowChanges();
         let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
         if (keys[0]) {
@@ -1269,12 +1295,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     clickDefectPlus(): void {
-        $log.info("clickDefectPlus");
         this.addRowToGrid(this.newCopiedItem(this.componentItem));
     }
 
     clickDefectMinus(): void {
-        $log.info("clickDefectMinus");
 
         let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys(); 
         if (keys[0]) {
@@ -1284,12 +1308,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     resultToggle(selected: string): void {
-        $log.info("resultToggle::selected", selected);
         if (selected === "Pass") {
-            this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
+            this.dataObject.selectedDefectCode = this.dataObject.defectCodeList[0];
             this.dataObject.defectCodeDesc = 'No Defect';
             this.isMultiple = false;
-            this.dataObject.defectQty = null;
+            this.dataObject.defectQty = 0;
             this.disabledNCCreate = true;
             this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F";
         } else {
@@ -1302,7 +1325,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     defectToggle(e): void {
         this.dataObject.isSingleOrMultipleDefect = e;
-        $log.info("defectToggle::e", e);
     }
 
     navBack(): void {
@@ -1415,7 +1437,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                         }
                         this.tipSharedService.appDomain.dispatchEvent('UPDATED_INSPECTION_FOR_OPERATION');
                     }
+                    this.deleteToolList();
                 });
+                this.skipRetestValidation = false;
             });
     }
 
@@ -1428,7 +1452,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
             this.sfeTestInspectCreateService.getOperationsList(params).subscribe(data => {
-                $log.info("loadWoOperationsList: ", data);
                 if (data.message) {
                     //
                 } else {
@@ -1466,7 +1489,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     getFinalClockState(): void {
         this.domain.clockStatePromise = firstValueFrom(this.shopFloorExecutionService.getSfeClockState()).then(data => {
-            $log.info('getClockState: ', data);
             if (data.message) {
                 this.showOkWarningMessageForTestInspCret(data.message);
             } else {
@@ -1487,10 +1509,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.componentDetails.supplier = null;
         this.componentDetails.siteCode = null;
         this.componentDetails.operatorResponsible = null;
-
-        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
+        this.dataObject.selectedDefectCode = this.dataObject.defectCodeList[0];
         this.dataObject.defectCodeDesc = 'No Defect';
-        this.dataObject.defectQty = null;
+        this.dataObject.defectQty = 0;
 
         this.dataObject.component = [];
     }
@@ -1511,7 +1532,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     createTimeStamp(): void {
-        $log.info('createTimeStamp()');
         let currentTime: string = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
 
         let userData: any = super.getUser().getUserData();
@@ -1544,7 +1564,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         input.selectionEnd = pos + 1;
         input.focus();
         input.scrollTop = scrollPos;
-        $log.info(angular.element(input).val());
         this.dataObject.resultRemarks = input.value || '';
     }
 
@@ -1575,7 +1594,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     });
                     this.domain.scrapStatusBySerial = new Map(); 
                     for (let rec of data.gSerialAssignList) {
-                        this.domain.scrapStatusBySerial[rec.serialnum] = rec.isScrapped;
+                        this.domain.scrapStatusBySerial.set(rec.serialnum, rec.isScrapped);
                         if (rec.isScrapped) {
                             this.hasDestroyedSerial = true;
                         }
@@ -1613,6 +1632,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     showSerials(): void {
+        this.domain.originalSerialNumbers = lodash.cloneDeep(this.domain.serialNumbers);
+        this.domain.originalAssignedSerialNumbers = lodash.cloneDeep(this.domain.assignedSerialNumbers);
         showModal("#serialCompletionModal");
     }
 
@@ -1638,7 +1659,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.priorStepOrdersIncomplete()) {
             return;
         }
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerial option:selected');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerialForSfeTestInspect option:selected');
         this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
     }
 
@@ -1646,23 +1667,23 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.priorStepOrdersIncomplete()) {
             return;
         }
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerial option:enabled');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerialForSfeTestInspect option:enabled');
         this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionLeft(): void {
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option:selected');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerialForSfeTestInspect option:selected');
         this.manageAssignedUnassignedSerials(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts);
     }
 
     snCompletionLeftAll(): void {
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerialForSfeTestInspect option');
         this.manageAssignedUnassignedSerials(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts);
     }
 
     inputSerial(): void {
         let found: boolean = false;
-        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerialForSfeTestInspect option');
         for (var i = 0; i < selectedOpts.length; i++) {
             if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                 this.manageAssignedUnassignedSerialsInput(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts[i]);
@@ -1670,8 +1691,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             }
         }
         if (found == false) {
-            selectedOpts = $('#unassignedSerial option');
-            // console.log($('#inputAssignedSerial').val());
+            selectedOpts = $('#unassignedSerialForSfeTestInspect option');
             for (let i = 0; i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                     this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts[i]);
@@ -1706,7 +1726,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     clickSubmitSN(allowOpenNc: boolean = false) {
-        $log.info(this.domain.assignedSerialNumbers);
         // check if any are retest, make sure all same
         this.asnList = [];
         this.unList = [];
@@ -1763,6 +1782,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     }
                 }
             }
+            this.skipRetestValidation = false;
+            this.queryParamsChanged();
         });
     }
     
@@ -1839,7 +1860,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     // start BOM events
     partNumberExit(): void {
-        $log.info("partNumberExit");
         if (this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0 && this.componentDetails.partNumber !== this.lastPartNumber) {
             this.validatePartNumber();
         }
@@ -1851,7 +1871,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     componentRefDesModalSubmit(): void {
-        $log.info("componentRefDesModalSubmit");
         let keys = this.refDesGrid().getSelectedRowKeys();
         if (keys[0]) {
             let selectedRow = this.refDesGrid().getRowIndexByKey(keys[0]);
@@ -1861,7 +1880,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     gridRefDesModalSubmit(): void {
-        $log.info("gridRefDesModalSubmit");
         hideModal("#tiBomRefDes");
         let keys = this.refDesGrid().getSelectedRowKeys(); // selected keys from modal grid
         if (keys[0]) {
@@ -2000,21 +2018,17 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     clickCancelBOMRef(): void {
-        $log.info("clickCancelBOMRef");
         hideModal("#tiBomRefDes");
     }
 
     refDesignatorExit(): void {
-        $log.info("refDesignatorExit");
         this.setComponentPartFromBOM();
     }
     partRevGrid() {
-        $log.info("partRevGrid");
         return this.tiBOMPartRevGrid.getGridInstance()
     }
 
     componentPartRevModalSubmit(): void {
-        $log.info("componentPartRevModalSubmit");
         let keys = this.partRevGrid().getSelectedRowKeys();
         if (keys[0]) {
             let selectedRow = this.partRevGrid().getRowIndexByKey(keys[0]);
@@ -2024,7 +2038,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     gridPartRevModalSubmit(): void {
-        $log.info("gridPartRevModalSubmit");
         let keys = this.partRevGrid().getSelectedRowKeys();
         let gridKeys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
         hideModal("#tiBomPartRevision");
@@ -2034,7 +2047,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     setComponentPartFromBOM(): void {
-        $log.info("setComponentPartFromBOM");
         if ((this.componentDetails.refDesignator) &&
             (!this.componentDetails.partNumber) &&
             (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
@@ -2086,7 +2098,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     clickCancelBOMRevision(): void {
-        $log.info("clickCancelBOMRevision");
         hideModal("#tiBomPartRevision");
     }
 
@@ -2130,7 +2141,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     addTool(): void { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-            this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }
@@ -2138,7 +2148,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     validateAndSaveToolNumberEntry(): void {
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
-        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.snSetup.gageValidate).then(validation => {
+        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.dataObject.snSetup.gageValidate).then(validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
             this.doFocus('txtToolNumber');
             this.focusId = "txtToolNumber";
@@ -2146,23 +2156,23 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.toolNumEntry.toolBeingValidated = false;
                 this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, () => this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData));
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, () => this.saveToolNumEntered(this.toolNumEntry));
                 } else {
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }
             } else {
-                this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData);
+                this.saveToolNumEntered(this.toolNumEntry);
             }
         });
     }
 
-    saveToolNumEntered(toolNumEntry: any, shopToolsGridData: SFEToolUsageDTO[]) {
+    saveToolNumEntered(toolNumEntry: any) {
         //add tool to grid.
         let newTool: SFEToolUsageDTO = {
-            "moduleSn":        0,
-            "module":          "SN",
+            "moduleSn":        this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+            "module":          "SFE",
             "toolNum":         toolNumEntry.toolNum,
             "loginid":         this.userData.loginId,
             "dateUsed":        null,
@@ -2174,22 +2184,15 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             "gtMasterUsagePk": 0
         };
-        $log.info('New Tool entered. ', newTool);
-        //Save to database
-        return firstValueFrom(this.saveTool(newTool)).then(result => {
-            if (result.sfeToolUsageDTO) {
-                shopToolsGridData.push(result.sfeToolUsageDTO);
-            }
-        }).then(() => {
-            this.toolNumEntry.toolBeingValidated = false;
-            this.doFocus('txtToolNumber');
-            this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
-            this.toolNumEntry.toolNumDesc = "";
-        });
-    }
-
-    saveTool(sfeToolUsageRec: SFEToolUsageDTO): Observable<SFEToolUsageSaveResponseDTO> {
-        return this.shopFloorExecutionService.sfeSaveTool(sfeToolUsageRec);
+        const assetIndex = this.shopToolsDeleted.findIndex((assetItem) => assetItem.toolNum === newTool.toolNum);
+        if (assetIndex == -1) {
+            this.shopToolsAdded.push(newTool);
+        }
+        this.shopToolsGridData.push(newTool);
+        this.toolNumEntry.toolBeingValidated = false;
+        this.doFocus('txtToolNumber');
+        this.toolNumEntry.toolNum = "";     //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";
     }
 
     deleteTool(): void {
@@ -2197,29 +2200,41 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let rows = dataGrid.getSelectedRowKeys();
         let toolRow = rows[0];
         if (toolRow) {
-            this.deleteToolData(toolRow.toolNum, this.shopToolsGridData);
+            this.deleteToolData(toolRow.toolNum);
         }
     }
 
-    deleteToolData(toolNum: string, shopToolsGridData: SFEToolUsageDTO[]) {
+    deleteToolData(toolNum: string) {
         let index: number = -1;
-        for (let i = 0; (i < shopToolsGridData.length) && (index == -1); i++) {
-            if (shopToolsGridData[i].toolNum === toolNum) {
+        for (let i = 0; (i < this.shopToolsGridData.length) && (index == -1); i++) {
+            if (this.shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
             }
         }
-
         if (index > -1) {
-            let params: SFEToolUsageDTO = {
-                "toolNum":      shopToolsGridData[index].toolNum,
-                "operation":    this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.shopFloorExecutionService.sfeDeleteTool(params).subscribe(result =>  result); //Delete from database.
-            shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            const deletedAsset: SFEToolUsageDTO[] = this.shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            const assetIndex = this.shopToolsAdded.findIndex((assetItem) => assetItem.toolNum === deletedAsset[0].toolNum);
+            if (assetIndex !== -1) {
+                this.shopToolsAdded.splice(assetIndex, 1);
+            } else {
+                this.shopToolsDeleted.push(deletedAsset[0]);
+            }
         }
+    }
+
+    deleteToolList(): void {
+        const deleteAssets: SFEToolUsageDTO[] = this.shopToolsDeleted.filter((deleteAsset) =>
+            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum)    
+        );
+        const params: SnToolUsageListDTO = {
+            "snToolUsageList": deleteAssets
+        };
+        this.shopFloorExecutionService.snDeleteToolList(params).subscribe((data) => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                showModal("#warningMess");
+            }
+        });
     }
 
     stripMetaTitleTag(textHTML: string) {
@@ -2273,7 +2288,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     shopData(): void {
-        if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
+        if (this.domain.selectedWorkOrderData?.workOrder && this.isQueryParamsChanged) {
             let params: SFEToolUsageRequestDTO = {
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
@@ -2284,7 +2299,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             };
             this.shopFloorExecutionService.getShopRecordToolsData(params)
                 .subscribe(data => {
-                    $log.info('get shopTools Data: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.showWarningMessageOk(this.warningMessage);
@@ -2292,17 +2306,18 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                         showModal("#shopDataModal");
                         if (data.sfeToolUsage) {
                             this.shopToolsGridData = data.sfeToolUsage;
+                            this.isQueryParamsChanged = false;
                             // this.domain.setSnSetup(data.snSetup); //! TODO no snSetup
                         } else {
                             this.shopToolsGridData = [];
                         }
+                        this.shopToolsAdded = [];
+                        this.shopToolsDeleted = [];
                         this.shopToolsGridConfig = this.getShopToolsGridConfig();
                     }
                 });
         } else {
             showModal("#shopDataModal");
-            this.shopToolsGridData = [];
-            this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
     }
 
@@ -2499,7 +2514,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     gettiBOMRefDesGridConfiguration() {
-        $log.info('gettiBOMRefDesGridConfiguration');
         let gridConfig = GridComponent.getGridDefaultConfig();
         gridConfig.columns = [
             {
@@ -2509,13 +2523,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "dataField":    'llRefDesignator'
             } ];
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            this.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0]);
+            this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
         };
         return gridConfig;
     }
     gettiBOMPartRevGridConfiguration() {
-        $log.info('gettiBOMPartRevGridConfiguration');
         let gridConfig = GridComponent.getGridDefaultConfig();
         gridConfig.columns = [
             {
@@ -2530,8 +2542,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "dataField":    'partNumber'
             } ];
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            this.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0]);
+            this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
         };
         return gridConfig;
     }
@@ -2590,11 +2601,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (eventType == "stateChange") {
             super.cleanup();
-            $log.info( "goingtostate=", transitionInfo.goingToState );
             if (!this.hasCanceledAttachmentBars) {
                 let goingToState = transitionInfo.goingToState;
                 let goingToStateParams = transitionInfo.goingToStateParams;
@@ -2663,10 +2672,30 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     updateDmWhereUsedList(): void {
-        this.resultAttachmentComponent.settings.prevAttachGrp = this.resultAttachmentComponent.settings.attachmentGrp;
-        this.resultAttachmentComponent.settings.attachmentGrp = this.dataObject.resultAttachmentGrp;
+        this.resultAttachmentComponent.settings.prevAttachGrp = 0;
         this.resultAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
             null, "Test & Insp Result Comments", null);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
+    }
+
+    isSerialNumberScrapped(options) {
+        return this.domain.scrapStatusBySerial.get(options) == true;
+    }
+
+    queryParamsChanged(): void {
+        this.isQueryParamsChanged = true;
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
+    isTraceableAndSerialNumberAssigned(): boolean {
+        return !this.dataObject.isTraceBySerialNumber || (this.dataObject.isTraceBySerialNumber && this.dataObject.selectedSerials && this.dataObject.selectedSerials.length > 0);
+    }
+
+    clickCancelSerialCompletionModal(): void {
+        this.domain.serialNumbers = lodash.cloneDeep(this.domain.originalSerialNumbers);
+        this.domain.assignedSerialNumbers = lodash.cloneDeep(this.domain.originalAssignedSerialNumbers);
     }
 }

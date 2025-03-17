@@ -99,6 +99,10 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             this.updateGridRow();
             this.getMasterPreventiveMaintenance();
         });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.getMasterPreventiveMaintenance();
+        });
     }
 
     ngOnDestroy(): void {
@@ -663,6 +667,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                     }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
+                    this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":

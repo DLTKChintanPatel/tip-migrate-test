@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { BrowserModule } from "@angular/platform-browser";
@@ -52,6 +53,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         BrowserModule,
         UIRouterModule.forChild({
             states: [

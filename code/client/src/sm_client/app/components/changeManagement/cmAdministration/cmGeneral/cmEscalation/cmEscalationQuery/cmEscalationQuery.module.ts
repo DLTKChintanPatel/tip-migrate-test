@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { cmEscalationQueryState } from './cmEscalationQuery.state';
 import { CmEscalationQuery } from './cmEscalationQuery.component';
@@ -15,6 +16,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryModule,

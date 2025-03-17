@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { ipCommonCriteriaQueryState } from './ipCommonCriteriaQuery.state';
 import { IpCommonCriteriaQuery } from './ipCommonCriteriaQuery.component';
@@ -11,18 +12,21 @@ import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillL
 import { CommonCriteriaFindFormModule } from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import { CriteriaClassCodeFindFormModule } from "../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.module";
 import { DxCheckBoxModule } from "devextreme-angular";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
     CommonModule,
     DxCheckBoxModule,
     FormsModule,
+		TipTrimSpaceModule,
     DefectLocationFindFormModule,
     LoginIdFindFormModule,
     SkillLevelFindFormModule,
     CommonCriteriaFindFormModule,
     CriteriaClassCodeFindFormModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         ipCommonCriteriaQueryState

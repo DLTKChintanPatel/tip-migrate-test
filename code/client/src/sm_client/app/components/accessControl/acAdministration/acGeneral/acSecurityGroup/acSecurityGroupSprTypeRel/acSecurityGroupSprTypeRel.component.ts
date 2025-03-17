@@ -1,9 +1,8 @@
-// LINT_TAG A418B82FA5E35AB8C5CDB9A038BF0552DA886644E2BF434FA3BF58F47F7D8FD1
 'use strict';
 import $log from 'hlog';
 import { UIRouter } from "@uirouter/core";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import BaseComponentController from '../../../../../baseComponent.controller';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import { AcSecurityGroupSprTypeRelService } from './acSecurityGroupSprTypeRel.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
@@ -91,14 +90,6 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({to: "**"}, transition => {
-            if (self.relationDataEdited) {
-                let warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
             }
         });
         
@@ -491,5 +482,15 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
         let currentDate:any = new Date();
         currentDate = dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        }
+        return true;
     }
 }

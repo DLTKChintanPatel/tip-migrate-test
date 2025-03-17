@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../genericFindForm/findForm.module";
@@ -11,10 +12,12 @@ import { WorkOrderFindFormModule } from "../workOrderFindForm/workOrderFindForm.
 import { PartNumberFindFormModule } from "../partNumberFindForm/partNumberFindForm.module";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetNumberFindFormModule } from "../assetNumberFindForm/assetNumberFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         FormsModule,
+		TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
@@ -25,6 +28,7 @@ import { AssetNumberFindFormModule } from "../assetNumberFindForm/assetNumberFin
         PartNumberFindFormModule,
         TipAttributeDirectivesModule,
         AssetNumberFindFormModule,
+        TipDateFieldModule
     ],
     declarations: [
         InventoryItemNumberFindFormComponent

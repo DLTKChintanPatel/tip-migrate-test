@@ -1,10 +1,9 @@
-import angular from "angular";
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
 import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
 import CustomStore from "devextreme/data/custom_store"
 import dxSelectBox from "devextreme/ui/select_box";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import lodash from 'lodash'
@@ -12,6 +11,7 @@ import dxPivotGrid from "devextreme/ui/pivot_grid";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { Subscription } from 'rxjs';
 
 export type CommonStateStoringConfig = {
     enabled?: DxoStateStoringComponent["enabled"];
@@ -38,6 +38,11 @@ export class TipDxListHelper {
     instance: dxDataGrid | dxTreeList | dxPivotGrid;
     warningMessage: string;
     selectedGridColumnsWithOriginalOrder: any;
+    
+    // MEMORY LEAK FIX: Track all subscriptions for proper cleanup
+    private subscriptions: Subscription[] = [];
+    // Track custom stores to dispose them properly
+    private customStores: CustomStore[] = [];
 
     constructor(private angularDataService: AngularDataService, container: string, genericConfigName: string, instance: dxDataGrid | dxTreeList| dxPivotGrid) {
         this.container = container;
@@ -60,9 +65,12 @@ export class TipDxListHelper {
     }
 
     getCustomStore() {
-        return new CustomStore({
+        // MEMORY LEAK FIX: Track custom store for disposal
+        const store = new CustomStore({
             load: () => Promise.resolve({data: this.configList})
         });
+        this.customStores.push(store);
+        return store;
     }
 
     initGridStateStoring(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
@@ -72,9 +80,12 @@ export class TipDxListHelper {
             "type": 'custom',
             "customLoad": () => {
                 if (!setSelectedRowKeysEmpty) {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) : this.getGridLayout();
                 } else {
-                    return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null).then((state)=>state.selectedRowKeys = []);
+                    return !objectIsEmpty(predefinedState) 
+                        ? Promise.resolve(predefinedState) 
+                        : this.getGridLayout().then((state) => state.selectedRowKeys = []);
                 }
                 
             },
@@ -83,6 +94,39 @@ export class TipDxListHelper {
             }
         };
         return config;
+    }
+
+    initGridStateStoringForPagination(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
+        let config: CommonStateStoringConfig = {
+            "enabled": true,
+            "savingTimeout": 0,
+            "type": 'custom',
+            "customLoad": () => {
+                const sessionState = sessionStorage.getItem(this.genericConfigName);
+				if (sessionState) {
+					const state = JSON.parse(sessionState);
+					state.pageSize = !isNullOrEmpty(state.pageSize) ? state.pageSize : 20;
+					return Promise.resolve(state);
+				}
+
+                return this.getGridLayout().then((state) => {
+					state.pageSize = !isNullOrEmpty(state.pageSize) ? state.pageSize : 20; 
+					return state;
+				});
+                
+            },
+            "customSave": (e) => {
+                e.pageSize = !isNullOrEmpty(e.pageSize) ? e.pageSize : 20; 
+				sessionStorage.setItem(this.genericConfigName, JSON.stringify(e));
+
+                return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);
+            }
+        };
+        return config;
+    } 
+
+    getGridLayout (): Promise<any> {
+        return this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
     }
 
     handleGridConfigSaveClick() {
@@ -141,6 +185,7 @@ export class TipDxListHelper {
                     "onClick": () => {
                         if(!(this.instance instanceof dxPivotGrid)) {
                             this.instance.clearFilter();
+                            this.instance.clearSorting();
                             this.flashSelectedGridConfig();
                         }
                     }
@@ -165,7 +210,7 @@ export class TipDxListHelper {
         //Update the map with changed configuration
         this.configListMap.delete(newConfig.configPk)
         this.configListMap.set(newConfig.configPk, newConfig);
-        this.selectedLayoutConfig = angular.copy(newConfig);
+        this.selectedLayoutConfig = lodash.cloneDeep(newConfig);
 
         this.configList = this.configList.filter((x) => {
             if (x.value !== newConfig.configPk) {
@@ -320,7 +365,7 @@ export class TipDxListHelper {
                 }
             }
         }
-        this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
+        this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
     }
 
     onValueChangedGridConfig(selectedValue) {
@@ -340,7 +385,7 @@ export class TipDxListHelper {
                     this.securityGroups[securityGroup] = isEnabled;
                 }
             }
-            this.selectedLayoutConfig.hasSecGroups = !angular.equals(this.securityGroups, {});
+            this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
             //Get the grid config from map
             if(this.instance instanceof dxPivotGrid) {
                 this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata)
@@ -429,70 +474,6 @@ export class TipDxListHelper {
             }
         });
     }
-
-    static initDragging ( gridInstance, popupContent ) {
-        let firstChild = $(popupContent).children().first();
-        if(firstChild.length > 0) {
-            firstChild.addClass('dx-scrollable-native dx-scrollable-native-generic');
-        }
-
-        $(popupContent).find(".dx-scrollable-scrollbar").remove();
-        
-        ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).draggable( {
-            "cursor": "move",
-            "helper": 'clone',
-            "scroll": true,
-            "start":  function ( event, ui ) {
-                var $originalRow = $( this ),
-                    $clonedRow = ui.helper;
-                var $originalRowCells = $originalRow.children(),
-                    $clonedRowCells = $clonedRow.children();
-                for ( var i = 0; i < $originalRowCells.length; i++ ) {
-                    $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-                }
-                $clonedRow
-                    .width( $originalRow.width() )
-                    .addClass( 'drag-helper' );
-            }
-        } );
-    
-        ($(popupContent).find( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ) as any).droppable( {
-            "hoverClass": 'column-chooser-drop-hover',
-            "drop":       function ( event, ui ) {
-                gridInstance.beginUpdate();
-                let columnChooserView = gridInstance.getView( "columnChooserView" );
-                let visibleColumns = columnChooserView._columnsController._columns;
-                let draggingRowKey = TipDxListHelper.getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
-                let targetRowKey = TipDxListHelper.getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
-    
-                let draggingIndex = null;
-                let targetIndex = null;
-                let draggingColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
-                let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
-    
-                draggingIndex = draggingRowKey;
-                targetIndex = targetRowKey;
-                var draggingDirection = ( targetColumn.visibleIndex < draggingColumn.visibleIndex ) ? 1 : -1;
-                var moveTo = lodash.cloneDeep( visibleColumns[targetColumn.visibleIndex] );
-                for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
-                    if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, draggingColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, draggingColumn.visibleIndex ) ) ) {
-                        let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
-                        visibleColumns[dataIndex].visibleIndex = updatedIndex;
-                    }
-                }
-                visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
-                visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
-                let allOptions = gridInstance.option();
-                allOptions.customizeColumns( visibleColumns, true );
-                columnChooserView._updateList( true );
-                gridInstance.option("columns", visibleColumns);
-                gridInstance.endUpdate();
-                gridInstance.refresh();
-    
-                // gridInstance.repaint();
-            }
-        } );
-    }
     
 
     static getColumnIndex ( columns, dataIndex ) {
@@ -501,5 +482,46 @@ export class TipDxListHelper {
                 return i;
             }
         }
+    }
+    
+    /**
+     * MEMORY LEAK FIX: Dispose method to clean up resources
+     * Components should call this in their ngOnDestroy to prevent memory leaks
+     */
+    dispose() {
+        // Unsubscribe from all tracked subscriptions
+        if (this.subscriptions && this.subscriptions.length > 0) {
+            this.subscriptions.forEach(subscription => {
+                if (subscription && typeof subscription.unsubscribe === 'function') {
+                    subscription.unsubscribe();
+                }
+            });
+            this.subscriptions = [];
+        }
+        
+        // Clear custom stores
+        this.customStores = [];
+        
+        // Clear collections that might hold references
+        if (this.configList) {
+            this.configList = [];
+        }
+        
+        if (this.configListMap) {
+            this.configListMap.clear();
+        }
+        
+        // Remove references to UI components
+        if (this.selectBoxInstance) {
+            this.selectBoxInstance = null;
+        }
+        
+        // Don't clear the instance as it's managed by the component
+        
+        // Clear other properties to help garbage collection
+        this.userData = null;
+        this.securityGroups = null;
+        this.selectedLayoutConfig = null;
+        this.selectedGridColumnsWithOriginalOrder = null;
     }
 }

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { assetRepairQueryState } from './assetRepairQuery.state';
 import { AssetRepairQuery } from './assetRepairQuery.component';
@@ -13,11 +14,13 @@ import { AssetNumberFindFormModule } from '../../../common/findFormAngular/asset
 import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { CategoryCodeFindFormModule } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.module';
 import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     LoginIdFindFormModule,
     WorkOrderFindFormModule,
     AssetNumberFindFormModule,
@@ -27,6 +30,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         assetRepairQueryState

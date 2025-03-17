@@ -31,7 +31,7 @@ import { ApqTypeUiConfigModule } from './uiConfig/uiConfig.module';
     ApqTypeUiConfigModule,
   ],
   declarations: [ ApqType ],
-  entryComponents: []
+  
 })
 class ApqTypeModule { }
 

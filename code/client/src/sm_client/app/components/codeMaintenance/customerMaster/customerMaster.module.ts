@@ -33,7 +33,7 @@ import {GenericCodeMaintenanceModule} from "../genericCodeMaintenance/genericCod
         GenericCodeMaintenanceModule,
     ],
     declarations: [CustomerMaster],
-    entryComponents: [],
+    
 })
 class CustomerMasterModule {
 }

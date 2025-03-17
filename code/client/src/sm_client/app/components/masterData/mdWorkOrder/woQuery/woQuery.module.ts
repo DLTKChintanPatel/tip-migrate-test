@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -16,11 +17,13 @@ import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrd
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { WOQueryComponent } from "./woQuery.component";
 import { woQueryState } from "./woQuery.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipInfoDrilldownModule,
         WorkOrderFindFormModule,
         PartNumberFindFormModule,
@@ -33,6 +36,7 @@ import { woQueryState } from "./woQuery.state";
         ProductSubGroupFindFormModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 woQueryState

@@ -26,6 +26,7 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '
 import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { TCMInventoryMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model';
 import { TcmInventoryMassUpdateRespObj } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryMassUpdateRespObj.model';
+import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Component({
     selector: 'inventory-master-list',
@@ -81,6 +82,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     remainingContainerQtyUpdate: number;
     increaseRemContainerQty: boolean;
     decreaseRemContainerQty: boolean;
+	massReasonForAdjustmentOfContainerQty: string;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
@@ -226,6 +228,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     clearQuery() {
         this.domain.containerOpened = undefined;
+        this.domain.addCol.showLine.val = true;
     }
 
     updateDateGridColumns() {
@@ -324,7 +327,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
         gridConfig.stateStoring = this.inventoryMasterListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.inventoryMasterListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
+            this.getTcmImSetup(e);
+        }));
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -343,6 +348,34 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         }
 
         return gridConfig;
+    }
+
+    getTcmImSetup(e: any): void  {
+        let params: ModuleSetupRequestDTO = {
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    'TCM'
+        };
+        let self = this;
+        this.inventoryMasterListService.getModuleSetupData(params).subscribe(result => {
+            let data = result;
+            if (data) {
+                self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
+
+                if (data.tcmPwadmin) {
+                    setTimeout(()=>{
+                        e.component.option({
+                            "disabled": !self.domain.moduleSetup
+                        });
+                    }, 0);
+                } else {
+                    setTimeout(()=>{
+                        e.component.option({
+                            "disabled": false
+                        });
+                    }, 0);
+                }
+            }
+        });
     }
 
     allowRequalification() {
@@ -394,6 +427,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.remainingContainerQtyUpdate = null;
         this.increaseRemContainerQty = false;
         this.decreaseRemContainerQty = true;
+		this.massReasonForAdjustmentOfContainerQty = null;
     }
 
     getInventoryMasterMassUpdateListGridConfig(self) {
@@ -492,7 +526,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     massUpdateClickOk() {
-        if ((this.newRemainingContainerQty || this.remainingContainerQtyUpdate) && isNullOrEmptyString(this.massCommentsText)) {
+        if (this.isReasonForAdjustmentRequired() && isNullOrEmptyString(this.massReasonForAdjustmentOfContainerQty)) {
             let warningMessage: string = this.getVariMessage("PLEASE_ENTER_REASON_FOR_ADJUSTMENT");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.massCommentsEditorComponent.instance.focus();
@@ -530,6 +564,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "remainingContainerQtyUpdate":   isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate) ?
                                                      null : (this.increaseRemContainerQty ? 
                                                         Number(this.remainingContainerQtyUpdate) : (-1 * Number(this.remainingContainerQtyUpdate))),
+					"massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty,
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {
@@ -707,6 +742,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             TipAttachmentBarComponent.updateDmWhereUsedList([this.inventoryMassUpdateAttachementComponent]);
         }
     }
+
+	isReasonForAdjustmentRequired(): boolean {
+		return !isNullOrEmptyZeroAsNotNull(this.newRemainingContainerQty) || !isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate);
+	}
 
     triggerContainerQtyIncDec() {
         this.increaseRemContainerQty = !this.increaseRemContainerQty;

@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -27,6 +28,7 @@ import { TcDetail } from "./tcDetail.component";
 import { TcDetailState } from "./tcDetail.state";
 import { DxTextBoxModule } from 'devextreme-angular';
 import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 
@@ -35,6 +37,7 @@ import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOp
 @NgModule({
   imports: [
     FormsModule,
+		TipTrimSpaceModule,
     CommonModule,
     GridModule,
     TipAdminUiDrawerModule,
@@ -58,7 +61,7 @@ import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOp
     TipRiTraceSelectModule,
     DxTextBoxModule,
     TipSfeIncompleteOperationModule,
-
+    TipDateFieldModule,
     UIRouterModule.forChild({
         states: [
             TcDetailState
@@ -66,7 +69,7 @@ import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOp
       }),
   ],
   declarations: [ TcDetail ],
-  entryComponents: []
+  
 })
 export class TcDetailModule { }
 

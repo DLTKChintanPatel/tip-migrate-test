@@ -13,6 +13,9 @@ import com.tiptech.updatedelaymin.UpdateDelayMin;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
 import org.w3c.dom.Document;
@@ -124,6 +127,7 @@ public class DatabaseConnection {
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
                 connectionUrl = "jdbc:sqlserver://" + connectionUrl;
             }
+            connectionUrl = connectionUrl + ";encrypt=false;";
         }
         Connection connection = DriverManager.getConnection(connectionUrl,userName,password);
         return  connection;
@@ -201,24 +205,31 @@ public class DatabaseConnection {
                 }
 
                 if (file.getName().contains("240619b") && "Update".equals(directoryName)) {
-                    String getOmittedFileName;
-                    getOmittedFileName = file.getName().substring(0, file.getName().length() - 4);
-                    if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
-                        continue;
-                    }
-
-                    if ("oracle".equalsIgnoreCase(databaseType)) {
-                        getOmittedFileName = "o200327b";
-                    } else {
-                        getOmittedFileName = "m200327b";
-                    }
-
-                    if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
-                        if (!isSrAttachmentMigrated(connectionSettings, migrateSrAttachmentUtil)) {
-                            transferAttachmentsAfterMigration(connectionSettings, migrateSrAttachmentUtil);
+                    try{
+                        String getOmittedFileName;
+                        getOmittedFileName = file.getName().substring(0, file.getName().length() - 4);
+                        if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
+                            Log.appendLog(file.getName() + " : Skipped");
+                            System.out.println(file.getName() + " : Skipped");
+                            continue;
                         }
-                    } else {
-                        executeSRAttachmentMigration(connectionSettings, migrateSrAttachmentUtil);
+
+                        if ("oracle".equalsIgnoreCase(databaseType)) {
+                            getOmittedFileName = "o200327b";
+                        } else {
+                            getOmittedFileName = "m200327b";
+                        }
+                        if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
+                            if (!isSrAttachmentMigrated(connectionSettings, migrateSrAttachmentUtil)) {
+                                transferAttachmentsAfterMigration(connectionSettings, migrateSrAttachmentUtil);
+                            }
+                        } else {
+                            executeSRAttachmentMigration(connectionSettings, migrateSrAttachmentUtil);
+                        }
+                    } catch (Exception e) {
+                        Log.appendLog("Error occurred while executing sql file "+file.getName()+ ": "+ e.getMessage(), e);
+                        e.printStackTrace();
+                        continue;
                     }
                 }
 
@@ -312,6 +323,7 @@ public class DatabaseConnection {
         if(!isNull(databaseName)) {
             connectionUrl = connectionUrl + ";databaseName=" + databaseName;
         }
+        connectionUrl = connectionUrl + ";encrypt=false;";
         return connectionUrl;
     }
 
@@ -364,6 +376,7 @@ public class DatabaseConnection {
     public static void runSQLFile(ConnectionSettings connectionSettings,
                                   String serverName, File file) throws Exception {
         ProcessBuilder processBuilder = new ProcessBuilder();
+        String serverNameSQL = serverName.replace(";encrypt=false;", "");
         String sqlCommand;
         Process proc;
         boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
@@ -379,10 +392,10 @@ public class DatabaseConnection {
             }
             if(isMsSQL) {
                 if (file.getName().equals("m210902b.sql")) {
-                    sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
+                    sqlCommand = "sqlcmd -S " + serverNameSQL + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
                             " -v timeZoneId = \"" + severTimeZoneId + "\" -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
                 } else {
-                    sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
+                    sqlCommand = "sqlcmd -S " + serverNameSQL + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
                             " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
                 }
                 //Log.appendLog("DB connection string: " + "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName());
@@ -527,7 +540,7 @@ public class DatabaseConnection {
             dialect = "org.hibernate.dialect.SQLServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
             if(!connectionUrl.contains("jdbc:sqlserver://")) {
-                connectionUrl = "jdbc:sqlserver://" + connectionUrl + ";databaseName=" + databaseName + ";";
+                connectionUrl = "jdbc:sqlserver://" + connectionUrl + ";databaseName=" + databaseName + ";encrypt=false;";
             }
         }
 
@@ -549,12 +562,12 @@ public class DatabaseConnection {
 
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
 
-        Configuration config = new Configuration().configure("hibernate.cfg.xml")
-                .addPackage("com.tiptech.dbupdaterapplication")
-                .addProperties(prop);
-        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));
+         prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));
 
-        SessionFactory sessionFactoryHost = config.buildSessionFactory();
+         StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml").applySettings(prop) // configures settings from hibernate.cfg.xml
+                .build();
+        SessionFactory sessionFactoryHost = new MetadataSources( registry ).buildMetadata().buildSessionFactory();
 
         return sessionFactoryHost;
     }
@@ -645,13 +658,15 @@ public class DatabaseConnection {
         prop.setProperty("hibernate.connection.username", connectionSettings.getUserName());
         prop.setProperty("hibernate.connection.password", connectionSettings.getPassword());
         System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
-        Configuration config = new Configuration();
-        config.addResource("hibernate.cfg.xml");
-        config.addProperties(prop);
-        config = config.configure();
-        config.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
-        SessionFactory sessionFactoryHost = config.buildSessionFactory();
-        return sessionFactoryHost;
+
+        prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_SERIALIZABLE));
+
+         StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml").applySettings(prop) // configures settings from hibernate.cfg.xml
+                .build();
+        SessionFactory sessionFactory = new MetadataSources( registry ).buildMetadata().buildSessionFactory();
+
+        return sessionFactory;
     }
 
     public static boolean duplicatePersonnelIdExists(ConnectionSettings connectionSettings, TmPersonnelMasterUtil tmPersonnelMasterUtil) throws Exception {
@@ -744,8 +759,6 @@ public class DatabaseConnection {
             boolean isMigrated = migrateSrAttachmentUtil.isSrAttachmentMigrated(connectionSettings);
             return isMigrated;
         } catch (Exception e) {
-            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
-            e.printStackTrace();
             throw e;
         }
     }
@@ -754,19 +767,14 @@ public class DatabaseConnection {
         try {
             migrateSrAttachmentUtil.executeSRAttachmentMigration(connectionSettings);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
-            e.printStackTrace();
             throw e;
         }
     }
 
     public static void transferAttachmentsAfterMigration(ConnectionSettings connectionSettings, MigrateSrAttachmentUtil migrateSrAttachmentUtil) throws Exception {
         try {
-            //function call
             migrateSrAttachmentUtil.transferAttachmentsAfterMigration(connectionSettings);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
-            e.printStackTrace();
             throw e;
         }
     }

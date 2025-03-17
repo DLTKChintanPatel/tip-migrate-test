@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { specificCriteriaQueryState } from './specificCriteriaQuery.state';
 import { SpecificCriteriaQuery } from './specificCriteriaQuery.component';
@@ -15,11 +16,13 @@ import { OperationFindFormModule } from "../../../common/findFormAngular/operati
 import { ProcessFindFormModule } from "../../../common/findFormAngular/processFindForm/processFindForm.module";
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { DefectLocationFindFormModule } from "../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryModule,
@@ -31,6 +34,7 @@ import { DefectLocationFindFormModule } from "../../../common/findFormAngular/de
     PartNumberFindFormModule,
     SkillLevelFindFormModule,
     DefectLocationFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         specificCriteriaQueryState

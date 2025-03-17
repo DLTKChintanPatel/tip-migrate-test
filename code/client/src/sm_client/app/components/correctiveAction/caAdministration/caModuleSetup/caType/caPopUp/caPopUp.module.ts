@@ -10,6 +10,8 @@ import { TipTreeListModule } from '../../../../../tipBasicComponents/tip-tree-li
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { Popup5WhyModule } from "src/sm_client/app/components/5WhyPopup/5WhyPopup.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.module";
+import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
@@ -22,6 +24,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     DxHtmlEditorModule,
     Popup5WhyModule,
     TipAttributeDirectivesModule,
+    TipPopupModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         caTypeCaPopUpState
@@ -29,7 +33,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     }),
   ],
   declarations: [ CaTypeCaPopUp ],
-  entryComponents: []
+  
 })
 class CaTypeCaPopUpModule { }
 

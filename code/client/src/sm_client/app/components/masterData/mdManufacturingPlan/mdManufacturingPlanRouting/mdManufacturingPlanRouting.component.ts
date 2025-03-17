@@ -346,7 +346,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
 
     getHistoryRouteCodeGridConfig(self) {
         let gridConfig =  GridComponent.getGridDefaultConfig(this.historyRouteCodeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getHistoryRouteCodeColumns(this.vari[0]);
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryRouteCodeColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -374,7 +374,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
 
     getHistoryOpStepsGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.historyOpStepsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getHistoryOpStepsColumns(this.vari[0]);
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.vari[0]);
         //gridConfig.columnMinWidth = 100;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -413,271 +413,6 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
                     this.historyOpStepsGridData = data.operationSteps;
                 }
             });
-    }
-
-    getHistoryRouteCodeColumns(lang : Map<string, string>) {
-        let columns: Array<TipGridColumn> = [ {
-            "alignment": 'center',
-            "dataField": 'routeCode',
-            "caption":   lang["ROUTE_CODE"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'routeDesc',
-            "caption":   lang["DESCRIPTION"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'routeRev',
-            "caption":   lang["ROUTING_REVISION"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'routeReleased',
-            "caption":   lang["ROUTING_RELEASED"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'mrpRouteRev',
-            "caption":   lang["MPR_REVISION"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'routeType',
-            "caption":   lang["ROUTING_TYPE"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'alternate',
-            "caption":   lang["ALTERNATE"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'hostOrganization',
-            "caption":   lang["HOST_ORG"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'routingSequenceId',
-            "caption":   lang["ROUTE_SEQ_ID"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'origRouteCode',
-            "caption":   lang["ORIGINAL_ROUTE_CODE"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'supersedePrev',
-            "caption":   lang["SUPERSEDE_PREVIOUS_REVISIONS"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'ncnumber',
-            "caption":   lang["NC_NUMBER"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'ncsn',
-            "caption":   lang["NCSN"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'ncLetter',
-            "caption":   lang["NC_LETTER"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'lineNumber',
-            "caption":   lang["LINE_NUMBER"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'whoModified',
-            "caption":   lang["REVISED_BY"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'dateModified',
-            "caption":   lang["DATE_REVISED"]
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
-        },
-        ];
-        return columns;
-    }
-
-    getHistoryOpStepsColumns(lang : Map<string, string>) {
-        let columns: Array<TipGridColumn> = [ {
-            "alignment":    'center',
-            "dataField":    'stepOrder',
-            "caption":      lang["STEP_ORDER"],
-            "allowEditing": true
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'stepOrderDesc',
-            "caption":      lang["STEP_ORDER_DESCRIPTION"],
-            "allowEditing": true
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'stepOrderSub',
-            "caption":      lang["SUB_STEP_ORDER"],
-            "allowEditing": true,
-            "editorOptions": {
-                "max": 9999999999,
-                "min": 0,
-                "format": "#"
-            }
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'operationCode',
-            "caption":      lang["OPERATION_CODE"],
-            "allowEditing": false
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'launchExternalType',
-            "caption":      lang["OPERATION_METHOD"],
-            "allowEditing": false
-        },
-        {
-            "alignment":          'center',
-            "dataField":          'opControlInspection',
-            "caption":            lang["INSPECTION"],
-            "dataType":           'boolean',
-            "allowEditing":       false,
-            "calculateCellValue": function (data) {
-                let cellvalue = data.opControlInspection == 'T';
-                return cellvalue;
-            },
-        },
-        {
-            "alignment":          'center',
-            "dataField":          'opControlManufacturing',
-            "caption":            lang["MANUFACTURING"],
-            "dataType":           'boolean',
-            "allowEditing":       false,
-            "calculateCellValue": function (data) {
-                let cellvalue = data.opControlManufacturing == 'T';
-                return cellvalue;
-            },
-        },
-        {
-            "alignment":          'center',
-            "dataField":          'opControlOsp',
-            "caption":            lang["OSP"],
-            "dataType":           'boolean',
-            "allowEditing":       false,
-            "calculateCellValue": function (data) {
-                let cellvalue = data.opControlOsp == 'T';
-                return cellvalue;
-            },
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'deptCode',
-            "caption":      lang["DEPARTMENT_CODE"],
-            "allowEditing": false
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'workCenter',
-            "caption":      lang["WORK_CENTER"],
-            "allowEditing": false
-        },
-        {
-            "alignment":          'center',
-            "dataField":          'reworkStep',
-            "caption":            lang["REWORK_STEP"],
-            "dataType":           'boolean',
-            "calculateCellValue": function (data) {
-                return (data.reworkStep == 'T');
-            },
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'reworkType',
-            "caption":      lang["REWORK_TYPE"],
-            "allowEditing": false
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'operationHours',
-            "caption":      lang["OPERATION_HOURS"],
-            "allowEditing": false
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'altOperation',
-            "caption":      lang["ALTERNATE_OPERATION"],
-            "allowEditing": false
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'priorityOverrideType',
-            "caption":      lang["PRIORITY_OVERRIDE_TYPE"],
-            "allowEditing": false
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'opcodeRevision',
-            "caption":      lang["OPERATION_CODE_REVISION"],
-            "allowEditing": false,
-            "cssClass":     'readonly'
-        },
-        {
-            "alignment":          'center',
-            "dataField":          'fromHost',
-            "caption":            lang["FROM_HOST"],
-            "dataType":           'boolean',
-            "allowEditing":       false,
-            "cssClass":           'readonly',
-            "calculateCellValue": function (data) {
-                return (data.fromHost == 'T');
-            },
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'hostMrpType',
-            "caption":      lang["HOST_MRP_TYPE"],
-            "allowEditing": false,
-            "cssClass":     'readonly'
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'hostOrganization',
-            "caption":      lang["HOST_ORG"],
-            "allowEditing": false,
-            "cssClass":     'readonly'
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'hostLastImportDate',
-            "caption":      lang["HOST_IMPORT_DATE"],
-            "allowEditing": false,
-            "cssClass":     'readonly'
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'routeNumber',
-            "caption":      lang["ROUTING_NUMBER"],
-            "allowEditing": false,
-            "cssClass":     'readonly'
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'routingSequenceId',
-            "caption":      lang["ROUTE_SEQ_ID"],
-            "allowEditing": false
-        },
-        ];
-        return columns;
     }
 
     // plan related functionalities
@@ -960,7 +695,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
 
     getSelectRoutingStepsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.selectRouteStepsGridContainer);
-        gridConfig.columns = this.getHistoryOpStepsColumns(this.vari[0]);
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'
@@ -1045,6 +780,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
 
     initiateCopyRoute(routeSteps) {
         let existingOperationSteps = lodash.get(this, "domain.routingData.operationSteps", null);
+        this.selectRouteStepGrid.getGridInstance().clearSelection();
         getUserDecisionOnFromHostValue(this, routeSteps, existingOperationSteps, this.messageDialogBoxService).then(copyStepsAsHostObj => {
             this.doCopy(routeSteps, copyStepsAsHostObj);
         });

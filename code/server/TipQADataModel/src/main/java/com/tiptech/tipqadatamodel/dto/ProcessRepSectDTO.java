@@ -9,6 +9,7 @@ public class ProcessRepSectDTO {
     private String descriptionText;
     private List<String> attachmentNames;
     private List<CustomReportFieldDTO> customData;
+    private List<MemoTextForReportDTO> descText;
 
     public ProcessRepSectDTO() {
     }
@@ -45,4 +46,11 @@ public class ProcessRepSectDTO {
         this.customData = customData;
     }
 
+    public List<MemoTextForReportDTO> getDescText() {
+        return descText;
+    }
+
+    public void setDescText(List<MemoTextForReportDTO> descText) {
+        this.descText = descText;
+    }
 }

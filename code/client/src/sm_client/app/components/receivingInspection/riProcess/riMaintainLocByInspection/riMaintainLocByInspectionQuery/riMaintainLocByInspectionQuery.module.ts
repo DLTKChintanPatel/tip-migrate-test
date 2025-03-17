@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { riMaintainLocByInspectionQueryState } from './riMaintainLocByInspectionQuery.state';
 import { RiMaintainLocByInspectionQuery } from './riMaintainLocByInspectionQuery.component';
@@ -14,14 +15,17 @@ import {PoNumberFindFormModule} from "../../../../common/findFormAngular/poNumbe
 import {PartNumberFindFormModule} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {LocationFindFormModule} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import {ReceiverFindFormModule} from "../../../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 riMaintainLocByInspectionQueryState

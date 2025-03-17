@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { RiFaiReport }  from './riFaiReport.component';
@@ -14,6 +15,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
   imports: [
     TipAttributeDirectivesModule,
     FormsModule,
+		TipTrimSpaceModule,
     TipDateFieldModule,
     TipDownloadFileModule,
     CommonModule,
@@ -27,7 +29,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     SupplierFindFormModule,
   ],
   declarations: [ RiFaiReport ],
-  entryComponents: []
+  
 })
 class RiFaiReportModule { }
 

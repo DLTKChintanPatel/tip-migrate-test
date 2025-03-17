@@ -68,7 +68,6 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     lastCheckedSupplierCategory: string;
     UpdateWarningMessage: string;
     loginIdFindFromData: string;
-    lockParentVNumberFld: string;
     srCategoryRevision: number;
     dupplicateCategoryResponse: DuplicateSrCategoryResponseDTO;
     srCategorySpecificData: SrCategoryResponseDTO;
@@ -115,6 +114,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     certValue: Record<string, string>;
     ratingOptions: Record<string, string>;
     SkipLotRatingOptions: Record<string, string>;
+    integrateSmPartStatusDm: string;
 
     // correctiveActionTab
     caPoints: number;
@@ -185,7 +185,6 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     commodityValidate: string;
     partStatusEffectiveFrom: string;
     partStatusEffectiveTo: string;
-    parentVNumberValidate: string;
     partNumberValidations: string[];
     capabilityValidations: string[];
     commodityCodeValidations: string[];
@@ -523,7 +522,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         let gridConfig: TipGridConfig<SrCategoryDTO> = GridComponent.getGridDefaultConfig(this.categoryListGridContainer);  // Load default config from Grid Component
         gridConfig.columns = this.supplierCategoryService.getListGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":' row',
+            "mode":'row',
         };
         gridConfig.scrolling = {
             "mode":            "standard",
@@ -967,6 +966,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.caStatusRate = this.srCategorySpecificData?.supplierCategory?.caStatusRate;
         this.useCaCcaCode = this.srCategorySpecificData?.supplierCategory?.useCaCcaCode;
         this.ncAllowNegative = this.srCategorySpecificData?.supplierCategory?.ncAllowNegative;
+        this.integrateSmPartStatusDm = this.srCategorySpecificData?.supplierCategory?.integrateSmPartStatusDm ;
 
         // History
         this.historyGridData = this.srCategorySpecificData?.supplierCategoryHist;
@@ -1033,7 +1033,6 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.commodityValidate = this.srCategorySpecificData?.supplierCategory?.commodityValidate;
         this.partStatusEffectiveFrom = this.srCategorySpecificData?.supplierCategory?.partStatusEffectiveFrom;
         this.partStatusEffectiveTo = this.srCategorySpecificData?.supplierCategory?.partStatusEffectiveTo;
-        this.parentVNumberValidate = this.srCategorySpecificData?.supplierCategory?.parentVNumberValidate;
 
         // reporting
         this.ratingAlertUser = this.srCategorySpecificData?.supplierCategory?.ratingAlertUser;
@@ -1059,9 +1058,6 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.qicWeightsData = this.srCategorySpecificData?.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);
 
-        // Lock
-        this.lockParentVNumberFld = this.srCategorySpecificData?.supplierCategory?.lockParentVNumberFld;
-
         this.setAccess();
     }
 
@@ -1086,45 +1082,82 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     setDefaultValues(): void {
-        this.srCertFromSmPn = "S";
-        this.calcActiveOrCal = "A";
+        // generalTab
+        this.bidcalcUseRate = "O12";
+        this.calcActiveOrCal = "C";
+        this.carryoverForNoActiv = "T";
+        this.carryoverForNoRecpt = "T";
         this.dormantInactiveMonths = 24;
+        this.integrateSmPartStatusDm = "F";
+        this.lowRatingDisableSkipLot = "F";
+        this.lowRatingResetQualLots = "T";
+        this.skipLotUseRating = "Q12";
+        this.srCertFromSmPn = "B";
+        this.useInSkipLot = "F";
+
+        // caTab
         this.caPoints = 5;
-        this.winOrScaleDel = "Window";
+        this.caStatusRate = "CLS";
+        this.includeLateTasks = "F";
+        this.ncAllowNegative = "T";
+        this.useCaCcaCode = "T";
+
+        // Receiving
         this.earlyShipDays = 999;
         this.lateShipDays = 3;
-        this.useRecDatePromised = "T";
-        this.nullDateOntime = "T";
-        this.riWeightPieces = 100;
+        this.nullDateOntime = "F";
+        this.qualUsesDateRec = "F";
+        this.riDelivLots = 0;
         this.riDelivPieces = 100;
+        this.riWeightLots = 0;
+        this.riWeightPieces = 100;
+        this.useRecDateMRP = "F";
+        this.useRecDatePromised = "T";
+        this.useRecDateScheduled = "F";
+        this.useWorkDays = "T";
+        this.winOrScaleDel = "Window";
+
+        // Nonconformance
+        this.alwNcpcsGtNcqty = "F";
+        this.includeDpmoCalc = "F";
         this.ncWeightPieces = 100;
-        this.receivingDeliveryWeight = 70;
-        this.poLineDeliveryWeight = 30;
-        this.qualitativeAnalysisWeight = 10;
+        this.useNcScales = "F";
+
+        // Blended Rating
         this.finalNcRatingWeight = 70;
-        this.qca = 20;
-        this.rriDel = 30;
-        this.poLineDeliveryWeightOverall = 10;
-        this.qualitativeAnalysisWeightOverall = 5;
         this.finalNcRatingWeightOverall = 45;
+        this.poLineDeliveryWeight = 30;
+        this.poLineDeliveryWeightOverall = 10;
+        this.qca = 20;
+        this.qualitativeAnalysisWeight = 10;
+        this.qualitativeAnalysisWeightOverall = 5;
         this.rca = 10;
-        this.pnValidate = "L";
+        this.receivingDeliveryWeight = 70;
+        this.rriDel = 30;
+
+        // validation
         this.capabilityValidate = "O";
-        this.domain.srCategorySpecificData.supplierCategory.vendorTypeValidate = "O";
         this.commodityValidate = "O";
         this.partStatusEffectiveFrom = "T";
         this.partStatusEffectiveTo = "T";
+        this.pnValidate = "L";
+        this.domain.srCategorySpecificData.supplierCategory.vendorTypeValidate = "O";
+        this.vendorTypeValidate = "O";
+
+        // Reporting
         this.alertUseRate = "Q01";
         this.gblDlvrPrfmTrgt = 95;
         this.gblQltyPrfmTrgt = 98;
-        this.poRateMethod = "Window";
+
+        // PO
         this.poEarlyShipDays = 999;
         this.poLateShipDays = 3;
-        this.usePoDatePromised = "T";
-        this.poNullDateOntime = "T";
-        this.caStatusRate = "CLS";
-        this.parentVNumberValidate = "O";
-        this.lockParentVNumberFld = "F";
+        this.poNullDateOntime = "F";
+        this.poRateMethod = "Window";
+        this.usePoDateMRP = "F";
+        this.usePoDatePromised = "F";
+        this.usePoDateScheduled = "F";
+
         this.qualitativeTotal(this.qicWeightsData);
     }
 
@@ -1139,62 +1172,30 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         // generalTab
         this.srCategory = "";
         this.srCategoryDesc = "";
-        this.calcActiveOrCal = "";
-        this.dormantInactiveMonths = null;
-        this.srCertFromSmPn = "";
         this.srCategoryRevision = null;
         this.srCategoryRevisionBy = "";
         this.srCategoryDateRevised = "";
         this.certCreditAmount = null;
         this.certCreditPercnt = null;
-        this.bidcalcUseRate = "";
-        this.useInSkipLot = "F";
         this.setResetCategoryForSkipLot = false;
         this.setOrResetFlag = "";
-        this.skipLotUseRating = "";
         this.skipFrequency = null;
         this.qualLotsReq = null;
         this.overrideDays = null;
-        this.lowRatingDisableSkipLot = "F";
-        this.lowRatingResetQualLots = "F";
         this.defaultInternalContact1 = "";
         this.defaultInternalContact2 = "";
-        this.carryoverForNoActiv = "T";
         this.valueForNoActiv = null;
-        this.carryoverForNoRecpt = "T";
         this.valueForNoRecpt = null;
-        this.caStatusRate = "";
-        this.useCaCcaCode = "F";
-        this.ncAllowNegative = "F";
-
+        
         // caTab
-        this.caPoints = null;
         this.caLatePoints = null;
         this.caLateFlwPnts = null;
-        this.includeLateTasks = "F";
 
         // Receiving
-        this.winOrScaleDel = "";
         this.recPurchaseTypes = "";
-        this.riWeightPieces = null;
-        this.riWeightLots = null;
-        this.riDelivPieces = null;
-        this.riDelivLots = null;
-        this.earlyShipDays = null;
-        this.lateShipDays = null;
-        this.useRecDateScheduled = "F";
-        this.useRecDatePromised = "F";
-        this.useRecDateMRP = "F";
-        this.nullDateOntime = "";
-        this.qualUsesDateRec = "F";
-        this.useWorkDays = "F";
 
         // Nonconformance
-        this.ncWeightPieces = null;
         this.ncWeightLots = null;
-        this.useNcScales = "F";
-        this.includeDpmoCalc = "F";
-        this.alwNcpcsGtNcqty = "T";
 
         // Comments
         this.comment = "";
@@ -1203,45 +1204,17 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.prevAttachmentGrp = 0;
 
         // blendedRating
-        this.receivingDeliveryWeight = null;
-        this.poLineDeliveryWeight = null;
-        this.qualitativeAnalysisWeight = null;
         this.qriQual = null;
-        this.finalNcRatingWeight = null;
-        this.qca = null;
         this.dpmoWeight = null;
-        this.rriDel = null;
-        this.poLineDeliveryWeightOverall = null;
-        this.qualitativeAnalysisWeightOverall = null;
         this.rriQual = null;
-        this.finalNcRatingWeightOverall = null;
-        this.rca = null;
         this.dpmoWeightOverall = null;
-
-        // validation
-        this.pnValidate = "";
-        this.capabilityValidate = "";
-        this.vendorTypeValidate = "";
-        this.commodityValidate = "";
-        this.partStatusEffectiveFrom = "";
-        this.partStatusEffectiveTo = "";
 
         // reporting
         this.ratingAlertUser = "";
         this.alertRatingPercnt = null;
-        this.alertUseRate = "";
-        this.gblDlvrPrfmTrgt = null;
-        this.gblQltyPrfmTrgt = null;
 
         // PO
-        this.poRateMethod = "";
         this.poPurchaseTypes = "";
-        this.poEarlyShipDays = null;
-        this.poLateShipDays = null;
-        this.usePoDateScheduled = "F";
-        this.usePoDatePromised = "F";
-        this.usePoDateMRP = "F";
-        this.poNullDateOntime = "F";
 
         this.setDefaultValues();
     }
@@ -1474,9 +1447,9 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "qualUsesDateRec":                  this.qualUsesDateRec,
             "useWorkDays":                      this.useWorkDays,
             "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
-            "lockParentVNumberFld":             this.lockParentVNumberFld,
-            "parentVNumberValidate":            this.parentVNumberValidate,
-            "ncAllowNegative":                  this.ncAllowNegative
+            "ncAllowNegative":                  this.ncAllowNegative,
+            "integrateSmPartStatusDm":          this.integrateSmPartStatusDm,
+            "useCaCcaCode":                     this.useCaCcaCode
         };
 
         let isValidSrCategory: boolean = this.validateSrcategorySetup();
@@ -1535,8 +1508,6 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     setValuesFromDomain(): void {
         this.vendorTypeValidate = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.vendorTypeValidate');
-        this.lockParentVNumberFld = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.lockParentVNumberFld');
-        this.parentVNumberValidate = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.parentVNumberValidate');
     }
 
     setSrCategoryInQicWeight(): void {

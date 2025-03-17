@@ -11,7 +11,7 @@
                         (click)="addClauseCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button id='riClauseToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!canEditRecord() || relationDataEdited  || domain.clauseCritList.length == 0) || (currentSelectedRecord.businessUnit != userData.businessUnit)"
+                    <button id='riClauseToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!canEditRecord() || relationDataEdited  || domain.clauseCritList.length == 0) || (currentSelectedRecord && currentSelectedRecord.businessUnit != userData.businessUnit)"
                         (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>

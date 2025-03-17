@@ -1,7 +1,5 @@
 import { Injectable } from '@angular/core';
 import { StateParams } from '@uirouter/core';
-import angular from 'angular';
-import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ComponentRefDesFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model';
@@ -62,13 +60,7 @@ export class SfeTestInspectCreateService {
                     tempResponseData.defectFCChildNum = 0;
                     tempResponseData.inspPartRevision = null;
                     tempResponseData.toolUsageData = [];
-                    let blankItem = { "defectCode": null, "defLongDesc": null };
-                    let defaultItem = { "defectCode": '0', "defLongDesc": 'No Defect' };
-                    tempResponseData.defectCodeList.unshift(defaultItem);
-                    tempResponseData.defectCodeList.unshift(blankItem);
-
-                    tempResponseData.selectedDefectCode = JSON.stringify(defaultItem);
-                    tempResponseData.defectQty = null;
+                    tempResponseData.defectQty = 0;
                     tempResponseData.defectCodeDesc = 'No Defect';
                     tempResponseData.tIPopup = {
                         "chamber": null,
@@ -253,7 +245,7 @@ export class SfeTestInspectCreateService {
                 },
                 "caption":      'Defect Code',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.defectCode;
+                    $(container)[0].innerText = options.data.defectCode;
                 }
             }, {
                 "alignment": "center",
@@ -265,7 +257,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'refDesignator',
                 "caption":      'Ref Designator',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentRefDesigValidate === 'D' ? false : true,
             }, {
@@ -273,7 +265,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'partNumber',
                 "caption":      'Part Number',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentValidate === 'D' ? false : true,
             }, {
@@ -301,7 +293,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'serialNumber',
                 "caption":      'Serial Number',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentSnValidate === 'D' ? false : true,
             }, {
@@ -309,7 +301,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'lotCode',
                 "caption":      'Lot Code',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentLotValidate === 'D' ? false : true,
             }, {
@@ -317,7 +309,7 @@ export class SfeTestInspectCreateService {
                 "dataField":    'heatCode',
                 "caption":      'Heat Code',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentHeatValidate === 'D' ? false : true,
             }, {
@@ -325,9 +317,18 @@ export class SfeTestInspectCreateService {
                 "dataField":    'dateCode',
                 "caption":      'Date Code',
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
+                    $(container)[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentDateValidate === 'D' ? false : true,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'supplier',
+                "caption":      'Supplier',
+                "calculateCellValue":  (data) => {
+                    return (data.supplier) ? data.supplier.toUpperCase() : "";
+                },
+                "visible": dataObject.snSetup.componentValidate === 'D' ? false : true
             }
         ];
     }

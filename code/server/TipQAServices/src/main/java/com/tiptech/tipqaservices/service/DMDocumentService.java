@@ -185,7 +185,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -199,7 +199,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
@@ -1256,10 +1256,8 @@ public class DMDocumentService {
         
         DmDocument dmDocument = new DmDocument();
 
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), req.getDmDocumentPk(),
-                req.getDmTypeCode(),
-                req.getUploadedAttachment() != null ? req.getUploadedAttachment().getFilename() : null,
-                req.getDocTitle());
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+
         if (isProgramCodeDenied(req)) {
             response.setMessage("PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING");
             return response;
@@ -1374,7 +1372,7 @@ public class DMDocumentService {
             
             response.setDmDocument(saveDocument);
             if("OBS".equals(req.getDmStatus())) {
-                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), saveDocument.getDmStatus(),
+                agingService.saveAgingInfo("DM", saveDocument.getDmsn(), dmDocument.getDmStatus(), saveDocument.getDmStatus(),
                                saveDocument.getWhoResp(), saveDocument.getDeptNumber(), saveDocument.getDocRev(),
                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
             }
@@ -1762,7 +1760,7 @@ public class DMDocumentService {
             } else {
                 if(req.isIsDelete() && dmNotifications != null){
                     dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(dmNotifications.getDmsn(),
-                            dmNotifications.getApprovalGroup(), dmNotifications.getBusinessUnit(), dmNotifications.getSupplier(), dmNotifications.getCustomer());
+                            dmNotifications.getApprovalGroup(), dmNotifications.getBusinessUnit(), dmNotifications.getSupplier(), dmNotifications.getCustomer(), dmNotifications.getDocRev());
                         return response;
 //                    dmNotificationsDAO.deleteDmNotifications(dmNotifications.getDmsn(),
 //                            dmNotifications.getApprovalGroup(), dmNotifications.getBusinessUnit());
@@ -1793,37 +1791,27 @@ public class DMDocumentService {
                         }
                     }
                 
-                    // check matching pk to element 
+                    // check matching pk to element
                     if(dmNotification.getDmNotificationsPk() != 0) {
-                    DmNotifications dmNotificationVal = dmNotificationsDAO.getDmNotifications(
-                            dmNotification.getBusinessUnit(), dmNotification.getDmNotificationsPk());
-                    if(dmNotificationVal != null) {
-                        if (!dmNotificationVal.getApprovalGroup().equals(
-                                dmNotification.getApprovalGroup()) && dmNotifications == null) {
-                            // remove old approval from hist and set pk back to 0
-                            dmNotificationsDAO.deleteDmNotificationsWithSupplierCustomer(req.getDmsn(), dmNotificationVal.getApprovalGroup(),
-                                    dmNotificationVal.getBusinessUnit(), dmNotificationVal.getSupplier(), dmNotificationVal.getCustomer());
-                            dmNotification.setDmNotificationsPk(0L);
-                        } else {
-                            response.setMessage("DUPLICATE_APPROVAL_GROUP");
-                            return response;
+                        DmNotifications dmNotificationVal = dmNotificationsDAO.getDmNotifications(dmNotification.getBusinessUnit(), dmNotification.getDmNotificationsPk());
+                        if(dmNotificationVal != null) {
+                            if (dmNotification.getApprovalGroup().equals(dmNotificationVal.getApprovalGroup()) || dmNotifications != null) {
+                                response.setMessage("DUPLICATE_APPROVAL_GROUP");
+                                return response;
+                            }
                         }
                     }
-                    } 
-                
-                    //check if history 
-                List<DmNotificationsHist> histList = dmNotificationsDAO.getDmNotificationHistList(
-                        businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()),
-                        dmNotification.getApprovalGroup(), req.getDmsn());
-                    if(histList.size() > 0){
+
+                    //check if history
+                    List<DmNotificationsHist> histList = dmNotificationsDAO.getDmNotificationHistList(businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()),
+                        dmNotification.getApprovalGroup(), req.getDmsn(), dmNotification.getDocRev());
+                    if(histList.size() > 0) {
                         dmNotification.setRevision(histList.get(0).getRevision() + 1);
                     }
-                    
                     dmNotification.setDmsn(req.getDmsn());
                     dmNotificationsDAO.saveOrUpdateDmNotifications(dmNotification);
-                response.setDmNotifications(
-                        dmNotificationsDAO.getDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup(),
-                                businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit())));
+                    response.setDmNotifications(dmNotificationsDAO.getDmNotifications(req.getDmsn(), dmNotification.getApprovalGroup(),
+                                    businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit()), dmNotification.getDocRev()));
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
             }
@@ -2000,7 +1988,7 @@ public class DMDocumentService {
         dmRecord.setWhoResp(assignedTo);
         if (dmType.getDmTypeExt() != null && "T".equals(dmType.getDmTypeExt().getUseEmailForDm())) {
             notificationTemplateService.writeEmailRecordForDm(dmRecord, dmType.getDmTypeExt().getNotiTempltReassigned(),
-                "", false, assignedTo, "", true);
+                "", false, assignedTo, "", true, null);
         }
     }
 
@@ -2046,6 +2034,7 @@ public class DMDocumentService {
     }
      public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(DmDocumentRequestDTO req) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
+        Set<String> notifiedLogins = new HashSet<>();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
          
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
@@ -2121,22 +2110,26 @@ public class DMDocumentService {
                         }
                     }
                     boolean sendEmailAllowed = false;
-
+                    Long numberOfAvailableRows = -1L * (long) approvalList.size();
                     for(DmAppr tempGrp : approvalList){
                         DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
                                 tempGrp.getDocRev(), Arrays.asList(tempGrp.getBusinessUnit()));
                         if(isNull(existAppr)){
+                            if(!numberOfAvailableRows.equals(0L)) {
+                                tempGrp.setAsmntOrder(numberOfAvailableRows);
+                                numberOfAvailableRows = numberOfAvailableRows + 1L;
+                            }
                            dmApprDAO.saveOrUpdate(tempGrp);
                            if(isParallelEmailAllowed(dmType) && sendEmailAllowed) { // skipping sending email for first record since code already existed to send email to the first record
                                notificationTemplateService.writeEmailRecordForDm(dmDocument,
                                        dmType.getDmTypeExt().getNotiTempltReassigned(),
-                                       "", false, tempGrp.getPresp(), "", true);
+                                       "", false, tempGrp.getPresp(), "", true, notifiedLogins);
                            }
                            sendEmailAllowed = true;
                         }
                           
                     }
-                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(Arrays.asList(dmDocument.getBusinessUnit()), dmDocument.getDmsn());
+                    List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(dmDocument.getDmsn(), Arrays.asList(dmDocument.getBusinessUnit()));
                     if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group
                         dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
                     }
@@ -2146,7 +2139,7 @@ public class DMDocumentService {
                     //Email
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             ((dmType != null && dmType.getDmTypeExt() != null)  ? dmType.getDmTypeExt().getNotiTempltReassigned():null),
-                            "", false, approvalResponse.get(0).getPresp(), "", false);
+                            "", false, approvalResponse.get(0).getPresp(), "", false, notifiedLogins);
                     response.setDmApprGroup(approvalResponse);
                 }
                 
@@ -2182,7 +2175,7 @@ public class DMDocumentService {
                 
               //  response.setDmNotifications(dmNotificationsDAO.getDmNotifications(businessUnits, req.getDmsn()));
 
-                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(), req.getBusinessUnit(), req.getDmsn()));
+                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(null, req.getBusinessUnit(), req.getDmsn()));
 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
@@ -2300,20 +2293,18 @@ public class DMDocumentService {
                 }
                 dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
                         dmDocument.getBusinessUnit(), dmDocument.getDmsn());
-                Set<String> notifiedLogins = new HashSet<>();
                 for(DmNotifications dmNotification: dmNotoficationsList){
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmNotification.getApprovalGroup(), "", false);
-                    notifiedLogins.add(dmNotification.getApprovalGroup());
+                            dmNotification.getApprovalGroup(), "", false, notifiedLogins);
                 }
                 //Notify the owner if not notified already
                 if(!isNullorEmpty(dmDocument.getOwner()) && !notifiedLogins.contains(dmDocument.getOwner())) {
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            dmDocument.getOwner(), "", false);
+                            dmDocument.getOwner(), "", false, notifiedLogins);
                 }
-                response.setDmNotifications(dmNotoficationsList);
+                response.setDmNotifications(dmDocumentDAO.getDmNotificationsList(null, dmDocument.getBusinessUnit(), dmDocument.getDmsn()));
                 break;
             case "REL":
                 //updateRelation function
@@ -2348,9 +2339,6 @@ public class DMDocumentService {
 
                 //each doc_revision will have different change management record
                 dmDocument.setCmRecordPk(null);
-      
-                //clear notifications
-                dmDocumentDAO.clearDmNotifications(null, dmDocument.getBusinessUnit(), dmDocument.getDmsn());
 
                 //save and add to hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
@@ -2368,6 +2356,8 @@ public class DMDocumentService {
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), req.getDmStatus(), dmDocument.getDmStatus(),
                 dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), null, userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
+
+        notificationTemplateService.sendDmSubscriptionEmailsWhileProcessing(dmDocument, "", notifiedLogins);
         
         //by Pass process children
         boolean byPassProcessChild = false;
@@ -2873,7 +2863,6 @@ public class DMDocumentService {
         DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         dmDocument.setWhoResp(req.getNewDmWhoResp());
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(req.getNewDmWhoResp(), dmDocument.getBusinessUnit());
-        dmDocument.setDeptNumber(acIdsBum != null ? acIdsBum.getDeptNum(): null);
 
         dmDocument.setRevision(dmDocument.getRevision() + 1);
         DmType dmType = dmTypeDAO.getDmType(businessUnits, dmDocument.getDmTypeCode());
@@ -2918,10 +2907,8 @@ public class DMDocumentService {
         }
         GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
         if("T".equals(dmTypeExt.getUseEmailForDm()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
-//            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned()
-            //            , req.getComments(), false);
             notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(),
-                    req.getComments(), false, req.getNewDmWhoResp(), req.getEmailResp(), false);
+                    req.getComments(), false, req.getNewDmWhoResp(), req.getEmailResp(), false, null);
         }
         
         return response;
@@ -3145,7 +3132,8 @@ public class DMDocumentService {
         String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, req.getLoginId());
         String projectNumberAccess = projectAccess.getProjectAccess(busUnit, req.getLoginId());
         long sigNumOfPrjCh = busUnit.getSigNumOfPrjCh() != null ? busUnit.getSigNumOfPrjCh() : 0L;
-        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, busUnit.getgBusinessUnitExt().getActivateAcByProgCode(),
+        String activateAcByProgCode = !isNull(busUnit.getgBusinessUnitExt()) ? busUnit.getgBusinessUnitExt().getActivateAcByProgCode() : "F";
+        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, activateAcByProgCode,
                 busUnit.getActivateProjAccs(), busUnit.getInclNullProjects(), sigNumOfPrjCh);
         if(isNull(dmRecord)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
@@ -3167,7 +3155,7 @@ public class DMDocumentService {
         DmReleased released = dmDocumentDAO.getDmReleased(dmRecord.getBusinessUnit(), dmRecord.getDmsn(),
                 dmRecord.getDocRev());
         List<DmReleased> releasedList = dmDocumentDAO.getDmReleasedList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
-        List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmRecord.getDocRev(),
+        List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(null,
                 dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmAging> history = dmDocumentDAO.getDmDocumentActionList(dmRecord.getBusinessUnit(), dmRecord.getDmsn());
         List<DmDocumentToKeyword> keyword = dmDocumentDAO.getDmDocumentToKeywordList(dmRecord.getBusinessUnit(),
@@ -3341,6 +3329,8 @@ public class DMDocumentService {
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
                 dmDocument.getWhoResp(), dmDocument.getDeptNumber(), dmDocument.getDocRev(), req.getComments(), userInfo.getLoginId(),
                 dmDocument.getBusinessUnit());
+
+        notificationTemplateService.sendDmSubscriptionEmailsWhileProcessing(dmDocument, req.getComments(), null);
 
         // Update Children Dm records
         if (req.isUpdateChildren()) {
@@ -3820,13 +3810,7 @@ public class DMDocumentService {
     public DMTypeRespListResponseDTO getDMTypesToCreate(DmTypeListRequestDTO req) {
         DMTypeRespListResponseDTO response = new DMTypeRespListResponseDTO();
 
-        List<String> buList;
-
-        if("F".equals(userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint())) {
-            buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        } else{
-            buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        }
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         //Update the allow deny map in userInfo
         Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), buList,
@@ -4036,9 +4020,9 @@ public class DMDocumentService {
     public BaseDTO updateDmWhereUsedList(DmWhereUsedRequestDTO req, Session session) throws SQLException {
         BaseDTO response = new BaseDTO();
         for (DmWhereUsedDTO dto: req.getDmWhereUsedDTOList()) {
-
-            String moduleType = isNullorEmpty(dto.getWhereUsedModule()) ? dto.getModuleType() : dto.getWhereUsedModule();
-            String businessUnit = dto.getBusinessUnit().equals("???") ? userInfo.getBusinessUnit() : dto.getBusinessUnit();
+            if (isNullorEmpty(dto.getWhereUsedModule())) {
+                dto.setWhereUsedModule(dto.getModuleType());
+            }
             List<AttachmentResponseDTO> currentDmAttachList;
             if (dto.getAttachmentGrp() > 0) {
                 AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), "A",
@@ -4052,7 +4036,7 @@ public class DMDocumentService {
 //            To identify all removed attachments, we need to use the previous attachmentGrp.
             if (dto.getPrevAttachGrp() > 0) {
                 List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
-                        moduleType, businessUnit, session);
+                        dto.getModuleType(), dto.getBusinessUnit(), session);
                 List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream().filter(prevDmWhereUsed ->
                                 currentDmAttachList.stream().noneMatch(att -> att.getAtSn() == prevDmWhereUsed.getAtSn())).toList();
                 for (DmWhereUsed dmWhereUsed: removedDmAttachList) {
@@ -4062,25 +4046,17 @@ public class DMDocumentService {
 
             for (AttachmentResponseDTO att: currentDmAttachList) {
                 List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
-                        moduleType, businessUnit, session);
+                        dto.getModuleType(), dto.getBusinessUnit(), session);
                 DmWhereUsed dmWhereUsed = new DmWhereUsed();
                 if (!isNull(dmWhereUsedList) && !dmWhereUsedList.isEmpty()) {
                     dmWhereUsed = dmWhereUsedList.get(0);
                 }
                 PropertyHelper.copyProperties(dto, dmWhereUsed, new String[]{"dmWhereUsedPk"});
                 PropertyHelper.copyProperties(att, dmWhereUsed);
-                dmWhereUsed.setModuleType(moduleType);
                 dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
                 dmWhereUsed.setRevisedBy(userInfo.getLoginId());
                 dmWhereUsed.setLinked(att.getStoreDoc());
-                dmWhereUsed.setParamTypeCode(dto.getParamTypeCode());
-                dmWhereUsed.setAttachBarName(dto.getAttachBarName());
-                dmWhereUsed.setCritTaskSerial(dto.getCritTaskSerial());
-                dmWhereUsed.setPartAssetNum(dto.getPartAssetNum());
-                dmWhereUsed.setSeqSuppNum(dto.getSeqSuppNum());
-                if(dmWhereUsed.getBusinessUnit().equals("???")) {
-                    dmWhereUsed.setBusinessUnit(businessUnit);
-                }
+                dmWhereUsed.setOriginatingBusinessUnit(att.getDmsnBusinessUnit());
                 attachmentsDAO.saveOrUpdate(session, dmWhereUsed);
             }
         }

@@ -15,7 +15,7 @@ import { mdManufacturingPlanSpecificInstructionListState } from "./mdMfgSpecific
       ]
     }),
   ],
-  entryComponents: []
+  
 })
 class MdManufacturingPlanSpecificInstructionListModule { }
 

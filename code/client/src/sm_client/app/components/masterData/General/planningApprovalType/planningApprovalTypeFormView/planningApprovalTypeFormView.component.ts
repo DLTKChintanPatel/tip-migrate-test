@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Inject, Component } from '@angular/core';
-import angular from 'angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormView.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -24,6 +23,8 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 interface DisabledState {
 	dateModified: boolean; approvalType: boolean; approvalDesc: boolean; businessUnit: boolean; revisedBy: boolean; dateRevised: boolean; 
@@ -53,9 +54,17 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	openFindFormIndex: any;
 	gridConfig: TipGridConfig<GPlanApprTypeApprGrp>;
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
+	templateFindFormDataField: string;
+	alreadySelectedTemplateDescription: string;
+	notificationTemplateType: string;
 
 	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 	originalGridData: GPlanApprTypeApprGrp[];
+
+	notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
+    @ViewChild(NotificationTemplateFindFormComponent) set causeCorrectiveFindFormInit(element: NotificationTemplateFindFormComponent) {
+        this.notificationTemplateFindForm.componentSetter(element);
+    }
 
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
 		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
@@ -110,7 +119,11 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"planningApprovalType": '',
 			"planningApprovalDesc": '',
 			"businessUnit": '',
-			"requireCompleteCm": "F"
+			"requireCompleteCm": "F",
+			"sendEmailAtStatusWaiting": "F",
+			"activateParallelEmail": "F",
+			"mfgPlanNotiTemplt": "Default Mfg. Plan Template",
+			"workOrderNotiTemplt": "Default Work Order Template"
 		};
 	}
 
@@ -155,7 +168,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			this.resetBtnState(false);
 			return;
 		}
-		this.record = angular.copy(this.domain.currentSelectedRecord);
+		this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
 		//Set enable/disable state
 		this.disabledState.approvalType = true;
 		this.disabledState.approvalDesc = this.readOnly
@@ -193,7 +206,11 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"planningApprovalDesc": '',
 			"requireCompleteCm": "F",
 			"rStatus": 'A',
-			"businessUnit": this.userData.businessUnit
+			"businessUnit": this.userData.businessUnit,
+			"sendEmailAtStatusWaiting": "F",
+			"activateParallelEmail": "F",
+			"mfgPlanNotiTemplt": "Default Mfg. Plan Template",
+			"workOrderNotiTemplt": "Default Work Order Template"
 		};
 
 		//Disable/Clear the grid.
@@ -292,6 +309,9 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			e.cancel = this.saveApprovalRecord(e.data)
 				.then(() => {
 					this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
+					return Promise.resolve(false);
+				}). catch(err => {
+					return Promise.resolve(true);
 				});
 		};
 
@@ -361,7 +381,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 				if (gridDoubleClick(e)) {
 					this.customEditField.approvalGroup = e.data.approvalGroup;
-					this.oldDataForCancel = angular.copy(e.data);
+					this.oldDataForCancel = lodash.cloneDeep(e.data);
 					e.component.editRow(e.rowIndex);
 				}
 			}
@@ -379,7 +399,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			this.visibleItems = visibleItems;
 			let lastSelectedRow = this.currentSelectedRecord;
 			let keys = grid.getSelectedRowKeys();
-			if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}) && this.gridData && this.gridData.length > 0)) {
+			if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}) && this.gridData && this.gridData.length > 0)) {
 				e.component.selectRowsByIndexes([0]);
 				this.selectRow(this.gridData[0]);
 			} else if (lastSelectedRow) {
@@ -727,13 +747,35 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	setOriginalApprovalGroupRelRecord() {
 		if (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT && this.currentSelectedRecord) {
-			this.oldDataForCancel = angular.copy(this.currentSelectedRecord);
+			this.oldDataForCancel = lodash.cloneDeep(this.currentSelectedRecord);
 		}
 	}
 
 	isValidForEditingApprovalGroup(index, isNewlyInsertedRow) {
 		return !this.readOnly && ((this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && isNewlyInsertedRow == 0)
 			|| (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE || this.currentRecordIndex == index)));
+	}
+
+	openNotificationTemplateFindForm(dataField?: string, templateType?: string): void {
+        this.templateFindFormDataField = dataField;
+		this.notificationTemplateType = templateType;
+		this.alreadySelectedTemplateDescription = this.record[this.templateFindFormDataField];
+		setTimeout(() => {
+			this.notificationTemplateFindForm.loadComponent().then(element => {
+				element.showFindForm();
+			})
+		}, 0);
+    }
+
+	notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
+        if (template) {
+            this.record[this.templateFindFormDataField] = template.description;
+            this.valueChanged();
+        }
+    }
+
+	isDisable(): boolean {
+		return this.readOnly || !this.record || this.record.rStatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
 	}
 
 	cleanup(eventType, event) {

@@ -27,7 +27,8 @@
             <div class="col-md-2 col-sm-2">
                 <div class="equal-margin">
                     <label class="wrap-lablel" attr.title="{{vari[0].DISPLAY_ORDER}}">{{vari[0].DISPLAY_ORDER}}</label>
-                    <input id='specificInstructionDetails4' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" [disabled]="screenIsViewOnly || specificInstructionRecord.businessUnit != userData.businessUnit"
+                    <input id='specificInstructionDetails4' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" 
+                    [disabled]="domain.screenIsViewOnly || specificInstructionRecord.businessUnit != userData.businessUnit"
                     (ngModelChange)="domain.dataModified()" [(ngModel)]="specificInstructionRecord.specInstOrder" class="form-control" name="specInstOrder"
                     (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:3')" >
                 </div>
@@ -85,21 +86,10 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button id='specificInstructionDetailsButton2' class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <!-- <summernote class="form-control input-md summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction" name="specificInstruction"></summernote>  -->
-            <div #ngxSummerNote id="summernote"
-                [ngxSummernote]="summernoteOptions"
-                [ngxSummernoteDisabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit"
-                [ngxSummernoteView]="specificInstructionRecord.specificInstruction"
-                [(summernoteModel)]="specificInstructionRecord.specificInstruction"
-            ></div>
-            <!-- [(summernoteModel)]="specificInstructionRecord.specificInstruction" -->
-            <!-- <div id="summernote" #summernoteElementRef 
-                    [innerHTML] = "htmlElementTemp"
-                    [(ngModel)]="specificInstructionRecord.specificInstruction"
-                    [ngxSummernote]="summerNoteConfig"
-                    [ngxSummernoteDisabled]="summernoteDisabled"
-            >
-            </div> -->
+            <editor #tinyMceEditor 
+            [init]="tinyMceConfig"
+            [(ngModel)]="specificInstructionRecord.specificInstruction"
+            />
             <tip-attachment-bar #specificInstructionAttachment
                     [vari]="vari"
                     [(settings)]="specificInstructionAttachmentSettings"
@@ -107,9 +97,6 @@
                     >
             </tip-attachment-bar>
         </div>
-    <!-- <div class="row">
-        <div class="col-sm-12" style="height:24px;">
-            <attachmentbar class="dropdown" settings="specificInstructionAttachmentSettings" save-parent="saveSpecificInstructionVisibleAttachment(attachmentGrp)" ></attachmentbar> -->
     </div>
 </div>
 
@@ -175,7 +162,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='specificInstructionDetailsButton4' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='specificInstructionDetailsButton4' type="button" class="btn btn-primary" (click)="closeAuditModal()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -1,12 +1,10 @@
 // LINT_TAG 311A1B5D8DEF90D43098A420039B49903722368A9C1AEDF0469566211A2431A3
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import java.text.SimpleDateFormat;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.query.NativeQuery;
@@ -182,8 +180,11 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
                                       String viewName, Date lastRan, AgentInfoDTO agentInfo, String mainfestViewVersion) {
         Boolean isViewVersionMatched = true;
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT TIPQA_VIEW_VERSION FROM ");
+        sql.append("SELECT");
+        sql.append(isInterfaceDbTypeMSSQL(agentInfo) ? " TOP 1" : "");
+        sql.append(" TIPQA_VIEW_VERSION FROM ");
         sql.append(viewName);
+        sql.append(isInterfaceDbTypeMSSQL(agentInfo) ? "" : " WHERE ROWNUM = 1");
         Session session = null;
         List<String> hostRecords;
         try {

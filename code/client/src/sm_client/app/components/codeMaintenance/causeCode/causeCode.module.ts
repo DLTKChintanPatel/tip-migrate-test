@@ -20,7 +20,7 @@ import { causeCodeState } from './causeCode.state';
     CauseCodeFormViewModule
   ],
   declarations: [ CauseCode ],
-  entryComponents: []
+  
 })
 class CauseCodeModule { }
 

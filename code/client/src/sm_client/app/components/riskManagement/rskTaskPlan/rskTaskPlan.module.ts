@@ -10,6 +10,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipLinkedCaCreationPromptModule } from "../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { RskTaskPlanComponent } from "./rskTaskPlan.component";
 import { rskTaskPlanState } from "./rskTaskPlan.state";
+import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import { rskTaskPlanState } from "./rskTaskPlan.state";
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         TipLinkedCaCreationPromptModule,
+        TipTaskPlanCommonModule,
         UIRouterModule.forChild({
           states: [ rskTaskPlanState ]
         }),

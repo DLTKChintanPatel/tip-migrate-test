@@ -232,6 +232,7 @@ public class AcItemMasterUiConfig extends DomainBase {
     private String validateSoftwareType;
     private String validateDurationOnlyLabel;
     private String validateTraceByLabel;
+    private String lockPartType;
 
     public AcItemMasterUiConfig() {
         super();
@@ -2027,5 +2028,13 @@ public class AcItemMasterUiConfig extends DomainBase {
 
     public void setValidateTraceByLabel(String validateTraceByLabel) {
         this.validateTraceByLabel = validateTraceByLabel;
+    }
+
+    public String getLockPartType() {
+        return lockPartType;
+    }
+
+    public void setLockPartType(String lockPartType) {
+        this.lockPartType = lockPartType;
     }
 }

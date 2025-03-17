@@ -12,7 +12,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, STATUS_CODE_TYPE } from '../../common/enums-angular';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { SelectionConfig, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { GVendorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model';
@@ -28,6 +28,12 @@ import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srVal
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
 import { PartStatusSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveResponseDTO.model';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
+import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
+import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
+import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
+import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
 
 @Component({
     selector: 'sm-part-status',
@@ -53,6 +59,11 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     multipleSelection: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>;
+    dmDocumentGridData: DmDocumentResultDTO[];
+    isPartStatusDeleting: boolean;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -61,6 +72,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         this.partNumberFindForm.componentSetter(element);
     }
     @ViewChild('smPartStatusGrid') smPartStatusGrid: GridComponent;
+    @ViewChild('dmDocumentGrid') dmDocumentGrid: GridComponent;
 
     constructor(public smPartStatusService: SmPartStatusService, domain: SupplierMasterDomainNew,
         tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
@@ -72,6 +84,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.smPartStatusGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_STATUS_GRID_CONTAINER;
         this.smPartStatusGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_STATUS_GENERIC_NAME;
+        this.dmDocumentGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_STATUS_DM_DOCUMENT_MODAL_GRID_CONTAINER;
+        this.dmDocumentGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_PART_STATUS_DM_DOCUMENT_MODAL_GENERIC_NAME;
         this.srSetup = {};
         if (!this.domain.accessMap.tsPartStatus7) {
             // should never get here as this tab should have been hidden
@@ -128,7 +142,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE', () => {
-            this.saveData();
+            this.prepareDataThenValidateThenSave();
         });
 
         this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL', () => {
@@ -144,6 +158,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         this.smPartStatusGridHelper = new GridHelper(this.angularDataService, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.smPartStatusGrid.getGridInstance());
         this.loadData().then(() => {
             this.smPartStatusGridConfig = this.getListGridConfig();
+            this.dmDocumentGridConfig = this.getDmDocumentModalListGridConfig();
         });
     }
 
@@ -281,7 +296,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
         gridConfig.onCellClick = (e: CellClickEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
             $log.info('onCellClick', e);
-            if (e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo") {
+            if (e.column && (e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo")) {
                 e.component.selectRows([e.key], false);
             }
         };
@@ -373,7 +388,14 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         }
     }
 
-    saveData(): void {
+    prepareDataThenValidateThenSave() {
+        this.prepareDataBeforeSave();
+        if(!isNullOrUndefined(this.massUpdateRecords) && this.massUpdateRecords.length > 0) {
+            this.saveData();
+        }
+    }
+
+    prepareDataBeforeSave() {
         this.smPartStatusGrid.getGridInstance().saveEditData();
         this.massUpdateRecords = [];
         for (let row of this.smPartStatusGridData) {
@@ -402,26 +424,33 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 this.massUpdateRecords.push(massUpdateRecord);
             }
         }
+    }
 
-        if (this.massUpdateRecords.length > 0) {
-            let params: PartStatusMassUpdateRequestDTO = {
-                "partStatusRecords":         this.massUpdateRecords,
-                "businessUnit":              this.userData.businessUnit,
-                "masterBusinessUnit":        this.userData.masterBusinessUnit,
-                "activateOutboundPoRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
-                "loginId":                   this.userData.loginId
-            };
-            this.smPartStatusService.processPartStatusMassUpdate(params).subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.warningMessage = this.buildFailureMsg(data.partStatusSaveResponseDTOList);
-                    this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.dataEdited = false;
-                }
-                this.loadSMPartStatusGrid();
-            });
-        }
+    saveData(): void {
+        let params: PartStatusMassUpdateRequestDTO = {
+            "partStatusRecords":         this.massUpdateRecords,
+            "businessUnit":              this.userData.businessUnit,
+            "masterBusinessUnit":        this.userData.masterBusinessUnit,
+            "activateOutboundPoRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
+            "loginId":                   this.userData.loginId
+        };
+        this.smPartStatusService.processPartStatusMassUpdate(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = this.buildFailureMsg(data.partStatusSaveResponseDTOList);
+                this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.dataEdited = false;
+            }
+            this.loadSMPartStatusGrid();
+                this.isPartStatusDeleting = false;
+                this.validateRelationWithDmAndSmUsingPn(this.massUpdateRecords).then(() => {
+                    //* problems found. show modal.
+                    this.dmDocumentGridConfig.selection = this.getDmGridSelectionForUpdate();
+                    showModal('#dmDocumentModal');
+                }).catch(()=>{
+                    //* no problems found. continue.
+                });
+        });
     }
 
     validateRequiredFields(smRecord: PartStatusResponseDTO): boolean {
@@ -443,9 +472,11 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     buildFailureMsg(list: PartStatusSaveResponseDTO[]): string {
         let textList: string = "";
-        for (let item of list) {
-            if (!item.isSuccess) {
-                textList = textList ? textList + ', ' + item.smRecord.partNumber : item.smRecord.partNumber;
+        if (!lodash.isEmpty(list)) {
+            for (let item of list) {
+                if (!item.isSuccess) {
+                    textList = textList ? textList + ', ' + item.smRecord.partNumber : item.smRecord.partNumber;
+                }
             }
         }
         let message: string = this.getVariMessage('SAVE_FAILED_FOR').replace("%1%", textList);
@@ -453,19 +484,55 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     clickDelete(): void {
-        let rowKeys: PartStatusResponseDTO[] = this.smPartStatusGrid.getGridInstance().getSelectedRowKeys();
+        let rowKeys: PartStatusResponseDTO[] = this.getSmPartStatusGridSelectedRowKeys();
         if (rowKeys.length > 0) {
-            this.showMessageBox('DELETE_RECORD_CONFIRM', MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    rowKeys.forEach(row => {
-                        $log.info('clickDelete row', row);
-                        let index: number = this.smPartStatusGridData.indexOf(row);
-                        this.smPartStatusGridData.splice(index, 1);
-                        this.deleteRow(row);
-                    });
-                }
-            });
+            if(!this.isAdditionalPartStatusExist(rowKeys[0])) {
+                this.showDmModalAndDelete(rowKeys)
+            } else {
+                this.showWarningAndDelete(rowKeys);
+            }
         }
+    }
+
+    isAdditionalPartStatusExist(selectedPartStatus: PartStatusResponseDTO): boolean {
+        let isExist: boolean = this.smPartStatusGridData.some( (row: PartStatusResponseDTO) => 
+            row.partNumber === selectedPartStatus.partNumber &&
+            row.supplierNumber === selectedPartStatus.supplierNumber &&
+            row.siteCode === selectedPartStatus.siteCode &&
+            row.businessUnit === selectedPartStatus.businessUnit &&
+            row.hostOrganization !== selectedPartStatus.hostOrganization
+        );
+        return isExist;
+    }
+
+    private showDmModalAndDelete(rowKeys: PartStatusResponseDTO[]): void {
+        let partStatusRecords: PartStatusSaveRequestDTO [] = rowKeys.map(item => ({...item}));
+        this.isPartStatusDeleting = true;
+        this.validateRelationWithDmAndSmUsingPn(partStatusRecords)
+            .then(() => {
+                this.dmDocumentGridConfig.selection = this.getDmGridSelectionForDelete();
+                showModal('#dmDocumentModal');
+            })
+            .catch(() => {
+                this.showWarningAndDelete(rowKeys);
+            });
+    }
+
+    showWarningAndDelete(rowKeys: PartStatusResponseDTO[]): void {
+        this.showMessageBox('DELETE_RECORD_CONFIRM', MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
+                this.deleteRows(rowKeys);
+            }
+        });
+    }
+
+    deleteRows(rowKeys: PartStatusResponseDTO[]): void {
+        rowKeys.forEach(row => {
+            $log.info('clickDelete row', row);
+            let index: number = this.smPartStatusGridData.indexOf(row);
+            this.smPartStatusGridData.splice(index, 1);
+            this.deleteRow(row);
+        });
     }
 
     deleteRow(row: PartStatusResponseDTO): void {
@@ -491,7 +558,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     insertRow(): void {
         if (this.userData?.consolidatedSecurityGroup?.itarAllowFindPartForm == 'T') {
             this.partNumberFindForm.loadComponent().then(element => {
-                element.showFindForm();
+                element.showFindForm(this.multipleSelection ? true : false);
             });
         } else {
             this.clickAdd();
@@ -556,27 +623,18 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     massUpdate(): void {
-        this.massUpdateRecords = [];
-        if (this.multiStatus) {
-            let dataGrid: dxDataGrid = this.smPartStatusGrid.getGridInstance();
-            let keys: PartStatusResponseDTO[]= dataGrid.getSelectedRowKeys();
-            if (keys.length > 0) {
-                for (let key of keys) {
-                    $log.info("supplierStatus: " + key.supplierStatus);
-                    key.supplierStatus = this.multiStatus;
-                }
-            }
-            this.processMassUpdate();
-            this.multipleSelection = false;
-            this.toggleSelection();
+        this.processMassUpdate();
+        if (!isNullOrUndefined(this.massUpdateRecords) && this.massUpdateRecords.length > 0) {
+            this.saveDataAfterMassUpdate();
         }
     }
 
     processMassUpdate(): void {
         this.massUpdateRecords = [];
-        let keys: PartStatusResponseDTO[]= this.smPartStatusGrid.getGridInstance().getSelectedRowKeys();
-        if (keys.length > 0) {
+        let keys: PartStatusResponseDTO[] = this.getSmPartStatusGridSelectedRowKeys();
+        if (!isNullOrUndefined(this.multiStatus) && keys.length > 0) {
             for (let key of keys) {
+                key.supplierStatus = this.multiStatus;
                 let massUpdateRecord: PartStatusSaveRequestDTO = {
                     "supplierNumber":       key.supplierNumber,
                     "siteCode":             key.siteCode,
@@ -594,29 +652,120 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 };
                 this.massUpdateRecords.push(massUpdateRecord);
             }
-
-            let params: PartStatusMassUpdateRequestDTO = {
-                "partStatusRecords":         this.massUpdateRecords,
-                "businessUnit":              this.userData.businessUnit,
-                "masterBusinessUnit":        this.userData.masterBusinessUnit,
-                "activateOutboundPoRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
-                "loginId":                   this.userData.loginId
-            };
-            this.smPartStatusService.processPartStatusMassUpdate(params).subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.warningMessage = this.buildFailureMsg(data.partStatusSaveResponseDTOList);
-                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-                }
-                this.loadSMPartStatusGrid();
-            });
         }
-        hideModal('#massUpdate');
+    }
+
+    saveDataAfterMassUpdate() {
+        this.saveData();
+        this.multipleSelection = false;
+        this.toggleSelection();
     }
 
     drilldownRevisedBy(drilldownValue: string): void {
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
         });
+    }
+
+    getDmDocumentModalListGridConfig(): TipGridConfig<DmDocumentResultDTO> {
+        let gridConfig: TipGridConfig<DmDocumentResultDTO> = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = this.smPartStatusService.getDmDocumentModalListGridColumns(this.vari[0]);
+        return gridConfig;
+    }
+
+    getDmGridSelectionForUpdate(): SelectionConfig {
+        return {
+            "mode"                  : 'multiple',
+            "allowSelectAll"        : true,
+            "showCheckBoxesMode"    : 'always'
+        };
+    }
+
+    getDmGridSelectionForDelete(): SelectionConfig {
+        return {
+            "mode"                  : 'none',
+            "allowSelectAll"        : false,
+            "showCheckBoxesMode"    : 'none'
+        };
+    }
+
+    validateRelationWithDmAndSmUsingPn(partStatusRecords: PartStatusSaveRequestDTO[]): Promise<void> {
+        return new Promise<void>((resolve, reject) => {
+            if(this.domain.srSetup.integrateSmPartStatusDm == 'T' && !isNullOrUndefined(partStatusRecords) && partStatusRecords.length > 0) {
+                let params: DmVendorRelValidationRequestDTO = {
+                    "partStatusRecords": partStatusRecords,
+                    "isPartStatusDeleting": this.isPartStatusDeleting
+                }
+                this.smPartStatusService.validateRelationWithDmAndSmUsingPn(params).subscribe(data => {
+                    if(!isNullOrUndefined(data.message)){
+                        this.showMessageBox(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else if(!isNullOrUndefined(data.resultList) && data.resultList.length > 0){
+                        this.dmDocumentGridData = data.resultList;
+                        resolve();
+                    } 
+                    reject();
+                });
+            } else {
+                reject();
+            }
+        });
+    }
+
+    dmDocumentModalOkClicked() {
+        let dmDocuments: DmDocumentResultDTO[] = this.isPartStatusDeleting 
+            ? this.dmDocumentGridData : this.dmDocumentGrid.getGridInstance().getSelectedRowsData();
+        if (dmDocuments.length > 0) {
+            let dataToSave: GDmVendorRel[] = [];
+            dmDocuments.forEach((dmDocument) => { 
+                let gDmVendorRel: GDmVendorRel = {
+                    "GDmVendorRelPk":   0,
+                    "dmsn":             dmDocument.dmsn,
+                    "supplier":         this.domain.currentSupplier.supplier,
+                    "siteCode":         this.domain.currentSiteCode,
+                    "businessUnit":     this.userData.businessUnit,
+                    "dmsnBusinessUnit": dmDocument.businessUnit,
+                    "notification":     'T'
+                };
+                dataToSave.push(gDmVendorRel);
+            });
+            if(this.isPartStatusDeleting) {
+                this.deleteAssociateSuplRecord(dataToSave);
+            } else {
+                this.saveSupplierDMRelRecord(dataToSave);
+            }
+        }
+    }
+
+    deleteAssociateSuplRecord(dataToSave: GDmVendorRel[]): void {
+        let params: GDmVendorRelRequestDTO = {
+            "dmVendorRelList":          dataToSave,
+            "businessUnit":             this.userData.businessUnit,
+        };
+        this.smPartStatusService.deleteAssociateSuplRecord(params).subscribe(data => {
+            if (!data.success) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let rowKeys: PartStatusResponseDTO[] = this.getSmPartStatusGridSelectedRowKeys();
+                this.deleteRows(rowKeys);
+            }
+        });
+    }
+    
+    saveSupplierDMRelRecord(dataToSave: GDmVendorRel[]): void {
+        let params: GDmVendorRelRequestFromSmDTO = {
+            "supplier": this.domain.currentSupplier.supplier,
+            "siteCode": this.domain.currentSiteCode,
+            "dmVendorRelList": dataToSave,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.smPartStatusService.saveSupplierDMRelRecord(params).subscribe(data => {
+            if (data.message != "RECORD_SAVE") {
+                this.showMessageBox(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    getSmPartStatusGridSelectedRowKeys(): PartStatusResponseDTO[] {
+        return this.smPartStatusGrid.getGridInstance().getSelectedRowKeys();
     }
 }

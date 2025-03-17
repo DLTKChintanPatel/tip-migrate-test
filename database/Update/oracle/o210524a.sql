@@ -11,13 +11,6 @@
 DECLARE 
   filename VARCHAR(10);
   res NUMBER;
-  snLowerPk NUMBER;
-  
-  CURSOR db_cursor IS 
-    SELECT SLL.SN_LOWER_LEVEL_PK FROM SN_LOWER_LEVEL SLL 
-	LEFT JOIN SN_LOWER_LEVEL_EXT SLLE 
-	ON SLL.SN_LOWER_LEVEL_PK = SLLE.SN_LOWER_LEVEL_PK 
-	WHERE SLLE.SN_LOWER_LEVEL_PK IS NULL;
   
 BEGIN
   filename := 'o210524a';
@@ -33,15 +26,15 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		OPEN db_cursor; 
-		LOOP 
-			FETCH db_cursor into snLowerPk; 
-				EXIT WHEN db_cursor%notfound;
-			BEGIN
-				INSERT INTO SN_LOWER_LEVEL_EXT (SN_LOWER_LEVEL_PK, TRACE_BY_INVENTORY_ITEM_NUMBER) VALUES (snLowerPk, 'F');
-			END;
-	    END LOOP; 
-	    CLOSE db_cursor; 
+		
+    BEGIN
+      INSERT INTO SN_LOWER_LEVEL_EXT (SN_LOWER_LEVEL_PK, TRACE_BY_INVENTORY_ITEM_NUMBER) 
+      SELECT SLL.SN_LOWER_LEVEL_PK, 'F'
+      FROM SN_LOWER_LEVEL SLL 
+      LEFT JOIN SN_LOWER_LEVEL_EXT SLLE 
+      ON SLL.SN_LOWER_LEVEL_PK = SLLE.SN_LOWER_LEVEL_PK 
+      WHERE SLLE.SN_LOWER_LEVEL_PK IS NULL;
+    END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

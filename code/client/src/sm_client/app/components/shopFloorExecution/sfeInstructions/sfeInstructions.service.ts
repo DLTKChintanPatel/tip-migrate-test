@@ -1,17 +1,14 @@
 import { Injectable } from "@angular/core";
-import $log from 'hlog';
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { CustomElementGetSaveDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { DataSegmentOverrideRequestDTO } from "src/sm_client/app/common/dataservice/dto/dataSegmentOverrideRequestDTO.model";
-import { GetSfeBatchRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfeBatchRecordsRequestDTO.model";
 import { MinStepSnRequestDTO } from "src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model";
 import { SFEInstructionDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model";
 import { SpcCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcCriteriaListRequestDTO.model";
 import { SpcSetupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model";
-import { TestInspectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model";
 import { TimeLapseOperationDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
 import { TimeLapseWarningDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseWarningDataRequestDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
@@ -27,14 +24,6 @@ export class SfeInstructionsService {
 
     getSFEInstructionData(request: SFEInstructionDataRequestDTO) {
         return this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body));
-    }
-
-    getSfeBatchRecords(params: GetSfeBatchRecordsRequestDTO) {
-        return this.angularDataService.getSfeBatchRecords(params).pipe(map(response => response.body));
-    }
-
-    validateUserSkillLevelForOperation(request: TestInspectListRequestDTO) {
-        return this.angularDataService.validateUserSkillLevelForOperation(request).pipe(map(response => response.body));
     }
 
     saveCustomElementDataForSn(request: CustomElementSaveRequestDto) {
@@ -58,7 +47,6 @@ export class SfeInstructionsService {
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-        $log.info("getAllCustomElements");
         return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
     }
 
@@ -123,8 +111,9 @@ export class SfeInstructionsService {
                 "visible":      true,
                 "caption":      lang["VARIABLE"],
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
-                    container[0].innerText = options.data.variable || "";
+                    let cellElement = $(container);
+                    cellElement.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
+                    cellElement[0].innerText = options.data.variable || "";
                 }
             },
             {
@@ -178,9 +167,10 @@ export class SfeInstructionsService {
                 "dataType":     'number',
                 "caption":      lang["DURATION_IN_MINUTES"],
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
+                    let cellElement = $(container);
+                    cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.duration || "";
+                    cellElement[0].innerText = options.data.duration || "";
                 }
             },
             {
@@ -274,9 +264,10 @@ export class SfeInstructionsService {
                 "dataType":     'number',
                 "caption":      lang["ELAPSED_TIME"],
                 "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
+                    let cellElement = $(container);
+                    cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
                         options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.elapsedTime || "";
+                    cellElement[0].innerText = options.data.elapsedTime || "";
                 }
             },
             {

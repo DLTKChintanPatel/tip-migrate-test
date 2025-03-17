@@ -25,6 +25,8 @@ import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipProcessC
 import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
 import { copyProperties, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'dm-associated-child-document',
@@ -61,8 +63,8 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain,
-        DmProcessService: DmProcessService, tipSharedService: TipSharedService) {
-        super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService);
+        DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService, notificationService);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
     }
@@ -196,16 +198,14 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
 
         gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
-            e.cancel = new Promise((resolve) => {
-                if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
-                    this.getDmDocument(e.newData.childDmsn).subscribe(docTitle => {
-                        e.key.childTitile = docTitle;
-                        resolve();
-                    });
-                } else {
-                    resolve();
-                }
-            });
+            if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
+                e.cancel = firstValueFrom(this.getDmDocument(e.newData.childDmsn)).then(docTitle => {
+                    e.key.childTitile = docTitle;
+                    return Promise.resolve(false);
+                }).catch(() => Promise.resolve(true));
+            } else {
+                e.cancel = Promise.resolve(false);
+            }
         };
 
         return gridConfig;

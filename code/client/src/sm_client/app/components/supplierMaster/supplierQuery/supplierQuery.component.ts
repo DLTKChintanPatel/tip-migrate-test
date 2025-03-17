@@ -23,6 +23,7 @@ import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 
 @Component({
@@ -37,7 +38,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     smListGridContainer: string;
     smListGenericName: string;
     caTypeListGridContainer: string;
-    vnumbers: string;
     pivotGridConfig: TipPivotGridConfig = {};
     smListGridConfig: any;
     loadPivotGrid: boolean;
@@ -71,7 +71,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
         }
         this.caTypeListGridContainer = 'caTypeListGridContainer';
-        this.vnumbers = this.userData.suppliers;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
         let self = this;
@@ -98,7 +97,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             "queryType":    'SM',
             "accessName":   'SRfrmSupplier3',
             "useDefault":   true,
-            "autoLoad":     true,
+            "autoLoad":     !listNullOrEmpty(this.domain.currentGridResults) ? false : true,
             "addCol":       this.addCol
         };
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
@@ -134,6 +133,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         });
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         setTimeout(() => {
+            this.updatePivotDataSource();
             this.setPivotGridConfig();
         }, 100);
     }
@@ -267,8 +267,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             $log.info("defaultSuppliers: " + data);
             if ( data ) {
                 $log.info("vnumbers: " + data.vnumbers.length);
-                this.angularDataService.getUser().getUserData().suppliers = new Set(data.vnumbers);
-                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
+                this.angularDataService.getUser().getUserData().suppliers = data.vnumbers;
+                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             }
         });
     }
@@ -308,8 +308,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     } else {
                         self.pivotGridConfig = {};
                         self.loadPivotGrid = false;
-                        this.updatePivotDataSource();
                         self.smListGridData = data.supplierListResponseDTO;
+                        this.updatePivotDataSource();
                         this.firstLoad = true;
                         self.mapSource = new DataSource({
                             "store":    this.smListGridData,
@@ -396,6 +396,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     this.smRecord.previousYearPOTotal = data.prevsYrPoTotalAmt;
                     this.smRecord.paymentYearToDate = data.pymntYrToDateAmt;
                     this.smRecord.supplierLimitedToToolManufacturing = data.toolMfgOnly;
+                    this.smRecord.calibrationSupplier = data.calibrationSupplier;
+                    this.smRecord.suppressEscalationEmail = data.suppressEscalationEmail;
                     this.smRecord.attachmentGrp = data.attachmentGrp;
                     this.smLineItem.vtype = data.vtype;
                     this.smRecord.supplierMtsn = data.supplierMtsn;
@@ -463,14 +465,13 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     buildAdditionalGridColumns(): any {
         let dataGrid = this.getGridInstance();
         let columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
-
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.currentGridResults, columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.smListGridData, columns, []);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
 
     updatePivotDataSource(): void {
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.currentGridResults,
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.smListGridData,
             this.buildAdditionalGridColumns());
     }
 

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { gageRRQueryState } from "./gageRRQuery.state";
@@ -15,8 +16,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 
 
 @NgModule({
-    imports: [
-        CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule,
         UIRouterModule.forChild({
             states: [
                 gageRRQueryState

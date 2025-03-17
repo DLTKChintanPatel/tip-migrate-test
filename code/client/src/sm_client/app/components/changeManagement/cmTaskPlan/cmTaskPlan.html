@@ -93,10 +93,6 @@
                     (click)="clickDelete()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='cmTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
-                    (click)="clickResequence()">{{vari[0].RESEQUENCE_PLAN}}</button>
-            </div>
-            <div class="div-display-inline">
                 <button id='cmTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
                    [disabled]="completeDisabled()">{{vari[0].COMPLETE_REOPEN}}</button>
             </div>
@@ -141,10 +137,10 @@
 
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
-        <i *ngIf="options.value" 
+        {{options.data.assignTo}}
+        <i *ngIf="options.data.assignTo" 
             class="glyphicon glyphicon-info-sign show-pointer" 
-            (click)="drillDownInfoForAssignTo(options.value)">
+            (click)="drillDownInfoForAssignTo(options.data.assignTo)">
         </i>
         <i *ngIf="!isScreenReadOnly()" 
             class="fa fa-ellipsis-v pull-right cell-findform" 
@@ -156,7 +152,7 @@
 <ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box 
-            [value]="options.value" 
+            [value]="options.data.assignTo" 
             [maxLength]="8" 
             (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
@@ -265,3 +261,4 @@
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
 <tip-dm-task-code-find-form [lang]="vari[0]" *ngIf="dmTaskCodeFindForm.componentLoaded" (onOkClicked)="dmTaskCodeFindFormGridClickOK($event)"></tip-dm-task-code-find-form>
+<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" (onReasonDateExtendedModalClosed)="updateDateExtendedReasonFunc($event)"></tip-task-plan-common>

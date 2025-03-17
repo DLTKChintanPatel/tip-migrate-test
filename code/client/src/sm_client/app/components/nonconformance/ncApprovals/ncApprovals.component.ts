@@ -12,7 +12,6 @@ import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { NcApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncApprovalsListRequestDTO.model";
-import $log from 'hlog';
 import { NcAppr } from "src/sm_client/app/common/dataservice/domain/ncAppr.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -127,6 +126,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		config({
 			forceIsoDateParsing: false,
 		})
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
 	}
 
 	ngOnDestroy(): void {
@@ -282,18 +285,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-        };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.selectedRowData = e.data;
             }
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (e.component) {
                 var keys = e.component.getSelectedRowKeys();
@@ -314,7 +312,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
         };
         gridConfig.onRowPrepared = (e) => {
-            $log.info('rowPrepared', e);
             if (e.rowType != 'data') {
                 return;
             }
@@ -363,7 +360,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         };
         this.ncApprovalsService.getNCApprovalsData(param)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -574,7 +570,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (e.component) {
                 let keys = e.component.getSelectedRowKeys();
@@ -590,13 +585,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "pageSize": 10
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick getLoginIdGridConfig', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
             "enabled": false
@@ -788,7 +779,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             };
             this.ncApprovalsService.createOrUpdateNcApproval(params)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(data.ncRecord.ncWhoResp, "N/A");
@@ -824,7 +814,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 };
                 this.ncApprovalsService.validateApprovedGrp(params)
                     .subscribe(data => {
-                        $log.info('Received: ', data);
                         if (data.message) {
                             this.warningMessage = data.message;
                             this.showNcApprovalsWarning();
@@ -878,7 +867,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             };
             this.ncApprovalsService.createOrUpdateNcApproval(params)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
@@ -925,7 +913,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             };
             this.ncApprovalsService.validateApprovedGrp(params)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
                         hideModal('#changeLoginModel');
                         this.warningMessage = data.message;
@@ -1022,7 +1009,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 };
                 this.ncApprovalsService.validateApprovedGrp(params)
                     .subscribe(data => {
-                        $log.info('Received: ', data);
                         if (data.message) {
                             this.warningMessage = data.message;
                             this.showNcApprovalsWarning();
@@ -1075,7 +1061,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             };
             this.ncApprovalsService.createOrUpdateNcApproval(params)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(this.selectedRowData.presp, "REJ");
@@ -1121,7 +1106,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             };
             this.ncApprovalsService.validateApprovedGrp(params)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
                         hideModal('#changeApprovalModel');
                         this.warningMessage = data.message;
@@ -1157,7 +1141,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             };
             this.ncApprovalsService.validateApprovedGrp(params)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
 						hideModal('#changeRejectModel');
                         this.warningMessage = data.message;
@@ -1183,7 +1166,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -1193,7 +1175,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         return false;
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
                             || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
@@ -1202,7 +1183,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
@@ -1219,7 +1200,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
@@ -1245,10 +1225,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.showNcApprovalsWarning();
                 } else {
+                    this.domain.defaultContacts = [];
                     if (data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.contactList[0];
+                        this.domain.defaultContacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.defaultContacts[1] = data.contactList[1];
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }

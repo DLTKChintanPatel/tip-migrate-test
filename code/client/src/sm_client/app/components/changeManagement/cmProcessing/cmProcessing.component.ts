@@ -1497,13 +1497,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         
         gridConfig.onCellPrepared = (e: CellPreparedEvent) =>{
             if (e.rowType == "data") {
-                if (e.column.dataField === 'dmNum') {
-                    if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().reqDmNumber == 'T') {
-                        $(e.cellElement).addClass('tip-red-background');
-                    } else {
-                        $(e.cellElement).removeClass('tip-red-background');
-                    }
-                } else if (e.column.dataField === 'changeClassification') {
+                if (e.column.dataField === 'changeClassification') {
                     if (isNullOrEmpty(e.value) && this.domain.getCmType() && this.domain.getCmType().reqChangeClassification == 'T') {
                         $(e.cellElement).addClass('tip-red-background');
                     } else {
@@ -1584,25 +1578,23 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     saveCmProcessingRelationChanges(): void {
         let record: CmEngChngReqRelDTO = lodash.cloneDeep(this.currentProcessingGridRecord);
-        if (this.validateGridRecordBeforeSave(record)) {
-            let params: CmEngChngReqRelSaveDeleteRequestDTO = {
-                "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
-                "businessUnit":    this.userData.businessUnit
-            };
+        let params: CmEngChngReqRelSaveDeleteRequestDTO = {
+            "cmEngChngReqRel": this.prepareProcessingRecordCustomElementDataBeforeSave(record),
+            "businessUnit":    this.userData.businessUnit
+        };
 
-            this.cmProcessingService.saveDeleteCmEngChngReqRel(params).subscribe(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else if (data.cmEngChngReqRel) {
-                    let index: number = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
-                    if (index != -1) {
-                        this.cmProcessingGridData[index] = data.cmEngChngReqRel;
-                    }
-                    this.clearFlags();
-                    this.addCustomElementDataToCmProcessingGridRecords();
+        this.cmProcessingService.saveDeleteCmEngChngReqRel(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else if (data.cmEngChngReqRel) {
+                let index: number = this.cmProcessingGridData.indexOf(this.currentProcessingGridRecord);
+                if (index != -1) {
+                    this.cmProcessingGridData[index] = data.cmEngChngReqRel;
                 }
-            });
-        }
+                this.clearFlags();
+                this.addCustomElementDataToCmProcessingGridRecords();
+            }
+        });
     }
 
     openDeleteRelationConfirmation(): void {
@@ -1890,7 +1882,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     validateGridRequiredNonCustomFields(record: CmEngChngReqRelDTO): void {
         let fieldsToValidate = [
-            { 'field': 'dmNum', 'typeParam': 'reqDmNumber', 'lang': 'DM_NUMBER' },
             { 'field': 'changeClassification', 'typeParam': 'reqChangeClassification', 'lang': 'CHANGE_CLASSIFICATION' },
             { 'field': 'category', 'typeParam': 'reqCategoryCode', 'lang': 'CATEGORY_CODE' },
             { 'field': 'changeDisposition', 'typeParam': 'forceChangeDisposition', 'lang': 'CHANGE_DISPOSITION' },
@@ -1905,20 +1896,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 this.validationWarningMessage += message + '\n';
             }
         });
-    }
-
-    validateGridRecordBeforeSave(record: CmEngChngReqRelDTO): boolean {
-        this.validationWarningMessage = "";
-
-        this.validateGridRequiredCustomFields(record);
-        this.validateGridRequiredNonCustomFields(record);
-
-        if (!isNullOrEmptyString(this.validationWarningMessage)) {
-            this.showWarningMessage(this.validationWarningMessage);
-            return false;
-        }
-
-        return true;
     }
 
     clearProcessingGridFieldsValues(processingGridRowIndex: number, columnFieldName: string): void {

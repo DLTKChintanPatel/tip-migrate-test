@@ -1,5 +1,4 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
@@ -152,16 +151,16 @@ export class FmeEscalationFormView extends BaseComponentController implements On
 
     validateNextEscDate () {
         return new Promise((resolve, reject) => {
-            if (this.record.nextEscDate) {
-                resolve(true);
-            } else {
+            if (!this.record.nextEscDate) {
                 this.messageDialogBoxService.show(this.getVariMessage('INVALID_DATE_ENTERED'), MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
                         $('#nextEscDate').focus();
                         resolve(false);
                     }, 100);
                 });
+                return;
             }
+            resolve(true);
         });
     }
 

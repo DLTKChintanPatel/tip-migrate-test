@@ -59,6 +59,7 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/fin
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 
 
 @Component({
@@ -621,7 +622,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getSetup(isNewSavedQuery? :boolean): void {
-        $log.info("getSetup: " + this.queryBuilderConfig.queryType);
 
         let params: QuerySetupRequestDTO = { "queryType": this.queryBuilderConfig.queryType };
         this.updateShowActive();
@@ -671,7 +671,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                     resolve(data);
                 });
             } else {
-                if (this.userData.restrictSupplier && this.userData.restrictAccessToCustomer == null) {
+                if (this.userData.restrictSupplier && this.userData.restrictCustomer == null) {
                     this.getSupplierQuery();
                 } else if (this.userData.restrictSupplier == null && this.userData.restrictCustomer) {
                     this.getCustomerQuery();
@@ -843,7 +843,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         return new Promise<boolean>((resolve) => {
             this.angularDataService.getUserSavedQueries(params).subscribe(data => {
-                $log.info('getUserSavedQueries Received: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
                     resolve(false);
@@ -877,8 +876,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let params: QueryBuilderQueryType = { "queryType": this.queryBuilderConfig.queryType };
         let crit: QueryDetailsType = this.captureConditions();
         crit.conditions = this.checkForSupplierNameColumnIds(crit.conditions);
-        if ( this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
-            params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
+        if (this.queryBuilderConfig.addCol) {
+            if ( params.queryType == "MANUFAC_PLAN" && this.queryBuilderConfig.addCol["radio"] && this.queryBuilderConfig.addCol["radio"].model ) {
+                params.radioChoice = this.queryBuilderConfig.addCol["radio"].model;
+            }
+            if ( this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
+                params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
+            }
         }
         params.previewQuery = true;
         params.conditions = JSON.stringify(crit);
@@ -1221,6 +1225,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let field: QueryFieldType = id >= 0 ? this.getColumnById(opId) : this.getQuickColumnById(opId);
         let ogName: string = field.qOpGroupName;
         $log.info("ogName: " + ogName);
+
+        if (isTraceableElement(field.name)) {
+            lodash.set(this, "queryBuilderConfig.addCol.showTraceQueryTab.val", true);
+        }
         
         let opElement: TipQaUiElement = this.lookUpUIElementById.get(id + 1);
         opElement.dropdownselection = "op" + ogName;
@@ -1278,7 +1286,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
-                element.dataSource[element.bindValue] = "";
+                if (["date", "doubledate"].includes(op.valueType)) {
+                    element.dataSource[element.bindValue] = null;
+                } else {
+                    element.dataSource[element.bindValue] = "";
+                }
                 this.setCriteriaElementType(element, op);
                 if (!["date", "number", "doubledate", "doublenumber"].includes(op.valueType)) {
                     switch (op.valueType) {
@@ -1610,8 +1622,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             $log.info("defaultSuppliers: " + data);
             if (data) {
                 $log.info("vnumbers: " + data.vnumbers.length);
-                this.angularDataService.getUser().getUserData().suppliers = new Set(data.vnumbers);
-                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
+                this.angularDataService.getUser().getUserData().suppliers = data.vnumbers;
+                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             }
         });
     }
@@ -2095,8 +2107,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findFormLoad["supplier"] = true;
         this.findFormLoad["siteCode"] = false;
         this.findFormLoad["supplierName"] = false;
+        let params: any = {
+            'mfgOnly':          true,
+            'isMfgReadOnly':    false
+        }
         setTimeout( () => {
-            this.supplierFindFormComponent.showFindForm(this, null, false, this.findElementMulti);
+            this.supplierFindFormComponent.showFindForm(this, this.queryBuilderConfig.queryType == 'GT_PR' ? params : null, false, this.findElementMulti);
         });
     }
 

@@ -121,18 +121,21 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.DmNotificationsListDTO;
 import com.tiptech.tipqaservices.service.DmNotificationListRequestDTO;
+
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Anand
@@ -220,7 +223,7 @@ public class DMDocumentController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"ACfrmGMotd326", "DMfrmDmProcess646", "SRfrmSupplier3"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if( (!isNull(request.getForDmViewerQuery()) && request.getForDmViewerQuery() == Boolean.TRUE) || StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request.validate()) {
                     response = dmDocumentService.getPwadmin(request);
                 }
@@ -1158,7 +1161,7 @@ public class DMDocumentController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new DmDocumentListResultDTO();
-            String message = org.apache.commons.lang.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            String message = org.apache.commons.lang3.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1488,7 +1491,7 @@ public class DMDocumentController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"DMfrmDmProcess646","DMtsEvaluation659"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(request.isUnAuthorizedDmViewer() || StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     ReportResponseDTO attachment = dmDocumentService.generateDmHeaderReport(request);
                     byte[] contents = attachment.getAttachment();

@@ -15,7 +15,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { frmtDateToDate } from '../../../utils/dateUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { DocumentFamilyTreeView } from "src/sm_client/app/common/dataservice/dto/documentFamilyTreeView.model";
@@ -54,6 +54,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
     dmNodeView: DocumentFamilyNodeView;
     treeViewListGridContainer: string = "treeViewListGridContainer";
+    isUnauthorizedDmViewer: boolean = false;
+    dmViewerGridConfigString: string;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -74,6 +76,9 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         this.angularDataService = tipSharedService.angularDataService;
 
         this.vari = this.angularDataService.languageObject;
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('unauthorizeddocumentviewer')) {
+            this.isUnauthorizedDmViewer = true;
+        }
     }
     
     ngOnInit(): void {
@@ -88,6 +93,9 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 this.vari = this.angularDataService.returnLanguage();
                 this.initiateGrid();
             });
+        }
+        if (this.isUnauthorizedDmViewer) {
+            this.setGridConfigForUnauthorizedUser();
         }
     }
 
@@ -108,11 +116,36 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 }
             };
         
+        if (this.isUnauthorizedDmViewer) {
+            this.gridInfo.gridConfig.toolbar = null;
+            this.gridInfo.gridConfig.stateStoring = null;
+            this.gridInfo.gridConfig.export = {
+                "enabled": false
+            };
+        }
+        
         if (this.domain.originalGridData) {
             this.domain.currentSelectedRecord = this.domain.originalGridData[0];
             this.domain.currentRecordIndex = 0;
         }
 
+    }
+
+    setGridConfigForUnauthorizedUser() {
+        let params = {};
+        this.documentViewerListService.getDmViewerGridConfigFromGSetup(params).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.dmViewerGridConfigString = data.dmViewerGridConfigString;   
+                if (this.dmViewerGridConfigString) {
+                    let dataGrid = this.domain.getDataGrid().getGridInstance();
+                    dataGrid.state(JSON.parse(this.dmViewerGridConfigString));
+                    dataGrid.refresh();
+                }
+            }
+        });
+        
     }
 
     ngOnDestroy(): void {
@@ -123,7 +156,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         let params: DmTypeRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "dmType":       this.domain.currentSelectedRecord.dmTypeCode,
-            "unAuthorizedDmViewer": objectIsEmpty(this.userData)
+            "unAuthorizedDmViewer": true,
         };
         this.documentViewerListService.getDmType(params).subscribe(data => {
             if (data.message) {
@@ -150,10 +183,10 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                 } else if ((this.domain.currentSelectedRecord.dmStatus == "OBS") && (this.dmType.alwViewObsDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else if ((this.domain.currentSelectedRecord.docReviewDate < dateToFrmtDate(currDate)) && (this.dmType.alwViewExpReviewDateDoc == "M")) {
+                } else if (this.domain.currentSelectedRecord.docReviewDate && (frmtDateToDate(this.domain.currentSelectedRecord.docReviewDate).getTime() < currDate.getTime()) && (this.dmType.alwViewExpReviewDateDoc == "M")) {
                     this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
                     this.showDownloadWarning();
-                } else if ((this.domain.currentSelectedRecord.docReviewDate < dateToFrmtDate(currDate)) && (this.dmType.alwViewExpReviewDateDoc == "P")) {
+                } else if (this.domain.currentSelectedRecord.docReviewDate && (frmtDateToDate(this.domain.currentSelectedRecord.docReviewDate).getTime() < currDate.getTime()) && (this.dmType.alwViewExpReviewDateDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if ((this.domain.currentSelectedRecord.dmStatus == "REL")) {
@@ -182,7 +215,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             let params: any = {
                 "dmsn":         data.dmsn,
                 "pageHeader":   rptHeader,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "unAuthorizedDmViewer": this.isUnauthorizedDmViewer
             };
             this.tipDownloadFileComponent.downloadFileFromServer(
                 {method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(data));
@@ -222,6 +256,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                     this.dmTreeGridList = data.documentFamilyTreeView;
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
+                    this.showChartView = 'T';
                     showModal('#viewDocumentFamily');
                 }
             });

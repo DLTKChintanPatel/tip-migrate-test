@@ -26,6 +26,7 @@ import { FindFormCustomerResponseDTO } from 'src/sm_client/app/common/dataservic
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GDmCustomerRelRequestDTO } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRelRequestDTO.model';
 import { GDmCustomerRel } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRel.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'dm-associated-customers',
@@ -57,8 +58,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     }
 
     constructor(relationService: DmAssociatedCustomerService, DmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService) {
-        super("dmAssociatedCustomers", DmProcessDomain, tipSharedService, dmProcessService);
+        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("dmAssociatedCustomers", DmProcessDomain, tipSharedService, dmProcessService, notificationService);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
         this.todayDate = new Date();
@@ -200,7 +201,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 row.address4 = null;
             }
             row.dateModified = dateToFrmtDate(this.todayDate);
-            row.whoModified = this.userData.loginID;
+            row.whoModified = this.userData.loginId;
         } else {
             row.customerName = null;
             row.customerPk = null;
@@ -211,7 +212,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             row.address3 = null;
             row.address4 = null;
             row.dateModified = dateToFrmtDate(this.todayDate);
-            row.whoModified = this.userData.loginID;
+            row.whoModified = this.userData.loginId;
         }
     }
 
@@ -421,7 +422,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this.gridData[this.selectedRelationIndex].address3 = res[0].address3;
         this.gridData[this.selectedRelationIndex].address4 = res[0].address4;
         this.gridData[this.selectedRelationIndex].dateModified = dateToFrmtDate(this.todayDate);
-        this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginID;
+        this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginId;
         this.domain.relationDataEdited = true;
     }
 }

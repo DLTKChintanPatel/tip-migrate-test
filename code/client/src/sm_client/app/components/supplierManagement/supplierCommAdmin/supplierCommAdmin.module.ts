@@ -1,4 +1,5 @@
 import {CommonModule} from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {NgModule} from "@angular/core";
 import {UIRouterModule} from "@uirouter/angular";
 import {LetterListModule} from './letterList/letterList.module';
@@ -16,6 +17,7 @@ import {FormsModule} from "@angular/forms";
     imports: [
         CommonModule,
         FormsModule,
+		TipTrimSpaceModule,
         UIRouterModule.forChild({
             states: [
                 supplierCommAdminState
@@ -30,7 +32,7 @@ import {FormsModule} from "@angular/forms";
         GenericCodeMaintenanceTabsModule,
     ],
     declarations: [SupplierCommAdmin],
-    entryComponents: []
+    
 })
 class SupplierCommAdminModule {
 }

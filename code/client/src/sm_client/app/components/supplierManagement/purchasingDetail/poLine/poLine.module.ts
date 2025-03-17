@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { poLineState } from "./poLine.state";
@@ -10,12 +11,12 @@ import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/t
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { ClauseIdFindFormModule } from "../../../common/findFormAngular/clause/clauseCodeFindForm.module";
+import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 
 
 
 @NgModule({
-    imports: [
-        CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule,
         UIRouterModule.forChild({
             states: [
                 poLineState
@@ -27,7 +28,8 @@ import { ClauseIdFindFormModule } from "../../../common/findFormAngular/clause/c
         TipQaUiModule,
         TipZoomMemoFormModule,
         DxCheckBoxModule,
-        ClauseIdFindFormModule
+        ClauseIdFindFormModule,
+        RouteCodeFindFormModule
     ],
     declarations: [ PoLine ]
 })

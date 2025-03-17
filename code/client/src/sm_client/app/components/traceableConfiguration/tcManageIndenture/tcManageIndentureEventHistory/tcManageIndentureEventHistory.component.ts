@@ -1,10 +1,9 @@
 
 'use strict';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -19,6 +18,7 @@ import { LogEventsViewEventComponent } from '../../../logEvents/logEventsViewEve
 import { EventAuditAtRevisionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model';
 import { EventListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model';
 import { TraceableConfigurationDomain } from '../../traceableConfiguration.domain';
+import { LogEventsDomain } from '../../../logEvents/logEvents.domain';
 
 export type TcEventHistoryDTO = {
     partNumber?: string;
@@ -43,7 +43,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     @ViewChild(GridComponent) eventTypeListGrid: GridComponent;
     @ViewChild(LogEventsViewEventComponent) logEventsViewModal: LogEventsViewEventComponent;
 
-    constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
+    constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, public logEventsDomain : LogEventsDomain) {
         super('tcManageIndentureEventHistory', domain, tipSharedService);
     }
 
@@ -88,7 +88,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.selectedRow = this.convertRow(this.domain.manageIndenturedSelectedRow);
             this.showGrid = true;
             // may need to add Lazyloader for log-events-log-events
-            this.domain.dispatchEvent('RECORD_CHANGED', this.selectedRow);
+            this.logEventsDomain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED, this.selectedRow);
         } else {
             this.selectedRow = {
                 "partNumber":   null,
@@ -173,7 +173,6 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
         gridConfig.columns = this.tcManageIndentureEventHistoryService.getEventTypeListGridColumns(this.vari[0]);
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SnEvent, SnEvent>) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (lodash.size(this.eventTypeListGridData)) {
                 let selectedKeys: SnEvent[] = e.component.getSelectedRowKeys();

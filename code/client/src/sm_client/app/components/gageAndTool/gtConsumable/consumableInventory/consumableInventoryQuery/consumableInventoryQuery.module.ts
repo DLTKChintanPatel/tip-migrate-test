@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { consumableInventoryQueryState } from './consumableInventoryQuery.state';
 import { ConsumableInventoryQuery } from './consumableInventoryQuery.component';
@@ -9,16 +10,19 @@ import { GenericCodeMaintenanceQueryModule } from "../../../../codeMaintenance/g
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { StockRoomLocFindFormModule } from "../../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.module";
 import { ConsumableItemFindFormModule } from "../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     StockRoomLocFindFormModule,
     ConsumableItemFindFormModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         consumableInventoryQueryState

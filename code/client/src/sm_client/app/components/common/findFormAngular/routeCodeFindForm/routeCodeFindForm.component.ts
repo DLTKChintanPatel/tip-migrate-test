@@ -126,11 +126,6 @@ export class RouteCodeFindFormComponent implements OnInit {
             },
             {
                 alignment: 'center',
-                dataField: 'ncnumber',
-                caption:   this.lang.NC_NUMBER,
-            },
-            {
-                alignment: 'center',
                 dataField: 'businessUnit',
                 caption:   this.lang.BUSINESS_UNIT,
             },

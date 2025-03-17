@@ -34,6 +34,8 @@ import { RskTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { RskTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
@@ -72,6 +74,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     thisContext: RskTaskPlanComponent = this;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
+    dateExtendedRecordIndex: number;
+    isRowFocusedAfterWarning: boolean;
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -81,6 +85,10 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
+    }
+    taskPlanCommon = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
+    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonInit(element: TipTaskPlanCommonComponent) {
+        this.taskPlanCommon.componentSetter(element);
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild('rskTaskPlanGrid') rskTaskPlanGrid: GridComponent;
@@ -104,10 +112,10 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             if (this.isModified) {
                 this.saveTaskPlans().then(() => {
                     this.isModified = false;
-                    this.activate();
+                    this.activate(true);
                 });
             } else {
-                this.activate();
+                this.activate(true);
             }
         });
 
@@ -123,11 +131,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     ngAfterViewInit(): void {
         this.rskTaskPlanGridHelper = new GridHelper(this.angularDataService, this.rskTaskPlanGridContainer, this.rskTaskPlanGridGenericName, this.rskTaskPlanGrid.getGridInstance());
         this.rskTaskPlanForCaGridHelper = new GridHelper(this.angularDataService, this.rskTaskPlanForCaGridContainer, this.rskTaskPlanForCaGridGenericName, this.rskTaskPlanForCaGrid.getGridInstance());
-        this.activate();
+        this.activate(false);
         this.setEditorConfigTaskDescription();
     }
     
-    activate(): void {
+    activate(isLockingRskRecord?: boolean): void {
         this.rskRecord = this.domain.getRskRecord();
         this.rskTaskPlanForCaList = [];
         this.rskTaskPlanGridData = [];
@@ -139,7 +147,9 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         this.assignToField = "assignTo";
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.rskRecord.rsksn) {
-            this.lockRskRecord(this.rskRecord.rsksn);
+            if(isLockingRskRecord) {
+                this.lockRskRecord(this.rskRecord.rsksn);
+            }
             this.subscribeRskRecord();
         }
 
@@ -216,31 +226,27 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                     e.editorOptions.maxLength = 255;
                 }
 
-                if (e.dataField == "severity") {
+                let findFormAndSelectDataFields = [
+                    "ptAreasOfImp", "severity", "likelihood", "reEvalSeverity", "reEvalLikelihood"
+                ];
+                let textBoxAndDateDataFields = [
+                    "risk", "action", "reEvalRiskImpact", "dateActionDue", "dateExtended"
+                ];
+                if([...findFormAndSelectDataFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
                     e.editorOptions.onValueChanged = (args) => {
-                        e.row.data.severity = args.value;
-                        this.updateRiskRatio(e.row.data);
-                    };
-                } else if (e.dataField == "likelihood") {
-                    e.editorOptions.onValueChanged = (args) => {
-                        e.row.data.likelihood = args.value;
-                        this.updateRiskRatio(e.row.data);
-                    };
-                } else if (e.dataField == "reEvalSeverity") {
-                    e.editorOptions.onValueChanged = (args) => {
-                        e.row.data.reEvalSeverity = args.value;
-                        this.updateReEvalRiskRatio(e.row.data);
-                    };
-                } else if (e.dataField == "reEvalLikelihood") {
-                    e.editorOptions.onValueChanged = (args) => {
-                        e.row.data.reEvalLikelihood = args.value;
-                        this.updateReEvalRiskRatio(e.row.data);
-                    };
+                        this.lockRskRecord(this.rskRecord.rsksn);
+                        this.isModified = true;
+                        e.row.data[e.dataField] = args.value;
+                        if(["ptAreasOfImp", "dateActionDue", "dateExtended"].indexOf(e.dataField) != -1) {
+                            this.updateReEvalRiskRatio(e.row.data);
+                        }
+                    }
                 }
             }
 
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isModified) {
+                    this.lockRskRecord(this.rskRecord.rsksn);
                     this.saveButtonClick();
                 }
             };
@@ -297,6 +303,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
             this.isModified = true;
+            this.lockRskRecord(this.rskRecord.rsksn);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -322,6 +329,12 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 this.saveButtonClick();
             }
         };
+
+        gridConfig.onRowUpdated = ( e ) =>{
+            $log.info( 'onRowUpdated', e );
+            this.isModified = true;
+            this.lockRskRecord(this.rskRecord.rsksn);
+        }
 
         gridConfig.stateStoring = this.rskTaskPlanGridHelper.initGridStateStoring()
         gridConfig.toolbar = this.rskTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
@@ -359,6 +372,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         } else {
             this.setOwnerOrAssignToData(loginId, field, rowIndex);
         }
+        this.isModified = true;
     }
 
     setOwnerOrAssignToData(loginId: string, field: string, rowIndex: number): void {
@@ -368,6 +382,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         if (index > -1) {
             this.rskTaskPlanGridData[index][field] = loginId;
             this.isModified = true;
+            this.lockRskRecord(this.rskRecord.rsksn);
         }
     }
 
@@ -622,6 +637,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     deleteTask(): void {
+        this.lockRskRecord(this.rskRecord.rsksn);
         let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
         let selectedRows: RskTaskPlanDTO[] = dataGrid.getSelectedRowsData();
         selectedRows.forEach(row => {
@@ -654,6 +670,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 }
                 promise.then(success => {
                     if (success) {
+                        this.lockRskRecord(this.rskRecord.rsksn);
                         row.taskReopening = row.taskComplete;
                         row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
                         this.saveTaskPlans();
@@ -674,7 +691,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         if (rowIndex >= 0) {
             dataGrid.focus(cellElement);
             dataGrid.editCell(rowIndex, field);
-            dataGrid.selectRowsByIndexes([rowIndex]);
+            this.isRowFocusedAfterWarning = true;
+            //After executing next two lines, the onSelectionChanged event triggers. To prevent re-calling saveTasPlans from onSelectionChanged, we use the isRowFocusedAfterWarning flag.
+            dataGrid.clearSelection();
+            dataGrid.selectRows([taskPlan], false);
+            this.isRowFocusedAfterWarning = false;
         }
     }
 
@@ -866,37 +887,99 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         return true;
     }
 
+    dateExtendedValidation(): Promise<boolean> {
+        let isDateExtendedUpdated = false;
+        let index = -1;
+        for (let i = 0; i < this.rskTaskPlanGridData.length; i++) {
+            if (this.rskTaskPlanGridData[i].dateExtended && this.rskTaskPlanGridData[i].dateActionDue) {
+                let dateExtended = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateExtended));
+                let dateActionDue = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateActionDue));
+                if (dateExtended < dateActionDue) {
+                    this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE") + " " + this.rskTaskPlanGridData[i].taskSequence;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    setTimeout(() => {
+                        this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[i]);
+                    })
+                    return Promise.resolve(false);
+                }
+            }
+            if (isNullOrUndefined(this.rskTaskPlanGridData[i].rskTaskPlanPk)) {
+                if (this.rskTaskPlanGridData[i].dateExtended && this.rskTaskPlanGridData[i].isDateExtendedUpdated) {
+                    isDateExtendedUpdated = true;
+                    index = i;
+                }
+            } else {
+                let rskTaskPlanPk = this.rskTaskPlanGridData[i].rskTaskPlanPk;
+                index = this.originalRskTaskPlanGridData.findIndex(taskPlan => taskPlan.rskTaskPlanPk == rskTaskPlanPk);
+                if (index == -1 || !this.rskTaskPlanGridData[i].isDateExtendedUpdated) {
+                    continue;
+                }
+                let dateExtendedValue = this.originalRskTaskPlanGridData[index].dateExtended ? dateToFrmtDate(new Date(this.originalRskTaskPlanGridData[index].dateExtended)) : null;
+                let updatedDateExtendedValue = this.rskTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.rskTaskPlanGridData[i].dateExtended)) : null;
+                if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
+                    isDateExtendedUpdated = true;
+                    break;
+                }   
+            }
+        }
+        if (this.domain.rskData.rskType.requireCommentOnDateExtended == 'T' && isDateExtendedUpdated) {
+            this.dateExtendedRecordIndex = index;
+            this.taskPlanCommon.loadComponent().then((element) => {
+                element.showReasonDateExtendedCommentModal();   
+            });
+            return Promise.resolve(false);
+        }
+        return Promise.resolve(true);
+    }
+
+    reasonDateExtendedModalClosed (reasonDateExtendedModalClosedEvent: ReasonDateExtendedModalClosedEvent): void {
+        if (reasonDateExtendedModalClosedEvent.okClicked) {
+            this.rskTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reasonDateExtendedModalClosedEvent.reason;
+            this.rskTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
+            this.saveTaskPlans();
+        } else {
+            this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[this.dateExtendedRecordIndex]);
+            this.selectedRskTaskPlanRowIndex = this.dateExtendedRecordIndex;
+            this.isModified = true;
+        }
+    }
+
     saveTaskPlans(): Promise<boolean> {
         return this.validateDateActionDue().then(success => {
             if (success) {
-                let request: RskTaskPlanSaveRequestDTO = {
-                    "rsksn":              this.rskRecord.rsksn,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "recordBusinessUnit": this.rskRecord.businessUnit,
-                    "rskTaskPlans":       this.rskTaskPlanGridData,
-                };
-
-                return firstValueFrom(this.rskTaskPlanService.saveRskTaskPlans(request)).then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-                        return false;
+                return this.dateExtendedValidation().then(res => {
+                    if (res) {
+                        let request: RskTaskPlanSaveRequestDTO = {
+                            "rsksn":              this.rskRecord.rsksn,
+                            "loginId":            this.userData.loginId,
+                            "businessUnit":       this.userData.businessUnit,
+                            "recordBusinessUnit": this.rskRecord.businessUnit,
+                            "rskTaskPlans":       this.rskTaskPlanGridData,
+                        };
+        
+                        return firstValueFrom(this.rskTaskPlanService.saveRskTaskPlans(request)).then(data => {
+                            if (data.message) {
+                                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                                return false;
+                            } else {
+                                this.forceLoadRskTaskRelatedMemo = true;
+                                this.isModified = false;
+                                this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length,
+                                    ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
+                                this.resequence();
+                                this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
+                                this.originalRskTaskPlanGridData = lodash.cloneDeep(this.rskTaskPlanGridData);
+                                this.unlockRsk(this.rskRecord.rsksn);
+                                return true;
+                            }
+                        });
                     } else {
-                        this.forceLoadRskTaskRelatedMemo = true;
-                        this.isModified = false;
-                        this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length,
-                            ...(data.rskTaskPlanList ? data.rskTaskPlanList : []));
-                        this.resequence();
-                        this.rskTaskPlanGridData.forEach(row => row.isTaskPlanTextRevised = "F");
-                        this.originalRskTaskPlanGridData = lodash.cloneDeep(this.rskTaskPlanGridData);
-                        return true;
+                        return false;
                     }
-                });
-            } else {
-                return false;
+                })
             }
         });
-    }
+}
 
     saveButtonClick(): void {
         let dataGrid: dxDataGrid = this.rskTaskPlanGrid.getGridInstance();
@@ -906,11 +989,13 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     closeAndNavBack() {
-		if (this.isModified) {
-			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
-		} else {
-			this.navBackToRskProcessing();
-		}
+		setTimeout( () => {
+            if (this.isModified) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.navBackToRskProcessing();
+            }
+        }, 100);
 	}
 
     cancelAndNavBack(): void {
@@ -982,6 +1067,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
         // this.rskTaskPlanGrid.getGridInstance().selectRowsByIndexes([this.selectedRskTaskPlanRowIndex]);
         this.rskTaskPlanGrid.getGridInstance().selectRows([taskObject], false);
+        this.lockRskRecord(this.rskRecord.rsksn);
     }
 
     incrementTaskSequeceNumberForTaskPlans(index: number, currentGrid: RskTaskPlanDTO[]): void {
@@ -1054,6 +1140,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 } else if (rows[0].loginId) {
                     this.rskTaskPlanGridData[index][this.assignToField] = rows[0].loginId;
                 }
+                this.lockRskRecord(this.rskRecord.rsksn);
             }
         }
     }

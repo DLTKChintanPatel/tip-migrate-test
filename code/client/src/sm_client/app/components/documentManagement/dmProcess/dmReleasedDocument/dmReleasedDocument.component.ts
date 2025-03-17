@@ -45,7 +45,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
 
     constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService) {
-        super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService);
+        super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
         this.domain = dmProcessDomain;
         this.notificationService = notificationService;
         this.angularDataService = angularDataService;
@@ -67,9 +67,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                         this.showWarningMessage(warningMessage);
                     }
                 } else {
-                    if (this.notificationService) {
-                        this.manageSubscription("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
-                    }
+                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
                 }
             }
         });
@@ -165,14 +163,20 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     validationBeforeDownload(e: CellClickEvent): void {
-        if (e && e.data && e.data.dmsn && e.data.docRev && e.data.businessUnit) {
-            let dmDocumentDownloadRequestDTO = {
-                "dmsn":         e.data.dmsn,
-                "docRev":       e.data.docRev,
-                "fileName":     e.data.filename,
-                "businessUnit": e.data.businessUnit
-            };
-            this.downloadFile(dmDocumentDownloadRequestDTO);
+        if (e && e.data) {
+            if(e.data.docSuperseded === 'T' && this.domain?.getPwadmin()?.alwSupersededDocPrint !== 'T') {
+                this.showWarningMessage(this.getVariMessage("SUPERSEDED_DOCUMENTS_SECURITY_VIEW_WARNING"));
+                return;
+            }
+            if(e.data.dmsn && e.data.docRev && e.data.businessUnit) {
+                let dmDocumentDownloadRequestDTO = {
+                    "dmsn":         e.data.dmsn,
+                    "docRev":       e.data.docRev,
+                    "fileName":     e.data.filename,
+                    "businessUnit": e.data.businessUnit
+                };
+                this.downloadFile(dmDocumentDownloadRequestDTO);
+            }
         }
     }
 
@@ -187,7 +191,6 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
         };
         let params: DmNotificationListRequestDTO = {
             "dmsn":  data.dmsn,
-            "docRev":  data.docRev,
             "businessUnit": data.businessUnit
         }
         let promise1 = this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});

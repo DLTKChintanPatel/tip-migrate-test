@@ -14,11 +14,8 @@ import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -211,7 +208,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                 sql.append(" and exists (select order_qty from g_work_orders ");
                 sql.append(" where work_order = n.work_order and business_unit = n.business_unit and order_qty = 1) ");                
             }
-            query = session.createSQLQuery(sql.toString());
+            query = session.createNativeQuery(sql.toString());
             query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
             query.setParameter("NC_STATUS", "VD");
             query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
@@ -621,21 +618,21 @@ public class DeviceApprovalDAO extends BaseDAO{
         if (!nullOrEmpty(snUpperLevel.getInventoryItemNumber())) {
             sb.append(" and (rs.INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER) ");
         }
-        if(!isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) && snSetup.getShowAllNonUniqTraceByRi().equals("F")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
-            if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
-                sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
-                sb.append("and (rs.HEAT_CODE = :HEAT_CODE) ");
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
-                sb.append("and (rs.DATE_CODE = :DATE_CODE) ");
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
-                sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
-            }
 
+        if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
+            sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
         }
+        if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+            sb.append("and (rs.HEAT_CODE = :HEAT_CODE) ");
+        }
+        if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+            sb.append("and (rs.DATE_CODE = :DATE_CODE) ");
+        }
+        if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+            sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
+        }
+
+
         sb.append("ORDER BY ri.DATE_INSP desc");
 
         logger.error("DEBUG SNUpper Level is : " + snUpperLevel.toString());
@@ -653,21 +650,21 @@ public class DeviceApprovalDAO extends BaseDAO{
             query.setParameter("INVENTORY_ITEM_NUMBER", snUpperLevel.getInventoryItemNumber());
         }
 
-        if(!isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) && snSetup.getShowAllNonUniqTraceByRi().equals("F")){
-            if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
-                query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
-                query.setParameter("HEAT_CODE", snUpperLevel.getUlHeatCode());
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
-                query.setParameter("DATE_CODE", snUpperLevel.getUlDateCode());
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
-                query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
-            }
 
+        if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
+            query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
         }
+        if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+            query.setParameter("HEAT_CODE", snUpperLevel.getUlHeatCode());
+        }
+        if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+            query.setParameter("DATE_CODE", snUpperLevel.getUlDateCode());
+        }
+        if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+            query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
+        }
+
+
 
         if (!isNullorEmpty(snUpperLevel.getUlPartNumber())) {
             query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
@@ -794,7 +791,7 @@ public class DeviceApprovalDAO extends BaseDAO{
             boolean useDeviceHistoryOnly, boolean removeFailChainChildRecs) {
 
         StringBuilder sb = new StringBuilder(200);
-        sb.append("SELECT * ");
+        sb.append("SELECT SN.* ");
         sb.append("from SN_TRANS_HIST SN  ");
         sb.append("where (SERIALNUM = :SERIALNUM) ");
         sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
@@ -829,7 +826,7 @@ public class DeviceApprovalDAO extends BaseDAO{
         return snTransHistList;
     }
 
-    public List<GWorkOrderOperationSteps> getWorkOrderOperationSteps (SnUpperLevel snUpperLevel,
+    public List<GWorkOrderOperationSteps> getWorkOrderOperationStepsForTestInspections (SnUpperLevel snUpperLevel,
         boolean useAltOpDeviceApproval, boolean useDeviceHistoryOnly) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
@@ -855,7 +852,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                 sb.append(" where SERIALNUM = :SERIALNUM ");
                 sb.append(" and PART_NUMBER = :PART_NUMBER ");
                 sb.append(" and BUSINESS_UNIT = gwo.BUSINESS_UNIT)) ");
-                queryWO = session.createSQLQuery(sb.toString());
+                queryWO = session.createNativeQuery(sb.toString());
                 queryWO.setParameter("SERIALNUM", snUpperLevel.getUlSerialNumber());
                 queryWO.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
                 queryWO.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
@@ -873,15 +870,16 @@ public class DeviceApprovalDAO extends BaseDAO{
 
             if (hasRouting) {
                 sb.setLength(0);
-                sb.append("SELECT * ");
-                sb.append("from g_work_order_operation_steps gwo ");
+                sb.append("SELECT gwo.* ");
+                sb.append("from g_work_order_operation_steps gwo " + getNolockString());
                 sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) ");
                 if (useAltOpDeviceApproval) {
                     sb.append("and (OPERATION_STATUS <> 'A')  ");
                 }
                 sb.append("and R_STATUS = 'A' ");
+                sb.append("and LAUNCH_EXTERNAL_TYPE = 'S' ");
                 sb.append("and STEP_SN in (  ");
-                sb.append("  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS  ");
+                sb.append("  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS  " + getNolockString());
                 sb.append("  where WORK_ORDER = :WORK_ORDER ");
                 sb.append("  and BUSINESS_UNIT = :BUSINESS_UNIT2 ");
                 sb.append("  and ROUTE_REV <= :ROUTE_REV ");
@@ -957,7 +955,8 @@ public class DeviceApprovalDAO extends BaseDAO{
                         sb.append("  and gwo.OPERATION_STATUS <> 'A' \n");
                     }
                     sb.append("  and gwo.business_unit = :businessUnit\n "+
-                                " and gwo.work_order = :workOrder ");
+                                " and gwo.work_order = :workOrder \n" +
+                                " and gwo.r_status = 'A' ");
 
 
         Session session = sessionFactory.getCurrentSession();

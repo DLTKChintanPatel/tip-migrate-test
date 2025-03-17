@@ -30,7 +30,8 @@
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input id="sfeTestInspectCreate5" type="checkbox" [(ngModel)]="isRetest" [disabled]="disableRetestCheckbox || inspectionViewOnly"> {{vari[0].RETEST_REINSPECTION}}
+                    <dx-check-box id="testInspectCreate1" [(value)]="isRetest" (onValueChanged)="checkBoxToggled($event)" [disabled]="disableRetestCheckbox || inspectionViewOnly"></dx-check-box>
+                    <label>{{vari[0].RETEST_REINSPECTION}}</label>
                 </label>
             </div>
             <div class="col-sm-2">
@@ -80,7 +81,7 @@
                         </a>
                     </h4>
                 </div>
-                <div id="collapse1" class="panel-collapse collapse">
+                <div id="collapse1" class="panel-collapse collapse in">
                     <div class="row margin-btn-rows" style="margin-left: 0px; margin-right: 0px; margin-bottom: 5px">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
@@ -92,11 +93,11 @@
                             </div>
                             <div>
                                 <label>{{vari[0].OPERATION_CODE}}</label>
-                                <input type="text" class="form-control" id="operationCode"  [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" name="none" autocomplete="off">
+                                <input type="text" class="form-control" id="operationCode"  [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off">
                             </div>
                             <div>
                                 <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly || disableStartingSN" name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly || disableStartingSN" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -186,7 +187,7 @@
                         [disabled]="recordIsViewOnly || disableStandardRemarkButton || inspectionViewOnly">{{vari[0].STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly">
                         {{vari[0].TIMESTAMP}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.shopDataDisabled || inspectionViewOnly" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.shopDataDisabled || inspectionViewOnly || disOkButton" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!isSerialized || inspectionViewOnly" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
                 </div>
             </div>
@@ -239,7 +240,7 @@
                                 <label>&nbsp;</label>
                             </div>
                             <div class="col-sm-9">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="disabledNCCreate || inspectionViewOnly" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="!isTraceableAndSerialNumberAssigned() || disabledNCCreate || inspectionViewOnly" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
                             </div>
                         </div>
                     </div>
@@ -372,7 +373,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-12">
                     <label for="txtToolNumber">{{vari[0].TOOL_NUMBER}}</label>
-                    <input type="text" class="" style="width: 400px" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [disabled]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off">
+                    <input type="text" class="form-control" style="width: 400px" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [disabled]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off">
                     <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">Add</button>
                 </div>
             </div>
@@ -463,8 +464,8 @@
                 <div class="row" style="padding-top:10px">
                     <div class="col-sm-5">
                         <label>{{vari[0].UNASSIGNED}}</label>
-                        <select style="width:100%" id="unassignedSerial" size="15" multiple >
-                            <option  *ngFor="let options of domain.serialNumbers" value="{{options}}" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial[options] }" [disabled]="domain.scrapStatusBySerial[options]">{{options}}</option>
+                        <select style="width:100%" id="unassignedSerialForSfeTestInspect" size="15" multiple >
+                            <option *ngFor="let options of domain.serialNumbers" value="{{options}}" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial.get(options) }" [disabled]="isSerialNumberScrapped(options)">{{options}}</option>
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
@@ -483,7 +484,7 @@
                     </div>
                     <div class="col-sm-5">
                         <label >{{vari[0].ASSIGNED}}</label>
-                        <select style="width:100%" id="assignedSerial" size="15" multiple>
+                        <select style="width:100%" id="assignedSerialForSfeTestInspect" size="15" multiple>
                             <option *ngFor="let options of domain.assignedSerialNumbers" value="{{options}}">{{options}}</option>
                         </select>
 
@@ -499,7 +500,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="clickCancelSerialCompletionModal()">{{vari[0].CANCEL}}</button>
                 <button type="button" [disabled]="domain.assignedSerialNumbers?.length < 1" class="btn btn-sm btn-primary" (click)="clickSubmitSNBeforeValidation()">{{vari[0].OK}}</button>
             </div>
         </div>
@@ -521,7 +522,7 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <label for="txtPartNumber">{{vari[0].COMPONENT_PART_NUMBER}}:</label>
-                        <input type="text" class="" id="txtPartNumber" [(ngModel)]="BOMPartNumber" readonly capitalize="true" name="txtPartNumber" name="txtPartNumber" autocomplete="off">
+                        <input type="text" class="form-control" id="txtPartNumber" [(ngModel)]="BOMPartNumber" readonly capitalize="true" name="txtPartNumber" name="txtPartNumber" autocomplete="off">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="clickCancelBOMRef()">
@@ -584,7 +585,7 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <label for="”txtulPartRev">{{vari[0].UPPER_LEVEL_PART_REVISION}}:</label>
-                        <input type="text" class="" id="”txtulPartRev" maxlength = "20" [(ngModel)]="BOMulPartRev" readonly capitalize="true" name="”txtulPartRev" autocomplete="off">
+                        <input type="text" class="form-control" id="”txtulPartRev" maxlength = "20" [(ngModel)]="BOMulPartRev" readonly capitalize="true" name="”txtulPartRev" autocomplete="off">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="clickCancelBOMRevision()">

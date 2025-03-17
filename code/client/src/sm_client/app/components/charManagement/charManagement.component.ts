@@ -130,15 +130,15 @@ export class CharManagement extends CharManagementCommonController implements On
     }
 
     createTesseractWorker(data?: any) {
-        let url = data ? data : window.location.href.substring(0, window.location.href.indexOf('/TipQAWeb'));
+        let url = data;
         if (isNullOrEmptyString(url)) {
             this.getIpAndCreateTesseractWorker();
             return;
         }
+
         Tesseract.createWorker({
-            "workerPath": url + '/TipQAWeb/views/scripts/worker.min.js',
-            "corePath":   url + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
-            "langPath":   url + '/TipQAWeb/views/scripts',
+            "workerPath": './scripts/worker.min.js',
+            "corePath":   './scripts/tesseract-core.wasm.js',
             "gzip":       false,
             "logger":     m => console.log(m)
         }).then(worker => {
@@ -146,8 +146,11 @@ export class CharManagement extends CharManagementCommonController implements On
             (async () => {
                 this.showLoadPanel();
                 try {
+                    const langRes = await fetch("./scripts/gdt_model_17.traineddata");
+                    const langData = new Uint8Array(await langRes.arrayBuffer());
+                    await this.domain.tesseractWorker.FS("writeFile", ["gdt_model_17.traineddata", langData]);
                     await this.domain.tesseractWorker.load();
-                    await this.domain.tesseractWorker.loadLanguage('gdt_model_17');
+                    // await this.domain.tesseractWorker.loadLanguage('gdt_model_17');
                     await this.domain.tesseractWorker.initialize('gdt_model_17');
                 }  catch (err) {
                     this.getIpAndCreateTesseractWorker();

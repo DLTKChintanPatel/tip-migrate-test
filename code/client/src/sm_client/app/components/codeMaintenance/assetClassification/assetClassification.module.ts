@@ -25,7 +25,7 @@ import { assetClassificationState } from "./assetClassification.state";
     GenericCodeMaintenanceTabsModule
   ],
   declarations: [ AssetClassification ],
-  entryComponents: []
+  
 })
 class AssetClassificationModule { }
 

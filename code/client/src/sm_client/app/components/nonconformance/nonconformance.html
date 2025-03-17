@@ -12,7 +12,7 @@
         </ul>
     </div>
 
-    <div>
+    <div style="display: inline-block;">
         <h4 class="header-contents" style="margin: 0px;">
             <div class="hidden-xs" style="display: inline-block;" *ngIf="!domain.isShopFloorNc">
                 <span class="left-menu-icon">
@@ -30,40 +30,80 @@
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
             </div>
+            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NONCONFORMANCE_QTY}}">{{vari[0].NONCONFORMANCE_QTY}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.headerInfo.ncQtyNc}}">{{domain.headerInfo.ncQtyNc}}</div>
             <div class="hidden-xs" style="display: inline-block;">
                 <a class="open-detail" data-toggle="modal" data-target="#NcHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
             </div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
                 <button id='nonconformanceButton1' [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
             </div>
-            <div class="pull-right">
-                <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].NONCONFORMING}}">{{vari[0].NONCONFORMING}} : &nbsp;</div>
-                <div class="blue-text" style="max-width: 10em; display: inline-block;" attr.title="{{domain.headerInfo.ncQtyNc}}">{{domain.headerInfo.ncQtyNc}}</div>
-                <div class="header-contents fixed-length" style="display: inline-block;">&ensp;&ensp;</div>
-                <button id='nonconformanceButton2' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
-                <button id='nonconformanceButton3' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" [disabled] = "isNullOrEmpty(domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
-                <button id='nonconformanceButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='nonconformanceButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button id='nonconformanceButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button id='nonconformanceButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button id='nonconformanceButton8' class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <!-- <button id='nonconformanceButton9' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
-                <button id='nonconformanceButton10' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='nonconformanceButton11' class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button id='nonconformanceButton12' class="btn" title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
-                <button id='nonconformanceButton13' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-            </div>
-            <br><br>
-            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;&ensp;&ensp;&nbsp;</div>
-            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 55em; display: inline-block;" attr.title="{{domain.headerInfo.ncPn}}">{{domain.headerInfo.ncPn}}</div>
-            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 55em; display: inline-block;" attr.title="{{vari[0][domain.headerInfo.workOrder]}}">{{domain.headerInfo.workOrder}}</div>
-            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-            <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].RECEIVER_NUMBER}}">{{vari[0].RECEIVER_NUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 55em; display: inline-block;" attr.title="{{vari[0][domain.headerInfo.ncRecNum]}}">{{domain.headerInfo.ncRecNum}}</div>
+            <br>
+            <div class="hidden-xs" style="display: inline-block;margin-left:34px;margin-top:10px" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{domain.headerInfo.ncPn}}">{{domain.headerInfo.ncPn}}</div>
+            <div class="header-contents fixed-length blue-text" style="display: inline-block;margin-top:10px" *ngIf="shouldWoBeVisibleInHeader()">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;margin-top:10px" attr.title="{{vari[0].WORK_ORDER}}" *ngIf="shouldWoBeVisibleInHeader()">{{vari[0].WORK_ORDER}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{vari[0][domain.headerInfo.workOrder]}}">{{domain.headerInfo.workOrder}}</div>
+            <div class="header-contents fixed-length blue-text" style="display: inline-block;margin-top:10px" *ngIf="shouldRecNumBeVisibleInHeader()">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;margin-top:10px" attr.title="{{vari[0].RECEIVER_NUMBER}}" *ngIf="shouldRecNumBeVisibleInHeader()">{{vari[0].RECEIVER_NUMBER}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 55em; display: inline-block;margin-top:10px" attr.title="{{vari[0][domain.headerInfo.ncRecNum]}}">{{domain.headerInfo.ncRecNum}}</div>
         </h4>
+    </div>
+    <div class="pull-right" style="display: inline-block;">
+        <button id='lockRecordBtn' 
+			class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
+			[hidden]="domain.lockedNcsn == 0 && !domain.lockedByOther" 
+			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
+				<i class="fa fa-lock fa-lg"></i>
+		</button>
+        <button id='lockRecordBtn' 
+			class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+			[hidden]="domain.lockedNcsn != 0 || domain.lockedByOther" 
+			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
+				<i class="fa fa-unlock fa-lg"></i>
+		</button>
+        <tip-nav-bar 
+        *ngIf = "!hidden()"
+        [lang]= "vari[0]"
+        [currentGridState] = "domain.gridStateInfo"
+        [allowPrevious] = "allowPrev()"
+        [allowNext] = "allowNext()"
+        (onNavigation) = "navigateNcRecord($event)"
+         ></tip-nav-bar>
+        <button id='createNewBtn' 
+			*ngIf="domain.userHasEditAccess"
+			class="btn" title="New" 
+			[disabled]="!canCreate()" 
+			(click)="createNc()">
+				<i class="glyphicon glyphicon-plus noMargin"></i>
+		</button>
+        <button id='saveBtn' 
+			*ngIf="domain.userHasEditAccess"
+			class="btn" title="Save" 
+			[disabled]="!saveOrCancelData()" 
+			(click)="saveData()">
+				<i class="glyphicon glyphicon-ok noMargin"></i>
+		</button>
+        <button id='cancelBtn' 
+			class="btn" title="Cancel" 
+			[disabled]="!saveOrCancelData()" 
+			(click)="cancelChanges()" 
+			*ngIf="domain.userHasEditAccess">
+				<i class="glyphicon glyphicon-remove noMargin"></i>
+		</button>
+        <button id='auditTrailBtn' 
+			class="btn" title="{{vari[0].AUDIT_TRAIL}}" 
+			(click)="showNcAuditTrails()" 
+			[hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+				<i class="fa fa-history"></i>
+		</button>
+        <button id='printReportBtn' 
+			class="btn" title="Report" 
+			[disabled]="!allowPrintReport()" 
+			(click)="openReportModal()">
+				<i class="glyphicon glyphicon-download-alt noMargin"></i>
+		</button>
     </div>
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
@@ -87,52 +127,57 @@
             <li id="ncList" role="presentation" uiSrefActive="active" style="max-width:6em">
                 <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncList')"
                     aria-controls="tab_disposition" role="tab">
-                        {{vari[0].LIST}}
-                    </a>
+                    {{vari[0].LIST}}
+                </a>
             </li>
             <li id="ncIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
                 <a id="tab_2" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncIdentification')"
                     aria-controls="tab_disposition" role="tab">
-                        {{vari[0].IDENTIFICATION}}
-                    </a>
+                    {{vari[0].IDENTIFICATION}}
+                </a>
             </li>
             <li id="ncDiscrepancy" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="canViewDiscrepancy()">
                 <a id="tab_3" attr.title="{{vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncDiscrepancy')"
                     aria-controls="tab_disposition" role="tab">
-                        {{vari[0].DISCREPANCY}}
-                    </a>
+                    {{vari[0].DISCREPANCY}}
+                </a>
             </li>
-            <li id="ncCauseCorrectiveAction" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="userData.menuAccessMap.NCtsCauseCorrect349 && userData.menuAccessMap.NCtsCauseCorrect349 != 'N' && !isMoveWcaToCls()">
+            <li id="ncCauseCorrectiveAction" role="presentation" uiSrefActive="active" style="max-width:19em" 
+                *ngIf="getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && !isMoveWcaToCls()">
                 <a id="tab_4" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncCauseCorrectiveAction')"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
-                        {{vari[0].CAUSE_CORRECTIVE_ACTION}}
-                    </a>
+                    {{vari[0].CAUSE_CORRECTIVE_ACTION}}
+                </a>
             </li>
-            <li id="ncDisposition" role="presentation" uiSrefActive="active" [hidden]="domain.ncDispositionHidden" style="max-width:11em" *ngIf="userData.menuAccessMap.NCtsDisposition349 && userData.menuAccessMap.NCtsDisposition349 != 'N'">
+            <li id="ncDisposition" role="presentation" uiSrefActive="active" [hidden]="domain.ncDispositionHidden" style="max-width:11em" 
+                *ngIf="getMenuAccessMatch('NCtsDisposition349') != 'N'">
                 <a id="tab_5" attr.title="{{vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncDisposition')"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncDisposition')}">
-                        {{vari[0].DISPOSITION}}
-                    </a>
+                    {{vari[0].DISPOSITION}}
+                </a>
             </li>
-            <li id="ncApprovals" role="presentation" uiSrefActive="active"  style="max-width:19em" *ngIf="userData.menuAccessMap.NCtsApprovals349 && userData.menuAccessMap.NCtsApprovals349 != 'N'">
-                    <a id="tab_6" attr.title="{{vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncApprovals')"
-                        aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncApprovals')}">
-                            {{vari[0].NC_APPROVALS}}
-                        </a>
+            <li id="ncApprovals" role="presentation" uiSrefActive="active"  style="max-width:19em" 
+                *ngIf="getMenuAccessMatch('NCtsApprovals349') != 'N'">
+                <a id="tab_6" attr.title="{{vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncApprovals')"
+                    aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncApprovals')}">
+                    {{vari[0].NC_APPROVALS}}
+                </a>
             </li>
-            <li id="ncCauseCorrectiveAction_" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="userData.menuAccessMap.NCtsCauseCorrect349 && userData.menuAccessMap.NCtsCauseCorrect349 != 'N' && isMoveWcaToCls()">
+            <li id="ncCauseCorrectiveAction_" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && isMoveWcaToCls()">
                 <a id="tab_9" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncCauseCorrectiveAction')"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">
-                        {{vari[0].CAUSE_CORRECTIVE_ACTION}}
-                    </a>
+                    {{vari[0].CAUSE_CORRECTIVE_ACTION}}
+                </a>
             </li>
-            <li id="ncClosure" role="presentation" uiSrefActive="active" style="max-width:8em" *ngIf="userData.menuAccessMap.NCtsClosure349 && userData.menuAccessMap.NCtsClosure349 != 'N'">
+            <li id="ncClosure" role="presentation" uiSrefActive="active" style="max-width:8em" 
+                *ngIf="getMenuAccessMatch('NCtsClosure349') != 'N'">
                 <a id="tab_7" attr.title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncClosure')"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncClosure')}">
-                        {{vari[0].CLOSURE}}
-                    </a>
+                    {{vari[0].CLOSURE}}
+                </a>
             </li>
-            <li id="ncActionHistory" role="presentation" uiSrefActive="active" style="max-width:12em" [attr.disabled]="!(userData.menuAccessMap.NCfrmNcProcess65 && userData.menuAccessMap.NCfrmNcProcess65 != 'N')" [hidden]="(userData.suppliers.length > 0)">
+            <li id="ncActionHistory" role="presentation" uiSrefActive="active" style="max-width:12em" 
+                [attr.disabled]="getMenuAccessMatch('NCfrmNcProcess65') == 'N'" [hidden]="(userData.suppliers.length > 0)">
                 <a id="tab_8" attr.title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" [uiSref]="ncTabUrlMap.get('ncActionHistory')"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTION_HISTORY}}
@@ -476,8 +521,8 @@
                 <h5 class="modal-title text-center">{{vari[0].NC_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button id='nonconformanceButton49' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button id='nonconformanceButton50' type="button" style="margin-left: 10px;" [disabled]="!reportTypeList || reportTypeList.length == 0" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button id='nonconformanceButton51' type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || reportTypeList.length == 0 || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='nonconformanceButton50' type="button" style="margin-left: 10px;" [disabled]="!reportTypeList" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='nonconformanceButton51' type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                     <!-- <input id='nonconformance4' type="checkbox" [(ngModel)]="processReport.showPrinterOptions"/>
                     <label>{{vari[0].SHOW_PRINTER_OPTIONS}}</label> -->
                 </div>
@@ -529,7 +574,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
-                                        <input id='nonconformance9' type="checkbox" [(ngModel)]="processReport.includePopUpInformation"/>
+                                        <input id='nonconformance9' type="checkbox" [(ngModel)]="processReport.includePopUpInformation" [disabled]="includePopUpInfoDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -1016,7 +1061,7 @@
     </div>
 </div>
 
-<tip-audit-trail [vari]="vari" (loadAuditDataSegment)="populateDataSegmentsForAudit($event)"></tip-audit-trail>
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-email-report [vari]="vari"></tip-email-report>
@@ -1040,6 +1085,7 @@
     
 <nc-work-flow-hold-status-prompt lang="vari[0]" *ngIf="domain.ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
 <tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>
+<tip-popup [lang]="vari[0]" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="moduleName" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
     
     
     

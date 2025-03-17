@@ -10,7 +10,6 @@ import { OpenNcSnListRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { OperationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
 import { SerialReworkRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model";
 import { SfeFindWorkOrderListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model";
-import { SFEToolUsageDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model";
 import { SFEToolUsageRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { SupplierFromReceiverRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierFromReceiverRequestDTO.model";
@@ -25,6 +24,7 @@ import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -185,7 +185,17 @@ export class TestInspectCreateService {
                     return (data.dateCode) ? data.dateCode.toUpperCase() : "";
                 },
                 "visible": dataObject.snSetup.componentDateValidate === 'D' ? false : true,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'supplier',
+                "caption":      'Supplier',
+                "calculateCellValue":  (data) => {
+                    return (data.supplier) ? data.supplier.toUpperCase() : "";
+                },
+                "visible": dataObject.snSetup.componentValidate === 'D' ? false : true
             }
+
         ];
     }
 
@@ -250,16 +260,12 @@ export class TestInspectCreateService {
         return this.angularDataService.checkPartNumber(params).pipe(map(response => response.body));
     }
 
-    sfeSaveTool(params: SFEToolUsageDTO) {
-        return this.angularDataService.sfeSaveTool(params).pipe(map(response => response.body));
-    }
-
     validateToolNumber(toolNum: string, gageValidate: string) {
         return this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(map(response => response.body));
     }
 
-    sfeDeleteTool(params: SFEToolUsageDTO) {
-        return this.angularDataService.sfeDeleteTool(params).pipe(map(response => response.body));
+    snDeleteToolList(params: SnToolUsageListDTO) {
+        return this.angularDataService.snDeleteToolList(params).pipe(map(response => response.body));
     }
 
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {

@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { massDocReassignmentQueryState } from './massDocReassignmentQuery.state';
 import { MassDocReassignmentQuery } from './massDocReassignmentQuery.component';
@@ -14,6 +15,7 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
   imports: [
     CommonModule,
     FormsModule,
+		TipTrimSpaceModule,
     LoginIdFindFormModule,
     ReassigneeFindFormModule,
     TipAttributeDirectivesModule,

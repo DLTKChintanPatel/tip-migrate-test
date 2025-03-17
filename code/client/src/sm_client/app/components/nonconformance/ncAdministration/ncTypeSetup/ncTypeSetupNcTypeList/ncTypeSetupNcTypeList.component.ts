@@ -162,7 +162,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.setNcType( e.data );
-                this.domain.currentRecordIndex = this.domain.ncTypeListGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.ncTypeGridResults.indexOf( e.data );
                 if (gridDoubleClick(e)) {
                     this.getDispositionCodes().then(() => {
                         this.uiRouter.stateService.go("app.nctypesetup.nctypesetupactivation.general");

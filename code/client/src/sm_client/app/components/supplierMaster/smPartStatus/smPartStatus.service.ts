@@ -16,6 +16,13 @@ import { PartStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/p
 import { PartStatusSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveRequestDTO.model';
 import { SupplierStatusCodesListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierStatusCodesListResponseDTO.model';
 import { SmPartStatusComponent } from './smPartStatus.component';
+import { DmDocumentListResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentListResultDTO.model';
+import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
+import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
+import { ColumnCellTemplateData } from 'devextreme/ui/data_grid';
+import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -84,14 +91,15 @@ export class SmPartStatusService {
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
                 "caption":      lang['PART_SUPPLIER_STATUS'],
-                "cellTemplate": (container, options) => {
-                    $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
+                "cellTemplate": (container, options: ColumnCellTemplateData<PartStatusResponseDTO, PartStatusResponseDTO>) => {
+                    $(container)[0].innerText = this.getSupplierStatusCellValue(options.data);
                 },
                 "lookup": {
                     "dataSource":  self.supplierStatusList,
                     "valueExpr":   'supplierStatus',
                     "displayExpr": 'supplierStatus'
-                }
+                },
+                "calculateCellValue": (data: PartStatusResponseDTO) => this.getSupplierStatusCellValue(data)
             },
             {
                 "alignment":    'center',
@@ -160,5 +168,111 @@ export class SmPartStatusService {
 
         ];
         return columns;
+    }
+
+    getSupplierStatusCellValue(data: PartStatusResponseDTO): string {
+        const cellValue = data.supplierStatus ?? '';
+        if (data.hostMrpType != 'DELTEK') {
+            return cellValue;
+        } else if (cellValue == 'Y') {
+            return 'Approved';
+        } else if (cellValue == 'N') {
+            return 'Not Approved';
+        } else if (cellValue == 'P') {
+            return 'Preferred';
+        }
+        return cellValue;
+    }
+
+    getDmDocumentModalListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment"     : 'center',
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "dataField"     : 'dmsn',
+                "dataType"      : 'number',
+                "caption"       : lang['DM_NUMBER']
+            },
+            {
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "alignment"     : 'center',
+                "dataField"     : 'docTitle',
+                "dataType"      : 'string',
+                "caption"       : lang['TITLE']
+            },
+            {
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "alignment"     : 'center',
+                "dataField"     : 'documentIdentifier',
+                "dataType"      : 'string',
+                "caption"       : lang['IDENTIFIER']
+            },
+            {
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "alignment"     : 'center',
+                "dataField"     : 'docRev',
+                "dataType"      : 'string',
+                "caption"       : lang['DM_REVISION']
+            },
+            {
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "alignment"     : 'center',
+                "dataField"     : 'dmStatus',
+                "dataType"      : 'string',
+                "caption"       : lang['DM_STATUS']
+            },
+            {
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "alignment"     : 'center',
+                "dataField"     : 'dmTypeCode',
+                "dataType"      : 'string',
+                "caption"       : lang['DM_TYPE']
+            },
+            {
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "alignment"     : 'center',
+                "dataField"     : 'dmCategory',
+                "dataType"      : 'string',
+                "caption"       : lang['DM_CATEGORY']
+            },
+            {
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "alignment"     : 'center',
+                "dataField"     : 'dmReferenceDoc',
+                "dataType"      : 'string',
+                "caption"       : lang['REFERENCE_DOCUMENT']
+            },
+            {
+                "allowEditing"  : false,
+                "cssClass"      : 'readonly',
+                "alignment"     : 'center',
+                "dataField"     : 'owner',
+                "dataType"      : 'string',
+                "caption"       : lang['OWNER']
+            },
+        ];
+
+        return columns;
+    }
+
+    validateRelationWithDmAndSmUsingPn(params: DmVendorRelValidationRequestDTO): Observable<DmDocumentListResultDTO> {
+        return this.angularDataService.validateRelationWithDmAndSmUsingPn(params).pipe(map(response => response.body));
+    }
+
+    saveSupplierDMRelRecord(params: GDmVendorRelRequestFromSmDTO) {
+        return this.angularDataService.saveDmAssociateRecordFromSm(params)
+            .pipe(map(response => response.body));
+    }
+
+    deleteAssociateSuplRecord(params: GDmVendorRelRequestDTO): Observable<ResultDTO> {
+        return this.angularDataService.deleteAssociateSuplRecord(params).pipe(map(response => response.body));
     }
 }

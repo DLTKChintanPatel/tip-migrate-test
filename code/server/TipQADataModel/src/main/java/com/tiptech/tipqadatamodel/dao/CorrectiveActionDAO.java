@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSuprecPopDetailDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
@@ -89,10 +90,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
@@ -101,6 +102,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -293,7 +295,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 default://Do nothing.
             }
             Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.addEntity(Correct.class);
             //Set up the sql bindings:
             query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
@@ -334,7 +336,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         if(req.getBusinessUnit() != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT * ");
+            sql.append("SELECT CORRECT.* ");
             sql.append("FROM CORRECT CORRECT ");
             sql.append("WHERE CORRECT.BUSINESS_UNIT = :businessUnit ");
             if(req.getNcTypeToLimitTo() != null) {
@@ -398,7 +400,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("ORDER BY CORRECT.CASN, CORRECT.CANUMBER \n");
 
             Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             
             query.setParameter("businessUnit", req.getBusinessUnit());
             if(req.getNcTypeToLimitTo() != null) {
@@ -481,7 +483,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("ORDER BY CORRECT.CASN \n");
 
             Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             
             query.setParameter("businessUnit", req.getBusinessUnit());
             if(req.getNcTypeToLimitTo() != null) {
@@ -521,7 +523,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             if (req.getCaNumber() != null) {
                 sql = new StringBuilder(512);
                 sql.append("SELECT CASN FROM CORRECT WHERE CANUMBER = :caNumber");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("caNumber", req.getCaNumber());
                 List<Object> queryResponse = query.list();
                 if (queryResponse.size() > 0) {
@@ -538,7 +540,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             if(req.getOldCaNumber() != null) {
                 sql = new StringBuilder(512);
                 sql.append("SELECT CASN FROM CORRECT WHERE CANUMBER = :oldCaNumber");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("oldCaNumber", req.getOldCaNumber());
                 List<Object> queryResponse = query.list();
                 if (queryResponse.size() > 0) {
@@ -559,7 +561,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND MOD_LINK_FROM = :modLinkFrom ");
                 sql.append("AND MOD_LINK_SN = :modLinkSn ");
                 sql.append("AND BUSINESS_UNIT = :businessUnit");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("caSn", caSn);
                 query.setParameter("modLinkFrom", req.getModLinkFrom());
                 query.setParameter("modLinkSn", req.getModLinkSn());
@@ -573,7 +575,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND MOD_LINK_FROM = :modLinkFrom ");
                 sql.append("AND MOD_LINK_SN = :modLinkSn ");
                 sql.append("AND BUSINESS_UNIT = :businessUnit");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("oldCaSn", oldCaSn);
                 query.setParameter("modLinkFrom", req.getModLinkFrom());
                 query.setParameter("modLinkSn", req.getModLinkSn());
@@ -586,7 +588,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("INSERT INTO CA_LINKED_DOCUMENTS ");
                 sql.append("(CASN, MOD_LINK_FROM, MOD_LINK_SN, MOD_LINK_NUM, ISMASTER, BUSINESS_UNIT) ");
                 sql.append("VALUES (:caSn, :modLinkFrom, :modLinkSn, :modLinkNum, :isMaster, :businessUnit)");
-                query = session.createSQLQuery(sql.toString());
+                query = session.createNativeQuery(sql.toString());
                 query.setParameter("caSn", caSn);
                 query.setParameter("modLinkFrom", req.getModLinkFrom());
                 query.setParameter("modLinkSn", req.getModLinkSn());
@@ -736,7 +738,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.OWNER, \n");
             sql.append("CORRECT.PROCESS_DATE_APPR, \n");
             sql.append(" CORRECT.DATE_EFFECTIVENESS_DUE, \n");
-            sql.append(" G_PROJECT.PROJECT_DESC ");
+            sql.append(" G_PROJECT.PROJECT_DESC, \n");
+            sql.append(" CORRECT.EFFECT_MTSN,");
+            sql.append(" CORRECT.CA_BUYER ");
 
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -843,173 +847,185 @@ public class CorrectiveActionDAO extends BaseDAO {
 
             List<Object[]> queryResponse = query.list();
 
-            for (Object item[] : queryResponse) {
+            for (Object[] item: queryResponse) {
                 CAListResultDTO ca = new CAListResultDTO();
-                ca.setSiteCode((String) item[0]);
-                ca.setBusinessUnit((String) item[1]);
-                ca.setCaType((String) item[2]);
-                ca.setCanumber((String) item[3]);
-                ca.setCaStatus((String) item[4]);
-                ca.setMfgPartNumber((String) item[5]);
-                ca.setCaDateCreat((Date) item[6]);
-                ca.setCaDateReq((Date) item[7]);
-                ca.setCaSummary((String) item[8]);
-                long casn = ((BigDecimal) item[9]).longValue();
-                long typeRev = ((BigDecimal) item[10]).longValue();
+                int i = 0;
+                ca.setSiteCode((String) item[i++]);
+                ca.setBusinessUnit((String) item[i++]);
+                ca.setCaType((String) item[i++]);
+                ca.setCanumber((String) item[i++]);
+                ca.setCaStatus((String) item[i++]);
+                ca.setMfgPartNumber((String) item[i++]);
+                ca.setCaDateCreat((Date) item[i++]);
+                ca.setCaDateReq((Date) item[i++]);
+                ca.setCaSummary((String) item[i++]);
+                long casn = ((BigDecimal) item[i++]).longValue();
                 ca.setCasn(casn);
+                long typeRev = ((BigDecimal) item[i++]).longValue();
                 ca.setTypeRev(typeRev);
-                ca.setCaPn((String) item[11]);
-                ca.setCaPo((String) item[12]);
-                ca.setCaLn((item[13] != null) ? ((BigDecimal) item[13]).longValue() : null);
-                ca.setReleaseNum((item[14] != null) ? ((BigDecimal) item[14]).longValue() : null);
-                ca.setRevision(((BigDecimal) item[15]).longValue());
-                ca.setWhoModified((String) item[16]);
-                ca.setDateModified((Date) item[17]);
-                ca.setCaWhoResp((String) item[18]);
-                if(item[19] instanceof Character) {
-                    ca.setCaSupplier(Character.toString((char) item[19]));
+                ca.setCaPn((String) item[i++]);
+                ca.setCaPo((String) item[i++]);
+                ca.setCaLn((item[i] != null) ? ((BigDecimal) item[i]).longValue() : null);
+                i++;
+                ca.setReleaseNum((item[i] != null) ? ((BigDecimal) item[i]).longValue() : null);
+                i++;
+                ca.setRevision(((BigDecimal) item[i++]).longValue());
+                ca.setWhoModified((String) item[i++]);
+                ca.setDateModified((Date) item[i++]);
+                ca.setCaWhoResp((String) item[i++]);
+                if(item[i] instanceof Character) {
+                    ca.setCaSupplier(Character.toString((char) item[i]));
                 } else {
-                    ca.setCaSupplier((String) item[19]);
+                    ca.setCaSupplier((String) item[i]);
                 }
-                ca.setProcessDateCls((Date) item[20]);
-                ca.setCustomerNumber((String) item[21]);
-                ca.setCaQtyNc((BigDecimal) item[22]);
-                ca.setCaLotQty((BigDecimal) item[23]);
-                ca.setCaQtyInsp((BigDecimal) item[24]);
-                ca.setDateIdentified((Date) item[25]);
-                ca.setWorkOrder((String) item[26]);
-                ca.setCaInspector((String) item[27]);
-                ca.setCaSupPn((String) item[28]);
-                ca.setDateResponseReceived((Date) item[29]);
-                ca.setCaFlwActionDue((Date) item[30]);
-                ca.setCaCommodity((String) item[31]);
-                ca.setCaContract((String) item[32]);
-                ca.setCaProject((String) item[33]);
-                ca.setCaPriority((String) item[34]);
-                ca.setCaNcnumber((String) item[35]);
-                ca.setCaActionBy((Date) item[36]);
-                ca.setCaDateEff((Date) item[37]);
-                ca.setCaEffectUnit((String) item[38]);
-                ca.setCaFlwOk((String) item[39]);
-                ca.setCaFlwDate((Date) item[40]);
-                ca.setCaExtension((Date) item[41]);
-                ca.setCaFactoryCode((String) item[42]);
-                ca.setCaLocation((String) item[43]);
-                ca.setCaPnRev((String) item[44]);
-                ca.setCaProgramcode((String) item[45]);
-                ca.setRepeatDiscrepancy((String) item[46]);
-                ca.setPlanner((String) item[47]);
-                ca.setFlwWhoModified((String) item[48]);
-                ca.setFlwDateModified((Date) item[49]);
-                ca.setAssignedToName(StringHelper.getConcatenatedString((String) item[50], (String) item[51]));
-                ca.setAuthorName(StringHelper.getConcatenatedString((String) item[52], (String) item[53]));
-                ca.setSupplierName((String) item[54]);
-                ca.setCustomerName((String) item[55]);
-                ca.setPartDescription((String) item[56]);
-                ca.setPartOnHold((String) item[57]);
-                ca.setTotalDelayMin(!isNull(item[58]) ? Long.valueOf(((Number)item[58]).toString()) : 0);
-                
-                ca.setNewCaLetter((String) item[59]);
-                ca.setCaCategory((String) item[60]);
-                ca.setCaCategoryDesc((String) item[61]);
-                ca.setProcessCode((String) item[62]);
-                ca.setProcessDesc((String) item[63]);
-                ca.setDefectLocation((String) item[64]);
-                ca.setD2ProblemDefined((String) item[65]);
-                ca.setEraImplemented((String) item[66]);
-                ca.setEraPerformedBy((String) item[67]);
-                ca.setDateEraComplete((Date) item[68]);
-                ca.setContainImplemented((String) item[69]);
-                ca.setContainPerformedBy((String) item[70]);
-                ca.setDateContainComplete((Date) item[71]);
-                ca.setDateContainmentDue((Date) item[72]);
-                ca.setWcaCaLetter((String) item[73]);
-                ca.setCauseCode((String) item[74]);
-                ca.setCauseLongDesc((String) item[75]);
-                ca.setCorrectCode((String) item[76]);
-                ca.setCorrectLongDesc((String) item[77]);
-                ca.setActionDueDate((Date) item[78]);
-                ca.setCostOfQuality(!isNull(item[79]) ? new BigDecimal(((Number)item[79]).toString()) : null);
-                ca.setDetailTaskPlanReq((String) item[80]);
-                ca.setPreventiveAction((String) item[81]);
-                ca.setCorrectiveAction((String) (item[82] + ""));
-                ca.setWcaFirstPassYield((String) item[83]);
-                ca.setWcaFirstPassApprovalDate((Date) item[84]);
-                ca.setRcaDefined((String) item[85]);
-                ca.setRcaPerformedBy((String) item[86]);
-                ca.setDateRcaDefined((Date) item[87]);
-                ca.setPcaDefined((String) item[88]);
-                ca.setPcaPerformedBy((String) item[89]);
-                ca.setDatePcaDefined((Date) item[90]);
-                ca.setHumanFactorContribution((String) item[91]);
-                ca.setHumanFactorCategory((String) item[92]);
-                ca.setSubtierSupplier((String) item[93]);
-                ca.setWclCaLetter((String) item[94]);
-                ca.setTeamRecognized((String) item[95]);
-                ca.setTeamRecognizedBy((String) item[96]);
-                ca.setDateTeamRecognized((Date) item[97]);
-                
-                ca.setCaDeptResp((String) item[98]);
-                ca.setCaModelNumber((String) item[99]);
-                ca.setCaDrawNum((String) item[100]);
-                ca.setCaDrawRev((String) item[101]);
-                ca.setCaEffectQty(!isNull(item[102]) ? new BigDecimal(((Number)item[102]).toString()) : null);
-                ca.setCaReinOh(!isNull(item[103]) ? new BigDecimal(((Number)item[103]).toString()) : null);
-                ca.setCaReinAcc(!isNull(item[104]) ? new BigDecimal(((Number)item[104]).toString()) : null);
-                ca.setCaReinDiscr(!isNull(item[105]) ? new BigDecimal(((Number)item[105]).toString()) : null);
-                ca.setCaFlwWho((String) item[106]);
-                ca.setCustomerDueDate((Date) item[107]);
-                ca.setDateSubmitToCust((Date) item[108]);
-                ca.setModLinkFrom((String) item[109]);
-                ca.setModLinkSn(!isNull(item[110]) ? Long.valueOf(((Number)item[110]).toString()) : null);
-                ca.setCaEndItemSn((String) item[111]);
-                ca.setFracasIdentifier((String) item[112]);
-                ca.setNextEscDate((Date) item[113]);
-                ca.setLastEscLoginid((String) item[114]);
-                ca.setCustomerCanumber((String) item[115]);
-                ca.setCaPartCriticality((String) item[116]);
-                ca.setProductGroup((String) item[117]);
-                ca.setProductSubgroup((String) item[118]);
-                ca.setWorkSupervisor((String) item[119]);
-                ca.setLotNumber((String) item[120]);
-                ca.setFirstPassYield((String) item[121]);
-                ca.setFirstPassApprovalDate((Date) item[122]);
-                ca.setWorkCenter((String) item[123]);
-                ca.setPcaEffectivityVerified((String) item[124]);
-                ca.setPcaVerifiedBy((String) item[125]);
-                ca.setDatePcaVerified((Date) item[126]);
-                ca.setEffectVerified((String) item[127]);
-                ca.setEffectVerifiedBy((String) item[128]);
-                ca.setDateEffectVerified((Date) item[129]);
-                ca.setCaDocumentPriority((String) item[130]);
-                ca.setSalesOrderNumber((String) item[131]);
-                ca.setSalesOrderLineNumber((String) item[132]);
-                
-                ca.setTotalCostIncurred(!isNull(item[133]) ? new BigDecimal(((Number)item[133]).toString()) : null);
-                ca.setTotalCostRecovered(!isNull(item[134]) ? new BigDecimal(((Number)item[134]).toString()) : null);
-                ca.setRecoveryPct(!isNull(item[135]) ? new BigDecimal(((Number)item[135]).toString()) : null);
-                ca.setWorkCenterDesc((String) item[136]);
-                ca.setProprietary((String) item[137]);
-                ca.setCountryCode((String) item[138]);
-                ca.setOwner((String) item[139]);
-                ca.setProcessDateAppr((Date) item[140]);
-                ca.setDateEffectivenessDue((Date) item[141]);
-                ca.setCaProjectDesc((String) item[142]);
+                i++;
+                ca.setProcessDateCls((Date) item[i++]);
+                ca.setCustomerNumber((String) item[i++]);
+                ca.setCaQtyNc((BigDecimal) item[i++]);
+                ca.setCaLotQty((BigDecimal) item[i++]);
+                ca.setCaQtyInsp((BigDecimal) item[i++]);
+                ca.setDateIdentified((Date) item[i++]);
+                ca.setWorkOrder((String) item[i++]);
+                ca.setCaInspector((String) item[i++]);
+                ca.setCaSupPn((String) item[i++]);
+                ca.setDateResponseReceived((Date) item[i++]);
+                ca.setCaFlwActionDue((Date) item[i++]);
+                ca.setCaCommodity((String) item[i++]);
+                ca.setCaContract((String) item[i++]);
+                ca.setCaProject((String) item[i++]);
+                ca.setCaPriority((String) item[i++]);
+                ca.setCaNcnumber((String) item[i++]);
+                ca.setCaActionBy((Date) item[i++]);
+                ca.setCaDateEff((Date) item[i++]);
+                ca.setCaEffectUnit((String) item[i++]);
+                ca.setCaFlwOk((String) item[i++]);
+                ca.setCaFlwDate((Date) item[i++]);
+                ca.setCaExtension((Date) item[i++]);
+                ca.setCaFactoryCode((String) item[i++]);
+                ca.setCaLocation((String) item[i++]);
+                ca.setCaPnRev((String) item[i++]);
+                ca.setCaProgramcode((String) item[i++]);
+                ca.setRepeatDiscrepancy((String) item[i++]);
+                ca.setPlanner((String) item[i++]);
+                ca.setFlwWhoModified((String) item[i++]);
+                ca.setFlwDateModified((Date) item[i++]);
+                ca.setAssignedToName(StringHelper.getConcatenatedString((String) item[i++], (String) item[i++]));
+                ca.setAuthorName(StringHelper.getConcatenatedString((String) item[i++], (String) item[i++]));
+                ca.setSupplierName((String) item[i++]);
+                ca.setCustomerName((String) item[i++]);
+                ca.setPartDescription((String) item[i++]);
+                ca.setPartOnHold((String) item[i++]);
+                ca.setTotalDelayMin(!isNull(item[i]) ? Long.parseLong((item[i]).toString()) : 0);
+                i++;
+                ca.setNewCaLetter((String) item[i++]);
+                ca.setCaCategory((String) item[i++]);
+                ca.setCaCategoryDesc((String) item[i++]);
+                ca.setProcessCode((String) item[i++]);
+                ca.setProcessDesc((String) item[i++]);
+                ca.setDefectLocation((String) item[i++]);
+                ca.setD2ProblemDefined((String) item[i++]);
+                ca.setEraImplemented((String) item[i++]);
+                ca.setEraPerformedBy((String) item[i++]);
+                ca.setDateEraComplete((Date) item[i++]);
+                ca.setContainImplemented((String) item[i++]);
+                ca.setContainPerformedBy((String) item[i++]);
+                ca.setDateContainComplete((Date) item[i++]);
+                ca.setDateContainmentDue((Date) item[i++]);
+                ca.setWcaCaLetter((String) item[i++]);
+                ca.setCauseCode((String) item[i++]);
+                ca.setCauseLongDesc((String) item[i++]);
+                ca.setCorrectCode((String) item[i++]);
+                ca.setCorrectLongDesc((String) item[i++]);
+                ca.setActionDueDate((Date) item[i++]);
+                ca.setCostOfQuality(!isNull(item[i]) ? new BigDecimal((item[i]).toString()) : null);
+                i++;
+                ca.setDetailTaskPlanReq((String) item[i++]);
+                ca.setPreventiveAction((String) item[i++]);
+                ca.setCorrectiveAction((String) (item[i++] + ""));
+                ca.setWcaFirstPassYield((String) item[i++]);
+                ca.setWcaFirstPassApprovalDate((Date) item[i++]);
+                ca.setRcaDefined((String) item[i++]);
+                ca.setRcaPerformedBy((String) item[i++]);
+                ca.setDateRcaDefined((Date) item[i++]);
+                ca.setPcaDefined((String) item[i++]);
+                ca.setPcaPerformedBy((String) item[i++]);
+                ca.setDatePcaDefined((Date) item[i++]);
+                ca.setHumanFactorContribution((String) item[i++]);
+                ca.setHumanFactorCategory((String) item[i++]);
+                ca.setSubtierSupplier((String) item[i++]);
+                ca.setWclCaLetter((String) item[i++]);
+                ca.setTeamRecognized((String) item[i++]);
+                ca.setTeamRecognizedBy((String) item[i++]);
+                ca.setDateTeamRecognized((Date) item[i++]);
+                ca.setCaDeptResp((String) item[i++]);
+                ca.setCaModelNumber((String) item[i++]);
+                ca.setCaDrawNum((String) item[i++]);
+                ca.setCaDrawRev((String) item[i++]);
+                ca.setCaEffectQty(!isNull(item[i]) ? new BigDecimal((item[i]).toString()) : null);
+                i++;
+                ca.setCaReinOh(!isNull(item[i]) ? new BigDecimal((item[i]).toString()) : null);
+                i++;
+                ca.setCaReinAcc(!isNull(item[i]) ? new BigDecimal((item[i]).toString()) : null);
+                i++;
+                ca.setCaReinDiscr(!isNull(item[i]) ? new BigDecimal((item[i]).toString()) : null);
+                i++;
+                ca.setCaFlwWho((String) item[i++]);
+                ca.setCustomerDueDate((Date) item[i++]);
+                ca.setDateSubmitToCust((Date) item[i++]);
+                ca.setModLinkFrom((String) item[i++]);
+                ca.setModLinkSn(!isNull(item[i]) ? Long.valueOf((item[i]).toString()) : null);
+                i++;
+                ca.setCaEndItemSn((String) item[i++]);
+                ca.setFracasIdentifier((String) item[i++]);
+                ca.setNextEscDate((Date) item[i++]);
+                ca.setLastEscLoginid((String) item[i++]);
+                ca.setCustomerCanumber((String) item[i++]);
+                ca.setCaPartCriticality((String) item[i++]);
+                ca.setProductGroup((String) item[i++]);
+                ca.setProductSubgroup((String) item[i++]);
+                ca.setWorkSupervisor((String) item[i++]);
+                ca.setLotNumber((String) item[i++]);
+                ca.setFirstPassYield((String) item[i++]);
+                ca.setFirstPassApprovalDate((Date) item[i++]);
+                ca.setWorkCenter((String) item[i++]);
+                ca.setPcaEffectivityVerified((String) item[i++]);
+                ca.setPcaVerifiedBy((String) item[i++]);
+                ca.setDatePcaVerified((Date) item[i++]);
+                ca.setEffectVerified((String) item[i++]);
+                ca.setEffectVerifiedBy((String) item[i++]);
+                ca.setDateEffectVerified((Date) item[i++]);
+                ca.setCaDocumentPriority((String) item[i++]);
+                ca.setSalesOrderNumber((String) item[i++]);
+                ca.setSalesOrderLineNumber((String) item[i++]);
+                ca.setTotalCostIncurred(!isNull(item[i]) ? new BigDecimal((item[i]).toString()) : null);
+                i++;
+                ca.setTotalCostRecovered(!isNull(item[i]) ? new BigDecimal((item[i]).toString()) : null);
+                i++;
+                ca.setRecoveryPct(!isNull(item[i]) ? new BigDecimal((item[i]).toString()) : null);
+                i++;
+                ca.setWorkCenterDesc((String) item[i++]);
+                ca.setProprietary((String) item[i++]);
+                ca.setCountryCode((String) item[i++]);
+                ca.setOwner((String) item[i++]);
+                ca.setProcessDateAppr((Date) item[i++]);
+                ca.setDateEffectivenessDue((Date) item[i++]);
+                ca.setCaProjectDesc((String) item[i++]);
+                ca.setEffectMtsn(!isNull(item[i]) ? Long.parseLong((item[i]).toString()) : null);
+                i++;
+                ca.setCaBuyer((String) item[i++]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
-                if ( selects.size() > 0 ) {
-                    int i = 142;
+                if (!selects.isEmpty()) {
                     for ( SelectDTO s : selects ) {
-                        i++;
                         CustomDataDTO data = new CustomDataDTO();
                         data.setName(s.getSelectAs());
                         data.setDisplayName(s.getDisplayKey());
-                        data.setCustomValue(item[i]);
+                        data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i],ca.getBusinessUnit()));
                         addFields.add(data);
+                        i++;
                     }
                 }
                 ca.setAdditionalFields(addFields);
-                
                 response.add(ca);
             }
         }
@@ -1383,16 +1399,18 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"caType", caType));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         QueryCondition nullCode = new QueryCondition(ConditionType.NULL, "locateCode", null);
+        QueryCondition emptyCode = new QueryCondition(ConditionType.EQ, "locateCode", "");
         List<QueryCondition> queryConditionList = new ArrayList();
         queryConditionList.add(nullCode);
+        if (isMSSQLDatabase()) {
+            queryConditionList.add(emptyCode);
+        }
         if(isEnableApprovalByLocateCode){
             QueryCondition locCode = new QueryCondition(ConditionType.EQ,"locateCode", locateCode);
            // LogicalExpression orExp = Restrictions.or(nullCode,locCode);
             queryConditionList.add(locCode);
             GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, queryConditionList);
             groupQueryConditionsList.add(groupQueryCondition);
-        }else{
-            conditions.add(nullCode);
         }
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"asmntOrder"));
         List<CaApprovals> caApprovals = queryList(CaApprovals.class, conditions, orders, groupQueryConditionsList);
@@ -2938,7 +2956,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_LOWER \n"
                 + "WHERE CA_TASK_PLAN_TEMPLATE_LOW_PK = :CA_TASK_PLAN_TEMPLATE_LOW_PK");
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("CA_TASK_PLAN_TEMPLATE_LOW_PK", caTaskPlanTemplateLowPk);
         query.executeUpdate();
         return true;
@@ -2972,7 +2990,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM CA_TASK_PLAN_TEMPLATE_UPPER \n"
                 + "WHERE CA_TASK_PLAN_TEMPLATE_UPP_PK = :CA_TASK_PLAN_TEMPLATE_UPP_PK");
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("CA_TASK_PLAN_TEMPLATE_UPP_PK", caTaskPlanTemplateUppPk);
         query.executeUpdate();
         return true;
@@ -2992,7 +3010,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         if (!isNullorEmpty(businessUnit)) {
             sb.append(" AND BUSINESS_UNIT = :businessUnit");
         }
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("TEMPLATE_ULSN", templateUlsn);
         if (!isNullorEmpty(businessUnit)) {
             query.setParameter("businessUnit", businessUnit);
@@ -4475,7 +4493,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public List<GItemMaster> getCaAssociatedPartsForReport(long casn, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT * FROM G_ITEM_MASTER gim  \n");
+        sql.append(" SELECT gim.* FROM G_ITEM_MASTER gim  \n");
         sql.append(" WHERE gim.PART_NUMBER IN ( \n");
         sql.append(" 	SELECT cap.PART_NUMBER FROM CA_ASSOCIATED_PARTS cap \n");
         sql.append(" 	WHERE cap.CASN = :casn AND cap.BUSINESS_UNIT = :businessUnit) \n");
@@ -4577,7 +4595,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                " SELECT * FROM CORRECT  " +
+                " SELECT CORRECT.* FROM CORRECT  " +
                         " WHERE CASN = :casn  AND BUSINESS_UNIT = :businessUnit "
         );
         sql.append(projectAccessCondition);
@@ -4588,5 +4606,21 @@ public class CorrectiveActionDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         Correct caRecord = (Correct)query.uniqueResult();
         return caRecord;
+    }
+
+    public Set<String> getRelatedCaTypes(CaTypesRequestDTO req, List<String> buList) {
+        String sql = "SELECT CA_TYPE FROM " + req.getModuleCode() + "_TYPE_CA_TYPE_REL WHERE " +
+                req.getModuleCode() + "_TYPE = :typeValue AND BUSINESS_UNIT IN (:buList)";
+        if (!isNullorEmpty(req.getMaxRiskImpact())) {
+            sql += "AND RISK_IMPACT = :maxRiskImpact";
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<String> query = session.createNativeQuery(sql, String.class);
+        query.setParameter("typeValue", req.getTypeCode());
+        query.setParameter("buList", buList);
+        if (!isNullorEmpty(req.getMaxRiskImpact())) {
+            query.setParameter("maxRiskImpact", req.getMaxRiskImpact());
+        }
+        return new HashSet<>(query.list());
     }
 }

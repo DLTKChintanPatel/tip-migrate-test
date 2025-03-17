@@ -8,7 +8,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import java.util.Date;
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 /**
  *

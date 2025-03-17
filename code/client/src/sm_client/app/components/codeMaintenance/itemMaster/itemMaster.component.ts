@@ -44,6 +44,9 @@ import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {map} from "rxjs/operators";
+import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -72,6 +75,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     dateReleased: string;
 
     stateInfoService: StateInfoService;
+    isSubscribed: boolean = false;
 
     @ViewChild('updTcBomModal', {static: false}) updTcBomModal: ElementRef;
     @ViewChild('itemMasterControlHoldModal', {static: false}) itemMasterControlHoldModal: ElementRef;
@@ -80,12 +84,20 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     @ViewChild("itemHoldHtmlEditor") itemHoldHtmlEditorComponent: DxHtmlEditorComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
+
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
     }
-
+    private navigationSubscription: Subscription | null = null;
+    private isNavigating: boolean = false;
+    
     constructor(itemMasterService: ItemMasterService, itemMasterDomain: ItemMasterDomain,
-                tipSharedService: TipSharedService) {
+                public tipSharedService: TipSharedService) {
         super("ItemMaster", itemMasterDomain, tipSharedService);
 
         this.domain = itemMasterDomain;
@@ -117,16 +129,19 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.subscribeToEventQueueService(this.domain, "OPEN_HOLD_MODAL", (data: any) => {
             this.openItemMasterRecordHoldModal(data.payload.gItemMasterHold, data.payload.isScreenReadOnly);
         });
+        
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+        this.domain.clear();
     }
 
     ngAfterViewInit(): void {
         this.initAttachmentBars();
         this.setEditorConfig();
         this.setupGrid();
+       
     }
 
     setupGrid(): void {
@@ -191,52 +206,40 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
                 "isCreating": false,
                 "isUpdating": false,
-                "isActivate": isReactivating ? isReactivating : false
+                "isActivate": isReactivating ? isReactivating : false,
+                "loadOptions": this.domain.loadOptions
             };
             params.gItemMaster.dateModified = dateToFrmtDate(params.gItemMaster.dateModified);
             this.itemMasterService.activateDeactivateItemMasterRecord(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.removeFromGrid();
+                    this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
+                    this.uiRouter.stateService.go('app.itemmaster.itemmasterlist');
                 }
             });
         }
     }
 
-    // Navigation
-    prevRecord(): void {
-        $log.info('prevRecord');
-        this.domain.currentRecordIndex--;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
-    nextRecord(): void {
-        $log.info('nextRecord');
-        this.domain.currentRecordIndex++;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
-    firstRecord(): void {
-        $log.info('firstRecord');
-        this.domain.currentRecordIndex = 0;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
-    lastRecord(): void {
-        $log.info('lastRecord');
-        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-        this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    }
-
     allowPrev(): boolean {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0;
+        return this.domain.saveDataDisable ? true : false;
+        // if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+        //     return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex > 0) ? true: false;
+        // }else{
+        //     return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true: false;
+        // }  
     }
 
     allowNext(): boolean {
-        return this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1;
+         return this.domain.saveDataDisable ? true : false;
+        // if(this.domain.getSelectedRowDataAcrossPages()  && this.domain.getSelectedRowDataAcrossPages().length > 1){
+        //     return (this.domain.getSelectedRowDataAcrossPages() && this.domain.saveDataDisable && this.domain.allSelectedRecordIndex < (this.domain.getSelectedRowDataAcrossPages().length - 1)) ? true: false;
+        // }else{
+        //     return (this.domain.getListGridHeaderPageResults() && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.getListGridHeaderPageResults().length - 1)) ? true : false;
+        // }
     }
 
+    
     checkSaveDataFlag(): boolean {
         return this.domain.saveDataDisable;
     }
@@ -271,28 +274,6 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         });
     }
 
-
-    removeFromGrid(): void {
-        let index = this.domain.originalGridData.findIndex(record => record.gitemMasterPk == this.domain.currentSelectedRecord.gitemMasterPk);
-        if (index != -1) {
-            this.domain.originalGridData.splice(index, 1);
-        }
-        if (this.domain.currentGridResults.length > 0) {
-            this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-            if (this.domain.currentRecordIndex > 0) {
-                this.domain.currentRecordIndex--;
-            }
-            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        }
-        if (this.domain.originalGridData.length == 0) {
-            this.domain.currentSelectedRecord = null;
-            this.domain.currentRecordIndex = -1;
-        }
-        this.domain.modifiedItemMasterRecord = null;
-        this.updateHeaderInfo(null);
-        this.navToTab('app.itemmaster.itemmasterlist');
-    }
-
     saveRecord(): void {
         if (this.domain.headerData.manufacturingPlanRequired == 'T' && !this.domain.headerData.planningApprovalType) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE_TO_BE_USED_AS_THE_DEFAULT_FOR_THE_MANUFACTURING_PLAN;
@@ -321,6 +302,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
                 let gItemMaster = lodash.cloneDeep(this.domain.modifiedItemMasterRecord);
                 gItemMaster.dateModified = dateToFrmtDate(gItemMaster.dateModified);
+                if (!(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0)) {
+                    gItemMaster.partNumber = gItemMaster.partNumber?.trim();
+                }
                 let params: SaveItemMasterRequestDTO = {
                     "gItemMaster": gItemMaster,
                     "isCreating": (!(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0)),
@@ -383,10 +367,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                             this.domain.currentGridResults.push(<GetItemMasterQueryResponseObject>data.gItemMaster);
                             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                         }
-                        this.domain.dispatchEvent('SAVE_INTERVAL_CONTROL', data.gItemMaster);
-                        this.domain.dispatchEvent('SAVE_RELATED_SEGMENTS', data.gItemMaster);
+                        this.domain.dispatchEvent('SAVE_INTERVAL_CONTROL', data.gItemMaster.revision);
+                        this.domain.dispatchEvent('SAVE_RELATED_SEGMENTS', data.gItemMaster.revision);
                         this.domain.dispatchEvent('SAVE_CUSTOM_ELEMENT_DATA', data.gItemMaster);
                         this.setRecord(data.gItemMaster);
+                        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
                     }
                     this.domain.dispatchEvent('UPDATE_DOMAIN_OBJ');
                 });
@@ -618,7 +603,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.domain.dispatchEvent('ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER");
             });
-        } 
+        }
 
         return error;
     }
@@ -905,12 +890,12 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             error = true;
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_MECHANICAL_LIFE_MINUTES_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("roomLifeMinutes");
-             }); 
+             });
         }  else if(Number.isNaN(handlingLifeMinutes) || handlingLifeMinutes < 0 ) {
             error = true;
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_HANDLING_LIFE_MINUTES_GREATER_THAN_ZERO"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("handlingLifeMinutes");
-             }); 
+             });
         } else if( handlingLifeMinutes > roomLifeMinutes) {
             error = true;
             let warningMessage = this.getVariMessage("HANDLING_LIFE_VALUE_CANNOT_BE_GREATER_THAN_MECHANICAL_LIFE_VALUE");
@@ -918,10 +903,69 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             warningMessage = warningMessage.replace("%2%", roomLifeMinutes.toString());
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus("handlingLifeMinutes");
-             }); 
+             });
         }
        return error;
     }
 
+    showAuditTrails(): void {
+        let customDataParams: AuditTrailCustomDataParams = {
+            moduleFk: this.uiConfig.acItemMasterUiConfigPk,
+            moduleRev: this.uiConfig.uiConfigRev,
+            moduleSn: this.domain.currentSelectedRecord.gitemMasterPk,
+            filterConditions: (elementData: ImCustomData, selectedAuditRecord: any) => {
+                return true;
+            }
+        }
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail("IM", this.domain.currentSelectedRecord.partNumber,
+                this.domain.currentSelectedRecord.businessUnit, customDataParams);
+        });
+    }
+
+    isHidden(){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.itemmaster.itemmasterlist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.itemmaster.itemmasterquery'){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    
+    // navigationClicked(data){
+    //     if(data.index > -1){
+    //         this.domain.gridStateInfo = data.currentGridState;
+    //         if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
+    //             this.domain.allSelectedRecordIndex = data.index;
+    //             if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList && this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex])
+    //                 {
+    //                     this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].rowIndex;
+    //                     if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].pageIndex !== this.domain.currentPageIndex){
+    //                          this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+    //                     } 
+    //                 }
+    //         }else{
+    //             this.domain.currentRecordIndex = data.index;
+    //         }
+    //         this.setRecord(data.record);
+    //         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('itemmasterlist')) {
+    //             this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
+    //         }
+    //     }
+    // }
+
+    navigationClicked(data): void {
+        this.selectGridRow(data)
+    }
+
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.currentRecordIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('itemmasterlist')) {
+                this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
+            }
+        }
+    }
 
 }

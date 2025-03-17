@@ -39,7 +39,7 @@
                 <span class="required" [hidden]="!assetNumberRequired()">*</span>
             </div>
             <div class="row">
-                <input id="toolNumInput" [disabled]="disableFldBasedOnCondition()" capitalize="true" maxlength="50"
+                <input id="toolNumInput" [disabled]="disableFldForStorageLocationAssetNumber()" capitalize="true" maxlength="50"
                        (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': assetNumberRequired()}" 
                        type="text" [(ngModel)]="record.toolNum" (blur)="findStorageLocationOnBlur(true)"
                        style="width:80%" name="toolNumInput" autocomplete="off" list="storageLocMRUList"
@@ -47,7 +47,7 @@
                 <datalist id="storageLocMRUList">
                     <option *ngFor="let mruData of storageLocMRUValues" value="{{mruData}}">{{mruData}}</option>
                 </datalist>
-                <span [hidden]="disableFldBasedOnCondition()"
+                <span [hidden]="disableFldForStorageLocationAssetNumber()"
                 (click)="openAssetNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -97,7 +97,6 @@
         <div class="col-xs-4">
             <div class="row">
                 <label >{{vari[0].PO_NUMBER}}</label>
-                <span class="required" [hidden]="disablePoNumberFields() || domain.partNumberOnly || isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
                 <input [disabled]="isPoNumberDisabled()" id="poNumberInput"
@@ -105,7 +104,7 @@
                        [(ngModel)]="record.poNumber" maxlength="50"
                        (blur)="getDataByPoNumber()"
                        style="width:80%" name="poNumberInput" autocomplete="off"
-                       [ngClass]="{'required-field': !disablePoNumberFields() && !isPoNumberFieldsEmpty()}" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:5')"><span
+                       (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:5')"><span
                 [hidden]="isPoNumberDisabled()"
                 (click)="openPoNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -117,27 +116,25 @@
         <div class="col-xs-4">
             <div class="row">
                 <label >{{vari[0].PO_RELEASE_NUMBER}}</label>
-                <span class="required" [hidden]="disablePoNumberFields() || isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
                 <input id='inventory1' [disabled]="disablePoNumberFields() || domain.supplierRestricted || domain.partNumberOnly" class="form-control"
                         (ngModelChange)="dataChanged()" type="text" validate-number [(ngModel)]="record.poReleaseNum"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
-                        [ngClass]="{'required-field': !disablePoNumberFields() && !isPoNumberFieldsEmpty()}" (focus)="helpModalListener(vari[0].PO_RELEASE_NUMBER, 'Release_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:6')">
+                        (focus)="helpModalListener(vari[0].PO_RELEASE_NUMBER, 'Release_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:6')">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
                 <label >{{vari[0].PO_LINE_NUMBER}}</label>
-                <span class="required" [hidden]="disablePoNumberFields() || isPoNumberFieldsEmpty()">*</span>
             </div>
             <div class="row">
                 <input id='inventory2' [disabled]="disablePoNumberFields() || domain.supplierRestricted || domain.partNumberOnly"
                         class="form-control" (ngModelChange)="dataChanged()" type="text" validate-number [(ngModel)]="record.poLine"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
-                        [ngClass]="{'required-field': !disablePoNumberFields() && !isPoNumberFieldsEmpty()}" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:7')">
+                        (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:7')">
             </div>
         </div>
         <div class="col-xs-4">
@@ -202,8 +199,20 @@
                 <label >{{vari[0].DATE_OF_INVENTORY}}</label>
             </div>
             <div class="row">
-                <input id='inventory8' class="form-control" [disabled]="disableFldBasedOnCondition() || !domain.newRecord" type="datetime-local" max="9999-12-31"
-                       [(ngModel)]="record.dateOfInventory" style="width:80%" (focus)="helpModalListener(vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:14')">
+                <div style="width: 80%;">
+                    <tip-date-field
+                        [elementId]="'dateOfInventoryElementId'"
+                        [inputId]="'dateOfInventoryInputId'"
+                        [(value)]="record.dateOfInventory"
+                        [readOnly]="disableFldBasedOnCondition() || !domain.newRecord"
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        type="datetime"
+                        showMessageInModal="true"
+                        [cssClassMap]="{'form-control': true}"
+                        (focus)="helpModalListener(vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:14')"
+                    ></tip-date-field>
+                </div>
             </div>
         </div>
         <div class="col-xs-4">
@@ -430,8 +439,15 @@
                 <label>{{vari[0].SHELF_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input id='inventory25' class="form-control" [disabled]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" type="date" [(ngModel)]="record.shelfLifeExpirationDate" max="9999-12-31"
-                id="shelfLifeExpirationDate" (ngModelChange)="dataChanged()" style="width:80%" (focus)="helpModalListener(vari[0].SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
+                <tip-date-field
+                    inputId="inventory25"
+                    className="form-control"
+                    [(value)]="record.shelfLifeExpirationDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" 
+                    width="80%"
+                    (onFocusIn)="helpModalListener(vari[0].SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
+                </tip-date-field>
             </div>
         </div>
         <div class="col-xs-4">
@@ -464,10 +480,17 @@
                 <!-- <span class="required" [hidden]="!domain.newRecord && record.requireManufactureDate == 'T'">*</span> -->
             </div>
             <div class="row">
-                <input id='inventory28' class="form-control" [disabled]="disableEditRecord()" type="date" max="9999-12-31" [(ngModel)]="record.manufactureDate"
-                [ngClass]="{'required-field': domain.newRecord && record.requireManufactureDate == 'T'}"
-                id="manufactureDate" (ngModelChange)="dataChanged()" style="width:80%" (blur)="updateExpirationDate()"
-                (focus)="helpModalListener(vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED, 'DATE_OF_INV_MANUFACTURE_SHIPPED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
+                <tip-date-field
+                    inputId="inventory28"
+                    className="form-control"
+                    [(value)]="record.manufactureDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="disableEditRecord()" 
+                    [ngClass]="{'required-field': domain.newRecord && record.requireManufactureDate == 'T'}" 
+                    width="80%" 
+                    (onValueChanged)="updateExpirationDate()" 
+                    (onFocusIn)="helpModalListener(vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED, 'DATE_OF_INV_MANUFACTURE_SHIPPED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
+                </tip-date-field>
             </div>
         </div>
         <div class="col-xs-4">
@@ -475,9 +498,15 @@
                 <label>{{vari[0].LIFE_LIMIT_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input id='inventory29' class="form-control" [disabled]="true" type="date" max="9999-12-31" [(ngModel)]="record.lifeLimitExpDate"
-                id="lifeLimitExpDate" (ngModelChange)="dataChanged()" style="width:80%"
-                (focus)="helpModalListener(vari[0].LIFE_LIMIT_EXPIRATION_DATE, 'LIFE_LIMIT_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:31')">
+                <tip-date-field
+                    inputId="inventory29"
+                    className="form-control"
+                    [(value)]="record.lifeLimitExpDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="true" 
+                    width="80%"
+                    (onFocusIn)="helpModalListener(vari[0].LIFE_LIMIT_EXPIRATION_DATE, 'LIFE_LIMIT_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:31')">
+                </tip-date-field>
             </div>
         </div>
     </div>
@@ -525,8 +554,14 @@
                 <label>{{vari[0].STORAGE_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input id='storageLifeExpirationDate' class="form-control" [disabled]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" type="date" [(ngModel)]="record.storageLifeExpirationDate" max="9999-12-31"
-                (ngModelChange)="dataChanged()" style="width:80%">
+                <tip-date-field
+                    inputId="storageLifeExpirationDate"
+                    className="form-control"
+                    [(value)]="record.storageLifeExpirationDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" 
+                    width="80%">
+                </tip-date-field>
             </div>
         </div>
     </div>
@@ -547,9 +582,14 @@
                 <label>{{vari[0].DATE_RECEIVER_COMPLETED}}</label>
             </div>
             <div class="row">
-                <input id='inventory34' class="form-control" [disabled]="true" type="date" max="9999-12-31" [(ngModel)]="record.dateReceiverCompleted"
-                        style="width:80%"
-                        (focus)="helpModalListener(vari[0].DATE_RECEIVER_COMPLETED, 'DATE_RECEIVER_COMPLETED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:36')">
+                <tip-date-field
+                    inputId="inventory34"
+                    className="form-control"
+                    [(value)]="record.dateReceiverCompleted"
+                    [readOnly]="true" 
+                    width="80%"
+                    (onFocusIn)="helpModalListener(vari[0].DATE_RECEIVER_COMPLETED, 'DATE_RECEIVER_COMPLETED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:36')">
+                </tip-date-field>
             </div>
         </div>
         <div class="col-xs-4">
@@ -689,7 +729,7 @@
                         style="width:80%" name="none" autocomplete="off">
                 </div>
                 <div class="col-xs-4" style="margin-left:-10%;">
-                    <button id='adjustBtn' [disabled]="disableEditRecord()" class="btn btn-md bg-primary" type="button"
+                    <button id='adjustBtn' [disabled]="disableAdjustButton()" class="btn btn-md bg-primary" type="button"
                                 (click)="openAdjustmentModal()">
                     {{vari[0].ADJUST}}
                 </button>
@@ -707,6 +747,7 @@
                     (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:41')">
                     <dx-html-editor id='inventoryHTMLEditor1' #inventoryTabMemoEditor
                         [(value)]="memoText"
+						(onValueChanged)="onCommentUpdated()"
                         [readOnly]="disableEditRecord()">
                     </dx-html-editor>
                 </div>

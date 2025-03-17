@@ -2,6 +2,13 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
@@ -9,7 +16,11 @@ public class GtTransactionInByEmployeeRequestDTO {
     private String toolNum;
     private String toolNumDesc;
     private String testStationNum;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date outDate;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dueDate;
     private String locationCode;
     private String workOrder;
@@ -36,6 +47,8 @@ public class GtTransactionInByEmployeeRequestDTO {
     private Long priority;
     
     // Fields
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date calDueDate;
     private String location;
 
@@ -52,6 +65,8 @@ public class GtTransactionInByEmployeeRequestDTO {
     private boolean toolUseInUpdated;
     private long outMtsn;
     private String commentInText;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date inDate;
     private String useAssetStockLocRel;
     private List<GtAssetToStockRoomDTO> assetToStockRoomLocationList;

@@ -1,4 +1,5 @@
 import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { SerialNumAssignmentsFormView }  from './serialNumAssignmentsFormView.component';
@@ -17,8 +18,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
+  imports: [TipTrimSpaceModule, CommonModule,
     UIRouterModule.forChild({
       states: [
         SerialNumAssignmentsFormViewState
@@ -38,7 +38,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
     BrowserModule
   ],
   declarations: [ SerialNumAssignmentsFormView ],
-  entryComponents: []
+  
 })
 class SerialNumAssignmentsFormViewModule { }
 

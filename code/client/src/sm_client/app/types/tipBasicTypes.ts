@@ -5,7 +5,7 @@ export type TipRStatus = "A" | "I";
 export type UpdateKind = 'Insert'| 'Update'| 'Delete'| 'MoveGroup';
 
 export type SupplierRestrictionObj = {
-    supplierSiteCodeMap?: string;
+    supplierSiteCodeMap?: { [key: string]: string[] };
     supplierRestricted?: boolean;
     hasMultipleSupplier?: boolean;
     defaultSupplier?: string;
@@ -62,4 +62,12 @@ export enum ModelTypes {
     CmType,
     ExtendedCmRecord,
     ExtendedCaRecord,
+}
+
+export enum TraceableElements {
+    SERIAL_NUMBER = "Serial Number",
+    HEAT_CODE = "Heat Code",
+    TRACE_CODE = "Trace Code",
+    LOT_CODE = "Lot Code",
+    DATE_CODE = "Date Code"
 }

@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import jakarta.persistence.Tuple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -35,11 +36,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -480,7 +482,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS != 'APPROVED'");
         sql.append("        AND G_PLAN_APPR.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING')");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
-        sql.append("        AND G_PLAN_APPR.APPROVEDBY IN ( :approvalGroup )");
+        sql.append("        AND G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN ( :approvalGroup )");
+        sql.append("        AND G_PLAN_APPR.PLAN_APPROVAL_STATUS IS NULL");
         sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         addManufacturingPlanDTOGroupByString(sql);
         
@@ -502,7 +505,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     public GManufacturingPlan getLatestManufacturingPlanByPlanNumber(Long planNumber, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
-        sql.append(" SELECT * FROM G_MANUFACTURING_PLAN A  ");
+        sql.append(" SELECT A.* FROM G_MANUFACTURING_PLAN A  ");
         sql.append(" INNER JOIN ( ");
         sql.append(" SELECT MAX(PLAN_REVISION) PLAN_REVISION, PLAN_NUMBER, BUSINESS_UNIT FROM G_MANUFACTURING_PLAN ");
         sql.append(" GROUP BY PLAN_NUMBER, BUSINESS_UNIT ");
@@ -596,17 +599,23 @@ public class ManufacturingPlanDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         return getManufacturingPlan(planNumber, planRevision, businessUnitlist, planApprovalStatus, session);
     }
-    
+
     public GManufacturingPlan getManufacturingPlan(long planNumber, long planRevision, List<String> businessUnitlist, String planApprovalStatus, Session session) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitlist));
-        if(!isNullorEmpty(planApprovalStatus)) {
+        if (!isNullorEmpty(planApprovalStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "planApprovalStatus", planApprovalStatus));
         }
-        
-        return querySingle(session, GManufacturingPlan.class, conditions);
+
+        List<GManufacturingPlan> resultList = queryList(GManufacturingPlan.class, conditions, session);
+        if (resultList.isEmpty()) {
+            return null;
+        }
+        return resultList.stream()
+                .filter(x -> x.getBusinessUnit().equals(businessUnitlist.get(0)))
+                .findFirst().orElse(resultList.get(0));
     }
     
     public boolean cancelManufacturingPlanRevision(List<Object> objectToSaveOrUpdate, List<Object> objectToDelete, List<GOperation> operationCodes) {
@@ -963,6 +972,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
+                        trimObjectProperties(Arrays.asList(changeRecord));
                         session.merge(changeRecord);
                     } catch (Exception ex) {
                     }
@@ -978,6 +988,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
+                        trimObjectProperties(Arrays.asList(changeRecord));
                         session.merge(changeRecord);
                     } catch (Exception ex) {
                     }
@@ -993,6 +1004,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
+                        trimObjectProperties(Arrays.asList(changeRecord));
                         session.merge(changeRecord);
                     } catch (Exception ex) {
                     }
@@ -1575,10 +1587,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return response;
     }
 
-    public void cancelGInstruction(long planNumber, long planRevision, String businessUnit, String loginId, Session session) throws Exception{
+    public Map<SnSpecInstructions,SnSpecInstructions> cancelGInstruction(long planNumber, long planRevision, String businessUnit, String loginId, Session session) throws Exception{
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
+        Map<SnSpecInstructions,SnSpecInstructions> response = new HashMap<>();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
@@ -1610,6 +1623,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
                     BeanUtils.copyProperties(newInstruction, newExt);
                     session.saveOrUpdate(newInstruction);
+                    response.put(snSpecInstructionRecord, newInstruction);
                     newExt.setSnSpecInstructionsPk(newInstruction.getSnSpecInstructionsPk());
                     session.save(newExt);
                 } catch (Exception e) {
@@ -1617,6 +1631,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 }
             }
         }
+        return response;
     }
 
     public BaseDTO revertGInstruction(Long specInstSn, long changeEventNum, String businessUnit, Session session) {
@@ -1821,7 +1836,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_MANUFACTURING_PLAN.APPROVAL_MTSN ");
     }
     
-   public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {
+    public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -2213,7 +2228,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<String> result = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A INNER JOIN AC_ID_SUPPLIER_REL B\n");
+        sql.append("SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A").append(getNolockString()).append("\n")
+                .append("INNER JOIN AC_ID_SUPPLIER_REL B").append(getNolockString()).append("\n");
         sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
         if(siteCodeActivated) {
             sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
@@ -2233,5 +2249,141 @@ public class ManufacturingPlanDAO extends BaseDAO{
         };
 
         return result;
+    }
+
+    public List<Tuple> getManufacturingPlanForDashBoard(List<String> loginIds) {
+        StringBuilder sql = new StringBuilder(1024);
+        addLatestPlanRevisionSubQuery(sql);
+        sql.append("SELECT \n")
+                .append("   idToBum.BUSINESS_UNIT AS businessUnit, \n")
+                .append("   idToBum.LOGINID AS loginId, \n")
+                .append("   COUNT(DISTINCT mfgPlan.G_MANUFACTURING_PLAN_PK) AS planCount \n")
+                .append("FROM AC_IDS_BUM idToBum").append(getNolockString()).append("\n")
+                .append("JOIN G_MANUFACTURING_PLAN mfgPlan").append(getNolockString()).append("\n")
+                .append("   ON mfgPlan.BUSINESS_UNIT = idToBum.BUSINESS_UNIT \n")
+                .append("JOIN mfgPlanSubQuery\n")
+                .append("   ON mfgPlan.PLAN_NUMBER = mfgPlanSubQuery.PLAN_NUMBER\n")
+                .append("   AND mfgPlan.BUSINESS_UNIT = mfgPlanSubQuery.BUSINESS_UNIT\n")
+                .append("   AND mfgPlan.PLAN_REVISION = mfgPlanSubQuery.LATEST_PLAN_REVISION\n")
+                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString()).append("\n")
+                .append("   ON mfgPlan.PLAN_NUMBER = planAppr.PLAN_NUMBER \n")
+                .append("   AND mfgPlan.PLAN_REVISION = planAppr.PLAN_REVISION \n")
+                .append("   AND mfgPlan.BUSINESS_UNIT = planAppr.BUSINESS_UNIT \n")
+                .append("LEFT JOIN AC_ID_SECGRP_REL idToSec").append(getNolockString()).append("\n")
+                .append("   ON idToSec.LOGINID = idToBum.LOGINID \n")
+                .append("   AND idToSec.BUSINESS_UNIT = idToBum.BUSINESS_UNIT \n")
+                .append("LEFT JOIN G_SEC_TO_APPR_GRP secToAppr").append(getNolockString()).append("\n")
+                .append("   ON secToAppr.SECURITY_GROUP = idToSec.SECURITY_GROUP \n")
+                .append("   AND secToAppr.BUSINESS_UNIT = idToSec.BUSINESS_UNIT \n")
+                .append("WHERE \n")
+                .append("   idToBum.LOGINID IN (:loginIds) \n")
+                .append("   AND mfgPlan.PLAN_APPROVAL_STATUS != 'APPROVED' \n")
+                .append("   AND mfgPlan.R_STATUS = 'A' \n")
+                .append("   AND ( \n")
+                .append("       planAppr.APPROVEDBY").append(getCaseSensitiveCollation()).append("= secToAppr.APPROVAL_GROUP \n")
+                .append("       OR planAppr.APPROVEDBY ").append(getCaseSensitiveCollation()).append("= idToBum.LOGINID \n")
+                .append("   ) \n")
+                .append("   AND planAppr.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING') \n")
+                .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
+                .append("GROUP BY \n")
+                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
+        query.setParameter("loginIds", loginIds);
+        return query.list();
+    }
+
+    private void addLatestPlanRevisionSubQuery(StringBuilder sql) {
+        sql.append("WITH mfgPlanSubQuery AS (\n")
+                .append("    SELECT subPlan.PLAN_NUMBER, subPlan.BUSINESS_UNIT, MAX(subPlan.PLAN_REVISION) AS LATEST_PLAN_REVISION\n")
+                .append("    FROM G_MANUFACTURING_PLAN subPlan").append(getNolockString()).append("\n")
+                .append("    GROUP BY subPlan.PLAN_NUMBER, subPlan.BUSINESS_UNIT\n")
+                .append(")\n");
+    }
+
+    public List<Tuple> getManufacturingPlanForDashBoard(List<String> approvalGroups, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        addLatestPlanRevisionSubQuery(sql);
+        sql.append("SELECT \n")
+                .append("   planAppr.APPROVEDBY AS approvalGroup, \n")
+                .append("   COUNT(DISTINCT mfgPlan.G_MANUFACTURING_PLAN_PK) AS planCount \n")
+                .append("FROM G_MANUFACTURING_PLAN mfgPlan").append(getNolockString()).append("\n")
+                .append("JOIN mfgPlanSubQuery\n")
+                .append("   ON mfgPlan.PLAN_NUMBER = mfgPlanSubQuery.PLAN_NUMBER\n")
+                .append("   AND mfgPlan.BUSINESS_UNIT = mfgPlanSubQuery.BUSINESS_UNIT\n")
+                .append("   AND mfgPlan.PLAN_REVISION = mfgPlanSubQuery.LATEST_PLAN_REVISION\n")
+                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString()).append("\n")
+                .append("   ON mfgPlan.PLAN_NUMBER = planAppr.PLAN_NUMBER \n")
+                .append("   AND mfgPlan.PLAN_REVISION = planAppr.PLAN_REVISION \n")
+                .append("   AND mfgPlan.BUSINESS_UNIT = planAppr.BUSINESS_UNIT \n")
+                .append("WHERE \n")
+                .append("   mfgPlan.PLAN_APPROVAL_STATUS != 'APPROVED' \n")
+                .append("   AND mfgPlan.R_STATUS = 'A' \n")
+                .append("   AND mfgPlan.BUSINESS_UNIT = :businessUnit \n")
+                .append("   AND planAppr.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING') \n")
+                .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
+                .append("   AND planAppr.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN (:approvalGroups) \n")
+                .append("GROUP BY \n")
+                .append("   planAppr.APPROVEDBY");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
+        query.setParameter("approvalGroups", approvalGroups);
+        query.setParameter("businessUnit", businessUnit);
+        return query.list();
+    }
+
+    public List<Tuple> getGPlanApprovalList(List<String> loginIds) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT \n")
+                .append("   idToBum.BUSINESS_UNIT AS businessUnit, \n")
+                .append("   idToBum.LOGINID AS loginId, \n")
+                .append("   COUNT(DISTINCT planAppr.ITEM_VALUE) AS woCount \n")
+                .append("FROM AC_IDS_BUM idToBum").append(getNolockString()).append("\n")
+                .append("LEFT JOIN AC_ID_SECGRP_REL idToSec").append(getNolockString()).append("\n")
+                .append("   ON idToSec.LOGINID = idToBum.LOGINID \n")
+                .append("   AND idToSec.BUSINESS_UNIT = idToBum.BUSINESS_UNIT \n")
+                .append("LEFT JOIN G_SEC_TO_APPR_GRP secToAppr").append(getNolockString()).append("\n")
+                .append("   ON secToAppr.SECURITY_GROUP = idToSec.SECURITY_GROUP \n")
+                .append("   AND secToAppr.BUSINESS_UNIT = idToSec.BUSINESS_UNIT \n")
+                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString()).append("\n")
+                .append("   ON ( \n")
+                .append("       planAppr.APPROVEDBY ").append(getCaseSensitiveCollation()).append("= secToAppr.APPROVAL_GROUP \n")
+                .append("       OR planAppr.APPROVEDBY ").append(getCaseSensitiveCollation()).append("= idToBum.LOGINID \n")
+                .append("   ) \n")
+                .append("   AND planAppr.BUSINESS_UNIT = idToBum.BUSINESS_UNIT \n")
+                .append("WHERE \n")
+                .append("   idToBum.LOGINID IN (:loginIds) \n")
+                .append("   AND planAppr.PLAN_ITEM = 'WORK ORDER' \n")
+                .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
+                .append("GROUP BY \n")
+                .append("   idToBum.BUSINESS_UNIT, idToBum.LOGINID");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
+        query.setParameter("loginIds", loginIds);
+        return query.list();
+    }
+
+    public List<Tuple> getGPlanApprovalList(List<String> approvalGroups, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT \n")
+                .append("   planAppr.APPROVEDBY AS approvalGroup, \n")
+                .append("   COUNT(DISTINCT planAppr.ITEM_VALUE) AS woCount \n")
+                .append("FROM G_PLAN_APPR planAppr").append(getNolockString()).append("\n")
+                .append("WHERE \n")
+                .append("   planAppr.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN (:approvalGroups) \n")
+                .append("   AND planAppr.PLAN_ITEM = 'WORK ORDER' \n")
+                .append("   AND planAppr.PLAN_APPROVAL_STATUS IS NULL \n")
+                .append("   AND planAppr.BUSINESS_UNIT = :businessUnit \n")
+                .append("GROUP BY \n")
+                .append("   planAppr.APPROVEDBY");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<Tuple> query = session.createNativeQuery(sql.toString(), Tuple.class);
+        query.setParameter("approvalGroups", approvalGroups);
+        query.setParameter("businessUnit", businessUnit);
+        return query.list();
     }
 }

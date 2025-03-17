@@ -5,6 +5,7 @@
             <label class="wrap-lablel" style="width:160px;"  [attr.title]="vari[0].SPECIFIC_CRIT_CODE">{{vari[0].COMMON_CRITERIA_CODE }}</label>
             <input type="text" id="critCode" [disabled]="!domain.recordCreationInProcess" [(ngModel)]="domain.selectedListRow.critCode" class="form-control"
             (ngModelChange)="dataChanged()"  capitalize="true" name="critCode" autocomplete="off" maxlength="20"
+            (blur)="onCritCodeFocusOut()"
             (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:0')" />
         </div>
         <div class="col-md-3">
@@ -337,7 +338,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <button id='riCommonCriteriaDetailButton5' class="btn btn-md btn-primary" [disabled]="isScreenReadOnly || disableCustomFunction()" (click)="loadCustomElements()">
+                        <button id='riCommonCriteriaDetailButton5' class="btn btn-md btn-primary" [disabled]="isScreenReadOnly || disableCustomFunction() || !domain.selectedListRow.riCommCritPk" (click)="loadCustomElements()">
                             {{vari[0].CUSTOM}}
                         </button>
                     </div>
@@ -614,8 +615,13 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED }}</label>
-            <input id='riCommonCriteriaDetail43' type="date" [(ngModel)]="critDate" [disabled]="isScreenReadOnly" class="form-control"  readonly
-            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:61')" />                
+            <tip-date-field
+                inputId="riCommonCriteriaDetail43"
+                className="form-control"
+                [(value)]="critDate"
+                (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:61')" 
+                readOnly="true">
+            </tip-date-field>                
         </div>
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY }}</label>

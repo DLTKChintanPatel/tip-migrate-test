@@ -1,4 +1,5 @@
 import { TipAttachmentBarModule } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
@@ -11,11 +12,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { AssetFamilyFindFormModule } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module';
 import { AssetNumberFindFormModule } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
 import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
       CommonModule,
       FormsModule,
+		TipTrimSpaceModule,
       GridModule,
       AssetNumberFindFormModule,
       AssetFamilyFindFormModule,
@@ -24,6 +27,7 @@ import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfo
       DxHtmlEditorModule,
       DxTextBoxModule,
       TipAttributeDirectivesModule,
+      TipDateFieldModule,
       UIRouterModule.forChild({
           states: [
             riCommonCriteriaDetailState

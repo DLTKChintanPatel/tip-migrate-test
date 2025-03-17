@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -50,7 +52,8 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -70,6 +73,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -77,6 +81,7 @@ import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.DateUtils.getLastTimeOfDate;
 import static java.util.Map.entry;
 import static java.util.Objects.isNull;
 
@@ -123,11 +128,16 @@ public class QueryService {
     @Autowired
     private RiSetupDAO riSetupDAO;
 
+    @Autowired
+    private CustomElementDAO customElementDAO;
+
+
     private final Map<String, Long> RI_CUSTOM_FIELD_IDS = Map.ofEntries(
             entry("CUSTOM1", 1430L),
             entry("CUSTOM2", 1431L),
             entry("CUSTOM3", 1432L)
     );
+
 
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         if ("RI_M".equals(qType)) {
@@ -137,6 +147,9 @@ public class QueryService {
         Set<String> opNeeded = new HashSet<>();
 
         List<QFieldDTO> temp = queryDAO.getQueryFields(qType, userInfo.getBusinessUnit());
+        temp.stream().forEach(item -> item.setDisplayName(PropertyUtil.getString(item.getDisplayKey())));
+        List<QFieldDTO> sortedQFields = sortQFieldsByDisplayName(temp);
+        temp = sortedQFields;
         if ("SFE_TI".equals(qType) || "SFE_WO".equals(qType)) {
             List<QFieldDTO> temp2 = temp.stream().filter( item -> item.getId() < 100000).collect( Collectors.toList());
             temp = temp2;
@@ -475,12 +488,15 @@ public class QueryService {
                 // opGroup: date, valueType: doubledate
                 ds = value.get(0).toString();
                 dres = df.parse(ds);
+                dres = dateUtils.convertToUTCTimezone(dres);
                 varCnt++;
                 key = keyBase + Integer.toString(varCnt);
                 dates.put(key, dres);
                 temp = ":" + key;
                 ds2 = value.get(1).toString();
                 dres2 = df.parse(ds2);
+                dres2 = getLastTimeOfDate(dres2);
+                dres2 = dateUtils.convertToUTCTimezone(dres2);
                 varCnt++;
                 key = keyBase + Integer.toString(varCnt);
                 dates.put(key, dres2);
@@ -710,21 +726,15 @@ public class QueryService {
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
 
-        // Do for Case insensitive query for summary field
-        if ("SUMMARY".equals(field.getDisplayKey()) && value != null && value.size() > 0) {
-            template = template.replaceAll("col", "LOWER(col)");
-            for (int index = 0; index < value.size(); index++) {
-                value.set(index, value.get(index).toString().toLowerCase());
-            }
-        }
-
         //For checkbox datasegment false check includes both false and null
-        if("tfOnly".equals(opGroup) && "E".equals(value.get(0))) {
+        if("tfOnly".equals(opGroup) && CollectionUtils.isNotEmpty(value) && !"T".equals(value.get(0))) {
             String eitherCheck = template.replace("snip", "snip2");
             String additionalCheckForDataSegment = template.replace("=", "is");
             additionalCheckForDataSegment = additionalCheckForDataSegment.replace("'snip'", "NULL");
             template +=  " OR " + additionalCheckForDataSegment;
-            template += " OR " + eitherCheck;
+            if ("E".equals(value.get(0))) {
+                template += " OR " + eitherCheck;
+            }
         }
         
         if( "T".equals(field.getForceUpper()) && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text") ) {
@@ -750,6 +760,12 @@ public class QueryService {
             return varCnt;
         }
 
+        if(colName.startsWith("OFFLINE_NC_COUNT_FILTER")) {
+            Map<String, Boolean> offLineFilter = dto.getOfflineNonDbFilter();
+            offLineFilter.put("OFFLINE_NC_COUNT_FILTER", "T".equals(crit.getCriteriaValue().get(0)));
+            template = " 1=1 ";
+        }
+
         // add join(s) if needed
         String[] parts = colName.split("[.]");
         if(parts[0].startsWith("LOWER(")) {
@@ -767,7 +783,14 @@ public class QueryService {
                     join.setJoinText(jtext);
                     if(jtext.contains(tName)) {
                         newSelect.setDbField(tName + "." + parts[1]);
-                        newSelect.setSelectAs(tName + "_" + parts[1]);
+
+                        if (parts[1].equalsIgnoreCase("DATE_VALUE")) {
+                            GUiElements gUiElement = customElementDAO.getUiElementByElementId(Long.parseLong(parts[2]));
+                            String selectAs = gUiElement.getElementType().equalsIgnoreCase("date") ? "DATE_VALUE" : "DATE_TIME_VALUE";
+                            newSelect.setSelectAs(tName + "_" + selectAs);
+                        } else {
+                            newSelect.setSelectAs(tName + "_" + parts[1]);
+                        }
                     }
                 }
                 joins.addJoin(join);
@@ -1539,6 +1562,9 @@ public class QueryService {
             case "FME_CUSTOM_DATA":
                 columnName = "FMESN";
                 break;
+            case "RSK_CUSTOM_DATA":
+                columnName = "RSKSN";
+                break;
             default:
                 break;
         }
@@ -1632,5 +1658,19 @@ public class QueryService {
 
         crit.append(template);
         return varCnt;
+    }
+
+    public   List<QFieldDTO> sortQFieldsByDisplayName(List<QFieldDTO> temp) {
+        List<QFieldDTO> sortedQFieldList = new ArrayList<>();
+        Map<String, List<QFieldDTO>> groupes = temp.stream()
+                .collect(Collectors.groupingBy(QFieldDTO::getGroupingKey, LinkedHashMap::new, Collectors.toList()));
+
+        groupes.forEach((key, qFields) -> {
+            List<QFieldDTO> sortedQfields = qFields.stream()
+                    .sorted(Comparator.comparing(QFieldDTO::getDisplayName, String.CASE_INSENSITIVE_ORDER))
+                    .collect(Collectors.toList());
+            sortedQfields.forEach(qField -> sortedQFieldList.add(qField));
+        });
+        return sortedQFieldList;
     }
 }

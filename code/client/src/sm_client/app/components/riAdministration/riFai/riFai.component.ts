@@ -13,8 +13,10 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../comm
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
 
 @Component({
 	selector: 'ri-fai',
@@ -48,6 +50,8 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
+
+    @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
 
     constructor( public riFaiService: RiFaiService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService) {
         super( "riFai", riFaiDomain, tipSharedService, riFaiService);
@@ -281,6 +285,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0].supplierNumber) {
             this.domain.currentRecord.vnumber = selectedRow[0].supplierNumber;
+            this.validateSupplierAndGetSiteCodes();
         }
     }
 
@@ -318,6 +323,31 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                     onNoClick();
                 }
             })
+    }
+
+    isFaiIdentPopulated (): boolean {
+        if ( this.domain.userCanEdit && this.domain.currentRecord && !isNullOrUndefined(this.domain.currentRecord.risn) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    runReport () {
+        if ( this.domain.currentRecord.risn ) {
+            let params: RiFaiReportRequestDTO = {
+                'risn': this.domain.currentRecord.risn,
+                'businessUnit': this.userData.businessUnit,
+                'loginId': this.userData.loginId
+            };
+            
+            this.tipDowloadFileComponent.downloadFileFromServer( 
+            {
+                method: "PUT", 
+                name: 'ri/getFaiReport', 
+                fields: params
+            });
+        }
     }
 }
 

@@ -116,4 +116,11 @@ export interface GetItemMasterQueryRequestDTO extends BaseRequestDTO {
     segmentName?: string;
     handlingLifeMinutes?: number;
     storageLifeDays?: number;
+    skipRows?: number;
+    takeRows?: number;
+    requireTotalCount?: boolean;
+    loadOptions? : { [key: string]: string };
+    sortValue? : string;
+    filterValue? : string;
+    exportingData? : boolean;
 }

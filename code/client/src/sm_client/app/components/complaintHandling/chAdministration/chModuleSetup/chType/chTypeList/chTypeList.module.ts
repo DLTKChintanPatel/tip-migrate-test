@@ -1,4 +1,5 @@
 import { NgModule } from "@angular/core";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { ChTypeListComponent } from "./chTypeList.component";
@@ -13,6 +14,7 @@ import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/d
         CommonModule,
         GridModule,
         FormsModule,
+		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DownloadModuleTypeSettingsModule,
         UIRouterModule.forChild({
