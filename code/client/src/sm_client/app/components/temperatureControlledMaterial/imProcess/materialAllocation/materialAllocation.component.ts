@@ -345,7 +345,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             "mode": 'infinite'
         };
         gridConfig.height = 500;
-        gridConfig.keyExpr = [ 'imMaterialAllocationPk', 'workOrder' ];
+        gridConfig.keyExpr = [ 'imMaterialAllocationPk', 'workOrder', 'inventoryItemNumber' ];
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -354,7 +354,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             if (this.domain.lowerGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.domain.currentLowerSelectedRecord;
-                if (keys.length == 0 || isObjectNullOrEmpty(lastSelectedRow) || isNullOrUndefined(lastSelectedRow.imMaterialAllocationPk) || (lastSelectedRow.workOrder !== this.domain.currentUpperSelectedRecord.workOrder)) {
+                if (keys.length == 0 || isObjectNullOrEmpty(lastSelectedRow) || isNullOrUndefined(lastSelectedRow.imMaterialAllocationPk) || (lastSelectedRow.workOrder !== this.domain.currentUpperSelectedRecord.workOrder) || (lastSelectedRow.inventoryItemNumber !== this.lowerGridDataByInvItemNumber.materialAllocation.inventoryItemNumber)) {
                     e.component.selectRowsByIndexes([0]);
                 } else {
                     let newLowerSelectedRecord = !isNullOrUndefined(this.lowerGridDataByInvItemNumber) ?
@@ -362,7 +362,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                                                 : this.domain.currentLowerSelectedRecord;
                     let key = {
                         'imMaterialAllocationPk': newLowerSelectedRecord.imMaterialAllocationPk,
-                        'workOrder':              newLowerSelectedRecord.workOrder
+                        'workOrder':              newLowerSelectedRecord.workOrder,
+                        'inventoryItemNumber':    newLowerSelectedRecord.inventoryItemNumber
                     }
                     e.component.selectRows([key], false);
                     this.lowerGridDataByInvItemNumber = null;
