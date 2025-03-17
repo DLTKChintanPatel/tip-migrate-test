@@ -966,7 +966,7 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions,
                                                        int limit, Map<String, Set<String>> supplierSiteCodeMap, String loginid,
-                                                            boolean isSupplierRestricted, boolean siteCodeActivated, String businessUnit) {
+                                                            boolean isSupplierRestricted, boolean siteCodeActivated, String businessUnit, boolean fromDashboard) {
 
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -1088,7 +1088,12 @@ public class DMDocumentDAO extends BaseDAO {
         }
         
         sql.append("WHERE DM_DOCUMENT.DM_TYPE_CODE IN ( :dmTypes ) \n");
-        sql.append("AND DM_DOCUMENT.BUSINESS_UNIT IN (:buList) \n");
+        if(Boolean.TRUE.equals(fromDashboard)){
+            sql.append("AND DM_DOCUMENT.BUSINESS_UNIT = :businessUnit\n");
+        }
+        else{
+            sql.append("AND DM_DOCUMENT.BUSINESS_UNIT IN (:buList) \n");
+        }
         
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
@@ -1114,6 +1119,9 @@ public class DMDocumentDAO extends BaseDAO {
 
         query.setParameterList("dmTypes", dmTypes);
         query.setParameterList("buList", buList);
+        if(Boolean.TRUE.equals(fromDashboard)){
+            query.setParameter("businessUnit", businessUnit);
+        }
 
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
