@@ -2892,7 +2892,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     canMarkUnapproved() {
         if (this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.amType) {
             let amType = this.auditCriteriaAndDetails.amType;
-            if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+            if ((this.domain.amRecord.auditStatus != 'S' && this.domain.amRecord.auditStatus != 'C') || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
                 return false;
             }
             return true;
