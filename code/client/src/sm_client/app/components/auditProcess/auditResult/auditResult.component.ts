@@ -535,6 +535,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.selectedRows = e.key;
                 e.component.selectRows(e.key, false);
             }
+            if (e.column.allowEditing) {
+                e.component.editCell(e.rowIndex, e.columnIndex);
+            }
         };
 
         this.gridConfig.onEditingStart = (e) => {
