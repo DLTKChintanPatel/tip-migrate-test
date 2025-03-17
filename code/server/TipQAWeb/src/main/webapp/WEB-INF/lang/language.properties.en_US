@@ -12291,3 +12291,4 @@ PLEASE_ENTER_ONE_OR_MORE_COMMA_DELIMITED_SPECIAL_CHARACTERS_BEFORE_CONTINUING=Pl
 WARNING_ENTER_CUSTOMER_COUNTRY=Please enter a Customer Contry before continuing.
 CM_ESCALATION=Escalation
 PLEASE_ENTER_DATE_CREATED=Please enter a Date Created
+NC_TYPES_CANNOT_BE_IMPORTED_TO_MASTER_BU=NC Types cannot be Imported to an Master Business Unit, Skipping NC Type Import
