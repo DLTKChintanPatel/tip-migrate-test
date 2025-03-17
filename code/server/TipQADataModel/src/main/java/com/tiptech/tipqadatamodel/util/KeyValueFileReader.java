@@ -18,14 +18,7 @@ public class KeyValueFileReader {
                 Pattern pattern = Pattern.compile(searchKey + "=\"([^\"]+)\"");
                 Matcher matcher = pattern.matcher(content);
                 if (matcher.find()) {
-                    String matchedValue = "Pattern not found in the file.";
-                    if(searchKey.equals("port")) {
-                        if(matcher.find()) {
-                            matchedValue = matcher.group(1);
-                        }
-                    } else {
-                        matchedValue = matcher.group(1);
-                    }
+                    String matchedValue = matcher.group(1);
                     System.out.println(matchedValue);
                 } else {
                     System.out.println("Pattern not found in the file.");
