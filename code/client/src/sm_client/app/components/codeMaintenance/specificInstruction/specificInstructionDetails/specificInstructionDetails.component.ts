@@ -403,7 +403,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!this.specificInstructionRecord.routeCode) {
                 this.specificInstructionRecord.routeNumber = "";
             }
-            if (!this.objectIsEmpty(this.domain.selectedStep)) {
+            if (!objectIsEmpty(this.domain.selectedStep)) {
                 this.specificInstructionRecord.operationCode = this.domain.selectedStep.operationCode;
                 this.specificInstructionRecord.stepOrder = this.domain.selectedStep.stepOrder;
                 this.specificInstructionRecord.stepOrderSub = this.domain.selectedStep.stepOrderSub;
@@ -558,7 +558,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.isInMfgPlanSpecificInstruction()) {
             let planApprovalStatus;
             let specificInstructionsPlanNumber;
-            if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)) {
+            if (!objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)) {
                 planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
                 specificInstructionsPlanNumber = this.domain.currentSelectedSpecificInstructionRecord.planNumber;
             }
