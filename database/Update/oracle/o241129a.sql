@@ -30,6 +30,26 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			--			Put all SQL statements here
 			-- ----------------------------------------------------------------------
+			
+			SELECT COUNT(*) INTO res FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'STG_RECEIVER' AND COLUMN_NAME = 'IS_SERIALIZED';
+			IF res > 0 THEN
+				SELECT COUNT(*) INTO res FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'STG_RECEIVER' AND COLUMN_NAME = 'IS_SERIAL_CONTROLLED';
+				IF res > 0 THEN
+				BEGIN
+					EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER DROP COLUMN IS_SERIALIZED';
+				END;
+				ELSE
+				BEGIN
+					EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER RENAME COLUMN IS_SERIALIZED TO IS_SERIAL_CONTROLLED';
+					EXCEPTION
+					WHEN column_not_exists THEN
+						NULL;
+					WHEN duplicate_column_name THEN
+						NULL;
+				END;
+				END IF;
+			END IF;
+			
 			BEGIN
 				EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER RENAME COLUMN IS_SERIALIZED TO IS_SERIAL_CONTROLLED';
 				EXCEPTION
