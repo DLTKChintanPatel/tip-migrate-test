@@ -676,7 +676,7 @@ export class IpInspectCommonController extends BaseComponentController {
         if (!populateOnlyCustomFields) {
             this.domain.inspectDetails.ipRec.partNumber = itemMasterRec.partNumber;
             this.domain.inspectDetails.ipRec.partDesc = itemMasterRec.partDesc;
-            this.domain.inspectDetails.ipRec.partRevision = itemMasterRec.partRevision;
+            this.domain.inspectDetails.ipRec.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : itemMasterRec.partRevision;
             this.domain.inspectDetails.ipRec.partCriticalityCode = itemMasterRec.partCriticalityCode;
         }
         if (flowableCustomElements && flowableCustomElements.length > 0) {
@@ -2892,7 +2892,7 @@ export class IpInspectCommonController extends BaseComponentController {
             });
             this.partNumberModified = true;
             this.getPartNumberData().then( () => {
-                this.newRec.partRevision = this.domain.part.partRevision;
+                this.newRec.partRevision = this.getPartRevForIp() ? this.getPartRevForIp() : this.domain.part.partRevision;
             });
             this.autoFillProcessCodes();
         }
@@ -2942,7 +2942,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
     setItemMasterRelatedFieldsInCreateIpModal(itemMasterRecord) {
         this.newRec.partDesc = itemMasterRecord ? itemMasterRecord.partDesc : null;
-        this.newRec.partRevision = itemMasterRecord ? itemMasterRecord.partRevision : null;
+        this.newRec.partRevision = this.getPartRevForIp() ? this.getPartRevForIp() : (itemMasterRecord ? itemMasterRecord.partRevision : null);
         this.newRec.commRefNum = itemMasterRecord ? itemMasterRecord.commRefNum : null;
         this.newRec.drawingNumber = itemMasterRecord ? itemMasterRecord.drawingNumber : null;
         this.newRec.factoryCode = itemMasterRecord ? itemMasterRecord.factoryCode : null;
@@ -3512,7 +3512,7 @@ export class IpInspectCommonController extends BaseComponentController {
         let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
         if (!preventCreatingIP) {
             this.newRec.partDesc = null;
-            this.newRec.partRevision = null;
+            this.newRec.partRevision = this.getPartRevForIp();
             this.autoFillProcessCodes();
             this.getPartNumberData();
             this.setFlagOfIpCreationValidation(true);
@@ -4304,4 +4304,8 @@ export class IpInspectCommonController extends BaseComponentController {
     partNumberChanged() {
         this.partNumberModified = true;
     }
+
+    getPartRevForIp(): string {
+        return lodash.get(this.newRec, "partRevision", null);
+    } 
 }

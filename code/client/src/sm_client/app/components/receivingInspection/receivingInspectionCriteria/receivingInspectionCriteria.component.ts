@@ -498,7 +498,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.setEditingStatus();
         }
         this.setMeasurementFailed();
-        this.riCriteriaGridDataSource.refreshMapSource();
+        if (!lodash.isUndefined(this.riCriteriaGridDataSource)) {
+            this.riCriteriaGridDataSource.refreshMapSource();
+        }
         this.loadAuxillaryData().then(() => {
             this.domain.previewCriteria = false;
             this.domain.initiationCriteria = false;
