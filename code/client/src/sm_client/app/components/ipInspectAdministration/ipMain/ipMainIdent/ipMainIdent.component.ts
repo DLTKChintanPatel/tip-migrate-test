@@ -419,7 +419,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         
         this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
         this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
-        this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+        if (isNullOrEmpty(this.domain.inspectDetails.ipRec.partRevision)) {
+            this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+        }
         this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
         this.autoFillProcessCodes();
         this.valChanged();
@@ -427,7 +429,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
     partSubLoad(): void {
         this.domain.inspectDetails.ipRec.partDesc = null;
-        this.domain.inspectDetails.ipRec.partRevision = null;
         this.autoFillProcessCodes();
         this.getPartNumberData();
     }
@@ -445,7 +446,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 } else {
                     this.domain.part = idata.itemMaster;
                     this.domain.inspectDetails.ipRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
-                    this.domain.inspectDetails.ipRec.partRevision = this.domain.part.partRevision ? this.domain.part.partRevision : null;
+                    if (isNullOrEmpty(this.domain.inspectDetails.ipRec.partRevision)) {
+                        this.domain.inspectDetails.ipRec.partRevision = this.domain.part.partRevision;
+                    }
                 }
             });
         }
