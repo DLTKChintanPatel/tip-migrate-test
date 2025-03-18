@@ -9,6 +9,7 @@ import { DmTypeActivation }  from './dmTypeActivation.component';
 import { dmTypeActivationState } from './dmTypeActivation.state';
 import { BrowserModule } from "@angular/platform-browser";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -19,6 +20,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     NotificationTemplateFindFormModule,
     ReassigneeFindFormModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         dmTypeActivationState

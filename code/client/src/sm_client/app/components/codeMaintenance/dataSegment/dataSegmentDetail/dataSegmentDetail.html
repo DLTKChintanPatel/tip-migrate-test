@@ -265,7 +265,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].DATA_CAPTURE_LEVEL}}">{{vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <input id='dataSegmentDetail16' type="radio" value="O"
+                        <input id='dataSegmentDetail16' type="radio" value="O" name="dataCaptureLevel"
                         [(ngModel)]="segmentRecord.dataCaptureLevel" (ngModelChange)="dataModified()"
                         [disabled]="!canChangeDataCaptureLevel() || domain.viewOnly || screenIsViewOnly"
                         (focus)="helpModalListener(vari[0].OPERATION, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:13')" />
@@ -274,7 +274,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input id='dataSegmentDetail17' type="radio" value="P"
+                        <input id='dataSegmentDetail17' type="radio" value="P" name="dataCaptureLevel"
                         [(ngModel)]="segmentRecord.dataCaptureLevel" (ngModelChange)="dataModified(); updatePreviewElement();"
                         [disabled]="!canChangeDataCaptureLevel() || domain.viewOnly || screenIsViewOnly"
                         (focus)="helpModalListener(vari[0].PIECE, 'Data_Capture_Level', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:14')" />
@@ -289,7 +289,7 @@
                 <legend class="scheduler-border" attr.title="{{vari[0].SEGMENT_STYLE}}">{{vari[0].SEGMENT_STYLE}}</legend>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input id='dataSegmentDetail18' type="radio" value="F" attr.title="{{vari[0].FORM_DATA}}"
+                        <input id='dataSegmentDetail18' type="radio" value="F" attr.title="{{vari[0].FORM_DATA}}" name="segmentStyle"
                         [(ngModel)]="segmentRecord.segmentStyle" (ngModelChange)="dataModified();"
                         [disabled]="isSegmentStyleDisabled() || domain.viewOnly || screenIsViewOnly" (click)="segmentStyleChanged()" />
                         <label>{{vari[0].FORM_DATA}}</label>
@@ -297,7 +297,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input id='dataSegmentDetail19' type="radio" value="I" attr.title="{{vari[0].INCREMENTAL}}"
+                        <input id='dataSegmentDetail19' type="radio" value="I" attr.title="{{vari[0].INCREMENTAL}}" name="segmentStyle"
                         [(ngModel)]="segmentRecord.segmentStyle" (ngModelChange)="dataModified();"
                         [disabled]="isSegmentStyleDisabled() || domain.viewOnly || screenIsViewOnly" (click)="segmentStyleChanged()" />
                         <label>{{vari[0].INCREMENTAL}}</label>
@@ -306,24 +306,24 @@
             </fieldset>
             <br>
         </div>
-        <div class="col-md-4 col-sm-4" [hidden]="segmentRecord?.appliesToFleetManagement">
+        <div class="col-md-4 col-sm-4" [hidden]="!segmentRecord?.appliesToFleetManagement">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].FORM_DATA}}">{{vari[0].FORM_DATA}}</legend>
                 <div class="row">
                     <div class="col-sm-4">
-                        <input id='dataSegmentDetail20' type="radio" value="O" attr.title="{{vari[0].DATA_ONLY}}"
+                        <input id='dataSegmentDetail20' type="radio" value="O" attr.title="{{vari[0].DATA_ONLY}}" name="segmentStyleFormData"
                         [(ngModel)]="segmentRecord.segmentStyleFormData" (ngModelChange)="dataModified();"
                         [disabled]="segmentRecord?.segmentStyle != 'F' || domain.viewOnly || screenIsViewOnly"  />
                         <label>{{vari[0].DATA_ONLY}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input id='dataSegmentDetail21' type="radio" value="H" attr.title="{{vari[0].MAINTAIN_MAXIMUM}}"
+                        <input id='dataSegmentDetail21' type="radio" value="H" attr.title="{{vari[0].MAINTAIN_MAXIMUM}}" name="segmentStyleFormData"
                         [(ngModel)]="segmentRecord.segmentStyleFormData" (ngModelChange)="dataModified();"
                         [disabled]="segmentRecord?.segmentStyle != 'F'|| domain.viewOnly || screenIsViewOnly" />
                         <label>{{vari[0].MAINTAIN_MAXIMUM}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input id='dataSegmentDetail22' type="radio" value="L" attr.title="{{vari[0].MAINTAIN_MINIMUM}}"
+                        <input id='dataSegmentDetail22' type="radio" value="L" attr.title="{{vari[0].MAINTAIN_MINIMUM}}" name="segmentStyleFormData"
                         [(ngModel)]="segmentRecord.segmentStyleFormData" (ngModelChange)="dataModified();"
                         [disabled]="segmentRecord?.segmentStyle != 'F'|| domain.viewOnly || screenIsViewOnly" />
                         <label>{{vari[0].MAINTAIN_MINIMUM}}</label>
@@ -376,14 +376,14 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-6" >
                         <label class="fixed-length">
-                            <input id='dataSegmentDetail27' type="radio" value="S"
+                            <input id='dataSegmentDetail27' type="radio" value="S" name="machineDataRetrievalMethod"
                             [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly" 
                             [(ngModel)]="segmentRecord.machineDataRetrievalMethod" (ngModelChange)="dataModified()"> {{ vari[0].STATIC }}
                         </label>
                     </div>
                     <div class="col-sm-6" >
                         <label class="fixed-length">
-                            <input id='dataSegmentDetail28' type="radio" value="P"
+                            <input id='dataSegmentDetail28' type="radio" value="P" name="machineDataRetrievalMethod"
                             [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly" 
                             [(ngModel)]="segmentRecord.machineDataRetrievalMethod" (ngModelChange)="dataModified()"> {{ vari[0].POLLING }}
                         </label>
@@ -409,18 +409,18 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" attr.title="{{vari[0].ASSET_FAMILY_SELECT}}">{{vari[0].ASSET_FAMILY_SELECT}}</legend>
                     <div class="col-sm-4">
-                        <input id='dataSegmentDetail30' type="radio" value="assetNumber" [disabled]="domain.viewOnly || screenIsViewOnly"
+                        <input id='dataSegmentDetail30' type="radio" value="assetNumber" [disabled]="domain.viewOnly || screenIsViewOnly" name="assetInputType"
                         [(ngModel)]="segmentRecord.assetInputType" (ngModelChange)="assetInputTypeChanged()"
                         (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:15')" />
                         <label>{{vari[0].ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input id='dataSegmentDetail31' type="radio" value="assetFamily" [disabled]="domain.viewOnly || screenIsViewOnly"
+                        <input id='dataSegmentDetail31' type="radio" value="assetFamily" [disabled]="domain.viewOnly || screenIsViewOnly" name="assetInputType"
                         [(ngModel)]="segmentRecord.assetInputType" (ngModelChange)="assetInputTypeChanged()"/>
                         <label>{{vari[0].ASSET_FAMILY}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input id='dataSegmentDetail32' type="radio" value="undefined" [disabled]="domain.viewOnly || screenIsViewOnly"
+                        <input id='dataSegmentDetail32' type="radio" value="undefined" [disabled]="domain.viewOnly || screenIsViewOnly" name="assetInputType"
                         [(ngModel)]="segmentRecord.assetInputType" (ngModelChange)="assetInputTypeChanged()"/>
                         <label>{{vari[0].UNDEFINED}}</label>
                     </div>

@@ -86,7 +86,12 @@
                     <label >{{vari[0].DATE_OF_SESSION}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
-                    <input id='spcPastResultsQuery9' type="date" class="form-control input" max="9999-12-31" [(ngModel)]="domain.query.sessionDate" (focus)="helpModalListener(vari[0].DATE_OF_SESSION, 'Date_of_Session', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:7')">
+                    <tip-date-field
+                        inputId="spcPastResultsQuery9"
+                        className="form-control input"
+                        [(value)]="domain.query.sessionDate"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_OF_SESSION, 'Date_of_Session', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:7')">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="row equal-margin">

@@ -2567,6 +2567,15 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         for(Long popupId: popupIdList) {
             List<PopupReportData> popupReportDTOList = new ArrayList<>();
             TipPopupRequestDTO popupRequestDTO = new TipPopupRequestDTO(popupId, caSn, letter, true, businessUnit);
+            if (popupId == EnumTypes.TIP_POPUPS_TYPES.SUPPLIER_RECOVERY_POPUP.getValue() || popupId == EnumTypes.TIP_POPUPS_TYPES.CA_6M_POPUP.getValue() ||
+                popupId == EnumTypes.TIP_POPUPS_TYPES.CA_FIVE_WHY_POPUP.getValue()) {
+                /*Jim Comment in 2324829 - Please fix the code, so it skips over the Supplier Recovery popup and create a
+                 separate ticket requesting the pop-up report design.
+                 Same for CA 6M popup
+                 5 why popup is handling separately
+                 */
+                continue;
+            }
             TipPopupRequestResponseDTO popupResponseDTO = commonCodeMaintService.getTipPopupData(popupRequestDTO);
 
             if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_CONCLUSION_POPUP.getValue())) {

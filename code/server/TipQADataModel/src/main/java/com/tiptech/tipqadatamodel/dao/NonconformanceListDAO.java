@@ -37,6 +37,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -568,13 +569,29 @@ public class NonconformanceListDAO extends BaseDAO {
             sortOrder = sortOptions.getRight();
         }
         if (loadOptions.containsKey("filter")) {
+            StringBuilder delayMinQuery = new StringBuilder();
+            delayMinQuery.append("SELECT 1 ")
+                    .append("FROM NC_AGING ")
+                    .append("WHERE NC_AGING.NCSN = NONCONFORM.NCSN ")
+                    .append("AND NC_AGING.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT ")
+                    .append("GROUP BY NC_AGING.NCSN, NC_AGING.BUSINESS_UNIT ")
+                    .append("HAVING SUM(NC_AGING.DELAY_MIN)");
+
             Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+
+            filterString = getTransformedFilterWithNestedQuery(filterString, "NC_AGING.DELAY_MIN", delayMinQuery.toString());
+
+            filterString = getTransformBooleanValues(filterString, "NC_TYPE_HIST.PHYSICAL_ACCOUNTABILITY");
+
+            String falsyOnHoldQuery = "(NC_HOLD_REL.IS_ON_HOLD = 'F' OR NC_HOLD_REL.IS_ON_HOLD IS NULL or NC_HOLD_REL.IS_ON_HOLD = '')";
+            filterString = filterString.replace("NC_HOLD_REL.IS_ON_HOLD <> 'T'", falsyOnHoldQuery);
+            filterString = filterString.replace("NC_HOLD_REL.IS_ON_HOLD = 'F'", falsyOnHoldQuery);
         }
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 

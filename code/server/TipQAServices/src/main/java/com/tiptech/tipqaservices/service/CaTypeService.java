@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSecToCaType;
 import com.tiptech.tipqadatamodel.domain.NcTypeCaTypeRel;
@@ -59,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelUpdateSaveRequestDTO;
@@ -164,6 +167,9 @@ public class CaTypeService {
 
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private LocationDAO locationDAO;
 
     
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
@@ -330,6 +336,16 @@ public class CaTypeService {
             response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
             return response;
         }
+
+        if(!StringHelper.isNullorEmpty(request.getCaTypeApprGroupRelRecord().getLocateCode())) {
+            GLocationCodes locationRecord = locationDAO.getLocationCodeByModule(businessUnits, "CA",
+                    request.getCaTypeApprGroupRelRecord().getLocateCode().toUpperCase());
+            if (isNull(locationRecord)) {
+                response.setMessage("INVALID_LOCATION_CODE");
+                return response;
+            }
+        }
+
         if(request.isIsNew()) {
             newCaApprovalsRecord.setCaApprovalsPk(0);
             newCaApprovalsRecord.setBusinessUnit(request.getCaTypeApprGroupRelRecord().getBusinessUnit());

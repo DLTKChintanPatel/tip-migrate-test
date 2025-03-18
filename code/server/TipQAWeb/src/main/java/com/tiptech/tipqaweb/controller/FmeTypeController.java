@@ -12,8 +12,6 @@ import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
@@ -33,14 +31,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 @RestController(value = "FmeTypeController")
 public class FmeTypeController {
@@ -420,25 +416,6 @@ public class FmeTypeController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmeTypesForReportResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "fme/getFmeTypeCaRelation", method = RequestMethod.PUT)
-    public @ResponseBody
-    FmeTypeCaRelationResponseDTO getFmeTypeCaRelation(@RequestBody FmeTypeCaRelationRequestDTO aRequest) {
-        FmeTypeCaRelationResponseDTO response = null;
-        //this end-point is being called from the find-form component tip-linked-ca-creation-prompt
-        try {
-            if (aRequest != null && aRequest.validate()) {
-                response = fmeTypeService.getFmeTypeCaRelation(aRequest);
-            }
-
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new FmeTypeCaRelationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

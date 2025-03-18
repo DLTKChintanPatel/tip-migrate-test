@@ -154,7 +154,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     doesUserHaveEditAccessOnTab(tabAccessKey: string) {
-        return this.getUserHasEditAccess(this) && lodash.get(this.userData, "menuAccessMap." + tabAccessKey + ".accessType", "N") == 'E';
+        return this.getUserHasEditAccess(this) && this.userData.menuAccessMap[tabAccessKey]?.accessType == 'E';
     }
 
     saveGtMasterDataToDb(cleanup?: boolean) {

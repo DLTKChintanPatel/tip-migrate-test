@@ -28,5 +28,5 @@ export interface NcHistoryReportRequestDTO extends BaseInterface{
     showSqlQuery?: boolean;
     isReportTypePDF?: boolean;
     includeInactiveTypes?: boolean;
-    supplierSiteCodeMap?: Map<String, Set<String>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

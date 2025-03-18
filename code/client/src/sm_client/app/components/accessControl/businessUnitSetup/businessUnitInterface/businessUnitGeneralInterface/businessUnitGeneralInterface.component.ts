@@ -204,7 +204,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             } else {
                 this.interfaceProfiles = data.interfaceProfileToBuDTO as InterfaceProfileToBuDTOExt[];
                 if (this.domain.currentBuRecord.businessUnit == this.userData.businessUnit) {
-                    this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(this.interfaceProfiles);
+                    this.userData.interfaceProfileListForCurrentBU = data.interfaceProfileToBuDTO;
                 }
                 if (this.interfaceProfiles) {
                     this.interfaceProfiles = this.interfaceProfiles.map(row => {

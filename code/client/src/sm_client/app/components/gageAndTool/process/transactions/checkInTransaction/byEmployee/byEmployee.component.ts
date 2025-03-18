@@ -166,7 +166,6 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
             this.loadStockRoomLocation(row);
         });
 
-        treeList.refresh();
         super.cancelChanges();
     }
 

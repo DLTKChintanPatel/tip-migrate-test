@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 //import com.fasterxml.jackson.databind.JsonArray;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
@@ -403,18 +404,6 @@ public class AuditDAO extends BaseDAO{
         return amRecord; 
     }
     
-    public List<String> getCaTypesBasedOnAmType(String amType, List<String> businessUnits){
-        String sql = " SELECT CA_TYPE FROM AM_TYPE_CA_TYPE_REL WHERE AM_TYPE = :amType AND BUSINESS_UNIT IN (:businessUnits)";
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("amType", amType);
-        query.setParameter("businessUnits", businessUnits);
-        
-        List<String> caTypes = query.list();
-        return caTypes; 
-    }
-    
     public List<AmType> getAmType(String supplierStatus, List<String> businessUnits){
 
         List<QueryCondition> conditions = new ArrayList<>();
@@ -456,7 +445,7 @@ public class AuditDAO extends BaseDAO{
         }
 
         if(!isNull(editAllowedAudit) && !editAllowedAudit.isEmpty()) {
-            conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypeCode));
+            conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", editAllowedAudit));
 
         }
 
@@ -1170,7 +1159,7 @@ public class AuditDAO extends BaseDAO{
             currentDate = "SYSDATE";
         }
 
-        if(loadOptions.containsKey("sort")){
+        if(loadOptions != null && loadOptions.containsKey("sort")){
             String sortOptionsString = loadOptions.get("sort");
             try {
                 JsonNode rootNode = objectMapper.readTree(sortOptionsString);
@@ -1189,7 +1178,7 @@ public class AuditDAO extends BaseDAO{
             }
         }
 
-        if(loadOptions.containsKey("filter")){
+        if(loadOptions != null && loadOptions.containsKey("filter")){
             try{
                 JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
                 filterString = parseFilterOptionsToSqlString(rootNode);
@@ -1783,7 +1772,7 @@ public class AuditDAO extends BaseDAO{
             return baseResultInfo.toString();
         }
         StringBuilder filterString = new StringBuilder();
-
+        filterOptions = paginationUtilDAO.removeNullFromFilterOption(filterOptions);
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
@@ -1798,6 +1787,7 @@ public class AuditDAO extends BaseDAO{
 
         return filterString.toString();
     }
+
 
 //    private static boolean isComparisonOperator(String operator) {
 //        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
@@ -3144,6 +3134,7 @@ public class AuditDAO extends BaseDAO{
         sql.append(" from AM_RECORD am \n");
         sql.append(" LEFT JOIN CORRECT ca on am.amsn = ca.MOD_LINK_SN and am.BUSINESS_UNIT = ca.BUSINESS_UNIT \n");
         sql.append(" LEFT JOIN AM_AUDIT_TO_PROC ON (am.AMSN = AM_AUDIT_TO_PROC.AMSN AND am.BUSINESS_UNIT = AM_AUDIT_TO_PROC.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN AM_AUDIT_TO_PN ON (am.AMSN = AM_AUDIT_TO_PN.AMSN AND am.BUSINESS_UNIT = AM_AUDIT_TO_PN.BUSINESS_UNIT) \n");
         sql.append(" Where am.BUSINESS_UNIT in :businessUnitList \n");
         sql.append(" and ca.MOD_LINK_FROM = 'AM' \n");
         sql.append(" and am.AUDIT_TYPE in :auditType \n");
@@ -3252,10 +3243,10 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
            if(req.getPartNumber().contains("_") || req.getPartNumber().contains("%"))
            {
-               sql.append("and ca.CA_PN LIKE :partNumber\n");
+               sql.append("and AM_AUDIT_TO_PN.PART_NUMBER LIKE :partNumber\n");
            }
            else{
-               sql.append("and ca.CA_PN = :partNumber\n");
+               sql.append("and AM_AUDIT_TO_PN.PART_NUMBER = :partNumber\n");
            }
         }
 
@@ -3348,20 +3339,10 @@ public class AuditDAO extends BaseDAO{
         return response;
     } 
     
-    public List<Correct> getCaForAmRelation(Long amsn, String pn, List<String> businessUnit){
+    public List<Correct> getCaForAmRelation(Long amsn, List<String> businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"modLinkSn", amsn));
         conditions.add(new QueryCondition(ConditionType.EQ,"modLinkFrom", "AM"));
-        if(!StringHelper.isNullorEmpty(pn)){
-           if(pn.contains("_") || pn.contains("%"))
-           {
-               conditions.add(new QueryCondition(ConditionType.LIKE,"caPn", pn));
-           }
-           else{
-               conditions.add(new QueryCondition(ConditionType.EQ,"caPn", pn));
-           }
-        }
-
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
         List<Correct> result = queryList(Correct.class, conditions);
         return result;

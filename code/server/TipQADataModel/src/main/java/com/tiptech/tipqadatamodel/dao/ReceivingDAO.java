@@ -1472,7 +1472,13 @@ public class ReceivingDAO extends BaseDAO {
 
             List<Object[]> qryResponse = query.list();
 
-            qryResponse.stream().map((item) -> new InspectionPlanDTO(item)).forEachOrdered((dto) -> {
+            qryResponse.stream().map((item) -> {
+                try {
+                    return new InspectionPlanDTO(item);
+                } catch (Exception e) {
+                    throw new RuntimeException(e.getMessage(), e);
+                }
+            }).forEachOrdered((dto) -> {
                 response.add(dto);
             });
 //        }
@@ -3550,8 +3556,8 @@ public class ReceivingDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addScalar("MAXREV", StandardBasicTypes.LONG);
         query.setParameter("riNumResultFk", riNumResultFk);
-        long max = (Long)query.uniqueResult();
-        return max;
+        Long max = (Long)query.uniqueResult();
+        return isNull(max) ? 0 : max.longValue();
     }
 
     @Transactional

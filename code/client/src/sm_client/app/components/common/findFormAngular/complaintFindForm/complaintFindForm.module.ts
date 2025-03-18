@@ -12,6 +12,7 @@ import { ProductGroupFindFormModule } from '../productGroupFindForm/productGroup
 import { ProjectFindFormModule } from '../projectFindForm/projectFindForm.module';
 import { ProgramFindFormModule } from '../programFindForm/programFindForm.module';
 import { CustomerFindFormModule } from '../customerFindForm/customerFindForm.module';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -26,6 +27,7 @@ import { CustomerFindFormModule } from '../customerFindForm/customerFindForm.mod
         ProjectFindFormModule,
         ProgramFindFormModule,
         CustomerFindFormModule,
+        TipDateFieldModule
     ],
     declarations: [
         ComplaintFindFormComponent

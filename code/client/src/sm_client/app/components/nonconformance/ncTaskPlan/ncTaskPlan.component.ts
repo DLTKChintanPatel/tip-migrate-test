@@ -1677,7 +1677,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         let key = datagrid.getKeyByRowIndex(rowIndex);
         this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == key.tpsn));
         this.reassignFindForm.loadComponent().then(element => {
-            element.showPersonApprovalFindForm(false);
+            let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, 
+                this.domain.supplierRestrictionObj.supplierRestricted, true, true);
+            element.showPersonApprovalFindForm(false, supplierRestObj);
         });
     }
 

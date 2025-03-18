@@ -21,6 +21,7 @@ import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partF
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'customer-master-part-number-relation',
@@ -162,7 +163,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     setScreenData() : void {
-        if (this.domain.selectedCustomerPartRel.length > 0) {
+        if (!listNullOrEmpty(this.domain.selectedCustomerPartRel)) {
             this.selectedPartNumberIndex = 0;
             this.selectedPartNumber = this.domain.selectedCustomerPartRel[this.selectedPartNumberIndex];
             this.partNumberDataObj = this.domain.selectedCustomerPartRel;
@@ -188,13 +189,17 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
-                        $( '#custPartNum' ).focus();
+                        setTimeout(() => {
+							this.doFocus('custPartNum');
+						}, 10);
                     });
                 } else if (!data.itemMaster) {
                     let message = this.vari[0].INVALID_PN;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
-                        $( '#custPartNum' ).focus();
+                        setTimeout(() => {
+							this.doFocus('custPartNum');
+						}, 10);
                     });
                 } else {
                     this.curPart = data.itemMaster;
@@ -306,13 +311,25 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         });
     }
 
+	isValidData(): boolean {
+		const partExists = this.domain.selectedCustomerPartRel.some(data => data.partNumber == this.dispData.partNumber);
+		if (partExists) {
+			this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_PART_NUMBER_REL_EXIST'), this.enums.MESSAGE_DIALOG_BOX.OK);
+			return false;
+		}
+
+		return true;
+	}
+
     custPartSerialClickSave(): void {
         $log.info("custPartSerialClickSave: ", this.dispData);
         //validate
         if (!this.dispData.partNumber) {
             let message = this.vari[0].PART_NUMBER_REQUIRED;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                $( '#custPartNum' ).focus();
+                setTimeout(() => {
+					this.doFocus('custPartNum');
+				}, 10);
             });
             return;
         }
@@ -465,8 +482,10 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     doSave(): void {
-        this.savePartNumberRel();
-        hideModal(this.custPartInfoElement.nativeElement);
+        if (this.isValidData()) {
+			this.savePartNumberRel();
+        	hideModal(this.custPartInfoElement.nativeElement);
+		}
     }
 
     regexFromCommaList(str) {

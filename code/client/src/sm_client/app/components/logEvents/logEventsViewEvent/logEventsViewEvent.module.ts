@@ -14,6 +14,7 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { LogEventsViewEventComponent } from "./logEventsViewEvent.components";
 import { logEventsViewEventState } from "./logEventsViewEvent.state";
 import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -29,6 +30,7 @@ import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectiv
         DataSegmentFindFormModule,
         WorkOrderFindFormModule,
         SerialAssignFindFormModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 logEventsViewEventState

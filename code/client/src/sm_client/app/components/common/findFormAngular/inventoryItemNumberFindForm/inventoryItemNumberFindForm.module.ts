@@ -12,6 +12,7 @@ import { WorkOrderFindFormModule } from "../workOrderFindForm/workOrderFindForm.
 import { PartNumberFindFormModule } from "../partNumberFindForm/partNumberFindForm.module";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetNumberFindFormModule } from "../assetNumberFindForm/assetNumberFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -27,6 +28,7 @@ import { AssetNumberFindFormModule } from "../assetNumberFindForm/assetNumberFin
         PartNumberFindFormModule,
         TipAttributeDirectivesModule,
         AssetNumberFindFormModule,
+        TipDateFieldModule
     ],
     declarations: [
         InventoryItemNumberFindFormComponent

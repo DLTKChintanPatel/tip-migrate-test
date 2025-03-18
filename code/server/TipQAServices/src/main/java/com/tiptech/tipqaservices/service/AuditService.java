@@ -3262,6 +3262,12 @@ public class AuditService {
                 if(!isNullorEmpty(request.getLocationCode())){
                     amRecord.setLocation(request.getLocationCode());
                 }
+                if(!isNullorEmpty(request.getSupplier())){
+                    amRecord.setSupplier(request.getSupplier());
+                }
+                if(!isNullorEmpty(request.getSiteCode())){
+                    amRecord.setSiteCode(request.getSiteCode());
+                }
                 auditDAO.updateAmRecord(amRecord, false);
                 response.setAmRecord(amRecord);
             }
@@ -4084,6 +4090,7 @@ public class AuditService {
                 for (AmTypeToPfCodeRelDTO amTypeToPfCodeRelDTO : responseDTO.getAmTypeToPfCodeRelList()) {
                     PassFailCodesDTO passFailCodesDTO = new PassFailCodesDTO();
                     passFailCodesDTO.setPfCode(amTypeToPfCodeRelDTO.getPfCode());
+                    passFailCodesDTO.setPfCodeStaus(amTypeToPfCodeRelDTO.getPfCodeStaus());
                     pfCodes.add(passFailCodesDTO);
                 }
             }
