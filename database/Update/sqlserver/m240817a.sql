@@ -26,10 +26,15 @@ ELSE
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
 		
-		SET @ex = dbo.columnExists('STG_RECEIVER', 'IS_SERIALIZED');
+		-- Check if IS_SERIAL_CONTROLLED exists before adding IS_SERIALIZED
+		SET @ex = dbo.columnExists('STG_RECEIVER', 'IS_SERIAL_CONTROLLED');
 		IF @ex < 1
 			BEGIN
-				ALTER TABLE STG_RECEIVER ADD IS_SERIALIZED NVARCHAR(1);
+				SET @ex = dbo.columnExists('STG_RECEIVER', 'IS_SERIALIZED');
+				IF @ex < 1
+					BEGIN
+						ALTER TABLE STG_RECEIVER ADD IS_SERIALIZED NVARCHAR(1);
+					END;
 			END;
 		
 		SET @ex = dbo.columnExists('STG_RECEIVER', 'IS_TRACEABLE_CONTROLLED');

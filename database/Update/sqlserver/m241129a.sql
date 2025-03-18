@@ -25,7 +25,17 @@ ELSE
 		-- ----------------------------------------------------------------------
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
-		EXEC sp_rename 'STG_RECEIVER.IS_SERIALIZED', 'IS_SERIAL_CONTROLLED', 'COLUMN';
+		SET @cnt = dbo.columnExists('STG_RECEIVER', 'IS_SERIALIZED');
+		IF @cnt > 0
+			SET @cnt = dbo.columnExists('STG_RECEIVER', 'IS_SERIAL_CONTROLLED');
+			IF @cnt > 0
+				BEGIN
+					ALTER TABLE STG_RECEIVER DROP COLUMN IS_SERIALIZED;
+				END;
+			ELSE
+				BEGIN
+					EXEC sp_rename 'STG_RECEIVER.IS_SERIALIZED', 'IS_SERIAL_CONTROLLED', 'COLUMN';
+				END;
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
