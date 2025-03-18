@@ -41,8 +41,14 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REPAIR_STARTED}}</label>
-                    <input class="required-field form-control" type="date" id="repaireStateDate" max="9999-12-31" [(ngModel)]="record.repairStartDate" (ngModelChange)="recordEdited()" [disabled]="isDisabled()"
-                    (focus)="helpModalListener(vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:4')" >
+                    <tip-date-field
+                        inputId="repaireStateDate"
+                        className="required-field form-control"
+                        [(value)]="record.repairStartDate"
+                        (onValueChanged)="recordEdited()"
+                        [readOnly]="isDisabled()" 
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:4')">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="col-md-4 col-sm-12">
@@ -56,8 +62,14 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel">{{vari[0].DATE_REPAIR_COMPLETED}}</label>
-                    <input id='assetRepairFormView2' type="date" [(ngModel)]="record.repairEndDate" (ngModelChange)="recordEdited()" [disabled]="isDisabled()" class="form-control" max="9999-12-31"
-                    (focus)="helpModalListener(vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:6')" >
+                    <tip-date-field
+                        inputId="assetRepairFormView2"
+                        className="form-control"
+                        [(value)]="record.repairEndDate"
+                        (onValueChanged)="recordEdited()"
+                        [readOnly]="isDisabled()" 
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:6')">
+                    </tip-date-field>
                 </div>
             </div>
             <div class="col-md-4 col-sm-12">

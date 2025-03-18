@@ -40,17 +40,25 @@
                                     <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
                                 </div>
                                 <div class="col-sm-5">
-                                    <input id='dmEscalationQuery3' type="date" class="form-control" max="9999-12-31" (ngModelChange)="dateChanged('nextEscDateFrom')"
-                                        [(ngModel)]="domain.queryData.nextEscDateFrom"
-                                        (focus)="helpModalListener(vari[0].DATE_FROM, 'DATE_FROM', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:3')"/>
+                                    <tip-date-field
+                                        inputId="dmEscalationQuery3"
+                                        className="form-control"
+                                        [(value)]="domain.queryData.nextEscDateFrom"
+                                        (onValueChanged)="dateChanged('nextEscDateFrom')"
+                                        (onFocusIn)="helpModalListener(vari[0].DATE_FROM, 'DATE_FROM', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:3')">
+                                    </tip-date-field>
                                 </div>
                                 <div class="col-sm-1">
                                     <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
                                 </div>
                                 <div class="col-sm-5" style="padding-left: 0 !important;">
-                                    <input id='dmEscalationQuery4' type="date" class="form-control" max="9999-12-31" (ngModelChange)="dateChanged('nextEscDateTo')"
-                                        [(ngModel)]="domain.queryData.nextEscDateTo"
-                                        (focus)="helpModalListener(vari[0].DATE_TO, 'DATE_TO', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:4')"/>
+                                    <tip-date-field
+                                        inputId="dmEscalationQuery4"
+                                        className="form-control"
+                                        [(value)]="domain.queryData.nextEscDateTo"
+                                        (onValueChanged)="dateChanged('nextEscDateTo')"
+                                        (onFocusIn)="helpModalListener(vari[0].DATE_TO, 'DATE_TO', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:4')">
+                                    </tip-date-field>
                                 </div>
                             </div>
                         </div>

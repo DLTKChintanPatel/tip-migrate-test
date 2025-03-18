@@ -116,9 +116,15 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].DATE_CLOSED}}</label>
-                            <input id='repairOrderFormView8' type="datetime-local" class="form-control" [(ngModel)]="record.dateClosed" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
-                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" max="9999-12-31"
-                            (focus)="helpModalListener(vari[0].DATE_CLOSED, 'Date_Closed', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:9')" >
+                            <tip-date-field
+                                type="datetime"
+                                inputId="repairOrderFormView8"
+                                className="form-control"
+                                [(value)]="record.dateClosed"
+                                (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [readOnly]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" 
+                                (onFocusIn)="helpModalListener(vari[0].DATE_CLOSED, 'Date_Closed', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:9')">
+                            </tip-date-field>
                         </div>
                     </div>
                 </div>
@@ -126,17 +132,29 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].RESOLVE_BY_DATE}}</label>
-                            <input id='repairOrderFormView9' type="datetime-local" class="form-control" [(ngModel)]="record.resolveByDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
-                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" max="9999-12-31"
-                            (focus)="helpModalListener(vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:10')" >
+                            <tip-date-field
+                                type="datetime"
+                                inputId="repairOrderFormView9"
+                                className="form-control"
+                                [(value)]="record.resolveByDate"
+                                (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [readOnly]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" 
+                                (onFocusIn)="helpModalListener(vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:10')">
+                            </tip-date-field>
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].PROMISE_DATE}}</label>
-                            <input id='repairOrderFormView10' type="datetime-local" class="form-control" [(ngModel)]="record.promiseDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
-                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" max="9999-12-31"
-                            (focus)="helpModalListener(vari[0].PROMISE_DATE, 'Promise_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:11')" >
+                            <tip-date-field
+                                type="datetime"
+                                inputId="repairOrderFormView10"
+                                className="form-control"
+                                [(value)]="record.promiseDate"
+                                (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [readOnly]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" 
+                                (onFocusIn)="helpModalListener(vari[0].PROMISE_DATE, 'Promise_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:11')">
+                            </tip-date-field>
                         </div>
                     </div>
                 </div>

@@ -172,7 +172,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                         }
                     });
                 } else {
-                    this.customToleranceWarning(saveToDb, false, record);
+                    this.customToleranceWarning(saveToDb, true, record);
                 }
             } else {
                 this.customToleranceWarning(saveToDb, true, record);

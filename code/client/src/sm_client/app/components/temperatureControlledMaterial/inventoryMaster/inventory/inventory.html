@@ -439,8 +439,15 @@
                 <label>{{vari[0].SHELF_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input id='inventory25' class="form-control" [disabled]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" type="date" [(ngModel)]="record.shelfLifeExpirationDate" max="9999-12-31"
-                id="shelfLifeExpirationDate" (ngModelChange)="dataChanged()" style="width:80%" (focus)="helpModalListener(vari[0].SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
+                <tip-date-field
+                    inputId="inventory25"
+                    className="form-control"
+                    [(value)]="record.shelfLifeExpirationDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" 
+                    width="80%"
+                    (onFocusIn)="helpModalListener(vari[0].SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
+                </tip-date-field>
             </div>
         </div>
         <div class="col-xs-4">
@@ -473,10 +480,17 @@
                 <!-- <span class="required" [hidden]="!domain.newRecord && record.requireManufactureDate == 'T'">*</span> -->
             </div>
             <div class="row">
-                <input id='inventory28' class="form-control" [disabled]="disableEditRecord()" type="date" max="9999-12-31" [(ngModel)]="record.manufactureDate"
-                [ngClass]="{'required-field': domain.newRecord && record.requireManufactureDate == 'T'}"
-                id="manufactureDate" (ngModelChange)="dataChanged()" style="width:80%" (blur)="updateExpirationDate()"
-                (focus)="helpModalListener(vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED, 'DATE_OF_INV_MANUFACTURE_SHIPPED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
+                <tip-date-field
+                    inputId="inventory28"
+                    className="form-control"
+                    [(value)]="record.manufactureDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="disableEditRecord()" 
+                    [ngClass]="{'required-field': domain.newRecord && record.requireManufactureDate == 'T'}" 
+                    width="80%" 
+                    (onValueChanged)="updateExpirationDate()" 
+                    (onFocusIn)="helpModalListener(vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED, 'DATE_OF_INV_MANUFACTURE_SHIPPED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
+                </tip-date-field>
             </div>
         </div>
         <div class="col-xs-4">
@@ -484,9 +498,15 @@
                 <label>{{vari[0].LIFE_LIMIT_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input id='inventory29' class="form-control" [disabled]="true" type="date" max="9999-12-31" [(ngModel)]="record.lifeLimitExpDate"
-                id="lifeLimitExpDate" (ngModelChange)="dataChanged()" style="width:80%"
-                (focus)="helpModalListener(vari[0].LIFE_LIMIT_EXPIRATION_DATE, 'LIFE_LIMIT_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:31')">
+                <tip-date-field
+                    inputId="inventory29"
+                    className="form-control"
+                    [(value)]="record.lifeLimitExpDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="true" 
+                    width="80%"
+                    (onFocusIn)="helpModalListener(vari[0].LIFE_LIMIT_EXPIRATION_DATE, 'LIFE_LIMIT_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:31')">
+                </tip-date-field>
             </div>
         </div>
     </div>
@@ -534,8 +554,14 @@
                 <label>{{vari[0].STORAGE_LIFE_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input id='storageLifeExpirationDate' class="form-control" [disabled]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" type="date" [(ngModel)]="record.storageLifeExpirationDate" max="9999-12-31"
-                (ngModelChange)="dataChanged()" style="width:80%">
+                <tip-date-field
+                    inputId="storageLifeExpirationDate"
+                    className="form-control"
+                    [(value)]="record.storageLifeExpirationDate"
+                    (onValueChanged)="dataChanged()"
+                    [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" 
+                    width="80%">
+                </tip-date-field>
             </div>
         </div>
     </div>
@@ -556,9 +582,14 @@
                 <label>{{vari[0].DATE_RECEIVER_COMPLETED}}</label>
             </div>
             <div class="row">
-                <input id='inventory34' class="form-control" [disabled]="true" type="date" max="9999-12-31" [(ngModel)]="record.dateReceiverCompleted"
-                        style="width:80%"
-                        (focus)="helpModalListener(vari[0].DATE_RECEIVER_COMPLETED, 'DATE_RECEIVER_COMPLETED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:36')">
+                <tip-date-field
+                    inputId="inventory34"
+                    className="form-control"
+                    [(value)]="record.dateReceiverCompleted"
+                    [readOnly]="true" 
+                    width="80%"
+                    (onFocusIn)="helpModalListener(vari[0].DATE_RECEIVER_COMPLETED, 'DATE_RECEIVER_COMPLETED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:36')">
+                </tip-date-field>
             </div>
         </div>
         <div class="col-xs-4">

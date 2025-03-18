@@ -25,8 +25,12 @@
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input id='fmeEscalationQuery2' type="date" class="form-control" [(ngModel)]="domain.queryData.nextEscDate"
-                    (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation')" >
+                    <tip-date-field
+                        inputId="fmeEscalationQuery2"
+                        className="form-control"
+                        [(value)]="domain.queryData.nextEscDate"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation')">
+                    </tip-date-field>
                 </div><br />
             </div><br/>
             <div class="row">

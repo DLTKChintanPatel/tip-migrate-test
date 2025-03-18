@@ -12,5 +12,5 @@ export interface NCDailyActivityLogRequestDTO extends BaseInterface{
     ncProject?: string;
     ncContract?: string;
     ncWhoResp?: string;
-    supplierSiteCodeMap?: Map<String, Set<String>>;
+    supplierSiteCodeMap?: { [key: string]: string[] };
 }

@@ -290,7 +290,8 @@ public class SerialNumberRangeService {
         Pattern specialPat = null;
         String specialChars = null;
 
-        if ( gBusUnit != null && "T".equals( gBusUnit.getActivateSnSpecialChars() ) && StringUtils.isNotEmpty( gBusUnit.getSpecialCharacters() ) ) {
+        if ( (requestDTO.getActivateSnSpecialChars() == null && gBusUnit != null && "T".equals( gBusUnit.getActivateSnSpecialChars() ) && StringUtils.isNotEmpty( gBusUnit.getSpecialCharacters() ))
+            || (Boolean.TRUE.equals(requestDTO.getActivateSnSpecialChars()) && StringUtils.isNotEmpty( requestDTO.getSpecialCharacters() ))) {
             boolean specialCheck = true;
             if ( StringUtils.isNotEmpty( requestDTO.getPartNumber() ) ) {
                 List<String> buList = businessUnitService.getBusinessUnitList( session, busUnit );
@@ -300,7 +301,7 @@ public class SerialNumberRangeService {
                 }
             }
             if ( specialCheck ) {
-                specialChars = gBusUnit.getSpecialCharacters();
+                specialChars = requestDTO.getActivateSnSpecialChars() != null ? requestDTO.getSpecialCharacters() : gBusUnit.getSpecialCharacters();
                 specialPat = serialService.getRegexFromCommaString( specialChars );
             }
         }

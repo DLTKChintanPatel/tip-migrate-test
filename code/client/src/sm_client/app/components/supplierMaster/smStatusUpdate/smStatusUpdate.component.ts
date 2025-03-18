@@ -320,6 +320,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             this.userCanEdit = this.userCanEdit && !this.uiRouter.globals.params.data.params.readOnly;
             this.domain.fromSn = this.uiRouter.globals.params.data.params.amsn;
             this.domain.doneReturn = this.uiRouter.globals.params.data.params.returnDest;
+            this.domain.setSupplierReadOnly(true);
 
             promise = firstValueFrom(this.supplierMasterService.getSupplierListData(params)).then(data => {
                 $log.info("from stateParams result: ", data);

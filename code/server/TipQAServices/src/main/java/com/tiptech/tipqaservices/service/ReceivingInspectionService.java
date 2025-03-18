@@ -1047,7 +1047,7 @@ public class ReceivingInspectionService {
                             } else {
                                 gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
                             }
-                            sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
+                            sampleSize = (gas != null && !isNull(gas.getSampleSize()) ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                             break;
                     }
                 }
@@ -1059,7 +1059,7 @@ public class ReceivingInspectionService {
                 } else {
                     gas = gAqlSampleDAO.getGAqlSample(businessUnit, aql, currentLevel, letter, null);
                 }
-                sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
+                sampleSize = (gas != null && !isNull(gas.getSampleSize()) ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
             case "1916":
                 letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
@@ -1068,7 +1068,7 @@ public class ReceivingInspectionService {
                 } else {
                     gas = gAqlSampleDAO.getGAqlSample(businessUnit, null, inspectLevel, letter, dto.getMeasurementType());
                 }
-                sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
+                sampleSize = (gas != null && !isNull(gas.getSampleSize()) ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
             default:
                 letter = getSampleLetter(session, businessUnit, inspectLevel, lotQty);
@@ -1077,7 +1077,7 @@ public class ReceivingInspectionService {
                 } else {
                     gas = gAqlSampleDAO.getGAqlSampleWithBUList(businessUnitService.getBusinessUnitList(businessUnit), aql, planCode, letter, null);
                 }
-                sampleSize = (gas != null ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
+                sampleSize = (gas != null && !isNull(gas.getSampleSize()) ? BigDecimal.valueOf(gas.getSampleSize()) : BigDecimal.ZERO);
                 break;
         }
         if(sampleSize != null && sampleSize.compareTo(lotQty) > 0) {
@@ -1600,11 +1600,11 @@ public class ReceivingInspectionService {
         critReq.setPoLine(riRecord.getLineNumber());
         critReq.setManufacturer(riRecord.getManufacturer());
         if(!isFromInterface) {
-        if(!isNull(userInfo.getRestrictCustomer())) {
-            critReq.setCustomer(userInfo.getRestrictCustomer());
-        } else {
-            critReq.setCustomer(riRecord.getCustomerNumber());
-        }
+            if(!isNull(userInfo.getRestrictCustomer())) {
+                critReq.setCustomer(userInfo.getRestrictCustomer());
+            } else {
+                critReq.setCustomer(riRecord.getCustomerNumber());
+            }
         }
         critReq.setPartGroup(riRecord.getPartGroup());
         critReq.setCommodity(riRecord.getCommRefNum());
@@ -3071,6 +3071,8 @@ public class ReceivingInspectionService {
                         if ("X".equals(receiverResult.getCritType())) {
                             critRec.setCritDesc(receiverResult.getBlankCritDesc());
                         }
+                        critRec.setGdtPrimary(dto.getGdtPrimary());
+                        critRec.setGdtDescription(dto.getGdtDescription());
                         recList.add(critRec);
                     }
                 }
@@ -7637,7 +7639,8 @@ public class ReceivingInspectionService {
             return response;
         }
         RiSkipLotTmpl record = riSkipLotTmplDAO.getRiSkipLotTmpl(session, req.getRiSkipLotTmplRecord().getBusinessUnit(), req.getRiSkipLotTmplRecord().getPartGroup());
-        if(!req.isIsNew()) {
+
+        if (!req.isIsNew()) {
             if(isNull(record)) {
                 response.setMessage("RI_SKIP_LOT_TEMPLATE_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -7670,7 +7673,7 @@ public class ReceivingInspectionService {
                     return response;
                 }
             } else {
-                record = new RiSkipLotTmpl();req.getRiSkipLotTmplRecord();
+                record = new RiSkipLotTmpl();
                 copyProperties(req.getRiSkipLotTmplRecord(), record);
                 record.setRiSkipLotTmplPk(0);
             }

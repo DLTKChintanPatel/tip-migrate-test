@@ -424,6 +424,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     firstPaneSize: number;
     secondPaneSize: number;
 
+    originalSerialNumbers: string[];
+    originalAssignedSerialNumbers: string[];
+
     constructor() {
         super();
         this.clear();

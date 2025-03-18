@@ -696,6 +696,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
                 this.stepQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
 
+                if (this.stateParams.isCreateFromOtherMod) {
+                    this.assignDataFromOtherModToNc();
+                }
+
+                this.setPartExtendedCost();
                 this.locationFactoryWorkCenterChanged();
                 this.getWorkOrder();
                 if (this.isSfeLinkedSerializedNc()) {
@@ -706,6 +711,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else if (this.domain.isNcCreating && this.ncType.activateDispositionManager === 'T') {
                 // TFS 1980102 The Nonconforming Qty field would be populated with quantity 1 and set to read-only
                 this.ncRecord.ncQtyNc = 1; 
+                this.setPartExtendedCost();
                 this.isTraceByMandatory = true;
                 this.isTraceByNone = !this.isTraceByMandatory;
             }   
@@ -1492,14 +1498,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
     
             if (this.ncRecord.ncSummary && this.ncRecord.ncSummary.length > 255) {
-                this.warningMessage = this.vari[0].NC_SUMMARY_IS_TOO_LONG;
+                this.warningMessage = this.getVariMessage("NC_SUMMARY_IS_TOO_LONG");
                 this.focusId = 'ncSummary';
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            }
+
+            if(this.ncType.lockDateCreFld != 'T' && isNullOrUndefined(this.ncRecord.ncDateCreat)) {
+                this.warningMessage = this.getVariMessage("PLEASE_ENTER_DATE_CREATED");
+                this.focusId = 'ncDateCreat';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
             }
     
             if (!this.isOwnerValid) {
-                let warningMessage = this.getVariMessage("INVALID_OWNER");
+                this.warningMessage = this.getVariMessage("INVALID_OWNER");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
             }
@@ -2105,6 +2118,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 } else {
                     if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
                         this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+                        this.setPartExtendedCost();
                     }
                     this.processNextFromSerialModel();
                 }
@@ -2206,6 +2220,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     processNextFromSerialModel(): void {
         if (this.traceBySerialGridData.length != 0) {
             this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+            this.setPartExtendedCost();
         } else {
             this.isTraceBySerial = false;
         }
@@ -2383,6 +2398,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.traceBySerialGridData.length <= this.ncRecord.ncLotQty) {
             if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
                 this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+                this.setPartExtendedCost();
             }
             return Promise.resolve(true);
         } else {
@@ -3055,6 +3071,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else if (this.ncRecord.ncRecNum && this.ncRecord.ncRecNum == "1") {
                 this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
             }
+            this.setPartExtendedCost();
         }, 0);
     }
 
@@ -3206,6 +3223,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncQtyNc = this.stepQty;
             }
         }
+
+        this.setPartExtendedCost();
     }
 
     nullIfNotPos(num: number): number {
@@ -5136,7 +5155,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.checkedStatus = this.currentPhysAccountability.checkedStatus;
         this.currentPhysAccountability = {};
         hideModal('#physicalAccountabilityModal');
-        if (this.currentPhysUpdate == true) {
+        if (this.currentPhysUpdate == true && !this.domain.isNcCreating) {
             this.domain.isNcUpdating = true;
         }
 
@@ -5620,11 +5639,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.ncDrawNum = rec.drawingNumber;
             this.ncRecord.ncPnCost = rec.partStdCost;
         }
-        if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
-            this.ncRecord.partExtendedCost = this.roundDecimal(this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc);
-        } else {
-            this.ncRecord.partExtendedCost = null;
-        }
+        this.setPartExtendedCost();
         this.serialPattern = rec.patternNumber ? rec.patternNumber : "";
         if (!listNullOrEmpty(flowableCustomElements)) {
             this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
@@ -7032,6 +7047,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     addLinkedSerials(serialNumbers: string[]): void {
         let qty = serialNumbers.length;
         this.ncRecord.ncQtyNc = qty;
+        this.setPartExtendedCost();
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
@@ -8057,6 +8073,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }); 
         } else {
             return Promise.resolve();
+        }
+    }
+
+    setPartExtendedCost(): void {
+        if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+            this.ncRecord.partExtendedCost = this.roundDecimal(this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc);
+        } else {
+            this.ncRecord.partExtendedCost = null;
         }
     }
 

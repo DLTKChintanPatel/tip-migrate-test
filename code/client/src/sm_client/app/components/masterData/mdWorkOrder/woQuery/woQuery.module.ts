@@ -17,6 +17,7 @@ import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrd
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { WOQueryComponent } from "./woQuery.component";
 import { woQueryState } from "./woQuery.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -35,6 +36,7 @@ import { woQueryState } from "./woQuery.state";
         ProductSubGroupFindFormModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 woQueryState

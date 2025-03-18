@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.FmeTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
-import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -315,36 +314,6 @@ public class FmeTypeDAO extends BaseDAO {
         }
 
         List<String> response = query.list();
-        return response;
-    }
-
-    public List<CaRelationDTO> getFmeTypeCaRelation(List<String> businessUnitList, String fmeType) throws Exception{
-        List<CaRelationDTO> response = new ArrayList<>();
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
-                " FROM  CA_TYPE_HIST ca \n" +
-                " INNER JOIN  \n" +
-                "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
-                "     FROM CA_TYPE_HIST \n" +
-                "     WHERE BUSINESS_UNIT in :businessUnitList \n"+
-                "     GROUP BY TYPE ) cc \n" +
-                " ON ca.TYPE = cc.TYPE \n" +
-                " AND ca.TYPE_REV = cc.max_rev \n" +
-                " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
-                " AND ca.TYPE IN ( SELECT CA_TYPE FROM FME_TYPE_CA_TYPE_REL WHERE FME_TYPE = :fmeType AND BUSINESS_UNIT in :businessUnitList) \n" );
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("fmeType", fmeType);
-        query.setParameterList("businessUnitList", businessUnitList);
-        List<Object[]> queryResponse = query.list();
-        for (Object item[] : queryResponse) {
-            CaRelationDTO temp = new CaRelationDTO();
-            temp.setType((String) item[0]);
-            temp.setTypeDesc((String) item[1]);
-            temp.setBusinessUnit((String) item[2]);
-            response.add(temp);
-        }
         return response;
     }
 

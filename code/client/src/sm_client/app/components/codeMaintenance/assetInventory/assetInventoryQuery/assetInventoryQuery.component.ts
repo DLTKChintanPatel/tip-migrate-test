@@ -1,4 +1,3 @@
-// LINT_TAG D0CC2C5788AC84E93852B912135324D4B8AACDDE4EB8290B699656CF4B3DA2CC
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -9,7 +8,6 @@ import { AssetInventoryQueryService } from './assetInventoryQuery.service';
 import { AssetInventoryDomain } from '../assetInventory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import {CODE_MAINTENANCE_TABS} from '../../../common/enums-angular';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";

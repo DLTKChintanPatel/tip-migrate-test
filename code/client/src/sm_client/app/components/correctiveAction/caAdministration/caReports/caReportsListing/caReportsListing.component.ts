@@ -167,6 +167,7 @@ export class CaReportsListing extends CaReportsCommonController implements OnIni
         this.domain.onBusinessUnitUpdated(this.userData);
         this.setupReport();
         this.activate();
+        this.record.caSupplier = this.userData.restrictSupplier;
     }
 
     ngOnDestroy(): void {

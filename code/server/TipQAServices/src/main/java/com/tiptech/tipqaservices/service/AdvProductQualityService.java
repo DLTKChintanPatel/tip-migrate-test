@@ -1567,7 +1567,7 @@ public class AdvProductQualityService extends BaseDAO {
             taskPlanFromReq.setScheduledStartDate(dateToday);
         }
         evaluateScheduleStatus(taskPlanFromReq, headerTaskPlanStatus,
-                !StringHelper.areEqual(taskPlanFromReq.getScheduleStatus(), taskPlanOrig.getScheduleStatus()), true);
+                !StringHelper.areEqualMatchIfNullAndEmpty(taskPlanFromReq.getScheduleStatus(), taskPlanOrig.getScheduleStatus()), true);
     }
 
     private void updateTaskPlanMemoText(ApqTaskPlanDTO taskPlan, boolean isNew) {
@@ -1632,7 +1632,7 @@ public class AdvProductQualityService extends BaseDAO {
                             ? "" : "Pending");
                 }
             } else {
-                taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "Pending");
+                taskPlanFromReq.setScheduleStatus(DateUtils.differenceInDays(currentDate, endDate) < 0L ? "Late" : "Pending");
             }
         }
         populateStatusForHeaderTaskPlan(taskPlanFromReq, headerTaskPlanStatus);

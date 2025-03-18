@@ -8,6 +8,7 @@ import { SupplierFindFormComponent } from "./supplierFindForm.component";
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -18,7 +19,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipDateFieldModule
     ],
     declarations: [
         SupplierFindFormComponent

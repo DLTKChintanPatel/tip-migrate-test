@@ -16,6 +16,7 @@ import { OperationFindFormModule } from "../../../common/findFormAngular/operati
 import { ProcessFindFormModule } from "../../../common/findFormAngular/processFindForm/processFindForm.module";
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { DefectLocationFindFormModule } from "../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -33,6 +34,7 @@ import { DefectLocationFindFormModule } from "../../../common/findFormAngular/de
     PartNumberFindFormModule,
     SkillLevelFindFormModule,
     DefectLocationFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         specificCriteriaQueryState

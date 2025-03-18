@@ -324,7 +324,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <button id='specificCriteriaFormViewButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
+                            <button id='specificCriteriaFormViewButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction() || !domain.record.ipCriteriaPk" (click)="loadCustomElements()">
                                 {{vari[0].CUSTOM}}
                             </button>
                         </div>
@@ -731,8 +731,14 @@
                         </div>
                         <div class="col-sm-6">
                             <label>{{vari[0].DATE_EXPIRES }}</label>
-                            <input id='specificCriteriaFormView60' type="date" [(ngModel)]="domain.record.dateExpires" [disabled]="readOnly || dateExpiresDisable" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dateExpires"
-                            (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')"/>                
+                            <tip-date-field
+                                inputId="specificCriteriaFormView60"
+                                className="form-control"
+                                [(value)]="domain.record.dateExpires"
+                                (onValueChanged)="dataChanged()"
+                                [readOnly]="readOnly || dateExpiresDisable"
+                                (onFocusIn)="helpModalListener(vari[0].DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')">
+                            </tip-date-field>                
                         </div>
                     </div>       
                 </div>

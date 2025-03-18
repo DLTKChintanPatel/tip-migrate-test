@@ -1880,7 +1880,6 @@ public class GageAndToolService {
         gtMaster.setWhoConfirmed(userInfo.getLoginId());
         gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
         gtMaster.setDueDate(null);
-        gtMaster.setLocationCode(null);
         return gtMaster;
     }
 
@@ -2176,7 +2175,6 @@ public class GageAndToolService {
                 gtMaster.setDueDate(null);
                 gtMaster.setDateModified(currentDbDate);
                 gtMaster.setWhoModified(userInfo.getLoginId());
-                gtMaster.setLocationCode(null);
                 gtMaster.setToolCriticalityCode(transaction.getToolCriticalityCode());
                 gtMaster.setPriority(transaction.getPriority());
                 this.clearEscalationInfoOnCheckIn(gtMaster);

@@ -1312,7 +1312,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		//TODO - Handle all elements in screen in proper way, not just Date Containment Due
 		if (!this.lookUpUIElementById.get("dateContainmentDue").isReadOnly) {
-			if (this.caRecord && (this.caRecord.caStatus != 'NEW' || this.caLineItem.containImplemented == 'T')) {
+			if (!this.canEditDateContainmentDue()) {
 				this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
 			}
 		}
@@ -1652,7 +1652,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.domain.setHeaderInfo( this.caData.caResults );
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsCauseCorrect336) || this.userData.menuAccessMap.CAtsCauseCorrect336 == 'N') {
+                if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
                     this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
                 } else {
 					let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
@@ -2293,7 +2293,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caLineItem.containImplemented === 'T' ? this.caLineItem.dateContainComplete = dateToFrmtDate(today) : this.caLineItem.dateContainComplete = null;
 		this.caLineItem.containImplemented === 'T' ? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
 		this.dataModified();
-		if (this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW') {
+		if (this.canEditDateContainmentDue()) {
 			this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = false;
 		} else if (this.caRecord) {
 			this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
@@ -2561,7 +2561,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					let warningMessage = data.message;
 					this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					return { ...data.standardTexts[0], "moduleType": "CA" } || {"standMessMtsn": "", "moduleType": ""};
+					return { ...data.standardTexts[0], "moduleType": "CA" };
 				}
 			});
 	}
@@ -2585,7 +2585,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					return {};
 				} else {
-					return { ...data.standardTextList[0], "moduleType": "G" } || {"standMessMtsn": "", "moduleType": ""};
+					return { ...data.standardTextList[0], "moduleType": "G" };
 				}
 			});
 	}
@@ -2931,4 +2931,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             this.saveData();
         }
     }
+
+	canEditDateContainmentDue(): boolean {
+		return this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' && this.caPwadmin?.allowDateContainEdit == "T";
+	}
 }
