@@ -2705,7 +2705,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </setInstallerVariableFromScriptOutput>
                         <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
-                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystorePass"</execArgs>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystorePass" "certificateKeystorePassword"</execArgs>
                             <name>keyStorePassword</name>
                         </setInstallerVariableFromScriptOutput>
                         <setInstallerVariableFromScriptOutput>
@@ -2715,12 +2715,12 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </setInstallerVariableFromScriptOutput>
                         <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
-                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreType"</execArgs>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreType" "certificateKeystoreType"</execArgs>
                             <name>keystoreType</name>
                         </setInstallerVariableFromScriptOutput>
                          <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
-                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreFile"</execArgs>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreFile" "certificateKeystoreFile"</execArgs>
                             <name>sslKeyStorePath</name>
                         </setInstallerVariableFromScriptOutput>
                          <setInstallerVariableFromScriptOutput>
