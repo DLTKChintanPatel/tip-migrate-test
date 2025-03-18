@@ -126,6 +126,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (!this.previousStateName.includes('app.complainthandling')) {
             this.domain.clearOnStateChange();
         }
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     setViewAccessFlagsForTheTasbs(): void {
