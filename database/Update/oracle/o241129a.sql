@@ -49,15 +49,6 @@ BEGIN
 				END;
 				END IF;
 			END IF;
-			
-			BEGIN
-				EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER RENAME COLUMN IS_SERIALIZED TO IS_SERIAL_CONTROLLED';
-				EXCEPTION
-				WHEN column_not_exists THEN
-				  NULL;
-				WHEN duplicate_column_name THEN
-				  NULL;
-			END;
 			-- ----------------------------------------------------------------------
 			-- This EXECUTE MUST be here to prevent this batch from running again
 			-- ----------------------------------------------------------------------
