@@ -2710,11 +2710,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </setInstallerVariableFromScriptOutput>
                         <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
-                            <execArgs>-cp "${installDir}" TIPEncryptor "${keyStorePassword}" "${defaultSecretKey}"</execArgs>
-                            <name>keyStorePassword</name>
-                        </setInstallerVariableFromScriptOutput>
-                        <setInstallerVariableFromScriptOutput>
-                            <exec>${java_executable}</exec>
                             <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreType" "certificateKeystoreType"</execArgs>
                             <name>keystoreType</name>
                         </setInstallerVariableFromScriptOutput>
@@ -2727,6 +2722,34 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                             <exec>${java_executable}</exec>
                             <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "port"</execArgs>
                             <name>sslPort</name>
+                        </setInstallerVariableFromScriptOutput>
+                       
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "certificateKeystoreFile"</execArgs>
+                            <name>certificateKeystoreFile</name>
+                        </setInstallerVariableFromScriptOutput>
+
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" TIPEncryptor "${keyStorePassword}" "${defaultSecretKey}"</execArgs>
+                            <name>keyStorePassword</name>
+                             <ruleList>
+                        <ruleGroup>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>org.apache.coyote.http11.Http11NioProtocol</value1>
+                                    <value2>${connectorProtocol}</value2>
+                                </compareValues>
+                                <compareValues>
+                                 <logic>equals</logic>
+                                 <value1>${certificateKeystoreFile}</value1>
+                                 <value2>Pattern not found in the file.</value2>
+                        </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
                         </setInstallerVariableFromScriptOutput>
 
                     <!-- https configuration substitute -->
