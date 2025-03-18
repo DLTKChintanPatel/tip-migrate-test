@@ -585,8 +585,8 @@ public class NonconformanceListDAO extends BaseDAO {
             filterString = getTransformBooleanValues(filterString, "NC_TYPE_HIST.PHYSICAL_ACCOUNTABILITY");
 
             String falsyOnHoldQuery = "(NC_HOLD_REL.IS_ON_HOLD = 'F' OR NC_HOLD_REL.IS_ON_HOLD IS NULL OR NC_HOLD_REL.IS_ON_HOLD = '')";
-            filterString = filterString.replaceAll("(?i)NC_HOLD_REL\\.IS_ON_HOLD\\s+<>\\s+('T')", falsyOnHoldQuery);
-            filterString = filterString.replaceAll("(?i)NC_HOLD_REL\\.IS_ON_HOLD\\s+=\\s+('F')", falsyOnHoldQuery);
+            filterString = filterString.replaceAll("(?i)NC_HOLD_REL\\.IS_ON_HOLD\\s*<>\\s*('T')", falsyOnHoldQuery);
+            filterString = filterString.replaceAll("(?i)NC_HOLD_REL\\.IS_ON_HOLD\\s*=\\s*('F')", falsyOnHoldQuery);
             filterString = filterString.replaceAll("(?i)LOWER\\(NC_HOLD_REL\\.IS_ON_HOLD\\)\\s+LIKE\\s+LOWER\\('%F%'\\)", falsyOnHoldQuery);
         }
 
