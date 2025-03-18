@@ -353,8 +353,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             superOnContentReady(e);
             if (this.domain.lowerGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
-                let lastSelectedRow = this.domain.currentLowerSelectedRecord;
-                if (keys.length == 0 || isObjectNullOrEmpty(lastSelectedRow) || isNullOrUndefined(lastSelectedRow.imMaterialAllocationPk) || (lastSelectedRow.workOrder !== this.domain.currentUpperSelectedRecord.workOrder) || (lastSelectedRow.inventoryItemNumber !== this.lowerGridDataByInvItemNumber.materialAllocation.inventoryItemNumber)) {
+                if (keys.length == 0 || this.shouldSelectFirstRowInLowerGrid(this.domain.currentLowerSelectedRecord)) {
                     e.component.selectRowsByIndexes([0]);
                 } else {
                     let newLowerSelectedRecord = !isNullOrUndefined(this.lowerGridDataByInvItemNumber) ?
@@ -1372,5 +1371,13 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     updateDmWhereUsedList(): void {
         this.resultsAttachments.settings.prevAttachGrp = 0;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachments]);
+    }
+
+    shouldSelectFirstRowInLowerGrid(lastSelectedRow: ExtdMaterialAllocationDTO): boolean {
+        return isObjectNullOrEmpty(lastSelectedRow) || isNullOrUndefined(lastSelectedRow.imMaterialAllocationPk) || 
+        (isObjectNullOrEmpty(this.domain.currentUpperSelectedRecord) &&
+             lastSelectedRow.workOrder !== this.domain.currentUpperSelectedRecord.workOrder) || 
+        (isObjectNullOrEmpty(this.lowerGridDataByInvItemNumber) && 
+            isObjectNullOrEmpty(this.lowerGridDataByInvItemNumber.materialAllocation));
     }
 }
