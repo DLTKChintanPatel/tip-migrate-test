@@ -1001,6 +1001,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
         return TipAttachmentBarComponent.saveAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.convertDateToStringBeforeSave();
+			
+			this.ncTaskPlanGridData.forEach(task => {
+				task.tpsn = task.tpsn < 0 ? 0 : task.tpsn;
+			});
+
             let request: NcTaskPlanUpdateDTO = {
                 "businessUnit":              this.userData.businessUnit,
                 "ncsn":                      this.ncRecord.ncsn,
@@ -1261,9 +1266,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             return;
         }
 
+		this.isRowUpdated = true;
+
         for (var i = 0; i < selectedRows.length; i++) {
             // Use the task sequence from the task plan template when lastSequence is 0
-            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence;
+            let taskSequence = lastSequence == 0 ? selectedRows[i].taskSequence : lastSequence;
             let taskObject = {
                 "index":                   0,
                 "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
@@ -1301,7 +1308,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "taskId":                  1,
                 "taskPlanMtsn":            0,
                 "taskSequence":            taskSequence,
-                "tpsn":                    0,
+                "tpsn":                    this.domain.getTemporaryTpsn(),
                 "whoModified":             this.userData.loginId,
                 "resultsText":             '',
                 "taskPlanText":            selectedRows[i].ncTaskCodeText,
