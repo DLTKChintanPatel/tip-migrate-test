@@ -535,6 +535,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.selectedRows = e.key;
                 e.component.selectRows(e.key, false);
             }
+            if (e.column.allowEditing) {
+                e.component.editCell(e.rowIndex, e.columnIndex);
+            }
         };
 
         this.gridConfig.onEditingStart = (e) => {
@@ -2889,7 +2892,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     canMarkUnapproved() {
         if (this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.amType) {
             let amType = this.auditCriteriaAndDetails.amType;
-            if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+            if ((this.domain.amRecord.auditStatus != 'S' && this.domain.amRecord.auditStatus != 'C') || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
                 return false;
             }
             return true;

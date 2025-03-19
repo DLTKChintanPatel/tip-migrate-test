@@ -78,7 +78,7 @@ export class NcListService {
                 "alignment": 'center',
                 "dataField": 'ncSupplier',
                 "dataType":  'string',
-                "caption":   lang["SUPPLIER"]
+                "caption":   lang["SUPPLIER_NUMBER"]
             },
             {
                 "alignment": 'center',

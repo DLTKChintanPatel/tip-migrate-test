@@ -30,12 +30,18 @@ BEGIN
 			-- ----------------------------------------------------------------------
 			--			Put all SQL statements here
 			-- ----------------------------------------------------------------------
+			
 			BEGIN
-            	EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER ADD IS_SERIALIZED VARCHAR2(1)';
-            	EXCEPTION
-					WHEN table_not_exists THEN NULL;
-					WHEN column_exists THEN NULL;
-				END;
+				SELECT COUNT(*) INTO res FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'STG_RECEIVER' AND COLUMN_NAME = 'IS_SERIAL_CONTROLLED';
+				IF res = 0 THEN
+					BEGIN
+						EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER ADD IS_SERIALIZED VARCHAR2(1)';
+						EXCEPTION
+							WHEN table_not_exists THEN NULL;
+							WHEN column_exists THEN NULL;
+					END;
+				END IF;
+			END;
 			
 			BEGIN
             	EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER ADD IS_TRACEABLE_CONTROLLED VARCHAR2(1)';
