@@ -441,14 +441,16 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.gridKey = e.selectedRowsData[0];
             }
 
-            if (e.currentDeselectedRowKeys[0]) {
+            if (e.currentDeselectedRowKeys[0] && (!this.oldRow || e.selectedRowsData[0].tpsn !== this.oldRow.tpsn)) {
                 let currentDeselectedRowIndex = e.component.getRowIndexByKey( e.currentDeselectedRowKeys[0] );
                 if (currentDeselectedRowIndex != -1) {
                     let deselectedRow = this.ncTaskPlanGridData[currentDeselectedRowIndex];
                     this.oldRow = deselectedRow;
                     if (deselectedRow.isResultTextRevised == "T" || deselectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                         promise = this.saveTaskPlans(true);
-                    }
+                    } else {
+						this.validateTaskPlans();
+					}
                 }
             }
             if(!promise) {
