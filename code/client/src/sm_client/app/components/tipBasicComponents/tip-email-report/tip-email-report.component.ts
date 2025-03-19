@@ -11,6 +11,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
+import { denullString } from 'src/sm_client/app/utils/stringUtils';
 
 type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO }
   | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO }
@@ -159,9 +160,9 @@ export class TipEmailReportComponent implements OnInit {
   }
 
   private appendBodyHeader() {
-    return (this.emailData.bodyHeader ? this.emailData.bodyHeader : "") 
+    return denullString(this.emailData.bodyHeader) 
          + "\n\n" 
-         + (this.emailData.emailBody ? this.emailData.emailBody : "");
+         + denullString(this.emailData.emailBody);
   }
 
   public openEmailReport(emailClassAndParams: EmailClassParamsType, emailData?: EmailDataType) {
