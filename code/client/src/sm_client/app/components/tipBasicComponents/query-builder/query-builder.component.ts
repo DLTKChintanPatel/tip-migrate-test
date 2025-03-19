@@ -1203,6 +1203,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.processGroup(query.details, 0);
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
+        
+        this.lookUpUIElementById.forEach((item) => {
+            if(item.defaultValue == 40) {
+                this.onOperationChange(String(item.bindValue), Number(item.id), true);
+            }
+        });
     }
 
     onChangeOfSavedQueryDropdown(): void {
@@ -1279,7 +1285,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return id >= 0 ? this.getColumnById(columOp) : this.getQuickColumnById(columOp);
     }
 
-    updateOperationFieldOnChange(opId: string, id: number): void {
+    updateOperationFieldOnChange(opId: string, id: number, doNotEmptyDataSource?: boolean): void {
             let op: QueryOperationType = this.getOpById(opId);
             let element: TipQaUiElement = this.lookUpUIElementById.get(id + 1);
             if ( op.valueAllowed == "F" ) {
@@ -1290,7 +1296,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 element.isReadOnly = false;
                 if (["date", "doubledate"].includes(op.valueType)) {
                     element.dataSource[element.bindValue] = null;
-                } else {
+                } else if(!doNotEmptyDataSource){
                     element.dataSource[element.bindValue] = "";
                 }
                 this.setCriteriaElementType(element, op);
@@ -1336,13 +1342,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.onOperationChange(element.bindValue as string, element.id as number);
     }
 
-    onOperationChange(bindValue: string, id: number) {
+    onOperationChange(bindValue: string, id: number, doNotEmptyDataSource?: boolean) {
         $log.info("onOperationChange", bindValue, id);
         let opElement: TipQaUiElement = this.lookUpUIElementById.get(id);
         let opId: string = opElement.dataSource[opElement.bindValue];
         $log.info("onOperationChange.opId = " + opId);
         if (opId) {
-            this.updateOperationFieldOnChange(opId, id);
+            this.updateOperationFieldOnChange(opId, id, doNotEmptyDataSource);
         }
     }
 
