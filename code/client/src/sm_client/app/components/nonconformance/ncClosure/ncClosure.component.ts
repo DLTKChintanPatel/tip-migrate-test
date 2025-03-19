@@ -2196,7 +2196,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         return (this.ncType?.frcCmpltClsPop == 'T' && this.ncRecord?.ncStatus == 'WCL');
     }
 
-    getUserPreference () {
+    getUserPreference (): Promise<any[]>{
         let params = {
             "loginId": this.userData.loginId,
         };
