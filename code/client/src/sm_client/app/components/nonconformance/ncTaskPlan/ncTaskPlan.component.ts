@@ -448,9 +448,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.oldRow = deselectedRow;
                     if (deselectedRow.isResultTextRevised == "T" || deselectedRow.isTaskPlanTextRevised == "T" || this.isRowUpdated) {
                         promise = this.saveTaskPlans(true);
-                    } else {
-						this.validateTaskPlans();
-					}
+                    }
                 }
             }
             if(!promise) {
@@ -912,7 +910,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
 
 		if (!isNullOrEmptyString(dateActionDueRequiredButEmptyForTasks) && this.validFail) {
-			this.warningMessage = this.vari[0].TASKS_REQ_DATE_ACTION_DUE + dateActionDueRequiredButEmptyForTasks;
+			this.warningMessage = this.getVariMessage('TASKS_REQ_DATE_ACTION_DUE') + dateActionDueRequiredButEmptyForTasks;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 		}
     }
