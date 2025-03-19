@@ -15,6 +15,8 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
 import { TcmInventoryWorkOrderDataDTO } from "../../../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model";
+import { Observable } from "rxjs";
+import { ExtdAddMaterialAllocationToGridResponseDTO } from "./materialAllocation.domain";
 
 @Injectable({
     providedIn: 'root'
@@ -34,7 +36,7 @@ export class MaterialAllocationService {
         return this.angularDataService.getMaterialAllocationList(params).pipe(map(response => response.body));
     }
 
-    getLowerGridDataListByInvItemNumber(params: AddMaterialAllocationToGridRequestDTO) {
+    getLowerGridDataListByInvItemNumber(params: AddMaterialAllocationToGridRequestDTO): Observable<ExtdAddMaterialAllocationToGridResponseDTO> {
         return this.angularDataService.getMaterialAllocationListByInvItemNumber(params).pipe(map(response => response.body));
     }
 
