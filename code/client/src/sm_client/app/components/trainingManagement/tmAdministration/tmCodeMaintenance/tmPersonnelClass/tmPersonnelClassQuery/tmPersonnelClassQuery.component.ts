@@ -2,9 +2,8 @@
 'use strict';
 import { TmPersonnelClassQueryService } from './tmPersonnelClassQuery.service';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
@@ -31,14 +30,10 @@ import $log from 'hlog';
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
-        this.setAccess();
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {

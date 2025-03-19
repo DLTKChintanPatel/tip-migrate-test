@@ -2319,6 +2319,7 @@ public class TraceableConfigurationListService {
                             ncTreeListItem.setNcsn(nc.getNcsn());
                             ncTreeListItem.setNcnumber(nc.getNcnumber());
                             ncTreeListItem.setNcStatus(nc.getNcStatus());
+                            ncTreeListItem.setNcDateCls(nc.getNcDateCls());
                             ncTreeListItem.setResp(nc.getNcWhoResp());
                             ncTreeListItem.setParentId(lowerList1.getLlsn() * -1);
                             //Issue was occurring when tc had same part number with different serial numbers in tree view. Both part/sn combos were in
@@ -2419,6 +2420,7 @@ public class TraceableConfigurationListService {
                         ncTreeListItem.setNcnumber(nc.getNcnumber());
                         ncTreeListItem.setNcStatus(nc.getNcStatus());
                         ncTreeListItem.setNcsn(nc.getNcsn());
+                        ncTreeListItem.setNcDateCls(nc.getNcDateCls());
                         ncTreeListItem.setParentId(req.getUlsn());
                         ncTreeListItem.setKeyId(Long.valueOf(req.getUlsn()+""+nc.getNcsn()));
                         responseTree.add(0, ncTreeListItem);
@@ -3368,6 +3370,10 @@ public class TraceableConfigurationListService {
                     response.setMessage("INVALID_PART_NUMBER");
                     return response;
                 }
+                if(bomLowerList.stream().anyMatch(bom -> isNullorEmpty(bom.getLlPartNumber()))) {
+                    response.setMessage("PARTNUM_REQUIRED");
+                    return response;
+                }
                 //save
                 req.getUpper().setUlsn(itemDAO.updateTraceableBom(bomUpperLevel, bomLowerList, null));
 
@@ -3380,7 +3386,7 @@ public class TraceableConfigurationListService {
 
                 boolean lowerValid = validateTcBomLower(bomLowerList, snSetup, buList);
                 if(!lowerValid) {
-                    response.setMessage("INVALID_PART_NUMBER");
+                    setPartNumberValidationMessage(response, snSetup);
                     return response;
                 }
                 if(req.isUlMemoTextEdited()) {
@@ -3428,7 +3434,7 @@ public class TraceableConfigurationListService {
             } else {
                 boolean lowerValid = validateTcBomLower(bomLowerList, snSetup, buList);
                 if(!lowerValid) {
-                    response.setMessage("INVALID_PART_NUMBER");
+                    setPartNumberValidationMessage(response, snSetup);
                     return response;
                 }
                 //defered updateConfigFromBom
@@ -3442,6 +3448,14 @@ public class TraceableConfigurationListService {
             }
         }
         return response;
+    }
+
+    private void setPartNumberValidationMessage(TcBOMResponseDTO response, SnSetupDTO snSetup) {
+        if("V".equals(snSetup.getPnValidate())) {
+            response.setMessage("INVALID_PART_NUMBER");
+        } else {
+            response.setMessage("PARTNUM_REQUIRED");
+        }
     }
 
     public TcBOMRequestDTO buildTcBOMRequestDTO(SnBomUpper snBomUpper) throws Exception {
@@ -3520,11 +3534,16 @@ public class TraceableConfigurationListService {
     private boolean validateTcBomLower(List<SnBomLower> bomLowerList, SnSetupDTO snSetup, List<String> buList) {
         boolean isSuccessful = true;
         for(int i = 0; i < bomLowerList.size(); i++) {
+            if(isNullorEmpty(bomLowerList.get(i).getLlPartNumber())) {
+                isSuccessful = false;
+                break;
+            }
             GItemMaster item = itemDAO.getItemMaster(bomLowerList.get(i).getLlPartNumber(), buList);
             GItemMasterExt itemExt = itemDAO.getItemMasterExt(bomLowerList.get(i).getLlPartNumber(), buList);
             //check part number validations
             if("V".equals(snSetup.getPnValidate()) && item == null) {
                 isSuccessful = false;
+                break;
             }
             if(bomLowerList.get(i).getLlOrder() == null) {
                 bomLowerList.get(i).setLlOrder(BigDecimal.ONE);

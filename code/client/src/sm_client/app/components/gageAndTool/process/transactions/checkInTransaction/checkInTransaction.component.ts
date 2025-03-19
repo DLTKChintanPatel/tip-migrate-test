@@ -780,6 +780,10 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         return !this.domain.recordEdited && lodash.size(this.domain.originalTreeListData) > 0;
     }
 
+    allowEdit(): boolean {
+        return lodash.size(this.domain.selectedRows) > 0;
+    }
+
     cancelCheckInTransaction(): void {
         this.domain.dispatchEvent('GT_CANCEL_TRANSACTION_CHECK_IN');
         this.resetScreenData();

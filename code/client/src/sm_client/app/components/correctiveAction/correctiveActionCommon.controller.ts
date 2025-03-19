@@ -153,6 +153,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         super.onInit();
         this.moduleName = "CA";
         this.domain.allAttachmentBarComponents = [];
+        this.setCaTypeAllowEdit();
     }
 
     // makeScreenViewOnly() {
@@ -1084,7 +1085,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     lockCaRecord(casn): Promise<RecordLockStatusDTO> {
-        if (this.domain.lockedSn != this.caRecord.casn && !this.recordLockIsProcessing) {
+        if (casn && this.domain.lockedSn != this.caRecord.casn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             return this.lockCa(casn).then((result)=>{
                 this.recordLockIsProcessing = false;

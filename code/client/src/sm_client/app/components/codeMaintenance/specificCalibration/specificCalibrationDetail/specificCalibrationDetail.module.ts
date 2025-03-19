@@ -12,6 +12,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { SpecificCalibrationDetailComponent } from "./specificCalibrationDetail.component";
 import { specificCalibrationDetailState } from "./specificCalibrationDetail.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import { specificCalibrationDetailState } from "./specificCalibrationDetail.stat
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 specificCalibrationDetailState,

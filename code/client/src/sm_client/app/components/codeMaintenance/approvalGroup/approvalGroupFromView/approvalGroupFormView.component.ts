@@ -191,7 +191,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ((!this.domain.saveDataDisable || this.domain.relationDataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;

@@ -9,6 +9,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { RiFaiInspect } from "./riFaiInspect.component";
 import { riFaiInspectState } from "./riFaiInspect.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -19,6 +20,7 @@ import { riFaiInspectState } from "./riFaiInspect.state";
       TipAttributeDirectivesModule,
       DxHtmlEditorModule,
       TipAttachmentBarModule,
+      TipDateFieldModule,
       UIRouterModule.forChild({
           states: [
             riFaiInspectState

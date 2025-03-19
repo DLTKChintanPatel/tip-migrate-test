@@ -1,14 +1,14 @@
 // LINT_TAG 61B1054A412181A1EA0D30192D29E004E5AC9ECEE7D09283763777B0008BCE6
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from './tmPersonnelClass.domain';
 import {TmPersonnelClassService} from './tmPersonnelClass.service';
+import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 import { TmPersonnelClassCommonController } from './tmPersonnelClassCommon.controller';
 import $log from 'hlog';
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
@@ -16,8 +16,8 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 @Component({
 	selector: 'tm-personnel-class',
     templateUrl: './tmPersonnelClass.html'
-  })
-  export class TmPersonnelClass extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
+})
+export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassService: TmPersonnelClassService;
     vari: any[];
     domain: TmPersonnelClassDomain;
@@ -34,6 +34,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmPersonnelClassService = tmPersonnelClassService;
         this.vari = this.angularDataService.returnLanguage();
+        this.setScreenAccess();
     }
 
     ngOnDestroy(): void {
@@ -166,7 +167,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
         }
     }
 
-    setRecord(record) {
+    setRecord(record: TmPersonnelClass) {
         this.domain.currentSelectedRecord = record;
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
@@ -177,6 +178,11 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
     allowNext () {
         return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    }
+
+    disableSaveCancel(): boolean {
+        return this.domain.screenIsViewOnly || this.domain.recordIsViewOnly || this.domain.saveDataDisable
+            || (this.domain.newRecord == false && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
 
 }

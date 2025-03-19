@@ -24,7 +24,12 @@
                         <label attr.title="{{vari[0].DATE_UID_CONFIRMED}}">{{vari[0].DATE_UID_CONFIRMED}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='tipUidForm3' type="date" class="form-control"  [(ngModel)]="form.dateUidConfirmed" readonly>
+                        <tip-date-field
+                            inputId="tipUidForm3"
+                            className="form-control"
+                            [(value)]="form.dateUidConfirmed"
+                            readOnly="true">
+                        </tip-date-field>
                     </div>
                 </div>
                 <div class="row">

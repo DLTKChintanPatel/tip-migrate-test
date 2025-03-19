@@ -524,7 +524,7 @@ public class UserService {
         // Adding menu security
         //userLoginResponseDTO.setSecurityGroupMap(consolidatedSecurityGroupMap);
         MenuAccessDataDTO menuData = securityDAO.getMenuAccess(securityGroupList, businessUnitName, null, null);
-        Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
+        Map<String, MenuItemDTO> menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
         /**
@@ -1184,13 +1184,13 @@ public class UserService {
      * @param menuAccessDataDTO
      * @return Map
      */
-    private Map getConsolidatedBestMenuItemAccessMap(MenuAccessDataDTO menuAccessDataDTO) {
-        Map result = new HashMap(200);
+    private Map<String, MenuItemDTO> getConsolidatedBestMenuItemAccessMap(MenuAccessDataDTO menuAccessDataDTO) {
+        Map<String, MenuItemDTO> result = new HashMap<>(200);
         for(MenuItemDTO newMenuItem : menuAccessDataDTO.getMenuItem()) {
             //Same menu item can belongs to many module so use module type and menu item combination for a hashmap key
             String key = newMenuItem.getModuleType() + newMenuItem.getMenuItem() + newMenuItem.getParentMenuId();
             if(result.containsKey(key)) {
-                MenuItemDTO currentMenuItem = (MenuItemDTO)result.get(key);
+                MenuItemDTO currentMenuItem = result.get(key);
                 AccessPrivilege currentAP = AccessPrivilege.fromString(currentMenuItem.getAccessType());
                 AccessPrivilege newAP = AccessPrivilege.fromString(newMenuItem.getAccessType());
                 AccessPrivilege bestAP = AccessPrivilege.getBestAccess(currentAP, newAP);

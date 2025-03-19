@@ -16,7 +16,7 @@
             <label class="wrap-lablel" attr.title="{{vari[0].NC_TYPE}}">{{vari[0].NC_TYPE}}</label>
             <select id='ncReportsParetoDropdown1' [(ngModel)]="record.ncType" style="height:inherit" multiple class="form-control"
             (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', '287c21e5e8652403143207c3b84281a171123e304a6f01dbcf30653fa464f0c0:0')" >
-            <option *ngFor="let x of ncTypes" [value]="x.typeCode">{{x.typeCode}}</option></select>
+            <option *ngFor="let x of ncTypes" [value]="x">{{x}}</option></select>
         </div>
         <div class="col-md-10 col-lg-4">
             <div class="row">

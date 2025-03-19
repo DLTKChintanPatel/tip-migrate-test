@@ -1761,7 +1761,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
     }
 
-    openZoomMemoForm ( element ) {
+    openZoomMemoForm (e: Event, element: TipQaUiElement) {
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 

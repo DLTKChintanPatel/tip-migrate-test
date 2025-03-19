@@ -338,6 +338,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
         this.incompleteOpCodeGridId = "incompleteOpModal";
+
+        if (this.domain.isShopFloorNc && this.domain.externalDomain 
+            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N'
+            && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
+            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+        }
     }
     
     ngAfterViewInit() {
@@ -836,6 +842,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     cancelChanges(): void {
+        // Display confirmation message if there are unsaved changes
+        if (this.isEditingRecord()) {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.processCancelChanges();
+                }
+            });
+        } else {
+            this.processCancelChanges();
+        }
+    }
+    
+    processCancelChanges(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 			this.domain.isNcUpdating = false;
 			this.domain.isNcCreating = false;

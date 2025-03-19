@@ -12,6 +12,7 @@ import { FindFormGridModule } from "../findFormAngular/genericFindForm/findFormG
 import { SupplierFindFormModule } from "../findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipUidFormComponent } from "./tipUidForm.component";
 import { CommonModule } from "@angular/common";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -24,7 +25,8 @@ import { CommonModule } from "@angular/common";
         CustomerFindFormModule,
         SupplierFindFormModule,
         GridModule,
-        TipDownloadFileModule
+        TipDownloadFileModule,
+        TipDateFieldModule
     ],
     declarations: [
         TipUidFormComponent

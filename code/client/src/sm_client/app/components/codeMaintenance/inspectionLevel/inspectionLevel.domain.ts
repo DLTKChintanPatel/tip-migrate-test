@@ -35,7 +35,7 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'MDfrmInspectionLevel953';
         this.customTabSettings = this.setCustomTabSettings();
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.codemaintenance.inspectionlevel", this.customTabSettings);
@@ -75,6 +75,7 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.loadData = true;
     }
 
     getOriginalGridData() {
