@@ -194,6 +194,8 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     copyNcTaskPlan: boolean = false;
     childNcSaved: boolean = false;
 
+	lastInsertedTempTpsn: number;
+
     constructor () {
         super();
         this.isStateFromNcUIConfig = false;
@@ -239,7 +241,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.currentSelectedLine = -1;
         this.ncType = {};
 		this.selectedListRow = {};
-
+		this.lastInsertedTempTpsn = 0;
     }
 
     clear(): void {
@@ -536,6 +538,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     getAllSelectedListRows(): NcSQMListDTO[] {
         return lodash.cloneDeep(this.gridStateInfo?.allSelectedRows?.map(row => row.rowData) || []);
     }
+
+	getTemporaryTpsn(): number {
+		return --this.lastInsertedTempTpsn;
+	}
 }
 
 export default NonconformanceDomain;
