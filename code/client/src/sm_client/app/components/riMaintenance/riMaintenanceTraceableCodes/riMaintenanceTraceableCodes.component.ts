@@ -222,7 +222,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.editedTraceableCode) {
-                this.domain.currentTraceableCodesIndex = e.rowIndex;
+                this.domain.currentTraceableCodesIndex = this.domain.currentTraceableCodesGridResults.indexOf(e.data)
                 this.setTraceableCode(e.data);
             }
         };
@@ -310,7 +310,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
 
     canDeleteTraceableCode() {
-        return !listNullOrEmpty(this.domain.currentRICriteriaGridResults) && this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
+        return !listNullOrEmpty(this.domain.currentTraceableCodesGridResults) && this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
     }
 
     deleteTraceableCode() {
@@ -332,8 +332,11 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-							this.domain.riMaintenanceTraceableCodesListData = this.domain.riMaintenanceTraceableCodesListData
-																				.filter(data => data.riTransactSn !== this.domain.currentSelectedTraceableCode.riTransactSn);
+							for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+                                if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
+                                   this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
+                                }
+                            }
 							this.domain.currentTraceableCodesGridResults.splice(this.domain.currentTraceableCodesIndex, 1);
 
                             setTimeout(() => {
@@ -561,7 +564,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
          
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (res.transactList.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (res.transactList.length) ? 'T' : 'F';
-            this.valueChanged();
+            this.gridDataSource.setFirstLoad(true);
         }).catch(err => {
             
         });
