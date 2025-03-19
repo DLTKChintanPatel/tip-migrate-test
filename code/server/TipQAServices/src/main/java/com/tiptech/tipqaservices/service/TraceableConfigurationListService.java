@@ -142,7 +142,6 @@ import com.tiptech.tipqaservices.dto.LogEventSummaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
@@ -213,7 +212,6 @@ import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberRequ
 import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
-import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CSVField;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -248,6 +246,8 @@ import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -4200,9 +4200,7 @@ public class TraceableConfigurationListService {
         String webAppContextPath = context.getRealPath("");
 //        GBusinessUnit bu = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "traceableConfigurationReport" + File.separator + "tracebleConfig.jasper";
-        if(request.getTraceableIndenturedTreeView() != null
-                && request.getTraceableIndenturedTreeView().size() > 0
-                && request.getUpperLevelRecord() != null) {
+        if(!ListUtils.isListNullOrEmpty(request.getTraceableIndenturedTreeView()) && request.getUpperLevelRecord() != null) {
             response = this.fillTraceableConfigurationReport(topLevelFolderPath, compiledReportFilePath, request, printableList);
         }
         return response;
@@ -4227,7 +4225,7 @@ public class TraceableConfigurationListService {
         parameters.put("inventoryItemNumber", request.getUpperLevelRecord().getInventoryItemNumber());
         List<TraceableConfigReportListDTO> lowerLevelList = new ArrayList();
         for(Pair<TraceableIndenturedTreeView, String> printableItem : printableList) {
-            if(printableItem.getLeft().getParentId() != 0) {
+            if(printableItem.getLeft().getParentId() != 0 && !isNullorEmpty(printableItem.getRight())) {
                 TraceableConfigReportListDTO listRow = new TraceableConfigReportListDTO();
                 listRow.setLevel(findLevelForLowerRecord(printableItem.getLeft(), request.getTraceableIndenturedTreeView()));
                 listRow.setLlPartNumber(printableItem.getLeft().getLlPartNumber());
@@ -4277,7 +4275,7 @@ public class TraceableConfigurationListService {
             List<Pair <TraceableIndenturedTreeView, String>> printableList) throws IOException {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
         List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request);
-        if(request.getTraceableIndenturedTreeView() != null && request.getTraceableIndenturedTreeView().size() > 0) {
+        if(!ListUtils.isListNullOrEmpty(request.getTraceableIndenturedTreeView())) {
             List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(topLevelFolderPath, request, printableList);
             String fileName = request.getUpperLevelRecord().getUlPartNumber();
             if (!isNullorEmpty(request.getUpperLevelRecord().getUlSerialNumber())) {
@@ -4435,6 +4433,7 @@ public class TraceableConfigurationListService {
                 false
         );
         Map<Long, List<TraceableCustomData>> llsnToCustomData = ListUtils.groupList(customDataList, TraceableCustomData::getLlsn);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
 
         for(Pair <TraceableIndenturedTreeView, String> printableItem: printableList) {
             Map<String, String> entry = new HashMap();
@@ -4452,6 +4451,9 @@ public class TraceableConfigurationListService {
             }
             if(printableItem.getLeft().getNcStatus()!= null) {
                 entry.put("ncStatus", printableItem.getLeft().getNcStatus());
+            }
+            if(!isNull(printableItem.getLeft().getNcDateCls())) {
+                entry.put("dateNcClosed", df.format(printableItem.getLeft().getNcDateCls()));
             }
             if(printableItem.getLeft().getExternallyManaged()!= null) {
                 entry.put("externallyManaged", printableItem.getLeft().getExternallyManaged());
@@ -4563,7 +4565,7 @@ public class TraceableConfigurationListService {
                 entry.put("uidConfirmed", printableItem.getLeft().getUidConfirmed());
             }
             if(printableItem.getLeft().getDateConfirmed()!= null) {
-                entry.put("dateConfirmed", printableItem.getLeft().getDateConfirmed().toString());
+                entry.put("dateConfirmed", df.format(printableItem.getLeft().getDateConfirmed()));
             }
             if(printableItem.getLeft().getWhoConfirmed()!= null) {
                 entry.put("whoConfirmed", printableItem.getLeft().getWhoConfirmed());
@@ -4587,13 +4589,13 @@ public class TraceableConfigurationListService {
                 entry.put("llComponentBomConfigId", printableItem.getLeft().getLlComponentBomConfigId());
             }
             if(printableItem.getLeft().getLlEffectStartDate()!= null) {
-                entry.put("llEffectStartDate", printableItem.getLeft().getLlEffectStartDate().toString());
+                entry.put("llEffectStartDate", df.format(printableItem.getLeft().getLlEffectStartDate()));
             }
             if(printableItem.getLeft().getLlEffectEndDate()!= null) {
                 entry.put("llEffectEndDate", printableItem.getLeft().getLlEffectEndDate().toString());
             }
             if(printableItem.getLeft().getLlComponentReleaseDate()!= null) {
-                entry.put("llComponentReleaseDate", printableItem.getLeft().getLlComponentReleaseDate().toString());
+                entry.put("llComponentReleaseDate", df.format(printableItem.getLeft().getLlComponentReleaseDate()));
             }
             if(printableItem.getLeft().getLlQuantity()!= null) {
                 entry.put("llQuantity", printableItem.getLeft().getLlQuantity().toString());
@@ -4626,7 +4628,7 @@ public class TraceableConfigurationListService {
                 entry.put("whoModified", printableItem.getLeft().getWhoModified());
             }
             if(printableItem.getLeft().getDateModified()!= null) {
-                entry.put("dateModified", printableItem.getLeft().getDateModified().toString());
+                entry.put("dateModified", df.format(printableItem.getLeft().getDateModified()));
             }
             if(printableItem.getLeft().getQaConfirmed()!= null) {
                 entry.put("qaConfirmed", printableItem.getLeft().getQaConfirmed());
@@ -5131,24 +5133,28 @@ public class TraceableConfigurationListService {
             return false;
         }
         printableItemsList.add(new Pair<>(currentItem, file.getAbsolutePath()));
-        Map <Long, Boolean> duplicateChild = new HashMap<>();
+        Set<Long> duplicateChild = new HashSet<>();
         for (TraceableIndenturedTreeView treeItem : treeList) {
-            if (treeItem.getParentId().equals(currentItem.getKeyId()) && treeItem.getNcsn() == 0) {
-                if (duplicateChild.containsKey(treeItem.getKeyId())) {
+            if (treeItem.getParentId().equals(currentItem.getKeyId())) {
+                if (duplicateChild.contains(treeItem.getKeyId())) {
                     continue;
                 } else {
-                    duplicateChild.put(treeItem.getKeyId(), true);
+                    duplicateChild.add(treeItem.getKeyId());
                 }
-                String newPath = currentPath + File.separator + prepareFolderName(treeItem);
-                if (duplicateFolderCount.containsKey(newPath)) {
-                    duplicateFolderCount.replace(newPath, (int)duplicateFolderCount.get(newPath) + 1);
-                    newPath = newPath.concat(" (" + duplicateFolderCount.get(newPath).toString() + ")");
+                if(treeItem.getNcsn() > 0) {
+                    printableItemsList.add(new Pair<>(treeItem, ""));
                 } else {
-                    duplicateFolderCount.put(newPath, 0);
+                    String newPath = currentPath + File.separator + prepareFolderName(treeItem);
+                    if (duplicateFolderCount.containsKey(newPath)) {
+                        duplicateFolderCount.replace(newPath, (int) duplicateFolderCount.get(newPath) + 1);
+                        newPath = newPath.concat(" (" + duplicateFolderCount.get(newPath).toString() + ")");
+                    } else {
+                        duplicateFolderCount.put(newPath, 0);
+                    }
+                    if (!createDirectories(newPath, treeItem, printableItemsList, treeList, duplicateFolderCount)) {
+                        return false;
+                    }
                 }
-                 if (!createDirectories(newPath, treeItem, printableItemsList, treeList, duplicateFolderCount)) {
-                     return false;
-                 }
             }
         }
         return true;
