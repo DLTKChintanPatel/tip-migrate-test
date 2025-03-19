@@ -4439,7 +4439,7 @@ export class AngularDataService {
         );
     }
 
-    getDmTypeList(params: DmTypeListRequestDTO) {
+    getDmTypeList(params: DmTypeListRequestDTO): Observable<HttpResponse<DmTypeListResponseDTO>>  {
         return this.doPut<DmTypeListResponseDTO>('dm/dmTypeList', params);
     }
 

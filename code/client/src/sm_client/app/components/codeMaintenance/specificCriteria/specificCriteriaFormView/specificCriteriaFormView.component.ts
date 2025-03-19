@@ -336,7 +336,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             canShowProprietary:  false,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            useDmTemplate:       true,
+            excludeDocRev:       true
         };
         this.auditTextAttachSettings = {
             isViewOnly:          true,
