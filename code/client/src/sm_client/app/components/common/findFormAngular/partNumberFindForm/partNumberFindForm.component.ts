@@ -14,6 +14,7 @@ import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
   selector: 'tip-part-number-find-form',
@@ -33,7 +34,7 @@ export class PartNumberFindFormComponent implements OnInit {
     disableAvailableForMtbf: boolean;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    userData: any;
+    userData: UserData;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GItemMaster> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;

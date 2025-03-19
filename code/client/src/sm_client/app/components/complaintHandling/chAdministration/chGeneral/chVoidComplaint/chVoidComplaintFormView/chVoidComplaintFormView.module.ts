@@ -8,6 +8,7 @@ import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { TipAttachmentBarModule } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { CommonModule } from '@angular/common';
+import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -17,6 +18,7 @@ import { CommonModule } from '@angular/common';
     TipAttributeDirectivesModule,
     TipAttachmentBarModule,
     GenericCodeMaintenanceFormViewModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         chVoidComplaintFormViewState

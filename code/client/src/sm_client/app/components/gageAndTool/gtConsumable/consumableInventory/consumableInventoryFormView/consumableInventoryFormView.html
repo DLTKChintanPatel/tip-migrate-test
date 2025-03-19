@@ -65,7 +65,14 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label>{{vari[0].DATE_LAST_ACTIVE}}</label>
-                    <input id='consumableInventoryFormView5' type="date"  min="1900-01-01"  max="9999-12-31" class="form-control input-sm" [(ngModel)]="record.lastActivity" [disabled]="!canEdit()" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off" />
+                    <tip-date-field
+                        inputId="consumableInventoryFormView5"
+                        className="form-control input-sm"
+                        [(value)]="record.lastActivity"
+                        (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                        min="1900-01-01" 
+                        [readOnly]="!canEdit()">
+                    </tip-date-field>
                 </div>
             </div>
         </div>

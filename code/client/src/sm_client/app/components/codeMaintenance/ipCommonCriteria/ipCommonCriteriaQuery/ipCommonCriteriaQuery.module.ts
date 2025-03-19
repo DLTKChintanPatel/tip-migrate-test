@@ -12,6 +12,7 @@ import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillL
 import { CommonCriteriaFindFormModule } from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import { CriteriaClassCodeFindFormModule } from "../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.module";
 import { DxCheckBoxModule } from "devextreme-angular";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -25,6 +26,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
     CommonCriteriaFindFormModule,
     CriteriaClassCodeFindFormModule,
     TipAttributeDirectivesModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         ipCommonCriteriaQueryState

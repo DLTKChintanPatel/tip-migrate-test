@@ -15,7 +15,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/f
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import $log from 'hlog';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -83,8 +83,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     showError: boolean;
     uploadedCritRecord: RiCriteria;
 
-    constructor(riSpecificCriteriaService: RiSpecificCriteriaService,
-        riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
+    constructor(riSpecificCriteriaService: RiSpecificCriteriaService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("riSpecificCriteria", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaService);
         this.domain = riSpecificCriteriaDomain;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
@@ -136,13 +135,13 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
 
     getRiSetup () {
-        if ( !this.domain.riSetup ||  !this.domain.riSetup.risetupSn ) {
+        if ( !this.domain.riSetup || !this.domain.riSetup.risetupSn ) {
             let params: BusinessUnitOnlyRequestDTO = {
                 businessUnit: this.userData.businessUnit,
             };
             this.riSpecificCriteriaService.getRiSetup(params).subscribe( data => {
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                    let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
@@ -154,15 +153,14 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
 
     getRiPwAdmin () {
-        if ( !this.domain.riPwadmin) {
+        if (!this.domain.riPwadmin || !this.domain.riPwadmin.riPwadminPk) {
             let params: pwAdminRequestDTO = {
                 loginId:      this.userData.loginId,
                 businessUnit: this.userData.businessUnit,
             };
             this.riSpecificCriteriaService.getRiPwAdmin(params).subscribe( data => {
-                $log.info( "getRiPwAdmin: ", data );
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                    let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });

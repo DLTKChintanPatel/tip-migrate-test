@@ -38,13 +38,23 @@
                     <label class="wrap-lablel" style="width:170px;">{{lang.DATE_FROM}}</label>
                 </div>
                 <div class="col-sm-5">
-                    <input id='recordLockFindForm4' type="date" class="form-control input-sm" [(ngModel)]="findForm.lockDateFrom" (ngModelChange)="dateChanged('lockDateFrom')">
+                    <tip-date-field
+                        inputId="recordLockFindForm4"
+                        className="form-control input-sm"
+                        [(value)]="findForm.lockDateFrom"
+                        (onValueChanged)="dateChanged('lockDateFrom')">
+                    </tip-date-field>
                 </div>
                 <div class="col-sm-1">
                     <label class="wrap-lablel" style="width:170px;">{{lang.DATE_TO}}</label>
                 </div>
                 <div class="col-sm-5" style="padding-left:0">
-                    <input id='recordLockFindForm5' type="date" class="form-control input-sm" [(ngModel)]="findForm.lockDateTo" (ngModelChange)="dateChanged('lockDateTo')">
+                    <tip-date-field
+                        inputId="recordLockFindForm5"
+                        className="form-control input-sm"
+                        [(value)]="findForm.lockDateTo"
+                        (onValueChanged)="dateChanged('lockDateTo')">
+                    </tip-date-field>
                 </div>
             </div>
         </div>

@@ -186,17 +186,23 @@
                             </div>
                             <div class="col-sm-4">
                                 <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
-                                <button id='defaultCalibrationDetailButton1' class="btn btn-primary ng-binding" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openDefaultCalibrationHistory()">{{
-                                    vari[0].AUDIT_TRAIL }}</button>
+                                <button id='defaultCalibrationDetailButton1' class="btn btn-primary ng-binding"
+                                    [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
+                                    [disabled]="!critRecord.critCode"
+                                    (click)="openDefaultCalibrationHistory()"
+                                >{{vari[0].AUDIT_TRAIL }}</button>
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                        <select class="form-control" [(ngModel)]="critRecord.critDate" id="critDate" [disabled]="true"
-                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:19')" >
-                            <option *ngFor="let select of gdtPrimaryList" value="{{select}}" pattern="dd/MM/YYYY">{{select}}</option>
-                        </select>
+                        <tip-date-field
+                            inputId="critDate"
+                            className="form-control"
+                            [readOnly]="true"
+                            [(value)]="critRecord.critDate"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:19')"
+                        ></tip-date-field>
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
@@ -348,14 +354,14 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row">
                         <div class="col-sm-6">
-
                             <label class="ng-binding">
-                                <input id='defaultCalibrationDetail19' type="checkbox" [(ngModel)]="critRecord.measurementReq" [disabled]="measurementReqDisable || isScreenReadOnly" tipTrueFalseValue trueValue="T"
-                                    falseValue="F" (ngModelChange)="changeMeasurementReq()" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    (focus)="helpModalListener('Measurement Required', 'Measurements_Required', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:37')">
-                                Measurement Required
+                                <input id='defaultCalibrationDetail19' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                    [disabled]="measurementReqDisable || isScreenReadOnly"
+                                    [(ngModel)]="critRecord.measurementReq" (ngModelChange)="changeMeasurementReq()"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (focus)="helpModalListener(vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:37')"
+                                />{{vari[0].MEASUREMENT_REQUIRED_FIELD}}
                             </label>
-
                         </div>
                         <div class="col-sm-6">
 
@@ -374,7 +380,9 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
-                            <input max="6" min="1" type="text" validate-number [(ngModel)]="critRecord.minimumDecimalPrecision" (ngModelChange)="dataChanged()" id="minimumDecimalPrecision" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                            <input id="minimumDecimalPrecision" max="6" min="1" type="text" name="none" autocomplete="off" validate-number
+                                [(ngModel)]="critRecord.minimumDecimalPrecision" (ngModelChange)="dataChanged()"
+                                [disabled]="toleranceControlDisable || isScreenReadOnly"
                                 class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                                 (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:40')"/>
                         </div>
@@ -382,45 +390,54 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MINIMUM}}</label>
-                            <input id='defaultCalibrationDetail21' type="text" [(ngModel)]="critRecord.specMin" (ngModelChange)="dataChanged()" [disabled]="toleranceControlDisable || specMinDisable || isScreenReadOnly"
-                                class="form-control" [ngClass]="{'required-field': drawRedBorder}"  name="none" autocomplete="off"
+                            <input id='defaultCalibrationDetail21' type="text" name="none" autocomplete="off" validate-number
+                                [(ngModel)]="critRecord.specMin" (ngModelChange)="dataChanged()"
+                                [disabled]="toleranceControlDisable || specMinDisable || isScreenReadOnly"
+                                class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                                 (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:41')"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].NEGATIVE_TOLERANCE}}">{{vari[0].NEGATIVE_TOLERANCE}}</label>
-                            <input id='defaultCalibrationDetail22' type="text" [(ngModel)]="critRecord.negativeTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
-                                [disabled]="toleranceControlDisable || negativeToleranceDisable || isScreenReadOnly" id="negativeTolerance" class="form-control"
-                                [ngClass]="{'required-field': drawRedBorder}"  name="negativeTolerance" autocomplete="off"
+                            <input id="negativeTolerance" type="text" name="negativeTolerance" autocomplete="off" validate-number
+                                [(ngModel)]="critRecord.negativeTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
+                                [disabled]="toleranceControlDisable || negativeToleranceDisable || isScreenReadOnly"
+                                class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                                 (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:42')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET}}</label>
-                            <input id='defaultCalibrationDetail23' type="text" [(ngModel)]="critRecord.target" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
-                                [disabled]="toleranceControlDisable || targetDisable || isScreenReadOnly" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
-                                name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TARGET, 'Target', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:43')"/>
+                            <input id='defaultCalibrationDetail23' type="text" name="none" autocomplete="off" validate-number
+                                [(ngModel)]="critRecord.target" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
+                                [disabled]="toleranceControlDisable || targetDisable || isScreenReadOnly"
+                                class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                                (focus)="helpModalListener(vari[0].TARGET, 'Target', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:43')"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].BILETERAL_TOLERANCE}}">{{vari[0].BILETERAL_TOLERANCE}}</label>
-                            <input id='defaultCalibrationDetail24' type="text" [(ngModel)]="critRecord.bilateralTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
-                                [disabled]="toleranceControlDisable || bilateralToleranceDisable || isScreenReadOnly" class="form-control"
-                                [ngClass]="{'required-field': drawRedBorder}"  name="none" autocomplete="off"
+                            <input id='defaultCalibrationDetail24' type="text" name="none" autocomplete="off" validate-number
+                                [(ngModel)]="critRecord.bilateralTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
+                                [disabled]="toleranceControlDisable || bilateralToleranceDisable || isScreenReadOnly"
+                                class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                                 (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:44')" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MAXIMUM}}">{{vari[0].MAXIMUM}}</label>
-                            <input id='defaultCalibrationDetail25' type="text" [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()" [disabled]="toleranceControlDisable || specMaxDisable || isScreenReadOnly"
-                                class="form-control" [ngClass]="{'required-field': drawRedBorder}"  name="none" autocomplete="off"
+                            <input id='defaultCalibrationDetail25' type="text" name="none" autocomplete="off" validate-number
+                                [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()"
+                                [disabled]="toleranceControlDisable || specMaxDisable || isScreenReadOnly"
+                                class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                                 (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:45')"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POSITIVE_TOLERANCE}}">{{vari[0].POSITIVE_TOLERANCE}}</label>
-                            <input id='defaultCalibrationDetail26' type="text" [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
-                                [disabled]="toleranceControlDisable || positiveToleranceDisable || isScreenReadOnly" class="form-control"
-                                [ngClass]="{'required-field': drawRedBorder}"  name="none" autocomplete="off"
+                            <input id='defaultCalibrationDetail26' type="text" name="none" autocomplete="off" validate-number
+                                [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
+                                [disabled]="toleranceControlDisable || positiveToleranceDisable || isScreenReadOnly"
+                                class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                                 (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:46')"/>
                         </div>
                     </div>
@@ -525,8 +542,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal" id="specificCalibrationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static"
-    aria-labelledby="myModalLabel">
+<div class="modal" id="specificCalibrationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

@@ -1,5 +1,4 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
@@ -57,39 +56,33 @@ export class RskEscalationFormView extends BaseComponentController implements On
         super.onDestroy();
     }
 
-    validationCheck() {
-        return true;
-    }
-
     saveData() {
         this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDateObject);
         let deffered = $.Deferred();
         this.validateEscalationId(deffered);
         deffered.then(() => {
-            if (this.validationCheck()) {
-                let params : SaveRskEscalationDataRequestDTO = {
-                    rskRecord:      {
-                        ...this.record
-                    },
-                    rskType:        this.domain.queryData.rskType ? this.domain.queryData.rskType : null,
-                    rskNumber:      this.domain.queryData.rskNumber ? this.domain.queryData.rskNumber : null,
-                    nextEscDate:    this.record.nextEscDate ? dateToFrmtDate(this.record.nextEscDate) : null,
-                    businessUnit:   this.userData.businessUnit,
-                    selectedStatus: this.domain.queryData.selectedStatus,
-                };
-                this.rskEscalationFormViewService.saveRskEscalationData(params)
-                    .subscribe(data => {
-                        if (data.message) {
-                            let warningMessage = data.message;
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.record.nextEscDateObject = this.record.nextEscDate ? new Date(this.record.nextEscDate) : null;
-                            this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
-                            this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
-                            this.domain.clearFlags();
-                        }
-                    });
-            }
+            let params : SaveRskEscalationDataRequestDTO = {
+                rskRecord:      {
+                    ...this.record
+                },
+                rskType:        this.domain.queryData.rskType ? this.domain.queryData.rskType : null,
+                rskNumber:      this.domain.queryData.rskNumber ? this.domain.queryData.rskNumber : null,
+                nextEscDate:    this.record.nextEscDate ? dateToFrmtDate(this.record.nextEscDate) : null,
+                businessUnit:   this.userData.businessUnit,
+                selectedStatus: this.domain.queryData.selectedStatus,
+            };
+            this.rskEscalationFormViewService.saveRskEscalationData(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.record.nextEscDateObject = this.record.nextEscDate ? new Date(this.record.nextEscDate) : null;
+                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+                        this.domain.clearFlags();
+                    }
+                });
         });
     }
 

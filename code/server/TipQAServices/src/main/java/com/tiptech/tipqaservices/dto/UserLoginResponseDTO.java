@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
 import org.springframework.util.StringUtils;
 
@@ -34,14 +35,9 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String lastName;
     private String firstName;
     private String forcePasswordChange;
-//    @JsonSerialize(using=JsonDateSerializer.class)
-//    @JsonDeserialize(using=JsonDateDeserializer.class)
-//    private Date lastPasswordChangeDate;
-//    private String chgPwNextLogin;
-    private Map securityGroupMap; //deprecated
-    private Map menuAccessMap;
-    private Map allowDenyMap;
-    private List securityGroups;
+    private Map<String, MenuItemDTO> menuAccessMap;
+    private Map<String, List<String>> allowDenyMap;
+    private List<String> securityGroups;
     private AcSecurityGroupDTO consolidatedSecurityGroup;
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
@@ -51,7 +47,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private long loginSessionID;
     private String deptResp;
     private List<GridConfigAccessDTO> secGrpToGridConfig;
-    private Map supplierSiteCodeMap;
+    private Map<String, Set<String>> supplierSiteCodeMap;
     private List<SQMDashboardQueryDTO> SQMDashboardQueries;
     private Map<String, Set<String>> approvalGroups;
     private boolean showDashboard;
@@ -165,22 +161,12 @@ public class UserLoginResponseDTO extends BaseDTO {
         }
         this.loginId = loginId;
     }
-    
-    @Deprecated
-    public Map getSecurityGroupMap() {
-        return securityGroupMap;
-    }
 
-    @Deprecated
-    public void setSecurityGroupMap(Map securityGroupMap) {
-        this.securityGroupMap = securityGroupMap;
-    }
-
-    public Map getMenuAccessMap() {
+    public Map<String, MenuItemDTO> getMenuAccessMap() {
         return menuAccessMap;
     }
 
-    public void setMenuAccessMap(Map menuAccessMap) {
+    public void setMenuAccessMap(Map<String, MenuItemDTO> menuAccessMap) {
         this.menuAccessMap = menuAccessMap;
     }
 
@@ -208,11 +194,11 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.firstName = firstName;
     }
 
-    public Map getAllowDenyMap() {
+    public Map<String, List<String>> getAllowDenyMap() {
         return allowDenyMap;
     }
 
-    public void setAllowDenyMap(Map allowDenyMap) {
+    public void setAllowDenyMap(Map<String, List<String>> allowDenyMap) {
         this.allowDenyMap = allowDenyMap;
     }
 
@@ -224,11 +210,11 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.activateSupplierBySiteCode = activateSupplierBySiteCode;
     }
 
-    public List getSecurityGroups() {
+    public List<String> getSecurityGroups() {
         return securityGroups;
     }
 
-    public void setSecurityGroups(List securityGroups) {
+    public void setSecurityGroups(List<String> securityGroups) {
         this.securityGroups = securityGroups;
     }
 
@@ -336,11 +322,11 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.secGrpToGridConfig = secGrpToGridConfig;
     }
 
-    public Map getSupplierSiteCodeMap() {
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
         return supplierSiteCodeMap;
     }
 
-    public void setSupplierSiteCodeMap(Map supplierSiteCodeMap) {
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
     }
 

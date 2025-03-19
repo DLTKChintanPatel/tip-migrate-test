@@ -284,7 +284,7 @@ public class SupplierMasterDAO extends BaseDAO{
             sql.append("G_VENDOR_SITES.SITE_CODE ");      // 69
         }
 
-        sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n"); //70
+        sql.append(", gvsy.SURVEY_LAST \n"); //70
         sql.append(", gvrs.LETTER_GROUP \n"); //71
         if(StringHelper.stringListHasSubstring(qOptions.getCriteria(),"SR_COMMODITY_STATUS")) {
             sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n"); //72
@@ -323,9 +323,9 @@ public class SupplierMasterDAO extends BaseDAO{
             sql.append(" AND gvrs.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
-        sql.append(" LEFT JOIN G_VENDOR_SURVEY G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN G_VENDOR_SURVEY gvsy ON gvsy.SUPPLIER = G_VENDOR.V_NUMBER AND gvsy.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+            sql.append(" AND gvsy.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
         sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK in (SELECT max(ss1.SR_STAT_CHANGE_PK) FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = G_VENDOR.V_NUMBER AND ss1.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");

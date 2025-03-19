@@ -8,6 +8,7 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { ProjectFindFormModule } from '../../../common/findFormAngular/projectFindForm/projectFindForm.module';
 import { CommonModule } from '@angular/common';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -17,6 +18,7 @@ import { CommonModule } from '@angular/common';
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     ProjectFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         riPriorityByProjectFormViewState

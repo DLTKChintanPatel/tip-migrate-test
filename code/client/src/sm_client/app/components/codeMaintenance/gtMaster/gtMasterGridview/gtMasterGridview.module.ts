@@ -13,6 +13,7 @@ import { CustomerFindFormModule } from "../../../common/findFormAngular/customer
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/t
         GridModule,
         QueryBuilderModule,
         TipPivotGridModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [gtMasterGridViewState]
         }),

@@ -44,18 +44,20 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public List<GtCalCriteria> getSpecificCalibration(List<String> businessUnits, GtCalCriteriaSpecificCalibrationRequestDTO req) {
-
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GtCalCriteriahst> criteria = builder.createQuery(GtCalCriteriahst.class);
         Root<GtCalCriteriahst> root = criteria.from(GtCalCriteriahst.class);
-
         final List<Predicate> predicates = new ArrayList<>();
 
         Subquery<Long> maxRevisionSubquery = criteria.subquery(Long.class);
         Root<GtCalCriteriahst> subRoot = maxRevisionSubquery.from(GtCalCriteriahst.class);
-        maxRevisionSubquery.select(builder.max(subRoot.get("critRev")))
-                .where(builder.equal(subRoot.get("critSn"), root.get("critSn")));
+        maxRevisionSubquery
+                .select(builder.max(subRoot.get("critRev")))
+                .where(builder.and(
+                        builder.equal(subRoot.get("critSn"), root.get("critSn")),
+                        builder.equal(subRoot.get("businessUnit"), root.get("businessUnit"))
+                ));
         predicates.add(builder.equal(root.get("critRev"), maxRevisionSubquery));
 
         if (!StringHelper.isNullorEmpty(req.getToolNum())) {
@@ -72,6 +74,8 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             } else {
                 predicates.add(builder.equal(root.get("critCode"), req.getCritCode()));
             }
+        } else {
+            predicates.add(builder.not(builder.equal(root.get("critCode"), "DFLT")));
         }
 
         if (!StringHelper.isNullorEmpty(req.getCritDesc())) {
@@ -169,16 +173,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
                 predicates.add(builder.equal(root.get("appliesToPmUses"), req.getAppliesToPmUses()));
             }
         }
-        /*if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
-            if (req.getBusinessUnit().contains("%") || req.getBusinessUnit().contains("_")) {
-                cr.add(Restrictions.like("businessUnit", req.getBusinessUnit()));
-            } else {
-                cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-            }
-        }*/
-        if(StringHelper.isNullorEmpty(req.getCritCode())){
-            predicates.add(builder.not(builder.equal(root.get("critCode"), "DFLT")));
-        }
+
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
 
         List<String> excludedProperties = new ArrayList<>();
@@ -295,9 +290,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             } else {
                 session.update(gtCalCriteria);
             }
-             List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(gtCalCriteria.getBusinessUnit());
-            String[] excluded = {"gtCommCritPk"};
+            String[] excluded = {"gtCommCritPk"}; // when updating, also update the excluded list in businessUnitService.saveGtDefaultCriteriaHist
             GtCalCriteriahst gtCommCritHist = new GtCalCriteriahst();
             BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);
             gtCommCritHist.setInstMtsn(memoHistMtsn);

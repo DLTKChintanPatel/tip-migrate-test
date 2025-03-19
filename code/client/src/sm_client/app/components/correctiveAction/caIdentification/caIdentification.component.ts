@@ -1340,7 +1340,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 										if (this.stateParams.isCreateFromOtherMod) {
 											this.handleCreatedCaRecordFromNC(this.caRecord);
 										} else {
-											if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
+											if (this.getMenuAccessMatch('CAtsDiscrepancy336') == 'N') {
 												this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState.name, {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState.name });
 											} else {
 												this.domain.firstLetterAdded = true;
@@ -4437,7 +4437,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         this.ncData.nclines = data2.ncLineList;
                     }
                     this.getCaRecordInfoAfterDescrpCreation().then(() => {
-                        if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                        if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
                             this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
                         }
                     });
@@ -4470,7 +4470,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     } else {
                         this.chData.chProductComplaint = data2.chProductComplaint;
                         this.getCaRecordInfoAfterDescrpCreation().then(() => {
-                            if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                            if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
                                 this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
                             }
                         });
@@ -4499,7 +4499,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
-                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                    if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
                         this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
                     }
                 });
@@ -4526,7 +4526,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
-                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                    if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
                         this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
                     }
                 });
@@ -4557,7 +4557,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     cmRecord.caNum = data?.cmData?.cmRecord?.caNum;
                 }
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
-                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                    if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
 						this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
                     }
                 });
@@ -4914,7 +4914,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	cancelCaLinkedDocumentChanges (): void {
         if (this.canCancelCaLinkedDocument()) {
-            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
+            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk <= 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
                 this.caLinkedDocumentGridData.splice(this.caLinkedDocumentGridData.length - 1, 1);
             } else if (this.caLinkedDocumentSavedRow) {
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {

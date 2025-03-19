@@ -173,6 +173,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.activate();
+        this.record.caSupplier = this.userData.restrictSupplier;
     }
 
     ngOnDestroy(): void {

@@ -10,6 +10,7 @@ import { GenericCodeMaintenanceQueryModule } from "../../../../codeMaintenance/g
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { StockRoomLocFindFormModule } from "../../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.module";
 import { ConsumableItemFindFormModule } from "../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -21,6 +22,7 @@ import { ConsumableItemFindFormModule } from "../../../../common/findFormAngular
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         consumableInventoryQueryState

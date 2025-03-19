@@ -10,6 +10,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { TcList } from "./tcList.component";
 import { TcListState } from "./tcList.state";
+import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 
@@ -23,6 +24,7 @@ import { TcListState } from "./tcList.state";
     PartNumberFindFormModule,
     QueryBuilderModule,
     TipSfeClockModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
         states: [
             TcListState 

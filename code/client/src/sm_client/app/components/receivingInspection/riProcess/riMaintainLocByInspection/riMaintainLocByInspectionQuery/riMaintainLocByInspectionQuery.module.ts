@@ -15,6 +15,7 @@ import {PoNumberFindFormModule} from "../../../../common/findFormAngular/poNumbe
 import {PartNumberFindFormModule} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {LocationFindFormModule} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import {ReceiverFindFormModule} from "../../../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
+import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -24,6 +25,7 @@ import {ReceiverFindFormModule} from "../../../../common/findFormAngular/receive
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 riMaintainLocByInspectionQueryState

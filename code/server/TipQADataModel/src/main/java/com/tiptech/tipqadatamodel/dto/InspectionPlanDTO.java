@@ -9,12 +9,15 @@ package com.tiptech.tipqadatamodel.dto;
 //import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.Date;
 import java.util.Objects;
 
@@ -94,7 +97,7 @@ public class InspectionPlanDTO extends BaseDTO {
     public InspectionPlanDTO() {
     }
 
-    public InspectionPlanDTO(Object[] item) {
+    public InspectionPlanDTO(Object[] item) throws Exception {
         this.critCode = !isNull(item[0]) ? item[0].toString() : "";
         this.critDesc = !isNull(item[1]) ? item[1].toString() : null;
         this.critType = !isNull(item[2]) ? item[2].toString() : null;
@@ -182,7 +185,11 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataTestName = (String) item[47];
             this.accountability = !isNull(item[48]) ? item[48].toString() : null;
             if (item.length > 49) {
-                this.charDimensionProperties = (String) item[49];
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    this.charDimensionProperties = (String) item[49];
+                } else {
+                    this.charDimensionProperties = StringHelper.clobToString((Clob) item[49]);
+                }
                 this.gdtPrimary = (String) item[50];
                 this.gdtDescription = (String) item[51];
                 if(!isNull(item[52])) {

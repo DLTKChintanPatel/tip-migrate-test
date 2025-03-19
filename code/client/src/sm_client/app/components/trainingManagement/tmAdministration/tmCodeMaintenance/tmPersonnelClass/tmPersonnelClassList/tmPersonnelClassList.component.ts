@@ -2,21 +2,17 @@
 'use strict';
 
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import {gridDoubleClick} from '../../../../../tipBasicComponents/grid/grid.component'
 import {UIRouter} from '@uirouter/angular';
-
-
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
 import $log from 'hlog';
-import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
-
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { TmPersonnelClassListService } from './tmPersonnelClassList.service';
 import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
@@ -50,11 +46,12 @@ import lodash from 'lodash';
         this.uiRouter = uiRouter;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.languageObject;
-        this.setAccess();
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -81,6 +78,7 @@ import lodash from 'lodash';
             this.domain.setCurrentSelectedRecord.bind(this.domain),
             this.domain.setCurrentRecordIndex.bind(this.domain)
         )
+        this.setRecordAccess();
         this.loadData();
     }
 
@@ -113,9 +111,9 @@ import lodash from 'lodash';
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
-		// execute other operations if needed
+		    // execute other operations if needed
             e.component.endUpdate();
-		// After all the update, store the state for persistence
+		    // After all the update, store the state for persistence
             this.originalGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
@@ -127,7 +125,7 @@ import lodash from 'lodash';
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                    this.domain.deleteDisable = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
+                    this.setRecordAccess();
                 }
             }
         };

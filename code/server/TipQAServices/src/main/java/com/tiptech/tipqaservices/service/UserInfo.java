@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -43,13 +44,13 @@ public class UserInfo implements Serializable {
     private String loginId;
     private String lastName;
     private String firstName;
-    private List securityGroups;
+    private List<String> securityGroups;
     private String primarySecurityGroup;
-    private Map menuAccessMap;
-    private Map allowDenyMap;
+    private Map<String, MenuItemDTO> menuAccessMap;
+    private Map<String, List<String>> allowDenyMap;
     private String deptResp;
     private AcSecurityGroupDTO consolidatedSecurityGroup;
-    private List suppliers;
+    private List<String> suppliers;
     private boolean supplierLogin;
     private Map<String, Set<String>> siteCodesBySupplierNum;
     private byte[] reportHeaderImage;
@@ -139,27 +140,27 @@ public class UserInfo implements Serializable {
         this.firstName = firstName;
     }
 
-    public List getSecurityGroups() {
+    public List<String> getSecurityGroups() {
         return securityGroups;
     }
 
-    public void setSecurityGroups(List securityGroups) {
+    public void setSecurityGroups(List<String> securityGroups) {
         this.securityGroups = securityGroups;
     }
 
-    public Map getMenuAccessMap() {
+    public Map<String, MenuItemDTO> getMenuAccessMap() {
         return menuAccessMap;
     }
 
-    public void setMenuAccessMap(Map menuAccessMap) {
+    public void setMenuAccessMap(Map<String, MenuItemDTO> menuAccessMap) {
         this.menuAccessMap = menuAccessMap;
     }
 
-    public Map getAllowDenyMap() {
+    public Map<String, List<String>> getAllowDenyMap() {
         return allowDenyMap;
     }
 
-    public void setAllowDenyMap(Map allowDenyMap) {
+    public void setAllowDenyMap(Map<String, List<String>> allowDenyMap) {
         this.allowDenyMap = allowDenyMap;
     }
 
@@ -179,11 +180,11 @@ public class UserInfo implements Serializable {
         this.consolidatedSecurityGroup = consolidatedSecurityGroup;
     }
 
-    public List getSuppliers() {
+    public List<String> getSuppliers() {
         return suppliers;
     }
 
-    public void setSuppliers(List suppliers) {
+    public void setSuppliers(List<String> suppliers) {
         this.suppliers = suppliers;
     }
 
