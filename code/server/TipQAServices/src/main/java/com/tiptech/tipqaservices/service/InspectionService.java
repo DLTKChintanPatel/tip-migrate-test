@@ -1523,6 +1523,13 @@ public class InspectionService {
                 ipRecord.setEditReversalMtsn(mtsn);
             }
 
+            if ( isNullorEmpty(ipRecord.getOperationCode())) {
+                ipRecord.setOperationCode( ipSetup.getDfltKeyValue() );
+            }
+            if ( isNullorEmpty(ipRecord.getPartNumber())) {
+                ipRecord.setPartNumber( ipSetup.getDfltKeyValue() );
+            }
+
             inspectionDAO.saveIpRecord( ipRecord );
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
