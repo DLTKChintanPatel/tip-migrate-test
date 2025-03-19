@@ -377,7 +377,7 @@ export class GridComponent implements OnInit, OnChanges {
 					if (selectedRowKeys.length < 1) {
 						selectedRowKeys.push(this.currentGridState.selectedHeaderRow.rowKey);
 					} 
-					this.selectGridCurrentPageRowsByKey(currentPageSelectedKeys, true, false, false);
+					this.selectGridCurrentPageRowsByKey(currentPageSelectedKeys, selectedRowKeys.length > 1, false, false);
 				}, 1000);
 			}
 		} else if (this.currentGridState.listQueryInitiated) {
@@ -477,11 +477,13 @@ export class GridComponent implements OnInit, OnChanges {
 			}
 		}
 
+		let shouldUpdateHeader: boolean = false;
 		rowKeys.forEach(key => {
 			// Check if the row with this key already exists in allSelectedRows
 			const exists = allSelectedRows.some(selectedRow => selectedRow.rowKey == key);
 	
 			if (!exists) {
+				    shouldUpdateHeader = true;
 					const rowIndex = this.getRowIndexesByRowKeys([key])[0];
 					allSelectedRows.push({ 
 					rowKey: key, 
@@ -494,7 +496,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 		this.currentGridState.allSelectedRows = allSelectedRows;
 		
-		if(this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 0) {
+		if(shouldUpdateHeader && this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 0) {
 			const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
 		    this.updateHeaderRowSelection(lastSelectedRow, false);
 		}			
