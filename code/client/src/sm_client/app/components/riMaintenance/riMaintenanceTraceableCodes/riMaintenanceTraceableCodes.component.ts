@@ -93,6 +93,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         });
        
         this.subscribeToEventQueueService(this.domain, "CANCEL_RI_MAINTENANCE_CHANGES", (event) => {
+            this.resetTransactListData();
             this.initializeUILayout();
             this.loadRiComment();
         });
@@ -165,6 +166,10 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         //this.createMapSource();
         
         this.updateTraceFromHost();
+    }
+
+    resetTransactListData(): void {
+        this.domain.modifiedRiIdentRec.transactList = this.domain.riMaintenanceTraceableCodesListData;
     }
 
     initializeUILayout() {
