@@ -15,7 +15,14 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vari[0].MOTD_EXPIRE_DATE}}</label>
-                <input id="motdExpireDate" type="date" class="form-control" [disabled]="record.isScreenReadOnly || recordIsReadOnly " max="9999-12-31" [(ngModel)]="record.expireDate" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
+                <tip-date-field
+                    inputId="motdExpireDate"
+                    className="form-control"
+                    [(value)]="record.expireDate"
+                    (onValueChanged)="valueChanged()"
+                    [readOnly]="record.isScreenReadOnly || recordIsReadOnly"
+                    (onFocusIn)="helpModalListener(vari[0].MOTD_EXPIRE_DATE, 'Date_MOTD_Expires', 'ba5b7a9261c5a09a45ccb4cfd40d79373276fdbd684165ea32c01c1ecc6b558c:1')">
+                </tip-date-field>
             </div>
         </div>
     </div>

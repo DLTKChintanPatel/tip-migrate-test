@@ -10,6 +10,7 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { RiFaiQuery } from "./riFaiQuery.component";
 import { riFaiQueryState } from "./riFaiQuery.state";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -21,6 +22,7 @@ import { riFaiQueryState } from "./riFaiQuery.state";
       ManufacturerFindFormModule,
       DxCheckBoxModule,
       TipAttributeDirectivesModule,
+      TipDateFieldModule,
       UIRouterModule.forChild({
           states: [
             riFaiQueryState

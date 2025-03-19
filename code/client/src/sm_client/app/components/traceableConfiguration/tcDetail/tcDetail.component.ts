@@ -1290,10 +1290,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     }
                 }, 0);
             });
-            // }
 
-            let element = this.lookUpUIElementById?.get('lowerLevelComments');
-            element.isReadOnly = this.isLowerCommentReadOnly();
+            if (this.lookUpUIElementById?.get("lowerLevelComments")) {
+                this.lookUpUIElementById.get("lowerLevelComments").isReadOnly = this.isLowerCommentReadOnly();
+            }
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<TcLowerLevel, number>) => {
@@ -1881,6 +1881,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
            setTimeout(() => {
                 this.filterChange();
             }, 1000, true, self );
+            self.initializeUILayout();
             if (self.snUpperLevel && self.snUpperLevel.ulsn > 0) {
                 if (!self.isScreenViewOnly || self.userCanEditLower) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked

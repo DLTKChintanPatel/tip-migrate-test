@@ -4,6 +4,7 @@ import { SpecInstWithDataSegmentsComponent } from "../specInstWithDataSegments/s
 import { SpecInstWithNoDataSegmentComponent } from "../specInstWithNoDataSegment/specInstWithNoDataSegment.component";
 import lodash from 'lodash';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { DomSanitizer } from "@angular/platform-browser";
 
 let specInstComponentScope: any;
 
@@ -24,7 +25,7 @@ export class SpecInstComponent implements OnInit {
 
     @ViewChild("instDiv", {read: ViewContainerRef}) instDivViewContainerRef: ViewContainerRef;
 
-    constructor() {
+    constructor(private sanitizer: DomSanitizer) {
         specInstComponentScope = this;
     }
 
@@ -58,7 +59,7 @@ export class SpecInstComponent implements OnInit {
 
     insertNoDataSegmentInstructionElement(innerHtmlContent: string): void {
         let specInstWithNoDsCompRef = this.instDivViewContainerRef.createComponent(SpecInstWithNoDataSegmentComponent);
-        specInstWithNoDsCompRef.instance.innerHtmlContent = innerHtmlContent;
+        specInstWithNoDsCompRef.instance.innerHtmlContent = this.sanitizer.bypassSecurityTrustHtml(innerHtmlContent);
     }
 
     extractMatchingCustomElementFormHtmlAndInsertToView(customElementHtmlString: string) {

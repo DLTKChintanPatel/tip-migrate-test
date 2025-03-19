@@ -1880,7 +1880,6 @@ public class GageAndToolService {
         gtMaster.setWhoConfirmed(userInfo.getLoginId());
         gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
         gtMaster.setDueDate(null);
-        gtMaster.setLocationCode(null);
         return gtMaster;
     }
 
@@ -2176,7 +2175,6 @@ public class GageAndToolService {
                 gtMaster.setDueDate(null);
                 gtMaster.setDateModified(currentDbDate);
                 gtMaster.setWhoModified(userInfo.getLoginId());
-                gtMaster.setLocationCode(null);
                 gtMaster.setToolCriticalityCode(transaction.getToolCriticalityCode());
                 gtMaster.setPriority(transaction.getPriority());
                 this.clearEscalationInfoOnCheckIn(gtMaster);
@@ -4421,6 +4419,7 @@ public class GageAndToolService {
         specReq.setAppliesToPmSemiAnnual(initObject.isSemiAnnual() ? "T" : null);
         specReq.setAppliesToPmUses(initObject.isUses() ? "T" : null);
         specReq.setAppliesToPmWeekly(initObject.isWeekly() ? "T" : null);
+        specReq.setActive(true);
 
         List<GtCalCriteria> specCritList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibration(businessUnitList, specReq);
         for(GtCalCriteria rel : specCritList) {
@@ -4495,6 +4494,7 @@ public class GageAndToolService {
         GtCalCriteriaSpecificCalibrationRequestDTO specReq = new GtCalCriteriaSpecificCalibrationRequestDTO();
         specReq.setBusinessUnit(gtMaster.getBusinessUnit());
         specReq.setToolNum(gtMaster.getToolNum());
+        specReq.setActive(true);
         List<GtCalCriteria> specCritList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibration(businessUnitList, specReq);
         logger.info("saveUpdateGtProcess: specCritList: "+specCritList.size());
         for(GtCalCriteria rel : specCritList) {

@@ -120,17 +120,25 @@
                                 <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input id='chVoidComplaintQuery9' type="date" class="form-control" (change)="dateChanged('chDateAwareFrom')"
-                                    [(ngModel)]="domain.queryData.chDateAwareFrom"
-                                    (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:10')" />
+                                <tip-date-field
+                                    inputId="chVoidComplaintQuery9"
+                                    className="form-control"
+                                    [(value)]="domain.queryData.chDateAwareFrom"
+                                    (onValueChanged)="dateChanged('chDateAwareFrom')" 
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_FROM, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:10')">
+                                </tip-date-field>
                             </div>
                             <div class="col-sm-1">
                                 <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
-                                <input id='chVoidComplaintQuery10' type="date" class="form-control" (change)="dateChanged('chDateAwareTo')"
-                                    [(ngModel)]="domain.queryData.chDateAwareTo"
-                                    (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:11')" />
+                                <tip-date-field
+                                    inputId="chVoidComplaintQuery10"
+                                    className="form-control"
+                                    [(value)]="domain.queryData.chDateAwareTo"
+                                    (onValueChanged)="dateChanged('chDateAwareTo')" 
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_TO, 'Date_Aware', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:11')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>
@@ -145,17 +153,25 @@
                                 <label class="wrap-lablel" >{{vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
-                                <input id='chVoidComplaintQuery11' type="date" class="form-control" (change)="dateChanged('dateOfIncidentFrom')"
-                                    [(ngModel)]="domain.queryData.dateOfIncidentFrom"
-                                    (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:13')"/>
+                                <tip-date-field
+                                    inputId="chVoidComplaintQuery11"
+                                    className="form-control"
+                                    [(value)]="domain.queryData.dateOfIncidentFrom"
+                                    (onValueChanged)="dateChanged('dateOfIncidentFrom')" 
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_FROM, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:13')">
+                                </tip-date-field>
                             </div>
                             <div class="col-sm-1">
                                 <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
-                                <input id='chVoidComplaintQuery12' type="date" class="form-control" (change)="dateChanged('dateOfIncidentTo')"
-                                    [(ngModel)]="domain.queryData.dateOfIncidentTo"
-                                    (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:14')" />
+                                <tip-date-field
+                                    inputId="chVoidComplaintQuery12"
+                                    className="form-control"
+                                    [(value)]="domain.queryData.dateOfIncidentTo"
+                                    (onValueChanged)="dateChanged('dateOfIncidentTo')" 
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_TO, 'Date_Incident', 'b34fee747a341c00c1be97194f2416c794ac813c48749148f013fed2b3c8af00:14')">
+                                </tip-date-field>
                             </div>
                         </div>
                     </div>

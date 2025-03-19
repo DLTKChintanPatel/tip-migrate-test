@@ -188,6 +188,7 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
         this.domain.onBusinessUnitUpdated(this.userData);
         this.setupReport();
         this.activate();
+        this.record.caSupplier = this.userData.restrictSupplier;
     }
 
     ngOnDestroy(): void {

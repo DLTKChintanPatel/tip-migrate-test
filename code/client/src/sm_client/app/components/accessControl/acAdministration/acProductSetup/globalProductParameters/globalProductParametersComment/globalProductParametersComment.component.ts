@@ -51,7 +51,10 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
         this.subscribeToEventQueueService(this.domain, "RESET_COMMENT_ATTACHMENT", () => {
             this.resetCommentAttachment();
         });
-        this.populateComment();
+
+		if (!this.domain.currentSelectedRecord.isCommentsUpdating) {
+			this.populateComment();
+		}
     }
 
     ngOnDestroy(): void {

@@ -12,6 +12,7 @@ import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/g
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CustomerFindFormModule } from '../../../common/findFormAngular/customerFindForm/customerFindForm.module';
 import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -26,6 +27,7 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
     GridModule,
     CustomerFindFormModule,
     PartNumberFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         repairOrderFormViewState
