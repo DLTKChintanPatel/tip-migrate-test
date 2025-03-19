@@ -930,16 +930,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.getUserPreference().then(() => {
                             if (this.ClockOffCompletingSFEOP) {
                                 this.domain.externalDomain.offClockOffWarn = true;
-                                // runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                                //     this.domain.externalDomain.offClockOffWarn = false;
-                                //     if ( result.clockedOff ) {
-                                //         this.getFinalClockState();
-                                //     }
-                                // });
                                 this.domain.tipSfeClockComponent.loadComponent().then(element => {
                                     element.runClockOff(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
+                                        this.domain.externalDomain.offClockOffWarn = false;
                                         if ( result.clockedOff ) {
-                                            //this.getFinalClockState();
+                                            this.getClockState();
                                         }
                                     });
                                 });
