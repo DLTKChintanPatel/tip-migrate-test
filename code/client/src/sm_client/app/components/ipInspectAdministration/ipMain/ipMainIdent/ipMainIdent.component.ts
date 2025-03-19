@@ -430,7 +430,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
     partSubLoad(): void {
         this.domain.inspectDetails.ipRec.partDesc = null;
-        this.domain.inspectDetails.ipRec.partRevision = null;
         this.autoFillProcessCodes();
         this.getPartNumberData();
     }
