@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.TipCryptoUtil;
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import com.tiptech.updatedelaymin.UpdateDelayMin;
+import com.tiptech.updatenctype.NcTypeUtil;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -231,6 +232,11 @@ public class DatabaseConnection {
                         e.printStackTrace();
                         continue;
                     }
+                }
+
+                if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
+                    migrateMbuNcTypesToCbu(connectionSettings);
+                    continue;
                 }
 
                 runSQLFile(connectionSettings, serverName, file);
@@ -775,6 +781,16 @@ public class DatabaseConnection {
         try {
             migrateSrAttachmentUtil.transferAttachmentsAfterMigration(connectionSettings);
         } catch (Exception e) {
+            throw e;
+        }
+    }
+
+    public static void migrateMbuNcTypesToCbu(ConnectionSettings connectionSettings) throws Exception {
+        try {
+            new NcTypeUtil().migrateNcTypesFromMbuBu(connectionSettings);
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
             throw e;
         }
     }
