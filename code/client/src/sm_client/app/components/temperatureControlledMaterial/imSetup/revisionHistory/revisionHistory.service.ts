@@ -33,7 +33,8 @@ export class RevisionHistoryService {
                 "alignment": 'center',
                 "dataField": 'revisionDate',
                 "caption": lang['DATE_REVISED'],
-                "dataType": 'string'
+                "dataType": 'datetime',
+
             },
             {
 				"id":	'revisionHistoryGrid3',

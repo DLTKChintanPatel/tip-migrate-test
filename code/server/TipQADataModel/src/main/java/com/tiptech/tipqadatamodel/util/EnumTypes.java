@@ -1401,7 +1401,10 @@ public final class EnumTypes {
 	    CA_MARINE_LOCATION_POPUP(65),
         NC_WORK_CENTER_POPUP(70),
         NC_DISP_POPUP_7(33),
-        AM_MARINE_LOCATION_POPUP(1001);
+        AM_MARINE_LOCATION_POPUP(1001),
+        SUPPLIER_RECOVERY_POPUP (78),
+        CA_6M_POPUP(81),
+        CA_FIVE_WHY_POPUP(82);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {

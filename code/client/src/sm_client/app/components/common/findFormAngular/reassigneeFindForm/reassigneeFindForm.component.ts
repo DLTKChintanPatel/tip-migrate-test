@@ -20,6 +20,7 @@ import {  showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { FindAssigneeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findAssigneeRequestDTO.model';
 import { SupplierContactDTO } from 'src/sm_client/app/common/dataservice/dto/supplierContactDTO.model';
 import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
+import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
   selector: 'tip-reassignee-find-form',
@@ -40,7 +41,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     assigneeFindForm: PersonApprGrpFindFormDataType;
     angularDataService: AngularDataService;
-    userData: any;
+    userData: UserData;
     messageDialogBoxService: MessageDialogBoxService;
     searchBy: string;
     hideSearchOn: boolean;

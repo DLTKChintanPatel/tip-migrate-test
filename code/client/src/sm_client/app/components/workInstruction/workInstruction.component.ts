@@ -458,7 +458,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                         this.setHeader();
                         this.domain.screenIsViewOnly = false;
-                        if(this.domain.workInstructions.specificInstructionsIndex !== null){
+                        if(this.domain.workInstructions.specificInstructionsIndex !== null && this.domain.workInstructions.specificInstructionList.length > 0){
                             this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
                             this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
                         }

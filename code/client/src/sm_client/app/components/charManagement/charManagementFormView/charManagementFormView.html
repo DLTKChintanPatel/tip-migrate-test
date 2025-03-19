@@ -579,8 +579,13 @@
                                             </div>
                                             <div class="col-sm-6">
                                                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_EXPIRES}}">{{vari[0].DATE_EXPIRES }}</label>
-                                                <input id='charManagementFormView36' type="date" name="charManagementRecord.dateExpires" [(ngModel)]="charManagementRecord.dateExpires" [disabled]="isScreenReadOnly || charManagementRecord.periodType != 'E'" class="form-control"
-                                                ng-class="{'required-field': drawRedBorder}" (ngModelChange)="dataModified()"/>                
+                                                <tip-date-field
+                                                    inputId="charManagementFormView36"
+                                                    className="form-control"
+                                                    [(value)]="charManagementRecord.dateExpires"
+                                                    (onValueChanged)="dataModified()"
+                                                    [readOnly]="isScreenReadOnly || charManagementRecord.periodType != 'E'">
+                                                </tip-date-field>
                                             </div>
                                         </div>       
                                     </div>

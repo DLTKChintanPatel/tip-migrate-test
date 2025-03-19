@@ -7,6 +7,7 @@ import {Introduction} from './introduction.component';
 import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
@@ -14,6 +15,7 @@ import {CommonModule} from "@angular/common";
 		TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 introductionState

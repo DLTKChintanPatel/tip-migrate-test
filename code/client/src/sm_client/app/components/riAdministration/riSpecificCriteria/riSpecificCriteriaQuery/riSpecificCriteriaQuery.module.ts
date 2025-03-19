@@ -15,6 +15,7 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
 import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -31,6 +32,7 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
     ManufacturerFindFormModule,
     LoginIdFindFormModule,
     SkillLevelFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         riSpecificCriteriaQueryState

@@ -121,4 +121,3 @@ export function compareDateWithoutTime(dateObj1, dateObj2) {
 export function calculateTimeDifferenceInSeconds(startTime: Date, endTime: Date): number{
     return (endTime.getTime()-startTime.getTime())/1000;
 }
-

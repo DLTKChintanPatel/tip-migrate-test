@@ -58,8 +58,6 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 "alignment": 'center',
                 "dataField": 'locateCode',
                 "caption": lang.LOCATION_CODE,
-                "allowEditing": false,
-                "cssClass": 'readonly',
                 "cellTemplate": "locateCodeViewTemplate",
                 "editCellTemplate": "locateCodeEditTemplate"
             },

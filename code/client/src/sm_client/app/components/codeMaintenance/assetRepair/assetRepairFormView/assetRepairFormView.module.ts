@@ -16,6 +16,7 @@ import { CategoryCodeFindFormModule } from '../../../common/findFormAngular/cate
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
 @NgModule({
@@ -34,6 +35,7 @@ import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/link
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     LinkedNcCreationPromptModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         assetRepairFormViewState

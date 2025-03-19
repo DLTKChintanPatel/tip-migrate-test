@@ -10,6 +10,7 @@ import { CommonModule } from '@angular/common';
 import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
   imports: [
@@ -22,6 +23,7 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
     TipAttachmentBarModule,
     DxHtmlEditorModule,
     GridModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         amSpecificCriteriaFormViewState

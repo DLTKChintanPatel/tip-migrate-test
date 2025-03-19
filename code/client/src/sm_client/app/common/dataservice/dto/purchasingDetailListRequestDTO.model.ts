@@ -32,6 +32,6 @@ export interface PurchasingDetailListRequestDTO {
     shipmentNumber?: number;
     dateMrpNeeded?: string;
     internalUser?: boolean;
-    supplierSiteCodeMap?: Map<string, Set<string > >; //TODO
+    supplierSiteCodeMap?: { [key: string]: string[] };
     manageSupplierBySiteCode?: boolean;
 }

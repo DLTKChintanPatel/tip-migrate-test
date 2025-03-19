@@ -5,19 +5,15 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" [attr.title]="vari[0].POP_UP_USED">{{vari[0].POP_UP_USED}}</legend>
                 <div class="row">
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <input id='amTypePopUp1' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="N" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].NONE, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:0')" />
                         <label>{{vari[0].NONE}}</label>
                     </div>
-                    <div class="col-md-3">
-                        <input id='amTypePopUp2' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="A" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].AUDIT_COST, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:1')" />
-                        <label>{{vari[0].AUDIT_COST}}</label>
-                    </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <input id='amTypePopUp3' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="M" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MARINE_INDUSTRY_LOCATION, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:2')" />
                         <label>{{vari[0].MARINE_INDUSTRY_LOCATION}}</label>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <button id='amPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
                         [disabled]="domain.currentSelectedRecord.typeCostPopup != 'M'"
                         (click)="clickPreviewPopUp(domain.currentSelectedRecord.popupComplete)">{{vari[0].PREVIEW}}</button>
