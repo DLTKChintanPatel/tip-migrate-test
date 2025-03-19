@@ -60,6 +60,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
 
 
 @Component({
@@ -118,6 +119,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent; 
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent; 
     @ViewChild(CommodityFindFormComponent) commodityCodeFindFormComponent : CommodityFindFormComponent;
+    @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent; 
     //Find form component view child - end
 
     messageDialogBoxService: MessageDialogBoxService;
@@ -2336,5 +2338,19 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     isRiCustomField(fieldId: number): boolean {
         return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2") 
             || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM3"));
+    }
+
+    customerFindForm($event: Event, element: TipQaUiElement) {
+        this.findElementId = element.id;
+        this.findElementMulti = element.multi;
+        this.findFormLoad["customer"] = true;
+        setTimeout( () => {
+            this.customerFindFormComponent.showFindForm(null, this.findElementMulti);
+        });
+    }
+
+    customerFindFormGridClickOK(rows: CustomerFindFormEvent) {
+        let res = rows.map(item => item.customer).join();
+        this.setFindValue(res);
     }
 }
