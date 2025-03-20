@@ -5,7 +5,7 @@
        date: 02/26/2025
    versions: 10.19
       issue: 2261283
-       desc: set GAGE_VALIDATE to 'O' for ACTIVATE_GT_FIELD_SECTION = 'F'
+       desc: set GAGE_VALIDATE, GT_COMM_REF_VALIDATE to 'O' for ACTIVATE_GT_FIELD_SECTION = 'F'
 */
 
 DECLARE
@@ -40,22 +40,39 @@ BEGIN
                 WHEN column_not_exists THEN NULL;
             END;
 
-            
-            -- Update the GAGE_VALIDATE field in NC_TYPE_HIST table
+           -- Update the GAGE_VALIDATE field in NC_TYPE_HIST table
             BEGIN
             Execute Immediate
-                'MERGE INTO NC_TYPE_HIST ntHist
-                USING (
-                    SELECT TYPE_CODE, BUSINESS_UNIT, MAX(TYPE_REV) AS MAX_TYPE_REV
-                    FROM NC_TYPE_HIST
-                    GROUP BY TYPE_CODE, BUSINESS_UNIT
-                ) sub
-                ON (ntHist.TYPE_CODE = sub.TYPE_CODE
-                    AND ntHist.BUSINESS_UNIT = sub.BUSINESS_UNIT
-                    AND ntHist.TYPE_REV = sub.MAX_TYPE_REV
-                    AND ntHist.ACTIVATE_GT_FIELD_SECTION = ''F'')
+                'UPDATE NC_TYPE_HIST SET GAGE_VALIDATE = ''O'' WHERE ACTIVATE_GT_FIELD_SECTION = ''F''';
+            EXCEPTION
+                WHEN table_not_exists THEN NULL;
+                WHEN column_not_exists THEN NULL;
+            END;
+
+
+
+             -- Update the GT_COMM_REF_VALIDATE field in NC_TYPE_EXT table
+            BEGIN
+            Execute Immediate
+                'MERGE INTO NC_TYPE_EXT ext
+                USING NC_TYPE nt
+                ON (ext.BUSINESS_UNIT = nt.BUSINESS_UNIT AND ext.TYPE_CODE = nt.TYPE_CODE AND nt.ACTIVATE_GT_FIELD_SECTION = ''F'')
+                WHEN MATCHED THEN 
+                UPDATE SET ext.GT_COMM_REF_VALIDATE = ''O''';
+            EXCEPTION
+                WHEN table_not_exists THEN NULL;
+                WHEN column_not_exists THEN NULL;
+            END;
+
+            -- Update the GT_COMM_REF_VALIDATE field in NC_TYPE_HIST_EXT table
+            BEGIN
+            Execute Immediate
+                'MERGE INTO NC_TYPE_EXT_HIST ext
+                USING NC_TYPE_HIST nt
+                ON (ext.NC_TYPE_HIST_PK = nt.NC_TYPE_HIST_PK AND nt.ACTIVATE_GT_FIELD_SECTION = ''F'')
                 WHEN MATCHED THEN
-                UPDATE SET ntHist.GAGE_VALIDATE = ''O''';
+                UPDATE SET ext.GT_COMM_REF_VALIDATE = ''O''';
+
             EXCEPTION
                 WHEN table_not_exists THEN NULL;
                 WHEN column_not_exists THEN NULL;
