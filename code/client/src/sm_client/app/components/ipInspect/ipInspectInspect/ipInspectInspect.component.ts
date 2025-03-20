@@ -2830,7 +2830,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         //     'editing.allowUpdating': 'vm.gridcanedit'
         // };
         gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig['editing'] =  { 
+            "mode": 'cell',
+            "allowUpdating": true
+        };
         gridConfig.onContentReady = ( e ) => {
             let  dataGrid = this.customDataGrid?.getGridInstance();
             this.customDataCalcGridInstance = e.component;
