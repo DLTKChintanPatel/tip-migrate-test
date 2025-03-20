@@ -5841,9 +5841,16 @@ public class InspectionService {
         SaveMultipleIpSpecCritRequestDTO response =  new SaveMultipleIpSpecCritRequestDTO();
         List<IpCriteria> ipCritList = new ArrayList<>();
         boolean duplicateFound = false;
+        IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         if(request.getIpCritList() != null && !(request.getIpCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
             for(IpCriteria ipCritRecord: request.getIpCritList()){
                 IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
+                String message = validateIpCriteria( ipCritRecord, ipSetup, true, request.getUserAcceptedWarnings() );
+                if ( StringUtils.isNotEmpty( message ) ) {
+                    response.setMessage( message );
+                    return response;
+                }
+                ipCritList.add(ipCritRecord);
                 critRequest.setCritCode(ipCritRecord.getCritCode());
                 critRequest.setOperationCode(ipCritRecord.getOperationCode());
                 critRequest.setPartNumber(ipCritRecord.getPartNumber());
@@ -5858,10 +5865,9 @@ public class InspectionService {
                     ipCritRecord.setError("T");
                     duplicateFound = true;
                 }
-                else{
+                else {
                     ipCritRecord.setError("F");
                 }
-                ipCritList.add(ipCritRecord);
             }
             if(duplicateFound){
                 response.setMessage("IP_CRIT_EXIST");
