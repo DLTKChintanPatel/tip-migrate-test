@@ -1309,6 +1309,7 @@ public class WorkOrderService {
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
+                gWorkOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
@@ -1328,6 +1329,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
+                gWorkOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
