@@ -400,11 +400,11 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.queryData.partType = "";
     }
 
-    async handleEnterKey(): Promise<void> {
+    handleEnterKey(): void {
         if (!this.isFromUIConfig) {
             if (!this.handlingEnter) {
                 this.handlingEnter = true;
-                await this.performQuery();
+                this.performQuery();
                 setTimeout(() => {
                     this.handlingEnter = false;
                 }, 250);
@@ -412,7 +412,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }
     }
 
-	async performQuery() : Promise<void> {
+	performQuery() : void {
 		if(this.domain.gridStateInfo) {
 			this.domain.resetGridStateInfo();
 		}
