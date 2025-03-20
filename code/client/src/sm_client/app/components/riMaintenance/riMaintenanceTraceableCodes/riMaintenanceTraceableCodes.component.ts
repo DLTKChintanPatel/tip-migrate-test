@@ -570,16 +570,15 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (res.transactList.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (res.transactList.length) ? 'T' : 'F';
             this.gridDataSource.setFirstLoad(true);
-            this.clearSortFilterAndRefresh();
+            this.clearFilterAndRefresh();
         }).catch(err => {
             
         });
     }
 
-    clearSortFilterAndRefresh(): void {
+    clearFilterAndRefresh(): void {
         let dataGrid = this.dataGrid.getGridInstance();
         if(dataGrid) {
-            dataGrid.clearSorting()
             dataGrid.clearFilter();
             dataGrid.refresh();
         }
