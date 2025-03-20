@@ -130,7 +130,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     isToolsValidationFail: any;
     validationWarningMessage: any;
     supplierNumberField: boolean;
-    ClockOffCompletingSFEOP: any;
     gSerialAssignList: any;
     gSerialUnassigned: any;
     assignedSerialNumbers: any[];
@@ -1473,7 +1472,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     checkClockOff(): void {
         this.getUserPreference().then(() => {
-            if (this.ClockOffCompletingSFEOP) {
+            if (this.domain.ClockOffCompletingSFEOP) {
                 this.domain.tipSfeClockComponent.runClockOff( this.userData.loginId, this.domain, this.userData).then( result => {
                     if ( result.clockedOff ) {
                         this.getFinalClockState();
