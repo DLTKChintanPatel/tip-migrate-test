@@ -3505,6 +3505,32 @@ Click "No" to continue for new installation.
                         </compareText>
                     </ruleList>
                 </setInstallerVariable>
+                <actionGroup>
+                    <explanation>Set useHttps variable while upgrading.</explanation>
+                    <actionList>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\apache-tomcat\conf\server.xml" "keystoreType" "certificateKeystoreType"</execArgs>
+                            <name>keystoreType</name>
+                        </setInstallerVariableFromScriptOutput>            
+                    <setInstallerVariable>
+                          <name>useHttps</name>
+                          <value>True</value>
+                          <ruleList>
+                            <compareValues>
+                            <logic>does_not_equal</logic>
+                            <value1>${keystoreType}</value1>
+                            <value2>Pattern not found in the file.</value2>
+                            </compareValues>
+                          </ruleList>
+                    </setInstallerVariable>
+                    </actionList>
+                    <ruleList>
+                         <isTrue>
+                             <value>${preserveSettings}</value>
+                         </isTrue>
+                    </ruleList>
+                </actionGroup>
                 <showQuestion>
                     <default>no</default>
                     <run>0</run>

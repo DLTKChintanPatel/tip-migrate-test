@@ -5718,7 +5718,7 @@ public class ReceivingInspectionService {
             
             if (!isNull(rt.getInventoryItemNumber())) {
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventory(Arrays.asList(rt.getBusinessUnit()), rt.getInventoryItemNumber());
-                if (!inventory.getInitialContainerQty().equals(rt.getQtySn())) {
+                if (inventory != null && !inventory.getInitialContainerQty().equals(rt.getQtySn())) {
                     inventory.setInitialContainerQty(rt.getQtySn());
                     inventory.setRemainingContainerQty(rt.getQtySn());
                     inventory.setReasonForAdjustment("Receiving Inspection Traceability update");
