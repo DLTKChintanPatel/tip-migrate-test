@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSuprecPopDetailDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
@@ -101,6 +102,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -1397,16 +1399,18 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"caType", caType));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         QueryCondition nullCode = new QueryCondition(ConditionType.NULL, "locateCode", null);
+        QueryCondition emptyCode = new QueryCondition(ConditionType.EQ, "locateCode", "");
         List<QueryCondition> queryConditionList = new ArrayList();
         queryConditionList.add(nullCode);
+        if (isMSSQLDatabase()) {
+            queryConditionList.add(emptyCode);
+        }
         if(isEnableApprovalByLocateCode){
             QueryCondition locCode = new QueryCondition(ConditionType.EQ,"locateCode", locateCode);
            // LogicalExpression orExp = Restrictions.or(nullCode,locCode);
             queryConditionList.add(locCode);
             GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, queryConditionList);
             groupQueryConditionsList.add(groupQueryCondition);
-        }else{
-            conditions.add(nullCode);
         }
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"asmntOrder"));
         List<CaApprovals> caApprovals = queryList(CaApprovals.class, conditions, orders, groupQueryConditionsList);
@@ -4602,5 +4606,21 @@ public class CorrectiveActionDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         Correct caRecord = (Correct)query.uniqueResult();
         return caRecord;
+    }
+
+    public Set<String> getRelatedCaTypes(CaTypesRequestDTO req, List<String> buList) {
+        String sql = "SELECT CA_TYPE FROM " + req.getModuleCode() + "_TYPE_CA_TYPE_REL WHERE " +
+                req.getModuleCode() + "_TYPE = :typeValue AND BUSINESS_UNIT IN (:buList)";
+        if (!isNullorEmpty(req.getMaxRiskImpact())) {
+            sql += "AND RISK_IMPACT = :maxRiskImpact";
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<String> query = session.createNativeQuery(sql, String.class);
+        query.setParameter("typeValue", req.getTypeCode());
+        query.setParameter("buList", buList);
+        if (!isNullorEmpty(req.getMaxRiskImpact())) {
+            query.setParameter("maxRiskImpact", req.getMaxRiskImpact());
+        }
+        return new HashSet<>(query.list());
     }
 }

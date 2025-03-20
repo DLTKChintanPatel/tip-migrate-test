@@ -11956,7 +11956,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let isRecordViewOnly =  this.domain.currentOperationInfo?.isActionItemsReadOnly ||this.domain.readonlyOpSteps || 
         this.domain.readonlyGroupOpStep || !this.isNcWorkFlowResolved;
         return !isNullOrUndefined(this.selectedActionItem) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) && !this.domain.sfeViewOnly &&
-                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) && !isRecordViewOnly;
+                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) 
+                && !isRecordViewOnly && this.selectedActionItem?.status !== 'CLS';
     }
 
     actionItemEdited(textUpdated?: string): void {

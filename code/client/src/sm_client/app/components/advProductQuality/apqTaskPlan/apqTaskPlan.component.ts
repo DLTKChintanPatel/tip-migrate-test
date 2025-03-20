@@ -720,6 +720,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.prepareApqTaskPlanGridData(isSaveButtonClicked);
                     this.setCurrentSelectedTask(this.apqTaskPlanGridData);
                     this.unlockApq(this.apqRecord.apqsn);
+                    this.domain.updateDataForGanttChart(this.apqTaskPlanGridData);
                     return true;
                 }
             });

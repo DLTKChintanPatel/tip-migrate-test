@@ -27,8 +27,6 @@ import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmeProcessReportTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTypeApprGroupRelDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
@@ -49,8 +47,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -93,6 +89,9 @@ public class FmeTypeService {
 
     @Autowired
     FmeProcessReportDAO fmeProcessReportDAO;
+
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
 
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
@@ -373,28 +372,6 @@ public class FmeTypeService {
         List<String> allFmeTypes = fmeTypeDAO.getAllFmeTypeHist(businessUnitList, viewAllowedTypeList);
         response.setAllFmeTypes(allFmeTypes);
 
-        return response;
-    }
-
-    public FmeTypeCaRelationResponseDTO getFmeTypeCaRelation(FmeTypeCaRelationRequestDTO request) throws Exception{
-        FmeTypeCaRelationResponseDTO response = new FmeTypeCaRelationResponseDTO();
-
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        FmeTypeHist fmeType = fmeTypeDAO.getFmeTypeHist(request.getFmeType(), request.getFmeTypeRev(), businessUnitList);
-        if("T".equals(fmeType.getUseFmeTypeToCaTypeRel())) {
-            response.setCaRelation(fmeTypeDAO.getFmeTypeCaRelation(businessUnitList, request.getFmeType()));
-        } else {
-            response.setCaRelation(new ArrayList<>());
-        }
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
-        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
-            CaType caType1 = (CaType) o1;
-            CaType caType2 = (CaType) o2;
-            return (caType1.getType().compareTo(caType2.getType()));
-        });
-        response.setCaTypeList(caTypes);
         return response;
     }
     

@@ -35,6 +35,7 @@ export class ViewAllocationsDomain extends EventQueueService<ViewAllocationsDoma
     queryArg: QueryBuilderConfig;
     qfQuery: QueryBuilderQueryType;
     pwAdmin: TcmPwadmin;
+    moduleSetup: boolean;
 
     constructor () {
         super();

@@ -15,8 +15,6 @@ import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -50,7 +48,7 @@ import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Selva
@@ -455,30 +453,6 @@ public class RskTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "rsk/getRskTypeCaRelation", method = RequestMethod.PUT)
-    public @ResponseBody
-    RskTypeCaRelationResponseDTO getRskTypeCaRelation(@RequestBody RskTypeCaRelationRequestDTO aRequest) {
-        RskTypeCaRelationResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"CMfrmCmProcess1130", "CHfrmChProcess502", "FMEfrmFmeProcess1098", "NCfrmNcProcess65", "RSKfrmRskType1124"};
-        try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (aRequest != null && aRequest.validate()) {
-                    response = rskTypeService.getRskTypeCaRelation(aRequest);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
-
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new RskTypeCaRelationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
