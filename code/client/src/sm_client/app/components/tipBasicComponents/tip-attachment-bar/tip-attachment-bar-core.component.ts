@@ -251,8 +251,10 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
       this.tipAttachmentBarService.redirectToUrl(attachment, this.vari)
     } else if (await this.tipAttachmentBarService.checkDmRecordBeforeDownload(attachment, this.vari)) {
       if (attachment.storeDoc == 'T' && attachment.storeFile == 'T') {
-        att.dmsn = 0; // setting dmsn to 0 so that attachment is downloaded from the CRIT_ATTACH table instead of the DmDocument
-        await this.tipAttachmentBarService.warmDmTemplate(this.vari);
+        att.dmsn = 0; // setting dmsn to 0 so that attachment is downloaded from the CRIT_ATTACH table instead of the DM_REPOSITORY
+        if (!this.settings.isViewOnly) {
+          await this.tipAttachmentBarService.warmDmTemplate(this.vari);
+        }
       }
       if (attachment.page || this.moduleTypeUsesLegacy() || !this.doesApplicationSupportSecureFileSystem()) {
         this.triggerUpdateViewingDoc(true);

@@ -1828,7 +1828,6 @@ import { IpRecordDeleteRequestDTO } from './dto/ipRecordDeleteRequestDTO.model';
 import { IPInspectionResponseDTO } from "./dto/iPInspectionResponseDTO.model";
 import { IpFaiDetaillistRequestDTO } from "./dto/ipFaiDetaillistRequestDTO.model";
 import { IpFaiDetaillistResponseDTO } from "./dto/ipFaiDetaillistResponseDTO.model";
-import { InsertCommonCriteriaRequestDTO } from "./dto/insertCommonCriteriaRequestDTO.model";
 import { InsertCommonCriteriaResponseDTO } from "./dto/insertCommonCriteriaResponseDTO.model";
 import { DeleteInspectionRowRequestDTO } from "./dto/deleteInspectionRowRequestDTO.model";
 import { ToolNumberEnteredValidateRequestDTO } from "./dto/toolNumberEnteredValidateRequestDTO.model";
@@ -10736,10 +10735,6 @@ export class AngularDataService {
         return this.doPut<AttachmentResponseDTO>('getAttachment', params);
     }
 
-    ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
-        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', params);
-    }
-
     ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
         return this.doPut<DeleteInspectionRowRequestDTO>('IPInspection/delete', params);
     }
@@ -10758,10 +10753,6 @@ export class AngularDataService {
 
     getSingleCommonCriteriaLookup(qryParms: SingleCommonCriteriaLookupRequestDTO) {
         return this.doPut<SingleCommonCriteriaLookupResponseDTO>('singleCommonCriteriaLookup', qryParms);
-    }
-
-    setInsertCommonCriteria(qryParms: InsertCommonCriteriaRequestDTO) {
-        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', qryParms);
     }
 
     addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {
