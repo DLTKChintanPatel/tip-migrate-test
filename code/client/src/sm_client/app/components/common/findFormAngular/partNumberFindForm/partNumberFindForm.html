@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang" modalTitle="{{lang.FIND_PART_NUMBER}}">
+<find-form [lang]="lang" modalTitle="{{lang.FIND_PART_NUMBER}}" [modalClass] = 'modalClass'>
 
     <div query (keyup)="$event.keyCode == 13 && findPartNumbers()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="partNumberGridClickCancel()"
