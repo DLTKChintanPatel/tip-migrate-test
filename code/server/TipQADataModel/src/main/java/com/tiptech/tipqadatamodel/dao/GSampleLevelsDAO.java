@@ -124,6 +124,23 @@ public class GSampleLevelsDAO extends BaseDAO{
         GSampleLevels resultList = querySingle(session, GSampleLevels.class, conditions);
         return resultList;
     }
+
+    /**
+     * Retrieves the {@link GSampleLevels} record for the given inspection level within parent/child business units.
+     *
+     * @param businessUnitList Parent and child business unit to filter
+     * @param inspectionLevel  Target inspection level to match
+     * @return Matching {@link GSampleLevels} or {@code null} if none exists.
+     */
+    @Transactional
+    public GSampleLevels getInspectionLevel( List<String> businessUnitList, String inspectionLevel) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspectionLevel", inspectionLevel));
+        GSampleLevels resultList = querySingle(session, GSampleLevels.class, conditions);
+        return resultList;
+    }
     
     @Transactional
     public GSampleLevelsExt getInspectionLevelExt( long GSampleLevelsPk, String businessUnit) {
