@@ -77,7 +77,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.pivotGridConfig = {};
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.qyeryButton = false;
-        this.domain.auditListGridData = [];
         this.firstLoad = true;
         this.loadPivotGrid = true;
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_LIST_PIVOT_CONTAINER;
@@ -273,120 +272,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 		}
     }
 
-    updateSelectedRowsForNewPageSize(oldPageSize: any, newPageSize: any) {
-        const updatedSelectedRows: TipPaginatedGridRowMetaData[] = [];
-
-        this.domain.gridStateInfo?.selectedRowDataAcrossPagesList.forEach(selectedRow => {
-          // Calculate the absolute position of the row across all pages
-            const absoluteRowPosition = 
-            (selectedRow.pageIndex * oldPageSize) + selectedRow.rowIndex;
-    
-          // Calculate new page index and row index based on new page size
-          const newPageIndex = Math.floor(absoluteRowPosition / newPageSize);
-          const newRowIndex = absoluteRowPosition % newPageSize;
-    
-          // Create updated row entry
-          updatedSelectedRows.push({
-            ...selectedRow,
-            pageIndex: newPageIndex,
-            rowIndex: newRowIndex
-          });
-        });
-    
-        // Update the selected rows list
-        this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
-        this.domain.gridStateInfo.selectedRowDataAcrossPagesList.push(...updatedSelectedRows);
-    }
-    onSelectionChangedHandler(e: SelectionChangedEvent) {
-        const dataGrid = this.auditListGridComponent.getGridInstance();
-        const currentPageRowKeys = dataGrid.getDataSource().items().map((row: any) => row.id);
-        const addedKeys = e.selectedRowKeys.filter((key: any) => !this.domain.selectedRowKeys.includes(key));
-        const selectedRowOnCurrentPage = addedKeys.find(key => 
-            currentPageRowKeys.includes(key)
-        );
-
-        const currentPage = dataGrid.pageIndex(); // Get the current page index
-
-        this.domain.allSelectedListRows = e.selectedRowsData;
-        if (selectedRowOnCurrentPage) {
-            GridHelper.scrollToSelectedListRowStandard(dataGrid);
-        }
-        
-        const currentPageKeys = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
-        .filter((entry) => entry.pageIndex === currentPage) // Check if pageIndex matches
-        .map((entry) => entry.rowData?.amsn?.toString() ?? "");  
-        
-        const removedKeys = currentPageKeys.filter((key: any) => !e.selectedRowKeys.map(k => k.toString()).includes(key)); 
-        this.deselectRecordAndUpdateSelectionMapAccrossPages(removedKeys);
-        this.selectCurrentRecordAndSetInHeader(e.selectedRowsData, dataGrid);
-    
-    }
-    selectCurrentRecordAndSetInHeader(selectedRowsData: any[], dataGrid: dxDataGrid<any, any>) {
-        if (selectedRowsData.length > 0 ){
-            let selectedRowData = selectedRowsData[selectedRowsData.length-1]; 
-            
-            if (selectedRowData) {
-                const visibleRows = dataGrid.getVisibleRows();
-                const rowIndex = visibleRows.findIndex(
-                    row => row.data.amsn === selectedRowData.amsn
-                );
-                
-                if (rowIndex >= 0) {
-                    this.domain.currentAuditRecordIndex = rowIndex;
-                    this.domain.currentPageIndex = dataGrid.pageIndex();
-                    
-                    const entryToAdd = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.find(
-                        (entry) => entry.rowData.amsn === selectedRowData.amsn
-                    );
-
-                    if(!entryToAdd){
-                        this.setRecord(selectedRowData);
-                        this.domain.setSelectedListRow(selectedRowData);
-                        let objectRowMetaData: TipPaginatedGridRowMetaData = {rowIndex: rowIndex, pageIndex: dataGrid.pageIndex(), rowData: selectedRowData};
-                        this.domain.gridStateInfo?.selectedRowDataAcrossPagesList?.push(objectRowMetaData);
-                        this.domain.allSelectedRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length-1;
-                    }
-                }
-            }    
-        }
-    }
-    deselectRecordAndUpdateSelectionMapAccrossPages(removedKeys: any[]) {
-        if (removedKeys.length > 0) {
-            removedKeys.forEach((key: any) => {
-                const indexToRemove = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.findIndex(
-                    (entry) => entry.rowData?.amsn == key
-                  );
-                console.log("entryToRemove", indexToRemove);
-                // Remove the entry if found
-                if (indexToRemove !== -1) {
-                    const listLengthBeforeRemoval = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length;
-                    this.domain.gridStateInfo.selectedRowDataAcrossPagesList.splice(indexToRemove, 1);
-                    if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0 && indexToRemove == listLengthBeforeRemoval-1 ){
-                        this.domain.allSelectedRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length-1;
-                    }
-                }
-                setTimeout(() => { 
-                if(key.toString().trim() === this.domain.selectedListRow?.amsn?.toString().trim() && this.domain.getSelectedRowDataAcrossPages().length > 0 && !isNullOrUndefined(this.domain.allSelectedRecordIndex) && Number(this.domain.allSelectedRecordIndex) > -1){
-                    let updateSelectedRowData = this.domain.getSelectedRowDataAcrossPages()[this.domain.allSelectedRecordIndex];
-                    this.setRecord(updateSelectedRowData);
-                    this.domain.setSelectedListRow(updateSelectedRowData);    
-                }
-                }, 1000);
-            });
-        }
-    }
-
-
     queryData(queryParams: QueryParamsType) {
         if(this.domain.gridStateInfo){
             this.domain.gridStateInfo = {};
             this.domain.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
             this.domain.gridStateInfo.pageData = new Map<number, any[]>();
-            this.domain.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
-            this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
 			this.domain.gridStateInfo.allSelectedRows = [];
+			this.domain.gridStateInfo.loadOptions = {};
         }
-        this.domain.loadOptions = {};
         this.domain.gridStateInfo.listQueryInitiated = true;
         this.domain.isPivotGridUpdated = false;
         this.loadAuditList(queryParams.params, queryParams.querySource);
@@ -416,30 +309,26 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 		this.customStore = this.auditListGridComponent.setupCustomStoreForQuery("amsn", params, (params) => this.performListQuery(params));
 	}
 
-    performListQuery(params: QueryBuilderQueryType, isPrivotGridQuery: boolean = false) {
+    performListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
             return firstValueFrom(this.auditListService.queryAuditList(params)).then(data => {
                 // $log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);
                 // $log.info('loadNcListGrid Received: ', data);
                 if (data.message && data.messageType != "INFO") {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    // return Promise.resolve({
-                    //     "data":       [],
-                    //     "totalCount": 0
-                    // });
-                } else {
+                } else if (!isPivotGridQuery) {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     this.domain.setQuery(params);
-                                const datagrid = this.auditListGridComponent.getGridInstance();
-                                this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.auditResponseDTO ? data.auditResponseDTO : []);
-                                this.domain.auditListGridData = data.auditResponseDTO;
-                                this.domain.currentGridResults = this.domain.auditListGridData;
-                                return Promise.resolve( {
-                                    "data":       data.auditResponseDTO,
-                                    "totalCount": data.totalCount
-                                })
-                } 			         
+					const datagrid = this.auditListGridComponent.getGridInstance();
+					this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.auditResponseDTO ? data.auditResponseDTO : []);
+					this.domain.currentGridResults = data.auditResponseDTO;
+                }
+
+				return Promise.resolve( {
+					"data":       data.auditResponseDTO ?? [],
+					"totalCount": data.totalCount ?? 0
+				});
             }).catch(err => {
                 this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve({
@@ -470,13 +359,17 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     buildAdditionalGridColumns() {
         let dataGrid = this.auditListGridComponent.getGridInstance();
         let columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.auditListGridData, columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
 
     updatePivotDataSource() {
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.auditListGridData, this.buildAdditionalGridColumns());
+        const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
+		
+		this.performListQuery(params, true).then((data) => {
+			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+		});
     }
 
     clearSortAndFilter() {
@@ -556,9 +449,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
         let dataGrid = this.auditListGridComponent.getGridInstance();
+		const allSelectedRows = this.domain.getAllSelectedListRows();
         if (dataGrid && shouldUpdateDatagrid) {
-            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
-                dataGrid.selectRows(this.domain.allSelectedListRows, false);
+            if (allSelectedRows && allSelectedRows.length > 1) {
+                dataGrid.selectRows(allSelectedRows, false);
             } else {
                 dataGrid.selectRows([this.domain.getSelectedListRow()], false);
             }
