@@ -2885,8 +2885,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         // Tool related fields use the same Validate rule
         this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.activateGtFieldSection == 'T' ? this.ncType.gageValidate : 'D', "F");
         this.setElementState("ncToolDesc", "T", this.ncType.activateGtFieldSection == 'T' ? 'O' : 'D', "F");
-
-        this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
+        this.setElementState("gtCommRefNum", this.ncRecord?.modLinkFrom == 'GT' ? "T" : "F", this.ncType.activateGtFieldSection == 'T' ? this.ncType.gtCommRefValidate : 'D', "F");
          
         this.setElementState("lotNumber", "F", "O", "F");
 
@@ -8097,6 +8096,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     isGtToolFieldsActivated(e: TipUiSortableEvent) {
-        return (['ncToolNum', 'ncToolDesc'].includes(e.model?.id) && this.ncType.activateGtFieldSection == 'F');
+        return (['ncToolNum', 'ncToolDesc', 'gtCommRefNum'].includes(e.model?.id) && this.ncType.activateGtFieldSection == 'F');
+    }
     }
 }
