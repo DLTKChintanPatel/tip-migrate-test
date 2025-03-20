@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.util.GetSessionFactoryForConfiguration;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -26,7 +27,6 @@ public class NcTypeUtil {
 
     public void migrateNcTypesFromMbuBu(ConnectionSettings connectionSettings) {
         sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
-        session = sessionFactory.openSession();
         List<NcType> ncTypesInMbuBu = getNcTypesImportedInMbuBu();
         List<NcType> ncTypesToCreate = new ArrayList<>();
 
@@ -37,30 +37,34 @@ public class NcTypeUtil {
             List<GBusinessUnit> childBuList = getChildBuHavingNcRecordOfMbuNcType( ncType.getBusinessUnit(), ncType.getTypeCode());
             for (GBusinessUnit childBu: childBuList) {
                 NcType ncTypeForCbu = getNewNcTypeForChildBu(childBu, ncTypeExtDTO);
-                updateNcTypeExt(ncType.getNcTypeExt(), ncTypeExtDTO);
+                updateNcTypeExt(ncType, ncTypeForCbu);
                 ncTypesToCreate.add(ncTypeForCbu);
             }
         }
-        saveObjects(ncTypesToCreate, connectionSettings);
-        updateHistTables(ncTypesToCreate, connectionSettings);
-        session.getTransaction().commit();
-        session.close();
+        saveObjects(ncTypesToCreate);
+        updateHistTables(ncTypesToCreate);
+        deleteNcTypesAndUpdateHist(ncTypesInMbuBu);
+
         sessionFactory.close();
     }
 
-    private void updateNcTypeExt(NcTypeExt ncTypeExtForCbu, NcTypeExtDTO ncTypeExtDTO) {
+    private void updateNcTypeExt(NcType ncTypeForMbu, NcType ncTypeForCbu) {
         String[] propertiesToIgnore = new String[]{"ncTypePk"};
         NcTypeExt ncExt = new NcTypeExt();
-        ncTypeForCbu.setNcTypeExt(ncExt);
-        ncExt.setNcType(ncTypeExtForCbu);
+        NcTypeExtDTO ncTypeExtDTO = new NcTypeExtDTO();
+        BeanUtils.copyProperties(ncTypeForMbu.getNcTypeExt(), ncTypeExtDTO, propertiesToIgnore);
         BeanUtils.copyProperties(ncTypeExtDTO, ncExt, propertiesToIgnore);
+        ncExt.setBusinessUnit(ncTypeForCbu.getBusinessUnit());
+        ncTypeForCbu.setNcTypeExt(ncExt);
+        ncExt.setNcType(ncTypeForCbu);
     }
 
-    private void updateHistTables(List<NcType> ncTypesToCreate, ConnectionSettings connectionSettings) {
+    private void updateHistTables(List<NcType> ncTypesToCreate) {
         List<NcTypeHist> ncTypeHistToCreate = new ArrayList<>();
         for (NcType ncType: ncTypesToCreate) {
             NcTypeExt ncExt = ncType.getNcTypeExt();
             NcTypeHist ncTypeHist = new NcTypeHist();
+
             BeanUtils.copyProperties(ncType, ncTypeHist);
 
             NcTypeExtHist ncTypeExtHist = new NcTypeExtHist();
@@ -72,7 +76,7 @@ public class NcTypeUtil {
 
             ncTypeHistToCreate.add(ncTypeHist);
         }
-        saveObjects(ncTypeHistToCreate, connectionSettings);
+        saveObjects(ncTypeHistToCreate);
     }
 
     private NcType getNewNcTypeForChildBu(GBusinessUnit childBu, NcTypeExtDTO ncTypeDTO) {
@@ -88,7 +92,7 @@ public class NcTypeUtil {
     }
 
     private List<NcType> getNcTypesImportedInMbuBu() {
-
+        session = sessionFactory.openSession();
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT\n" +
                 "nt.*\n" +
@@ -103,34 +107,37 @@ public class NcTypeUtil {
         query.addEntity( NcType.class );
 
         List<NcType> ncTypeList = query.list();
+        session.close();
         return ncTypeList;
     }
 
     private List<GBusinessUnit> getChildBuHavingNcRecordOfMbuNcType(String parentBu, String ncType) {
+        session = sessionFactory.openSession();
+
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT\n" +
-                    "gbu.*\n" +
+                "gbu.*\n" +
                 "FROM\n" +
-                    "G_BUSINESS_UNIT gbu\n" +
+                "G_BUSINESS_UNIT gbu\n" +
                 "JOIN NONCONFORM nc ON\n" +
-                    "nc.BUSINESS_UNIT = gbu.BUSINESS_UNIT\n" +
+                "nc.BUSINESS_UNIT = gbu.BUSINESS_UNIT\n" +
                 "WHERE\n" +
-                    "gbu.PARENT_BU = :parentBu\n" +
-                    "AND gbu.BU_IS_MASTER_BU = 'F'\n" +
-                    "AND gbu.R_STATUS = 'A'\n" +
-                    "AND nc.NC_TYPE = :ncType\n" +
-                    "AND NOT EXISTS (\n" +
-                    "        SELECT 1 \n" +
-                    "        FROM NC_TYPE nt \n" +
-                    "        WHERE nt.BUSINESS_UNIT = gbu.BUSINESS_UNIT \n" +
-                    "          AND nt.TYPE_CODE= nc.NC_TYPE\n" +
-                    "    )\n" +
-                    "AND NOT EXISTS (\n" +
-                    "        SELECT 1 \n" +
-                    "        FROM NC_TYPE_HIST nth \n" +
-                    "        WHERE nth.BUSINESS_UNIT = gbu.BUSINESS_UNIT \n" +
-                    "          AND nth.TYPE_CODE = nc.NC_TYPE\n" +
-                    "    )\n");
+                "gbu.PARENT_BU = :parentBu\n" +
+                "AND gbu.BU_IS_MASTER_BU = 'F'\n" +
+                "AND gbu.R_STATUS = 'A'\n" +
+                "AND nc.NC_TYPE = :ncType\n" +
+                "AND NOT EXISTS (\n" +
+                "        SELECT 1 \n" +
+                "        FROM NC_TYPE nt \n" +
+                "        WHERE nt.BUSINESS_UNIT = gbu.BUSINESS_UNIT \n" +
+                "          AND nt.TYPE_CODE= nc.NC_TYPE\n" +
+                "    )\n" +
+                "AND NOT EXISTS (\n" +
+                "        SELECT 1 \n" +
+                "        FROM NC_TYPE_HIST nth \n" +
+                "        WHERE nth.BUSINESS_UNIT = gbu.BUSINESS_UNIT \n" +
+                "          AND nth.TYPE_CODE = nc.NC_TYPE\n" +
+                "    )\n");
 
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter("parentBu", parentBu );
@@ -138,13 +145,15 @@ public class NcTypeUtil {
         query.addEntity( GBusinessUnit.class );
 
         List<GBusinessUnit> childBuList = query.getResultList();
+        session.close();
         return childBuList;
     }
 
-    public Boolean saveObjects(List<? extends Object> objects, ConnectionSettings connectionSettings){
+    public Boolean saveObjects(List<? extends Object> objects){
         Transaction tx = null;
         Boolean isSuccess = false;
         try {
+            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(5000);
             for (Object object: objects) {
@@ -159,8 +168,51 @@ public class NcTypeUtil {
             isSuccess = false;
             throw e;
         } finally {
-            session.close();
-            sessionFactory.close();
+            if (session != null) {
+                session.close();
+            }
+        }
+        return isSuccess;
+    }
+
+    public Boolean deleteNcTypesAndUpdateHist(List<NcType> ncTypesToDelete){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (NcType ncType: ncTypesToDelete) {
+                NcTypeHist hist = new NcTypeHist();
+                PropertyHelper.copyProperties(ncType, hist);
+                hist.setWhoModified("System");
+                hist.setRevDate(Date.from(Instant.now()));
+                hist.setTypeRev(ncType.getTypeRev() + 1);
+                NcTypeExt ext = ncType.getNcTypeExt();
+                if (ext != null) {
+                    NcTypeExtHist extHist = new NcTypeExtHist();
+                    PropertyHelper.copyProperties(ext, extHist);
+                    extHist.setTypeRev(hist.getTypeRev());
+
+                    extHist.setNcTypeHist(hist);
+                    hist.setNcTypeExtHist(extHist);
+                }
+                session.save(hist);
+
+                session.delete(ncType);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return isSuccess;
     }

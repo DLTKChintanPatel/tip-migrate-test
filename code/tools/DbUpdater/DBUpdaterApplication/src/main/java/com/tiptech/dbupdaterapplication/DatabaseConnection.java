@@ -236,7 +236,6 @@ public class DatabaseConnection {
 
                 if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
                     migrateMbuNcTypesToCbu(connectionSettings);
-                    continue;
                 }
 
                 runSQLFile(connectionSettings, serverName, file);
