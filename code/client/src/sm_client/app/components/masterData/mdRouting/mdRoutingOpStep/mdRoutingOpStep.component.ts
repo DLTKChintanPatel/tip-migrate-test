@@ -524,6 +524,10 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             if ((self.opRecordedEdited == true && index != self.selectedStepIndex) || self.domain.screenIsViewOnly) {
                 e.cancel = true;
             }
+            let canEditStep = self.canEditOpStep(e.data);
+            if(!canEditStep){
+                e.cancel = true;
+            }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
