@@ -67,7 +67,7 @@ export class TipNodeViewComponent{
 			.expandLevel(100)
 			.nodeWidth((n) => 200)
 			.nodeHeight((n) => 100)
-			.svgHeight(700)
+			.svgHeight(window.innerHeight * 0.7)
 			.onNodeClick(d => {
 				this.nodeClicked.emit(this.findDescription(d));
 			})

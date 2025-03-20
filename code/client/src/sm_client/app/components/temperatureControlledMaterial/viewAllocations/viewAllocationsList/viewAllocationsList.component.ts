@@ -34,6 +34,7 @@ import { WOMaterialInfoRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Component({
 	selector: 'view-allocations-list',
@@ -275,9 +276,39 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
         gridConfig.stateStoring = this.viewAllocationsListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.viewAllocationsListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
+            this.getTcmImSetup(e);
+        }));
         return gridConfig;
     }
+
+    getTcmImSetup(e: any): void  {
+            let params: ModuleSetupRequestDTO = {
+                "businessUnit":  this.userData.businessUnit,
+                "moduleType":    'TCM'
+            };
+            let self = this;
+            this.viewAllocationsListService.getModuleSetupData(params).subscribe(result => {
+                let data = result;
+                if (data) {
+                    self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
+    
+                    if (data.tcmPwadmin) {
+                        setTimeout(()=>{
+                            e.component.option({
+                                "disabled": !self.domain.moduleSetup
+                            });
+                        }, 0);
+                    } else {
+                        setTimeout(()=>{
+                            e.component.option({
+                                "disabled": false
+                            });
+                        }, 0);
+                    }
+                }
+            });
+        }
 
     formatConditionsUpdated($event: ConditionFormatEvent) {
         this.viewAllocationsListGrid.getGridInstance().refresh();

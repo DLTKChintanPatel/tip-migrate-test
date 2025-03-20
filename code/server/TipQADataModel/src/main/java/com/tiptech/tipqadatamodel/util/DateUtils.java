@@ -772,8 +772,16 @@ public class DateUtils {
         return convertTimeZone(date, sourceTimeZone, "UTC");
     }
 
+    public Date convertTimezoneUserToUTC(Date date) {
+        return this.convertToUTCTimezone(date, timeZoneInfo.getTimeZone());
+    }
+
     public Date convertToBuTimeZone(Date date, String targetTimeZone) {
         return convertTimeZone(date, "UTC", targetTimeZone);
+    }
+
+    public Date convertTimezoneUTCToUser(Date date) {
+        return this.convertToBuTimeZone(date, timeZoneInfo.getTimeZone());
     }
 
 

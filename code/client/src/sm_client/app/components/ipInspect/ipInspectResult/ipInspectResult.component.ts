@@ -2056,14 +2056,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         if (this.domain.locus == "SFE") {
                             if (this.ClockOffCompletingSFEOP) {
                                 this.domain.externalDomain.offClockOffWarn = true;
-                                // runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                                //     this.domain.externalDomain.offClockOffWarn = false;
-                                //     if ( result.clockedOff ) {
-                                //         this.getFinalClockState();
-                                //     }
-                                // });
                                 this.domain.tipSfeClockComponent.loadComponent().then(element => {
-                                    element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
+                                    element.runClockOff(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                                         this.domain.externalDomain.offClockOffWarn = false;
                                         if ( result.clockedOff ) {
                                             this.getFinalClockState();

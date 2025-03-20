@@ -1490,14 +1490,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
     
             if (this.ncRecord.ncSummary && this.ncRecord.ncSummary.length > 255) {
-                this.warningMessage = this.vari[0].NC_SUMMARY_IS_TOO_LONG;
+                this.warningMessage = this.getVariMessage("NC_SUMMARY_IS_TOO_LONG");
                 this.focusId = 'ncSummary';
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            }
+
+            if(this.ncType.lockDateCreFld != 'T' && isNullOrUndefined(this.ncRecord.ncDateCreat)) {
+                this.warningMessage = this.getVariMessage("PLEASE_ENTER_DATE_CREATED");
+                this.focusId = 'ncDateCreat';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
             }
     
             if (!this.isOwnerValid) {
-                let warningMessage = this.getVariMessage("INVALID_OWNER");
+                this.warningMessage = this.getVariMessage("INVALID_OWNER");
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
             }
@@ -5137,7 +5144,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.checkedStatus = this.currentPhysAccountability.checkedStatus;
         this.currentPhysAccountability = {};
         hideModal('#physicalAccountabilityModal');
-        if (this.currentPhysUpdate == true) {
+        if (this.currentPhysUpdate == true && !this.domain.isNcCreating) {
             this.domain.isNcUpdating = true;
         }
 

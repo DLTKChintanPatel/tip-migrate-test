@@ -19,6 +19,10 @@ public class SerialNumberRangeRequestDTO {
     private boolean checkEndingSnOfItemMasterExceeded;
     private String endingSnOfItemMaster;
 
+    private String specialCharacters;
+
+    private Boolean activateSnSpecialChars;
+
     public String getStartingSerial() {
         return startingSerial;
     }
@@ -125,5 +129,21 @@ public class SerialNumberRangeRequestDTO {
 
     public void setEndingSnOfItemMaster(String endingSnOfItemMaster) {
         this.endingSnOfItemMaster = endingSnOfItemMaster;
+    }
+
+    public String getSpecialCharacters() {
+        return specialCharacters;
+    }
+
+    public void setSpecialCharacters(String specialCharacters) {
+        this.specialCharacters = specialCharacters;
+    }
+
+    public Boolean getActivateSnSpecialChars() {
+        return activateSnSpecialChars;
+    }
+
+    public void setActivateSnSpecialChars(Boolean activateSnSpecialChars) {
+        this.activateSnSpecialChars = activateSnSpecialChars;
     }
 }

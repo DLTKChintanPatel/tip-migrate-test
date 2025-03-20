@@ -270,7 +270,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     assetNumberRequired() {
-        return this.domain.imSetup && (this.domain.imSetup.reqToolNum === 'T' || this.domain.imSetup.toolNumValidate == 'V');
+        return (this.domain.imSetup && (this.domain.imSetup.reqToolNum === 'T' || this.domain.imSetup.toolNumValidate == 'V')) &&
+        (!this. record || this.record.statusType != "OUT");
     }
 
     allowShelfAndStorageLifeExpirationDate() {

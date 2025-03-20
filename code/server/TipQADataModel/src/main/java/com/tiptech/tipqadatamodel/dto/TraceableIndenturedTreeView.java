@@ -175,6 +175,9 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
     private String ncnumber;
     private String ncStatus;
     private String resp;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
+    private Date ncDateCls;
 
     //G_SERIAL_ASSIGN FOR CUSTOMER SERIAL num
     private  String custSerialNumber;
@@ -1329,5 +1332,13 @@ public class TraceableIndenturedTreeView implements Comparable<TraceableIndentur
 
     public void setRelSegmentList(List<ItemMasterRelSegmentDTO> relSegmentList) {
         this.relSegmentList = relSegmentList;
+    }
+
+    public Date getNcDateCls() {
+        return ncDateCls;
+    }
+
+    public void setNcDateCls(Date ncDateCls) {
+        this.ncDateCls = ncDateCls;
     }
 }

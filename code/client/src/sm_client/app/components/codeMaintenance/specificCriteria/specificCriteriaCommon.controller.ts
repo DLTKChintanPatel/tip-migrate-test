@@ -223,7 +223,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                         }
                     });
                 } else {
-                    this.customToleranceWarning(saveToDb, false, record);
+                    this.customToleranceWarning(saveToDb, true, record);
                 }
             } else {
                 this.customToleranceWarning(saveToDb, true, record);
