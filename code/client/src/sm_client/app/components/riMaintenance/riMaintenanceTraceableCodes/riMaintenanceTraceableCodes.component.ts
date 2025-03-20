@@ -199,7 +199,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            if (this.domain.riMaintenanceTraceableCodesListData.length > 0) {
+            if (this.domain.riMaintenanceTraceableCodesListData) {
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
                 changeRecordSelection: this.changeSelectedRow.bind(this),
@@ -570,17 +570,24 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (res.transactList.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (res.transactList.length) ? 'T' : 'F';
             this.gridDataSource.setFirstLoad(true);
+            this.clearFilterAndRefresh();
         }).catch(err => {
             
         });
+    }
+
+    clearFilterAndRefresh(): void {
+        let dataGrid = this.dataGrid.getGridInstance();
+        if(dataGrid) {
+            dataGrid.clearFilter();
+            dataGrid.refresh();
+        }
     }
 
     reinspectRecord() {
         this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
         this.valueChanged();
     }
-
-
 }
 
 
