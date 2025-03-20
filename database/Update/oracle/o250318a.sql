@@ -5,7 +5,7 @@
        date: 03/18/2025
     versions: 10.19
       issue: 2319932
-       desc: Empty script file to migrate Nc Types imported in MBU Bu to Child Bu through DB Updater
+       desc: Empty script file to migrate Nc Types imported in MBU Bu to Child Bu through DB Updater. All changes are in DBUpdater code base.
 */
 
 
@@ -28,7 +28,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	
-    -- Empty script file to migrate Nc Types imported in MBU Bu to Child Bu through DB Updater
+    -- Empty script file to migrate Nc Types imported in MBU Bu to Child Bu through DB Updater. All changes are in DBUpdater code base.
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
