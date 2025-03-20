@@ -315,7 +315,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
 
     canDeleteTraceableCode() {
-        return !listNullOrEmpty(this.domain.currentTraceableCodesGridResults) && this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
+        return !listNullOrEmpty(this.domain.riMaintenanceTraceableCodesListData) && this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
     }
 
     deleteTraceableCode() {
