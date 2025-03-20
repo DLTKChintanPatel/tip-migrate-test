@@ -116,6 +116,7 @@ import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/data
 import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from "../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -238,6 +239,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(element);
+    }
+
+    procedureCodeFindForm = new LazyLoadedChildHelper<ProcedureCodeFindFormComponent>();
+    @ViewChild(ProcedureCodeFindFormComponent) set procedureCodeFindFormInit(element: ProcedureCodeFindFormComponent) {
+        this.procedureCodeFindForm.componentSetter(element);
     }
 
     @ViewChild('traceByLotGrid') traceByLotGrid: GridComponent;
@@ -4453,7 +4459,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         },
         {
             "id":                      "gtCommRefNum",
-            "elementType":             "input",
+            "elementType":             "searchableinput",
             "displayLabelID":          "PROCEDURE_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -4461,6 +4467,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "dataSource":              this.ncRecord,
             "dataSourceName":          "ncRecord",
             "bindValue":               "gtCommRefNum",
+            "ngClickEvent":            this.openProcedureCodeFindForm.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -8098,5 +8105,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     isGtToolFieldsActivated(e: TipUiSortableEvent) {
         return (['ncToolNum', 'ncToolDesc', 'gtCommRefNum'].includes(e.model?.id) && this.ncType.activateGtFieldSection == 'F');
     }
+
+    openProcedureCodeFindForm() {
+        this.procedureCodeFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+    
+    procedureCodeFindFormGridClickOK(selectedRow: ProcedureCodeFindFormEvent) {
+        this.ncRecord.gtCommRefNum = selectedRow[0].commRefNum;
+        this.dataModified();
     }
 }
