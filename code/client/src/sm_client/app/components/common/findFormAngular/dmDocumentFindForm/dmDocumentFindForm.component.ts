@@ -524,8 +524,7 @@ export class DmDocumentFindFormComponent implements OnInit {
         };
         const data = await firstValueFrom(this.angularDataService.getDmTypeList(params).pipe(map(response => response.body)));
         if (data.message) {
-            let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-            this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(data.message, new Enums().MESSAGE_DIALOG_BOX.OK);
         } else {
             this.dmTypeList = data.dmTypeList;
         }
