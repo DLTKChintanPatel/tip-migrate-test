@@ -5,7 +5,7 @@
        date: 02/26/2025
    versions: 10.19
       issue: 2261283
-       desc: set GAGE_VALIDATE to 'O' for ACTIVATE_GT_FIELD_SECTION = 'F'
+       desc: set GAGE_VALIDATE, GT_COMM_REF_VALIDATE to 'O' for ACTIVATE_GT_FIELD_SECTION = 'F'
 */
 
 DECLARE @filename varchar(10)
@@ -34,23 +34,41 @@ Begin
         UPDATE NC_TYPE SET GAGE_VALIDATE = 'O' WHERE ACTIVATE_GT_FIELD_SECTION = 'F';
     END;
 
-
     -- Update the GAGE_VALIDATE field in NC_TYPE_HIST table
     SET @ex = dbo.columnExists('NC_TYPE_HIST', 'GAGE_VALIDATE');
     IF @ex > 0
-	BEGIN
-        UPDATE ntHist SET ntHist.GAGE_VALIDATE = 'O'
-        FROM NC_TYPE_HIST ntHist
-        INNER JOIN (
-            SELECT TYPE_CODE, BUSINESS_UNIT, MAX(TYPE_REV) AS MAX_TYPE_REV
-            FROM NC_TYPE_HIST
-            GROUP BY TYPE_CODE, BUSINESS_UNIT
-        ) sub
-        ON ntHist.TYPE_CODE = sub.TYPE_CODE
-        AND ntHist.BUSINESS_UNIT = sub.BUSINESS_UNIT
-        AND ntHist.TYPE_REV = sub.MAX_TYPE_REV
-        AND ntHist.ACTIVATE_GT_FIELD_SECTION = 'F';
-	END;
+	  BEGIN
+        UPDATE NC_TYPE_HIST SET GAGE_VALIDATE = 'O' WHERE ACTIVATE_GT_FIELD_SECTION = 'F';
+	  END;
+
+
+
+    -- Update the GT_COMM_REF_VALIDATE field in NC_TYPE_EXT table
+    SET @ex = dbo.columnExists('NC_TYPE_EXT', 'GT_COMM_REF_VALIDATE');
+    IF @ex > 0
+    BEGIN
+        UPDATE ext
+        SET ext.GT_COMM_REF_VALIDATE = 'O'
+        FROM NC_TYPE_EXT ext
+        INNER JOIN NC_TYPE nt
+        ON ext.BUSINESS_UNIT = nt.BUSINESS_UNIT
+        AND ext.TYPE_CODE = nt.TYPE_CODE
+        WHERE nt.ACTIVATE_GT_FIELD_SECTION = 'F';
+
+    END;
+
+
+    -- Update the GT_COMM_REF_VALIDATE field in NC_TYPE_EXT_HIST table
+    SET @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'GT_COMM_REF_VALIDATE');
+    IF @ex > 0
+	  BEGIN
+        UPDATE ext
+        SET ext.GT_COMM_REF_VALIDATE = 'O'
+        FROM NC_TYPE_EXT_HIST ext
+        INNER JOIN NC_TYPE_HIST nt
+        ON ext.NC_TYPE_HIST_PK = nt.NC_TYPE_HIST_PK
+        WHERE nt.ACTIVATE_GT_FIELD_SECTION = 'F';
+	  END;
 
 
 	-- ----------------------------------------------------------------------
