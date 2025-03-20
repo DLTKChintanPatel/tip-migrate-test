@@ -157,6 +157,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             return;
         }
         ncTypeReq["gageValidate"] = this.domain.ncType.activateGtFieldSection == "F" ? "O" : this.domain.ncType.gageValidate;
+        ncTypeReq["gtCommRefNum"] = this.domain.ncType.activateGtFieldSection == "F" ? "O" : this.domain.ncType.gtCommRefValidate;
 
         if (ncTypeReq.invokeTraceControl != 'N' && ncTypeReq.promptForTraceability != 'T') {
             let warningMessage = this.getVariMessage('TRACEABILITY_PROMPT_REQUIRED_WHEN_ITEM_MASTER_TRACEABILITY_ENABLED');
