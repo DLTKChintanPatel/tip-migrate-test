@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row">
         <div class="col-md-2">
-            <button id='menuItemAccessDetailsButton1' (click)="openModuleSetup()" class="btn">{{vari[0].MODULE_SETUP}}</button>
+            <button id='menuItemAccessDetailsButton1' (click)="openModuleSetup()" class="btn" [hidden]="domain.currentSelectedModule == 'MD'">{{vari[0].MODULE_SETUP}}</button>
         </div>
         <div class="col-md-3">
             <div class="row">
