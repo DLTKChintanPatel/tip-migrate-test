@@ -23,19 +23,11 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 	}
 
 	getListGridCurrentPageResults(): RowType[] {
-		if (this.gridStateInfo?.pageData?.has(this.gridStateInfo.currentPageIndex)) {
-			return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
-		} else {
-			return [];
-		}
+		return this.getRowDataOfPage(this.gridStateInfo.currentPageIndex);
 	}
 
 	getListGridHeaderPageResults(): RowType[] {
-		if (this.gridStateInfo?.pageData?.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
-		} else {
-			return [];
-		}
+		return this.getRowDataOfPage(this.gridStateInfo.selectedHeaderRowPageIndex);
 	}
 
 	getCurrentPageSelectedRowsData(): RowType[] {
@@ -53,17 +45,15 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 		return selectedRowsData;
 	}
 
-	getHeaderPageRowCount(): number {
-		if (this.gridStateInfo?.selectedHeaderRowPageIndex == null) {
-			return 0;
-		} else if (this.gridStateInfo?.pageData?.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex).length;
+	getRowDataOfPage(pageIndex: number): RowType[] {
+		if (this.gridStateInfo.pageData?.has(pageIndex)) {
+			return this.gridStateInfo.pageData.get(pageIndex);
 		} else {
-			return 0;
+			return [];
 		}
 	}
 
     getAllSelectedListRows(): RowType[] {
-        return lodash.cloneDeep(this.gridStateInfo?.allSelectedRows?.map(row => row.rowData) || []);
+        return lodash.cloneDeep(this.gridStateInfo.allSelectedRows?.map(row => row.rowData) || []);
     }
 }
