@@ -509,6 +509,25 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 e.component.columnOption("reworkType", "allowEditing", true);
                 e.component.columnOption("priorityOverrideType", "allowEditing", true);
             }
+
+            const editableGridFields: string[] = [
+                "deptCode",
+                "workCenter",
+                "reworkType",
+                "priorityOverrideType",
+                "operator",
+                "stepOrderDesc"
+            ];
+            
+            editableGridFields.forEach(field => {
+                if (!this.canEditOpStep(e.component.getKeyByRowIndex(e.rowIndex))) {
+                    e.component.columnOption(field, "allowEditing", false);
+                } else {
+                    e.component.columnOption(field, "allowEditing", true);
+                }
+            });
+            
+            
         };
 
         gridConfig.onEditingStart = ( e ) => {
