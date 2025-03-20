@@ -87,6 +87,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         if (this.validateSerialList()) {
            this.saveEvent.emit(this.RISerialData);
         }
+        this.hideRiMaintenanceSerialNumberModal();
     }
 
     addSerialsFromFile () {
@@ -284,12 +285,15 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         return true;
     }
 
-showRiMaintenanceSerialNumberModal() {
-    setTimeout(()=>{
-        ($(this.riMaintenanceSerialNumber.nativeElement) as any).modal('show');
-        childScope.loadSerialGrid();
-    }, 100);
-       
+    showRiMaintenanceSerialNumberModal() {
+        setTimeout(()=>{
+            ($(this.riMaintenanceSerialNumber.nativeElement) as any).modal('show');
+            childScope.loadSerialGrid();
+        }, 100);
+    }
+
+    hideRiMaintenanceSerialNumberModal() {
+        ($(this.riMaintenanceSerialNumber.nativeElement) as any).modal('hide');
     }
 }
 

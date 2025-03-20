@@ -1018,34 +1018,42 @@ public class BaseDAO {
     }
 
     public static String getTransformBooleanValues(String query, String columnName) {
-        String[] truePrefixes = {"t", "tr", "tru", "true"};
-        String[] falsePrefixes = {"f", "fa", "fal", "fals", "false"};
+        String[] truePrefixes = {"true", "tru", "tr", "t"};
+        String[] falsePrefixes = {"false", "fals", "fal", "fa", "f"};
 
         String trueRegex = String.join("|", truePrefixes); // t|tr|tru|true
         String falseRegex = String.join("|", falsePrefixes); // f|fa|fal|fals|false
 
-        String regex = "(?i)(LOWER\\(\\s*" + columnName + "\\s*\\)\\s+LIKE\\s+LOWER\\('\\%(" + trueRegex + "|" + falseRegex + ")\\%\\)')|"
-                + "(?i)(" + columnName + "\\s+LIKE\\s+'\\%(" + trueRegex + "|" + falseRegex + ")\\%')";
+        String regex = "(?i)(LOWER\\(\\s*" + columnName + "\\s*\\)\\s*(LIKE|=)\\s*LOWER\\('\\%?(" + trueRegex + "|" + falseRegex + ")\\%?'\\))|"
+                + "(?i)(" + columnName + "\\s*(LIKE|=)\\s*'\\%?(" + trueRegex + "|" + falseRegex + ")\\%?')";
+
 
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(query);
 
-        return matcher.replaceAll(match -> {
-            String matchedText = match.group();
+        StringBuffer result = new StringBuffer();
+
+        while (matcher.find()) {
+            String matchedText = matcher.group();
 
             for (String prefix : truePrefixes) {
                 if (matchedText.toLowerCase().contains(prefix)) {
                     matchedText = matchedText.replaceAll("(?i)" + prefix, "T");
+                    break;
                 }
             }
 
             for (String prefix : falsePrefixes) {
                 if (matchedText.toLowerCase().contains(prefix)) {
                     matchedText = matchedText.replaceAll("(?i)" + prefix, "F");
+                    break;
                 }
             }
 
-            return matchedText;
-        });
+            matcher.appendReplacement(result, Matcher.quoteReplacement(matchedText));
+        }
+        matcher.appendTail(result);
+
+        return result.toString();
     }
 }

@@ -93,6 +93,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         });
        
         this.subscribeToEventQueueService(this.domain, "CANCEL_RI_MAINTENANCE_CHANGES", (event) => {
+            this.resetTransactListData();
             this.initializeUILayout();
             this.loadRiComment();
         });
@@ -167,6 +168,10 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         this.updateTraceFromHost();
     }
 
+    resetTransactListData(): void {
+        this.domain.modifiedRiIdentRec.transactList = this.domain.riMaintenanceTraceableCodesListData;
+    }
+
     initializeUILayout() {
         this.riMaintenanceTraceableCodesListGridConfig = this.riMaintenanceTraceableCodesSetGridConfig(this);
         if (this.dataGrid.getGridInstance()) {
@@ -194,7 +199,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            if (this.domain.riMaintenanceTraceableCodesListData.length > 0) {
+            if (this.domain.riMaintenanceTraceableCodesListData) {
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
                 changeRecordSelection: this.changeSelectedRow.bind(this),
@@ -222,7 +227,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.editedTraceableCode) {
-                this.domain.currentTraceableCodesIndex = e.rowIndex;
+                this.domain.currentTraceableCodesIndex = this.domain.currentTraceableCodesGridResults.indexOf(e.data)
                 this.setTraceableCode(e.data);
             }
         };
@@ -310,7 +315,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
 
     canDeleteTraceableCode() {
-        return !listNullOrEmpty(this.domain.currentRICriteriaGridResults) && this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
+        return !listNullOrEmpty(this.domain.currentTraceableCodesGridResults) && this.domain.currentSelectedTraceableCode && !this.editedTraceableCode;
     }
 
     deleteTraceableCode() {
@@ -332,8 +337,11 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-							this.domain.riMaintenanceTraceableCodesListData = this.domain.riMaintenanceTraceableCodesListData
-																				.filter(data => data.riTransactSn !== this.domain.currentSelectedTraceableCode.riTransactSn);
+							for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+                                if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
+                                   this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
+                                }
+                            }
 							this.domain.currentTraceableCodesGridResults.splice(this.domain.currentTraceableCodesIndex, 1);
 
                             setTimeout(() => {
@@ -561,18 +569,25 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
          
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (res.transactList.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (res.transactList.length) ? 'T' : 'F';
-            this.valueChanged();
+            this.gridDataSource.setFirstLoad(true);
+            this.clearFilterAndRefresh();
         }).catch(err => {
             
         });
+    }
+
+    clearFilterAndRefresh(): void {
+        let dataGrid = this.dataGrid.getGridInstance();
+        if(dataGrid) {
+            dataGrid.clearFilter();
+            dataGrid.refresh();
+        }
     }
 
     reinspectRecord() {
         this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
         this.valueChanged();
     }
-
-
 }
 
 

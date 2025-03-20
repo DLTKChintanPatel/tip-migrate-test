@@ -943,15 +943,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.dataObject.isPass = true;
                     this.isMultiple = false;
                     this.dataObject.isSingleOrMultipleDefect = "single";
-                    //this.showSingleMultiple = false;
                     this.resultToggle("Pass");
-                    // Only clear bottom components on failure chain
                     this.clearComponents();
-                    // if (this.domain.snSetup.clearAllTiFields == 'T') {
-                    //     this.clearPartial();
-                    // } else {
-                    //     this.clearComponents();
-                    // }
                     this.clearPopups();
                     this.setRetestReinspect(this.dataObject.selectedSerials);
                     this.dataObject.toolUsageData = [];
@@ -1058,38 +1051,35 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
-                } else {
-                    if (data.gSerialSelectedList) {
-                        this.dataObject.selectedSerials = data.gSerialSelectedList;
-                        this.dataObject.inspQty = this.dataObject.selectedSerials.length;
-                        if(data.gSerialSelectedList.length > 0) {
-                            this.turnSerialNumberModeOn();
+                } else if (data.gSerialSelectedList) {
+                    this.dataObject.selectedSerials = data.gSerialSelectedList;
+                    this.dataObject.inspQty = this.dataObject.selectedSerials.length;
+                    if(data.gSerialSelectedList.length > 0) {
+                        this.turnSerialNumberModeOn();
+                    }
+                    let reinspect = false;
+                    if (!data.gSerialUnassigned) {
+                        data.gSerialUnassigned = [];
+                    }
+                    if (!this.dataObject.selectedSerials) {
+                        this.dataObject.selectedSerials = [];
+                    }
+                    let isSelectedSerialUnassign = false;
+                    for (const serial of this.dataObject.selectedSerials) {
+                        if (!data.gSerialUnassigned.includes(serial)) {
+                            reinspect = true;
                         }
-                        let reinspect = false;
-                        if (!data.gSerialUnassigned) {
-                            data.gSerialUnassigned = [];
+                        if (data.gSerialUnassigned.includes(serial)) {
+                            isSelectedSerialUnassign = true;
                         }
-                        if (!this.dataObject.selectedSerials) {
-                            this.dataObject.selectedSerials = [];
-                        }
-                        let isSelectedSerialUnassign = false;
-                        for (let i = 0; i < this.dataObject.selectedSerials.length; i++) {
-                            if (!data.gSerialUnassigned.includes(this.dataObject.selectedSerials[i])) {
-                                reinspect = true;
-                            }
-
-                            if (data.gSerialUnassigned.includes(this.dataObject.selectedSerials[i])) {
-                                isSelectedSerialUnassign = true;
-                            }
-                        }
-                        reinspect = reinspect && isSelectedSerialUnassign ? null : reinspect;
-                        if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
-                            this.dataObject.isRetest = true;
-                            this.disableRetestCheckbox = this.domain.snSetup.alwRetstReinspct == "T" ? true : false;
-                        } else {
-                            this.disableRetestCheckbox = false;
-                            this.dataObject.isRetest = reinspect;
-                        }
+                    }
+                    reinspect = reinspect && isSelectedSerialUnassign ? null : reinspect;
+                    if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
+                        this.dataObject.isRetest = true;
+                        this.disableRetestCheckbox = this.domain.snSetup.alwRetstReinspct == "T";
+                    } else {
+                        this.disableRetestCheckbox = false;
+                        this.dataObject.isRetest = reinspect;
                     }
                 }
             });
@@ -1116,7 +1106,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 showModal("#serialCompletionModal");
             }
             this.hasDestroyedSerial = false;
-            if (data.serializedWorkOrder == true) {
+            if (data.serializedWorkOrder) {
                 this.isSerialized = true;
                 this.serialNumbers = [];
                 this.assignedSerialNumbers = [];
@@ -1141,8 +1131,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         if (this.dataObject.selectedSerials == undefined) {
                             this.dataObject.selectedSerials = [];
                         }
-                        for (var i = 0; i < this.assignedSerialNumbers.length; i++) {
-                            this.dataObject.selectedSerials.push(this.assignedSerialNumbers[i]);
+                        for (const serial of this.assignedSerialNumbers) {
+                            this.dataObject.selectedSerials.push(serial);
                         }
                     } else {
                         this.dataObject.inspQty = 0;
@@ -1527,7 +1517,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.disableStartingSN = true;
         }
         this.dataObject.selectedSerials = [];
-        for (var i = 0; i < selectedSerialNumbers.length; i++) {
+        for (let i = 0; i < selectedSerialNumbers.length; i++) {
             this.dataObject.selectedSerials.push(selectedSerialNumbers[i]);
         }
 
@@ -1593,7 +1583,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState) {
-        var params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
+        let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
         //save current state
         this.saveCurrentState();
         //this.saveCurrentState();
@@ -2284,8 +2274,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     manageAssignedUnassignedSerials(arrayFrom: string[], arrayTo: string[], selectedOpts: JQuery<HTMLOptionElement>): void {
         if (selectedOpts) {
-            for (let i = 0; i < selectedOpts.length; i++) {
-                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
+            for (const opt of selectedOpts) {
+                let elementIndex = arrayFrom.indexOf(opt.value);
                 if (elementIndex > -1) {
                     arrayTo.push(arrayFrom[elementIndex]);
                     arrayFrom.splice(elementIndex, 1);
@@ -2985,16 +2975,16 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     setDefectGridRow(key, defectCode: string) {
-        for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
-            if (this.dataObject.defectCodeList[i].defectCode == defectCode) {
-                key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
-                key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
-                key.isNcRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
+        for (const defect of this.dataObject.defectCodeList) {
+            if (defect.defectCode === defectCode) {
+                key.failChainRequired = defect.forceFailChain === "T";
+                key.ncRequired = defect.forceNcCreation === "T";
+                key.isNcRequired = defect.forceNcCreation === "T";
                 key.defectCode = defectCode;
             }
         }
         if (key) {
-            if (key.ncRequired == true) {
+            if (key.ncRequired) {
                 this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", false);
             } else {
                 this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", true);

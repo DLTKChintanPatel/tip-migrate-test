@@ -330,7 +330,7 @@
                             <div class="col-md-4 col-sm-4 col-xs-3 ">
                                 <select id='snParamsValidationDropdown29' class="form-control" [(ngModel)]="domain.selectedListRow.snUniqueOrSnPn" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
                                 (focus)="helpModalListener(vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO, 'Internal_Assembly_Unq_SN', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:35')">
-                                    <option *ngFor="let x of SerialPartNumberOptions" [value]="x.id">{{x.name}}</option>
+                                    <option *ngFor="let x of serialPartNumberOptions" [value]="x.id">{{x.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -416,7 +416,7 @@
                                         </div>
                                         <div class="col-md-4 col-sm-4 col-xs-3 ">
                                             <select id='snParamsValidationDropdown33' class="form-control" [(ngModel)]="domain.selectedListRow.csnUniqOrSnPn" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB, 'Customer_Assembly_Unique_Serial_Number', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:42')">
-                                                <option *ngFor="let x of SerialPartNumberOptions" [value]="x.id">{{x.name}}</option>
+                                                <option *ngFor="let x of serialPartNumberOptions" [value]="x.id">{{x.name}}</option>
                                             </select>
                                         </div>
                                     </div>
