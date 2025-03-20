@@ -1421,8 +1421,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     loadCustomElements() {
-        this.ipCommonCriteriaDomain.segmentRecord = {};
-        this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
         let params = {
             "moduleFk":   this.critRecord.ipCommCritPk,
@@ -1432,6 +1430,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipCommonCriteriaDetailService.getAllCustomElements(params)).then(data => {
+                if (this.ipCommonCriteriaDomain.customDataEdited) {
+                    showModal("#customDataCalcModal");
+                    return;
+                }
+                this.ipCommonCriteriaDomain.segmentRecord = {};
+                this.customDataCalcGridData = [];
                 showModal("#customDataCalcModal");
                 let message = data.message;
                 if (message) {

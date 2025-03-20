@@ -312,6 +312,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
                     this.domain.clearFlags();
                     this.changeRecordTo(data.critRecord);
+                    this.domain.customDataEdited = false
                 }
 
 				return true;

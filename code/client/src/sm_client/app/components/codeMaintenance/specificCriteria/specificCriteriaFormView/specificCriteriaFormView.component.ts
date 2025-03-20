@@ -1258,8 +1258,6 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     loadCustomElements() {
-        this.domain.segmentRecord = {};
-        this.customDataCalcGridData = [];
         this.editCustomDataRow = false;
         let params: CustomElementGetRequestDTO = {
             "moduleFk":   this.domain.record.ipCriteriaPk,
@@ -1270,6 +1268,12 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             this.specificCriteriaFormViewService.getAllCustomElements(params).subscribe(data => {
                 showModal('#customDataCalcModal');
+                if (this.domain.customDataEdited) {
+                    showModal("#customDataCalcModal");
+                    return;
+                } 
+                this.domain.segmentRecord = {};
+                this.customDataCalcGridData = [];
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
