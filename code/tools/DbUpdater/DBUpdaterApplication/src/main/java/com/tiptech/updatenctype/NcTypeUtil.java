@@ -1,13 +1,14 @@
 package com.tiptech.updatenctype;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GSecToNcType;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.util.GetSessionFactoryForConfiguration;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -29,22 +30,31 @@ public class NcTypeUtil {
         sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
         List<NcType> ncTypesInMbuBu = getNcTypesImportedInMbuBu();
         List<NcType> ncTypesToCreate = new ArrayList<>();
+        List<NcTypeHist> ncTypeHistToCreate = new ArrayList<>();
 
         for (NcType ncType: ncTypesInMbuBu) {
+            List<NcTypeHist> ncTypeHistMbu = getNcTypeHistData(ncType.getTypeCode(), ncType.getBusinessUnit());
             NcTypeExtDTO ncTypeExtDTO = new NcTypeExtDTO();
             String[] propertiesToIgnore = new String[]{"ncTypePk"};
             BeanUtils.copyProperties(ncType, ncTypeExtDTO, propertiesToIgnore);
             List<GBusinessUnit> childBuList = getChildBuHavingNcRecordOfMbuNcType( ncType.getBusinessUnit(), ncType.getTypeCode());
             for (GBusinessUnit childBu: childBuList) {
                 NcType ncTypeForCbu = getNewNcTypeForChildBu(childBu, ncTypeExtDTO);
+                for (NcTypeHist ncTypeHist: ncTypeHistMbu) {
+                    NcTypeHist newNcTypeHist = new NcTypeHist();
+                    BeanUtils.copyProperties(ncTypeHist, newNcTypeHist, new String[]{"ncTypeHistPk"});
+                    newNcTypeHist.setBusinessUnit(childBu.getBusinessUnit());
+                    updateNcTypeExtHist(ncTypeHist, newNcTypeHist);
+                    ncTypeHistToCreate.add(newNcTypeHist);
+                }
                 updateNcTypeExt(ncType, ncTypeForCbu);
                 ncTypesToCreate.add(ncTypeForCbu);
             }
         }
         saveObjects(ncTypesToCreate);
-        updateHistTables(ncTypesToCreate);
-        deleteNcTypesAndUpdateHist(ncTypesInMbuBu);
-
+        saveObjects(ncTypeHistToCreate);
+        deleteMbuNcTypes(ncTypesInMbuBu);
+        deleteNcTypeRelationsWithSecGrp(ncTypesInMbuBu);
         sessionFactory.close();
     }
 
@@ -59,24 +69,14 @@ public class NcTypeUtil {
         ncExt.setNcType(ncTypeForCbu);
     }
 
-    private void updateHistTables(List<NcType> ncTypesToCreate) {
-        List<NcTypeHist> ncTypeHistToCreate = new ArrayList<>();
-        for (NcType ncType: ncTypesToCreate) {
-            NcTypeExt ncExt = ncType.getNcTypeExt();
-            NcTypeHist ncTypeHist = new NcTypeHist();
+    private void updateNcTypeExtHist(NcTypeHist ncTypeHistForMbu, NcTypeHist ncTypeHistForCbu) {
+        String[] propertiesToIgnore = new String[]{"ncTypeHistPk"};
+        NcTypeExtHist ncExtHist = new NcTypeExtHist();
+        BeanUtils.copyProperties(ncTypeHistForMbu.getNcTypeExtHist(), ncExtHist, propertiesToIgnore);
+        ncExtHist.setBusinessUnit(ncTypeHistForCbu.getBusinessUnit());
 
-            BeanUtils.copyProperties(ncType, ncTypeHist);
-
-            NcTypeExtHist ncTypeExtHist = new NcTypeExtHist();
-            BeanUtils.copyProperties(ncExt, ncTypeExtHist);
-            ncTypeExtHist.setTypeRev(ncTypeHist.getTypeRev());
-
-            ncTypeExtHist.setNcTypeHist(ncTypeHist);
-            ncTypeHist.setNcTypeExtHist(ncTypeExtHist);
-
-            ncTypeHistToCreate.add(ncTypeHist);
-        }
-        saveObjects(ncTypeHistToCreate);
+        ncTypeHistForCbu.setNcTypeExtHist(ncExtHist);
+        ncExtHist.setNcTypeHist(ncTypeHistForCbu);
     }
 
     private NcType getNewNcTypeForChildBu(GBusinessUnit childBu, NcTypeExtDTO ncTypeDTO) {
@@ -175,7 +175,7 @@ public class NcTypeUtil {
         return isSuccess;
     }
 
-    public Boolean deleteNcTypesAndUpdateHist(List<NcType> ncTypesToDelete){
+    public Boolean deleteMbuNcTypes(List<NcType> ncTypesToDelete){
         Transaction tx = null;
         Boolean isSuccess = false;
         try {
@@ -183,22 +183,6 @@ public class NcTypeUtil {
             tx = session.beginTransaction();
             tx.setTimeout(5000);
             for (NcType ncType: ncTypesToDelete) {
-                NcTypeHist hist = new NcTypeHist();
-                PropertyHelper.copyProperties(ncType, hist);
-                hist.setWhoModified("System");
-                hist.setRevDate(Date.from(Instant.now()));
-                hist.setTypeRev(ncType.getTypeRev() + 1);
-                NcTypeExt ext = ncType.getNcTypeExt();
-                if (ext != null) {
-                    NcTypeExtHist extHist = new NcTypeExtHist();
-                    PropertyHelper.copyProperties(ext, extHist);
-                    extHist.setTypeRev(hist.getTypeRev());
-
-                    extHist.setNcTypeHist(hist);
-                    hist.setNcTypeExtHist(extHist);
-                }
-                session.save(hist);
-
                 session.delete(ncType);
             }
             tx.commit();
@@ -215,5 +199,45 @@ public class NcTypeUtil {
             }
         }
         return isSuccess;
+    }
+
+    public void deleteNcTypeRelationsWithSecGrp(List<NcType> deletedNcTypes) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            for (NcType ncType: deletedNcTypes) {
+                List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+                conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "ncType", ncType.getTypeCode()));
+                conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", ncType.getBusinessUnit()));
+                BaseDAO baseDAO = new BaseDAO();
+                List<GSecToNcType> relations = baseDAO.queryList(GSecToNcType.class, conditions, session);
+                if (relations != null && !relations.isEmpty()) {
+                    for (GSecToNcType record: relations) {
+                        session.delete(record);
+                    }
+                }
+            }
+
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
+
+    public List<NcTypeHist> getNcTypeHistData(String ncType, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "typeCode", ncType));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        BaseDAO baseDAO = new BaseDAO();
+        List<NcTypeHist> result = baseDAO.queryList(NcTypeHist.class, conditions, session);
+        session.close();
+        return result;
     }
 }
