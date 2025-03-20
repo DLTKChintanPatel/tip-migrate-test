@@ -445,10 +445,12 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     this.tipSharedService.messageDialogBoxService.show(idata.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.part = null;
                 } else {
-                    this.domain.part = idata.itemMaster;
-                    this.domain.inspectDetails.ipRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
-                    if (isNullOrEmpty(this.domain.inspectDetails.ipRec.partRevision)) {
-                        this.domain.inspectDetails.ipRec.partRevision = this.domain.part.partRevision;
+                    if (idata.itemMaster) {
+                        this.domain.part = idata.itemMaster;
+                        this.domain.inspectDetails.ipRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
+                        if (isNullOrEmpty(this.domain.inspectDetails.ipRec.partRevision)) {
+                            this.domain.inspectDetails.ipRec.partRevision = this.domain.part.partRevision;
+                        }
                     }
                 }
             });
