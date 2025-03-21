@@ -4136,15 +4136,18 @@ public class ReceivingInspectionService {
 
         for(Map.Entry<String, List<RICriteriaRecordDTO>> entry : criteriaRecordMap.entrySet()){
             List<RICriteriaRecordDTO> separateList = entry.getValue();
-            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
-            if(countValidRecords == (long)separateList.size()){
-                List<BigDecimal> measureValues  = new ArrayList<>();
-                for(RICriteriaRecordDTO record: separateList){
+            List<BigDecimal> measureValues  = new ArrayList<>();
+            for(RICriteriaRecordDTO record: separateList){
+                if(!isNull(record.getMeasure())){
                     measureValues.add(new BigDecimal(record.getMeasure().toString()));
                 }
+            }
+            if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
                 for(RICriteriaRecordDTO record: separateList){
-                    record.setStandardDeviation(standardDeviation);
+                    if(!isNull(record.getMeasure())){
+                        record.setStandardDeviation(standardDeviation);
+                    }
                 }
             }
         }
