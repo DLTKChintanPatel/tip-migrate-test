@@ -1857,7 +1857,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let drawAsterisksList = this.getFieldsForDrawingAsterisks();
             drawAsterisksList.forEach(fieldObj => {
                 this.lookUpUIElementById.get(fieldObj.requiredField).isRequired = false;
-                if (this.amTypeData[fieldObj.validationField] == "V") {
+                if (this.amTypeData[fieldObj.validationField] == "V" || this.amTypeData[fieldObj.validationField] == "T") {
                     this.lookUpUIElementById.get(fieldObj.requiredField).isRequired = true;
                 }
             });

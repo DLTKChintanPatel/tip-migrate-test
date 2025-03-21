@@ -132,7 +132,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         
     ngOnDestroy(): void {
         super.onDestroy();
-        this.domain.clearAndInitiate();
     }
 
     drilldownAssignedTo() {
