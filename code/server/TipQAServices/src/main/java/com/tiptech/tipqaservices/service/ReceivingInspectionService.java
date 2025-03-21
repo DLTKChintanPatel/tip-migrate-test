@@ -304,6 +304,7 @@ import com.tiptech.tipqaservices.dto.UpdateSiRecordTotalQtyRequestDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -622,6 +623,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -7620,18 +7624,16 @@ public class ReceivingInspectionService {
     @Transactional
     public RiSkipLotTmplListResponseDTO getRiSkipLotTmplList(RiSkipLotTmplListRequestDTO req) {
         RiSkipLotTmplListResponseDTO response = new RiSkipLotTmplListResponseDTO();
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         response.setRiSkipLotTmplList(riSkipLotTmplDAO.getRiSkipLotTmplList(sessionFactory.getCurrentSession(), req, businessUnits));
         return response;
     }
 
     @Transactional
-    public RiSkipLotTmplUpdateResponseDTO updateSaveRiSkipLotTmpl(RiSkipLotTmplUpdateRequestDTO req) {
+    public RiSkipLotTmplUpdateResponseDTO updateSaveRiSkipLotTmpl(RiSkipLotTmplUpdateRequestDTO req) throws Exception {
         RiSkipLotTmplUpdateResponseDTO response = new RiSkipLotTmplUpdateResponseDTO();
         Session session = sessionFactory.getCurrentSession();
-        List<String> businessUnits = new ArrayList();
-        businessUnits.add(req.getRiSkipLotTmplRecord().getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getRiSkipLotTmplRecord().getBusinessUnit());
         GPartGroup partGroup = gPartGroupDAO.getPartGroup(session, req.getRiSkipLotTmplRecord().getPartGroup(), businessUnits);
         if(isNull(partGroup)) {
             response.setMessage("PLEASE_ENTER_A_VALID_PART_GROUP");
@@ -7640,7 +7642,7 @@ public class ReceivingInspectionService {
         }
         RiSkipLotTmpl record = riSkipLotTmplDAO.getRiSkipLotTmpl(session, req.getRiSkipLotTmplRecord().getBusinessUnit(), req.getRiSkipLotTmplRecord().getPartGroup());
 
-        if (!req.isIsNew()) {
+        if (!req.isIsNew() && !req.isIsReactivating()) {
             if(isNull(record)) {
                 response.setMessage("RI_SKIP_LOT_TEMPLATE_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -7649,36 +7651,19 @@ public class ReceivingInspectionService {
             String[] excluded = { "riSkipLotTmplPk" };
             copyProperties(req.getRiSkipLotTmplRecord(), record, excluded);
         } else {
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getRiSkipLotTmplRecord().getBusinessUnit());
-            businessUnits.remove(req.getRiSkipLotTmplRecord().getBusinessUnit());
-            RiSkipLotTmplListRequestDTO listReq = new RiSkipLotTmplListRequestDTO();
-            listReq.setPartGroup(req.getRiSkipLotTmplRecord().getPartGroup());
-            List<RiSkipLotTmpl> otherRecords;
-            if(businessUnits.size() > 0) {
-                otherRecords = riSkipLotTmplDAO.getRiSkipLotTmplList(sessionFactory.getCurrentSession(), listReq, businessUnits);
-            } else {
-                otherRecords = new ArrayList<>();
+            String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(RiSkipLotTmpl.class,
+                    "partGroup", req.getRiSkipLotTmplRecord().getPartGroup(),
+                    req.getRiSkipLotTmplRecord().getBusinessUnit(), req.isIsNew(), req.isIsReactivating());
+            if (!isNullorEmpty(duplicateCodeFoundMessage)) {
+                response.setMessage(duplicateCodeFoundMessage);
+                return response;
             }
-            for(RiSkipLotTmpl otherRecord : otherRecords) {
-                if("A".equals(otherRecord.getRStatus())) {
-                    response.setMessage("DUPLICATE_RI_SKIP_LOT_TEMPLATE");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
-                }
-            }
-            if(!isNull(record)) {
-                if("A".equals(record.getRStatus())) {
-                    response.setMessage("DUPLICATE_RI_SKIP_LOT_TEMPLATE");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
-                }
-            } else {
-                record = new RiSkipLotTmpl();
-                copyProperties(req.getRiSkipLotTmplRecord(), record);
-                record.setRiSkipLotTmplPk(0);
-            }
+
+            record = new RiSkipLotTmpl();
+            copyProperties(req.getRiSkipLotTmplRecord(), record);
+            record.setRStatus("A");
         }
-        riSkipLotTmplDAO.updateSaveRiSkipLotTmpl(session, record, req.isIsNew());
+        riSkipLotTmplDAO.updateSaveRiSkipLotTmpl(record);
         RiSkipLotTmpl newRecord = riSkipLotTmplDAO.getRiSkipLotTmpl(session, req.getRiSkipLotTmplRecord().getBusinessUnit(), req.getRiSkipLotTmplRecord().getPartGroup());
         response.setRiSkipLotTmplRecord(newRecord);
         return response;
