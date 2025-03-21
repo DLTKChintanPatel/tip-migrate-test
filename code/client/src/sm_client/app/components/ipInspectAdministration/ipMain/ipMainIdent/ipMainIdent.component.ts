@@ -704,11 +704,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             this.ipMainIdentService.getOperation(oparm).subscribe( data => {
                 if (data.message) {
                     const isInvalidOpCode = data.message === "INVALID_OPERATION_CODE";
-                    const isDefaultOpCode = this.domain.ipSetup.dfltKeyValue !== this.domain.inspectDetails.ipRec.operationCode;
-                    if (isInvalidOpCode && isDefaultOpCode) {
+                    const isNotDefaultOpCode = this.domain.ipSetup.dfltKeyValue !== this.domain.inspectDetails.ipRec.operationCode;
+                    if (isInvalidOpCode && isNotDefaultOpCode) {
                         this.domain.inspectDetails.ipRec.operationCode = "";
                     }
-                    if (!isInvalidOpCode || isDefaultOpCode) {
+                    if (!isInvalidOpCode || isNotDefaultOpCode) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
