@@ -703,7 +703,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.setPartExtendedCost();
                 this.locationFactoryWorkCenterChanged();
                 this.getWorkOrder();
-                if (this.isSfeLinkedSerializedNc()) {
+                if (this.isSfeLinkedSerializedNc() && this.stateParams && this.stateParams.stateToReturn !== "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate") {
                     this.handleLinkedSerializedAssignment(true);
                 }
             } else if (this.stateParams.isCreateFromOtherMod) {
