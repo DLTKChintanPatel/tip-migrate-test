@@ -1233,7 +1233,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                 super.ncDataWasSaved();
                                 if (this.domain.isShopFloorNc) {
                                     if(this.stateParams.isCreateFromOtherMod) {
-                                        this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn);
+                                        this.handleCreatedNcRecordFromOtherMods();
                                     }
                                     
                                     this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
@@ -7520,7 +7520,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         for (let j = 0; j < parentLines.length; j++) {
                 ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp, parentLines[j].defectQty)); //TODO
             
         }
         if (!listNullOrEmpty(ncLineList)) {
@@ -7551,7 +7551,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     getNcLineItem(ncsn: number, currentNumber: number, businessUnit: string, processCode: string,
-            defectLocation: string, defectCode: string, ncDesc: string, ncInvestigation: string, attachmentGrp: number): Ncline {
+            defectLocation: string, defectCode: string, ncDesc: string, ncInvestigation: string, attachmentGrp: number, defectQty?: number): Ncline {
         let ncLineItem: Ncline = {
             "attachmentGrp":              attachmentGrp ? attachmentGrp : 0,
             "attachmentGrpInvestigation": 0,
@@ -7561,7 +7561,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "childDocNcsn":               0,
             "defectCode":                 defectCode ? defectCode : '',
             "defectLocation":             defectLocation ? defectLocation : '',
-            "defectQty":                  0,
+            "defectQty":                  defectQty ?? 0,
             "detailTaskPlanReq":          "F",
             "dispPn":                     "",
             "dispPnSn":                   "",
