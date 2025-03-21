@@ -19,6 +19,7 @@ import { LoadOptions } from "devextreme/data";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 import { TipPaginatedGridStateInfo } from "../tipBasicComponents/grid/grid.types";
 import { isObjectNullOrEmpty } from "../../utils/objectUtils";
+import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
@@ -46,7 +47,7 @@ const AP = new WeakMap();
 @Injectable({
     providedIn: 'root'
 })
-export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEventType, any> implements DomainInterface {
+export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, AuditProcessDomainEventType> implements DomainInterface {
     sequenceNumber: number;
     revision: number;
     auditStatus: string;
@@ -92,26 +93,13 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
     previewCritDataList: CriteriaDetailsResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     addCol: {[key: string]: QueryBuilderField;};
-    allSelectedListRows: AuditListResultDTO[];
-    auditListGridData: AuditListResultDTO[];
-    loadOptions: { [key: string]: string };
-    currentPageIndex: number;
-    pageSize: number;
-    selectedRowKeys: any[] = [];
-    lastSelectedRowData: any;
+	
     auditListForDownload: any;
-    pageCount: number;
-    totalCount: number;
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
     popupOkClickedData: popupOkClickType;
     isRecordRefreshing: boolean = false;
 
     previousState: string;
-    gridStateInfo?: TipPaginatedGridStateInfo;
-    allSelectedRecordIndex: number;
-    navigationList: any[];
-    navigationIndex: number | undefined;
-    navigationAcrossPagesFlag: boolean = false;
     isPivotGridUpdated: boolean;
 
     constructor() {
@@ -163,7 +151,6 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
             this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
         }
         this.initGridStateInfo();
-        this.allSelectedListRows = [];
     }
 
     initGridStateInfo() {
@@ -250,65 +237,5 @@ export class AuditProcessDomain extends EventQueueService<AuditProcessDomainEven
 
     getAmType() {
         return this.amType;
-    }
-
-    getListGridCurrentPageResults(): AuditListResultDTO[] {
-        if (this.gridStateInfo.pageData.has(this.gridStateInfo.currentPageIndex)) {
-            return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
-        } else {
-            return [];
-        }
-    }
-    
-    getListGridHeaderPageResults() : AuditListResultDTO[] {
-        if (this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-            return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
-        } else {
-            return [];
-        }
-    }
-    
-    getAllSelectedDataAcrossPages() : AuditListResultDTO[] {
-        return [];
-    }
-
-    getCurrentPageSelectedRowsData(): AuditListResultDTO[] {
-        const currentPageIndex = this.gridStateInfo.currentPageIndex;
-        const currentPageData = this.gridStateInfo.pageData.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
-        const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
-
-        const selectedRowsData = [];
-        currentPageData.forEach((data, index) => {
-            if(selectedRowIndexes.includes(index)) {
-                selectedRowsData.push(data);
-            }
-        });
-
-        return selectedRowsData;
-    }
-    updateHeaderRowSelectedIndex(): void {
-        if (this.gridStateInfo.selectedHeaderRowIndex != null || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-            return;
-        }
-
-        const pageData = this.getListGridHeaderPageResults(); 
-        const selectedRow = pageData[this.gridStateInfo.selectedHeaderRowIndex];
-
-        if (this.selectedListRow.amsn !== selectedRow.amsn) {
-            const selectedIndex = pageData.findIndex(data => data.amsn === this.selectedListRow.amsn);
-            if(selectedIndex != -1) {
-                this.gridStateInfo.selectedHeaderRowIndex = selectedIndex;
-            }
-        }
-    }
-    
-    getSelectedRowDataAcrossPages() : AuditListResultDTO[] {
-        if(this.gridStateInfo?.selectedRowDataAcrossPagesList){
-            const allRowData: AuditListResultDTO[] = this.gridStateInfo.selectedRowDataAcrossPagesList
-                                .map(entry => entry.rowData);
-            return allRowData;
-        }else{
-            return [];
-        }
     }
 }
