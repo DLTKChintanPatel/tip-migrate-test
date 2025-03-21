@@ -1988,7 +1988,8 @@ public class AuditDAO extends BaseDAO{
         sql.append(" MIN_SCORE, \n");
         sql.append(" MAX_SCORE, \n");
         sql.append(" WEIGHT, \n");
-        sql.append(" PASS_FAIL_REQUIRED \n");
+        sql.append(" PASS_FAIL_REQUIRED, \n");
+        sql.append(" ATTACHMENT_GRP_TEMPLATE \n");
         if(!("S".equals(critType) || "Specific".equals(critType))){
             sql.append("FROM AM_COMM_CRIT \n");
         }  
@@ -2014,6 +2015,7 @@ public class AuditDAO extends BaseDAO{
             response.setMaxScore((BigDecimal)temp[5]);
             response.setWeight((BigDecimal)temp[6]);
             response.setPassFailRequired((String)temp[7]);
+            response.setAttachmentGrpTemplate(temp[8] != null ? ((Number)temp[8]).longValue() : 0);
         }
         return response;
     }
