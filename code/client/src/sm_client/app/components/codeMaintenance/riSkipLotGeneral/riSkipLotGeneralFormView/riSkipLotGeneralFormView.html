@@ -8,7 +8,7 @@
                     <input id="partGroup" type="text" class="form-control" maxlength="20" [(ngModel)]="record.partGroup" [disabled]='readOnly || !domain.newRecord'
                     (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="partGroup" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '3ff7a43be60198f835364a1a1321b01de8ca992d153a86a779501893aefbebe1:0')" />
-                    <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span (click)="domain.newRecord && openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
