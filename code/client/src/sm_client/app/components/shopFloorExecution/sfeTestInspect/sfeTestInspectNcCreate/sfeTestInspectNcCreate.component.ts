@@ -20,6 +20,7 @@ import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionComm
 import { SfeTestInspectNcCreateService } from './sfeTestInspectNcCreate.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { StateParams } from '@uirouter/core';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-nc-create',
@@ -548,17 +549,18 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     serialMasterList(): void {
-        for (let serial of this.serialNums) {
-            let param: TraceableElementDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "serialNumber": serial,
-                "quantity":     1,
-                "modLinkFrom":  'SN',
-                "receiverNum":  '0'
-            };
-            this.ncRecordParams.serialMaster.push(param);   
-        }
-        
+        if(!objectIsEmpty(this.serialNums)) {
+            for (let serial of this.serialNums) {
+                let param: TraceableElementDTO = {
+                    "businessUnit": this.userData.businessUnit,
+                    "serialNumber": serial,
+                    "quantity":     1,
+                    "modLinkFrom":  'SN',
+                    "receiverNum":  '0'
+                };
+                this.ncRecordParams.serialMaster.push(param);   
+            }
+        }       
     }
 
     serialCreateList(index: number): void {
