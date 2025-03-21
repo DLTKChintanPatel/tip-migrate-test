@@ -78,6 +78,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.HashMap;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -6006,6 +6007,9 @@ public class ItemDAO extends BaseDAO {
                 }else{
                     value = filterOptions.get(2).asText();
                 }
+            } else if (dateUtils.isValidDate(filterOptions.get(2).asText()) && !isMSSQLDatabase()) {
+                // Handle date values
+                value = "TO_DATE('" +  paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText()) + "', 'YYYY-MM-DD HH24:MI:SS')";
             } else {
                 if("contains".equals(operator)){
                     value = "'%" + filterOptions.get(2).asText() + "%'";
@@ -6023,7 +6027,7 @@ public class ItemDAO extends BaseDAO {
             return baseResultInfo.toString();
         }
         StringBuilder filterString = new StringBuilder();
-
+        filterOptions = paginationUtilDAO.removeNullFromFilterOption(filterOptions);
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
