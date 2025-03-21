@@ -94,6 +94,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	isExporting: boolean = false;
     lastSelectedRow: any;	
 	selectionUpdated: boolean = false;
+    isContentReady: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
@@ -210,6 +211,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.refreshData();
         }
 
+        this.isContentReady = false;
     }
 
     ngOnDestroy(): void {
@@ -398,6 +400,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {            
+            this.isContentReady = true;           
             e.component.beginUpdate();
 
             superOnContentReady(e);
@@ -408,8 +411,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		const superOnSelectionChanged = gridConfig.onSelectionChanged;
 		gridConfig.onSelectionChanged = (e) => {
-			superOnSelectionChanged(e);
-			this.onSelectionChangedProcess(e);
+            if(this.isContentReady) {
+                superOnSelectionChanged(e);
+			    this.onSelectionChangedProcess(e);
+            }
 		}
 
         gridConfig.onRowPrepared = (e) => this.ncListGridRowPreparedHandler(e);
