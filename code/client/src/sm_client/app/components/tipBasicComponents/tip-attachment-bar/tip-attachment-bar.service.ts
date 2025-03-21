@@ -51,7 +51,7 @@ export class TipAttachmentBarService {
     return this.angularDataService.updateAttachmentWithMultipart(file, uploadRequestDTO, false).toPromise();
   }
 
-  loadDmAttachment(attachment: AttachmentResponseDTO, authenticated) {
+  loadDmAttachment(attachment: AttachmentResponseDTO, authenticated: boolean, useDmTemplate: boolean): Promise<ExtendedTipAttachment[]> {
     let params: DMDocumentQueryRequestDTO = {
       "dmsn": attachment.dmsn,
       "isForAttachmentBar": 'T',
@@ -69,8 +69,9 @@ export class TipAttachmentBarService {
           ...lodash.cloneDeep(attachment)
         };
         this.fillExtendedAttachmentWithDmInfo(attachmentExtra, data.body.resultList[0]);
-        attachmentExtra.latestDmStatus = data.body.resultList[0].latestDmStatus;
         attachmentExtra.isDmTemplate = data.body.resultList[0].isFillInTemplate == 'T';
+        attachmentExtra.storeFile = attachmentExtra.isDmTemplate && !useDmTemplate ? 'T' : 'F';
+        attachmentExtra.storeDoc = 'T';
         if (data.body.resultList[0].filename || data.body.resultList[0].dmStatus == 'REL') {
           attachmentExtra.filename = data.body.resultList[0].filename;
         }
@@ -83,6 +84,7 @@ export class TipAttachmentBarService {
 
   fillExtendedAttachmentWithDmInfo(extendedAttachment: ExtendedTipAttachment, dmRecord: DMDocumentDTO | DmDocumentResultDTO) {
     extendedAttachment.dmStatus = dmRecord.dmStatus;
+    extendedAttachment.latestDmStatus = dmRecord.dmStatus;
     extendedAttachment.docSuperseded = dmRecord.docSuperseded;
     extendedAttachment.docTitle = dmRecord.docTitle;
     extendedAttachment.docRev = dmRecord.docRev;
@@ -229,10 +231,7 @@ export class TipAttachmentBarService {
     return action == this.enums.MESSAGE_DIALOG_BOX.YES;
   }
 
-  async warmDmTemplate(attachment: ExtendedTipAttachment, vari) {
-    if (attachment.storeDoc != 'T' || !attachment.isDmTemplate) {
-      return;
-    }
+  async warmDmTemplate(vari) {
     await this.messageDialogBoxService.show(vari[0].LINKED_DM_TEMPLATE_WARNING, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].DOWNLOADING_LINKED_DM_TEMPLATE);
   }
 
@@ -423,9 +422,9 @@ export class TipAttachmentBarService {
     }
     attachmentUploadDTO.filename = fileName;
     attachmentUploadDTO.attachmentGrp = settings.attachmentGrp;
-    attachmentUploadDTO.storeFile = "T";
-    attachmentUploadDTO.storeDoc = "F";
-    attachmentUploadDTO.dmsn = 0;
+    attachmentUploadDTO.storeFile = attachmentUploadDTO.storeFile || "T";
+    attachmentUploadDTO.storeDoc = attachmentUploadDTO.storeDoc || "F";
+    attachmentUploadDTO.dmsn = attachmentUploadDTO.dmsn || 0;
     attachmentUploadDTO.businessUnit = settings.businessUnit;
     attachmentUploadDTO.docViewed = "F";
     attachmentUploadDTO.reuseAttachGrp = settings.reuseAttachGrp ? settings.reuseAttachGrp : false;

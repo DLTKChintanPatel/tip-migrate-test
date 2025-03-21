@@ -194,7 +194,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             canShowProprietary:  true,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            useDmTemplate:       true,
+            excludeDocRev:       true
         };
         this.auditTextHistAttachSettings = {
             isViewOnly:          true,
