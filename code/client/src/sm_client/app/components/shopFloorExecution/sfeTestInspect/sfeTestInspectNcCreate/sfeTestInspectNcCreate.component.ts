@@ -49,6 +49,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 	warningYesNoMessage: any;
     stateParams: StateParams;
 	ncdefects: { ncsn: any; defectCode: any; modLinkFrom: string; modLinkSn: number; };
+    defects: any[];
     @ViewChild('ncTypeListGrid') ncTypeListDataGrid: GridComponent;
     @ViewChild('sourceNcListGrid') sourceNcListDataGrid: GridComponent;
 
@@ -65,8 +66,9 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 		this.siRecordData = this.uiRouter.globals.params.data?.nonconformanceListDto;
         this.userData = this.angularDataService.getUser().getUserData();
         this.serialNums = (this.uiRouter.globals.params.data?.nonconformanceListDto?.defects.length>0 && this.uiRouter.globals.params.data?.nonconformanceListDto?.defects[0].serials) ? this.uiRouter.globals.params.data?.nonconformanceListDto?.defects[0].serials : {};
+        this.defects = this.siRecordData?.defects;
         if(this.siRecordData){
-            this.createDefectList(this.siRecordData?.defects[0]);
+            this.createDefectList(this.defects);
         }
         this.sourceNcGridContainer = 'sourceNcGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
@@ -105,38 +107,40 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.serialMaster = [];
     }
 
-    createDefectList(defectData: any): void {
+    createDefectList(defectList: any): void {
         this.defectList = [];
-        let param = {
-            "critCode":        defectData.critCode,
-            "critSN":          defectData.critSN,
-            "critType":        defectData.critType,
-            "defectCode":      defectData.defectCode,
-            "defectQty":       defectData.failQty,
-            "instructions":    defectData.instructions,
-            "defectLocation":  defectData.defectLocation,
-            "remarks":         defectData.remarks,
-            "measurementText": defectData.measurementText,
-            "loginId":         defectData.loginId,
-            "modLinkFrom":     defectData.modLinkFrom,
-            "modLinkSn":       defectData.modLinkSn,
-            "serials":         defectData.serials,
-            "componentPart":   defectData.componentPart,
-            "componentSerial": defectData.componentSerial,
-            "refDesignator":   defectData.refDesignator,
-            "supplier":        defectData.supplier,
-            "siteCode":        defectData.siteCode,
-            "serial":          null,
-            "lineQty":         (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
-        };
-        if (this.serialNums && this.serialNums.length > 0) {
-            for (let i = 0; i < this.serialNums.length; i++) {
-                let tempParam = lodash.cloneDeep(param);
-                tempParam.serial = this.serialNums[i];
-                this.defectList.push(tempParam);
+        for (let defectData of defectList) {
+            let param = {
+                "critCode":        defectData.critCode,
+                "critSN":          defectData.critSN,
+                "critType":        defectData.critType,
+                "defectCode":      defectData.defectCode,
+                "defectQty":       defectData.failQty,
+                "instructions":    defectData.instructions,
+                "defectLocation":  defectData.defectLocation,
+                "remarks":         defectData.remarks,
+                "measurementText": defectData.measurementText,
+                "loginId":         defectData.loginId,
+                "modLinkFrom":     defectData.modLinkFrom,
+                "modLinkSn":       defectData.modLinkSn,
+                "serials":         defectData.serials,
+                "componentPart":   defectData.componentPart,
+                "componentSerial": defectData.componentSerial,
+                "refDesignator":   defectData.refDesignator,
+                "supplier":        defectData.supplier,
+                "siteCode":        defectData.siteCode,
+                "serial":          null,
+                "lineQty":         (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
+            };
+            if (this.serialNums && this.serialNums.length > 0) {
+                for (let i = 0; i < this.serialNums.length; i++) {
+                    let tempParam = lodash.cloneDeep(param);
+                    tempParam.serial = this.serialNums[i];
+                    this.defectList.push(tempParam);
+                }
+            } else {
+                this.defectList.push(param);
             }
-        } else {
-            this.defectList.push(param);
         }
     }
 
@@ -285,7 +289,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         }
         this.ncRecordParams.ncLineList = [];
         //this.ncLineCritQtyCalc();
-        for (let i = 0; i < this.defectList.length; i++) {
+        for (let i = 0; i < this.defects.length; i++) {
             this.createNcLine(i);
         }
         this.ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
@@ -295,9 +299,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.ncRecordParams.createFromSFE = true;
 
         this.ncRecordParams.serialMaster = [];
-        for (let i = 0; i < this.defectList.length; i++) {
-            this.serialMasterList(this.defectList[i]);
-        }
+        this.serialMasterList();
         if (this.isNcCreating) {
             if (this.isSerialized) {
                 this.ncRecordParams.isSerialized = this.isSerialized;
@@ -496,17 +498,17 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.ncLineItem = {
                 "ncsn":                       this.ncRecord.ncsn,
                 "ncLetter":                   this.getLetterFromNumber(currentNumber),
-                "lineQty":                    this.defectList[index].lineQty,
+                "lineQty":                    this.defects[index].lineQty,
                 "causeCode":                  '',
                 "disposition":                '',
-                "defectCode":                 this.defectList[index].defectCode,
-                "ncDesc":                     this.defectList[index].remarks,
+                "defectCode":                 this.defects[index].defectCode,
+                "ncDesc":                     this.defects[index].remarks,
                 "loginid":                    null,
                 "ndate":                      null,
                 "canumber":                   '',
                 "ncLetterOrd":                0,
                 "popupComplete":              'F',
-                "defectQty":                  this.defectList[index].defectQty,
+                "defectQty":                  this.defects[index].failQty,
                 "businessUnit":               this.userData.businessUnit,
                 "defectLocation":             '',
                 "revision":                   1,
@@ -519,7 +521,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 "isAttachmentRevised":        'F',
                 "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis : 'F',
                 "isLetterDeleted":            'F',
-                "referenceDesignator":        this.defectList[index].refDesignator,
+                "referenceDesignator":        this.defects[index].refDesignator,
                 "investigationMtsn":          0,
                 "attachmentGrpInvestigation": 0,
                 "isInvestTextRevised":        'F',
@@ -545,27 +547,32 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         return firstLetter + secondLetter;
     }
 
-    serialMasterList(e): void {
-        let param: TraceableElementDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "serialNumber": e.serial,
-            "quantity":     e.defectQty,
-            "modLinkFrom":  'SN',
-            "receiverNum":  '0'
-        };
-        this.ncRecordParams.serialMaster.push(param);
+    serialMasterList(): void {
+        for (let serial of this.serialNums) {
+            let param: TraceableElementDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "serialNumber": serial,
+                "quantity":     1,
+                "modLinkFrom":  'SN',
+                "receiverNum":  '0'
+            };
+            this.ncRecordParams.serialMaster.push(param);   
+        }
+        
     }
 
     serialCreateList(index: number): void {
-        let serial = this.defectList[index].serial;
-        let letter = this.ncRecordParams.ncLineList[index].ncLetter;
-        let param: NcCreateRequestDTO = {
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "serialNumber": serial,
-            "ncLetter":     letter,
-        };
-        this.ncRecordParams.serialCreate.push(param);
+        if (index < this.ncRecordParams.ncLineList.length) {
+            let serial = this.defectList[index].serial;
+            let letter = this.ncRecordParams.ncLineList[index].ncLetter;
+            let param: NcCreateRequestDTO = {
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "serialNumber": serial,
+                "ncLetter":     letter,
+            };
+            this.ncRecordParams.serialCreate.push(param);
+        }
     }
 
     createNcDefects(index: number): void {
