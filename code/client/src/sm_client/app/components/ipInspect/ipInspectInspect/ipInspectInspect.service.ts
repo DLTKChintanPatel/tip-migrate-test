@@ -59,14 +59,6 @@ export  class IpInspectInspectService {
 
 
 
-    ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
-        return this.angularDataService.ipInsertCommonCriteria(params).pipe(
-            map(response => response.body)
-        );
-    }
-
-
-
     ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
         return this.angularDataService.ipDeleteCriteria(params).pipe(
             map(response => response.body)
@@ -926,12 +918,6 @@ export  class IpInspectInspectService {
     getSingleCommonCriteriaLookup(params: SingleCommonCriteriaLookupRequestDTO) {
 
         return this.angularDataService.getSingleCommonCriteriaLookup(params).pipe(
-            map(response => response.body)
-        );
-    }
-
-    setInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
-        return this.angularDataService.setInsertCommonCriteria(params).pipe(
             map(response => response.body)
         );
     }
