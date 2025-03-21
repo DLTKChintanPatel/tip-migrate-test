@@ -201,6 +201,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
        this.subscribeToEventQueueService(this.domain,'IP_RECORD_CANCEL', () => {
             this.cancelIpIdent();
         });
+        this.getIpSetup();
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -702,7 +703,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             };
             this.ipMainIdentService.getOperation(oparm).subscribe( data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    const isInvalidOpCode = data.message === "INVALID_OPERATION_CODE";
+                    const isOperationCodeMismatch = this.domain.ipSetup.dfltKeyValue !== this.domain.inspectDetails.ipRec.operationCode;
+                    if (isInvalidOpCode && isOperationCodeMismatch) {
+                        this.domain.inspectDetails.ipRec.operationCode = "";
+                    }
+                    if (!isInvalidOpCode || isOperationCodeMismatch) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     this.operationCodeModified = false;
                     this.domain.operation = data;
@@ -2140,6 +2148,17 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 break;
         }
         return true;
+    }
+
+    getIpSetup () : void {
+        this.ipMainIdentService.getIpSetup().subscribe( data => {
+            if ( data.message ) {
+                let warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
+            } else {
+                this.domain.ipSetup = data.ipSetup;
+            }
+        } );
     }
 
 }
