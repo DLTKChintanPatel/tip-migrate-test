@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.util.GetSessionFactoryForConfiguration;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,6 +20,8 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+
+import static java.util.Objects.isNull;
 
 
 public class NcTypeUtil {
@@ -34,6 +37,10 @@ public class NcTypeUtil {
 
         for (NcType ncType: ncTypesInMbuBu) {
             List<NcTypeHist> ncTypeHistMbu = getNcTypeHistData(ncType.getTypeCode(), ncType.getBusinessUnit());
+            if (ListUtils.isListNullOrEmpty(ncTypeHistMbu) || isNull(ncType.getNcTypeExt())) {
+                // bad data. No need to migrate
+                continue;
+            }
             NcTypeExtDTO ncTypeExtDTO = new NcTypeExtDTO();
             String[] propertiesToIgnore = new String[]{"ncTypePk"};
             BeanUtils.copyProperties(ncType, ncTypeExtDTO, propertiesToIgnore);
@@ -150,6 +157,9 @@ public class NcTypeUtil {
     }
 
     public Boolean saveObjects(List<? extends Object> objects){
+        if (ListUtils.isListNullOrEmpty(objects)) {
+            return true;
+        }
         Transaction tx = null;
         Boolean isSuccess = false;
         try {
@@ -176,6 +186,9 @@ public class NcTypeUtil {
     }
 
     public Boolean deleteMbuNcTypes(List<NcType> ncTypesToDelete){
+        if (ListUtils.isListNullOrEmpty(ncTypesToDelete)) {
+            return true;
+        }
         Transaction tx = null;
         Boolean isSuccess = false;
         try {
@@ -202,6 +215,9 @@ public class NcTypeUtil {
     }
 
     public void deleteNcTypeRelationsWithSecGrp(List<NcType> deletedNcTypes) {
+        if (ListUtils.isListNullOrEmpty(deletedNcTypes)) {
+            return;
+        }
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
