@@ -35,7 +35,6 @@ import { ShopFloorExecutionModuleComponent } from '../../../common/moduleSetupAn
 import { RiskManagementModuleComponent } from '../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
 import { GageAndToolModuleComponent } from '../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.component';
 import { InProcessInspectionModuleComponent } from '../../../common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.component';
-import { MasterDataModuleComponent } from '../../../common/moduleSetupAngular/masterDataModule/masterDataModule.component';
 import { NonConformanceModuleComponent } from '../../../common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.component';
 import { SerialNumberModuleComponent } from '../../../common/moduleSetupAngular/serialNumberModule/serialNumberModule.component';
 import { ReceivingInspectionModuleComponent } from '../../../common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.component';
@@ -147,11 +146,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     inProcessInspectionModule = new LazyLoadedChildHelper<InProcessInspectionModuleComponent>();
     @ViewChild(InProcessInspectionModuleComponent) set inProcessInspectionModuleInit(element: InProcessInspectionModuleComponent) {
         this.inProcessInspectionModule.componentSetter(element);
-    }
-
-    masterDataModule = new LazyLoadedChildHelper<MasterDataModuleComponent>();
-    @ViewChild(MasterDataModuleComponent) set masterDataModuleInit(element: MasterDataModuleComponent) {
-        this.masterDataModule.componentSetter(element);
     }
 
     nonConformanceModule = new LazyLoadedChildHelper<NonConformanceModuleComponent>();
@@ -760,12 +754,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
-    loadMasterDataModule(){
-        this.masterDataModule.loadComponent().then(element => {
-            element.openMasterDataModule(this);
-        });
-    }
-
     loadNonConformanceModule(){
         this.nonConformanceModule.loadComponent().then(element => {
             element.openNonConformanceModule(this);
@@ -824,9 +812,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 break;
             case "SFE":
                 this.loadShopFloorExecutionModul();
-                break;
-            case "MD":
-                this.loadMasterDataModule();
                 break;
             case "APQ":
                 this.loadAdvProductQualityModule();
