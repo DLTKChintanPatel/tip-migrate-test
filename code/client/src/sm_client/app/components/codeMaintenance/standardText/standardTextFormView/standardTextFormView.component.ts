@@ -33,13 +33,13 @@ export class StandardTextFormView extends StandardTextCommonController implement
     vari: any[];
     readOnly: boolean;
     memoLoading: boolean = false;
-
+    dmTemplateToolbarSettings: TipAttachmentSettings
     attachmentBarSettings: TipAttachmentSettings; 
-
     standardTextComments: string;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("attachmentBar") attachmentBar: TipAttachmentBarComponent;
+    @ViewChild("dmTemplateToolbar") dmTemplateToolbar: TipAttachmentBarComponent;
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
 
     constructor(standardTextFormViewService: StandardTextFormViewService, angularDataService: AngularDataService,
@@ -58,20 +58,6 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentBar])
-            .then(() => {
-                this.setMemoAndAttachment();
-            })
-        });
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
-            TipAttachmentBarComponent.saveAttachmentBars([this.attachmentBar])
-            .then(() => {
-                
-            })
-        })
     }
 
     ngOnDestroy(): void {
@@ -111,6 +97,19 @@ export class StandardTextFormView extends StandardTextCommonController implement
     }
 
     getAttachmentSettings() {
+        this.dmTemplateToolbarSettings = {
+            isViewOnly:          this.readOnly,
+            moduleType:          "G",
+            canInsertAttachment: true,
+            maxAttachmentSize:   0,
+            allowProprietary:    false,
+            canShowProprietary:  false,
+            businessUnit:        this.record.businessUnit,
+            attachmentGrp:       this.record.attachmentGrpTemplate,
+            viewingDoc:          false,
+            useDmTemplate:       true,
+            excludeDocRev:       true
+        };
         this.attachmentBarSettings = {
             isViewOnly:          this.readOnly,
             moduleType:          "G",
@@ -118,10 +117,11 @@ export class StandardTextFormView extends StandardTextCommonController implement
             maxAttachmentSize:   0,
             allowProprietary:    false,
             canShowProprietary:  false,
-            businessUnit:        "",
+            businessUnit:        this.record.businessUnit,
             attachmentGrp:       this.record.attachmentGrp,
             viewingDoc:          false
         };
+        this.setupAttachBars(this.dmTemplateToolbarSettings);
         this.setupAttachBars(this.attachmentBarSettings);
     }
 
@@ -162,6 +162,11 @@ export class StandardTextFormView extends StandardTextCommonController implement
         setTimeout(() => {
             this.memoLoading = false;
         }, 300);
+    }
+
+    dmTemplateToolbarSaveEvent(attachmentGrpTemplate: number): void {
+        this.record.attachmentGrpTemplate = attachmentGrpTemplate;
+        this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
     saveAttachmentBar(attachmentGrp) {
@@ -240,8 +245,10 @@ export class StandardTextFormView extends StandardTextCommonController implement
     }
 
     updateDmWhereUsedList(): void {
+        this.dmTemplateToolbar.settings.prevAttachGrp = this.dmTemplateToolbar.settings.attachmentGrp;
+        this.dmTemplateToolbar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
         this.attachmentBar.settings.prevAttachGrp = this.attachmentBar.settings.attachmentGrp;
         this.attachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBar]);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.dmTemplateToolbar, this.attachmentBar]);
     }
 }
