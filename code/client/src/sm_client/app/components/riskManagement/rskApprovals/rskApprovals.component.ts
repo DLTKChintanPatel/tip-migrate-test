@@ -31,6 +31,7 @@ import { RiskManagementService } from '../riskManagement.svc';
 import { RiskManagementCommonController } from '../riskManagementCommon.controller';
 import { RskApprovalsService } from './rskApprovals.svc';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TimeoutManagerService } from "src/sm_client/app/common/TimeoutManagerService/timeout-manager.service";
 
 interface RskApprovalsData extends RskData {
     descriptionText?: string;
@@ -75,8 +76,8 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     @ViewChild('updateCommentsAttachment') updateCommentsAttachment: TipAttachmentBarComponent;
 
     constructor(public rskApprovalsService: RskApprovalsService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super('rskApprovals', domain, tipSharedService, notificationService, riskManagementService);
+        tipSharedService: TipSharedService, notificationService: NotificationService, timeoutManagerService: TimeoutManagerService) {
+        super('rskApprovals', domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
     }
 
     ngOnInit(): void {

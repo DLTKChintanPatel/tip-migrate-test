@@ -32,6 +32,7 @@ import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskR
 import { RskSubscriptionComponent } from "./rskSubscription/rsk-subscription.component";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { getCustomerName, populateCustomerName } from "../../utils/customerUtils";
+import { TimeoutManagerService } from "../../common/TimeoutManagerService/timeout-manager.service";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -91,8 +92,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         this.rskSubscriptionComponent.componentSetter(element);
     }
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-            super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService);
+        public notificationService: NotificationService, public riskManagementService: RiskManagementService, timeoutManagerService:TimeoutManagerService) {
+            super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
         }
@@ -120,9 +121,9 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         });
     }
 
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
+    // ngOnDestroy(): void {
+    //     super.onDestroy();
+    // }
 
     ngAfterViewInit(): void {
         this.rskTypeListGridHelper = new GridHelper(this.angularDataService, this.rskTypeListGridContainer, this.rskTypeListConfigGenericName, this.rskTypeGrid.getGridInstance());
@@ -193,13 +194,14 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     createRskRecord(): void {
-        this.riskManagementService.getRskTypesToCreate().subscribe( data => {
+        let subscription = this.riskManagementService.getRskTypesToCreate().subscribe( data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
                 this.rskTypeListGridData = data.rskTypeList;
             }
         });
+        this.trackHttpSubscription(subscription);
         this.showRskTypeModal();
     }
 
@@ -323,7 +325,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             "rsksn":        this.domain.selectedRskListRow.rsksn,
             "businessUnit": this.domain.selectedRskListRow.businessUnit ? this.domain.selectedRskListRow.businessUnit : this.userData.businessUnit,
         };
-        this.riskManagementService.deleteRsk(params).subscribe(data => {
+        let subscription = this.riskManagementService.deleteRsk(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -344,6 +346,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 }
             }
         });
+        this.trackHttpSubscription(subscription);
     }
 
     saveChanges(): void {
@@ -403,7 +406,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 let params: BaseRequestDTO = {
                     "businessUnit": this.userData.businessUnit
                 };
-                this.riskManagementService.getRskTypeToRptTypeRelList(params).subscribe(data => {
+                let subscription = this.riskManagementService.getRskTypeToRptTypeRelList(params).subscribe(data => {
                     console.log(data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -413,6 +416,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                         this.filterReportSetup();
                     }
                 });
+                this.trackHttpSubscription(subscription);
             } else {
                 this.filterReportSetup();
             }
@@ -585,7 +589,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         if (this.domain.getRskType()?.rvrsCmntPrmpt === 'T'
                 && this.domain.getRskType()?.forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
             this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(() => {
+                this.setTimeout(() => {
                     this.documentReversalCommentsContainer.instance.focus();
                 }, 0);
             });
@@ -629,7 +633,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             "comments":        this.documentReversalComment,
             "conditions":      this.getListQueryConditions()
         };
-        this.riskManagementService.reverseRskRecord(params).subscribe( data => {
+        let subscription = this.riskManagementService.reverseRskRecord(params).subscribe( data => {
             if ( data.message ) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -637,6 +641,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.domain.dispatchEvent( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
             }
         } );
+        this.trackHttpSubscription(subscription);
     }
 
     canReassign(): boolean {
@@ -681,7 +686,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
                 "ccLoginId":                  ccLoginId
             };
-            this.riskManagementService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+            let subscription = this.riskManagementService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
                 if ( data?.message ) {
                     this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -699,7 +704,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                         "reassignCommentText": reassignComntText ? reassignComntText : null,
                         "conditions":          this.getListQueryConditions()
                     };
-                    this.riskManagementService.reassignRskRecord(params).subscribe(data => {
+                    let subscription1 = this.riskManagementService.reassignRskRecord(params).subscribe(data => {
                         if (data.message) {
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                         } else if (data.rskData) {
@@ -713,8 +718,10 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                         }
                         this.cancelReassignModal();
                     });
+                    this.trackHttpSubscription(subscription1);
                 }
             });
+            this.trackHttpSubscription(subscription);
         } else {
             this.cancelReassignModal();
         }
@@ -732,7 +739,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.riskManagementService.getRskProcessReportTypeList(params).subscribe(data => {
+            let subscription = this.riskManagementService.getRskProcessReportTypeList(params).subscribe(data => {
                 console.log(data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -745,6 +752,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.rskProcessReportTypeList = tempRskProcessTypeList;
                 }
             });
+            this.trackHttpSubscription(subscription);
         }
     }
 
@@ -759,7 +767,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 "conditions":        this.getListQueryConditions(),
                 "approvalOrLoginId": approvalOrLoginId
             };
-            this.riskManagementService.processToNextStatus(params).subscribe(data => {
+            let subscription = this.riskManagementService.processToNextStatus(params).subscribe(data => {
                 if (data.validationFailed) {
                     this.handleProcessValidationErrors(data.message);
                 } else if (data.approvalOrLoginIdRequired) {
@@ -780,6 +788,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 }
                 this.unlockRsk(rsksn);
             });
+            this.trackHttpSubscription(subscription);
         });
     }
 

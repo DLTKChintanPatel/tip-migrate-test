@@ -37,8 +37,10 @@ import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLock
 import { RskCustomDataGetResponseDTO } from "../../common/dataservice/dto/rskCustomDataGetResponseDTO.model";
 import { RskCustomData } from "../../common/dataservice/domain/rskCustomData.model";
 import { prepareSingularMessage } from "../../utils/tipUtils";
+import { AbstractComponent } from "../abstract-component";
+import { TimeoutManagerService } from "../../common/TimeoutManagerService/timeout-manager.service";
 
-export class RiskManagementCommonController extends BaseComponentController {
+export class RiskManagementCommonController extends AbstractComponent {
     rsksn: number;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
@@ -65,8 +67,9 @@ export class RiskManagementCommonController extends BaseComponentController {
     isRecordLockProcessing: boolean = false;
     
     constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        public notificationService: NotificationService, public riskManagementService: RiskManagementService, 
+        public timeoutManagerService:TimeoutManagerService) {
+        super(name, tipSharedService, domain, timeoutManagerService);
         this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -95,7 +98,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     doFocus(): void {
         if (this.focusId) {
-            setTimeout(() => {
+            this.setTimeout(() => {
                 $('#' + this.focusId).trigger('focus');
                 this.focusId = "";
             }, 0);

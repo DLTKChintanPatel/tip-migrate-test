@@ -36,6 +36,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { TimeoutManagerService } from 'src/sm_client/app/common/TimeoutManagerService/timeout-manager.service';
 
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
@@ -96,8 +97,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     @ViewChild('taskDescHtmlEditor') taskDescHtmlEditor: DxHtmlEditorComponent;
 
     constructor(public rskTaskPlanService: RskTaskPlanService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("rskTaskPlan", domain, tipSharedService, notificationService, riskManagementService);
+        tipSharedService: TipSharedService, notificationService: NotificationService, timeoutManagerService:TimeoutManagerService) {
+        super("rskTaskPlan", domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
     }
 
     ngOnInit(): void {
@@ -581,7 +582,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 params.defaultLine = lines[0];
             }
             this.lockRskRecord(this.rskRecord.rsksn).then(data => {
-                setTimeout(() => {
+                this.setTimeout(() => {
                     if (this.domain.lockedSnInCurrentSession == this.rskRecord.rsksn && !this.domain.currentRecordLockedByOther) {
                         this.linkedCaCreationPrompt.loadComponent().then(element => {
                             element.openLinkedCaCreationPrompt(params)
@@ -897,9 +898,9 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 if (dateExtended < dateActionDue) {
                     this.warningMessage = this.getVariMessage("DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE_FOR_LINE") + " " + this.rskTaskPlanGridData[i].taskSequence;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    setTimeout(() => {
+                    this.setTimeout(() => {
                         this.focusCellByTaskPlan("dateExtended", this.rskTaskPlanGridData[i]);
-                    })
+                    }, 0)
                     return Promise.resolve(false);
                 }
             }
@@ -989,7 +990,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     closeAndNavBack() {
-		setTimeout( () => {
+		this.setTimeout( () => {
             if (this.isModified) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

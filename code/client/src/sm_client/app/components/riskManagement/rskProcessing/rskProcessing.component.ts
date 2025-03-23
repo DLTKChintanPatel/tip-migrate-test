@@ -30,6 +30,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskType.domain';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TimeoutManagerService } from 'src/sm_client/app/common/TimeoutManagerService/timeout-manager.service';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -70,8 +71,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
     constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
-        riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService);
+        riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, timeoutManagerService: TimeoutManagerService) {
+        super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
     }
 
     ngOnInit(): void {
@@ -654,7 +655,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                 if (data.message) {
                     if (data.message.includes("INVALID")) {
                         this.showMessageBox(this.getVariMessage('THE_LOGIN_ID_OR_APPROVAL_GROUP_ENTERED_IS_NOT_VALID'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                            setTimeout(() => {
+                            this.setTimeout(() => {
                                 $("#owner").trigger('focus');
                             }, 100);
                         });

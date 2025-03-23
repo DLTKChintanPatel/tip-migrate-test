@@ -19,6 +19,7 @@ import $log from 'hlog';
 import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
+import { TimeoutManagerService } from "src/sm_client/app/common/TimeoutManagerService/timeout-manager.service";
 
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
@@ -53,8 +54,8 @@ export class RskListComponent extends RiskManagementCommonController implements 
     rskListGridData: any;
     passedQuery: any;
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskListService: RskListService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-        super('rskList', domain, tipSharedService, notificationService, riskManagementService);
+        public notificationService: NotificationService, public riskManagementService: RiskManagementService, timeoutManagerService: TimeoutManagerService) {
+        super('rskList', domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {
             "showDetail": {
@@ -101,7 +102,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
     }
 
     ngOnDestroy(): void {
-
+        super.ngOnDestroy();
     }
     
     ngAfterViewInit(): void {
@@ -120,7 +121,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
             this.passedQuery = null;
         } else if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
             this.createMapSource();
-            setTimeout(() => {
+            this.setTimeout(() => {
                 this.buildAdditionalGridColumns();
             }, 0);
         } else {
@@ -236,7 +237,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
                     $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
-                    this.clickTimer = setTimeout( () => {
+                    this.clickTimer = this.setTimeout( () => {
                         //single click
                         $log.info("single");
                         if (e.data) {
