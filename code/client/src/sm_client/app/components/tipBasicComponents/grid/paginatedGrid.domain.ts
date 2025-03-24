@@ -1,10 +1,12 @@
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { TipPaginatedGridStateInfo } from "./grid.types";
+import { TipPaginatedGridRowMetaData, TipPaginatedGridStateInfo } from "./grid.types";
 import lodash from 'lodash';
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<EventType, any> {
 	isPivotGridUpdated?: boolean;
 	gridStateInfo?: TipPaginatedGridStateInfo = {};
+	isGridUninitializedAfterRecordCreation?: boolean;
 
 	
 	resetGridStateInfo(): void {
@@ -14,7 +16,9 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 		this.gridStateInfo.loadOptions = {};
 		this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
 		this.gridStateInfo.pageData = new Map<number, any[]>();
-		this.gridStateInfo.allSelectedRows = [];
+		this.gridStateInfo.allSelectedRows = [];		
+		this.isGridUninitializedAfterRecordCreation = false;
+
 		this.gridStateInfo.listQueryInitiated = listQueryInitiated;
 	}
 
