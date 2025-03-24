@@ -156,7 +156,6 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.domain = riSpecificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.setAttachmentBarsInCommon(this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar);
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
@@ -204,7 +203,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.domain.instructionAttachmentBarCommon, this.domain.dmTemplateAttachmentBarCommon])
                 .then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
@@ -230,6 +229,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
         this.setAuditEditorConfig();
         this.setEditorConfig();
+        this.domain.setAttachmentBarsInCommon(this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar);
         this.refreshDataOnFormView();
         if (this.onContentReady) {
             this.onContentReady.emit({ "childScope": this });
