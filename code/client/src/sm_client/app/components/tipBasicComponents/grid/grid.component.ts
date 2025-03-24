@@ -637,19 +637,25 @@ export class GridComponent implements OnInit, OnChanges {
 		const customStore = new CustomStore({
 			"key": key,
 			"load": (loadOptions) => {
-				const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
-				if (plainObject) {
-					params.loadOptions = plainObject;
-				}                  
-				params.exportingData = this.isExporting ? true : false;
-				params.requireTotalCount = true;
-				
-				return queryFunc(params);
+				if(this.isValidLoadOptions(loadOptions)) {
+					const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+					if (plainObject) {
+						params.loadOptions = plainObject;
+					}                  
+					params.exportingData = this.isExporting ? true : false;
+					params.requireTotalCount = true;
+					
+					return queryFunc(params);
+				}
 			}
 		});
 
 		return customStore;
 	}	
+
+	isValidLoadOptions(loadOptions: LoadOptions<any>): boolean {
+		return loadOptions.userData !== undefined;
+	}
 
 	extractValidLoadOptionsAsPlainObject(loadOptions: LoadOptions): { [key: string]: string } {			
 		let map = new Map<string, string>();
