@@ -195,24 +195,20 @@ export type TipGridConfigPreparationParams = {
 }
 
 export type TipPaginatedGridStateInfo = {
+	"loadOptions"?:  { [key: string]: string };
 	"currentPageIndex"?: number,
     "pageSize"?: number,
     "pageCount"?: number,
     "totalCount"?: number,
-	"pageData"?: Map<number, any[]>, // do we need a map or just tracking the current page is enough?
+	"pageData"?: Map<number, any[]>,
 	"shouldUpdateSelectionOnNextLoad"?: boolean,	
 	"allSelectedRows"?: TipPaginatedGridRowMetaData[],
 	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
 	"listQueryInitiated"?: boolean,
-    "rowKey"?: string,
-
-	// below properties are to be removed along with the usages
-    "selectedRowDataAcrossPages"?: Map<number, TipPaginatedGridRowMetaData>,
-    "selectedRowDataAcrossPagesList"?: TipPaginatedGridRowMetaData[],
+    "rowKey"?: string,	
 	"selectedRowIndexesInPage"?: Map<number, number[]>,
 	"selectedHeaderRowIndex"?: number,
-	"selectedHeaderRowPageIndex"?: number,
-   
+	"selectedHeaderRowPageIndex"?: number,   
 }
 
 export type TipPaginatedGridRowMetaData = {
