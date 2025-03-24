@@ -1755,7 +1755,10 @@ public class AuditDAO extends BaseDAO{
                 }else{
                     value = filterOptions.get(2).asText();
                 }
-            } else {
+            } else if (dateUtils.isValidDate(filterOptions.get(2).asText()) && !isMSSQLDatabase()) {
+                // Handle date values
+                value = "TO_DATE('" +  paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText()) + "', 'YYYY-MM-DD HH24:MI:SS')";
+            }  else {
                     if("contains".equals(operator)){
                         value = "'%" + filterOptions.get(2).asText() + "%'";
                     }else{

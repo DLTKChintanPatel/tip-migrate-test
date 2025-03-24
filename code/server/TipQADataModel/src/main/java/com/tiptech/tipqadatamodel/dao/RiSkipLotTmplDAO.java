@@ -18,6 +18,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -92,11 +93,21 @@ public class RiSkipLotTmplDAO {
         return session.createQuery(criteria).getResultList();
     }
     
-    public void updateSaveRiSkipLotTmpl(Session session, RiSkipLotTmpl template, boolean isNew) {
-        if(isNew) {
-            session.save(template);
-        } else {
-            session.update(template);
+    public void updateSaveRiSkipLotTmpl(RiSkipLotTmpl template) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.merge(template);
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }finally{
+            session.close();
         }
     }
 }

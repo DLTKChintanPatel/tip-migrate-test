@@ -736,15 +736,18 @@ public class InspectionService {
 
         for(Map.Entry<String, List<InspectionCriteriaDTO>> entry : criteriaRecordMap.entrySet()){
             List<InspectionCriteriaDTO> separateList = entry.getValue();
-            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
-            if(countValidRecords == (long)separateList.size()){
-                List<BigDecimal> measureValues  = new ArrayList<>();
-                for(InspectionCriteriaDTO record: separateList){
+            List<BigDecimal> measureValues  = new ArrayList<>();
+            for(InspectionCriteriaDTO record: separateList){
+                if(!isNull(record.getMeasure())){
                     measureValues.add(new BigDecimal(record.getMeasure().toString()));
                 }
+            }
+            if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
                 for(InspectionCriteriaDTO record: separateList){
-                    record.setStddev(standardDeviation);
+                    if(!isNull(record.getMeasure())) {
+                        record.setStddev(standardDeviation);
+                    }
                 }
             }
         }

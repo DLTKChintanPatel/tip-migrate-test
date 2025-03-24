@@ -463,7 +463,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;
                 this.operation = this.domain.operation;
-                // this.isMultiple = this.domain.isMultiple;
+                this.isMultiple = this.domain.isMultiple;
                 this.workOrder = this.domain.workOrder;
                 
                 if (!isNullOrUndefined(this.stateParams.ncsn)

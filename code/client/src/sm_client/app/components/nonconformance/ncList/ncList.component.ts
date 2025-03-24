@@ -93,8 +93,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	ncListGridCustomStore: CustomStore;
 	isExporting: boolean = false;
     lastSelectedRow: any;	
-	isPivotGridUpdated: boolean = false;
 	selectionUpdated: boolean = false;
+    isGridContentReady: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
@@ -176,7 +176,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		this.domain.gridStateInfo.listQueryInitiated  = false;
 		this.selectionUpdated = false;
-		this.isPivotGridUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
@@ -212,6 +211,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.refreshData();
         }
 
+        this.isGridContentReady = false;
     }
 
     ngOnDestroy(): void {
@@ -400,6 +400,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {            
+            this.isGridContentReady = true;           
             e.component.beginUpdate();
 
             superOnContentReady(e);
@@ -410,8 +411,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		const superOnSelectionChanged = gridConfig.onSelectionChanged;
 		gridConfig.onSelectionChanged = (e) => {
-			superOnSelectionChanged(e);
-			this.onSelectionChangedProcess(e);
+            if(this.isGridContentReady) {
+                superOnSelectionChanged(e);
+			    this.onSelectionChangedProcess(e);
+            }
 		}
 
         gridConfig.onRowPrepared = (e) => this.ncListGridRowPreparedHandler(e);
@@ -468,11 +471,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
-	performNcListQuery(params: QueryBuilderQueryType, isPrivotGridQuery: boolean = false) {
+	performNcListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
 		return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO)).then(data => {
 			if (data.message && data.messageType != "INFO") {
 				this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-			} else if (!isPrivotGridQuery) {
+			} else if (!isPivotGridQuery) {
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				}
@@ -492,8 +495,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			} 			
 
 			return Promise.resolve( {
-				"data":       data.ncList,
-				"totalCount": data.totalCount
+				"data":       data.ncList ?? [],
+				"totalCount": data.totalCount ?? 0
 			});
 		}).catch(err => {
 			this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -961,7 +964,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		this.performNcListQuery(params, true).then((data) => {
 			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
-		})
+		});
     }
 
     isDisabledFromSFE() {

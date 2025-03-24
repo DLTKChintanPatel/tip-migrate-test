@@ -12292,3 +12292,6 @@ WARNING_ENTER_CUSTOMER_COUNTRY=Please enter a Customer Country before continuing
 CM_ESCALATION=Escalation
 PLEASE_ENTER_DATE_CREATED=Please enter a Date Created
 TASKS_REQ_DATE_ACTION_DUE=The following Tasks require a Date Action Due
+TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
+RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.
+TOTAL_DEFECT_QUANTITY=Total Defect Quantity
