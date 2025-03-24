@@ -394,7 +394,7 @@ export class GridComponent implements OnInit, OnChanges {
 		} else if (!this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 1) {
 			const selectedRowKeys = this.currentGridState.allSelectedRows.map(row => row.rowKey);
 			const currentPageSelectedKeys = selectedRowKeys.filter(rowKey => 
-				this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).some(pageRow => 
+				this.currentGridState.pageData.get(this.currentGridState.currentPageIndex)?.some(pageRow => 
 					pageRow[this.currentGridState.rowKey ?? 'defaultKey'] === rowKey
 				)
 			);
