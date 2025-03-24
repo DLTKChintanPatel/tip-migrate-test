@@ -9,6 +9,7 @@ public class StandardRemarkDTO {
     private String businessUnit;
     private Long standardTextMtsn;
     private Long attachmentGrp;
+    private long attachmentGrpTemplate;
 
     public StandardRemarkDTO () {
     }
@@ -21,6 +22,9 @@ public class StandardRemarkDTO {
         }
         if ( queryResult[3] != null ) {
             this.attachmentGrp = ( (BigDecimal) queryResult[3] ).longValueExact();
+        }
+        if (queryResult[4] != null) {
+            this.attachmentGrpTemplate = ((Number) queryResult[4]).longValue();
         }
     }
 
@@ -54,5 +58,13 @@ public class StandardRemarkDTO {
 
     public void setAttachmentGrp ( Long attachmentGrp ) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
 }

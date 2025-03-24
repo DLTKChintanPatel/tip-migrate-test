@@ -329,6 +329,11 @@ public class AttachmentsService {
             attachmentsDAO.updateAttachment(updateRequest, attachGrp, session);
         }
 
+        if (fromCopy.getAttachmentGrpTemplate() > 0) {
+            fromCopy.setAttachmentGrp(fromCopy.getAttachmentGrpTemplate());
+            copyDmTemplates(request, attachGrp);
+        }
+
         return attachGrp;
     }
 
@@ -418,31 +423,30 @@ public class AttachmentsService {
     }
 
     public long copyDmTemplates(long attachmentGroup, String srcModule, String destModule,
-                                String srcBusinessUnit, String destBusinessUnit) throws Exception {
+                                String srcBusinessUnit, String destBusinessUnit) throws SQLException {
         if (attachmentGroup <= 0) {
             return 0;
         }
         AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO(srcModule, "A", attachmentGroup, srcBusinessUnit);
         AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO(destModule, "A", 0, destBusinessUnit);
         AttachmentCopyRequestDTO copyAttachmentsDTO = new AttachmentCopyRequestDTO(copyFromAttachmentDTO, copyToAttachmentDTO);
-        return copyDmTemplates(copyAttachmentsDTO);
+        return copyDmTemplates(copyAttachmentsDTO, 0);
     }
 
-    public long copyDmTemplates(AttachmentCopyRequestDTO request) throws Exception {
+    public long copyDmTemplates(AttachmentCopyRequestDTO request, long attachGrp) throws SQLException {
         if ( isNull( request ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( request, AttachmentCopyRequestDTO.class ) );
         }
-        long attachGrp = 0L;
         try {
             AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
             AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
             List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList( fromCopy );
             for ( AttachmentResponseDTO attachmentFrom : attachmentsFrom ) {
                 AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(),
-                        null,  attachmentFrom.getDmsnBusinessUnit(), false, ""); //Need to get the latest rev of DM template
+                        null,  attachmentFrom.getDmsnBusinessUnit(), false, "");
                 AttachmentUpdateRequestDTO updateRequest = getAttachmentUpdateRequestDTO(attachmentTo, attachmentFrom, attachment);
                 AttachmentResponseDTO newInserted = attachmentsDAO.updateAttachment( updateRequest, attachGrp );
-                attachGrp = newInserted.getAttachmentGrp();  //First call to updateAttachment will get the new group and we will reuse that group for the next dm template.
+                attachGrp = newInserted.getAttachmentGrp();  //  if attachGrp = 0, then first call to updateAttachment will get the new group, and we will reuse that group for the next dm template.
             }
         } catch ( Exception ex ) {
             logger.error( "Error occured while copying DM Templates into criteria", ex );
