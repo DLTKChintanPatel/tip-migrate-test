@@ -4795,7 +4795,7 @@ export class AngularDataService {
         );
     }
 
-    copyAttachments(params: AttachmentCopyRequestDTO) {
+    copyAttachments(params: AttachmentCopyRequestDTO): Observable<number> {
         return this.doPut<number>('copyAttachments', params).pipe(
             map(response => response.body),
         );
