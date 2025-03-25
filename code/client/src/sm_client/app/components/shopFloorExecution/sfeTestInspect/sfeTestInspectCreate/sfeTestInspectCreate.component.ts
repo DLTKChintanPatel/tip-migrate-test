@@ -577,10 +577,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 let key = e.row.data;
                 for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
                     if (this.dataObject.defectCodeList[i].defectCode == evt.value) {
-                        key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
-                        key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
-                        key.isNcRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
-                        key.defectCode = evt.value;
+                        e.component.cellValue(e.row.rowIndex, "failChainRequired", this.dataObject.defectCodeList[i].forceFailChain === "T");
+                        e.component.cellValue(e.row.rowIndex, "ncRequired", this.dataObject.defectCodeList[i].forceNcCreation === "T");
+                        e.component.cellValue(e.row.rowIndex, "defectCode", evt.value);
+                        e.component.cellValue(e.row.rowIndex, "isNcRequired", this.dataObject.defectCodeList[i].forceNcCreation === "T");
                     }
                 }
                 if (e.row) {
@@ -824,9 +824,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     "siteCode":                 null,
                     "isNcRequired":             row.isNcRequired
                 };
-                if (param.isNcRequired == true) {
-                    defects.push(this.createNCDefectRecord(param));
-                }
+                defects.push(this.createNCDefectRecord(param));
             });
         } else {
             let param = {
@@ -1384,7 +1382,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber ? 
                                                                 this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase() : "";
                             this.dataObject.selectedSerials.length = 0;
-                            let serial = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase();
+                            let serial = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber?.toUpperCase();
                             this.dataObject.selectedSerials.push(serial ?? "");
                             this.dataObject.defectFCChildNum++;
                         } else { //TI record is a single defect, thus only one FC child per parent.
