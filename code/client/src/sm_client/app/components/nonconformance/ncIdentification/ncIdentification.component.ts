@@ -8091,18 +8091,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     preventStopCallback(e: TipUiSortableEvent) {
-        return this.isGtToolFieldsActivated(e);
+        return this.isGtToolFieldsNotActivated(e);
     }
 
     preventUpdateCallback(e: TipUiSortableEvent) {
-        if (this.isGtToolFieldsActivated(e)) {
+        if (this.isGtToolFieldsNotActivated(e)) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("ASSET_NUMBER_AND_DESCRIPTION_ARE_NOT_APPLICABLE_TO_NC_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
     }
 
-    isGtToolFieldsActivated(e: TipUiSortableEvent) {
+    isGtToolFieldsNotActivated(e: TipUiSortableEvent) {
         return (['ncToolNum', 'ncToolDesc', 'gtCommRefNum'].includes(e.model?.id) && this.ncType.activateGtFieldSection == 'F');
     }
 
