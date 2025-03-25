@@ -89,6 +89,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	caLineItemOrig: CaLineItem;
 	lookUpFieldsForWarning: string[] = [];
 	standardTextModalValue: string;
+	standardTextAttachTemplate: number;
 	warningYesNoMessage: string;
 	descValidFailedLetter: string;
 	loginIdContainer: string;
@@ -2403,6 +2404,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		}
 		this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
 		this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
 		return memoTextPromise;
 	}
 
@@ -2487,6 +2489,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardTextAttachTemplate;
 
 			copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";

@@ -41,6 +41,7 @@ import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dat
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 
 @Component({
 	selector: 'ca-cause-corrective-action',
@@ -95,6 +96,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	savedDataWarningMsgs: any[];
 	continueWithoutSaving: boolean;
 	standardTextModalValue: string;
+    standardTextAttachTemplate: number;
     thisContext: any;
 
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -2436,6 +2438,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         }
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
     }
 
 	appendStandardText() {
@@ -2452,7 +2455,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
     actuallyAppendStandardText (appendOrReplace) {
         if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
-            var copyAttachmentsDTO:any = {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
             };
@@ -2461,6 +2464,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardTextAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.causeAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
