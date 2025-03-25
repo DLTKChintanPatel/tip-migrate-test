@@ -33,6 +33,7 @@ export class StandardTextFindFormComponent implements OnInit {
     attachmentSettings: TipAttachmentSettings;
     memoText: string;
     copyToAttachmentDTO: AttachmentRequestDTO;
+    attachmentGrpTemplate: number;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -68,13 +69,14 @@ export class StandardTextFindFormComponent implements OnInit {
         this.editorConfig = FindFormTextAttachmentUtils.getDefaultFindFormTextEditorConfig();
     }
 
-    getMemoTextAndAttachment (rowdata) {
+    getMemoTextAndAttachment(rowdata: StandardRemarkDTO): void {
         let param = {
             "moduleType": 'G',
             "businessUnit": rowdata.businessUnit,
             "rStatus": 'A',
             "mtsn": rowdata.standardTextMtsn
         };
+        this.attachmentGrpTemplate = rowdata.attachmentGrpTemplate;
         this.attachmentSettings.attachmentGrp = rowdata.attachmentGrp;
         this.attachmentSettings.businessUnit = rowdata.businessUnit;
         this.angularDataService.getStandardRemarkMemo( param ).subscribe( data => {
@@ -107,10 +109,11 @@ export class StandardTextFindFormComponent implements OnInit {
     copyAttachments() {
         const copyAttachmentsDTO = {
             "copyFromAttachmentDTO": {
-                "moduleType": this.attachmentSettings.moduleType,
-                "rStatus": "A",
-                "businessUnit": this.attachmentSettings.businessUnit,
-                "attachmentGrp": this.attachmentSettings.attachmentGrp,
+                "moduleType":            this.attachmentSettings.moduleType,
+                "rStatus":               "A",
+                "businessUnit":          this.attachmentSettings.businessUnit,
+                "attachmentGrp":         this.attachmentSettings.attachmentGrp,
+                "attachmentGrpTemplate": this.attachmentGrpTemplate
             },
             "copyToAttachmentDTO":   this.copyToAttachmentDTO
         };
