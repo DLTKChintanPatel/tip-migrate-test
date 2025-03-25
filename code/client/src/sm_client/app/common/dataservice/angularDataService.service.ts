@@ -1019,8 +1019,6 @@ import { CheckModifyDTO } from './dto/checkModifyDTO.model';
 import { NcLetterRequestDTO } from './dto/ncLetterRequestDTO.model';
 import { NcClsLetterRequestDTO } from './dto/ncClsLetterRequestDTO.model';
 import { NcClsLetterResponseDTO } from './dto/ncClsLetterResponseDTO.model';
-import { CaStdLinesRequestDTO } from './dto/caStdLinesRequestDTO.model';
-import { CaStdLinesResponseDTO } from './dto/caStdLinesResponseDTO.model';
 import { SimpleCodeRequestDTO } from './dto/simpleCodeRequestDTO.model';
 import { DefectCodeResponseDTO } from './dto/defectCodeResponseDTO.model';
 import { DispositionCodeResponseDTO } from './dto/dispositionCodeResponseDTO.model';
@@ -6720,10 +6718,6 @@ export class AngularDataService {
 
     getNcSerialDispListWithLetterLine(params: NcSerialCreateListDTO): Observable<HttpResponse<NcSerialMasterListResponseDTO>> {
         return this.doPut<NcClsLetterResponseDTO>('nc/getNcSerialDispListWithLetterLine', params);
-    }
-
-    getStandardText(params: CaStdLinesRequestDTO) {
-        return this.doPut<CaStdLinesResponseDTO>('ca/standardText', params);
     }
 
     nonconformanceDefectCodes(request: SimpleCodeRequestDTO) {

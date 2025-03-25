@@ -41,7 +41,7 @@ export class CaCauseCorrectiveActionService {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
-                "dataField": 'messagenum',
+                "dataField": 'shortDesc',
                 "dataType":  'string',
                 "caption":   lang["STANDARD_TEXT_CODE"]
             },
