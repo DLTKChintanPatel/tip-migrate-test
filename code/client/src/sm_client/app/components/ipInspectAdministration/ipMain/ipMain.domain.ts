@@ -10,6 +10,7 @@ import { OperationCodeResponseDTO } from "src/sm_client/app/common/dataservice/d
 import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import {  TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
 
 
 type IpMainEventType = "PREP_QUERYBUILDER" | "IP_RECORD_CREATE"
@@ -43,6 +44,7 @@ export class IpMainDomain extends EventQueueService<IpMainEventType,any> impleme
     savedDataWarningMsgs: string[][];
     businessUnit: string;
     stepQty: number;
+    ipSetup: IpSetup;
 
     constructor() {
         super();

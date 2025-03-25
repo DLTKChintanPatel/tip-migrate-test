@@ -14,7 +14,7 @@ import { OfflineAuditModule } from "./offlineAudit/offlineAudit.module";
 import { AuditResultModule } from "./auditResult/auditResult.module";
 import { FormsModule } from "@angular/forms";
 import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
-import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar-1/tip-nav-bar.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 
 

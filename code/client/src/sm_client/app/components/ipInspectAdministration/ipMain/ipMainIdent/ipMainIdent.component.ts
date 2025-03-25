@@ -53,7 +53,7 @@ import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/
     templateUrl: './ipMainIdent.html'
 })
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {
-    
+
     inspectionIdentProcessCodeGridContainer: string;
     criticalView: TipQaUiElement[];
     adminDrawerView: any;
@@ -201,6 +201,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
        this.subscribeToEventQueueService(this.domain,'IP_RECORD_CANCEL', () => {
             this.cancelIpIdent();
         });
+        this.getIpSetup();
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -208,10 +209,10 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     onConstructor(): void {
-       
+
        this.inspectionIdentProcessCodeGridContainer = "inspectionIdentProcessCodeGridContainer";
        this.activate();
-    
+
         if (this.domain.createIP) {
             this.createNewIpSetup();
         }
@@ -301,7 +302,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            
+
 
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -394,7 +395,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent) {
-        
+
         switch (this.idSwitch) {
             case 'planner':
                 this.domain.inspectDetails.ipRec.partPlanner = rowData[0].loginId;
@@ -416,15 +417,16 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
-        
-        this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
-        this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
-        if (isNullOrEmpty(this.domain.inspectDetails.ipRec.partRevision)) {
-            this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+        if (rowData && rowData.length > 0) {
+            this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
+            this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
+            if (isNullOrEmpty(this.domain.inspectDetails.ipRec.partRevision)) {
+                this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
+            }
+            this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
+            this.autoFillProcessCodes();
+            this.valChanged();
         }
-        this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
-        this.autoFillProcessCodes();
-        this.valChanged();
     }
 
     partSubLoad(): void {
@@ -444,10 +446,12 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     this.tipSharedService.messageDialogBoxService.show(idata.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.part = null;
                 } else {
-                    this.domain.part = idata.itemMaster;
-                    this.domain.inspectDetails.ipRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
-                    if (isNullOrEmpty(this.domain.inspectDetails.ipRec.partRevision)) {
-                        this.domain.inspectDetails.ipRec.partRevision = this.domain.part.partRevision;
+                    if (idata.itemMaster) {
+                        this.domain.part = idata.itemMaster;
+                        this.domain.inspectDetails.ipRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
+                        if (isNullOrEmpty(this.domain.inspectDetails.ipRec.partRevision)) {
+                            this.domain.inspectDetails.ipRec.partRevision = this.domain.part.partRevision;
+                        }
                     }
                 }
             });
@@ -469,7 +473,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     programFindFormGridClickOK(rowData: ProgramFindFormEvent) {
-       
+
         this.domain.inspectDetails.ipRec.programCode = rowData[0].programCode;
         this.valChanged();
     }
@@ -481,7 +485,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     commodityFindFormGridClickOK(rowData: CommodityFindFormEvent) {
-       
+
         this.domain.inspectDetails.ipRec.commRefNum = rowData[0].commRefNum;
         this.valChanged();
     }
@@ -515,7 +519,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     productSubGroupFindFormGridClickOK(rowData: ProductSubGroupFindFormEvent) {
-      
+
         this.domain.inspectDetails.ipRec.productSubgroup = rowData[0].productSubgroup;
         this.valChanged();
     }
@@ -527,7 +531,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     selectWorkOrderFind(rowData: WorkOrderFindFormEvent) {
-
         if (rowData) {
             this.setWorkOrderRelatedData(rowData);
             this.valChanged();
@@ -557,7 +560,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     contractFindFormGridClickOK(rowData: ContractFindFormEvent) {
-       
+
         this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
         this.valChanged();
     }
@@ -565,7 +568,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     openProjectFind(): void {
         let params: any = {};
         params.programCode = this.domain.inspectDetails.ipRec.programCode;
-      
+
         this.projectFindForm.loadComponent().then(element => {
             element.showFindForm(params);
         })
@@ -614,7 +617,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     workCenterFindFormGridClickOK(rowData: WorkCenterFindFormEvent) {
-     
+
         this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
         this.valChanged();
     }
@@ -627,7 +630,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     customerFindFormGridClickOK(rowData :CustomerFindFormEvent) {
-       
+
         this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
         this.valChanged();
     }
@@ -651,7 +654,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     fracasIdentifierFindFormGridClickOK(rowData: fracasIdentifierFindFormEvent) {
-      
+
         this.domain.inspectDetails.ipRec.fracasIdentifier = rowData[0].fracasIdentifier;
         this.valChanged();
     }
@@ -663,13 +666,13 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     partCriticalityFindFormGridClickOK(rowData: PartCriticalityFindFormEvent) {
-    
+
         this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
         this.valChanged();
     }
 
     openOperationFind(): void {
-      
+
         this.lookUpParams.appliesTo = [];
         if (this.myType && this.myType.filterOpcodeFindForm === 'T') {
             this.lookUpParams.filterOpcodeFindForm = "T";
@@ -683,7 +686,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     selectOperationFind(rowData: OperationFindFormEvent) {
-      
+
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.operationCode = rowData[0].operationCode;
             this.autoFillProcessCodes();
@@ -700,7 +703,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             };
             this.ipMainIdentService.getOperation(oparm).subscribe( data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    const isInvalidOpCode = data.message === "INVALID_OPERATION_CODE";
+                    const isNotDefaultOpCode = this.domain.ipSetup.dfltKeyValue !== this.domain.inspectDetails.ipRec.operationCode;
+                    if (isInvalidOpCode && isNotDefaultOpCode) {
+                        this.domain.inspectDetails.ipRec.operationCode = "";
+                    }
+                    if (!isInvalidOpCode || isNotDefaultOpCode) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     this.operationCodeModified = false;
                     this.domain.operation = data;
@@ -722,7 +732,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-   
+
     cancelIpIdent(): void {
         this.domain.inspectDetails = lodash.cloneDeep(this.domain.origDetails);
         if(this.isNullOrUndefined(this.domain.inspectDetails.ipRec)){
@@ -738,7 +748,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.domain.recordEdited = true;
     }
 
-   
+
     inpspectionIdentProcessCodeModal(): void {
         if (this.domain.inspectDetails.processCodeRel.length == 0) {
             this.disableProcessCodeDelete = true;
@@ -791,14 +801,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         let params = {
             name: "ipInspect"
         }
-      
+
         this.processCodeFindForm.loadComponent().then(element => {
             element.showFindForm(params);
         })
     }
 
     processCodeFindFormGridClickOK(rowData) {
-        
+
         let add = 0;
         for (let i = 0; i < this.domain.inspectDetails.processCodeRel.length; i++) {
             if (this.domain.inspectDetails.processCodeRel[i].processCode == rowData[0].processCode) {
@@ -955,7 +965,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     this.handleValidationErrors(data.message);
                 }
             } else {
-               
+
                 if(!this.isNullOrUndefined(this.domain.origDetails.ipRec) && this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow.ipsn, this.domain.ipSelectRow.ipsn, data.ipRec.partNumber);
                 }
@@ -1972,7 +1982,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     handleValidationErrors (message: string): void {
         let errors;
         let isJson = true;
-      
+
         try {
             errors = JSON.parse(message);
         } catch (e) {
@@ -2029,7 +2039,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     showNextWarningMessage (): boolean {
-       
+
         if (this.domain.savedDataWarningMsgs.length) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
@@ -2088,13 +2098,13 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    
+
     showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {
                 element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit)
             })
-        
+
     }
 
     getWoOpStep() {
@@ -2138,6 +2148,17 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 break;
         }
         return true;
+    }
+
+    getIpSetup () : void {
+        this.ipMainIdentService.getIpSetup().subscribe( data => {
+            if ( data.message ) {
+                let warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
+            } else {
+                this.domain.ipSetup = data.ipSetup;
+            }
+        } );
     }
 
 }

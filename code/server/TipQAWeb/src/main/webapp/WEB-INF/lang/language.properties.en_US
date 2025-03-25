@@ -12293,3 +12293,6 @@ CM_ESCALATION=Escalation
 PLEASE_ENTER_DATE_CREATED=Please enter a Date Created
 NC_TYPES_CANNOT_BE_IMPORTED_TO_MASTER_BU=NC Types cannot be Imported to an Master Business Unit, Skipping NC Type Import
 TASKS_REQ_DATE_ACTION_DUE=The following Tasks require a Date Action Due
+TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
+RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.
+TOTAL_DEFECT_QUANTITY=Total Defect Quantity
