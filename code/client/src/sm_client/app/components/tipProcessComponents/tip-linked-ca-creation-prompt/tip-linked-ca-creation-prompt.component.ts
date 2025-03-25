@@ -538,7 +538,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				.then((discrepancyDescData)=>{
 					this.discrepSourceMtsn = discrepancyDescData.standardTextMtsn;
 					this.setStandardTextAttachSettings(discrepancyDescData);
-					return this.copyAttachmentGrpFrmStandTextToDiscrepancy();
+					return this.copyAttachmentGrpFrmStandTextToDiscrepancy(discrepancyDescData.attachmentGrpTemplate);
 				});
 		} else {
 			return Promise.resolve();
@@ -576,7 +576,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
 	}
 
-	copyAttachmentGrpFrmStandTextToDiscrepancy(): Promise<void> {
+	copyAttachmentGrpFrmStandTextToDiscrepancy(attachmentGrpTemplate?: number): Promise<void> {
 		let responsePromise = Promise.resolve();
 		if (this.standardTextAttachSettings.attachmentGrp != 0) {
 			let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
@@ -588,6 +588,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = attachmentGrpTemplate;
 
 			copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
