@@ -193,10 +193,10 @@
     <property name="toolQuantity" type="java.lang.Long">
         <column name="TOOL_QUANTITY" precision="10" scale="0"/>
     </property>
-    <property name="cost" type="java.lang.Long">
+    <property name="cost" type="big_decimal">
         <column name="COST" precision="15" scale="4"/>
     </property>
-    <property name="extendedCost" type="java.lang.Long">
+    <property name="extendedCost" type="big_decimal">
         <column name="EXTENDED_COST" precision="15" scale="4"/>
     </property>
     <property name="fedSupplyCode" type="string">
