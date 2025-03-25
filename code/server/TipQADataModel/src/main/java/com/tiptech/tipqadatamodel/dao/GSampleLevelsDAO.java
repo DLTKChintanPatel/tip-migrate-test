@@ -124,6 +124,17 @@ public class GSampleLevelsDAO extends BaseDAO{
         GSampleLevels resultList = querySingle(session, GSampleLevels.class, conditions);
         return resultList;
     }
+
+    
+    @Transactional
+    public GSampleLevels getInspectionLevel( List<String> businessUnitList, String inspectionLevel) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspectionLevel", inspectionLevel));
+        GSampleLevels resultList = querySingle(session, GSampleLevels.class, conditions);
+        return resultList;
+    }
     
     @Transactional
     public GSampleLevelsExt getInspectionLevelExt( long GSampleLevelsPk, String businessUnit) {

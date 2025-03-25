@@ -17,6 +17,9 @@ public class SaveMultipleIpSpecCritRequestDTO extends BaseDTO{
     private List<IpCriteria> ipCritList;
     private String businessUnit;
 
+    private List<String> userAcceptedWarnings;
+
+
     public List<IpCriteria> getIpCritList() {
         return ipCritList;
     }
@@ -32,6 +35,14 @@ public class SaveMultipleIpSpecCritRequestDTO extends BaseDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public List<String> getUserAcceptedWarnings() {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings(List<String> userAcceptedWarnings) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
+    }
+
+
 }

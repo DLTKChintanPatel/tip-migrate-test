@@ -769,20 +769,4 @@ export class AuditProcessCommonController extends BaseComponentController {
              });
         });
     }
-
-    setupNavigationParameters(){
-        if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
-            this.domain.navigationList = this.domain.getSelectedRowDataAcrossPages();
-            this.domain.navigationIndex = this.domain.allSelectedRecordIndex;
-            this.domain.navigationAcrossPagesFlag = true;
-        }else if(this.domain.getListGridHeaderPageResults()) {
-            this.domain.navigationList = this.domain.getListGridHeaderPageResults();
-            this.domain.navigationIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
-            this.domain.navigationAcrossPagesFlag = false;
-        }else{
-            this.domain.navigationList = [];
-            this.domain.navigationIndex = -1;
-            this.domain.navigationAcrossPagesFlag = false;
-        } 
-    }
 }
