@@ -78,6 +78,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	hasTaskPlans: boolean;
 	caRecordOrig: ExtendedCaRecord;
 	standardTextModalValue: string;
+    standardTextAttachTemplate: number;
 	changeDetectorRef: ChangeDetectorRef;
 	continueWithoutSaving: boolean;
 	prevFollowUpAttachGrp: number;
@@ -1369,6 +1370,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         }
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
         return memoTextPromise;
     }
 
@@ -1396,6 +1398,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardTextAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.followupAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
