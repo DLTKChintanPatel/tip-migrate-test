@@ -4,9 +4,10 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { CaProcessCodeListRequestDTO } from '../../../../../../common/dataservice/dto/caProcessCodeListRequestDTO.model';
-import { CaStdLinesRequestDTO } from '../../../../../../common/dataservice/dto/caStdLinesRequestDTO.model';
 import { MemoRequestDTO } from '../../../../../../common/dataservice/dto/memoRequestDTO.model';
 import { StandardTextListRequestDTO } from '../../../../../../common/dataservice/dto/standardTextListRequestDTO.model';
+import { Observable } from 'rxjs';
+import { StandardTextListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -22,12 +23,8 @@ export class CaTypeCodeUsageService {
         return this.angularDataService.getCaProcessCodeListForCodeUsage(params);
     }
 
-    getStandardTextList(params: StandardTextListRequestDTO) {
+    getStandardTextList(params: StandardTextListRequestDTO): Observable<StandardTextListResponseDTO> {
         return this.angularDataService.getStandardTextList(params).pipe(map(response => response.body));
-    }
-
-    getStandardText(params: CaStdLinesRequestDTO) {
-        return this.angularDataService.getStandardText(params).pipe(map(response => response.body));
     }
 
     getMemoText(params : MemoRequestDTO) {
