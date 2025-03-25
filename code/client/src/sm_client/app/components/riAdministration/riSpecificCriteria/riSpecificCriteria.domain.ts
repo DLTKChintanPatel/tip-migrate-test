@@ -64,6 +64,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     instructionAttachmentBarCommon: TipAttachmentBarComponent;
     dmTemplateAttachmentBarCommon: TipAttachmentBarComponent;
     visibleAttachmentBarCommon: TipAttachmentBarComponent;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     constructor () {
         super();
