@@ -211,7 +211,6 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.domain.customDataEdited = false;
                 });
         });
-        this.getAttachmentSettings();
     }
 
     ngOnDestroy(): void {
@@ -219,6 +218,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     ngAfterViewInit(): void {
+        this.getAttachmentSettings();
         this.riSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.riSpecificCriteriaHistoryListGridContainer, 
             this.riSpecificCriteriaHistoryListGenericName, this.auditDataGrid.getGridInstance());
         this.requiredToolsGridHelper = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, 
@@ -229,7 +229,6 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
         this.setAuditEditorConfig();
         this.setEditorConfig();
-        this.domain.setAttachmentBarsInCommon(this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar);
         this.refreshDataOnFormView();
         if (this.onContentReady) {
             this.onContentReady.emit({ "childScope": this });
@@ -353,6 +352,12 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.setupAttachBars(this.dmTemplateAttachSettings);
         this.setupAttachBars(this.auditTextAttachSettings);
         this.setupAttachBars(this.visibleAttachmentSettings);
+        this.domain.allAttachmentBarComponents = [
+            this.dmTemplateAttachmentBar,
+            this.visibleAttachmentBar,
+            this.instructionAttachmentBar,
+        ];
+        this.domain.setAttachmentBarsInCommon(this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar);
     }
 
     openAssetNumberFindForm(index?: number) {
@@ -1566,7 +1571,6 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             }
         ];
         this.customDataCalcGridData = [];
-        this.customDataCalcGridContainer = this.customDataCalcGridContainer;
         this.editCustomDataRow = false;
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
         this.numOfCurrentCustomRows = this.customDataCalcGridData.length;
@@ -1586,7 +1590,6 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.domain.recordEdited = false;
         this.domain.requiredToolChanged = false;
         this.domain.customDataEdited = false;
-        // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
         this.initializeCustomDataVariables();
         this.emptyDescriptionFields();
     }

@@ -510,16 +510,18 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.domain.instructionAttachmentBarCommon, this.domain.dmTemplateAttachmentBarCommon];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.domain.instructionAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrp;
-        this.domain.dmTemplateAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
-        this.domain.instructionAttachmentBarCommon.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.domain.record.critCode, "Criteria Instructions", null);
-        this.domain.dmTemplateAttachmentBarCommon.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                this.domain.record.critCode, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+        if (lodash.size(this.domain.allAttachmentBarComponents)) {
+            this.domain.allAttachmentBarComponents.forEach(att => {
+                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            });
+            this.domain.instructionAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrp;
+            this.domain.dmTemplateAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+            this.domain.instructionAttachmentBarCommon.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                this.domain.record.critCode, "Criteria Instructions", null);
+            this.domain.dmTemplateAttachmentBarCommon.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                    this.domain.record.critCode, "DM Template Toolbar", null);
+            TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        }
     }
+
 }
