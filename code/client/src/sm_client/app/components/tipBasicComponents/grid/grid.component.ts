@@ -433,6 +433,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(e.selectedRowKeys)));
 		
+		// TODO: Remove this commented code if not needed anymore after closing of PBI 2243189. 
 		// if (!this.shouldTriggerGridSelectionChange ) {
 		// 	this.shouldTriggerGridSelectionChange = true;
 		// 	this.updateHeaderRowSelection(this.currentGridState.selectedHeaderRow, false);
