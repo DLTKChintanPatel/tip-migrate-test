@@ -47,8 +47,7 @@ import {listNullOrEmpty} from "../../../../utils/listUtils";
 import lodash from 'lodash';
 import { GetItemMasterQueryRequestDTO } from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
-import { LoadOptions } from "devextreme/data";
-import { isNullOrEmpty, isNullOrUndefined } from "../../../../utils/objectUtils";
+import { isNullOrUndefined } from "../../../../utils/objectUtils";
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { GetItemMasterQueryResponseDTO } from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
 import {frmtDateToDate} from "../../../../utils/dateUtils";
@@ -192,6 +191,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent.getPivotInstance());
         this.pivotGridConfig = this.getPivotGridConfig();
     }
+	
     getItemListGridConfig(): TipGridConfig<GetItemMasterQueryResponseObject> {
         let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         this.firstLoad = true;
@@ -242,7 +242,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     refreshData() {
         if ( this.domain.queryData ) {
-           this.domain.gridStateInfo.listQueryInitiated = true;
            this.loadGridData();
         }
     }
@@ -282,7 +281,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-		this.domain.gridStateInfo.rowKey = "partNumber";
 		this.customStore = this.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performItemMasterListQuery(params));
 	}
 
@@ -310,8 +308,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
 							const datagrid = this.dataGrid.getGridInstance();
 							this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
-							this.domain.gridStateInfo.rowKey = "partNumber";
-							//this.dataGrid.updateGridCurrentStateMetaData(datagrid);
 							this.domain.originalGridData = data.itemMasterList;
 							this.domain.currentGridResults =  this.domain.originalGridData;
 							for (let item of this.domain.originalGridData) {
