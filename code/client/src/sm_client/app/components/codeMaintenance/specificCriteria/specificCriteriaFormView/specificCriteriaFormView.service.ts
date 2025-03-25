@@ -438,7 +438,7 @@ export class SpecificCriteriaFormViewService {
         return columns;
     }
 
-    getCustomDataCalcGridColumns(lang: Map<string, string>) {
+    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods) {
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'specificCriteriaFormViewGrid59',
@@ -490,6 +490,11 @@ export class SpecificCriteriaFormViewService {
                 "alignment": 'center',
                 "dataField": "retrievalMethod",
                 "caption":   lang['RETRIEVAL_METHOD'],
+                "lookup":    {
+                    "dataSource":  retrievalMethods,
+                    "valueExpr":   "method",
+                    "displayExpr": "method"
+                }
             },
             {
                 "alignment": 'center',
