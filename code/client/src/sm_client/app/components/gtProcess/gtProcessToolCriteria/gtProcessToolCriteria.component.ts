@@ -18,7 +18,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { MemoTextFindFormComponent} from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipSkillValidationComponent } from '../../common/tipSkillValidation/tipSkillValidation.component';
@@ -106,9 +106,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     @ViewChild("resultRemarksAttachment") resultRemarksAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("instructionEditAttachment") instructionEditAttachmentBar: TipAttachmentBarComponent;
     memo: any;
-    memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
-    @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
-        this.memoTextFindForm.componentSetter(element);
+    standardTextFindForm = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
+    @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
+        this.standardTextFindForm.componentSetter(element);
     }
     
     commonCriteriaFindForm = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
@@ -863,18 +863,27 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }
     }
 
-    openStandardRemarks () {
-        this.memoTextFindForm.loadComponent().then(component => {
-            component.showFindForm()
+    openStandardRemarks(): void {
+        this.standardTextFindForm.loadComponent().then(component => {
+            const copyToAttachmentDTO: AttachmentRequestDTO = {
+                "moduleType":    this.resultRemarksAttachSettings.moduleType,
+                "rStatus":       "A",
+                "businessUnit":  this.resultRemarksAttachSettings.businessUnit,
+                "attachmentGrp": this.resultRemarksAttachSettings.attachmentGrp
+            };
+            component.showFindForm(false, copyToAttachmentDTO, 'appliesToGtCriteria');
         });
     }
 
-    memoTextFindFormGridClickOK ( selectedRows : any ) {
-        let data = selectedRows ? selectedRows.memoText : "";
-        if ( this.gtToolCriteriaGridData[this.selectedRowIndex].resultText ) {
-            this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = data + "\n" + this.gtToolCriteriaGridData[this.selectedRowIndex].resultText;
+    standardTextFindFormClickOK(standardText: StandardTextFindFormOkClickEvent): void {
+        if (this.gtToolCriteriaGridData[this.selectedRowIndex].resultText) {
+            this.gtToolCriteriaGridData[this.selectedRowIndex].resultText += '\n' + standardText.memoText;
         } else {
-            this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = data;
+            this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = standardText.memoText;
+        }
+        if (standardText.attachmentGrpUpdated) {
+            this.resultRemarksAttachSettings.attachmentGrp = standardText.attachmentGrp;
+            this.saveResultRemarksAttachments(standardText.attachmentGrp);
         }
         this.changedMemotext();
     }
@@ -962,9 +971,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     changedMemotext () {
         this.setHasChanged();
         this.processResultsRemarks( this.gtToolCriteriaGridData[this.selectedRowIndex] );
-        this.gtToolCriteriaGridData[this.selectedRowIndex].isResultTextRevised = true;
         this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
-        this.processResultsRemarks( this.gtToolCriteriaGridData[this.selectedRowIndex] );
     }
 
     saveResultRemarksAttachments ( attachmentGrp ) {
