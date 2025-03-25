@@ -135,7 +135,7 @@ public class ImportExportBuSettingsController {
         String[] menuAccessMapValues = {"ACfrmImportExportBuSettings332"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                importExportBuSettingsService.importBuSettings(file, new ImportConfiguration(businessUnit, overwriteSettings));
+                response = importExportBuSettingsService.importBuSettings(file, new ImportConfiguration(businessUnit, overwriteSettings));
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
