@@ -1,6 +1,5 @@
 'use strict';
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
 import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
 import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
@@ -30,7 +29,6 @@ import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-p
 import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupResponseDTO.model';
 import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
 import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
-import { TipPaginatedGridStateInfo } from '../tipBasicComponents/grid/grid.types';
 import { isObjectNullOrEmpty } from '../../utils/objectUtils';
 import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
@@ -271,7 +269,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
 	initGridStateInfo() {
 		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
 				|| !this.previousState?.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
-			this.resetGridStateInfo();
+			this.resetGridStateInfo("ncsn");
     	}
     }
 
