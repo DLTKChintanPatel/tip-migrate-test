@@ -8310,7 +8310,7 @@ public class ReceivingInspectionService {
             return;
         }
 
-        GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+        GItemMaster gItemMaster = itemDAO.getItemMasterAll(riRecord.getPartNumber(), "A", businessUnitService.getBusinessUnitList(riRecord.getBusinessUnit()) );
         boolean isDeltekInterface = MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType());
 
         //removed this unnecessary condition-
