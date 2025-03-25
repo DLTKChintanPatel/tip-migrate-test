@@ -524,6 +524,10 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             if ((self.opRecordedEdited == true && index != self.selectedStepIndex) || self.domain.screenIsViewOnly) {
                 e.cancel = true;
             }
+            let canEditStep = self.canEditOpStep(e.data);
+            if(!canEditStep){
+                e.cancel = true;
+            }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -533,24 +537,15 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             }
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'launchExternalType' ) {
-                    let dropDownList:any[] = [];
-                    if (self.domain.alwEditRouteInspStepOnly) {
-                        dropDownList = [
-                            { "key": 'I', "value": 'I' },
-                            { "key": 'S', "value": 'S' }
-                        ];
-                    } else {
-                        dropDownList = [
+                    col.lookup = {
+                        dataSource: [
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
-                            { "key": 'P', "value": 'P' },
-                        ];
-                    }
-                    col.lookup = {
-                        "dataSource":  dropDownList,
-                        "valueExpr":   'key',
-                        "displayExpr": 'value'
+                            { "key": 'P', "value": 'P' }
+                        ],
+                        valueExpr: 'key',
+                        displayExpr: 'value'
                     };
                 }
                 if ( col.dataField === 'altOperation' ) {
@@ -617,6 +612,33 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 if ( e.dataField == 'launchExternalType' ) {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canEditStep;
+                    let dropDownList: any[] = [];
+                    if (!e.editorOptions.readOnly) {
+                        if (self.domain.alwEditRouteInspStepOnly) {
+                            dropDownList = [
+                                { "key": 'I', "value": 'I' },
+                                { "key": 'S', "value": 'S' }
+                            ];
+                        } else {
+                            dropDownList = [
+                                { "key": 'N', "value": 'N' },
+                                { "key": 'I', "value": 'I' },
+                                { "key": 'S', "value": 'S' },
+                                { "key": 'P', "value": 'P' }
+                            ];
+                        }
+                    } else {
+                        dropDownList = [
+                            { "key": 'N', "value": 'N' },
+                            { "key": 'I', "value": 'I' },
+                            { "key": 'S', "value": 'S' },
+                            { "key": 'P', "value": 'P' }
+                        ];
+                    }
+
+                    e.editorOptions.dataSource = dropDownList;
+                    e.editorOptions.valueExpr = 'key';
+                    e.editorOptions.displayExpr = 'value';
                     e.editorOptions.onValueChanged = function ( args ) {
                         if (!self.opRecordedEdited) {
                             self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);

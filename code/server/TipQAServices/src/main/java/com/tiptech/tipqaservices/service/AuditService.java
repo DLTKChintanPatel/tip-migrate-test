@@ -4090,6 +4090,7 @@ public class AuditService {
                 for (AmTypeToPfCodeRelDTO amTypeToPfCodeRelDTO : responseDTO.getAmTypeToPfCodeRelList()) {
                     PassFailCodesDTO passFailCodesDTO = new PassFailCodesDTO();
                     passFailCodesDTO.setPfCode(amTypeToPfCodeRelDTO.getPfCode());
+                    passFailCodesDTO.setPfCodeStaus(amTypeToPfCodeRelDTO.getPfCodeStaus());
                     pfCodes.add(passFailCodesDTO);
                 }
             }

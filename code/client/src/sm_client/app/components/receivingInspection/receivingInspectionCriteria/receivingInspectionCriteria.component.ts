@@ -497,8 +497,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         } else {
             this.setEditingStatus();
         }
-        this.setMeasurementFailed();
-        this.riCriteriaGridDataSource.refreshMapSource();
+        this.setMeasurementFailed(this.domain.originalCriteriaGridData);
+        if (!lodash.isUndefined(this.riCriteriaGridDataSource)) {
+            this.riCriteriaGridDataSource.refreshMapSource();
+        }
         this.loadAuxillaryData().then(() => {
             this.domain.previewCriteria = false;
             this.domain.initiationCriteria = false;
@@ -544,12 +546,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.domain.selectedCriteriaIndex = 0;
                     this.domain.selectedCriteria = {};
                     this.domain.originalCriteriaGridData = data.riCriteriaRecords ? data.riCriteriaRecords : [];
+                    this.setMeasurementFailed(this.domain.originalCriteriaGridData);
                     this.domain.RICriteriaListData = lodash.cloneDeep(this.domain.originalCriteriaGridData);
                     this.domain.selectedCriteria = this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex] ?? {};
                 }
                 this.changeSelectedRow();
                 this.inspectionData.specificCriteriaDTOList = this.domain.RICriteriaListData;
-                this.setMeasurementFailed();
                 this.riCriteriaGridDataSource.refreshMapSource();
                 this.loadAuxillaryData().then(() => {
                     setTimeout(() => {
@@ -1972,8 +1974,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    setMeasurementFailed() {
-        for (let row of this.domain.RICriteriaListData) {
+    setMeasurementFailed(list: RICriteriaRecordDTO[]) {
+        for (let row of list) {
             if (row.measurementType == "V") {
                 if (row.measure !== null && this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.target, row.toleranceType)) {
                     row.isMeasurementFailed = false;
