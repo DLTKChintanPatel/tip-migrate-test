@@ -184,7 +184,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
 
 }
 
-type QueryDataType = {
+type QueryDataType = GStandardText & {
     active: boolean;
     usingChildren: boolean;
     [key: string]: any;

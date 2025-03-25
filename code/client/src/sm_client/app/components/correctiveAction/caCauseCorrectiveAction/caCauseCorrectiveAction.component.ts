@@ -2367,7 +2367,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
         this.standardTextGridData = [];
-        let params1: StandardTextListRequestDTO = {
+        let params: StandardTextListRequestDTO = {
             "standardText": {
                 "appliesToCaCause": 'T',
                 "businessUnit":     this.userData.businessUnit,
@@ -2376,32 +2376,16 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             "businessUnit": this.userData.businessUnit,
             "rStatus":      'A'
         };
-        if (this.domain.caData && this.domain.caData.caTypes && this.domain.caData.caTypes.useCaToStdText === 'T') {
-            params1.module = 'CA';
-            params1.type = this.domain.caData.caTypes.type;
+        if (this.domain.caData?.caTypes?.useCaToStdText === 'T') {
+            params.module = 'CA';
+            params.type = this.domain.caData.caTypes.type;
         }
-        this.caCauseCorrectiveActionService.getStandardTextList(params1).subscribe(data1 => {
-            if ( data1.message ) {
-                this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data1.message } );
-            } else {
-                for (let standardText of data1.standardTextList) {
-                    if (standardText.appliesToCaCause == 'T') {
-                        //Avoid duplicate insertions into the array
-                        if (!this.standardTextGridData.some(e => (
-                            e.messagenum === standardText.shortDesc &&
-                                        e.businessUnit === standardText.businessUnit))) {
-                            this.standardTextGridData.push({
-                                "moduleType":             "G",
-                                "messagenum":             standardText.shortDesc,
-                                "standMessMtsn":          standardText.standardTextMtsn,
-                                "attachmentGrp":          standardText.attachmentGrp,
-                                "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                "businessUnit":           standardText.businessUnit
-                            });
-                        }
-                    }
-                }
-            }
+        this.caCauseCorrectiveActionService.getStandardTextList(params).subscribe(data => {
+			if (data.message) {
+				this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+			} else {
+				this.standardTextGridData = data.standardTextList;
+			}
         });
 		showModal('#standardTextSelect');
     }
@@ -2434,12 +2418,12 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         return gridConfig;
     }
 
-	getStandardTextMemo(selectedRowData): void {
+	getStandardTextMemo(selectedRowData: GStandardText): void {
         $log.info( 'getStandardTextMemo()', JSON.stringify( selectedRowData ) );
         let standardTextMemoReqDto: MemoRequestDTO = {
-            "moduleType":   selectedRowData.moduleType || "CA",
+            "moduleType":   'G',
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standMessMtsn,
+            "mtsn":         selectedRowData.standardTextMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
@@ -2451,7 +2435,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.standardTextModalValue = '';
         }
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
-        this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
