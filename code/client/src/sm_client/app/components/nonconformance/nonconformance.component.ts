@@ -859,7 +859,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 			this.dmWhereUsedDataChanged = false;
 			this.domain.dispositionManagerDispositionChanged = false;
 
-            if (this.domain.getHeaderPageRowCount() > 0 && this.domain.getSelectedListRow()) {
+            if (this.domain.getListGridHeaderPageResults().length > 0 && this.domain.getSelectedListRow()) {
                 this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
                 if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                     this.unlockNc(this.domain.ncData.ncsn);
@@ -870,22 +870,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
         });
         this.domain.dispatchEvent("CANCEL_DATA_ACTION_HISTORY");
-    }
-
-    prevRecord(): void {
-        this.navigateNcRecord(-1);
-    }
-
-    nextRecord(): void {
-        this.navigateNcRecord(1);
-    }
-
-    firstRecord(): void {
-        this.navigateNcRecord(0);
-    }
-
-    lastRecord(): void {
-        this.navigateNcRecord(this.domain.getHeaderPageRowCount());
     }
 
     navigateNcRecord(data): void {
