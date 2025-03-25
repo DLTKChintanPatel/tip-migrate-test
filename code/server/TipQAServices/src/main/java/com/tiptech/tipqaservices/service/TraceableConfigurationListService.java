@@ -4453,7 +4453,7 @@ public class TraceableConfigurationListService {
                 entry.put("ncStatus", printableItem.getLeft().getNcStatus());
             }
             if(!isNull(printableItem.getLeft().getNcDateCls())) {
-                entry.put("dateNcClosed", df.format(printableItem.getLeft().getNcDateCls()));
+                entry.put("dateNcClosed", df.format(dateUtils.convertTimezoneUTCToUser(printableItem.getLeft().getNcDateCls())));
             }
             if(printableItem.getLeft().getExternallyManaged()!= null) {
                 entry.put("externallyManaged", printableItem.getLeft().getExternallyManaged());

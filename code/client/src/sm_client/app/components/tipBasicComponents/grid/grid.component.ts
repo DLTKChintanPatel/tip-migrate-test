@@ -355,7 +355,7 @@ export class GridComponent implements OnInit, OnChanges {
 		const dataGrid = e.component;
 		this.updateGridCurrentStateMetaData(dataGrid);
 		
-		if (this.currentGridState.shouldUpdateSelectionOnNextLoad) {
+		if (this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.selectedHeaderRow) {
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
@@ -394,7 +394,7 @@ export class GridComponent implements OnInit, OnChanges {
 		} else if (!this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 1) {
 			const selectedRowKeys = this.currentGridState.allSelectedRows.map(row => row.rowKey);
 			const currentPageSelectedKeys = selectedRowKeys.filter(rowKey => 
-				this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).some(pageRow => 
+				this.currentGridState.pageData.get(this.currentGridState.currentPageIndex)?.some(pageRow => 
 					pageRow[this.currentGridState.rowKey ?? 'defaultKey'] === rowKey
 				)
 			);
@@ -637,19 +637,25 @@ export class GridComponent implements OnInit, OnChanges {
 		const customStore = new CustomStore({
 			"key": key,
 			"load": (loadOptions) => {
-				const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
-				if (plainObject) {
-					params.loadOptions = plainObject;
-				}                  
-				params.exportingData = this.isExporting ? true : false;
-				params.requireTotalCount = true;
-				
-				return queryFunc(params);
+				if(this.isValidLoadOptions(loadOptions)) {
+					const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+					if (plainObject) {
+						params.loadOptions = plainObject;
+					}                  
+					params.exportingData = this.isExporting ? true : false;
+					params.requireTotalCount = true;
+					
+					return queryFunc(params);
+				}
 			}
 		});
 
 		return customStore;
 	}	
+
+	isValidLoadOptions(loadOptions: LoadOptions<any>): boolean {
+		return loadOptions.userData !== undefined;
+	}
 
 	extractValidLoadOptionsAsPlainObject(loadOptions: LoadOptions): { [key: string]: string } {			
 		let map = new Map<string, string>();
@@ -715,6 +721,24 @@ export class GridComponent implements OnInit, OnChanges {
 			gridInstance.focus(cellElement);
 			gridInstance.editCell(index, dataField);
 		});
+	}
+
+	clearGridSettings() {
+		const dataGrid = this.getGridInstance();
+	  
+		if (dataGrid) {
+			dataGrid.clearFilter();
+			dataGrid.clearSorting(); 
+			dataGrid.clearGrouping(); 
+			dataGrid.searchByText(''); 
+			
+			if (this.gridHelper && this.gridHelper.genericConfigName) {
+				sessionStorage.removeItem(this.gridHelper.genericConfigName);
+			}
+			dataGrid.state(null);
+		
+			dataGrid.refresh();
+		}
 	}
 }
 

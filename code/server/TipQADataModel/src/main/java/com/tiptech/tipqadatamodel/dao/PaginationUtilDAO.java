@@ -6,17 +6,28 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
+import java.util.regex.Pattern;
 
 import static java.util.Objects.isNull;
 
@@ -292,6 +303,9 @@ public class PaginationUtilDAO extends BaseDAO {
             } else {
                 filterValue = filterValueNode.asText();
             }
+        } else if (dateUtils.isValidDate(filterValueNode.asText()) && !isMSSQLDatabase()) {
+            // Handle date values
+            filterValue = "TO_DATE('" +  normalizeDateString(filterValueNode.asText()) + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
             if ("contains".equals(operator)) {
                 filterValue = "'%" + filterValueNode.asText() + "%'";
@@ -443,6 +457,31 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         }
 
+    }
+
+    public String normalizeDateString (String isoString) {
+        if (isoString == null || isoString.isEmpty()) {
+            return null;
+        }
+
+        Date date = dateUtils.parseToUserTimeZone(isoString);
+        if (date == null) {
+            throw new IllegalArgumentException("Invalid date format: " + isoString);
+        }
+        Date utcDate = dateUtils.convertToUTCTimezone(date);
+        return dateUtils.convertDateToString(utcDate, "yyyy-MM-dd HH:mm:ss");
+    }
+
+
+
+    public boolean isDateField(String dateString) {
+        String[] datePatternList = {"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$", "^\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}$"};
+        for (String isoDatePattern : datePatternList) {
+            if (dateString.matches(isoDatePattern)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

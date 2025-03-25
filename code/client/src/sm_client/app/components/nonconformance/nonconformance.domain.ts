@@ -32,6 +32,7 @@ import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContact
 import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
 import { TipPaginatedGridStateInfo } from '../tipBasicComponents/grid/grid.types';
 import { isObjectNullOrEmpty } from '../../utils/objectUtils';
+import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED" | "POP_UP_DATA_CANCEL_CLICKED";
@@ -45,7 +46,7 @@ export type CreateTcModalRecord = {
 @Injectable({
     providedIn: "root"
 })
-export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any> implements DomainInterface {
+export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
     ncResults: NcSQMListDTO[]; 
     ncData: ExtendedNonconformanceDTO;
     siState: string;
@@ -188,8 +189,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
 	
-	isPivotGridUpdated?: boolean;
-	gridStateInfo?: TipPaginatedGridStateInfo;
     ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
     childNcSaved: boolean = false;
@@ -270,15 +269,9 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     }
 
 	initGridStateInfo() {
-		const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
-
 		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
 				|| !this.previousState?.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
-			this.gridStateInfo = {};
-			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
-			this.gridStateInfo.pageData = new Map<number, any[]>();
-			this.gridStateInfo.allSelectedRows = [];
-			this.gridStateInfo.listQueryInitiated = listQueryInitiated;
+			this.resetGridStateInfo();
     	}
     }
 
@@ -304,7 +297,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 
     setSelectedListRow(selectedListRow: any): void {
         this.selectedListRow = selectedListRow;
-		this.gridStateInfo.selectedHeaderRowIndex = this.currentNcRecordIndex;
+		this.setSelectedHeaderRowIndex(this.currentNcRecordIndex);
     }
 
     setNcList(ncList: NcSQMListDTO[]): void {
@@ -476,67 +469,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 
     setGridSetting(gridSetting): void {
         this.gridSettings = gridSetting;
-    }
-
-	getListGridCurrentPageResults(): NcSQMListDTO[] {
-		if (this.gridStateInfo.pageData?.has(this.gridStateInfo.currentPageIndex)) {
-			return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
-		} else {
-			return [];
-		}
-	}
-
-	getListGridHeaderPageResults(): NcSQMListDTO[] {
-		if (this.gridStateInfo.pageData?.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
-		} else {
-			return [];
-		}
-	}
-
-	getCurrentPageSelectedRowsData(): NcSQMListDTO[] {
-		const currentPageIndex = this.gridStateInfo.currentPageIndex;
-		const currentPageData = this.gridStateInfo.pageData?.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
-		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage?.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
-
-		const selectedRowsData = [];
-		currentPageData.forEach((data, index) => {
-			if(selectedRowIndexes.includes(index)) {
-				selectedRowsData.push(data);
-			}
-		});
-
-		return selectedRowsData;
-	}
-
-	updateHeaderRowSelectedIndex(): void {
-		if (this.gridStateInfo.selectedHeaderRowIndex != null || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-			return;
-		}
-
-		const pageData = this.getListGridHeaderPageResults(); 
-		const selectedRow = pageData[this.gridStateInfo.selectedHeaderRowIndex];
-
-		if (this.selectedListRow.ncsn !== selectedRow.ncsn) {
-			const selectedIndex = pageData.findIndex(data => data.ncsn === this.selectedListRow.ncsn);
-			if(selectedIndex != -1) {
-				this.gridStateInfo.selectedHeaderRowIndex = selectedIndex;
-			}
-		}
-	}
-
-	getHeaderPageRowCount(): number {
-		if (this.gridStateInfo.selectedHeaderRowPageIndex == null) {
-			return 0;
-		} else if (this.gridStateInfo.pageData?.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex).length;
-		} else {
-			return 0;
-		}
-	}
-
-    getAllSelectedListRows(): NcSQMListDTO[] {
-        return lodash.cloneDeep(this.gridStateInfo?.allSelectedRows?.map(row => row.rowData) || []);
     }
 
 	getTemporaryTpsn(): number {
