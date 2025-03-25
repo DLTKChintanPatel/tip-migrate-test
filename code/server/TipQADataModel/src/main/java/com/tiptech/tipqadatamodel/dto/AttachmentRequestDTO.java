@@ -27,6 +27,7 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
     private Long page;
     private boolean definitionOnly;
     private boolean dmOnly;
+    private long attachmentGrpTemplate;
 
     public AttachmentRequestDTO(String moduleType, String rStatus, long attachmentGrp, String businessUnit) {
         this.moduleType = moduleType;
@@ -205,24 +206,12 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
     public void setDmOnly(boolean dmOnly) {
         this.dmOnly = dmOnly;
     }
-//    @Override
-//    public String toString(){
-//        StringBuilder strBu = new StringBuilder(100)
-//                .append("Class : ")
-//                .append(getClass().getCanonicalName())
-//                .append("/n moduleType : ")
-//                .append(this.moduleType)
-//                .append("/n rStatus : ")
-//                .append(this.rStatus)
-//                .append("/n businessUnit : ")
-//                .append(this.businessUnit)
-//                .append("/n atSn : ")
-//                .append(this.atSn)
-//                .append("/n atRev : ")
-//                .append(this.atRev)
-//                .append("/n attachmentGrp : ")
-//                .append(this.attachmentGrp);
-//        
-//            return strBu.toString(); 
-//    }
+
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+    }
 }
