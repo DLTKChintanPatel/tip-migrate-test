@@ -1,7 +1,7 @@
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { TipPaginatedGridRowMetaData, TipPaginatedGridStateInfo } from "./grid.types";
 import lodash from 'lodash';
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<EventType, any> {
 	isPivotGridUpdated?: boolean;
@@ -9,7 +9,7 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 	isGridUninitializedAfterRecordCreation?: boolean;
 
 	
-	resetGridStateInfo(): void {
+	resetGridStateInfo(rowKeyProperty: string): void {
 		const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
 
 		this.gridStateInfo = {};
@@ -19,11 +19,22 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 		this.gridStateInfo.allSelectedRows = [];		
 		this.isGridUninitializedAfterRecordCreation = false;
 
+		this.gridStateInfo.isGridRowDeletionPerformed = false;
+		this.gridStateInfo.deletedRowMetaData = {};
+
 		this.gridStateInfo.listQueryInitiated = listQueryInitiated;
+		this.gridStateInfo.rowKeyProperty = rowKeyProperty;
 	}
 
 	setSelectedHeaderRowIndex(index: number): void {
 		this.gridStateInfo.selectedHeaderRowIndex = index;
+	}
+
+	setDeletionPerformed(deletionPerformed: boolean, deletedRowKey?: any): void {
+		this.gridStateInfo.isGridRowDeletionPerformed = deletionPerformed;
+		if (deletionPerformed && !isNullOrEmptyZeroAsNotNull(deletedRowKey)) {
+			this.gridStateInfo.deletedRowMetaData = this.getRowMetaDataByRowKey(deletedRowKey);
+		}
 	}
 
 	getListGridCurrentPageResults(): RowType[] {
@@ -60,4 +71,24 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
     getAllSelectedListRows(): RowType[] {
         return lodash.cloneDeep(this.gridStateInfo.allSelectedRows?.map(row => row.rowData) || []);
     }
+
+	getRowMetaDataByRowKey(key: any): TipPaginatedGridRowMetaData {
+		const keyString = this.gridStateInfo.rowKeyProperty;
+
+		let rowData = this.gridStateInfo.allSelectedRows?.find(row => row.rowKey == key);
+
+		if (isObjectNullOrEmpty(rowData)) {
+			const headerIndex = this.getListGridHeaderPageResults().findIndex(row => row[keyString] == key);
+			if (headerIndex >= 0) {
+				rowData = {
+					rowKey: key,
+					rowData: this.getListGridHeaderPageResults()[headerIndex],
+					rowIndex: headerIndex,
+					pageIndex: this.gridStateInfo.selectedHeaderRow.pageIndex
+				};
+			}
+		}
+
+		return rowData;
+	}
 }

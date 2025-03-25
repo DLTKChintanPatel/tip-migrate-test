@@ -142,16 +142,12 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
        
         if (this.vari) {
-            this.setPwadmin().then((data) => {
-				this.auditListGridConfig = this.listGridConfig();
-			});
+            this.setPwAdminAndLoadGridConfig();
             
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.angularDataService.returnLanguage();
-                this.setPwadmin().then((data) => {
-					this.auditListGridConfig = this.listGridConfig();
-				});
+                this.setPwAdminAndLoadGridConfig();
             });
         }
        
@@ -175,8 +171,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.queryArg.autoLoad = false;
             this.loadAuditList(this.domain.lastQuery);
         }
-
     }
+
+	setPwAdminAndLoadGridConfig(): void {
+		this.setPwadmin().then((data) => {
+			this.auditListGridConfig = this.listGridConfig();
+		});
+	}
 
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);
@@ -305,7 +306,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-        this.domain.gridStateInfo.rowKey = "amsn";
 		this.customStore = this.auditListGridComponent.setupCustomStoreForQuery("amsn", params, (params) => this.performListQuery(params));
 	}
 

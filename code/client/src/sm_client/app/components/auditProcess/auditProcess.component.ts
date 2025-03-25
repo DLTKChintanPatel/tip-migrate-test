@@ -187,6 +187,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
                     this.uiRouter.stateService.go('app.auditprocess.auditlist');
                 }
@@ -301,7 +302,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     reloadList(data: AuditListResponseDTO) {
-        this.domain.clearAndInitiate(false);
         
         this.domain.setAuditList(data.auditResponseDTO);
         this.domain.setCurrentGridResults(data.auditResponseDTO);
