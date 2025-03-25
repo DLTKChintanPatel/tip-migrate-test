@@ -264,13 +264,6 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         }
     }
 
-    saveAttachmentAndDataToDb() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.domain.instructionAttachmentBarCommon, this.domain.dmTemplateAttachmentBarCommon, this.domain.visibleAttachmentBarCommon])
-            .then(() => {
-                this.saveDataToDb();
-            });
-    }
-
     saveDataToDb () {
         if (this.domain.charDimPropertiesChanged) {
             this.prepareCharDimPropertiesForDB();
