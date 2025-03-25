@@ -2977,7 +2977,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     setDefectGridRow(key, defectCode: string) {
         for (const defect of this.dataObject.defectCodeList) {
             if (defect.defectCode === defectCode) {
-                if (this.gridRef) {
+                if (this.gridRef) {             //gridRef is the reference for the editorPreparing event that will be used when the defect code dropdown value changes.
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "failChainRequired", defect.forceFailChain === "T");
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "ncRequired", defect.forceNcCreation === "T");
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "defectCode", defectCode);
