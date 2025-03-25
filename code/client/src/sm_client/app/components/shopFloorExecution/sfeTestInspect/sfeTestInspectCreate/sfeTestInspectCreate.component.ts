@@ -574,7 +574,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorOptions.onValueChanged = (evt) => {
-                let key = e.row.data;
                 for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
                     if (this.dataObject.defectCodeList[i].defectCode == evt.value) {
                         e.component.cellValue(e.row.rowIndex, "failChainRequired", this.dataObject.defectCodeList[i].forceFailChain === "T");
