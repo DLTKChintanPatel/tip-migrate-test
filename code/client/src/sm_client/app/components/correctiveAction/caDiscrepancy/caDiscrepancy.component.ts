@@ -2423,7 +2423,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"businessUnit": this.userData.businessUnit,
 			"rStatus": 'A'
 		};
-		if (this.domain.caData?.caTypes.useCaToStdText === 'T') {
+		if (this.domain.caData?.caTypes?.useCaToStdText === 'T') {
 			params.module = 'CA';
 			params.type = this.domain.caData.caTypes.type;
 		}
