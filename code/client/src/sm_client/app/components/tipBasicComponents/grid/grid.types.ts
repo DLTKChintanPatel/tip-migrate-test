@@ -205,10 +205,13 @@ export type TipPaginatedGridStateInfo = {
 	"allSelectedRows"?: TipPaginatedGridRowMetaData[],
 	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
 	"listQueryInitiated"?: boolean,
-    "rowKey"?: string,	
 	"selectedRowIndexesInPage"?: Map<number, number[]>,
 	"selectedHeaderRowIndex"?: number,
 	"selectedHeaderRowPageIndex"?: number,   
+	"rowKeyProperty"?: string,
+	
+	"isGridRowDeletionPerformed"?: boolean,
+	"deletedRowMetaData"?: TipPaginatedGridRowMetaData
 }
 
 export type TipPaginatedGridRowMetaData = {

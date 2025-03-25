@@ -214,6 +214,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
                     this.uiRouter.stateService.go('app.itemmaster.itemmasterlist');
                 }
