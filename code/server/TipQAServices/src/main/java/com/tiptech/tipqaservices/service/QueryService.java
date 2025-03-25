@@ -1580,6 +1580,7 @@ public class QueryService {
             jtext = jtext.replaceAll("%4%", selectQuery);
         }
         jtext = jtext.replace(" GER", " GER" + varCnt);
+        jtext = jtext.replace(" gurte", " gurte" + varCnt);
         return jtext;
     }
 
