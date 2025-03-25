@@ -736,15 +736,18 @@ public class InspectionService {
 
         for(Map.Entry<String, List<InspectionCriteriaDTO>> entry : criteriaRecordMap.entrySet()){
             List<InspectionCriteriaDTO> separateList = entry.getValue();
-            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
-            if(countValidRecords == (long)separateList.size()){
-                List<BigDecimal> measureValues  = new ArrayList<>();
-                for(InspectionCriteriaDTO record: separateList){
+            List<BigDecimal> measureValues  = new ArrayList<>();
+            for(InspectionCriteriaDTO record: separateList){
+                if(!isNull(record.getMeasure())){
                     measureValues.add(new BigDecimal(record.getMeasure().toString()));
                 }
+            }
+            if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
                 for(InspectionCriteriaDTO record: separateList){
-                    record.setStddev(standardDeviation);
+                    if(!isNull(record.getMeasure())) {
+                        record.setStddev(standardDeviation);
+                    }
                 }
             }
         }
@@ -1521,6 +1524,13 @@ public class InspectionService {
             if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
                 long mtsn = memoService.saveMemo("IP", req.getIpPwadmin().getBusinessUnit(), req.getEditClosedComment(), ipRecord.getEditReversalMtsn());
                 ipRecord.setEditReversalMtsn(mtsn);
+            }
+
+            if ( isNullorEmpty(ipRecord.getOperationCode())) {
+                ipRecord.setOperationCode( ipSetup.getDfltKeyValue() );
+            }
+            if ( isNullorEmpty(ipRecord.getPartNumber())) {
+                ipRecord.setPartNumber( ipSetup.getDfltKeyValue() );
             }
 
             inspectionDAO.saveIpRecord( ipRecord );
@@ -5834,9 +5844,16 @@ public class InspectionService {
         SaveMultipleIpSpecCritRequestDTO response =  new SaveMultipleIpSpecCritRequestDTO();
         List<IpCriteria> ipCritList = new ArrayList<>();
         boolean duplicateFound = false;
+        IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         if(request.getIpCritList() != null && !(request.getIpCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
             for(IpCriteria ipCritRecord: request.getIpCritList()){
                 IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
+                String message = validateIpCriteria( ipCritRecord, ipSetup, true, request.getUserAcceptedWarnings() );
+                if ( StringUtils.isNotEmpty( message ) ) {
+                    response.setMessage( message );
+                    return response;
+                }
+                ipCritList.add(ipCritRecord);
                 critRequest.setCritCode(ipCritRecord.getCritCode());
                 critRequest.setOperationCode(ipCritRecord.getOperationCode());
                 critRequest.setPartNumber(ipCritRecord.getPartNumber());
@@ -5851,10 +5868,9 @@ public class InspectionService {
                     ipCritRecord.setError("T");
                     duplicateFound = true;
                 }
-                else{
+                else {
                     ipCritRecord.setError("F");
                 }
-                ipCritList.add(ipCritRecord);
             }
             if(duplicateFound){
                 response.setMessage("IP_CRIT_EXIST");

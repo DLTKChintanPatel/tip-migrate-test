@@ -409,11 +409,11 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.queryData.partType = "";
     }
 
-    async handleEnterKey(): Promise<void> {
+    handleEnterKey(): void {
         if (!this.isFromUIConfig) {
             if (!this.handlingEnter) {
                 this.handlingEnter = true;
-                await this.performQuery();
+                this.performQuery();
                 setTimeout(() => {
                     this.handlingEnter = false;
                 }, 250);
@@ -421,18 +421,14 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }
     }
 
-   async performQuery() : Promise<void> {
-       if(this.domain.gridStateInfo){
-        this.domain.gridStateInfo = {};
-        this.domain.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
-        this.domain.gridStateInfo.pageData = new Map<number, any[]>();
-        this.domain.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
-        this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
-		this.domain.gridStateInfo.allSelectedRows = [];
-       }
-       this.domain.loadOptions = {};
-       this.navToTab('app.itemmaster.itemmasterlist');
-    }
+	performQuery() : void {
+		if(this.domain.gridStateInfo) {
+			this.domain.resetGridStateInfo("partNumber");
+		}
+		
+		this.domain.gridStateInfo.listQueryInitiated = true;
+		this.navToTab('app.itemmaster.itemmasterlist');
+	}
 
     clear() : void {
         this.initializeVariables();

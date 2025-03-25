@@ -236,8 +236,15 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
         String errorMsg = null;
         Connection connection = null;
+        boolean isDatabaseAlreadyExist = false;
         try {
             connection = DatabaseConnection.makeConnection(connectionSettings);
+
+            isDatabaseAlreadyExist = isExistingDatabase(connection, databaseType, databaseName);
+            if (isDatabaseAlreadyExist) {
+                return;
+            }
+
             if("mssql".equalsIgnoreCase(databaseType)){
                 String sql = "CREATE DATABASE " + databaseName;
                 DatabaseConnection.runSql(connection,sql);
@@ -321,31 +328,26 @@ public class CreateDatabaseActionListeners implements ActionListener {
             errorMsg = e.getMessage();
         } finally {
             DatabaseConnection.isProcessCompletedWithError = false;
-            boolean isDatabaseAlreadyExist = false;
-            if (errorMsg != null && (errorMsg.toLowerCase().contains("database '" + databaseName.toLowerCase() + "' already exists") ||
-                    errorMsg.toLowerCase().contains("user name '" + username.toLowerCase() + "' conflicts with another user"))) {
-                isDatabaseAlreadyExist = true;
-                errorMsg = "The database creation has failed and the schema was dropped for the following reason:\n" + errorMsg;
-                showError(errorMsg);
-            }
-
-            if (errorMsg != null && !isDatabaseAlreadyExist) {
-                Log.appendLog("\n  The database creation has failed. Dropping the schema...");
-                boolean isSuccess = false;
-                if (connection != null || !"mssql".equalsIgnoreCase(databaseType)) {
-                    int threshold = 10;
-                    for (int i = 1; !isSuccess && i <= threshold; ++i) {
-                        isSuccess = dropDatabaseOnUnsuccessfulDatabaseCreation(connection, connectionSettings, dbaUsername, dbaPassword, databaseName);
-                        Thread.sleep(2000);
+            if (!isDatabaseAlreadyExist) {
+                boolean isDatabaseDropConfirmed = takeConfirmationBeforeDroppingDatabase(errorMsg, databaseName, username);
+                if (isDatabaseDropConfirmed) {
+                    Log.appendLog("\n  The database creation has failed. Dropping the schema...");
+                    boolean isSuccess = false;
+                    if (connection != null || !"mssql".equalsIgnoreCase(databaseType)) {
+                        int threshold = 10;
+                        for (int i = 1; !isSuccess && i <= threshold; ++i) {
+                            isSuccess = dropDatabaseOnUnsuccessfulDatabaseCreation(connection, connectionSettings, dbaUsername, dbaPassword, databaseName);
+                            Thread.sleep(2000);
+                        }
+                    } else {
+                        Log.appendLog("Connection error while dropping database");
                     }
-                } else {
-                    Log.appendLog("Connection error while dropping database");
-                }
 
-                if (isSuccess) {
-                    Notifications.clearNotifications();
-                    errorMsg = "The database creation has failed and the schema was dropped for the following reason:\n" + errorMsg;
-                    showError(errorMsg);
+                    if (isSuccess) {
+                        Notifications.clearNotifications();
+                        errorMsg = "The database creation has failed and the schema was dropped for the following reason:\n" + errorMsg;
+                        showError(errorMsg);
+                    }
                 }
             }
             Notifications.showNotification();
@@ -667,5 +669,73 @@ public class CreateDatabaseActionListeners implements ActionListener {
         sql = sql.concat("/");
 
         return sql;
+    }
+
+    public boolean isExistingDatabase(Connection connection, String databaseType, String databaseName) {
+        boolean isDatabaseAlreadyExist = false;
+        try {
+            isDatabaseAlreadyExist = checkDatabaseExistence(connection, databaseType, databaseName);
+            if (isDatabaseAlreadyExist) {
+                String errorMsg = databaseName + " database/user already exists.";
+                Log.appendLog(errorMsg + "\n");
+                showError(errorMsg);
+            }
+        } catch (Exception e) {
+            isDatabaseAlreadyExist = true;
+            e.printStackTrace();
+            Log.appendLog("Error occurred while checking database existence: " + e.getMessage());
+        }
+        return isDatabaseAlreadyExist;
+    }
+
+    private boolean checkDatabaseExistence(Connection connection, String databaseType, String databaseName) throws SQLException {
+        boolean isDbExists = false;
+        String sql = null;
+        if ("mssql".equalsIgnoreCase(databaseType)) {
+            sql = "select count(*) from sys.databases where name =" + "'" + databaseName + "'";
+        } else if ("oracle".equalsIgnoreCase(databaseType)) {
+            sql = "select count(*) from all_users where upper(username) = upper('" + databaseName + "')";
+        }
+
+        ResultSet rs = DatabaseConnection.executeSql(connection, sql);
+        rs.next();
+        isDbExists = rs.getInt(1) > 0;
+        rs.close();
+
+        return isDbExists;
+    }
+
+    private boolean takeConfirmationBeforeDroppingDatabase(String errorMsg, String databaseName, String username) {
+        boolean isExistingDatabase = false;
+        boolean isDatabaseDropConfirmed  = false;
+
+        if (errorMsg != null) {
+            errorMsg = "The database creation has failed for the following reason:\n" + errorMsg;
+            showError(errorMsg);
+            if (errorMsg.toLowerCase().contains("database '" + databaseName.toLowerCase() + "' already exists") ||
+                    errorMsg.toLowerCase().contains("user name '" + username.toLowerCase() + "' conflicts with another user")) {
+                isExistingDatabase = true;
+            }
+        }
+
+        // Add confirmation logic before the drop operation
+        if (errorMsg != null && !isExistingDatabase) {
+            isDatabaseDropConfirmed  = showConfirmationModal("Database " + databaseName + " is about to be dropped. Confirm?");
+            if (!isDatabaseDropConfirmed ) {
+                Log.appendLog("The database creation has failed and database drop operation canceled.");
+            }
+        }
+        return isDatabaseDropConfirmed;
+    }
+
+    private boolean showConfirmationModal(String message) {
+        int result = JOptionPane.showConfirmDialog(createNewDatabaseGUI,
+                message,
+                "Confirmation",
+                JOptionPane.YES_NO_OPTION);
+        if (result == JOptionPane.YES_OPTION) {
+            return true;
+        }
+        return false;
     }
 }

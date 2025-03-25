@@ -469,6 +469,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 this.setRecord( data.critRecord);
 
                 this.ipCommonCriteriaDomain.isReactivating = false;
+                this.ipCommonCriteriaDomain.customDataEdited = false;
             }
             return isSuccess;
         } );
