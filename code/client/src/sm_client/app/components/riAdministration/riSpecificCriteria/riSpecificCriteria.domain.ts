@@ -13,6 +13,7 @@ import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { UserData } from 'src/sm_client/app/common/user/user';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes;
 
@@ -60,6 +61,10 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     workInstructions: any;
     isCritCreated: boolean;
     newSpecCritList: RiCriteria[];
+    instructionAttachmentBarCommon: TipAttachmentBarComponent;
+    dmTemplateAttachmentBarCommon: TipAttachmentBarComponent;
+    visibleAttachmentBarCommon: TipAttachmentBarComponent;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     constructor () {
         super();
@@ -262,7 +267,12 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
         };
         this.copyWizQuery = {};
     }
-
+    
+    setAttachmentBarsInCommon(instructionAttachmentBar: TipAttachmentBarComponent, dmTemplateAttachmentBar: TipAttachmentBarComponent, visibleAttachmentBar: TipAttachmentBarComponent) {
+        this.instructionAttachmentBarCommon = instructionAttachmentBar;
+        this.dmTemplateAttachmentBarCommon = dmTemplateAttachmentBar;
+        this.visibleAttachmentBarCommon = visibleAttachmentBar;
+    }
 }
 
 interface RiSpecificCriteriaQueryData {
