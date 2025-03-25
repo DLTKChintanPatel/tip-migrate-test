@@ -24,9 +24,7 @@ import { UIRouter } from '@uirouter/core';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { ExtendedCaRecord } from '../../correctiveAction/correctiveAction.domain';
 import lodash from 'lodash';
-import { CaStdLinesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model';
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
-import { CaStdLines } from 'src/sm_client/app/common/dataservice/domain/caStdLines.model';
 import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
@@ -460,7 +458,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 							});
 							processPromises.push(promise);
 						} else if (caType.caTypeExt.discrepancyDesc) {
-							let promise = this.handleDefaultDiscrepanyData(caType).then(()=>{
+							let promise = this.handleDefaultDiscrepanyData(caType.caTypeExt.discrepancyDesc).then(()=>{
 								this.params.parentLines[index].loadDefaultDiscrepancyDesc = true;
 								this.params.parentLines[index].discrepSourceMtsn = this.discrepSourceMtsn;
 								this.params.parentLines[index].discrepSourceBU = this.userData.businessUnit;
@@ -533,12 +531,12 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		return lodash.get(lineData, "discrepSourceMtsn", 0) > 0;
 	}
 
-	handleDefaultDiscrepanyData(caType: CaType): Promise<void> {
+	handleDefaultDiscrepanyData(discrepancyDesc: string): Promise<void> {
 		if (!this.caTypeDiscrepancyLoaded) {
 			this.caTypeDiscrepancyLoaded = true;
-			return this.getDefaultDiscrepancyDescData(caType)
+			return this.getDefaultDiscrepancyDescData(discrepancyDesc)
 				.then((discrepancyDescData)=>{
-					this.discrepSourceMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
+					this.discrepSourceMtsn = discrepancyDescData.standardTextMtsn;
 					this.setStandardTextAttachSettings(discrepancyDescData);
 					return this.copyAttachmentGrpFrmStandTextToDiscrepancy();
 				});
@@ -547,38 +545,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		}
 	}
 
-	getDefaultDiscrepancyDescData(caType: CaType): Promise<CaStdLines & GStandardText & {moduleType?: string}> {
-		let discrepancyDesc = caType.caTypeExt.discrepancyDesc;
-		let discrepancyDescTable = caType.caTypeExt.discrepancyDescTable;
-		if (discrepancyDescTable == 'CaStdLines') {
-			return this.getMessageNumFromCaStdLines (caType, discrepancyDesc);
-		} else if (discrepancyDescTable == 'GStandardText') {
-			return this.getMessageNumFromGStandardText (discrepancyDesc);
-		}
-	}
-
-	getMessageNumFromCaStdLines(caType: CaType, discrepancyDesc: string): Promise<CaStdLines & {moduleType?: string}>  {
-		let params: CaStdLinesRequestDTO = {
-			"businessUnit":   this.userData.businessUnit,
-			"caType":         caType.type,
-			"useCaToStdText": caType.useCaToStdText,
-			"messagenum":     discrepancyDesc
-		};
-
-		return firstValueFrom(this.tipSharedService.angularDataService.getStandardText(params).pipe(map(response => response.body)))
-			.then(result => {
-				if (result.message) {
-					let warningMessage = result.message;
-					this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-					return {};
-				} else {
-					this.discrepSourceModule = "CA";
-					return { ...result.standardTexts[0], "moduleType": this.discrepSourceModule };
-				}
-			});
-	}
-
-	getMessageNumFromGStandardText(discrepancyDesc: string): Promise<GStandardText & {moduleType?: string}> {
+	getDefaultDiscrepancyDescData(discrepancyDesc: string): Promise<GStandardText & {moduleType?: string}> {
 		let params: StandardTextListRequestDTO = {
 			"standardText": {
 				"appliesToCaDiscrepancy": 'T',
