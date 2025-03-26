@@ -52,6 +52,14 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
         this.dmOnly = dmOnly;
     }
 
+    public AttachmentRequestDTO(String moduleType, String rStatus, long attachmentGrp, String businessUnit, long attachmentGrpTemplate) {
+        this.moduleType = moduleType;
+        this.rStatus = rStatus;
+        this.attachmentGrp = attachmentGrp;
+        this.businessUnit = businessUnit;
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+    }
+
     public AttachmentRequestDTO() {
     }
 
