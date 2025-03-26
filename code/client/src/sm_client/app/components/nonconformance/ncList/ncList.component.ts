@@ -272,6 +272,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     queryNc($event: QueryParamsType): void {
+        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
 		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.isPivotGridUpdated = false;
         this.loadNcListGrid($event.params, $event.querySource);
@@ -999,6 +1000,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
                                 this.unlockNc(this.domain.getNcData().ncsn, true);
                             }
                         }
+                    }
+                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
+                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     break;
                 }

@@ -5045,6 +5045,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             this.domain.previousState = null;
                         }
                     }
+                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
+                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
+                    }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);

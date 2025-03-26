@@ -1673,6 +1673,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                 this.domain.setNcData(data.nonconformanceDTO);
                 this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                 this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
@@ -1715,6 +1716,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                 this.domain.setNcData(data.nonconformanceDTO);
                 this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                 this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
