@@ -145,6 +145,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     previousLock: boolean = false;
     nextRowIndex: number = -1;
     reverseComments: string;
+    stateToReturnFromParent: string = null;
    
     
     constructor () {
@@ -209,6 +210,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         this.amIdentificationParams = {};
         this.allowPreviousModule = false;
         this.popupCodeSetupData = null;
+        this.stateToReturnFromParent = null;
     }
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
@@ -356,6 +358,15 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         console.log(`SETTING RETURN STATE: ${caReturnState}`);
         this.caReturnState = caReturnState;
     }
+
+    getStateToReturnFromParent() {
+        return this.stateToReturnFromParent;
+    }
+
+    setStateToReturnFromParent(stateToReturnFromParent) {
+        this.stateToReturnFromParent = stateToReturnFromParent;
+    }
+
 
     getPaddedSn ( casn ) {
         if ( casn != null ) {

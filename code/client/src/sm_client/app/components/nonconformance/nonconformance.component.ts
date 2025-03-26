@@ -2457,19 +2457,20 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             "workSupervisor":       "workSupervisor"
         };
         let params: LinkedCaCreationParams = {
-            "parentRecord":      this.domain.ncData.ncRecord,     //Object from where you want to copy data to CA identification
-            "parentLines":       this.domain.ncData.nclines,       //Object(s) from where you want to copy data to CA Discrepancy
-            "propertyMap":       new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
-            "currentModule":     'NC',           //Module in which you are currently in
-            "letterFieldName":   'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
-            "allowLetterSelect": true,     //If you want to create CA using multiple letter then true, else false
-            "defaultLine":       null,     //allowLetterSelect is false than set the current line as default line
-            "caDataField":       'canumber',       //casn or canumber in defaultLine/parentLines
-            "moduleFk":          this.domain.ncType.ncTypePk,
-            "moduleRev":         this.domain.ncType.typeRev,
-            "moduleName":        "NC",
-            "moduleSn":          this.domain.ncData.ncRecord.ncsn,
-            "screenName":        "ncIdentification"
+            "parentRecord":             this.domain.ncData.ncRecord,     //Object from where you want to copy data to CA identification
+            "parentLines":              this.domain.ncData.nclines,       //Object(s) from where you want to copy data to CA Discrepancy
+            "propertyMap":              new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
+            "currentModule":            'NC',           //Module in which you are currently in
+            "letterFieldName":          'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
+            "allowLetterSelect":        true,     //If you want to create CA using multiple letter then true, else false
+            "defaultLine":              null,     //allowLetterSelect is false than set the current line as default line
+            "caDataField":              'canumber',       //casn or canumber in defaultLine/parentLines
+            "moduleFk":                 this.domain.ncType.ncTypePk,
+            "moduleRev":                this.domain.ncType.typeRev,
+            "moduleName":               "NC",
+            "moduleSn":                 this.domain.ncData.ncRecord.ncsn,
+            "screenName":               "ncIdentification",
+            "stateToReturnFromParent":  this.domain.stateToReturn
         };
 
         if (this.domain.ncData.nclines.length == 1) {

@@ -16,6 +16,7 @@ export const caIdentificationState: Ng2StateDeclaration = {
     "fromModule":                     null,
     "caReturnStateCasn":              null,
     "goToApprovals":                  false,
-    "flowOverItemMasterDataSegments": false
+    "flowOverItemMasterDataSegments": false,
+    "stateToReturnFromParent":        null
   }
 };
