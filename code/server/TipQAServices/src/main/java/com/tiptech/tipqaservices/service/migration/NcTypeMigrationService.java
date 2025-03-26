@@ -1,7 +1,9 @@
 // LINT_TAG 6FAC7A0F93EF02599ED0381C415E1FD43EAF4963B61915540462556E202A5019
 package com.tiptech.tipqaservices.service.migration;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
@@ -14,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -45,6 +48,9 @@ import static java.util.Objects.isNull;
 
 @Service(value = "NcTypeMigrationService")
 public class NcTypeMigrationService extends BaseMigrationService {
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     final String recordType = "NC Type";
     final String ImportExportKeyForList = "ncTypeList";
     final String approvalGroupRelationLabel = "NC Type to ApprovalGroup Relation";
@@ -299,8 +305,14 @@ public class NcTypeMigrationService extends BaseMigrationService {
         return ListUtils.groupList(list, isReadableSetup ? NcTypDisCdRel::getParentRecordBusinessUnitKey : NcTypDisCdRel::getNcType);
     }
 
-    public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
+    public BaseDTO importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
+        BaseDTO response = new BaseDTO();
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getNcTypeList().isEmpty()) {
+            GBusinessUnit userLoggedInBu = businessUnitDAO.getGBusinessUnit( userInfo.getBusinessUnit() );
+            if ("T".equals(userLoggedInBu.getBuIsMasterBu())) {
+                response.setMessage("NC_TYPES_CANNOT_BE_IMPORTED_TO_MASTER_BU");
+                return response;
+            }
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             try {
                 Date currentDate = dateUtils.getCurrentUTCDate();
@@ -319,6 +331,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
                 importTracker.logExceptionInBatch(recordType, ex);
             }
         }
+        return response;
     }
 
     private void importChildEntityRecords(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {

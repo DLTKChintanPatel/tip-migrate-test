@@ -1955,6 +1955,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         currentGridResults.push(data.auditIdentificationData.amRecord);
                         this.domain.setCurrentGridResults(currentGridResults);
                         this.domain.currentAuditRecordIndex = this.domain.getCurrentGridResults().length - 1;
+
+						if (isAuditCreating) {
+							this.domain.isGridUninitializedAfterRecordCreation = true;
+						}
                     }
                     this.unlockAudit(false);
                     this.clearRecordChanged();
