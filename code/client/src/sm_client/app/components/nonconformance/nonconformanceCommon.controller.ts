@@ -237,6 +237,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     recordLockIsProcessing: boolean = false;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
+	ncLineItemOrig: NcLineItem;
     
    
 
@@ -819,7 +820,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         for (let i = 0; i < dataToSave.length; ++i) {
             dataToSave[i].docRevision = docRevision;
         }
-        let ncsn = updatingParentNc ? this.domain.ncRecordSaved.ncsn : this.ncRecord.ncsn;
+        let ncsn = updatingParentNc ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn : this.ncRecord.ncsn;
         
         if (ncsn && this.domain.isCustomDataLoading != true) {
             let params: NcCustomDataSaveRequestDTO = {
@@ -2318,5 +2319,79 @@ export class NonconformanceCommonController extends BaseComponentController {
         } else {
             ncRecord.ncLotControlled = 'F';
         }
+    }
+
+    saveParentNcInfo(): void {
+        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {
+            "parentNcData":         lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData),
+            "ncsn":                 this.ncRecord.ncsn,
+            "ncnumber":             this.ncRecord.ncnumber,
+            "ncFailChain":          this.ncRecord.ncFailChain,
+            "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+            "ncLineDCompSerialNum": this.ncRecord.ncLineDCompSerialNum,
+            "ncLineItem":           this.ncLineItem,
+            "ncLetter":             this.ncLineItem.ncLetter,
+            "lineNumber":           this.ncLineItem.lineNumber,
+            "docRevision":          this.ncLineItem.revision,
+            "isTextRevised":        this.ncLineItem.isTextRevised,
+            "dispMtsn":             this.ncLineItem.dispMtsn,
+            "dispDescription":      this.ncLineItem.dispDescription,
+            "isInvestTextRevised":  this.ncLineItem.isInvestTextRevised,
+            "investigationMtsn":    this.ncLineItem.investigationMtsn,
+            "ncInvestigation":      this.ncLineItem.ncInvestigation,
+            "nclines":              this.ncData.nclines,
+            "nclinesD":             this.ncData.nclinesD,
+            "previousState":        this.tipSharedService.stateInfoService.getCurrentState(),
+        }
+    }
+
+    initiateChildNcCreation(ncType: NcTypeExtDTO): void {
+        this.ncData = this.domain.getNcData();
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
+        this.ncData.ncsn = 0;
+        this.ncData.ncnumber = ncType.typeCode + "-NEW";
+        this.ncData.ncStatus = "NEW";
+        let newNcRecord: ExtendedNonconform = {
+            "ncsn":                 0,
+            "ncnumber":             ncType.typeCode + "-NEW",
+            "ncType":               ncType.typeCode,
+            "ncFailChain":          this.ncRecord.ncFailChain,
+            "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+            "ncLocation":           this.ncRecord.ncLocation,
+            "ncProject":            this.ncRecord.ncProject,
+            "ncContract":           this.ncRecord.ncContract,
+            "ncPriority":           this.ncRecord.ncPriority,
+            "modLinkFrom":          'NC',
+            "modLinkSn":            this.ncRecord.ncsn,
+            "originatingWorkOrder": this.ncRecord.workOrder,
+            "ncEndItemSn":          this.ncRecord.ncEndItemSn,
+            "ncLotQty":             1,
+            "ncQtyInsp":            1,
+            "ncQtyNc":              1,
+            "ncSerials":            this.ncRecord.ncSerials,
+        };
+        this.ncData.ncRecord = newNcRecord;
+        this.ncData.serialMaster = [];
+        if (this.ncLineItem.dispPn) {
+            this.ncData.ncPn = this.ncLineItem.dispPn;
+            this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+        }
+        if (this.ncLineItem.dispPnSn) {
+            this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+            this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+        }
+        this.loadPartNumberDetailsForChildNc(this.ncData.ncRecord).then(() => {
+            this.domain.setNcData(this.ncData);
+            this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
+            this.ncType = ncType;
+            this.domain.setNcType(this.ncType);
+            this.domain.ncTypeObject = this.ncType;
+            this.domain.isNcCreateInit = true;
+            this.saveParentNcInfo();
+            this.domain.stateToReturn = this.tipSharedService.stateInfoService.getCurrentState();
+            this.domain.childNcNotSaved = true;
+            this.domain.isNcCreateInit = true;
+            this.navigateToIdentification(null, true);
+        });
     }
 }
