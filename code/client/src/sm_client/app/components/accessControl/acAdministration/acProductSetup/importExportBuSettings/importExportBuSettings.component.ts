@@ -589,7 +589,10 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                     this.importExportBuSettingsService.importBuSettings(this.attachedDocuments[0].file,
                         res == MESSAGE_DIALOG_BOX.YES,
                         this.userData.businessUnit)
-                        .subscribe(() => {
+                        .subscribe((data) => {
+                            if (data.message) {
+                                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                            }
                             this.loadAllTypes();
                         });
                 }

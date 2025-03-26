@@ -214,7 +214,7 @@
                                 <input id='charManagementFormView9' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.target" [(ngModel)]="currentBubbleRow.target" [disabled]="!charDimEnabled" class="form-control"/>
                             </div>
                         </div>
-                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'B' || currentBubbleRow.toleranceType == 'U' || currentBubbleRow.toleranceType == 'T'">
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'B' || currentBubbleRow.toleranceType == 'U'">
                             <div class="col-sm-5">
                                 <label class="pull-right"> {{ vari[0].BILETERAL_TOLERANCE}}</label>
                             </div>
