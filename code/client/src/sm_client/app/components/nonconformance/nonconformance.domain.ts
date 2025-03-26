@@ -72,7 +72,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     childNcNotSaved: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     updateTcModalRecord: CreateTcModalRecord;
-    dispositionNeedsToBeSaved: boolean;
     lockedByOther: boolean;
     userData: any;
     memoMap: Map<string, string>;
@@ -128,7 +127,6 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     ncLineItemSaved: NclineD;
     ncDataSaved: NonconformanceDTO;
     savedOvrWriteTaskPlan: boolean;
-    parentNcData: Nonconform;
     fromPartSerialModal: boolean = false;
     partSerialModalParentNc: number;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -192,8 +190,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
 	gridStateInfo?: TipPaginatedGridStateInfo;
     ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
-    childNcSaved: boolean = false;
-
+    isFromChildNc: boolean;
 	lastInsertedTempTpsn: number;
 
     constructor () {
@@ -260,13 +257,12 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
-        this.dispositionNeedsToBeSaved = false;
         this.ncDispositionHidden = false;
         this.isHistoryModalOpen = false;
         this.clearMemoText();
         this.defaultContacts = [];
 		this.initGridStateInfo();
-	    this.childNcSaved = false;
+        this.isFromChildNc = false;
     }
 
 	initGridStateInfo() {

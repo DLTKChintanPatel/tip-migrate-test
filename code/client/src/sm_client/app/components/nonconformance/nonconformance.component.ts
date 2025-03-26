@@ -4,8 +4,7 @@ import { NotificationService } from '../../common/notification/notification.serv
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
-import { ExtendedNonconformanceDTO, NonconformanceCommonController } from './nonconformanceCommon.controller';
-import $log from 'hlog';
+import { ExtendedNonconformanceDTO, NcLineItem, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import lodash, { isNull } from 'lodash';
 import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
@@ -922,8 +921,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     childNcCreationDone() {
-        this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
-        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.angularDataService.nonconformSavedData.previousState);
+        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState);
     }
 
     setRecord(record): void {
@@ -1840,10 +1838,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     canClickDone(): boolean {
-        return Boolean(this.domain.stateToReturn);
+        return Boolean(this.domain.stateToReturn) || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData);
     }
 
-    processNcToNxtState(): void {
+        processNcToNxtState(): void {
         let request = {
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
@@ -1855,19 +1853,41 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             .subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setNcData(data);
+                    let editingLineItem: NcLineItem = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem;
+                    if(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdiscrepancy" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy") {
+                        if(!isNullOrEmpty(this.domain.ncData.nclines)) {
+                            let index: number = this.domain.ncData.nclines.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter);
+                            if(index == -1) {
+                                this.domain.ncData.nclines.push(editingLineItem);
+                                this.domain.ncData.nclines.sort();
+                            } else {
+                                this.domain.ncData.nclines[index] = editingLineItem;
+                            }
+                        } else {
+                            this.domain.ncData.nclines.push(editingLineItem);
+                        }
+                    }
+                    if(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdisposition" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition") {
+                        if(!isNullOrEmpty(this.domain.ncData.nclinesD)) {
+                            let index: number = this.domain.ncData.nclinesD.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter && lineItem.lineNumber === editingLineItem.lineNumber);
+                            if(index == -1) {
+                                this.domain.ncData.nclinesD.push(editingLineItem);
+                            } else {
+                                this.domain.ncData.nclinesD[index] = editingLineItem;
+                            }
+                        } else {
+                            this.domain.ncData.nclinesD.push(editingLineItem);
+                        }
+                    }
                     this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
                     this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();
                     this.domain.selectedListRow = data;
                     this.setHeaderInfo(this.domain.getNcData().ncRecord);
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
+                    this.domain.isFromChildNc = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData);
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
-                    let stateToGo = null;
-                    if (!this.domain.isShopFloorNc) {
-                        stateToGo = 'app.nonconformance.ncdisposition';
-                    } else {
-                        stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
-                    }
+                    let stateToGo = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState;
                     this.tipSharedService.uiRouter.stateService.go(stateToGo, params, { "reload": stateToGo });
                     if(this.domain.previousStateToReturn) {
                         this.domain.stateToReturn = this.domain.previousStateToReturn;
@@ -1902,7 +1922,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.fromPartSerialModal = false;
             this.domain.partSerialModalParentNc = 0;  
-        } else if (this.domain.previousState && !this.domain.childNcNotSaved && !this.domain.childNcSaved) {
+        } else if (this.domain.previousState && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             let params = {
                 "ncsn": null,
                 "risn": null,

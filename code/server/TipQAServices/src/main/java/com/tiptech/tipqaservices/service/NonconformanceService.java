@@ -2772,27 +2772,64 @@ public class NonconformanceService {
                     //Save childNcsn in ncLine/ncLineD items on creation of child NC
                     if(req.isCreateFromDiscrepancy()){
                         Ncline ncLine = nonconformanceDAO.getNcline(req.getParentNcsn(), req.getParentNcLetter(), req.getBusinessUnit());
-                        if(ncLine != null){
-                            Ncline updatesNcline = new Ncline();
+                        Ncline updatesNcline = new Ncline();
+                        setDeafultNclineFields(updatesNcline);
+                        if(!isNull(ncLine)) {
                             BeanUtils.copyProperties(ncLine, updatesNcline, getNullPropertyNames(ncLine));
+                            if(!isNull(req.getParentNcLineItem())) {
+                                BeanUtils.copyProperties(req.getParentNcLineItem(), updatesNcline, getNullPropertyNames(req.getParentNcLineItem()));
+                            }
                             updatesNcline.setChildDocNcsn(newNcsn);
                             if (!isNullorEmpty(request.getNcPn())) {
                                 updatesNcline.setDispPn(request.getNcPn());
                             }
                             updatesNcline.setRevision(ncLine.getRevision() + 1);
                             nonconformanceDAO.updateNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
+                        } else if(!isNull(req.getParentNcLineItem())) {
+                            BeanUtils.copyProperties(req.getParentNcLineItem(), updatesNcline, getNullPropertyNames(req.getParentNcLineItem()));
+                            updatesNcline.setNdate(dateUtils.getCurrentUTCDate());
+                            updatesNcline.setLoginid(req.getLoginId());
+                            updatesNcline.setBusinessUnit(req.getBusinessUnit());
+                            if(!isNullorEmpty(updatesNcline.getReferenceDesignator())){
+                                updatesNcline.setReferenceDesignator(updatesNcline.getReferenceDesignator().toUpperCase());
+                            }
+                            updatesNcline.setChildDocNcsn(newNcsn);
+                            if (!isNullorEmpty(request.getNcPn())) {
+                                updatesNcline.setDispPn(request.getNcPn());
+                            }
+                            updatesNcline.setRevision(1);
+                            nonconformanceDAO.saveNcLine(updatesNcline, updatesNcline.getNcDesc(), updatesNcline.getNcInvestigation());
                         }
                     }else if(req.isCreateFromDisposition()){
                         NclineD oldNclineD = nonconformanceDAO.getNclineD(req.getParentNcsn(), req.getBusinessUnit(), req.getParentNcLetter(), req.getParentLineNumber());
-                        if(oldNclineD != null){
-                            NclineD updatesNclineD = new NclineD();
+                        NclineD updatesNclineD = new NclineD();
+                        if(oldNclineD != null) {
                             BeanUtils.copyProperties(oldNclineD, updatesNclineD, getNullPropertyNames(oldNclineD));
+                            if(!isNull(req.getParentNcLineD())) {
+                                String[] excludedProperties = {"ndate", "nclineDPk", "loginid"};
+                                BeanUtils.copyProperties(req.getParentNcLineD(), updatesNclineD, ArrayUtils.addAll(getNullPropertyNames(req.getParentNcLineD()), excludedProperties));
+                            }
                             updatesNclineD.setChildDocNcsn(newNcsn);
                             if (!isNullorEmpty(request.getNcPn())) {
                                 updatesNclineD.setDispPn(request.getNcPn());
                             }
                             updatesNclineD.setRevision(updatesNclineD.getRevision() + 1);
+                            if(!isNullorEmpty(updatesNclineD.getReferenceDesignator())){
+                                updatesNclineD.setReferenceDesignator(updatesNclineD.getReferenceDesignator().toUpperCase());
+                            }
+                            updateNclineDMemoText(updatesNclineD);
                             nonconformanceDAO.updateNcLineD(updatesNclineD);
+                        } else if(!isNull(req.getParentNcLineD())) {
+                            BeanUtils.copyProperties(req.getParentNcLineD(), updatesNclineD, getNullPropertyNames(req.getParentNcLineD()));
+                            updatesNclineD.setNdate(dateUtils.getCurrentUTCDate());
+                            updatesNclineD.setLoginid(req.getLoginId());
+                            updatesNclineD.setRevision(1);
+                            updatesNclineD.setBusinessUnit(req.getBusinessUnit());
+                            updateNclineDMemoText(updatesNclineD);
+                            if(!isNullorEmpty(updatesNclineD.getReferenceDesignator())){
+                                updatesNclineD.setReferenceDesignator(updatesNclineD.getReferenceDesignator().toUpperCase());
+                            }
+                            nonconformanceDAO.saveNcLineD(updatesNclineD);
                         }
                     }
 
@@ -4305,26 +4342,26 @@ public class NonconformanceService {
         NclineListDTO response = new NclineListDTO();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         //Do not create child NC at status WPD
 //        Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
 //        NcType ncType = ncTypeDAO.getNcType(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
 //        Force to create child NC
-//        if(("WPD".equals(ncRecord.getNcStatus()) && "F".equals(ncType.getActivateDis()))){
-//            for(Ncline ncLine : req.getNcLineList()){
-//                GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), ncLine.getBusinessUnit());
-//                if("T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
-//                    List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
-//                    NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
-//                    if("F".equals(ncPwadmin.getAllowDocumentCreation())){
-//                        response.setMessage("SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC");
-//                    }else{
-//                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
-//                    }
-//                    return response;
-//                }
-//            }
-//        }
-//        }
+        if(("F".equals(ncType.getActivateDis())) && !isNull(req.getNcLineList())){
+            for(Ncline ncLine : req.getNcLineList()){
+                GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), businessUnits);
+                if("T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
+                    List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
+                    NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+                    if("F".equals(ncPwadmin.getAllowDocumentCreation())){
+                        response.setMessage("SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC");
+                    }else{
+                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
+                    }
+                    return response;
+                }
+            }
+        }
         List<Ncline> nclineListResponse = new ArrayList<>();
         List<Ncline> nclineList = req.getNcLineList();
         List<Ncline> nclineListFromDb = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
@@ -5656,7 +5693,7 @@ public class NonconformanceService {
                 }
                 ncAppr.setRevision(aNonconformance.getNcRev());
                 ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                ncAppr.setAsmntOrder(new Long(0));
+                ncAppr.setAsmntOrder(0L);
                 nonconformanceDAO.saveNcAppr(ncAppr);
             }
             if(aNonconformance.getPartExtendedCost() != null && !(aNonconformance.getPartExtendedCost().compareTo(BigDecimal.ZERO) == 0)) {
@@ -6866,7 +6903,7 @@ public class NonconformanceService {
                                 0L, ncRecord.getNcsn(), nclineD.getNcLetter(), nclineD.getLineNumber(), nclineD.getBusinessUnit(), temp.getTaskCode(),
                                 temp.getTaskDesc(), temp.getTaskPlanMtsn(), temp.getAttachGrpTaskPlan(), isNullorEmpty(taskPlanText.getMemoHtml()) ? "F" : "T" , "F",
                                 "F", 1L, loginId, 1L, 0L, 0L,
-                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
+                                (long) sequenceNumber, 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
                         ncTaskPlans.add(task);
                         sequenceNumber++;
                      }
@@ -9903,7 +9940,7 @@ public class NonconformanceService {
                                 0L, ncRecord.getNcsn(), ncline.getNcLetter(), 1L, ncline.getBusinessUnit(), temp.getTaskCode(),
                                 temp.getTaskDesc(), temp.getTaskPlanMtsn(), temp.getAttachGrpTaskPlan(), isNullorEmpty(taskPlanText.getMemoHtml()) ? "F" : "T" , "F",
                                 "F", 1L, loginId, 1L, 0L, 0L,
-                                new Long(sequenceNumber), 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
+                                (long) sequenceNumber, 0L, 0L, "F", temp.getSkillLevel(), temp.getAssignTo());
                         ncTaskPlans.add(task);
                         sequenceNumber++;
                     }
