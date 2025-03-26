@@ -6,4 +6,5 @@ export interface StandardDispDTO {
     attachmentGrp?: number;
     factoryCode?: string;
     standDispMtsn?: number;
+    attachmentGrpTemplate?: number;
 }

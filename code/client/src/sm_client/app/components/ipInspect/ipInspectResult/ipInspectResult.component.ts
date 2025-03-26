@@ -3173,7 +3173,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             } );
         } );
 
-        await this.createInstResultCombinedAttachmentGrp(defects, uniqueCriteriaList);
+        if (this.inspectionData.ipTypeObj.critInstToNc == 'T' || this.inspectionData.ipTypeObj.critRmrkToNc == 'T') {
+            await this.createInstResultCombinedAttachmentGrp(defects, uniqueCriteriaList);
+        }
 
         const nonconformanceListDto: NonconformanceListDto = {
             "ncsn":                this.ncsn ? this.ncsn : 0,
