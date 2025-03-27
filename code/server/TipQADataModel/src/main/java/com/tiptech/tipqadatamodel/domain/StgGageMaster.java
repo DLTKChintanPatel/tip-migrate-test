@@ -97,8 +97,8 @@ public class StgGageMaster extends StgMasterBase {
     private Date invPostDate;
     private String invLastAccounted;
     private Long toolQuantity;
-    private Long cost;
-    private Long extendedCost;
+    private BigDecimal cost;
+    private BigDecimal extendedCost;
     private String fedSupplyCode;
     private String fedSupplyClass;
     private String locationCode;
@@ -566,19 +566,19 @@ public class StgGageMaster extends StgMasterBase {
         this.toolQuantity = toolQuantity;
     }
 
-    public Long getCost() {
+    public BigDecimal getCost() {
         return cost;
     }
 
-    public void setCost(Long cost) {
+    public void setCost(BigDecimal cost) {
         this.cost = cost;
     }
 
-    public Long getExtendedCost() {
+    public BigDecimal getExtendedCost() {
         return extendedCost;
     }
 
-    public void setExtendedCost(Long extendedCost) {
+    public void setExtendedCost(BigDecimal extendedCost) {
         this.extendedCost = extendedCost;
     }
 

@@ -861,7 +861,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 			this.dmWhereUsedDataChanged = false;
 			this.domain.dispositionManagerDispositionChanged = false;
 
-            if (this.domain.getHeaderPageRowCount() > 0 && this.domain.getSelectedListRow()) {
+            if (this.domain.getListGridHeaderPageResults().length > 0 && this.domain.getSelectedListRow()) {
                 this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
                 if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                     this.unlockNc(this.domain.ncData.ncsn);
@@ -872,22 +872,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
         });
         this.domain.dispatchEvent("CANCEL_DATA_ACTION_HISTORY");
-    }
-
-    prevRecord(): void {
-        this.navigateNcRecord(-1);
-    }
-
-    nextRecord(): void {
-        this.navigateNcRecord(1);
-    }
-
-    firstRecord(): void {
-        this.navigateNcRecord(0);
-    }
-
-    lastRecord(): void {
-        this.navigateNcRecord(this.domain.getHeaderPageRowCount());
     }
 
     navigateNcRecord(data): void {
@@ -2459,19 +2443,20 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             "workSupervisor":       "workSupervisor"
         };
         let params: LinkedCaCreationParams = {
-            "parentRecord":      this.domain.ncData.ncRecord,     //Object from where you want to copy data to CA identification
-            "parentLines":       this.domain.ncData.nclines,       //Object(s) from where you want to copy data to CA Discrepancy
-            "propertyMap":       new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
-            "currentModule":     'NC',           //Module in which you are currently in
-            "letterFieldName":   'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
-            "allowLetterSelect": true,     //If you want to create CA using multiple letter then true, else false
-            "defaultLine":       null,     //allowLetterSelect is false than set the current line as default line
-            "caDataField":       'canumber',       //casn or canumber in defaultLine/parentLines
-            "moduleFk":          this.domain.ncType.ncTypePk,
-            "moduleRev":         this.domain.ncType.typeRev,
-            "moduleName":        "NC",
-            "moduleSn":          this.domain.ncData.ncRecord.ncsn,
-            "screenName":        "ncIdentification"
+            "parentRecord":             this.domain.ncData.ncRecord,     //Object from where you want to copy data to CA identification
+            "parentLines":              this.domain.ncData.nclines,       //Object(s) from where you want to copy data to CA Discrepancy
+            "propertyMap":              new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
+            "currentModule":            'NC',           //Module in which you are currently in
+            "letterFieldName":          'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
+            "allowLetterSelect":        true,     //If you want to create CA using multiple letter then true, else false
+            "defaultLine":              null,     //allowLetterSelect is false than set the current line as default line
+            "caDataField":              'canumber',       //casn or canumber in defaultLine/parentLines
+            "moduleFk":                 this.domain.ncType.ncTypePk,
+            "moduleRev":                this.domain.ncType.typeRev,
+            "moduleName":               "NC",
+            "moduleSn":                 this.domain.ncData.ncRecord.ncsn,
+            "screenName":               "ncIdentification",
+            "stateToReturnFromParent":  this.domain.stateToReturn
         };
 
         if (this.domain.ncData.nclines.length == 1) {

@@ -2,7 +2,7 @@ import lodash from "lodash";
 import $log from 'hlog'
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isNullOrEmptyString } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { AttachmentModuleName } from "../baseComponent.controller";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
@@ -1625,6 +1625,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.angularDataService.setCaReturning(true);
             if (destination == "app.correctiveaction.caidentification") {
                 this.tipSharedService.uiRouter.stateService.go(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
+            } else if (!isNullOrEmptyString(this.domain.getStateToReturnFromParent())) {
+                this.tipSharedService.uiRouter.stateService.go(destination, {"stateToReturn": this.domain.getStateToReturnFromParent()});
             } else {
                 this.tipSharedService.uiRouter.stateService.go(destination);
             }

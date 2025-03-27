@@ -257,7 +257,6 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.allAttachmentBarComponents = [];
         this.domain.updateTcModalRecord = {};
         this.domain.isNcUpdating = false;
-        this.domain.isNcCreating = false;
         this.domain.isCustomDataLoading = false;
         this.dmWhereUsedDataChanged = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess();
@@ -634,6 +633,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     ncDataWasSaved() {
+		if (this.domain.isNcCreating) {
+			this.domain.isGridUninitializedAfterRecordCreation = true
+		}
         this.domain.isNcCreating = false;
         this.domain.isNcCreateInit = false;
         this.domain.isNcUpdating = false;
