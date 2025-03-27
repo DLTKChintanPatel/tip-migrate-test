@@ -4396,7 +4396,7 @@ export class AngularDataService {
         return this.doPut<FindFormReceiverResponseDTO>('find/getReceiverList', params).pipe(map(response => response.body));
     }
 
-    getStandardDispositionList(params: StandardDispositionListRequestDTO) {
+    getStandardDispositionList(params: StandardDispositionListRequestDTO): Observable<StandardDispositionListResponseDTO> {
         return this.doPut<StandardDispositionListResponseDTO>('cm/getStandardDispositionList', params).pipe(
             map(response => response.body)
         )
@@ -4787,7 +4787,7 @@ export class AngularDataService {
         );
     }
 
-    getStandardRemarkMemo(params: MemoRequestDTO) {
+    getStandardRemarkMemo(params: MemoRequestDTO): Observable<MemoResponseDTO> {
         return this.doPut<MemoResponseDTO>('memo', params, true).pipe(
             map(response => response.body)
         );

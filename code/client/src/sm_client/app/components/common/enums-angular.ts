@@ -1107,8 +1107,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CH_LIST_PIVOT_GRID_GENERIC_NAME = 'chListPivotGeneric',
     CH_IDENT_TRACE_BY_SERIAL_GRID_CONTAINER = 'traceBySerialGridContainer',
     CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME = 'traceBySerialGridGenericName',
-    CH_PROD_COMP_STANDARD_DISP_GRID_CONTAINER = 'standardDispoGridContainer',
-    CH_PROD_COMP_STANDARD_DISP_GRID_GENERIC_NAME = 'standardDispoGridGenericName',
     CH_PROD_COMP_SERIAL_ASSIGN_GRID_CONTAINER = 'chProductComplaintSerialAssignGridContainer',
     CH_PROD_COMP_SERIAL_ASSIGN_GRID_GENERIC_NAME = 'chProductComplaintSerialAssignGridGenericName',
     CH_PROD_COMP_TRACE_GRID_CONTAINER = 'chProductComplaintTraceGridContainer',
