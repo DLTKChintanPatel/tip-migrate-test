@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" [subscribeEvents]="false" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     
     <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
         <div class="row margin-btn-rows">   
@@ -131,7 +131,7 @@
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <dx-html-editor id='amSpecificCriteriaFormViewHTMLEditor1' #instructionHtmlEditor [(value)]="domain.memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.rstatus == 'I') || domain.record.businessUnit != userData.businessUnit"
+                    <dx-html-editor id='amSpecificCriteriaFormViewHTMLEditor1' #instructionHtmlEditor [(value)]="domain.memoText" [readOnly]="readOnly"
                     [height]="dxTextBoxHeight" (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:15')"></dx-html-editor>
                 </div>
             </div>

@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
@@ -70,7 +69,6 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -232,7 +230,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -1413,9 +1410,15 @@ public class AuditService {
             amres.setBlankInstMtsn(mtsn);
         }
 
+        if (commCrit != null) {
+            amres.setResultAttachmentGrp(attachmentsService.copyDmTemplates(commCrit.getAttachmentGrpTemplate(),
+                    "AM", "AM", amres.getOrigBusinessUnit(), amres.getBusinessUnit()));
+        }
+
         auditDAO.updateAmResult(session, amres, true);
         AmRecord amRecord = auditDAO.getAmRecord(amres.getAmsn(), amres.getBusinessUnit());
-        insertRecordOnDmWhere(amRecord, amres.getCritCode(), amres.getInstAttachmentGrp());
+        insertRecordOnDmWhere(amRecord, amres.getCritCode(), amres.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+        insertRecordOnDmWhere(amRecord, amres.getCritCode(), amres.getResultAttachmentGrp(), "Results");
 
         response.setAmResult(amres);
         if (commCrit != null) {
@@ -3237,9 +3240,11 @@ public class AuditService {
             if(!request.isIsPreview()){
                 AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
                 for(AmResult amResult: amResultCriteriaList){
-                    this.processDMTemplatesAndUpdateAmResultDTO(amResult, userInfo.getMasterBusinessUnit());
+                    amResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(amResult.getAttachmentGrpTemplate(),
+                            "AM", "AM", amResult.getOrigBusinessUnit(), amResult.getBusinessUnit()));
                     auditDAO.updateAmResult(amResult, true);
-                    insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getInstAttachmentGrp());
+                    insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+                    insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getResultAttachmentGrp(), "Results");
                 }
                 AmRecord oldAmRecord = new AmRecord();
                 BeanUtils.copyProperties(amRecord, oldAmRecord);
@@ -3443,38 +3448,6 @@ public class AuditService {
            response.add(amResult);
        }
         return response;
-    }
-
-    private void processDMTemplatesAndUpdateAmResultDTO(AmResult amResultDTO, String mbu) throws Exception {
-
-        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
-        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
-        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
-        copyFromRequestDTO.setModuleType("AM");
-        copyFromRequestDTO.setrStatus("A");
-
-        if (amResultDTO.getAttachmentGrpTemplate()> 0) {
-
-            copyFromRequestDTO.setBusinessUnit(amResultDTO.getBusinessUnit());
-            copyFromRequestDTO.setAttachmentGrp(amResultDTO.getAttachmentGrpTemplate());
-
-            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
-            attachmentCopyRequestDTO.setCopyFromAttachmentDTO(copyFromRequestDTO);
-
-            org.apache.commons.beanutils.BeanUtils.copyProperties(copyToRequestDTO, copyFromRequestDTO);
-            copyToRequestDTO.setBusinessUnit(amResultDTO.getBusinessUnit());
-            attachmentCopyRequestDTO.setCopyToAttachmentDTO(copyToRequestDTO);
-
-            long attachmentGrp
-                    = attachmentsService.copyDMTemplatesToModule(
-                    attachmentCopyRequestDTO,
-                    mbu,
-                    amResultDTO.getWhoModified());
-
-            if (attachmentGrp > 0) {
-                amResultDTO.setResultAttachmentGrp(attachmentGrp);
-            }
-        }
     }
 
     public long copyDMTemplatesToAm(
@@ -4100,7 +4073,7 @@ public class AuditService {
         return pfCodes;
     }
 
-    private void insertRecordOnDmWhere(AmRecord amRecord, String critCode, long currAttGrp) throws SQLException {
+    private void insertRecordOnDmWhere(AmRecord amRecord, String critCode, long currAttGrp, String attachBarName) throws SQLException {
 
         if(isNull(amRecord)) {
             return;
@@ -4113,7 +4086,7 @@ public class AuditService {
         dmWhereUsedDTO.setBusinessUnit(amRecord.getBusinessUnit());
         dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
         dmWhereUsedDTO.setPrevAttachGrp(0L);
-        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setAttachBarName(attachBarName);
         dmWhereUsedDTO.setSeqSuppNum(String.valueOf(amRecord.getAmsn()));
         dmWhereUsedDTO.setPartAssetNum(null);
         dmWhereUsedDTO.setCritTaskSerial(critCode);

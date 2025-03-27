@@ -18,8 +18,8 @@ public class ApplyDMTemplateRequestDTO {
     private String proprietary;
     private long attachmentGrp;
     private boolean reuseAttachGrp;
-    private boolean dmTemplate;
     private Long page;
+    private String storeFile;
 
     public ApplyDMTemplateRequestDTO() {
     }
@@ -104,20 +104,20 @@ public class ApplyDMTemplateRequestDTO {
         this.reuseAttachGrp = reuseAttachGrp;
     }
 
-    public boolean isDmTemplate() {
-        return dmTemplate;
-    }
-
-    public void setDmTemplate(boolean dmTemplate) {
-        this.dmTemplate = dmTemplate;
-    }
-
     public Long getPage() {
         return page;
     }
 
     public void setPage(Long page) {
         this.page = page;
+    }
+
+    public String getStoreFile() {
+        return storeFile;
+    }
+
+    public void setStoreFile(String storeFile) {
+        this.storeFile = storeFile;
     }
 
     public boolean validate() {

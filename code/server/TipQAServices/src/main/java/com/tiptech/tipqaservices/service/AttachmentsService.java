@@ -5,7 +5,6 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.dto.AllCombineAttachmentRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
@@ -330,6 +329,11 @@ public class AttachmentsService {
             attachmentsDAO.updateAttachment(updateRequest, attachGrp, session);
         }
 
+        if (fromCopy.getAttachmentGrpTemplate() > 0) {
+            fromCopy.setAttachmentGrp(fromCopy.getAttachmentGrpTemplate());
+            copyDmTemplates(request, attachGrp);
+        }
+
         return attachGrp;
     }
 
@@ -418,56 +422,31 @@ public class AttachmentsService {
         return baos.toByteArray();
     }
 
-    public long copyDMTemplatesToModule (
-            AttachmentCopyRequestDTO request,
-            String masterBusinessUnit,
-            String loginID ) throws Exception {
+    public long copyDmTemplates(long attachmentGroup, String srcModule, String destModule,
+                                String srcBusinessUnit, String destBusinessUnit) throws SQLException {
+        if (attachmentGroup <= 0) {
+            return 0;
+        }
+        AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO(srcModule, "A", attachmentGroup, srcBusinessUnit);
+        AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO(destModule, "A", 0, destBusinessUnit);
+        AttachmentCopyRequestDTO copyAttachmentsDTO = new AttachmentCopyRequestDTO(copyFromAttachmentDTO, copyToAttachmentDTO);
+        return copyDmTemplates(copyAttachmentsDTO, 0);
+    }
+
+    public long copyDmTemplates(AttachmentCopyRequestDTO request, long attachGrp) throws SQLException {
         if ( isNull( request ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( request, AttachmentCopyRequestDTO.class ) );
         }
-        long attachGrp = 0L; //Long.MIN_VALUE;
         try {
             AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
-            AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
-            copyProperties( attachmentTo, updateRequest, getNullPropertyNames( attachmentTo ) );
-            //updateRequest.setUpdateKind(UpdateKind.MoveGroup);
-            /**
-             * Moving the existing DM template attachments to a new attachment
-             * group in DM_GRP_TO_ATTACH table
-             */
-            //AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
-            //attachGrp = moveGroupResponse.getAttachmentGrp();
-
             AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
             List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList( fromCopy );
-            DMAttachmentRequestDTO dto = null;
             for ( AttachmentResponseDTO attachmentFrom : attachmentsFrom ) {
-
-                dto = new DMAttachmentRequestDTO();
-                copyProperties( attachmentFrom, dto, getNullPropertyNames( attachmentFrom ) );
-                dto.setModuleType( fromCopy.getModuleType() );
-                dto.setrStatus( fromCopy.getrStatus() );
-                dto.setMasterBusinessUnit( masterBusinessUnit );
-                dto.setLoginId( loginID );
-                //dto.setDm(attachmentFrom.getDmsn());
-                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(), null, attachmentFrom.getDmsnBusinessUnit(), false, ""); //Need to get the latest rev of DM template
-
-                copyProperties( dto, updateRequest, getNullPropertyNames( dto ) );
-                updateRequest.setAttachment( attachment.getAttachment() );
-                updateRequest.setUpdateKind( UpdateKind.Insert );
-                updateRequest.setModuleType( attachmentTo.getModuleType() );
-
-                updateRequest.setAttachmentGrp( 0 );
-                updateRequest.setStoreDoc( "F" );
-                updateRequest.setDmsn( 0L );
-                updateRequest.setStoreFile( "T" );
-                updateRequest.setProprietary( "F" );
-                updateRequest.setDmsnBusinessUnit( "" );
-                updateRequest.setDocRev( "" );
-                updateRequest.setDocViewed( "F" );
-
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMDocumentFileByRev(attachmentFrom.getDmsn(),
+                        null,  attachmentFrom.getDmsnBusinessUnit(), false, "");
+                AttachmentUpdateRequestDTO updateRequest = getAttachmentUpdateRequestDTO(attachmentTo, attachmentFrom, attachment);
                 AttachmentResponseDTO newInserted = attachmentsDAO.updateAttachment( updateRequest, attachGrp );
-                attachGrp = newInserted.getAttachmentGrp();  //First call to updateAttachment will get the new group and we will reuse that group for the next dm template.
+                attachGrp = newInserted.getAttachmentGrp();  //  if attachGrp = 0, then first call to updateAttachment will get the new group, and we will reuse that group for the next dm template.
             }
         } catch ( Exception ex ) {
             logger.error( "Error occured while copying DM Templates into criteria", ex );
@@ -476,6 +455,25 @@ public class AttachmentsService {
         }
 
         return attachGrp;
+    }
+
+    private AttachmentUpdateRequestDTO getAttachmentUpdateRequestDTO(AttachmentRequestDTO attachmentTo,
+                                                                     AttachmentResponseDTO attachmentFrom,
+                                                                     AttachmentResponseDTO attachment) {
+        AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
+        updateRequest.setUpdateKind(UpdateKind.Insert);
+        updateRequest.setModuleType(attachmentTo.getModuleType());
+        updateRequest.setBusinessUnit(attachmentTo.getBusinessUnit());
+        updateRequest.setProprietary(attachmentFrom.getProprietary());
+        updateRequest.setDmsn(attachmentFrom.getDmsn());
+        updateRequest.setDmsnBusinessUnit(attachmentFrom.getDmsnBusinessUnit());
+        updateRequest.setDocRev(attachment.getDocRev());
+        updateRequest.setAttachment(attachment.getAttachment());
+        updateRequest.setFilename(attachment.getFilename());
+        updateRequest.setStoreFile("T");
+        updateRequest.setStoreDoc("T");
+        updateRequest.setDocViewed("F");
+        return updateRequest;
     }
 
     public boolean checkForViewVisibilityForRelForDoctype(long dmsn, String businessUnit) {

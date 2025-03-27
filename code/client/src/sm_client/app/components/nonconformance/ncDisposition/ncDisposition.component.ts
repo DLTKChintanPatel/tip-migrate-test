@@ -325,6 +325,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     standardDispoGridData: StandardDispDTO[];
     standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
     standardDispoModalValue: string;
+	standardDispAttachTemplate: number;
     continueWithoutSaving: boolean;
     zoomElement: TipQaUiElement;
     splitQty: number;
@@ -5083,6 +5084,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
         this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardDispAttachTemplate = selectedRowData.attachmentGrpTemplate;
         return memoTextPromise;
     }
 
@@ -5102,7 +5104,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let responsePromise = Promise.resolve();
         if (this.standardDispoAttachSettings.attachmentGrp != 0) {
             
-            var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
             };
@@ -5111,6 +5113,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispoAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispoAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardDispAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.dispositionAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
