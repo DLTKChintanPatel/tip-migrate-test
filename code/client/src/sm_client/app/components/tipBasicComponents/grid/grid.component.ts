@@ -372,15 +372,16 @@ export class GridComponent implements OnInit, OnChanges {
 				setTimeout(() => {
 					const selectedRows = lodash.cloneDeep(this.currentGridState.allSelectedRows);
 
+					if (selectedRows.length < 1) {
+						selectedRows.push(this.currentGridState.selectedHeaderRow);
+					} 
+
 					const currentPageSelectedRows = selectedRows.filter(row => 
 						this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).some(pageRow => 
 							pageRow[this.currentGridState.rowKeyProperty ?? 'defaultKey'] === row.rowKey
 						)
 					);
-					
-					if (selectedRows.length < 1) {
-						selectedRows.push(this.currentGridState.selectedHeaderRow);
-					} 
+
 					this.selectGridPageRows(currentPageSelectedRows, selectedRows.length > 1, false, false);
 				}, 1000);
 			}
@@ -397,7 +398,7 @@ export class GridComponent implements OnInit, OnChanges {
 					}
 					this.selectGridPageRows([row], false, false, true);
 					this.performTaskAfterQueryFunc();
-				}, 50);
+				}, 1000);
 			} else {				
 				e.component.pageIndex(0);
 			}

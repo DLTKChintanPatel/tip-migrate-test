@@ -257,7 +257,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
 	loadListGridBasedOnPreviousActions(): void {
-		if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
+		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.ncListGrid);
+			this.loadNcListGrid();
+		} else if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
             this.refreshData();
         } else if (this.passedQuery) {
             this.loadNcListGrid(this.passedQuery);
@@ -265,12 +268,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.queryArg.autoLoad = false;
             this.loadNcListGrid(this.domain.lastQuery);
-        } else if (this.domain.isGridUninitializedAfterRecordCreation) {
-			this.ncListGrid.clearGridSettings();
-			this.domain.gridStateInfo.listQueryInitiated = true;
-			this.loadNcListGrid();
-			this.domain.isGridUninitializedAfterRecordCreation = false;
-		}
+        }
 	}
 
     getCurrentModule(current: string): string {
@@ -282,7 +280,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     queryNc($event: QueryParamsType): void {
 		this.domain.gridStateInfo.listQueryInitiated = true;
-		this.domain.isPivotGridUpdated = false;
+		this.domain.isPivotGridUpdated = false;		
+		this.domain.initGridStateInfo();
         this.loadNcListGrid($event.params, $event.querySource);
     }
 
@@ -478,8 +477,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
         this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;
-
-		this.domain.initGridStateInfo();
 
         if (params) {
             params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
