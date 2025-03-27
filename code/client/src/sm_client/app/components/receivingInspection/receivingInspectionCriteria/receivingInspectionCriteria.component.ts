@@ -1426,13 +1426,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         });
     }
 
-    // Standard Remarks
-    openStandardRemarks () {
-        this.memoTextFindForm.loadComponent().then((element)=>{
-            element.showFindForm(false);
-        });
-    }
-
     // Record Tools
 
     // Manage Row modal
@@ -1803,11 +1796,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    saveResultRemarksAttachments(attachmentGrp) {
+    saveResultRemarksAttachments(attachmentGrp: number): void {
         this.dataModified();
+        this.resultAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.selectedCriteria.resultAttachmentGrp = attachmentGrp;
         this.currentModifiedRICriteriaPKList.push(this.domain.selectedCriteria.riNumResultPk);
-        this.processResultsAttachment(this.domain.selectedCriteria);
         this.processResultsAttachment(this.domain.selectedCriteria);
     }
 
@@ -3221,19 +3214,30 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     commonCriteriaFindFormGridClickOK ( rowData ) {
         this.insertCriteriaObj.commonCriteria = rowData[0].critCode;
     }
+    
+    openStandardRemarks(): void {
+        this.memoTextFindForm.loadComponent().then((element) => {
+            const copyToAttachmentDTO: AttachmentRequestDTO = {
+                "moduleType":    this.resultAttachSettings.moduleType,
+                "rStatus":       "A",
+                "businessUnit":  this.resultAttachSettings.businessUnit,
+                "attachmentGrp": this.resultAttachSettings.attachmentGrp
+            };
+            element.showFindForm(false, true, copyToAttachmentDTO);
+        });
+    }
 
-    memoTextFindFormGridClickOK ( data: MemoTextFindFormResponse ) {
-        if (this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex].resultText) {
-            this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex].resultText = data.memoText + this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex].resultText;
+    memoTextFindFormGridClickOK(data: MemoTextFindFormResponse): void {
+        let rowData = this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex];
+        if (data.textAction == 'P' && rowData.resultText) {
+            rowData.resultText = data.memoText + "\n" + rowData.resultText;
+        } else if (data.textAction == 'A' && rowData.resultText) {
+            rowData.resultText = rowData.resultText + "\n" + data.memoText;
         } else {
-            this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex].resultText = data.memoText;
+            rowData.resultText = data.memoText;
         }
-        $('#resultRemarks').html(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex].resultText);
-        this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex].resultAttachmentGrp = data.attachmentGrp;
-        this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
-        this.processResultsAttachment(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
-        this.dataModified();
-        this.getAttachmentSettingsLocal();
+        this.saveResultRemarksAttachments(data.attachmentGrp);
+        this.changedMemotext();
     }
 
     openAssetUsageEntryModal() {

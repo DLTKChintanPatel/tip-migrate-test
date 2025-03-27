@@ -63,12 +63,6 @@ export class DmWhereUsedService {
                 "caption":   lang['OPERATION_CODE']
             },
             {
-				"id":	     'dmWhereUsedGrid8',
-                "alignment": 'center',
-                "dataField": 'linked',
-                "caption":   lang['LINKED']
-            },
-            {
 				"id":	     'dmWhereUsedGrid9',
                 "alignment": 'center',
                 "dataField": 'partAssetNum',

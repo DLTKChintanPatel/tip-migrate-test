@@ -13,4 +13,5 @@ export interface AttachmentRequestDTO {
     dmsnBusinessUnit?: string;
     page?: number;
     definitionOnly?: boolean;
+    attachmentGrpTemplate?: number;
 }

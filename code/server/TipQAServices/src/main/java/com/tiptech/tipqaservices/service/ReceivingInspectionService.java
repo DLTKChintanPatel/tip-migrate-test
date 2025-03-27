@@ -2491,11 +2491,12 @@ public class ReceivingInspectionService {
     private void addCriteriaRows(Session session, boolean doSave, ReceiverResult receiverResult, List<RiNumResult> numList,
                                  RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto,
                                  List<RiTransact> transactList, List<String> buList, boolean fromInitiation, boolean isFromInterface) throws Throwable {
-        setReceiverResulProperties(session, doSave, receiverResult, riRecord, riSetup, riMaster, ordCnt, dto, fromInitiation, isFromInterface);
+        setReceiverResulProperties(session, doSave, receiverResult, riRecord, riSetup, riMaster, ordCnt, dto, fromInitiation);
         if(doSave) {
             if (!"H".equals(receiverResult.getCritType())) { //Do not save hidden criteria
                 riResultDAO.saveReceiverResult(session, receiverResult, riRecord.getInspOrigin(), riRecord.getRisn());
-                insertRecordOnDmWhere(riRecord, receiverResult.getCritCode(), receiverResult.getInstAttachmentGrp());
+                insertRecordOnDmWhere(riRecord, receiverResult.getCritCode(), receiverResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+                insertRecordOnDmWhere(riRecord, receiverResult.getCritCode(), receiverResult.getResultAttachmentGrp(), "Result");
             }
             if (("S".equals(receiverResult.getCritType()) || "H".equals(receiverResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
                 savePeriodicDataInRiCriteria(session, receiverResult, riRecord, buList);
@@ -2505,7 +2506,7 @@ public class ReceivingInspectionService {
     }
 
     void setReceiverResulProperties(Session session, boolean doSave, ReceiverResult receiverResult, RiRecord riRecord, RiSetup riSetup,
-                                    RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, boolean fromInitiation, boolean isFromInterface) throws Throwable {
+                                    RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, boolean fromInitiation) throws Throwable {
         copyProperties(dto, receiverResult);
         String businessUnit = riRecord.getBusinessUnit();
         receiverResult.setCritRev(!isNull(dto.getCritRev()) ? dto.getCritRev() : 0L);
@@ -2533,7 +2534,8 @@ public class ReceivingInspectionService {
             } else {
                 receiverResult.setInstAttachmentGrp(0L);
             }
-            receiverResult.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(receiverResult, dto, isFromInterface));
+            receiverResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(dto.getAttachmentGrpTemplate(),
+                    "RI", "RI", receiverResult.getOriginatingBusinessUnit(), receiverResult.getBusinessUnit()));
         } else {
             receiverResult.setInstAttachmentGrp(dto.getAttachmentGrp());
             receiverResult.setResultAttachmentGrp(0L);
@@ -2660,38 +2662,6 @@ public class ReceivingInspectionService {
                 riCriteria.setDateNextLoad(Date.from(instant));
             }
             session.saveOrUpdate(riCriteria);
-        }
-    }
-
-    private long processDMTemplatesAndGetResultAttachment (
-            ReceiverResult receiverResult, InspectionPlanDTO criteria, boolean isFromInterface ) throws Exception {
-        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
-        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
-        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
-        copyFromRequestDTO.setModuleType( "RI" );
-        copyFromRequestDTO.setrStatus( "A" );
-
-        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
-            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
-            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
-
-            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
-            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
-
-            BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
-            copyToRequestDTO.setModuleType("RI");    //The converter program, ConvertRiResult, has been written
-            copyToRequestDTO.setBusinessUnit( receiverResult.getBusinessUnit() );
-            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
-            GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(criteria.getBusinessUnit());
-            long resultAttachmentGrp
-                    = attachmentsService.copyDMTemplatesToModule(
-                    attachmentCopyRequestDTO,
-                    gBusinessUnit.getParentBu(),
-                    isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId() );
-
-            return resultAttachmentGrp;
-        } else {
-            return 0;
         }
     }
 
@@ -3839,13 +3809,15 @@ public class ReceivingInspectionService {
                         copyProperties(receiverResult, riSrcResult);
                         riSrcResult.setSrcsn(req.getRisn());
                         riResultDAO.saveRiSrcResult(session, riSrcResult);
-                        insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getInstAttachmentGrp() );
+                        insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+                        insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getResultAttachmentGrp(), "Result");
                         criteriaPk = riSrcResult.getRiSrcResultPk();
                     } else {
                         copyProperties(receiverResult, riResult);
                         riResult.setRisn(req.getRisn());
                         riResultDAO.saveRiResult(session, riResult);
-                        insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp() );
+                        insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+                        insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getResultAttachmentGrp(), "Result");
                         criteriaPk = riResult.getRiResultPk();
                     }
 
@@ -11426,7 +11398,7 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    private void insertRecordOnDmWhere(RiRecord riRecord, String critCode, long currAttGrp) throws SQLException {
+    private void insertRecordOnDmWhere(RiRecord riRecord, String critCode, long currAttGrp, String attachBarName) throws SQLException {
 
         DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
         List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
@@ -11435,7 +11407,7 @@ public class ReceivingInspectionService {
         dmWhereUsedDTO.setBusinessUnit(riRecord.getBusinessUnit());
         dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
         dmWhereUsedDTO.setPrevAttachGrp(0L);
-        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setAttachBarName(attachBarName);
         dmWhereUsedDTO.setSeqSuppNum(String.valueOf(riRecord.getRisn()));
         dmWhereUsedDTO.setPartAssetNum(riRecord.getPartNumber());
         dmWhereUsedDTO.setCritTaskSerial(critCode);
