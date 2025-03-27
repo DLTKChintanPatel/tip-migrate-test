@@ -1,7 +1,7 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-       date: 27/03/2025
+       date: 03/27/2025
    versions: 10.0.0.19
       issue: 2352694
        desc: Migrate Serial Master Part Certification attachments from G_CRIT_ATTACH to SR_CRIT_ATTACH
@@ -114,9 +114,9 @@ BEGIN
         GROUP BY SR_PN_CERT_PK 
     )
 
-    SELECT spca2.PN_CERT_ATTACHMENT_GRP AS new1, spc.PN_CERT_ATTACHMENT_GRP AS old1 from SR_PN_CERT spc 
+    SELECT spca2.PN_CERT_ATTACHMENT_GRP AS newAttachmentGrp, spc.PN_CERT_ATTACHMENT_GRP AS oldAttachmentGrp from SR_PN_CERT spc 
     Inner join MaxRevisions mr on mr.SR_PN_CERT_PK = spc.SR_PN_CERT_PK 
-    Inner join SR_PN_CERT_AUDIT spca2 on mr.MaxRevision = spca2.SR_PN_CERT_AUDIT_PK) t SET t.old1 = t.new1; 
+    Inner join SR_PN_CERT_AUDIT spca2 on mr.MaxRevision = spca2.SR_PN_CERT_AUDIT_PK) t SET t.oldAttachmentGrp = t.newAttachmentGrp; 
     
        -- ----------------------------------------------------------------------
 	   -- This EXECUTE MUST be here to prevent this batch from running again

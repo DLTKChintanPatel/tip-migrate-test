@@ -1,7 +1,7 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-       date: 27/03/2025
+       date: 03/27/2025
    versions: 10.0.0.19
       issue: 2352694
        desc: Migrate Serial Master Part Certification attachments from G_CRIT_ATTACH to SR_CRIT_ATTACH
