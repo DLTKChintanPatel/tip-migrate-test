@@ -868,12 +868,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     createNC(): void {
-        if (this.checkRemainingOpenQuantity(this.continueCreatingNC.bind(this))) {
-            this.continueCreatingNC();
-        }
-    }
-
-    continueCreatingNC() {
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
 
         this.sfeTestInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
@@ -1066,9 +1060,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.isMultiple) {
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
-        if (this.checkRemainingOpenQuantity(this.processOkClick.bind(this))) {
-            this.processOkClick();
-        }
+        this.processOkClick();
     }
 
     processOkClick() {
@@ -2452,22 +2444,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             return this.ncWorkFlowStatus.loadComponent().then(element => {
                 return element.openNcWorkflowHoldStatusPrompt(params);
             })
-    }
-
-    checkRemainingOpenQuantity(onOkClick?: Function): boolean {
-        let transactedQty: number = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted +
-                            this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap +
-                            this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
-        let remainingQty: number = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - transactedQty;
-        if (this.dataObject.inspQty > remainingQty) {
-            let warningMessage: string = this.getVariMessage("INSPECTION_QUANTITY_IS_GREATER_THAN_REMAINING_OPEN_QUANTITY");
-            warningMessage = warningMessage.replace("%1%", this.dataObject.inspQty.toString());
-            warningMessage = warningMessage.replace("%2%", remainingQty.toString());
-            this.showOkWarningMessageForTestInspCret(warningMessage, onOkClick);
-            return false;
-        } else {
-            return true;
-        }
     }
 
     getValidationOjbect() {
