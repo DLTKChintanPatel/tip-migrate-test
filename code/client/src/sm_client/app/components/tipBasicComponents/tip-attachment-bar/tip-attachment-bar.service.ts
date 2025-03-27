@@ -321,7 +321,7 @@ export class TipAttachmentBarService {
     });
   }
 
-  uploadFileChecks(isImageOrVideo: boolean,
+  async uploadFileChecks(isImageOrVideo: boolean,
     fileRefList: TipAttachmentFileRef[],
     cameraAttachment: TipCameraAttachmentRef,
     settings: TipAttachmentSettings,
@@ -349,21 +349,34 @@ export class TipAttachmentBarService {
 
     let newFileNamesCount = 0;
     let showExistingFileWarning = false;
+    let existingLinkedDmList: string[] = [];
+    let tempFileList = [];
 
     fileList.forEach((file) => {
       // check if any of the filename match existing files
       // if found then user can continue the file upload as update or Else will cancel the upload operation for all files
       const existingAttachment = existingAttachments.find(r => r.filename == file.name);
-      if (existingAttachment) {
+      if (existingAttachment?.storeDoc == 'T' && existingAttachment.storeFile != 'T') {
+        existingLinkedDmList.push(existingAttachment.filename);
+      } else if (existingAttachment) {
         const attachmentUploadDTO: AttachmentUpdateRequestDTO = {...existingAttachment};
         attachmentUploadDTO.updateKind = "Update";
         showExistingFileWarning = true;
         file.attachmentDTO = lodash.cloneDeep(attachmentUploadDTO);
+        tempFileList.push(file);
       } else {
         // attachmentUploadDTO.updateKind = "Insert";
         newFileNamesCount++;
+        tempFileList.push(file);
       }
     });
+
+    if (existingLinkedDmList.length) {
+      let existingLinkedDmWarning = vari[0].EXISTING_LINKED_DM || 'EXISTING_LINKED_DM';
+      existingLinkedDmWarning = existingLinkedDmWarning.replace('%1%', existingLinkedDmList.join('\n'));
+      await this.showGenericErrorInModal(existingLinkedDmWarning, vari);
+      fileList = tempFileList;
+    }
 
     let existingFileWarningPromise = Promise.resolve(true);
 
@@ -484,8 +497,8 @@ export class TipAttachmentBarService {
     return Promise.resolve("F")
   }
 
-  showGenericErrorInModal(message: string, vari) {
-    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":")
+  showGenericErrorInModal(message: string, vari): Promise<string> {
+    return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":")
   }
 
   updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {
