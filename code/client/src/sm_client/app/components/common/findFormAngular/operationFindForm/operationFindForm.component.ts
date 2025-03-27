@@ -360,6 +360,11 @@ export class OperationFindFormComponent implements OnInit {
                     return cellvalue;
                 },
                 "minWidth": 100
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -413,7 +418,13 @@ export class OperationFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        const selectedRows = this.gridInfo.gridData.filter(data => 
+            this.findFormGridComponent.getSelectedRows().some(row => 
+                data.operationCode == row.operationCode &&
+                data.planNumber == row.planNumber &&
+                data.planRevision == row.planRevision &&
+                data.businessUnit == row.businessUnit));
+        this.onOkClicked.emit(selectedRows);
         this.findFormComponent.hideFindForm();
     }
 

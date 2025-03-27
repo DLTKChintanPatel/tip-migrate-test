@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { SnSetupDTO } from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
-import { snSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/snSetupResponseDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 
 export type TestInspectEvents = "";
 @Injectable({
@@ -13,7 +13,7 @@ export class TestInspectDomain extends EventQueueService<TestInspectEvents,any> 
     currentTestInspection: any;
     allAttachmentBarSettings: any[];
     snSetup: SnSetupDTO;
-    operation: any;
+    operation: GOperation;
     workOrder: any;
     isMultiple: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
