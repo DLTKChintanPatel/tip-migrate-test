@@ -278,18 +278,22 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     setupGrid(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.domain.gridStateInfo.listQueryInitiated = true;
-        this.domain.initGridStateInfo();
         this.loadGridData();
     }
 
     loadGridData(): void {
-        let params = this.prepareParamsForQuery();
-        params.maxRecordCount = this.userData.setupObj.maxRecordCount;
-        if(this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0)
-        {
-            params.loadOptions = this.domain.gridStateInfo.loadOptions;
-        } 
+        let params: GetItemMasterQueryRequestDTO = {};
+
+		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+			params = { RStatus: 'A', rStatus: 'A', businessUnit: this.userData.businessUnit };
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
+		} else {
+			params = this.prepareParamsForQuery();
+		
+			if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
+				params.loadOptions = this.domain.gridStateInfo.loadOptions;
+			} 
+		}
         
         this.itemMasterdata = {};
         this.domain.isPivotGridUpdated = false;
