@@ -6,6 +6,7 @@ import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
 import com.tiptech.migratesrattachment.MigrateSrAttachmentUtil;
+import com.tiptech.synctoolusage.SyncRiToolUsage;
 import com.tiptech.tipqadatamodel.util.TipCryptoUtil;
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
@@ -17,7 +18,6 @@ import org.hibernate.SessionFactory;
 import org.hibernate.boot.MetadataSources;
 import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -236,6 +236,10 @@ public class DatabaseConnection {
 
                 if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
                     migrateMbuNcTypesToCbu(connectionSettings);
+                }
+
+                if((file.getName().contains("250325a") && "Update".equals(directoryName))) {
+                    syncGtMasterTooUsageFromRiToolUsage(connectionSettings, file.getName());
                 }
 
                 runSQLFile(connectionSettings, serverName, file);
@@ -791,6 +795,17 @@ public class DatabaseConnection {
             Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
             e.printStackTrace();
             throw e;
+        }
+    }
+
+    public static void syncGtMasterTooUsageFromRiToolUsage(ConnectionSettings connectionSettings, String fileName) {
+        try {
+            if(!isFileAlreadyExecuted(fileName.substring(0, fileName.length() - 4), connectionSettings)) {
+                new SyncRiToolUsage().syncOldData(connectionSettings);
+            }
+        } catch (Exception exception) {
+            Log.appendLog("Error occurred while executing sql file " + fileName + ": " + exception.getMessage(), exception);
+            exception.printStackTrace();
         }
     }
 

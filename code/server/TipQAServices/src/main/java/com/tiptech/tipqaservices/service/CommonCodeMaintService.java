@@ -9537,7 +9537,7 @@ public class CommonCodeMaintService {
         for (BigDecimal value : values) {
             acc = acc.add(value.subtract(average).pow(2));
         }
-        return SpcService.bigSqrt(acc.divide(new BigDecimal(values.size()), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
+        return SpcService.bigSqrt(acc.divide(new BigDecimal(values.size() > 1 ? values.size()-1 : 1), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
     }
 
     public BigDecimal calculateAverage(List<BigDecimal> values) {
