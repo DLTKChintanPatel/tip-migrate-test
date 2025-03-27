@@ -267,10 +267,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
 	initGridStateInfo() {
-		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-				|| !this.previousState?.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
-			this.resetGridStateInfo("ncsn");
-    	}
+		this.resetGridStateInfo("ncsn");
     }
 
     setPwAdmin (pwadmin: NcPwadmin): void {

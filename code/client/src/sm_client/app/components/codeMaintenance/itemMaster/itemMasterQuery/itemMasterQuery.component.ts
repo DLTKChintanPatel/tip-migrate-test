@@ -422,9 +422,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
 	performQuery() : void {
-		if(this.domain.gridStateInfo) {
-			this.domain.resetGridStateInfo("partNumber");
-		}
+		this.domain.initGridStateInfo();
 		
 		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.navToTab('app.itemmaster.itemmasterlist');

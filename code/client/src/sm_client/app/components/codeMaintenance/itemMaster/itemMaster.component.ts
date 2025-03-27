@@ -296,9 +296,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 if (!(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0)) {
                     gItemMaster.partNumber = gItemMaster.partNumber?.trim();
                 }
+
+				const isNewRecordCreating = !(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0);
                 let params: SaveItemMasterRequestDTO = {
                     "gItemMaster": gItemMaster,
-                    "isCreating": (!(gItemMaster.gitemMasterPk != 0 && gItemMaster.gitemMasterPk > 0)),
+                    "isCreating": isNewRecordCreating,
                     "isUpdating": gItemMaster.gitemMasterPk > 0,
                     "isActivate": false,
                 };
@@ -341,6 +343,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                         }
                     } else {
                         data.gItemMaster.dateModified = data.gItemMaster.dateModified ? frmtDateToDate(data.gItemMaster.dateModified) : null;
+						
+						if (isNewRecordCreating) {
+							this.domain.isGridUninitializedAfterRecordCreation = true;
+						}
+
                         if (params.isUpdating) {
                             let index = this.domain.originalGridData.findIndex(record => record.gitemMasterPk == this.domain.currentSelectedRecord.gitemMasterPk);
                             if (index != -1) {
