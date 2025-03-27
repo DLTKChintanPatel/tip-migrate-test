@@ -360,11 +360,12 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 		
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.selectedHeaderRow) {
+			this.currentGridState.shouldUpdateSelectionOnNextLoad--;
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
 				this.currentGridState.listQueryInitiated = false;
-				this.currentGridState.shouldUpdateSelectionOnNextLoad = false;
+				if (this.currentGridState.shouldUpdateSelectionOnNextLoad) return;
 				if (this.currentGridState.allSelectedRows.length > 0) {
 					this.shouldTriggerGridSelectionChange = false;
 				}
@@ -548,6 +549,7 @@ export class GridComponent implements OnInit, OnChanges {
 	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, shouldUpdateHeader?: boolean): void {
 		const selectedRowKeys = selectedRows.map(row => row.rowKey);
 		const grid = this.getGridInstance();
+		this.shouldTriggerGridSelectionChange = true;
 		grid.selectRows(selectedRowKeys, keepPreviousSelections);
 		
 		let { allSelectedRows } = this.currentGridState;

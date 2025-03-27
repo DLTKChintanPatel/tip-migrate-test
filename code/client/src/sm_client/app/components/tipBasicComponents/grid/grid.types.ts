@@ -201,7 +201,7 @@ export type TipPaginatedGridStateInfo = {
     "pageCount"?: number,
     "totalCount"?: number,
 	"pageData"?: Map<number, any[]>,
-	"shouldUpdateSelectionOnNextLoad"?: boolean,	
+	"shouldUpdateSelectionOnNextLoad"?: number,	
 	"allSelectedRows"?: TipPaginatedGridRowMetaData[],
 	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
 	"listQueryInitiated"?: boolean,

@@ -214,7 +214,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     ngOnDestroy(): void {
 		if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
-			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = 2;
 		}
 
         super.onDestroy();

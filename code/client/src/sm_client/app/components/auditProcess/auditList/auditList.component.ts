@@ -133,7 +133,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     ngOnDestroy(): void {
         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
-			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = 1;
 		}
         super.onDestroy();
     }
