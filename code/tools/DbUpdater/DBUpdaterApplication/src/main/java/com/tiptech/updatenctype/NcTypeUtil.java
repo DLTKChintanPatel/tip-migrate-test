@@ -139,6 +139,10 @@ public class NcTypeUtil {
                 "AND gbu.BU_IS_MASTER_BU = 'F'\n" +
                 "AND gbu.R_STATUS = 'A'\n" +
                 "AND nc.NC_TYPE = :ncType\n" +
+                "AND gbu.BUSINESS_UNIT_REV= (\n" +
+                "    SELECT MAX(gbu2.BUSINESS_UNIT_REV)\n" +
+                "    FROM G_BUSINESS_UNIT gbu2\n" +
+                "    WHERE gbu2.BUSINESS_UNIT = gbu.BUSINESS_UNIT)\n" +
                 "AND NOT EXISTS (\n" +
                 "        SELECT 1 \n" +
                 "        FROM NC_TYPE nt \n" +
