@@ -61,8 +61,6 @@ import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservi
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { ChSerialProductDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductDTO.model";
 import { ChSerialProductListDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductListDTO.model";
-import { StandardDispDTO } from "src/sm_client/app/common/dataservice/dto/standardDispDTO.model";
-import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
@@ -133,8 +131,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     siState: string;
     complaintVisible: boolean;
 
-    standardDispoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    standardDispGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -157,7 +153,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     traceGridHelper: GridHelper;
     serialAssignGridHelper: GridHelper;
     loginIdGridHelper: GridHelper;
-    standardDispGridHelper: GridHelper;
     letterListGridHelper: GridHelper;
 
     sortableOptionsGeneralView : TipUiSortableOptions;
@@ -213,14 +208,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     workOrder: GWorkOrders;
     projectList: GProject[];
 
-    standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
-    standardDispoGridData: StandardDispDTO[];
-    standardDispoModalValue: string;
-
     letterListGridData: ChLetterListResponseDTO[];
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
-
-    chStdDisElement: TipQaUiElement;
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -233,17 +222,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
-    @ViewChild('standardDispGrid') standardDispDataGrid: GridComponent;
     @ViewChild('traceGrid') traceDataGrid: GridComponent;
     @ViewChild('assignGrid') assignDataGrid: GridComponent;
     @ViewChild('letterListGrid') letterListDataGrid: GridComponent;
 
-
     commentAttachSettings: TipAttachmentSettings;
-    standardDispoAttachSettings: TipAttachmentSettings;
     problemAttachSettings: TipAttachmentSettings;
-
-    @ViewChild('standardDispAttach') standardDispAttachmentComponet: TipAttachmentBarComponent;
 
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
@@ -307,8 +291,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit (element: LoginIdFindFormComponent) {
         this.domain.loginIdFindFormComponet.componentSetter(element);
     }
-
-    @ViewChild("standardDispContainer") standardDispContainer: DxHtmlEditorComponent;
 
 	@ViewChild("closureCommentsEditorComponent") closureCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("closureAttachmentBarComponent") closureAttachmentBarComponent: TipAttachmentBarComponent;
@@ -476,13 +458,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.loginIdFindFormGridClickOK(loginIdFindFormEvent);
         })
 
-        this.chStdDisElement = {
-            "id":         "tancstddis",
-            "isReadOnly": true,
-            "dataSource": this,
-            "bindValue":  "standardDispoModalValue"
-        };
-
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
@@ -504,8 +479,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     initiateGridContainerAndGenericNames(): void {
-        this.standardDispoGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_STANDARD_DISP_GRID_CONTAINER;
-        this.standardDispGridGenericName =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_STANDARD_DISP_GRID_GENERIC_NAME;
         this.serialAssignGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_SERIAL_ASSIGN_GRID_CONTAINER;
         this.serialAssignGridGenericName =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_SERIAL_ASSIGN_GRID_GENERIC_NAME;
         this.traceGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_TRACE_GRID_CONTAINER;
@@ -521,7 +494,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     ngAfterViewInit(): void {
         this.initGridHelpers();
         this.initAttachmentBars();
-        this.setEditorConfigForStandardDisp();
         this.loadData();
         if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
@@ -544,7 +516,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.traceGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceGridContainer, this.traceGridGenericName, this.traceDataGrid.getGridInstance());
         this.serialAssignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
         this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
-        this.standardDispGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.standardDispoGridContainer, this.standardDispGridGenericName, this.standardDispDataGrid.getGridInstance());
         this.letterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
     }
 
@@ -686,18 +657,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             "viewingDoc":          false
         };
 
-        this.standardDispoAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "CH",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
         this.problemAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "CH",
@@ -723,7 +682,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 		};
 
         this.setupAttachBars( this.commentAttachSettings );
-        this.setupAttachBars( this.standardDispoAttachSettings );
         this.setupAttachBars( this.problemAttachSettings );
         this.setupAttachBars( this.closureAttachmentSettings )
     }
@@ -3075,7 +3033,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // $('#commentsText').attr('contenteditable', false);
         // $('#eventProblemDescription').attr('contenteditable', false);
         this.commentAttachSettings.isViewOnly = true;
-        this.standardDispoAttachSettings.isViewOnly = true;
         this.problemAttachSettings.isViewOnly = true;
         uiLayoutUtils.setScreenViewOnly( this.getCombinedArrayOfAllSection() );
     }
@@ -3579,98 +3536,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         }
     }
 
-    showStandardDispo (): void {
-        this.standardDispoGridConfig = this.getStandardDispoGridConfig();
-        this.standardDispoGridData = [];
-        this.standardDispoModalValue = '';
-
-        let useFactory = ( this.chTypeObject.useFctryStdDsp && this.chTypeObject.useFctryStdDsp == 'T' ) ? true : false;
-        this.chProductComplaintService.getStandardDispData( useFactory, useFactory ? this.chRecord.chFactoryCode : '' )
-            .subscribe( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.standardDispoGridData = data.standardDisp;
-
-                    // this.domain.setCAList(this.caListGridData);
-                }
-            } );
-        showModal("#standardDispoSelect");
-    }
-
-    getStandardDispoGridConfig (): TipGridConfig<StandardDispDTO> {
-        let gridConfig: TipGridConfig<StandardDispDTO> = GridComponent.getGridDefaultConfig(this.standardDispoGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chProductComplaintService.getStandardDispoGridColumns( this.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady( e );
-            e.component.selectRowsByIndexes( [0] );
-        };
-        gridConfig.paging = {
-            "pageSize": 3
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if ( lodash.isObject( e ) && lodash.isObject( e.selectedRowsData[0] ) ) {
-                this.getStandardDispoMemoText( e.selectedRowsData[0] );
-            }
-        };
-        gridConfig.export = {
-            "enabled": false
-        };
-        return gridConfig;
-    }
-
-    getStandardDispoMemoText ( selectedRowData: StandardDispDTO ): void {
-        let standardDispoMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "CH",
-            "rStatus":      "A",
-            "mtsn":         selectedRowData.standardDispMtsn,
-            "businessUnit": selectedRowData.businessUnit
-        };
-        if ( standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0 ) {
-            this.chProductComplaintService.getMemoText( standardDispoMemoReqDto )
-                .subscribe( data => {
-                    this.standardDispoModalValue = data.text;
-                } );
-        } else {
-            this.standardDispoModalValue = '';
-        }
-        this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit;
-        this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
-    }
-
-    appendStandardDispo (): void {
-        this.chProductComplaint.product.commentsText = ( this.chProductComplaint.product.commentsText || '' ) + '\n' + ( this.standardDispoModalValue || '' );
-        // this.updateDiscrepachyText();
-
-        if ( this.standardDispoAttachSettings.attachmentGrp != 0 ) {
-            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
-                "copyFromAttachmentDTO": {},
-                "copyToAttachmentDTO":   {}
-            };
-
-            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardDispoAttachSettings.moduleType;
-            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispoAttachSettings.businessUnit;
-            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispoAttachSettings.attachmentGrp;
-
-            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = "CH";
-            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
-
-            this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO )
-                .subscribe( result => {
-                    this.chProductComplaint.product.attachmentGrp = this.commentAttachSettings.attachmentGrp = result;
-                    this.chProductComplaint.product.isAttachmentRevised = 'T';
-                } );
-        }
-    }
-
     getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
         gridConfig.columns = this.chProductComplaintService.getLoginIdGridColumns( this.vari[0] );
@@ -3736,9 +3601,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     doLogout = false;
                     break;
                 case "tip:download":
-                    if ( this.commentAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc || this.problemAttachSettings.viewingDoc ) {
+                    if ( this.commentAttachSettings.viewingDoc || this.problemAttachSettings.viewingDoc ) {
                         this.commentAttachSettings.viewingDoc = false;
-                        this.standardDispoAttachSettings.viewingDoc = false;
                         this.problemAttachSettings.viewingDoc = false;
                         doLogout = true;
                     }
@@ -4113,18 +3977,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.chProductComplaint.product.workSupervisor = rows[0].loginId;
             this.dataModified();
         }
-    }
-
-    setEditorConfigForStandardDisp(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.standardDispContainer, editorConfig);
     }
 
     projectChanged(): void {
