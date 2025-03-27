@@ -39,7 +39,7 @@ DECLARE
 BEGIN
   filename := 'o250327a';
   res := update_begin_step(filename, '10.0.0.19');
-  if res = 0 then
+  if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
       RETURN;
@@ -100,7 +100,7 @@ BEGIN
 		
     
 		--Insert attachment group to attachment relation
-	    insert into SR_GRP_TO_ATTACH (attachment_grp, at_sn, at_rev, r_status, business_unit) values (newGroup, newAtSn, 0, 'A', rec.business_unit);
+	    insert into SR_GRP_TO_ATTACH (attachment_grp, at_sn, at_rev, r_status, business_unit) values (newGroup, newAtSn, rec.at_rev, 'A', rec.business_unit);
 		
 		oldBusUnit := rec.business_unit;
 		lastNewGroup := newGroup;
