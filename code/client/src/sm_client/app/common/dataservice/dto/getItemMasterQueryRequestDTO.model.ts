@@ -123,5 +123,4 @@ export interface GetItemMasterQueryRequestDTO extends BaseRequestDTO {
     sortValue? : string;
     filterValue? : string;
     exportingData? : boolean;
-    isAllDataRequired?: boolean;
 }
