@@ -230,6 +230,10 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
+                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
+                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
+                    }
                     break;
                 }
                 case "unloadHandler": {
