@@ -737,9 +737,11 @@ public class InspectionService {
         for(Map.Entry<String, List<InspectionCriteriaDTO>> entry : criteriaRecordMap.entrySet()){
             List<InspectionCriteriaDTO> separateList = entry.getValue();
             List<BigDecimal> measureValues  = new ArrayList<>();
+            BigDecimal sumMeasures = BigDecimal.ZERO;
             for(InspectionCriteriaDTO record: separateList){
                 if(!isNull(record.getMeasure())){
                     measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                    sumMeasures = sumMeasures.add(record.getMeasure());
                 }
             }
             if(!measureValues.isEmpty()){
@@ -747,10 +749,52 @@ public class InspectionService {
                 for(InspectionCriteriaDTO record: separateList){
                     if(!isNull(record.getMeasure())) {
                         record.setStddev(standardDeviation);
+                        calculateFvalueAndKQualityIndexForIp(record, sumMeasures);
                     }
                 }
             }
         }
+    }
+
+    public void calculateFvalueAndKQualityIndexForIp(InspectionCriteriaDTO record, BigDecimal sumMeasures){
+        if(isNull(record.getStddev())) return;
+        BigDecimal sampleMean = sumMeasures.divide(record.getSampleSize(),6, RoundingMode.HALF_UP);
+        BigDecimal specMin = record.getSpecMin();
+        BigDecimal specMax = record.getSpecMax();
+        BigDecimal kQualityIndex = BigDecimal.ZERO;
+        BigDecimal fValue = BigDecimal.ZERO;
+        BigDecimal stdDev = record.getStddev();
+
+        if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
+            String toleranceType = record.getToleranceType();
+            BigDecimal minQualityIndex = BigDecimal.ZERO;
+            if (specMin != null) {
+                minQualityIndex = sampleMean.subtract(specMin).divide(stdDev, 6, RoundingMode.HALF_UP);
+            }
+            BigDecimal maxQualityIndex = BigDecimal.ZERO;
+            if (specMax != null) {
+                maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev, 6, RoundingMode.HALF_UP);
+            }
+            switch ( toleranceType ) {
+                case "N":
+                    kQualityIndex = minQualityIndex;
+                    break;
+                case "X":
+                    kQualityIndex = maxQualityIndex;
+                    break;
+                case "M":
+                case "B":
+                case "U":
+                    kQualityIndex = minQualityIndex.min(maxQualityIndex);
+                    fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                    break;
+                default:
+                    break;
+            }
+        }
+        record.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
+        record.setfValue(fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO);
+
     }
 
     public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
