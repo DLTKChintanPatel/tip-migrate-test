@@ -380,6 +380,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ipStateData = this.stateParams.ipStateData;
         this.currentNumber = this.stateParams.currentNumber;
         this.ncsn = this.stateParams.ncsn;
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
 
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
