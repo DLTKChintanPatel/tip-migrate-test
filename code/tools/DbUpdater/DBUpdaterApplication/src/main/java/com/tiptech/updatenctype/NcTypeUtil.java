@@ -1,6 +1,7 @@
 package com.tiptech.updatenctype;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
+import com.tiptech.dto.ChildBuResponseDTO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSecToNcType;
@@ -44,8 +45,8 @@ public class NcTypeUtil {
             NcTypeExtDTO ncTypeExtDTO = new NcTypeExtDTO();
             String[] propertiesToIgnore = new String[]{"ncTypePk"};
             BeanUtils.copyProperties(ncType, ncTypeExtDTO, propertiesToIgnore);
-            List<GBusinessUnit> childBuList = getChildBuHavingNcRecordOfMbuNcType( ncType.getBusinessUnit(), ncType.getTypeCode());
-            for (GBusinessUnit childBu: childBuList) {
+            List<ChildBuResponseDTO>  childBuList = getChildBuHavingNcRecordOfMbuNcType( ncType.getBusinessUnit(), ncType.getTypeCode());
+            for (ChildBuResponseDTO childBu: childBuList) {
                 NcType ncTypeForCbu = getNewNcTypeForChildBu(childBu, ncTypeExtDTO);
                 for (NcTypeHist ncTypeHist: ncTypeHistMbu) {
                     NcTypeHist newNcTypeHist = new NcTypeHist();
@@ -86,7 +87,7 @@ public class NcTypeUtil {
         ncExtHist.setNcTypeHist(ncTypeHistForCbu);
     }
 
-    private NcType getNewNcTypeForChildBu(GBusinessUnit childBu, NcTypeExtDTO ncTypeDTO) {
+    private NcType getNewNcTypeForChildBu(ChildBuResponseDTO childBu, NcTypeExtDTO ncTypeDTO) {
         NcType ncTypeCbu = new NcType();
         String[] propertiesToIgnore = new String[]{"ncTypePk"};
         BeanUtils.copyProperties(ncTypeDTO, ncTypeCbu, propertiesToIgnore);
@@ -109,7 +110,12 @@ public class NcTypeUtil {
                 "nt.BUSINESS_UNIT = gbu.BUSINESS_UNIT\n" +
                 "WHERE\n" +
                 "gbu.BU_IS_MASTER_BU = 'T'\n" +
-                "and gbu.R_STATUS = 'A'");
+                "and gbu.R_STATUS = 'A'\n" +
+                "and gbu.BUSINESS_UNIT_REV= (\n" +
+                "    SELECT MAX(gbu2.BUSINESS_UNIT_REV)\n" +
+                "    FROM G_BUSINESS_UNIT gbu2\n" +
+                "    WHERE gbu2.BUSINESS_UNIT = gbu.BUSINESS_UNIT)\n"
+                );
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.addEntity( NcType.class );
 
@@ -118,12 +124,12 @@ public class NcTypeUtil {
         return ncTypeList;
     }
 
-    private List<GBusinessUnit> getChildBuHavingNcRecordOfMbuNcType(String parentBu, String ncType) {
+    private List<ChildBuResponseDTO> getChildBuHavingNcRecordOfMbuNcType(String parentBu, String ncType) {
         session = sessionFactory.openSession();
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT\n" +
-                "gbu.*\n" +
+                "DISTINCT gbu.BUSINESS_UNIT, gbu.USE_EMAIL_FOR_NC\n" +
                 "FROM\n" +
                 "G_BUSINESS_UNIT gbu\n" +
                 "JOIN NONCONFORM nc ON\n" +
@@ -133,6 +139,10 @@ public class NcTypeUtil {
                 "AND gbu.BU_IS_MASTER_BU = 'F'\n" +
                 "AND gbu.R_STATUS = 'A'\n" +
                 "AND nc.NC_TYPE = :ncType\n" +
+                "AND gbu.BUSINESS_UNIT_REV= (\n" +
+                "    SELECT MAX(gbu2.BUSINESS_UNIT_REV)\n" +
+                "    FROM G_BUSINESS_UNIT gbu2\n" +
+                "    WHERE gbu2.BUSINESS_UNIT = gbu.BUSINESS_UNIT)\n" +
                 "AND NOT EXISTS (\n" +
                 "        SELECT 1 \n" +
                 "        FROM NC_TYPE nt \n" +
@@ -149,9 +159,12 @@ public class NcTypeUtil {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter("parentBu", parentBu );
         query.setParameter("ncType", ncType );
-        query.addEntity( GBusinessUnit.class );
-
-        List<GBusinessUnit> childBuList = query.getResultList();
+        List<Object[]> queryResult = query.list();
+        List<ChildBuResponseDTO> childBuList = new ArrayList();
+        for (Object[] element : queryResult) {
+            ChildBuResponseDTO record = new ChildBuResponseDTO(element);
+            childBuList.add(record);
+        }
         session.close();
         return childBuList;
     }
