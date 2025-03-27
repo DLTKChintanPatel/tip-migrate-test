@@ -189,6 +189,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     defectCodeList: string[];
     orginalDefectCodeList: GDefectCodes[];
     isQueryParamsChanged: boolean;
+    gridRef: any;
 
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
@@ -1639,9 +1640,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     "siteCode":                 null,
                     "isNcRequired":             row.isNcRequired
                 };
-                if (param.isNcRequired == true) {
-                    defects.push(this.createNCDefectRecord(param));
-                }
+                defects.push(this.createNCDefectRecord(param));
             });
         } else {
             let param = {
@@ -1843,6 +1842,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             //e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
                 e.editorOptions.onValueChanged = (args) => {
+                this.gridRef = e;
                 this.confirmDefectInGrid(e, args);               
             };
         }
@@ -2977,10 +2977,18 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     setDefectGridRow(key, defectCode: string) {
         for (const defect of this.dataObject.defectCodeList) {
             if (defect.defectCode === defectCode) {
-                key.failChainRequired = defect.forceFailChain === "T";
-                key.ncRequired = defect.forceNcCreation === "T";
-                key.isNcRequired = defect.forceNcCreation === "T";
-                key.defectCode = defectCode;
+                if (this.gridRef) {             //gridRef is the reference for the editorPreparing event that will be used when the defect code dropdown value changes.
+                    this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "failChainRequired", defect.forceFailChain === "T");
+                    this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "ncRequired", defect.forceNcCreation === "T");
+                    this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "defectCode", defectCode);
+                    this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "isNcRequired", defect.forceNcCreation === "T");
+                    this.gridRef.component.saveEditData();
+                } else {
+                    key.failChainRequired = defect.forceFailChain === "T";
+                    key.ncRequired = defect.forceNcCreation === "T";
+                    key.isNcRequired = defect.forceNcCreation === "T";
+                    key.defectCode = defectCode;
+                }
             }
         }
         if (key) {
@@ -2990,6 +2998,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", true);
             }
         }
+        this.gridRef = null;
     }
 
     confirmAddNewDefectCode() {

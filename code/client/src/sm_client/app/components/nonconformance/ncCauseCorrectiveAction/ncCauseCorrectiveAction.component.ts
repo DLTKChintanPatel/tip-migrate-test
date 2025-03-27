@@ -109,6 +109,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 		super.onInit();
         this.isScreenViewOnly = false;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;

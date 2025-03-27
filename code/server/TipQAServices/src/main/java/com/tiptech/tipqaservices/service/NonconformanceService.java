@@ -1854,6 +1854,12 @@ public class NonconformanceService {
             }
         }
 
+        validation = ValidationType.fromString(aType.getGtCommRefValidate());
+        resultPair = validationService.validateProcedure(aNonconformance.getGtCommRefNum(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("gtCommRefNum", validation.getText());
+        }
+
         String tempMessage = "";
         if (fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
