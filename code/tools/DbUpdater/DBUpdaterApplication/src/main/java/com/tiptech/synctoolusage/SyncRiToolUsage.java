@@ -8,10 +8,12 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.util.GetSessionFactoryForConfiguration;
 import com.tiptech.dbupdaterapplication.utils.StringUtils;
+import com.tiptech.util.ZNextIdGenerator;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -24,6 +26,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 
 public class SyncRiToolUsage {
+    private SessionFactory sessionFactory;
     private Session session;
 
     /*
@@ -31,8 +34,8 @@ public class SyncRiToolUsage {
     * This method syncs those old data.
     * */
     public void syncOldData(ConnectionSettings connectionSettings) throws Exception {
-        SessionFactory sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
-        try (sessionFactory) {
+        sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+        try {
             session = sessionFactory.openSession();
             List<GtMasterUsage> gtMasterUsageList = new ArrayList<>();
             List<RiToolUsageDTO> outOfSyncDataList = this.fetchOutOfSyncData();
@@ -42,9 +45,10 @@ public class SyncRiToolUsage {
                 String deptNum = this.getDeptNum(riRecord.getWhoModified(), riRecord.getBusinessUnit());
                 gtMasterUsageList.add(this.createGtMasterUsageRecord(outOfSyncData, riRecord, contract, deptNum));
             }
-//            this.saveGtMasterUsage(gtMasterUsageList); // TODO
+            this.saveGtMasterUsage(gtMasterUsageList);
         } finally {
             session.close();
+            sessionFactory.close();
         }
     }
 
@@ -133,12 +137,15 @@ public class SyncRiToolUsage {
         return gtMasterUsage;
     }
 
-    private void saveGtMasterUsage(List<GtMasterUsage> gtMasterUsageList) {
+    private void saveGtMasterUsage(List<GtMasterUsage> gtMasterUsageList) throws Exception {
         Transaction tx = null;
         try {
+            ZNextId zNextId;
             tx = session.beginTransaction();
             tx.setTimeout(5000);
             for (GtMasterUsage gtMasterUsage: gtMasterUsageList) {
+                zNextId = new ZNextIdGenerator().getNext(sessionFactory.openStatelessSession(), "GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
+                gtMasterUsage.setGtUsageSn(zNextId.getNextId());
                 session.persist(gtMasterUsage);
             }
             tx.commit();
