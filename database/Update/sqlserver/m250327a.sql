@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
        date: 03/27/2025
-   versions: 10.0.0.19
+   versions: 10.19
       issue: 2352694
        desc: Migrate Serial Master Part Certification attachments from G_CRIT_ATTACH to SR_CRIT_ATTACH
 */
@@ -12,7 +12,7 @@ DECLARE @res int
 select @filename = 'm250327a'
 DECLARE @znext_id_cnt int
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.19';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
