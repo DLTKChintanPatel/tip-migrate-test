@@ -674,7 +674,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     handleChildNcCreation(): void {
         this.ncLineItem = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem);
-        this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
+        this.ncLineItemOrig = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItemOrig);
         this.domain.currentSelectedLetter = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter;
         this.domain.currentSelectedLine = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber;
         if(this.domain.childNcNotSaved) {
@@ -687,6 +687,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             });
         }
         this.currentNumber = this.ncData.nclinesD.findIndex(line => line.ncLetter == this.ncLineItem.ncLetter && line.lineNumber === this.ncLineItem.lineNumber);
+        this.currentLetterScope.currentNumber = this.currentNumber;
+        this.currentLetterScope.highestLine = this.ncLineItem.letterAndLine;
+        this.currentLetterScope.letterHighest = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].ncLetter;
+        this.currentLetterScope.lineNumber = this.domain.currentSelectedLine;
+        this.updateNcLineItem();
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -2079,8 +2084,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             
                             if (data.message == "FORCE_TO_CREATE_CHILD_NC") {
                                     this.forceNavigate = true;
-                                    if (shouldCheckAutoDisplay && !this.processChildNcPending) {
-                                        this.processChildNcPending = true;
+                                    this.processChildNcPending = true;
+                                    if (shouldCheckAutoDisplay) {
                                         this.checkAutoDisplayPopup();
                                     } else {
                                         this.forceProcessingPendingChildNc();

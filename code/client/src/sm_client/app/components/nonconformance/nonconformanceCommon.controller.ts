@@ -2330,6 +2330,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
             "ncLineDCompSerialNum": this.ncRecord.ncLineDCompSerialNum,
             "ncLineItem":           this.ncLineItem,
+            "ncLineItemOrig":       this.ncLineItemOrig,
             "ncLetter":             this.ncLineItem.ncLetter,
             "lineNumber":           this.ncLineItem.lineNumber,
             "docRevision":          this.ncLineItem.revision,
