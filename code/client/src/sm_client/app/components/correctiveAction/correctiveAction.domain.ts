@@ -363,11 +363,6 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         return this.stateToReturnFromParent;
     }
 
-    setStateToReturnFromParent(stateToReturnFromParent) {
-        this.stateToReturnFromParent = stateToReturnFromParent;
-    }
-
-
     getPaddedSn ( casn ) {
         if ( casn != null ) {
             let padding = "00000000";
