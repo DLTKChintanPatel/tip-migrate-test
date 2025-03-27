@@ -527,7 +527,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     loadData(): void {
-        let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData);
+        let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) &&
+                this.domain.getNcData().ncRecord.ncsn == this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
         if (this.ncsn && !isFromChildNc) {
             let request: NonconformanceGetRequestDTO = {
                 "loginId":        this.userData.loginId,

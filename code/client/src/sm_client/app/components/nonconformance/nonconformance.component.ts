@@ -70,6 +70,8 @@ import { TaskPlanDataDTO } from '../../common/dataservice/dto/taskPlanDataDTO.mo
 import { NcSerialDisp } from '../../common/dataservice/domain/ncSerialDisp.model';
 import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
 import { NcTypeListModal, NcTypeListParams } from '../common/ncTypeListModal/ncTypeListModal.component';
+import { NclineD } from '../../common/dataservice/domain/nclineD.model';
+import { Ncline } from '../../common/dataservice/domain/ncline.model';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -1840,31 +1842,44 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setNcData(data);
                     let editingLineItem: NcLineItem = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem;
-                    if(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdiscrepancy" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy") {
-                        if(!isNullOrEmpty(this.domain.ncData.nclines)) {
-                            let index: number = this.domain.ncData.nclines.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter);
-                            if(index == -1) {
+
+                    switch(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState) {
+                        case "app.nonconformance.ncdiscrepancy":
+                        case "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy":
+                            if(!isNullOrEmpty(this.domain.ncData.nclines)) {
+                                let index: number = this.domain.ncData.nclines.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter);
+                                if(index == -1) {
+                                    this.domain.ncData.nclines.push(editingLineItem);
+                                } else if(this.domain.childNcNotSaved) {
+                                    this.domain.ncData.nclines[index] = editingLineItem;
+                                } else {
+                                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem = this.domain.ncData.nclines[index];
+                                }
+                            } else {
                                 this.domain.ncData.nclines.push(editingLineItem);
-                                this.domain.ncData.nclines.sort();
-                            } else {
-                                this.domain.ncData.nclines[index] = editingLineItem;
                             }
-                        } else {
-                            this.domain.ncData.nclines.push(editingLineItem);
-                        }
-                    }
-                    if(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdisposition" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition") {
-                        if(!isNullOrEmpty(this.domain.ncData.nclinesD)) {
-                            let index: number = this.domain.ncData.nclinesD.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter && lineItem.lineNumber === editingLineItem.lineNumber);
-                            if(index == -1) {
+                            break;
+
+                        case "app.nonconformance.ncdisposition":
+                        case "app.shopfloorexecution.sfenonconformance.sfencdisposition":
+                            if(!isNullOrEmpty(this.domain.ncData.nclinesD)) {
+                                let index: number = this.domain.ncData.nclinesD.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter && lineItem.lineNumber === editingLineItem.lineNumber);
+                                if(index == -1) {
+                                    this.domain.ncData.nclinesD.push(editingLineItem);
+                                } else if(this.domain.childNcNotSaved) {
+                                    this.domain.ncData.nclinesD[index] = editingLineItem;
+                                } else {
+                                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem = this.domain.ncData.nclinesD[index];
+                                }
+                            } else {
                                 this.domain.ncData.nclinesD.push(editingLineItem);
-                            } else {
-                                this.domain.ncData.nclinesD[index] = editingLineItem;
                             }
-                        } else {
-                            this.domain.ncData.nclinesD.push(editingLineItem);
-                        }
+                            break;
+
+                        default:
+                            break;
                     }
+
                     this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.domain.setNcType(this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType());
                     this.domain.ncTypeObject = this.domain.getNcData().ncTypeObject ? this.domain.getNcData().ncTypeObject : this.domain.getNcType();

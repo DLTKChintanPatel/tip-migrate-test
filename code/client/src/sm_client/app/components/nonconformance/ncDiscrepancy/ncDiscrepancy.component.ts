@@ -465,7 +465,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     loadData(): void {
         // No need to check where it came from, ncList always loads current record
-        let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData);
+        let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) &&
+                this.domain.getNcData().ncRecord.ncsn == this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
         this.dataLoading = true;
         this.ncData = this.domain.getNcData();
         this.ncDataCopy = lodash.cloneDeep(this.ncData);
