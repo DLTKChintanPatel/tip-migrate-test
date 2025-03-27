@@ -52,7 +52,7 @@ public class SyncRiToolUsage {
         }
     }
 
-    private List<RiToolUsageDTO> fetchOutOfSyncData() {
+    private List<RiToolUsageDTO> fetchOutOfSyncData() throws Exception {
         String sql = """
                 SELECT
                 	RRTU.USAGE_SN, RRTU.RISN, RRTU.TOOL_NUM, RRTU.CRIT_CODE, RRTU.CRIT_TYPE, RRTU.CRIT_SN, RRTU.LOGINID, RRTU.DATE_USED,
@@ -75,7 +75,7 @@ public class SyncRiToolUsage {
         return response;
     }
 
-    private RiRecord getRiRecord(String businessUnit, long riSn) {
+    private RiRecord getRiRecord(String businessUnit, long riSn) throws Exception {
         ReceivingDAO receivingDAO = new ReceivingDAO();
         return receivingDAO.getRiRecord(session, businessUnit, riSn, null);
     }
@@ -92,7 +92,7 @@ public class SyncRiToolUsage {
         return null;
     }
 
-    private String getDeptNum(String loginId, String businessUnit) {
+    private String getDeptNum(String loginId, String businessUnit) throws Exception {
         if(StringUtils.isNullOrEmpty(loginId)) {
             return null;
         }
@@ -149,11 +149,11 @@ public class SyncRiToolUsage {
                 session.persist(gtMasterUsage);
             }
             tx.commit();
-        } catch (Exception e) {
+        } catch (Exception exception) {
             if (tx != null) {
                 tx.rollback();
             }
-            throw e;
+            throw exception;
         }
     }
 }
