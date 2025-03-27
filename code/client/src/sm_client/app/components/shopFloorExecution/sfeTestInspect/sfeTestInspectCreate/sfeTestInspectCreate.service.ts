@@ -21,6 +21,8 @@ import lodash from 'lodash';
 import { WorkOrderOperationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderOperationRequestDTO.model';
 import { ValidatePNReqestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model';
 import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
+import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 
 @Injectable({
@@ -46,7 +48,6 @@ export class SfeTestInspectCreateService {
                     tempResponseData.partNumber = tempResponseData.gWorkOrders.partNumber;
                     tempResponseData.isPass = true;
                     tempResponseData.isSingleOrMultipleDefect = 'single';
-                    tempResponseData.resultAttachmentGrp = 0;
                     tempResponseData.resultRemarks = '';
                     tempResponseData.component = [];
                     tempResponseData.componentDetails = null;
@@ -107,16 +108,18 @@ export class SfeTestInspectCreateService {
     }
     
 
-    appendStandardRemarkModalValue(standardRemarkAttachSettings: any, resultAttachSettings: any, resultAttachmentGrp: number) {
-        let copyAttachmentsDTO = {
-            "copyFromAttachmentDTO": {} as any,
-            "copyToAttachmentDTO":   {} as any
+    appendStandardRemarkModalValue(standardRemarkAttachSettings: TipAttachmentSettings, resultAttachSettings: TipAttachmentSettings, 
+        standardTextAttachTemplate: number): void {
+        let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+            "copyFromAttachmentDTO": {},
+            "copyToAttachmentDTO":   {}
         };
 
         copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = standardRemarkAttachSettings.moduleType;
         copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
         copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = standardRemarkAttachSettings.businessUnit;
         copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = standardRemarkAttachSettings.attachmentGrp;
+        copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = standardTextAttachTemplate;
 
         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = resultAttachSettings.moduleType;
         copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
@@ -125,7 +128,6 @@ export class SfeTestInspectCreateService {
 
         this.angularDataService.copyAttachments(copyAttachmentsDTO)
             .subscribe(result => {
-                resultAttachmentGrp = result;
                 resultAttachSettings.attachmentGrp = result;
             });
     }

@@ -138,10 +138,6 @@ export class ChProductComplaintService {
         return this.angularDataService.updateRecordsToElementsRelation( params ).pipe(map(response => response.body) );
     }
 
-    getStandardDispData(useChFactoryRelationship: boolean, factoryCode: string) {
-        return this.angularDataService.getStandardDispData(useChFactoryRelationship, factoryCode).pipe(map(response => response.body));
-    }
-
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -210,49 +206,6 @@ export class ChProductComplaintService {
         return columns;
     }
 
-    getStandardDispoGridColumns(lang: Map<string, string>): TipGridColumn[] {
-        let columns: TipGridColumn[] = [
-            {
-                "alignment": 'center',
-                "dataField": 'factoryCode',
-                "dataType":  'string',
-                "caption":   lang["STANDARD_TEXT_CODE"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'shortDesc',
-                "dataType":  'string',
-                "caption":   lang["STANDARD_TEXT_CODE"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang["BUSINESS_UNIT"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'standardDispMtsn',
-                "dataType":  'number',
-                "visible":   false
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'attachmentGrp',
-                "dataType":  'number',
-                "visible":   false
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'standardDispMtsn',
-                "dataType":  'number',
-                "visible":   false
-            }
-
-        ];
-        return columns;
-    }
-
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -301,24 +254,4 @@ export class ChProductComplaintService {
         ];
         return columns;
     }
-    // getStandardText(params){
-    //     return this.angularDataService.getStandardText(params).pipe(map(response => response.body));
-    // }
-
-    // getStandardTextGridColumns(lang) {
-    //     let columns = [
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'messagenum',
-    //             caption: lang["STANDARD_TEXT_CODE"],
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'businessUnit',
-    //             caption: lang["BUSINESS_UNIT"],
-    //         }
-    //     ];
-    //     return columns;
-    // }
-    
 }

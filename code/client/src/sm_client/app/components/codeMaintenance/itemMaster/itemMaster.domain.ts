@@ -89,6 +89,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     intervalControlDataGrid: GridComponent;
 
 	previousState: string;
+	isPivotGridUpdated: boolean;
 
     constructor() {
         super();
