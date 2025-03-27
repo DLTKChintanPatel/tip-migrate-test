@@ -13,7 +13,7 @@ DECLARE @filename varchar(10)
 DECLARE @res int
 select @filename = 'm240304a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.18.1';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18.1';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
