@@ -1854,6 +1854,12 @@ public class NonconformanceService {
             }
         }
 
+        validation = ValidationType.fromString(aType.getGtCommRefValidate());
+        resultPair = validationService.validateProcedure(aNonconformance.getGtCommRefNum(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("gtCommRefNum", validation.getText());
+        }
+
         String tempMessage = "";
         if (fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
@@ -3964,7 +3970,7 @@ public class NonconformanceService {
             // only call if list not empty
             List<NcTypeExtDTO> ncTypeList;
             if (!ncTypesToCreate.isEmpty()) {
-                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass(), viewAllowedNCTypes, request.getTypeCode());
+                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, Arrays.asList(userInfo.getBusinessUnit()), modLinkFrom, request.getTypeSrClass(), viewAllowedNCTypes, request.getTypeCode());
             } else {
                 ncTypeList = new ArrayList<>();
             }
