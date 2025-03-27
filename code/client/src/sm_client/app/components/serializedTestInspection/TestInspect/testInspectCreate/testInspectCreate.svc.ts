@@ -25,6 +25,10 @@ import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataserv
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { Observable } from "rxjs";
+import { OperationCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -224,17 +228,19 @@ export class TestInspectCreateService {
         };
         return this.angularDataService.getStandardRemarkMemo(parms);
     }
-    
-    appendStandardRemarkModalValue(standardRemarkAttachSettings: any, resultAttachSettings: any, resultAttachmentGrp: number) {
-        let copyAttachmentsDTO = {
-            "copyFromAttachmentDTO": {} as any,
-            "copyToAttachmentDTO":   {} as any
+        
+    appendStandardRemarkModalValue(standardRemarkAttachSettings: TipAttachmentSettings, resultAttachSettings: TipAttachmentSettings, 
+        standardTextAttachTemplate: number): void {
+        let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+            "copyFromAttachmentDTO": {},
+            "copyToAttachmentDTO":   {}
         };
 
         copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = standardRemarkAttachSettings.moduleType;
         copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
         copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = standardRemarkAttachSettings.businessUnit;
         copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = standardRemarkAttachSettings.attachmentGrp;
+        copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = standardTextAttachTemplate;
 
         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = resultAttachSettings.moduleType;
         copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
@@ -243,7 +249,6 @@ export class TestInspectCreateService {
 
         this.angularDataService.copyAttachments(copyAttachmentsDTO)
             .subscribe(result => {
-                resultAttachmentGrp = result;
                 resultAttachSettings.attachmentGrp = result;
             });
     }
@@ -431,7 +436,7 @@ export class TestInspectCreateService {
         return this.angularDataService.getTestInspectSerialAssign(qryParams).pipe(map(response => response.body));
     }
 
-    getOperation(qryParams: OperationCodeRequestDTO) {
+    getOperation(qryParams: OperationCodeRequestDTO): Observable<OperationCodeResponseDTO> {
         return this.angularDataService.getOperation(qryParams).pipe(map(response => response.body));
     }
 
