@@ -1577,7 +1577,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-                "maxlength":               255,
+                "maxlength":               50,
                 "bindValue":               "hostOrderNumber",
                 "ngChangeEvent":           this.valueChanged.bind(this),
                 "isLockIconVisible":       false,
