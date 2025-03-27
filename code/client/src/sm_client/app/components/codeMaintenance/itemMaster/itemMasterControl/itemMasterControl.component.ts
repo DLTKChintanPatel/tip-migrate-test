@@ -346,7 +346,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         if (currentSelectedRowKeys && currentSelectedRowKeys[0]) {
             let memoRequestDto: MemoRequestDTO = {
                 "moduleType": "G",
-                "rStatus": "A",
                 "mtsn": currentSelectedRowKeys[0].reasonForHoldMtsn,
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
