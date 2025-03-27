@@ -163,6 +163,7 @@ export class NcTypeListModal implements AfterViewInit {
 
     clickCancel(): void {
         hideModal("#NcTypeList");
+        this.onCancelClicked.emit();
     }
 
     clickOk(): void {
