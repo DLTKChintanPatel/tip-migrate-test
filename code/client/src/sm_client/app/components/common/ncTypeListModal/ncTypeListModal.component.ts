@@ -23,6 +23,7 @@ export class NcTypeListModal implements AfterViewInit {
     @Input() currentNcType?: string;
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<NcTypeExtDTO[]>();
+    @Output() onCancelClicked = new EventEmitter<any>();
 
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 
