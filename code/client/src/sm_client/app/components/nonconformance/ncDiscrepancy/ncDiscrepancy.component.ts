@@ -256,6 +256,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
     zoomElement: TipQaUiElement;
     standardDispoModalValue: string;
+	standardDispAttachTemplate: number;
     continueWithoutSaving: boolean;
     isFromPopup75: boolean;
     popup75ObjHeader: NcTracePopupHeader;
@@ -2544,7 +2545,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return this.canEditThisStatus && this.currentLetterScope.currentNumber > -1;
     }
 
-    handleDefaultDiscrepanyDesc(discrepancyDesc: string): void {
+    handleDefaultDiscrepancyDesc(discrepancyDesc: string): void {
         let params: StandardDispositionListRequestDTO = {
             "shortDesc":    discrepancyDesc,
             "rStatus":      "A",
@@ -2625,7 +2626,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
 
         if (this.shouldLoadDefaultDiscrepancyText()) {
-            this.handleDefaultDiscrepanyDesc(this.ncType.discrepancyDesc);
+            this.handleDefaultDiscrepancyDesc(this.ncType.discrepancyDesc);
         }
         this.addedNewLine = true;
         if (this.ncType.forceCcPre) {
@@ -3599,6 +3600,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
         this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardDispAttachTemplate = selectedRowData.attachmentGrpTemplate;
         return memoTextPromise;
     }
 
@@ -3617,7 +3619,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     actuallyAppendStandardDispo(appendOrReplace: string): Promise<void> {
         let responsePromise = Promise.resolve();
         if (this.standardDispoAttachSettings.attachmentGrp != 0) {
-            var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
             };
@@ -3626,6 +3628,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispoAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispoAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardDispAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";

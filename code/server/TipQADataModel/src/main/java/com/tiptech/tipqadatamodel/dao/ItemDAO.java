@@ -4714,6 +4714,9 @@ public class ItemDAO extends BaseDAO {
         String filterString = "";
         String currentDate = "";
         Map<String, String> loadOptions = request.getLoadOptions();
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             lockString = "WITH (NOLOCK)";

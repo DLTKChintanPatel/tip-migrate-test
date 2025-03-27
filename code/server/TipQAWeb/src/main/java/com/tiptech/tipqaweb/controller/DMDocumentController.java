@@ -269,7 +269,7 @@ public class DMDocumentController {
 
         String[] menuAccessMapValues = {"DMfrmDmVoid657", "SRfrmSupplier3"};
         try {
-            if (request.getForDmViewerQuery()) {
+            if (request.getForDmViewerQuery() || request.isForDmFindForm()) {
                 response = dmDocumentService.getDmTypeList(request);
             } else {
                 if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {

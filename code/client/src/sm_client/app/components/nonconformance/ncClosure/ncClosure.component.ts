@@ -129,6 +129,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     standardClosureGridData: GStandardClosure[];
     standardClosureGridConfig: TipGridConfig<GStandardClosure>;
     standardClosureModalValue: string;
+	standardClsAttachTemplate: number;
     loginIdGridData: GApprGroupsToLoginRel[];
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     continueWithoutSaving: boolean;
@@ -1657,6 +1658,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
         this.standardClosureAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardClsAttachTemplate = selectedRowData.attachmentGrpTemplate;
     }
 
     appendStandardClosure(): void {
@@ -1682,6 +1684,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardClosureAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardClosureAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardClsAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.clsAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";

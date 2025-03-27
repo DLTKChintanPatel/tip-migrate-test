@@ -40,7 +40,7 @@
             </div>
             <div class="col-sm-9">
                 <select id='dmDocumentFindFormDropdown1' class="form-control" [(ngModel)]="findFormData.dmType">
-                    <option *ngFor="let x of dmTypeList" value="{{x}}">{{x}}</option>
+                    <option *ngFor="let x of filteredDmTypeCodes" value="{{x}}">{{x}}</option>
                 </select>
             </div>
         </div>

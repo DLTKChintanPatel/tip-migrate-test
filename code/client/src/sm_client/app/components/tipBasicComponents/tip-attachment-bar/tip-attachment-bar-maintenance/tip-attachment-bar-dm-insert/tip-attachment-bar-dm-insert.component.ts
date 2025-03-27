@@ -67,8 +67,8 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
             "filename": this.currentSelectedDm.filename,
             "attachmentGrp": this.settings.attachmentGrp,
             "reuseAttachGrp": this.settings.reuseAttachGrp ? this.settings.reuseAttachGrp : false,
-            "dmTemplate": this.linkingDmTemplate,
-            "page": this.pageNumber
+            "page": this.pageNumber,
+            "storeFile": this.linkingDmTemplate && !this.settings.useDmTemplate ? "T" : "F"
         };
         this.attachmentService.doProprietaryCheck(this.settings, this.vari)
             .then(proprietary => {
@@ -123,30 +123,17 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
         this.attachmentService.applyDmTemplate(params).subscribe(data => {
             if (data.attachmentGrp != null && data.attachmentGrp > 0) {
                 let extendedAttachment: ExtendedTipAttachment = {
+                    ...params,
                     filenameShort: params.filename,
                     index: 0
                 }
-                extendedAttachment.moduleType = params.moduleType;
-                extendedAttachment.filename = params.filename;
                 extendedAttachment.attachmentGrp = data.attachmentGrp;
-                extendedAttachment.storeFile = "T";
-                if (params.dmTemplate) {
-                    extendedAttachment.storeDoc = "F";
-                    extendedAttachment.isDmTemplate = true;
-                } else {
-                    extendedAttachment.storeDoc = "T";
-                    extendedAttachment.dmsn = params.dmsn;
-                    extendedAttachment.dmsnBusinessUnit = params.dmsnBusinessUnit;
-                    extendedAttachment.isDmTemplate = false;
-                }
+                extendedAttachment.storeDoc = "T";
+                extendedAttachment.isDmTemplate = this.linkingDmTemplate;
                 this.attachmentService.fillExtendedAttachmentWithDmInfo(extendedAttachment, this.currentSelectedDm);
-
-                extendedAttachment.businessUnit = params.businessUnit;
                 extendedAttachment.docViewed = "F";
-                extendedAttachment.page = params.page;
                 extendedAttachment.atSn = data.atSn;
                 extendedAttachment.atRev = data.atRev;
-
                 this.saveAttachment.emit(extendedAttachment);
             }
         });

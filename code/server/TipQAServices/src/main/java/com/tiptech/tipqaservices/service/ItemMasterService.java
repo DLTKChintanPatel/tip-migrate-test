@@ -436,7 +436,7 @@ public class ItemMasterService {
                     response.setMessage("INVALID_LOGINID");
                     return response;
                 }
-                boolean isValidEmailTo = !isNull(businessUnitDAO.getAcIdsBum(element.getEmailTo(), businessUnitList));
+                boolean isValidEmailTo = !(businessUnitDAO.getAcIdsBum(element.getEmailTo(), businessUnitList).isEmpty());
                 if(!isValidEmailTo){
                     response.setMessage("INVALID_LOGINID");
                     return response;
