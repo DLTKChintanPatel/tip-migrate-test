@@ -4137,30 +4137,27 @@ public class ReceivingInspectionService {
         for(Map.Entry<String, List<RICriteriaRecordDTO>> entry : criteriaRecordMap.entrySet()){
             List<RICriteriaRecordDTO> separateList = entry.getValue();
             List<BigDecimal> measureValues  = new ArrayList<>();
-            int numMeasurements = 0;
             BigDecimal sumMeasures = BigDecimal.ZERO;
             for(RICriteriaRecordDTO record: separateList){
                 if(!isNull(record.getMeasure())){
                     measureValues.add(new BigDecimal(record.getMeasure().toString()));
-                    numMeasurements++;
                     sumMeasures = sumMeasures.add(record.getMeasure());
                 }
             }
-            //BigDecimal sampleMean = sumMeasures.divide(receiverResult.getSampleSize(),6, RoundingMode.HALF_UP);
 
             if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
                 for(RICriteriaRecordDTO record: separateList){
                     if(!isNull(record.getMeasure())){
                         record.setStandardDeviation(standardDeviation);
-                        calculateFvalueAndKQualityIndex(record, sumMeasures);
+                        calculateFvalueAndKQualityIndexForRI(record, sumMeasures);
                     }
                 }
             }
         }
     }
 
-    public void calculateFvalueAndKQualityIndex(RICriteriaRecordDTO record, BigDecimal sumMeasures){
+    public void calculateFvalueAndKQualityIndexForRI(RICriteriaRecordDTO record, BigDecimal sumMeasures){
         if(isNull(record.getStandardDeviation())) return;
         BigDecimal sampleMean = sumMeasures.divide(record.getSampleSize(),6, RoundingMode.HALF_UP);
         BigDecimal specMin = record.getSpecMin();
