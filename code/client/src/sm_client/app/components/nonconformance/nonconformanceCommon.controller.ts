@@ -2371,7 +2371,6 @@ export class NonconformanceCommonController extends BaseComponentController {
             "ncLotQty":             1,
             "ncQtyInsp":            1,
             "ncQtyNc":              1,
-            "ncSerials":            this.ncRecord.ncSerials,
         };
         this.ncData.ncRecord = newNcRecord;
         this.ncData.serialMaster = [];
