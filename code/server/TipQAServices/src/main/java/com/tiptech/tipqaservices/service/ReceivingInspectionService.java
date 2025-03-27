@@ -4137,20 +4137,65 @@ public class ReceivingInspectionService {
         for(Map.Entry<String, List<RICriteriaRecordDTO>> entry : criteriaRecordMap.entrySet()){
             List<RICriteriaRecordDTO> separateList = entry.getValue();
             List<BigDecimal> measureValues  = new ArrayList<>();
+            BigDecimal sumMeasures = BigDecimal.ZERO;
             for(RICriteriaRecordDTO record: separateList){
                 if(!isNull(record.getMeasure())){
                     measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                    sumMeasures = sumMeasures.add(record.getMeasure());
                 }
             }
+
             if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
                 for(RICriteriaRecordDTO record: separateList){
                     if(!isNull(record.getMeasure())){
                         record.setStandardDeviation(standardDeviation);
+                        calculateFvalueAndKQualityIndexForRI(record, sumMeasures);
                     }
                 }
             }
         }
+    }
+
+    public void calculateFvalueAndKQualityIndexForRI(RICriteriaRecordDTO record, BigDecimal sumMeasures){
+        if(isNull(record.getStandardDeviation())) return;
+        BigDecimal sampleMean = sumMeasures.divide(record.getSampleSize(),6, RoundingMode.HALF_UP);
+        BigDecimal specMin = record.getSpecMin();
+        BigDecimal specMax = record.getSpecMax();
+        BigDecimal kQualityIndex = BigDecimal.ZERO;
+        BigDecimal fValue = BigDecimal.ZERO;
+        BigDecimal stdDev = record.getStandardDeviation();
+
+        if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
+            String toleranceType = record.getToleranceType();
+            BigDecimal minQualityIndex = BigDecimal.ZERO;
+            if (specMin != null) {
+                minQualityIndex = sampleMean.subtract(specMin).divide(stdDev, 6, RoundingMode.HALF_UP);
+            }
+            BigDecimal maxQualityIndex = BigDecimal.ZERO;
+            if (specMax != null) {
+                maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev, 6, RoundingMode.HALF_UP);
+            }
+            switch ( toleranceType ) {
+                case "N":
+                    kQualityIndex = minQualityIndex;
+                    break;
+                case "X":
+                    kQualityIndex = maxQualityIndex;
+                    break;
+                case "M":
+                case "B":
+                case "U":
+                    kQualityIndex = minQualityIndex.min(maxQualityIndex);
+                    fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                    break;
+                default:
+                    break;
+            }
+        }
+        record.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
+        record.setfValue(fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO);
+
     }
 
 
