@@ -1375,9 +1375,9 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     shouldSelectFirstRowInLowerGrid(lastSelectedRow: ExtdMaterialAllocationDTO): boolean {
         return isObjectNullOrEmpty(lastSelectedRow) || isNullOrUndefined(lastSelectedRow.imMaterialAllocationPk) || 
-        (isObjectNullOrEmpty(this.domain.currentUpperSelectedRecord) &&
+        (!isObjectNullOrEmpty(this.domain.currentUpperSelectedRecord) &&
              lastSelectedRow.workOrder !== this.domain.currentUpperSelectedRecord.workOrder) || 
-        (isObjectNullOrEmpty(this.lowerGridDataByInvItemNumber) && 
+        (!isObjectNullOrEmpty(this.lowerGridDataByInvItemNumber) && 
             isObjectNullOrEmpty(this.lowerGridDataByInvItemNumber.materialAllocation));
     }
 }
