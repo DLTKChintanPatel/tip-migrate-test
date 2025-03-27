@@ -4388,7 +4388,8 @@ public class NonconformanceService {
         if(("F".equals(ncType.getActivateDis())) && !isNull(req.getNcLineList())){
             for(Ncline ncLine : req.getNcLineList()){
                 GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(ncLine.getDisposition(), businessUnits);
-                if("T".equals(gDispositionCode.getForceFailChain()) && (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
+                if(!isNull(gDispositionCode) && "T".equals(gDispositionCode.getForceFailChain()) &&
+                        (null != ncLine.getChildDocNcsn() && ncLine.getChildDocNcsn() == 0)){
                     List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
                     NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
                     if("F".equals(ncPwadmin.getAllowDocumentCreation())){
