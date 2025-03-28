@@ -1464,12 +1464,12 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
             let ncType: NcTypeExtDTO = selectedRows[0];
             this.domain.setSelectedListRow(null);
+            this.domain.clearSelectedData();
 
             this.domain.isNcCreating = true;
             this.domain.isNcCreateInit = true;
             if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
                 $('#ncDisposition').hide();
-                this.domain.clearSelectedData();
             }
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
