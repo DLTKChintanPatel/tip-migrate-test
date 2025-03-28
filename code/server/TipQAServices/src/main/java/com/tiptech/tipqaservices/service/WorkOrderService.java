@@ -714,12 +714,18 @@ public class WorkOrderService {
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
 
         if(!isNullorEmpty(request.getStartingSerial())){
+            WorkOrderRequestDTO workOrderRequest = new WorkOrderRequestDTO();
+            workOrderRequest.setBusinessUnit(request.getBusinessUnit());
+            workOrderRequest.setWorkOrder(request.getWorkOrder());
+            WorkOrderResponseDTO workOrderResponse = getWorkOrder(workOrderRequest);
+
             SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
             serialNumberRangeRequestDTO.setStartingSerial(request.getStartingSerial());
             serialNumberRangeRequestDTO.setEndingSerial(request.getEndingSerial());
             serialNumberRangeRequestDTO.setBusinessUnit(request.getBusinessUnit());
             serialNumberRangeRequestDTO.setPartNumber(request.getPartNumber());
             serialNumberRangeRequestDTO.setQuantity(0);
+            serialNumberRangeRequestDTO.setSerialPattern(workOrderResponse.getWorkOrder().getSnPattern());
             List<String> selectedSerials = serialNumberRangeService.getSerialNumberRange(serialNumberRangeRequestDTO).getSerialNumbers();
             response.setgSerialSelectedList(selectedSerials);
         }

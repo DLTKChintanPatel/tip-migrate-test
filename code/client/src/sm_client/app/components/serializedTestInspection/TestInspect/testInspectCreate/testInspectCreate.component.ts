@@ -190,6 +190,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     orginalDefectCodeList: GDefectCodes[];
     isQueryParamsChanged: boolean;
     gridRef: any;
+    shouldSkipUndefined: boolean;
 
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
@@ -285,6 +286,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.serialWorkOrderSelectionLock = false;
         this.isQueryParamsChanged = true;
         this.skipRetestValidation = false;
+        this.shouldSkipUndefined = false;
     }
 
     ngOnDestroy(): void {
@@ -1028,11 +1030,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     showSerials(): void {
         this.loadSerials();
-        //angular.element("#serialCompletionModal").modal("show");
     }
 
     checkBoxToggled(event: any): void {
-        triStateCheckBoxToggled(event);
+        triStateCheckBoxToggled(event, this.shouldSkipUndefined);
     }
 
     getSelectedSerials(): void {
@@ -1074,6 +1075,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                             isSelectedSerialUnassign = true;
                         }
                     }
+                    this.shouldSkipUndefined = !(reinspect && isSelectedSerialUnassign);
                     reinspect = reinspect && isSelectedSerialUnassign ? null : reinspect;
                     if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
                         this.dataObject.isRetest = true;
@@ -1087,6 +1089,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         } else {
             this.getWorkOrder();
             this.disableRetestCheckbox = false;
+            this.shouldSkipUndefined = false;
         }
     }
 
@@ -1203,6 +1206,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.serialWorkOrderSelectionLock = false;
         this.ncCreationDone = false;
         this.skipRetestValidation = false;
+        this.shouldSkipUndefined = false;
     }
 
     clearAll(): void {
