@@ -691,7 +691,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     checkNcReportStyleAvailableAtStatus (ncStatus: string): void {
         let statusToReportMap = {
             "NEW": "allowReportNew", "SPR": "allowReportSpr", "WPD": "allowReportWpd", "WCA": "allowReportWca", "WD": "allowReportWd",
-            "WA": "allowReportNew", "WCL": "allowReportSpr", "CLS": "allowReportWpd", "VD": "allowReportWca"
+            "WA": "allowReportWa", "WCL": "allowReportWcl", "CLS": "allowReportCls", "VD": "allowReportVd"
         }
         this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item[statusToReportMap[ncStatus]] === 'T');
     }
