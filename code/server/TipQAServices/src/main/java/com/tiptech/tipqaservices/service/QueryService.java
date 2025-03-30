@@ -339,7 +339,7 @@ public class QueryService {
             if ("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
                 // run VNumber and put into userInfo
                 QueryOptionsDTO qOptions = processQuery(sq);
-                List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions);
+                List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions, userInfo.getBusinessUnit());
                 userInfo.setSuppliers(temp);
             }
             response.setId(sq.getId());
