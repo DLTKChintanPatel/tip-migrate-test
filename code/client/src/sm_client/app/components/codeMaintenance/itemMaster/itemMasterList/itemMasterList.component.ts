@@ -157,7 +157,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.pivotContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_CONTAINER;
         this.pivotGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_GENERIC_NAME;
         this.isActive = this.domain.queryData.activeDeactive;
-        this.domain.gridStateInfo.listQueryInitiated  = false;
         this.isPivotGridUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
