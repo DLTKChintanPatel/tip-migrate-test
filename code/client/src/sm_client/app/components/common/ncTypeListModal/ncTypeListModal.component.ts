@@ -49,7 +49,7 @@ export class NcTypeListModal implements AfterViewInit {
 
     ngAfterViewInit(): void {
         this.ncTypeListGridHelper = new GridHelper(this.angularDataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeListGrid.getGridInstance());
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeListGrid, this.ncTypeListGridHelper);
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeListGridHelper);
     }
 
     showModal(ncTypeListParams: NcTypeListParams): void {
@@ -100,7 +100,7 @@ export class NcTypeListModal implements AfterViewInit {
         });
     }
 
-    getNcTypeListGridConfigs(container: string, gridComponent: GridComponent, gridHelper: GridHelper): TipGridConfig<NcTypeExtDTO> {
+    getNcTypeListGridConfigs(container: string, gridHelper: GridHelper): TipGridConfig<NcTypeExtDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(container);
         gridConfig.columns = this.getNcTypeListGridColumns();
 
@@ -121,7 +121,8 @@ export class NcTypeListModal implements AfterViewInit {
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.onOkClicked.emit(gridComponent.getGridInstance().getSelectedRowsData());
+                    hideModal("#NcTypeList");
+                    this.onOkClicked.emit(e.component.getSelectedRowsData());
                 }
             }
         };
@@ -130,7 +131,8 @@ export class NcTypeListModal implements AfterViewInit {
             $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter') {
                 e.handled = true;
-                this.onOkClicked.emit(gridComponent.getGridInstance().getSelectedRowsData());
+                hideModal("#NcTypeList");
+                this.onOkClicked.emit(e.component.getSelectedRowsData());
             }
         };
 

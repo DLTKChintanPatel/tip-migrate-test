@@ -870,8 +870,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
                 this.clearSelectedLetterAndLine();
             } else {
-                this.navigateToPage('nclist');
+                this.domain.clearSelectedData();
             }
+            this.navigateToPage('nclist');
         });
         this.domain.dispatchEvent("CANCEL_DATA_ACTION_HISTORY");
     }
