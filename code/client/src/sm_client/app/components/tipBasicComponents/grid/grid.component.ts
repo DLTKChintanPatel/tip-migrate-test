@@ -45,6 +45,7 @@ export class GridComponent implements OnInit, OnChanges {
 	
 	onHeaderSelectionChangedFunc?: Function;
 	performTaskAfterQueryFunc?: Function;
+	refreshAfterSelection: boolean;
 
 	constructor() {}
 
@@ -349,6 +350,11 @@ export class GridComponent implements OnInit, OnChanges {
 
 	paginatedListGridContentReadyHandler(e: ContentReadyEvent, superOnContentReady: Function): void {
 		$log.info('onContentReady', e);
+		if(this.refreshAfterSelection) {
+			this.refreshAfterSelection = false;
+			return;
+		}
+
 		superOnContentReady(e);
 
 		const dataGrid = e.component;
@@ -561,16 +567,26 @@ export class GridComponent implements OnInit, OnChanges {
 				setTimeout(() => {
 					this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
 				}, 1000);
+			} else {
+				setTimeout(() => {
+					this.refreshAfterSelection = true;
+					grid.refresh(true);
+				}, 1000);
 			}
 		});
 	}
 
 
 
-	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, shouldUpdateHeader?: boolean): void {
+	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, 
+			shouldUpdateHeader?: boolean): void {
 		const selectedRowKeys = selectedRows.map(row => row.rowKey);
-
-		this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
+		
+		if(!shouldUpdateHeader) {
+			this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
+		} else {
+			this.getGridInstance().selectRows(selectedRowKeys, keepPreviousSelections);
+		}
 		
 		let { allSelectedRows } = this.currentGridState;
 
