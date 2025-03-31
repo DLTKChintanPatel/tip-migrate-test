@@ -93,6 +93,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     lastSelectedRow: any;	
 	selectionUpdated: boolean = false;
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
+    needRefreshForFormatting: boolean;
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
@@ -250,6 +251,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.getNcTypeKeyList();
         }
         this.conditionFormatComponent.setupConditionFormat();
+        this.needRefreshForFormatting = false;
 
 		if (this.domain.getListGridCurrentPageResults().length > this.domain.currentNcRecordIndex) {
 			this.lockStatusCheck(this.domain.getListGridCurrentPageResults()[this.domain.currentNcRecordIndex].ncsn);
@@ -502,6 +504,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				this.ncPwAdmin = data.ncPwadmin;
 				this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
 				this.ncRowData = null;
+                this.needRefreshForFormatting = true;
 				if(!lodash.size(this.domain.getNcList())) {
                     this.domain.setNcData({});
                 } 
@@ -1040,7 +1043,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
-        this.ncListGrid.getGridInstance().refresh();
+        if(this.needRefreshForFormatting) {
+            this.ncListGrid.getGridInstance().refresh();
+        }
     }
     
     setMassProcessAndReverseButtons(rows: NcSQMListDTO[]): void {
