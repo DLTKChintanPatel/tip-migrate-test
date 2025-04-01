@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.NcRecordColumns;
+import com.tiptech.tipqadatamodel.enums.PartNumberFindFromColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -40,6 +41,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "NonconformanceListDAO")
@@ -544,8 +546,6 @@ public class NonconformanceListDAO extends BaseDAO {
         List<SelectDTO> selects = qOptions.getSelects();
         Long skipRows = 0L;
         Long takeRows = 0L;
-        String sortSelector = "";
-        String sortOrder = "";
         Long totalCount = 0L;
         String filterString = "";
         String lockString = "";
@@ -562,11 +562,9 @@ public class NonconformanceListDAO extends BaseDAO {
         } else {
             currentDate = "SYSDATE";
         }
-
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
-            Pair<String, String> sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
-            sortSelector = sortOptions.getLeft();
-            sortOrder = sortOptions.getRight();
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
         if (loadOptions.containsKey("filter")) {
             StringBuilder delayMinQuery = new StringBuilder();
@@ -655,14 +653,19 @@ public class NonconformanceListDAO extends BaseDAO {
             final String queryAlias = "PR";
             sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, finalNcListCte.getCteName(), queryAlias));
 
-            if (StringUtils.isEmpty(sortSelector)) {
+            if (isListNullOrEmpty(sortOptions)) {
                 sql.append("ORDER BY " + queryAlias + ".NCSN" + " DESC");
             } else {
-                Map<String, String> columnInfo = NcRecordColumns.getMappedColumn(sortSelector);
-                if (columnInfo == null) {
-                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                for (int i = 0; i< sortOptions.size(); i++) {
+                    String sortSelector = sortOptions.get(i).getLeft();
+                    String sortOrder = sortOptions.get(i).getRight();
+                    Map<String, String> columnInfo = NcRecordColumns.getMappedColumn(sortSelector);
+                    if (columnInfo == null) {
+                        columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                    }
+                    sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0));
+                    sql.append("\n");
                 }
-                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias));
             }
 
             if (exportingData == null || !exportingData) {

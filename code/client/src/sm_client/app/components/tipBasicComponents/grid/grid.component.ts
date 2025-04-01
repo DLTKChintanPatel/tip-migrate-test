@@ -736,7 +736,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}	
 
 	isValidLoadOptions(loadOptions: LoadOptions<any>): boolean {
-		return loadOptions.userData !== undefined;
+		return loadOptions.userData !== undefined || loadOptions.requireTotalCount !== undefined;
 	}
 
 	extractValidLoadOptionsAsPlainObject(loadOptions: LoadOptions): { [key: string]: string } {			
