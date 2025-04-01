@@ -7468,7 +7468,7 @@ public class InspectionService {
                     availableQty = availableQty.subtract(exRec.getLotQty());
                 }
             }
-            if (open && req.getIpRec().getLotQty().compareTo(availableQty) < 0 && req.getIpRec().getReinspect().equals("F")) {
+            if (open && availableQty.compareTo( req.getIpRec().getLotQty()) < 0 && req.getIpRec().getReinspect().equals("F")) {
                 warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
             }
         } else {
