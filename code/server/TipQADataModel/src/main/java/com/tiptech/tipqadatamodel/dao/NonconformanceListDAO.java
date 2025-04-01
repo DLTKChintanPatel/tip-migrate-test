@@ -659,11 +659,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 for (int i = 0; i< sortOptions.size(); i++) {
                     String sortSelector = sortOptions.get(i).getLeft();
                     String sortOrder = sortOptions.get(i).getRight();
-                    Map<String, String> columnInfo = PartNumberFindFromColumns.getMappedColumn(sortSelector);
+                    Map<String, String> columnInfo = NcRecordColumns.getMappedColumn(sortSelector);
                     if (columnInfo == null) {
                         columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
                     }
-                    sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == sortOptions.size() - 1));
+                    sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0));
+                    sql.append("\n");
                 }
             }
 
