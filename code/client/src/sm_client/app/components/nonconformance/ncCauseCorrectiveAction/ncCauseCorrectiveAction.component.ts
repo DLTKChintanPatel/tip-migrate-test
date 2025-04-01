@@ -1505,7 +1505,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             return false;
                         }
                     }
-                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
@@ -1514,6 +1513,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
+                    }
+                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
+                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {

@@ -303,9 +303,11 @@ public class PaginationUtilDAO extends BaseDAO {
             } else {
                 filterValue = filterValueNode.asText();
             }
-        } else if (dateUtils.isValidDate(filterValueNode.asText()) && !isMSSQLDatabase()) {
+        } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values
-            filterValue = "TO_DATE('" +  normalizeDateString(filterValueNode.asText()) + "', 'YYYY-MM-DD HH24:MI:SS')";
+            String value = normalizeDateString(filterValueNode.asText(), false);
+            filterValue = isMSSQLDatabase() ? "'" + value + "'" :
+                    "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
             if ("contains".equals(operator)) {
                 filterValue = "'%" + filterValueNode.asText() + "%'";
@@ -459,7 +461,7 @@ public class PaginationUtilDAO extends BaseDAO {
 
     }
 
-    public String normalizeDateString (String isoString) {
+    public String normalizeDateString (String isoString, boolean skipConvert) {
         if (isoString == null || isoString.isEmpty()) {
             return null;
         }
@@ -468,8 +470,10 @@ public class PaginationUtilDAO extends BaseDAO {
         if (date == null) {
             throw new IllegalArgumentException("Invalid date format: " + isoString);
         }
-        Date utcDate = dateUtils.convertToUTCTimezone(date);
-        return dateUtils.convertDateToString(utcDate, "yyyy-MM-dd HH:mm:ss");
+        if (!skipConvert) {
+            date = dateUtils.convertToUTCTimezone(date);
+        }
+        return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
     }
 
 

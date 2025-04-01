@@ -50,7 +50,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     messageDialogBoxService: MessageDialogBoxService;
     processClick: boolean;
     siState: string;
-    standardDispoGridContainer: string;
     loginIdContainer: string;
     chLineItem: ChClosure;
     currentNumber: number;
@@ -114,7 +113,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;
         this.siState = this.domain.getSiStateData();
-        this.standardDispoGridContainer = 'standardDispoGridContainer';
         this.loginIdContainer = 'loginIdContainer';
         this.letterListGridContainer = 'letterListGridContainer';
         this.chLineItem = {};

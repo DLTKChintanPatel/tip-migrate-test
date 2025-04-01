@@ -62,7 +62,7 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
             this.critRecord.isApprovedByModified = "T";
             this.domain.record = this.critRecord;
             this.codeMaintenanceFormViewComponent.valueChanged()
-            this.saveRecord();
+            this.saveDataToDb();
         }
     }
 
