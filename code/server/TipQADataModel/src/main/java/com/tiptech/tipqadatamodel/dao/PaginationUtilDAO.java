@@ -379,7 +379,7 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias,
-                                     boolean lastOrder) {
+                                     boolean firstOrder) {
         Pair<List<String>, List<String>> aliasAndColumnNames = getAliasAndColumnNames(columnInfo);
         List<String> sortingColumn = aliasAndColumnNames.getRight();
         if (aliasAndColumnNames.getLeft().size() > 0) {
@@ -387,7 +387,7 @@ public class PaginationUtilDAO extends BaseDAO {
         }
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("ORDER BY ");
+        sql.append(firstOrder ? "ORDER BY " : ", ");
         if (sortingColumn.size() == 1) {
             sql.append(mainResultAlias + "." + sortingColumn.get(0) + " " + sortOrder + "\n");
         } else {
@@ -405,7 +405,7 @@ public class PaginationUtilDAO extends BaseDAO {
             }
 
             sql.append(getNestedConcatString(sortColStrList));
-            sql.append(" " + sortOrder + (lastOrder ? "\n" : ", "));
+            sql.append(" " + sortOrder);
         }
         return sql.toString();
     }

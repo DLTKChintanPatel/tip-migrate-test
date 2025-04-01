@@ -1558,25 +1558,26 @@ public class AuditDAO extends BaseDAO{
                 String sortSelector = sortOptions.get(i).getLeft();
                 String sortOrder = sortOptions.get(i).getRight();
                 Map<String, String> columnInfo = AuditListCoulmns.getMappedColumn(sortSelector);
+                sql.append(i == 0 ? "ORDER BY " : ", ");
                 if(columnInfo == null){
                     columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
                 }
                 if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2") && !columnInfo.containsKey("aliasName1"))
                 {
-                    sql.append("ORDER BY PR."+columnInfo.get("columnName1")+" "+sortOrder);
+                    sql.append("PR."+columnInfo.get("columnName1")+" "+sortOrder);
                 } else if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2") && columnInfo.containsKey("aliasName1")){
-                    sql.append("ORDER BY PR."+columnInfo.get("aliasName1")+" "+sortOrder);
+                    sql.append("PR."+columnInfo.get("aliasName1")+" "+sortOrder);
                 } else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
                         (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
                     if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
                     {
-                        sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
+                        sql.append("CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
                     }else{
-                        sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
+                        sql.append("CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
                     }
                 }
-                sql.append(i == sortOptions.size() - 1 ? "\n" : ", ");
             }
+            sql.append("\n");
         }
 
         if(exportingData != null && !exportingData) {
