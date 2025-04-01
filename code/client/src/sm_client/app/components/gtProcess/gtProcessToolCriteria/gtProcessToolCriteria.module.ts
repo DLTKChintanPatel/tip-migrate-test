@@ -9,7 +9,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { MemoTextFindFormModule } from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+import { StandardTextFindFormModule } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.module";
 import { CommonCriteriaFindFormModule } from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipSkillLevelOverrideModule } from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
@@ -28,7 +28,7 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
     DxHtmlEditorModule,
     TipAttributeDirectivesModule,
     TipAttachmentBarModule,
-    MemoTextFindFormModule,
+    StandardTextFindFormModule,
     CommonCriteriaFindFormModule,
     AssetNumberFindFormModule,
     TipSkillValidationModule,

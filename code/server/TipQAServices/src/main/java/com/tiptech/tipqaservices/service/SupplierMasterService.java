@@ -628,7 +628,7 @@ public class SupplierMasterService {
     public List<String> getVNumbers ( QueryRequestDTO req ) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
         List<String> businesUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
-        List<String> temp = supplierMasterDAO.getVNumbers( businesUnits, qOptions );
+        List<String> temp = supplierMasterDAO.getVNumbers( businesUnits, qOptions, userInfo.getBusinessUnit() );
         return temp;
     }
 
@@ -641,7 +641,7 @@ public class SupplierMasterService {
             // get supplier list
             QueryOptionsDTO qOptions = queryService.processQuery( queryType, query.getConditions() );
             List<String> businesUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
-            temp = supplierMasterDAO.getVNumbers( businesUnits, qOptions );
+            temp = supplierMasterDAO.getVNumbers( businesUnits, qOptions, userInfo.getBusinessUnit() );
             // add to supplierList
             response.setVnumbers( temp );
         } else {

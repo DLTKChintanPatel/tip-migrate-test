@@ -1659,10 +1659,6 @@
             <AppenderRef ref="NcRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqaservices.service.iFrame.NonconformanceService" level="ERROR">
-            <AppenderRef ref="NcRollingFile"/>
-        </Logger>
-
         <Logger name="com.tiptech.tipqaservices.service.NcTypeService" level="ERROR">
             <AppenderRef ref="NcRollingFile"/>
         </Logger>

@@ -93,6 +93,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     lastSelectedRow: any;	
 	selectionUpdated: boolean = false;
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
+    needRefreshForFormatting: boolean;
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
@@ -250,6 +251,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.getNcTypeKeyList();
         }
         this.conditionFormatComponent.setupConditionFormat();
+        this.needRefreshForFormatting = false;
 
 		if (this.domain.getListGridCurrentPageResults().length > this.domain.currentNcRecordIndex) {
 			this.lockStatusCheck(this.domain.getListGridCurrentPageResults()[this.domain.currentNcRecordIndex].ncsn);
@@ -257,7 +259,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
 	loadListGridBasedOnPreviousActions(): void {
-		if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
+		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.ncListGrid);
+			this.loadNcListGrid();
+		} else if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
             this.refreshData();
         } else if (this.passedQuery) {
             this.loadNcListGrid(this.passedQuery);
@@ -265,12 +270,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.queryArg.autoLoad = false;
             this.loadNcListGrid(this.domain.lastQuery);
-        } else if (this.domain.isGridUninitializedAfterRecordCreation) {
-			this.ncListGrid.clearGridSettings();
-			this.domain.gridStateInfo.listQueryInitiated = true;
-			this.loadNcListGrid();
-			this.domain.isGridUninitializedAfterRecordCreation = false;
-		}
+        }
 	}
 
     getCurrentModule(current: string): string {
@@ -281,8 +281,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     queryNc($event: QueryParamsType): void {
+        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
 		this.domain.gridStateInfo.listQueryInitiated = true;
-		this.domain.isPivotGridUpdated = false;
+		this.domain.isPivotGridUpdated = false;		
+		this.domain.initGridStateInfo();
         this.loadNcListGrid($event.params, $event.querySource);
     }
 
@@ -479,8 +481,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;
 
-		this.domain.initGridStateInfo();
-
         if (params) {
             params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
@@ -504,6 +504,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				this.ncPwAdmin = data.ncPwadmin;
 				this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
 				this.ncRowData = null;
+                this.needRefreshForFormatting = true;
 				if(!lodash.size(this.domain.getNcList())) {
                     this.domain.setNcData({});
                 } 
@@ -1019,6 +1020,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
                             }
                         }
                     }
+                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
+                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
+                    }
                     break;
                 }
             case "tip:download":
@@ -1038,7 +1043,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
-        this.ncListGrid.getGridInstance().refresh();
+        if(this.needRefreshForFormatting) {
+            this.ncListGrid.getGridInstance().refresh();
+        }
     }
     
     setMassProcessAndReverseButtons(rows: NcSQMListDTO[]): void {

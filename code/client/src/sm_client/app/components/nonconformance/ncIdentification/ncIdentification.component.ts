@@ -41,7 +41,7 @@ import { NcAssocWorkOrder } from "src/sm_client/app/common/dataservice/dto/ncAss
 import { ValidatePartRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartRequestDTO.model";
 import { PartNumberValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberValidationResponseDTO.model";
 import lodash from "lodash";
-import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
@@ -111,12 +111,18 @@ import { isNumericString } from "src/sm_client/app/utils/stringUtils";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model";
-import { LinkedNcCreationLetterTypeForCh } from "../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { LinkedNcCreationLetterTypeForCh, LinkedNcCreationLineLetterType } from "../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { ChSerialEvaluationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chSerialEvaluationListResponseDTO.model";
 import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from "../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component";
+import { StandardDispositionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardDispositionListRequestDTO.model";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { GStandardDisp } from "src/sm_client/app/common/dataservice/domain/gStandardDisp.model";
+import { NcTypeListModal, NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -246,19 +252,22 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.procedureCodeFindForm.componentSetter(element);
     }
 
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
+    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
+        this.ncTypeListModal.componentSetter(element);
+    }
+
     @ViewChild('traceByLotGrid') traceByLotGrid: GridComponent;
     @ViewChild('traceBySerialGrid') traceBySerialGrid: GridComponent;
     @ViewChild('associatedReceiversGrid') associatedReceiversGrid: GridComponent;
     @ViewChild('traceGrid') traceGrid: GridComponent;
     @ViewChild('assignGrid') assignGrid: GridComponent;
     @ViewChild('associatedWoListGrid') associatedWoListGrid: GridComponent;
-    @ViewChild('ncTypeUpdateListGrid') ncTypeUpdateListGrid: GridComponent;
     @ViewChild('ncSerialListGrid') ncSerialListGrid: GridComponent;
     @ViewChild('ncLetterListGrid') ncLetterListGrid: GridComponent;
     @ViewChild(TipTwoPaneFormComponent) tipTwoPaneForm: TipTwoPaneFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    ncTypeListGridHelper: GridHelper;
-    
+
     ncsn: number;
     goToApprovals: boolean;
     criticalView: TipQaUiElement[] = [];
@@ -270,7 +279,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     sortableOptionsPartView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
-    ncTypeUpdateListGridContainer: string = "ncTypeUpdateListGridContainer";
     traceGridContainer: string = "traceGridContainer";
     assignGridContainer: string = "assignGridContainer";
     traceByLotGridContainer: string = "traceByLotGridContainer";
@@ -527,7 +535,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
     
     ngAfterViewInit(): void {
-        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
         this.ncSerialListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncSerialListGridContainer, this.ncSerialListGenericName, this.ncSerialListGrid.getGridInstance());
         this.activate();
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
@@ -639,7 +646,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
             this.setHoldRelData();
             this.serialsAlreadyAssigned = false;
-            if (this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating) {
+            if (!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
                 // Creating new Child NC from Disposition and Discrepancy
                 this.ncRecord = this.ncData.ncRecord;
                 this.serialMasterList = [];
@@ -664,9 +671,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 });
                 super.setHeaderInfo(this.ncRecord);
                 this.domain.isNcCreating = true;
-                if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncLineDCompSerialNum) {
+                if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum) {
                     this.isTraceBySerial = true;
-                    this.createAndUpdateNcSerialMasterList(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncLineDCompSerialNum, null, null, null, null, 0);
+                    this.createAndUpdateNcSerialMasterList(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum, null, null, null, null, 0);
                     this.serialsAlreadyAssigned = true;
                 }
             } else if (this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder && !objectIsEmpty(this.domain.sfeWorkOrder) && this.stateParams.fromModule != "IP") {
@@ -998,59 +1005,19 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     updateMemosTextForLetterOfParentNc(): void {
-        if ( this.domain.ncLineItemSaved.isTextRevised == 'T' ) {
-            this.domain.setMemoText( this.domain.ncLineItemSaved.dispMtsn, this.domain.ncLineItemSaved.dispDescription );
+        if ( this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.isTextRevised == 'T' ) {
+            this.domain.setMemoText( this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.dispMtsn, this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.dispDescription );
         }
-        if ( this.domain.ncLineItemSaved.isInvestTextRevised == 'T' ) {
-            this.domain.setMemoText( this.domain.ncLineItemSaved.investigationMtsn, this.domain.ncLineItemSaved.ncInvestigation );
+        if ( this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.isInvestTextRevised == 'T' ) {
+            this.domain.setMemoText( this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.investigationMtsn, this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncInvestigation );
         }
-    }
-
-    onlySaveDispositionDataOfParentNc (): Promise<void> {
-        return new Promise((resolve) => {
-            let ncLineList = lodash.cloneDeep(this.domain.ncDataSaved.nclinesD);
-            for (var i = 0; i < ncLineList.length; i++) {
-                ncLineList[i].ndate = dateToFrmtDate(ncLineList[i].ndate);
-            }
-            let params = {
-                "ncLineDList":       ncLineList,
-                "ncsn":              this.domain.ncRecordSaved.ncsn,
-                "businessUnit":      this.userData.businessUnit,
-                "loginId":           this.userData.loginId,
-                "overWriteTaskPlan": this.domain.savedOvrWriteTaskPlan
-            };
-            let currentLineD = lodash.cloneDeep(this.domain.ncLineItemSaved);
-            this.updateMemosTextForLetterOfParentNc();
-            this.ncIdentificationService.saveNcDisposition(params).subscribe(data => {
-                let message = data.message;
-                if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
-                        this.displayErrorMessage(this.warningMessage);
-                    } else {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.displayErrorMessage(this.warningMessage);
-                    }
-                    resolve();
-                } else {
-                    let self = this;
-                    if (data.ncLineCls) {
-                        this.domain.ncDataSaved.nclinesCls = data.ncLineCls;
-                        this.domain.lineItemUpdated = true;
-                    }
-                    this.saveCustomElementsData(this.domain.ncLineItemSaved.ncLetter, this.domain.ncLineItemSaved.lineNumber, true).then(() => {
-                        resolve();
-                    });
-                }
-            });
-        });
     }
 
     saveNcDataToDb(cleanup?: boolean): void {
         this.checkWOMatchedWithNCTraceability().then(() => {
             this.validateNcWorkFlowHoldStatus(this.ncRecord, this.serialMasterList).then(() => {
                 TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                    if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating) {
+                    if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
                         if (this.ncRecord.ncPo) {
                             this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
                         }
@@ -1141,44 +1108,46 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             }
                         }
 
-                        if (this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating) {
-                            if (this.tipSharedService.angularDataService.nonconformSavedData.previousState == "app.nonconformance.ncdisposition" || this.tipSharedService.angularDataService.nonconformSavedData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition") {
+                        if (!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
+                            if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdisposition" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition") {
                                 ncRecordParams.createFromDisposition = true;
-                            } else if (this.tipSharedService.angularDataService.nonconformSavedData.previousState == "app.nonconformance.ncdiscrepancy" || this.tipSharedService.angularDataService.nonconformSavedData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy") {
+                            } else if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdiscrepancy" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy") {
                                 ncRecordParams.createFromDiscrepancy = true;
                             }
-                            if (this.domain.parentNcData && this.domain.parentNcData.ncsn ) {
-                                ncRecordParams.parentNcsn = this.domain.parentNcData.ncsn;
-                            } else {
-                                ncRecordParams.parentNcsn = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncsn;
-                            }
-                            //ncRecordParams.parentNcsn = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncsn ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncsn : this.domain.parentNcData.ncsn;
+                            ncRecordParams.parentNcsn = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
                             ncRecordParams.parentNcLetter = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter;
                             ncRecordParams.parentLineNumber = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber;
-                            ncRecordParams.nonconformance.ncReferenceDoc = this.domain.parentNcData.ncnumber ? this.domain.parentNcData.ncnumber : this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncnumber;
-                            ncRecordParams.nonconformance.ncFailChain = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncFailChain ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncFailChain : this.domain.parentNcData ? this.domain.parentNcData.ncFailChain : null;
+                            ncRecordParams.nonconformance.ncReferenceDoc = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncnumber;
+                            ncRecordParams.nonconformance.ncFailChain = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncFailChain ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncFailChain : null;
                             //if sends null set this and parent on server side
-                            if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl) {
-                                ncRecordParams.nonconformance.ncFailChainLvl = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncRecord.ncFailChainLvl + 1 : null;
-                            } else {
-                                if (this.domain.parentNcData) {
-                                    ncRecordParams.nonconformance.ncFailChainLvl = this.domain.parentNcData.ncFailChainLvl ? this.domain.parentNcData.ncFailChainLvl + 1 : null;
-                                }
+                            if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncFailChainLvl) {
+                                ncRecordParams.nonconformance.ncFailChainLvl = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncFailChainLvl ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncFailChainLvl + 1 : null;
                             }
+                            ncRecordParams.parentNcLineItem = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem;
+                            ncRecordParams.parentNcLineD = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLIneItem;
                         }
                         if (cleanup) {
                             if (!ncRecordParams.isNcCreating) {
                                 super.saveAndCleanup(ncRecordParams, cleanup);
                             }
                         } else {
-                            if (this.domain.dispositionNeedsToBeSaved) {
-                                this.onlySaveDispositionDataOfParentNc().then(()=> {
-                                    this.saveNcIdentificationData(ncRecordParams);
-                                });
-                                this.domain.dispositionNeedsToBeSaved = false;
-                            } else {
-                                this.saveNcIdentificationData(ncRecordParams);
-                            }
+                            this.saveNcIdentificationData(ncRecordParams).then(() => {
+                                if(!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) && 
+                                    (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdiscrepancy" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy")) {
+
+                                    this.saveCustomElementsData(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter, 
+                                        null, true, this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.docRevision);
+
+                                } else if(!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) && 
+                                         (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdisposition" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition")) {
+
+                                    this.updateMemosTextForLetterOfParentNc();
+                                    this.saveCustomElementsData(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter,
+                                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber, true, 
+                                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.docRevision);
+
+                                }
+                            });
                         }
                     }
                 });
@@ -1214,34 +1183,36 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         return ncParams;
     }
 
-    saveNcIdentificationData(ncRecordParams: NcCreateAndUpdateRequestDTO): void {
-        if (ncRecordParams.nonconformance.ncPn) {
-            this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
-        }
-        if (this.stateParams.fromModule == "IP" && this.domain.isNcCreating) {
-            let ncParams: NonconformanceLinkedCreateRequestDTO = this.createtNcParamForNcCreationFromIP();
-            this.ncIdentificationService.nonconformanceCreateFromLinked(ncParams).subscribe(data => {
-                if (data.message) {
-                    this.handleValidationErrors(data.message);
-                } else {
-                    if (this.domain.isShopFloorNc) {
-                        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+    saveNcIdentificationData(ncRecordParams: NcCreateAndUpdateRequestDTO): Promise<void> {
+        return new Promise((resolve) => {
+            if (ncRecordParams.nonconformance.ncPn) {
+                this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', ncRecordParams.nonconformance.ncPn);
+            }
+            if (this.stateParams.fromModule == "IP" && this.domain.isNcCreating) {
+                let ncParams: NonconformanceLinkedCreateRequestDTO = this.createtNcParamForNcCreationFromIP();
+                this.ncIdentificationService.nonconformanceCreateFromLinked(ncParams).subscribe(data => {
+                    if (data.message) {
+                        this.handleValidationErrors(data.message);
+                        resolve();
+                    } else {
+                        if (this.domain.isShopFloorNc) {
+                            this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                        }
+                        super.ncDataWasSaved();
+                        this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn);
+                        resolve();
                     }
-                    super.ncDataWasSaved();
-                    this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn);
-                }
-            });
-        } else {
-            this.ncIdentificationService.saveNcIdentification(ncRecordParams)
-                .subscribe(data => {
+                });
+            } else {
+                this.ncIdentificationService.saveNcIdentification(ncRecordParams).subscribe(data => {
                     let message = data.message;
                     if (message) {
                         this.handleValidationErrors(message);
+                        resolve();
                     } else {
                         this.getNcRecordInfo(data).then(() => {
                             //Can not save cutom element data without NCSN
                             this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
-                                this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                                 this.saveCustomDataFromOtherModule = false;
 
                                 super.ncDataWasSaved();
@@ -1257,16 +1228,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                                         this.handleCreatedNcRecordFromOtherMods();
                                     }
                                 }
-                                if(this.domain.childNcNotSaved) {
-                                    this.domain.ncLineItemSaved.childDocNcsn = this.domain.getNcData().ncRecord.ncsn;
-                                    this.domain.childNcNotSaved = false;
-                                    this.domain.childNcSaved = true;
-                                }
+                                resolve();
                             });
                         });
+                        if(this.domain.childNcNotSaved) {
+                            this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem.childDocNcsn = data.nonconformance.ncsn;
+                            this.domain.childNcNotSaved = false;
+                        }
                     }
                 });
-        }
+            }
+        });
     }
 
     getNcRecordInfo(data: NcCreateAndUpdateRequestDTO, preventToChangeState: boolean = false): Promise<void> {
@@ -1287,18 +1259,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 } else {
                     let self = this;
                     self.dataLoading = true;
+                    this.domain.setNcData(ncData);
+                    this.ncData = this.domain.getNcData();
+                    this.ncRecord = ncData.ncRecord;
                     if (this.ncRecord.ncsn) {
-                        this.domain.setNcData(ncData);
-                        this.ncData = this.domain.getNcData();
-                        this.ncRecord = ncData.ncRecord;
                         this.setHoldRelData();
-
                         this.updateWithNcRecord(this.ncRecord);
                         this.formatDate();
                     } else {
-                        this.domain.setNcData(ncData);
-                        this.ncData = this.domain.getNcData();
-                        this.ncRecord = ncData.ncRecord;
                         this.addNewNcRecord(this.ncRecord);
                         this.formatDate();
                     }
@@ -4683,7 +4651,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
-        if (this.domain.isNcCreating || this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating) {
+        if (this.domain.isNcCreating || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             this.ncRecord.ncInspector = this.userData.loginId;
             this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
                 this.ncRecord.ncDateCreat = result.currentDate;
@@ -5555,7 +5523,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             break;
                         }
                     }
-                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
@@ -5564,6 +5531,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
+                    }
+                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
+                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
@@ -7149,40 +7120,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     openNcTypeChangeModal(): void {
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeUpdateListGridContainer, this.ncTypeUpdateListGrid, this.ncTypeListGridHelper);
-        this.ncTypeListGridConfig.onRowClick = ( e ) => {
-            if (gridDoubleClick(e)) {
-                this.changeDocumentType();
+        this.ncTypeListModal.loadComponent().then(element => {
+            let ncTypeListModalParams: NcTypeListParams = {
+                "modLinkFrom": !isNullOrEmptyString(this.ncRecord.modLinkFrom) ? this.ncRecord.modLinkFrom : "NC",
+                "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
+                "modalTitle": "SELECT_ANOTHER_NC_TYPE_TO_APPLY",
+                "filterCurrentNcType": true,
+                "isAppliedToShopFloor": false
             }
-        };
-        let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = !isNullOrEmptyString(this.ncRecord.modLinkFrom) ? this.ncRecord.modLinkFrom : "NC";
-
-        this.nonconformanceService.getNcTypeList(modLinkFrom, typeSrClass)
-            .subscribe(data => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncTypeListGridData = data.ncTypeList;
-                    for (let i = 0; i < this.ncTypeListGridData.length; i++) {
-                        if (this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
-                            this.ncTypeListGridData.splice(i, 1);
-                            break;
-                        }
-                    }
-                    showModal('#NcTypeChange');
-                    // this.updateNcType = true;
-                }
-            } );
+            element.showModal(ncTypeListModalParams);
+        });
     }
 
-    changeDocumentType(confirm?:boolean): void {
-        hideModal('#NcTypeChange');
-        if ( confirm ) {
-            let dataGrid = this.ncTypeUpdateListGrid.getGridInstance();
-            let selectedRows = dataGrid.getSelectedRowsData();
-            if (!listNullOrEmpty(selectedRows)) {
-                let ncType = selectedRows[0];
+    changeDocumentType(selectedRows: NcTypeRecResponseDTO[], confirm?:boolean): void {
+        if ( confirm && !listNullOrEmpty(selectedRows)) {
+                let ncType: NcTypeExtDTO = selectedRows[0];
                 this.domain.setNcType( ncType );
                 this.domain.ncTypeObject = ncType;
                 this.domain.ncTypeModified = true;
@@ -7193,13 +7145,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 super.setHeaderInfo(this.ncRecord);
                 this.dataModified();
                 this.loadUILayoutIdentification();
-            }
         } else {
             this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.changeDocumentType(true);
+                        this.changeDocumentType(selectedRows, true);
                     } 
                 });
         }
@@ -7437,21 +7388,19 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    handleCreatedNcRecordFromRiDmCh(ncRecord: Nonconform, fromModule: string) {
+    async handleCreatedNcRecordFromRiDmCh(ncRecord: Nonconform, fromModule: string): Promise<void> {
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
-        let parentLines = this.stateParams.ncDataInfo.parentLines;
-        let ncLineList = [];
+        let parentLines: LinkedNcCreationLineLetterType[] = this.stateParams.ncDataInfo.parentLines;
+        let promiseList: Promise<Ncline>[] = [];
         for (let j = 0; j < parentLines.length; j++) {
             if (selectLinesNotSerialNumbers ||
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
-                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
-                    this.ncType.forceProcessPre ? this.ncType.forceProcessPre : parentLines[j].processCode, 
-                    parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
+                promiseList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit, parentLines[j]));
             }
         }
+        let ncLineList = await Promise.all(promiseList);
         if (!listNullOrEmpty(ncLineList)) {
             let param_B = {
                 "ncLineList":   ncLineList,
@@ -7459,7 +7408,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
             };
-            return this.ncIdentificationService.saveNcDiscrepancy(param_B)
+            this.ncIdentificationService.saveNcDiscrepancy(param_B)
                 .subscribe(data1 => {
                     let message = data1.message;
                     if (message) {
@@ -7486,20 +7435,20 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    handleCreatedNcRecordFromGTRepair(ncRecord: Nonconform): Promise<void> {
+    async handleCreatedNcRecordFromGTRepair(ncRecord: Nonconform): Promise<void> {
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
-        let parentLines = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
-        let ncLineList = [];
+        let parentLines: LinkedNcCreationLineLetterType[] = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
+        let promiseList: Promise<Ncline>[] = [];
         for (let j = 0; j < parentLines.length; j++) {
             if (selectLinesNotSerialNumbers ||
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
-                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
-                    parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp)); //TODO
+                promiseList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit, 
+                    parentLines[j], parentLines[j].defectQty));
             }
         }
+        let ncLineList = await Promise.all(promiseList);
         if (!listNullOrEmpty(ncLineList)) {
             let param_B: NclineListDTO = {
                 "ncLineList":   ncLineList,
@@ -7526,20 +7475,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    handleCreatedNcRecordFromSNTraceableElemTrans(ncRecord: Nonconform): Promise<void> {
-        let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
-        let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
-        let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
-        //let parentLines = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
-        let parentLines = lodash.get(this.stateParams, "ncDataInfo.ncRecordParams.ncLineList", []);
+    async handleCreatedNcRecordFromSNTraceableElemTrans(ncRecord: Nonconform): Promise<void> {
+        let parentLines: LinkedNcCreationLineLetterType[] = lodash.get(this.stateParams, "ncDataInfo.ncRecordParams.ncLineList", []);
        
-        let ncLineList:any[] = [];
+        let promiseList: Promise<Ncline>[] = [];
         for (let j = 0; j < parentLines.length; j++) {
-                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
-                    parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
-                    parentLines[j].ncDesc, parentLines[j].ncInvestigation, parentLines[j].attachmentGrp, parentLines[j].defectQty)); //TODO
-            
+            promiseList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit, 
+                parentLines[j], parentLines[j].defectQty));
         }
+        let ncLineList = await Promise.all(promiseList);
         if (!listNullOrEmpty(ncLineList)) {
             let param_B: NclineListDTO = {
                 "ncLineList":   ncLineList,
@@ -7567,45 +7511,48 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    getNcLineItem(ncsn: number, currentNumber: number, businessUnit: string, processCode: string,
-            defectLocation: string, defectCode: string, ncDesc: string, ncInvestigation: string, attachmentGrp: number, defectQty?: number): Ncline {
+    async getNcLineItem(ncsn: number, currentNumber: number, businessUnit: string,
+            parentLine: LinkedNcCreationLineLetterType, defectQty?: number): Promise<Ncline> {
         let ncLineItem: Ncline = {
-            "attachmentGrp":              attachmentGrp ? attachmentGrp : 0,
+            "attachmentGrp":              parentLine.attachmentGrp || 0,
             "attachmentGrpInvestigation": 0,
             "businessUnit":               businessUnit,
             "canumber":                   "",
-            "causeCode":                  this.ncType.forceCcPre ? this.ncType.forceCcPre : "",
+            "causeCode":                  this.ncType.forceCcPre || "",
             "childDocNcsn":               0,
-            "defectCode":                 defectCode ? defectCode : '',
-            "defectLocation":             defectLocation ? defectLocation : '',
+            "defectCode":                 parentLine.defectCode || '',
+            "defectLocation":             parentLine.defectLocation || '',
             "defectQty":                  defectQty ?? 0,
             "detailTaskPlanReq":          "F",
             "dispPn":                     "",
             "dispPnSn":                   "",
-            "disposition":                this.ncType.forceDisPre ? this.ncType.forceDisPre : "",
+            "disposition":                this.ncType.forceDisPre || "",
             "investigationMtsn":          0,
             "isAttachmentRevised":        "F",
             "isInvestAttachmentRevised":  "F",
-            "isInvestTextRevised":        ncInvestigation ? 'T' : 'F',
+            "isInvestTextRevised":        parentLine.ncInvestigation ? 'T' : 'F',
             "isLetterDeleted":            "F",
             "isPopupRevised":             "F",
-            "isTextRevised":              ncDesc ? 'T' : 'F',
+            "isTextRevised":              parentLine.ncDesc ? 'T' : 'F',
             "lineQty":                    0,
             "loginid":                    null,
             "modLinkFrom":                null,
             "modLinkSn":                  0,
-            "ncDesc":                     ncDesc ? ncDesc : '',
-            "ncInvestigation":            ncInvestigation ? ncInvestigation : '',
+            "ncDesc":                     parentLine.ncDesc || '',
+            "ncInvestigation":            parentLine.ncInvestigation || '',
             "ncLetter":                   this.getLetterFromNumber(currentNumber),
             "ncLetterOrd":                0,
             "nclineMtsn":                 0,
             "ncsn":                       ncsn,
             "ndate":                      null,
             "popupComplete":              "F",
-            "processCode":                processCode ? processCode : '',
+            "processCode":                this.ncType.forceProcessPre || parentLine.processCode || '',
             "referenceDesignator":        null,
             "revision":                   1
         };
+        if (!ncLineItem.ncDesc && !ncLineItem.attachmentGrp && this.ncType.discrepancyDesc) {
+            await this.handleDefaultDiscrepancyDesc(ncLineItem);
+        }
         return ncLineItem;
     }
 
@@ -7622,6 +7569,62 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
+    }
+
+    async handleDefaultDiscrepancyDesc(ncLineItem: Ncline): Promise<void> {
+        const params: StandardDispositionListRequestDTO = {
+            "shortDesc":    this.ncType.discrepancyDesc,
+            "businessUnit": this.userData.businessUnit
+        };
+        const data = await firstValueFrom(this.angularDataService.getStandardDispositionList(params));
+        if (data.message) {
+            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (data.dispositionRecordList?.length) {
+            await Promise.all([
+                this.getStandardDispMemoText(ncLineItem, data.dispositionRecordList[0]),
+                this.copyStandardDispAttachments(ncLineItem, data.dispositionRecordList[0])
+            ]);
+        }
+    }
+    
+    async getStandardDispMemoText(ncLineItem: Ncline, dispositionData: GStandardDisp): Promise<void> {
+        if (!dispositionData.standDispMtsn) {
+            return;
+        }
+        const params: MemoRequestDTO = {
+            "moduleType":   'NC',
+            "rStatus":      'A',
+            "mtsn":         dispositionData.standDispMtsn,
+            "businessUnit": dispositionData.businessUnit
+        };
+        const data = await firstValueFrom(this.nonconformanceService.getMemoText(params));
+        if (data.message) {
+            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            ncLineItem.ncDesc = data.text;
+            ncLineItem.isTextRevised = 'T';
+        }
+    }
+    
+    async copyStandardDispAttachments(ncLineItem: Ncline, dispositionData: GStandardDisp): Promise<void> {
+        if (!dispositionData.attachmentGrp && !dispositionData.attachmentGrpTemplate) {
+            return;
+        }
+        const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+            copyFromAttachmentDTO: {
+                moduleType:            'NC',
+                rStatus:               'A',
+                businessUnit:          dispositionData.businessUnit,
+                attachmentGrp:         dispositionData.attachmentGrp,
+                attachmentGrpTemplate: dispositionData.attachmentGrpTemplate
+            },
+            copyToAttachmentDTO:   {
+                moduleType:   'NC',
+                businessUnit: this.userData.businessUnit
+            }
+        };
+        ncLineItem.attachmentGrp = await firstValueFrom(this.angularDataService.copyAttachments(copyAttachmentsDTO));
+        ncLineItem.isAttachmentRevised = 'T';
     }
 
     createLinkedNcFromRICallback(ncRecord: Nonconform): void {
@@ -7669,6 +7672,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             });
         }
+        this.getNcRecordInfoAfterDescrpCreation();
     }
 
     navigateToParentDoc(): void {

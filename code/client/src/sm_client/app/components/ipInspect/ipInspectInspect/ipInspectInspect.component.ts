@@ -42,6 +42,7 @@ import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critA
 import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 var inputElem = null;
 
 @Component({
@@ -1619,23 +1620,29 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } );
     }
 
-    openStandardRemarks () {
-        this.memoTextFindForm.loadComponent().then((element)=>{
-            element.showFindForm(false);
+    openStandardRemarks(): void {
+        this.memoTextFindForm.loadComponent().then((element) => {
+            const copyToAttachmentDTO: AttachmentRequestDTO = {
+                "moduleType":    this.resultRemarksAttachSettings.moduleType,
+                "rStatus":       "A",
+                "businessUnit":  this.resultRemarksAttachSettings.businessUnit,
+                "attachmentGrp": this.resultRemarksAttachSettings.attachmentGrp
+            };
+            element.showFindForm(false, true, copyToAttachmentDTO);
         });
     }
 
-    memoTextFindFormGridClickOK ( data: MemoTextFindFormResponse ) {
-
-        if ( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result ) {
-            this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result = data.memoText + this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result;
+    memoTextFindFormGridClickOK(data: MemoTextFindFormResponse): void {
+        let rowData = this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex];
+        if (data.textAction == 'P' && rowData.result) {
+            rowData.result = data.memoText + "\n" + rowData.result;
+        } else if (data.textAction == 'A' && rowData.result) {
+            rowData.result = rowData.result + "\n" + data.memoText;
         } else {
-            this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result = data.memoText;
+            rowData.result = data.memoText;
         }
-
-        this.processResultsRemarks(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
-        this.dataModified(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
-        this.setHasChanged();
+        this.saveResultRemarksAttachments(data.attachmentGrp);
+        this.changedMemotext();
     }
 
     createTimeStamp () {
@@ -1650,6 +1657,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     saveResultRemarksAttachments ( attachmentGrp ) {
         this.dataModified(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
         this.setHasChanged();
+        this.resultRemarksAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.selectedCriteria.resultAttachmentGrp = attachmentGrp;
         this.processResultsAttachment( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
     }
@@ -1729,8 +1737,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     changedMemotext () {
         this.dataModified(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
         this.setHasChanged();
-        this.processResultsRemarks( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
-        this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].isTextRevised = true;
         this.processResultsRemarks( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
     }
  //  TODO:  doesnot use anywhere. check from SFE
