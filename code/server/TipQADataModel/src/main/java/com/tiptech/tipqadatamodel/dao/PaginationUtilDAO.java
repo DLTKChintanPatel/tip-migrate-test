@@ -349,22 +349,17 @@ public class PaginationUtilDAO extends BaseDAO {
         return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
     }
 
-    public Pair<String, String> getSortOptions(String sortOptionsString) {
-        Pair<String, String> result = new Pair<>();
+    public ArrayList<Pair<String, String>> getSortOptions(String sortOptionsString) {
+        ArrayList<Pair<String, String>> result = new ArrayList<>();
         try {
-            JsonNode rootNode = objectMapper.readTree(sortOptionsString);
-            String sortOrder = "";
-            if (rootNode.isArray() && rootNode.size() > 0) {
-                JsonNode firstElement = rootNode.get(0);
+            JsonNode orderList = objectMapper.readTree(sortOptionsString);
+            if (orderList.isArray() && orderList.size() > 0) {
 
-                String sortSelector = firstElement.get("selector").asText();
-                boolean desc = firstElement.get("desc").asBoolean();
-                if (desc) {
-                    sortOrder = "DESC";
-                } else {
-                    sortOrder = "ASC";
+                for (JsonNode item : orderList) {
+                    String sortSelector = item.get("selector").asText();
+                    String sortOrder = item.get("desc").asBoolean() ? "DESC" : "ASC";
+                    result.add(new Pair<>(sortSelector, sortOrder));
                 }
-                result = new Pair<>(sortSelector, sortOrder);
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -383,7 +378,8 @@ public class PaginationUtilDAO extends BaseDAO {
         return filterString;
     }
 
-    public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias) {
+    public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias,
+                                     boolean lastOrder) {
         Pair<List<String>, List<String>> aliasAndColumnNames = getAliasAndColumnNames(columnInfo);
         List<String> sortingColumn = aliasAndColumnNames.getRight();
         if (aliasAndColumnNames.getLeft().size() > 0) {
@@ -409,7 +405,7 @@ public class PaginationUtilDAO extends BaseDAO {
             }
 
             sql.append(getNestedConcatString(sortColStrList));
-            sql.append(" " + sortOrder + "\n");
+            sql.append(" " + sortOrder + (lastOrder ? "\n" : ", "));
         }
         return sql.toString();
     }
