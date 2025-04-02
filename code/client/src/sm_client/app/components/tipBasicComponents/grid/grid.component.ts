@@ -463,7 +463,7 @@ export class GridComponent implements OnInit, OnChanges {
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
 
-		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(e.selectedRowKeys)));
+		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 		
 		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
@@ -483,6 +483,7 @@ export class GridComponent implements OnInit, OnChanges {
 		if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
 			this.handleGridRowSelection(e.currentSelectedRowKeys);
 		}
+		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 	}
 
 	handleGridRowDeselection(rowKeys: any[]): void {
@@ -567,7 +568,10 @@ export class GridComponent implements OnInit, OnChanges {
 					this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
 				}, 1000);
 			} else {
-				this.selectionOnGoing = false;
+				grid.repaint();
+				setTimeout(() => {
+					this.selectionOnGoing = false;
+				}, 1000);
 			}
 		});
 	}
@@ -577,8 +581,13 @@ export class GridComponent implements OnInit, OnChanges {
 	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, 
 			shouldUpdateHeader?: boolean): void {
 		const selectedRowKeys = selectedRows.map(row => row.rowKey);
-		
-		this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
+
+		if (keepPreviousSelections) {
+			this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
+		} else {
+			const grid = this.getGridInstance();
+			grid.selectRows(selectedRowKeys, keepPreviousSelections);
+		}
 		
 		let { allSelectedRows } = this.currentGridState;
 
