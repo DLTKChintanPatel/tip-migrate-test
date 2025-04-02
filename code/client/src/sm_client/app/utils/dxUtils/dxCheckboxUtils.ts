@@ -8,19 +8,15 @@ import lodash from "lodash";
          *
          * @param {*} e - value changed event
          */
- export function triStateCheckBoxToggled(e: any): void {
+ export function triStateCheckBoxToggled(e: any, shouldSkipUndefined?: boolean): void {
     $log.info(e);
     if (e.component.skipOnValueChanged) {
         e.component.skipOnValueChanged = false;
-      return;
-    }
-    if (e.component.setUndefinedNextTime || e.previousValue == false) {
+    } else if (!shouldSkipUndefined && (e.component.setUndefinedNextTime || e.previousValue == false)) {
         e.component.setUndefinedNextTime = false;
-      e.component.skipOnValueChanged = true;
-      e.component.option("value", undefined);
-      return;
-    }
-      if (e.value == false) {
+        e.component.skipOnValueChanged = true;
+        e.component.option("value", undefined);
+    } else if (e.value == false) {
         e.component.setUndefinedNextTime = true;
     }
 }
