@@ -1,9 +1,9 @@
 package com.tiptech.synctoolusage;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
-import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
@@ -75,11 +75,6 @@ public class SyncRiToolUsage {
         return response;
     }
 
-    private RiRecord getRiRecord(String businessUnit, long riSn) throws Exception {
-        ReceivingDAO receivingDAO = new ReceivingDAO();
-        return receivingDAO.getRiRecord(session, businessUnit, riSn, null);
-    }
-
     private String getContract(String project, String businessUnit) {
         if(StringUtils.isNullOrEmpty(project)) {
             return null;
@@ -91,6 +86,8 @@ public class SyncRiToolUsage {
         }
         return null;
     }
+
+
 
     private String getDeptNum(String loginId, String businessUnit) throws Exception {
         if(StringUtils.isNullOrEmpty(loginId)) {
@@ -155,5 +152,15 @@ public class SyncRiToolUsage {
             }
             throw exception;
         }
+    }
+    public RiRecord getRiRecord(String businessUnit, long risn) {
+        Session session = sessionFactory.openSession();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "risn", risn));
+        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.EQ, "businessUnit", businessUnit));
+        BaseDAO baseDAO = new BaseDAO();
+        RiRecord result = baseDAO.querySingle(session, RiRecord.class, conditions);
+        session.close();
+        return result;
     }
 }
