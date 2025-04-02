@@ -2749,8 +2749,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     enableDisableFields(): void {
-        let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
-        let statusList = [ "WA", "WCL", "CLS" ];
         let allStatusList = [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, this.ncType.forceCustNcNum, this.checkEditableAccess("T", [ "WA", "WCL", "WCA", "WD", "WPD", "SPR", "CLS" ]));
@@ -2879,10 +2877,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
         
-        if (this.canEditThisStatus){
+        if (this.canEditThisStatus) {
             this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
             this.doLockedLotQty();
         }
+        this.lookUpUIElementById.get('ncLotQty').isLocked = this.ncType.lockNcLotQty == 'T';
     }
 
     checkEditableAccess(editAccess: string, statusList: string[]): string {
