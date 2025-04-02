@@ -119,15 +119,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.refreshData();
         });
-
-        if (this.domain.isRecordRefreshing) {
-            this.refreshData();
-            this.domain.isRecordRefreshing = false;
-        } else if (this.domain.isGridUninitializedAfterRecordCreation) {
-			this.auditListGridComponent.clearGridSettings();
-			this.loadAuditList();
-			this.domain.isGridUninitializedAfterRecordCreation = false;
-		}
     }
     
 
@@ -161,10 +152,15 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     setupGrid(): void{
-        if (this.domain.lastQuery  && !this.passedQuery) {
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.auditListGridComponent);
+			this.loadAuditList();
+		} else if (this.domain.isRecordRefreshing) {
+            this.refreshData();
+            this.domain.isRecordRefreshing = false;
+        } else if (this.domain.lastQuery  && !this.passedQuery) {
             this.refreshData();
         } else if (this.passedQuery) {
-            this.domain.gridStateInfo.listQueryInitiated = true;
             this.loadAuditList(this.passedQuery);
             this.passedQuery = null;
         } else if (!isNullOrEmpty(this.domain.lastQuery)) {
