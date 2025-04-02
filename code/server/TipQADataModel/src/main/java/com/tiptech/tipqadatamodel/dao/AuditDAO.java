@@ -1165,6 +1165,16 @@ public class AuditDAO extends BaseDAO{
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
+
+        if(loadOptions != null && loadOptions.containsKey("filter")){
+            try{
+                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
+                filterString = parseFilterOptionsToSqlString(rootNode);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
         StringBuilder sql = new StringBuilder(2048);
         //-- Retrieve audit records and apply export control and proprietary rules
         //-- It uses Common Table Expressions (CTEs) to organize complex logic and improve query readability
