@@ -1581,9 +1581,9 @@ public class AuditDAO extends BaseDAO{
                         (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
                     if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
                     {
-                        sql.append("CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
+                        sql.append("CONCAT(CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' '),COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
                     }else{
-                        sql.append("CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
+                        sql.append("CONCAT(CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' '),COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
                     }
                 }
             }
@@ -1720,8 +1720,7 @@ public class AuditDAO extends BaseDAO{
     public String parseFilterOptionsToSqlString (JsonNode filterOptions){
 
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  paginationUtilDAO.isComparisonOperator(filterOptions.get(1).asText())) {
-            StringBuilder dbColumnInfo = new StringBuilder();
-            StringBuilder dbColumnInfo1 = new StringBuilder();
+            String dbColumnInfo = "";
             StringBuilder baseResultInfo = new StringBuilder();
             String column = filterOptions.get(0).asText();
             String operator = filterOptions.get(1).asText();
@@ -1735,11 +1734,11 @@ public class AuditDAO extends BaseDAO{
 
             if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
 
-                dbColumnInfo.append("CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))");
+                dbColumnInfo = "CONCAT(" +
+                        "CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ')," +
+                        "COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))";
             }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
-                dbColumnInfo.append(mappedColumn.get("dbName"));
-                dbColumnInfo.append(".");
-                dbColumnInfo.append(mappedColumn.get("columnName1"));
+                dbColumnInfo = mappedColumn.get("dbName") + "." + mappedColumn.get("columnName1");
             }
 
             // Handle numbers and strings
@@ -1761,6 +1760,11 @@ public class AuditDAO extends BaseDAO{
                     }else{
                         value = "'" + filterOptions.get(2).asText() + "'";
                     }
+            }
+
+            if(!isMSSQLDatabase()) {
+                dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
+                value = "UPPER(" + value + ")";
             }
 
             if ("contains".equals(operator)) {
