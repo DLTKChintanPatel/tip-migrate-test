@@ -1082,7 +1082,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.disableRetestCheckbox = this.domain.snSetup.alwRetstReinspct == "T";
                     } else {
                         this.disableRetestCheckbox = false;
-                        this.dataObject.isRetest = reinspect;
                     }
                 }
             });
