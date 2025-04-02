@@ -30,12 +30,12 @@ EDIT_DISC_DESC_ON_DISCREP_TAB,EDIT_POPUP_WO_REVERSE_DISC,EDIT_CAUSE_ON_CAUSE_TAB
 EDIT_FLW_COMM_ON_FLW_TAB,EDIT_DATE_ACT_DUE_ON_FLW_TAB,EDIT_DATE_EFF_ON_FLW_TAB,EDIT_QTY_EFF_ON_FLW_TAB,EDIT_UNIT_EFF_ON_FLW_TAB,EDIT_POPUP_WO_REVERSE_FLW,ACTIVATE_PARALLEL_EMAILS,
 EDIT_PREV_DESC_ON_CAUSE_TAB,CONSOLIDATE_TASK_PLAN,CUST_DUE_DATE_VALIDATE,DATE_SUBMIT_TO_CUST_VALIDATE,RESTRICT_CLS,DISABLE_TASK_PLAN,ALLOW_TYPE_EDIT_TASK_PLAN_REQ,USE_PROJECT_TO_PROGRAM,
 USE_RISK_ASSESSMENT,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,MUST_ENTER_EFFECTIVENESS_TEXT,EDIT_TASK_PLAN_DATE_COMPLETE,LIMIT_REASSIGN_TO_AUTHOR,CALC_WFL_DUE_WITH_DEF_FLW_DAYS,
-SUBTIER_SUPPLIER_VALIDATE) 
+SUBTIER_SUPPLIER_VALIDATE,LOCK_CUSTOMER_NAME) 
 values ('SC',3,'Supplier Corrective Action','QENG',null,null,10,'T','T','T','T','T','T','O','O','O','O','O','T',to_date('06-MAY-15','DD-MON-RR'),'admin','T','T','T','T','PURCH','F','F','F','F','F','F',
 'F','F','F',0,'F','F',null,null,null,null,null,null,null,null,null,null,'F','F','T',0,'F','F','F',0,'F','F',0,'F','F','O','F','F','F','F','F','F',1,'PRD','F','F','F','O','F','F','F','F','F','T','O',
 'O','T','T','T','F','F','CP','N','N','T',0,0,null,'F','F','O','F',null,null,null,'T','O','F','F','F','O','T','P',30,'S','F','T','F','T','T',null,'P','T','T','T','T','N','T','N','F','F','F','F','O','F',
 'T','P','N','T','T','F','T','F','F','F','O','O','F','F','D','O','O','O','O','O','O','O','O','O','O','O','O','O','O','O','O','D','D','T','O','F','F','O','F','F','T','T','T','T','T','T','T','T','T','T',
-'T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','T','F','O','D','F','T','F','F','F','T','F','F','F','F','F','N');
+'T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','T','F','O','D','F','T','F','F','F','T','F','F','F','F','F','N','F');
 
 Insert into CA_TYPE (TYPE,TYPE_REV,TYPE_DESC,FLW_ASSIGNMNT,APPROVE_ASSIGNMNT,WAIT_CLS_ASSIGNMNT,DFLT_RESP_DAYS,ALW_VD_FROM_NEW,ALW_VD_FROM_WCA,ALW_VD_FROM_WA,ALW_VD_FROM_WFL,ALW_VD_FROM_WCL,
 ALW_VD_FROM_CLS,PN_VALIDATE,CONTRACT_VALIDATE,PROJECT_VALIDATE,PRIORITY_VALIDATE,SN_VALIDATE,ALW_RVRS_FROM_CLS,REV_DATE,WHO_MODIFIED,RVRS_CMNT_PRMPT,ALLOW_CA_IN_SR_RPT,CALC_RESP_W_WRKDAY,APPLIES_TO_SR,
@@ -61,12 +61,12 @@ EDIT_DISC_DESC_ON_DISCREP_TAB,EDIT_POPUP_WO_REVERSE_DISC,EDIT_CAUSE_ON_CAUSE_TAB
 EDIT_FLW_COMM_ON_FLW_TAB,EDIT_DATE_ACT_DUE_ON_FLW_TAB,EDIT_DATE_EFF_ON_FLW_TAB,EDIT_QTY_EFF_ON_FLW_TAB,EDIT_UNIT_EFF_ON_FLW_TAB,EDIT_POPUP_WO_REVERSE_FLW,ACTIVATE_PARALLEL_EMAILS,
 EDIT_PREV_DESC_ON_CAUSE_TAB,CONSOLIDATE_TASK_PLAN,CUST_DUE_DATE_VALIDATE,DATE_SUBMIT_TO_CUST_VALIDATE,RESTRICT_CLS,DISABLE_TASK_PLAN,ALLOW_TYPE_EDIT_TASK_PLAN_REQ,USE_PROJECT_TO_PROGRAM,
 USE_RISK_ASSESSMENT,EDIT_LOCATION_CODE_WO_REVERSE,ENABLE_APPROVAL_RELATION,MUST_ENTER_EFFECTIVENESS_TEXT,EDIT_TASK_PLAN_DATE_COMPLETE,LIMIT_REASSIGN_TO_AUTHOR,CALC_WFL_DUE_WITH_DEF_FLW_DAYS,
-SUBTIER_SUPPLIER_VALIDATE) 
+SUBTIER_SUPPLIER_VALIDATE,LOCK_CUSTOMER_NAME) 
 values ('IC',2,'Internal Corrective Action','QENG',null,null,10,'T','T','T','T','T','T','O','O','O','O','O','T',to_date('06-MAY-15','DD-MON-RR'),'admin','T','F','F','F',null,'F','F','F','F','F','F',
 'F','F','F',0,'F','F',null,null,null,null,null,null,null,null,null,null,'F','F','T',0,'F','F','F',0,'F','F',0,'F','F','O','F','F','F','F','F','F',2,'PRD','F','F','F','O','F','F','F','F','F','T','O',
 'O','F','T','F','F','F','CP','N','N','T',0,0,null,'F','F','O','F',null,null,null,'F','O','F','F','F','O','F','P',30,'S','F','T','T','T','T',null,'P','T','T','T','F','N','T','N','F','F','F','F','O','F',
 'T','P','N','T','T','F','F','F','F','F','O','O','F','F','O','O','O','O','O','O','O','O','O','O','O','O','O','O','O','O','O','O','O','T','O','F','F','O','F','F','T','T','T','T','T','T','T','T','T','T',
-'T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','T','F','O','O','F','T','F','F','F','T','F','T','F','F','F','N');
+'T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','T','F','T','F','O','O','F','T','F','F','F','T','F','T','F','F','F','N','F');
 
 Commit;
 Exit;

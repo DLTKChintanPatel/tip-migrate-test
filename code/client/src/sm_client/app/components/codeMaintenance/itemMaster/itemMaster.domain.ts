@@ -89,6 +89,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     intervalControlDataGrid: GridComponent;
 
 	previousState: string;
+	isPivotGridUpdated: boolean;
 
     constructor() {
         super();
@@ -153,10 +154,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     }
 
     initGridStateInfo() {
-		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-				|| !this.previousState.includes('app.itemmaster') || isObjectNullOrEmpty(this.queryData)) {
-			this.resetGridStateInfo("partNumber");
-		}
+		this.resetGridStateInfo("partNumber");
 	}
 
     getUpdateTcBomLowerList(): SnLowerLevelByPnDTO[] {

@@ -9,7 +9,6 @@ import {NcCreateAndUpdateRequestDTO} from "../../../common/dataservice/dto/ncCre
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {UIRouter} from "@uirouter/core";
 import {StateInfoService} from "../../../common/stateInfoService/stateInfoService.service";
-import {StandardDispositionListRequestDTO} from "../../../common/dataservice/dto/standardDispositionListRequestDTO.model";
 import {DmCustomDataGetRequestDTO} from "../../../common/dataservice/dto/dmCustomDataGetRequestDTO.model";
 import {RiCustomDataGetRequestDTO} from "../../../common/dataservice/dto/riCustomDataGetRequestDTO.model";
 import {ChCustomDataGetRequestDTO} from "../../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
@@ -30,7 +29,6 @@ import {DmCustomData} from "../../../common/dataservice/domain/dmCustomData.mode
 import {Ncline} from "../../../common/dataservice/domain/ncline.model";
 import {AttachmentCopyRequestDTO} from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 import $log from "hlog";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
 import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
@@ -169,10 +167,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
     ncLineList: Ncline[];
-    ncTypeStandDiscrepancyText: string;
     attachmentGrp: number;
-    memoTextCall: number;
-    attachmentGrpBU: string;
     customElementsData: ChCustomData[] & RiCustomData[] & DmCustomData[];
     customDataDivArray: number[];
     customElements: CustomElementDTO[];
@@ -551,11 +546,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             }
         }
 
-        this.memoTextCall = 0;
-        this.ncTypeStandDiscrepancyText = "";
-        this.attachmentGrp = 0;
-        this.attachmentGrpBU = "";
-
         this.loadCustomElements().then(() => {
             this.loadCustomElementsData().then(() => {
                 this.saveCustomElementsAttachment().then(() => {
@@ -637,67 +627,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                         }
                     }
 
-                    if (ncType.discrepancyDesc && this.memoTextCall == 0) {
-                        let promise = this.handleDefaultDiscrepanyDesc(ncType.discrepancyDesc).then(() => {
-                            for (let index = 0; index < this.parentLines.length; index++) {
-                                if (this.isNullOrEmpty(this.parentLines[index].ncDesc)) {
-                                    this.parentLines[index].ncDesc = this.ncTypeStandDiscrepancyText;
-                                    if (this.attachmentGrp > 0 ) {
-                                        this.parentLines[index].attachmentGrp = this.attachmentGrp;
-                                        this.parentLines[index].businessUnit = this.attachmentGrpBU;
-                                    }
-                                }
-                            }
-                            this.createNcWithNcTypeRouting(ncType, ncRecordParams);
-                        });
-                    } else {
-                        this.createNcWithNcTypeRouting(ncType, ncRecordParams);
-                    }
+                    this.createNcWithNcTypeRouting(ncType, ncRecordParams);
                 });
             });
         });
-    }
-
-    handleDefaultDiscrepanyDesc( discrepancyDesc: string ) : Promise<void>{
-        let params : StandardDispositionListRequestDTO = {
-            "shortDesc":    discrepancyDesc,
-            "rStatus":      "A",
-            "businessUnit": this.userData.businessUnit
-        };
-
-        return firstValueFrom(this.angularDataService.getStandardDispositionList(params))
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    let dispositionDataListGridData = data.dispositionRecordList;
-                    this.attachmentGrp = dispositionDataListGridData[0].attachmentGrp;
-                    this.attachmentGrpBU = dispositionDataListGridData[0].businessUnit;
-                    return this.getStandardDispoMemoText(dispositionDataListGridData[0])
-                        .then(()=>{
-                            this.memoTextCall = this.memoTextCall + 1;
-                        });
-                }
-            });
-    }
-
-    getStandardDispoMemoText ( selectedRowData ) : Promise<void> {
-        let standardDispoMemoReqDto : MemoRequestDTO = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         selectedRowData.standDispMtsn,
-            "businessUnit": selectedRowData.businessUnit
-        };
-
-        if ( standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.angularDataService.getStandardRemarkMemo( standardDispoMemoReqDto ))
-                .then( data => {
-                    this.ncTypeStandDiscrepancyText = data.text;
-                } );
-        } else {
-            this.ncTypeStandDiscrepancyText = '';
-            return Promise.resolve()
-        }
     }
 
     createNcWithNcTypeRouting(ncType : NcTypeExtDTO, ncRecordParams : NcCreateAndUpdateRequestDTO ) : void {

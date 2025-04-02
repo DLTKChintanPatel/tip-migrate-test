@@ -29,6 +29,7 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     private String snSpecialInstructionText;
     private String snSpecialInstructionHtmlText;
     private List<GSkillsToEmp> skillsToEmpList;
+    private long resultAttachmentGrp;
 
     public TestInspectCreateSetupResponseDTO() {
         defectCodeList = new ArrayList<>();
@@ -165,4 +166,11 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
         this.traceBySerialNumber = traceBySerialNumber;
     }
 
+    public long getResultAttachmentGrp() {
+        return resultAttachmentGrp;
+    }
+
+    public void setResultAttachmentGrp(long resultAttachmentGrp) {
+        this.resultAttachmentGrp = resultAttachmentGrp;
+    }
 }

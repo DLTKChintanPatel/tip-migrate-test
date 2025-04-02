@@ -145,6 +145,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     previousLock: boolean = false;
     nextRowIndex: number = -1;
     reverseComments: string;
+    stateToReturnFromParent: string = null;
    
     
     constructor () {
@@ -355,6 +356,13 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     setCaReturnState(caReturnState) {
         console.log(`SETTING RETURN STATE: ${caReturnState}`);
         this.caReturnState = caReturnState;
+        if (this.caReturnState == null) {
+            this.stateToReturnFromParent = null;
+        }
+    }
+
+    getStateToReturnFromParent() {
+        return this.stateToReturnFromParent;
     }
 
     getPaddedSn ( casn ) {
