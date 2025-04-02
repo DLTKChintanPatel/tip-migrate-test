@@ -53,20 +53,24 @@ public class TablesNameDAO {
         List<String> list = new ArrayList<String>();
         List<String> tableList = new ArrayList<String>();
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
+        Connection connection = null;
+        ResultSet resultSet = null;
 
         try {
-
-            Connection connection = sessionImpl.getJdbcConnectionAccess().obtainConnection();
+            // Properly track and manage database connection
+            connection = sessionImpl.getJdbcConnectionAccess().obtainConnection();
 
             DatabaseMetaData databaseMetaData = connection.getMetaData();
             String schemaName = connection.getSchema();
             String catalogName = connection.getCatalog();
             String tableName;
             //logger.debug( "Getting table list - catalogName: " + catalogName + ", schemaName: " + schemaName + " fieldName: " + fieldName );
-            ResultSet resultSet = databaseMetaData.getTables(catalogName, schemaName, null, new String[]{"TABLE"});
+            resultSet = databaseMetaData.getTables(catalogName, schemaName, null, new String[]{"TABLE"});
             while (resultSet.next()) {
                 tableList.add(resultSet.getString("TABLE_NAME"));
             }
+            resultSet.close();
+            
             resultSet = databaseMetaData.getColumns(catalogName, schemaName, null, fieldName);
             while (resultSet.next()) {
                 tableName = resultSet.getString("TABLE_NAME");
@@ -75,18 +79,33 @@ public class TablesNameDAO {
                 }
             }
 
+            // Use our helper method to close resources safely
             TablesNameDAO.close(resultSet, sessionImpl, connection);
+            // Set to null to avoid double-close in finally block
+            resultSet = null;
+            connection = null;
+            sessionImpl = null;
 
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             e.printStackTrace();
         } finally {
-            if (sessionImpl != null) {
-                sessionImpl.close();
+            // Close resources if they weren't already closed by the helper method
+            try {
+                if (resultSet != null) {
+                    resultSet.close();
+                }
+                if (connection != null) {
+                    connection.close();
+                }
+                if (sessionImpl != null) {
+                    sessionImpl.close();
+                }
+            } catch (Exception e) {
+                logger.error("Error closing resources in finally block: " + e.getMessage(), e);
             }
         }
         return list;
-
     }
 
     public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue, String fileLocation) {

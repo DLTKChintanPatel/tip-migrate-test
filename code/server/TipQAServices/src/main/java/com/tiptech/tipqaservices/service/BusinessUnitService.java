@@ -1189,9 +1189,13 @@ public class BusinessUnitService {
         return !isNullorEmpty(gBusinessUnit.getParentBu()) ? gBusinessUnit.getParentBu() : gBusinessUnit.getBusinessUnit();
     }
 
+    /**
+     * Gets a database connection from the connection pool
+     * NOTE: Caller is responsible for closing this connection when done
+     */
     private Connection getConnection() throws SQLException, UnknownHostException, NamingException{
         Connection conn = null;
-        InitialContext ctx;
+        InitialContext ctx = null;
         try {
             ctx = new InitialContext();
             Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
@@ -1200,6 +1204,18 @@ public class BusinessUnitService {
         }
         catch (NamingException ex) {
             Logger.getLogger(BusinessUnitService.class.getName()).log(Level.SEVERE, null, ex);
+            throw ex; // Re-throw so caller knows connection wasn't obtained
+        }
+        finally {
+            if (ctx != null) {
+                try {
+                    ctx.close();
+                } catch (NamingException e) {
+                    // Just log, don't throw as connection might still be valid
+                    Logger.getLogger(BusinessUnitService.class.getName()).log(Level.WARNING, 
+                        "Error closing InitialContext", e);
+                }
+            }
         }
 
         return conn;
