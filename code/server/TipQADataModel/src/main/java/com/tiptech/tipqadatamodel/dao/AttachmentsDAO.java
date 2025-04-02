@@ -1070,6 +1070,9 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument, String documentStoredAs) throws SQLException {
+        if (isNullorEmpty(docRev)) {
+            docRev = dmDocumentDAO.getLatestReleasedDocRev(session, businessUnit, dmsn);
+        }
         List<DmRepository> resultList = getDMRepositoryByRev(session, dmsn, docRev, businessUnit, documentStoredAs);
 
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
@@ -1080,11 +1083,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setBusinessUnit(businessUnit);
             responseDTO.setDmsn(dmsn);
             responseDTO.setDmsnBusinessUnit(businessUnit);
-            if (isNullorEmpty(docRev)) {
-                responseDTO.setDocRev(getDocRevForDmrsn(session, row.getDmrsn(), row.getBusinessUnit()));
-            } else {
-                responseDTO.setDocRev(docRev);
-            }
+            responseDTO.setDocRev(docRev);
             responseDTO.setMessage("Success: ");
 
             return responseDTO;
@@ -1092,18 +1091,6 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setMessage("Failure: Attachment not found");
         }
         return responseDTO;
-    }
-
-    public String getDocRevForDmrsn(Session session, long dmrsn, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "dmrsn", dmrsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        List<DmReleased> results = queryList(DmReleased.class, conditions, session);
-        if (!results.isEmpty()) {
-            return results.get(0).getDocRev();
-        } else {
-            return null;
-        }
     }
 
     public List<DmRepository> getDMRepositoryByRev(Session session, long dmsn, String docRev, String busUnit, String documentStoredAs) {
