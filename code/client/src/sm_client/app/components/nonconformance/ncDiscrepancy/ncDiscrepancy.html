@@ -127,6 +127,23 @@
             <tip-ui-sortable
                 connectWith="#NCDiscrepancyParentId .tipitem" 
                 className="row tipitem margin-betn-divs"
+                [(list)]="childView"
+                [options]="sortableOptionsChildView"
+                *ngIf="(isFromNcUIConfig || (childView && childView.length > 0)) && ncType.activateDis === 'F'">
+                <div *ngFor="let element of childView"
+                class="tip-ui-sortable-item"
+                [ngClass]="{
+                    'form-group': element.isVisible,
+                    'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.elementType !== 'attachmentbarWithTextarea',
+                    'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.elementType === 'attachmentbarWithTextarea'
+                }">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                </div>
+                <div style="clear: both;"></div>
+            </tip-ui-sortable>
+            <tip-ui-sortable
+                connectWith="#NCDiscrepancyParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
                 [(list)]="popupView"
                 [options]="sortableOptionsPopupView"
                 *ngIf="isFromNcUIConfig || (popupView && popupView.length > 0)">

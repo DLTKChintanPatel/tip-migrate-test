@@ -2864,6 +2864,7 @@ public class NonconformanceService {
                             updatesNclineD.setRevision(1);
                             updatesNclineD.setBusinessUnit(req.getBusinessUnit());
                             updateNclineDMemoText(updatesNclineD);
+                            updatesNclineD.setChildDocNcsn(newNcsn);
                             if(!isNullorEmpty(updatesNclineD.getReferenceDesignator())){
                                 updatesNclineD.setReferenceDesignator(updatesNclineD.getReferenceDesignator().toUpperCase());
                             }
@@ -3113,17 +3114,11 @@ public class NonconformanceService {
         //get parent document
         Nonconform parentNc = nonconformanceDAO.getNonconformance(ncRecord.getNcReferenceDoc(), ncRecord.getBusinessUnit());
         if (parentNc != null) {
-            if(fromInterface) {
-
-            }
-            if (ncRecord.getNcFailChainLvl() == null) {
-                if(fromInterface && parentNc.getNcFailChainLvl() != null) {
-                    ncRecord.setNcFailChainLvl(parentNc.getNcFailChainLvl() + 1);
-                } else {
-                    //if null parent document will be set to 1
-                    ncRecord.setNcFailChainLvl(2L);
-                    parentNc.setNcFailChainLvl(1L);
-                }
+            if(isNull(parentNc.getNcFailChainLvl())) {
+                parentNc.setNcFailChainLvl(1L);
+                ncRecord.setNcFailChainLvl(2L);
+            } else {
+                ncRecord.setNcFailChainLvl(parentNc.getNcFailChainLvl() + 1L);
             }
             if (isNullorEmpty(ncRecord.getNcFailChain())) {
                 ZNextId nextId = nonconformanceDAO.getNext("NONCONFORM", ncRecord.getBusinessUnit(), "NC_FAIL_CHAIN");

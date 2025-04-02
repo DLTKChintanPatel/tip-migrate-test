@@ -1841,6 +1841,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.nonconformanceService.getNcRecord(request)
             .subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
+                    let tempChlidNcWhoResp = this.domain.getNcData().ncWhoResp ?? null;
+                    let tempChildNcStatus = this.domain.getNcData().ncStatus ?? null;
                     this.domain.setNcData(data);
                     let editingLineItem: NcLineItem = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem;
 
@@ -1855,6 +1857,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                     this.domain.ncData.nclines[index] = editingLineItem;
                                 } else {
                                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem = this.domain.ncData.nclines[index];
+                                    this.setChildNcDataForParentNc(tempChlidNcWhoResp, tempChildNcStatus);
                                 }
                             } else {
                                 this.domain.ncData.nclines.push(editingLineItem);
@@ -1871,6 +1874,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                     this.domain.ncData.nclinesD[index] = editingLineItem;
                                 } else {
                                     this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem = this.domain.ncData.nclinesD[index];
+                                    this.setChildNcDataForParentNc(tempChlidNcWhoResp, tempChildNcStatus);
                                 }
                             } else {
                                 this.domain.ncData.nclinesD.push(editingLineItem);
@@ -3417,5 +3421,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
             element.showModal(ncTypeListModalParams);
         });
+    }
+
+    setChildNcDataForParentNc(childNcWhoResp: string, childNcStatus: string): void {
+        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem.childNc = {};
+        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem.childNc.ncWhoResp = childNcWhoResp;
+        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem.childNc.ncStatus = childNcStatus;
     }
 }
