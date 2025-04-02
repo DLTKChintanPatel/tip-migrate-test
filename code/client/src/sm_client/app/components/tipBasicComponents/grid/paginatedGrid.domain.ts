@@ -2,12 +2,13 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { TipPaginatedGridRowMetaData, TipPaginatedGridStateInfo } from "./grid.types";
 import lodash from 'lodash';
 import { isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GridComponent } from "./grid.component";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<EventType, any> {
 	isPivotGridUpdated?: boolean;
 	gridStateInfo?: TipPaginatedGridStateInfo = {};
 	isGridUninitializedAfterRecordCreation?: boolean;
-
 	
 	resetGridStateInfo(rowKeyProperty: string): void {
 		const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
@@ -24,6 +25,18 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 
 		this.gridStateInfo.listQueryInitiated = listQueryInitiated;
 		this.gridStateInfo.rowKeyProperty = rowKeyProperty;
+	}
+
+	resetGridStateAfterRecordCreationForOpenQuery(gridComponent: GridComponent) {			
+		this.gridStateInfo.listQueryInitiated = true;
+		this.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;		
+		this.isGridUninitializedAfterRecordCreation = false;
+		
+		gridComponent.clearGridSettings();
+	}
+
+	shouldPerformOpenQueryOnGridLoad() {
+		return this.isGridUninitializedAfterRecordCreation && listNullOrEmpty(this.getAllSelectedListRows())
 	}
 
 	setSelectedHeaderRowIndex(index: number): void {

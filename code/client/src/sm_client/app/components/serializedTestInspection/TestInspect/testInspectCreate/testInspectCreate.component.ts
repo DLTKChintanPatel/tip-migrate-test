@@ -38,7 +38,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { TestInspectSerialRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSerialRequestDTO.model";
-import { OperationFindFormComponent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WorkOrderOperationStepsFindFormComponent } from "../../../common/findFormAngular/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.component";
 import { OperationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -60,6 +60,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
 import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/testInspectValidationResponseDTO.model";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 
 @Component({
     selector: 'test-inspect-create',
@@ -123,7 +125,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     componentItem: any;
     toolNumEntry: any;
     instructionAttachSettings: TipAttachmentSettings;
-    resultAttachSettings: any;
+    resultAttachSettings: TipAttachmentSettings;
     standardRemarkAttachSettings: TipAttachmentSettings;
     disabledNCCreate: boolean;
     disallowDefectFreeComments: boolean;
@@ -143,14 +145,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     tiBOMRefDesGridConfiguration: any;
     tiBOMPartRevGridConfiguration: any;
     ncCreationDone: boolean;
-    operation: any;
+    operation: GOperation;
     workOrder: any;
     stateParams: any;
     lastWorkOrder: any;
     lastPartNumber: any;
     validationWarningMessage: any;
     supplierNumberField: boolean;
-    lastOperationCode: any;
     validRtn: TestInspectValidationResponseDTO;
     isToolsValidationFail: any;
     skipPartValidation: any;
@@ -191,6 +192,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     isQueryParamsChanged: boolean;
     gridRef: any;
     shouldSkipUndefined: boolean;
+	standardTextAttachTemplate: number;
 
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
@@ -645,7 +647,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getDefectCodeList(): void {
-        if (this.dataObject.operationCode && (this.dataObject.operationCode !== this.lastOperationCode || isObjectNullOrEmpty(this.dataObject.selectedDefectCode))) {
+        if (this.dataObject.operationCode && (this.dataObject.operationCode !== this.operation?.operationCode || isObjectNullOrEmpty(this.dataObject.selectedDefectCode))) {
             let self = this;
             let params: TestInspectDefectCodeListRequestDTO = {
                 'snSetup':            this.dataObject.snSetup,
@@ -661,9 +663,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 } else {
                     self.dataObject.defectCodeList = data.defectCodesList;
                     this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
-                    self.operation = data.gOperation;
-                    this.lastOperationCode = this.dataObject.operationCode;
-                    this.isOperationFail = self.operation.passFail === "F";
+                    this.isOperationFail = data.gOperation.passFail === "F";
                     if(this.isOperationFail && this.dataObject.snSetup.skipDefectNoPF === 'T') {
                         this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect' } ];
                         this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
@@ -1167,7 +1167,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    clearPartial(): void {
+    clearPartial(clearAll = false): void {
         $log.info('Reset Partial Data');
         this.dataObject.isRetest = false;
         this.disableRetestCheckbox = false;
@@ -1176,6 +1176,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.partNumber = null;
         this.dataObject.resultRemarks = '';
         this.resultAttachSettings.attachmentGrp = 0;
+        this.dataObject.resultAttachmentGrp = 0;
         this.dataObject.itemMasterPartRev = null;
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
@@ -1207,10 +1208,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.ncCreationDone = false;
         this.skipRetestValidation = false;
         this.shouldSkipUndefined = false;
+        if (!clearAll && this.operation?.attachmentGrpTemplate) {
+            this.copyAttachmentsFromOperation(this.operation.businessUnit, this.operation.attachmentGrpTemplate);
+        }
     }
 
     clearAll(): void {
-        this.clearPartial();
+        this.clearPartial(true);
         this.dataObject.loginId = this.userData.loginId;//set to current user
         this.dataObject.password = "";
         this.dataObject.operationCode = null;
@@ -1434,22 +1438,22 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 }
             } else {
                 //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
-                if (this.operation.warnOfOpenNc == "T" && this.operation.allowProWOpennc == "T" && !allowOpenNc) {
+                if (this.operation?.warnOfOpenNc == "T" && this.operation.allowProWOpennc == "T" && !allowOpenNc) {
                     this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
                     showModal("#openNCSNproceedModal");
                 }   // eslint-disable-line
                 //if warn is true allowOpen is false, show "not allowed" modal
-                else if (this.operation.warnOfOpenNc == "T" && this.operation.allowProWOpennc == "F") {
+                else if (this.operation?.warnOfOpenNc == "T" && this.operation.allowProWOpennc == "F") {
                     this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
                     showModal("#openNCSNNotAllowedModal");
                 }  // eslint-disable-line
                 //if allowOpen is still false show "not allowed" modal
-                else if (this.domain.operation.warnOfOpenNc == "F" && this.operation.allowProWOpennc == "F") {
+                else if (this.operation?.warnOfOpenNc == "F" && this.operation.allowProWOpennc == "F") {
                     this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
                     showModal("#openNCSNNotAllowedModal");
                 }  // eslint-disable-line
                 //if warn is false, and allow is true, just do it.
-                else if ((this.operation.warnOfOpenNc == "F" && this.operation.allowProWOpennc == "T") || allowOpenNc) {
+                else if ((this.operation?.warnOfOpenNc == "F" && this.operation.allowProWOpennc == "T") || allowOpenNc) {
                     if (this.dataObject.serialNumberList) {
                         this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
                     }
@@ -1460,7 +1464,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     checkforNotCompeteSnOperations(serialNumberList: string[]): void {
-        if ("T" == this.operation.preventIfPriorIncomplete) {
+        if ("T" == this.operation?.preventIfPriorIncomplete) {
             let openParams: WorkOrderSnOperationsListRequestDTO = {
                 "workOrder":     this.dataObject.workOrder,
                 "routeRev":      this.routeRev,
@@ -2026,7 +2030,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.createNC();
     }
 
-    saveResultAttachments(attachmentGrp): void {
+    saveResultAttachments(attachmentGrp: number): void {
         $log.info('saveResultAttachments');
         this.resultAttachSettings.attachmentGrp = attachmentGrp;
         this.dataObject.resultAttachmentGrp = attachmentGrp;
@@ -2196,12 +2200,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.standardRemarkModalValue = (data.text || '');
             });
         this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
     }
 
     appendStandardRemarkModalValue(): void {
         this.dataObject.resultRemarks = (this.dataObject.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
         if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
-            this.testInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
+            this.testInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, 
+                this.resultAttachSettings, this.standardTextAttachTemplate);
         }
     }
 
@@ -2592,18 +2598,40 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         });
     }
 
-    selectOperationFind(selectRow): void {
-        if (selectRow && selectRow.length > 0) {
-           
-            if (selectRow[0].appliesToRouting == 'T') {
-                this.dataObject.operationCode = selectRow[0].operationCode;
+    selectOperationFind(selectRows: OperationFindFormEvent): void {
+        if (selectRows?.length > 0) {
+            if (selectRows[0].appliesToRouting == 'T') {
+                this.dataObject.operationCode = selectRows[0].operationCode;
                 this.getDefectCodeList();
                 this.getSelectedSerials();
                 this.queryParamsChanged();
+                if (selectRows[0].operationCode != this.operation?.operationCode && selectRows[0].attachmentGrpTemplate) {
+                    this.copyAttachmentsFromOperation(selectRows[0].businessUnit, selectRows[0].attachmentGrpTemplate);
+                }
+                this.operation = selectRows[0];
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
+    }
+
+    async copyAttachmentsFromOperation(businessUnit: string, attachmentGrpTemplate: number): Promise<void> {
+        const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+            copyFromAttachmentDTO: {
+                moduleType:            'G',
+                rStatus:               'A',
+                businessUnit:          businessUnit,
+                attachmentGrpTemplate: attachmentGrpTemplate
+            },
+            copyToAttachmentDTO:   {
+                moduleType:    'SN',
+                businessUnit:  this.userData.businessUnit,
+                attachmentGrp: this.dataObject.resultAttachmentGrp
+            }
+        };
+        this.angularDataService.copyAttachments(copyAttachmentsDTO).subscribe(attachGrp => {
+            this.saveResultAttachments(attachGrp);
+        })
     }
 
     openWorkOrderOperationStepFindForm(): void {
@@ -2632,6 +2660,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.dataObject.stepOrderSub = selectedOperation.stepOrderSub;
                         this.getDefectCodeList();
                         this.getSelectedSerials();
+                        if (data.operationCode != this.operation?.operationCode && data.attachmentGrpTemplate) {
+                            this.copyAttachmentsFromOperation(data.businessUnit, data.attachmentGrpTemplate);
+                        }
+                        this.operation = data;
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -2651,6 +2683,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     if (data.appliesToRouting == 'T') {
                         this.getDefectCodeList();
                         this.getWoOpStep(false);
+                        if (data.operationCode != this.operation?.operationCode && data.attachmentGrpTemplate) {
+                            this.copyAttachmentsFromOperation(data.businessUnit, data.attachmentGrpTemplate);
+                        }
+                        this.operation = data;
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                             setTimeout(() => {
@@ -3067,7 +3103,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     resetDefectCodeAndOperationCode() {
         this.dataObject.defectCodeList = this.orginalDefectCodeList;
         this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
-        this.lastOperationCode = "";
+        this.operation = null;
     }
 
     queryParamsChanged(): void {

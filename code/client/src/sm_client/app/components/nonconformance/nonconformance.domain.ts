@@ -71,7 +71,6 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     childNcNotSaved: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     updateTcModalRecord: CreateTcModalRecord;
-    dispositionNeedsToBeSaved: boolean;
     lockedByOther: boolean;
     userData: any;
     memoMap: Map<string, string>;
@@ -127,7 +126,6 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     ncLineItemSaved: NclineD;
     ncDataSaved: NonconformanceDTO;
     savedOvrWriteTaskPlan: boolean;
-    parentNcData: Nonconform;
     fromPartSerialModal: boolean = false;
     partSerialModalParentNc: number;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -189,8 +187,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
 	
     ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
-    childNcSaved: boolean = false;
-
+    isFromChildNc: boolean;
 	lastInsertedTempTpsn: number;
 
     constructor () {
@@ -257,20 +254,16 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.lockedNcsn = 0;
-        this.dispositionNeedsToBeSaved = false;
         this.ncDispositionHidden = false;
         this.isHistoryModalOpen = false;
         this.clearMemoText();
         this.defaultContacts = [];
 		this.initGridStateInfo();
-	    this.childNcSaved = false;
+        this.isFromChildNc = false;
     }
 
 	initGridStateInfo() {
-		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-				|| !this.previousState?.includes('nonconformance') || isObjectNullOrEmpty(this.lastQuery)) {
-			this.resetGridStateInfo("ncsn");
-    	}
+		this.resetGridStateInfo("ncsn");
     }
 
     setPwAdmin (pwadmin: NcPwadmin): void {

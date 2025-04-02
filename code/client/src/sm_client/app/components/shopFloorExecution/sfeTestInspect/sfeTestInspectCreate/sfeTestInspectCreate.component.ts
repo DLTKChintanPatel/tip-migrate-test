@@ -153,6 +153,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     shopToolsAdded: SFEToolUsageDTO[];
     shopToolsDeleted: SFEToolUsageDTO[];
     isQueryParamsChanged: boolean;
+	standardTextAttachTemplate: number;
     @ViewChild('multiDefectGrid') multiDefectDataGrid: GridComponent;
     @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
     @ViewChild('tiBOMPartRevGrid ') tiBOMPartRevGrid: GridComponent;
@@ -424,6 +425,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
         this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
+        this.saveResultAttachments(data.resultAttachmentGrp);
         if (this.dataObject.ncsn != null) { 
             if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
                 this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
@@ -644,7 +646,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.multiDefectDataGrid.getGridInstance().selectRows(this.multiDefectDataGrid.getGridInstance().keyOf(item), false);
     }
 
-    saveResultAttachments(attachmentGrp): void {
+    saveResultAttachments(attachmentGrp: number): void {
         this.resultAttachSettings.attachmentGrp = attachmentGrp;
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
@@ -693,12 +695,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.standardRemarkModalValue = (data.text || '');
             });
         this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
     }
 
     appendStandardRemarkModalValue(): void {
         this.dataObject.resultRemarks = (this.dataObject.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
         if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
-            this.sfeTestInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
+            this.sfeTestInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, 
+                this.resultAttachSettings, this.standardTextAttachTemplate);
         }
     }
 
@@ -868,12 +872,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     createNC(): void {
-        if (this.checkRemainingOpenQuantity(this.continueCreatingNC.bind(this))) {
-            this.continueCreatingNC();
-        }
-    }
-
-    continueCreatingNC() {
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
 
         this.sfeTestInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
@@ -1066,9 +1064,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.isMultiple) {
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
-        if (this.checkRemainingOpenQuantity(this.processOkClick.bind(this))) {
-            this.processOkClick();
-        }
+        this.processOkClick();
     }
 
     processOkClick() {
@@ -2452,22 +2448,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             return this.ncWorkFlowStatus.loadComponent().then(element => {
                 return element.openNcWorkflowHoldStatusPrompt(params);
             })
-    }
-
-    checkRemainingOpenQuantity(onOkClick?: Function): boolean {
-        let transactedQty: number = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted +
-                            this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap +
-                            this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
-        let remainingQty: number = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - transactedQty;
-        if (this.dataObject.inspQty > remainingQty) {
-            let warningMessage: string = this.getVariMessage("INSPECTION_QUANTITY_IS_GREATER_THAN_REMAINING_OPEN_QUANTITY");
-            warningMessage = warningMessage.replace("%1%", this.dataObject.inspQty.toString());
-            warningMessage = warningMessage.replace("%2%", remainingQty.toString());
-            this.showOkWarningMessageForTestInspCret(warningMessage, onOkClick);
-            return false;
-        } else {
-            return true;
-        }
     }
 
     getValidationOjbect() {

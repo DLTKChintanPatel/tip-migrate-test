@@ -230,6 +230,9 @@ public class TestInspectService {
     @Autowired
     private GSetupDAO gSetupDAO;
 
+    @Autowired
+    private AttachmentsService attachmentsService;
+
     final static Logger logger = LogManager.getLogger(TestInspectService.class);
 
     public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO) throws Exception {
@@ -286,6 +289,9 @@ public class TestInspectService {
         responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(businessUnits, "SN"));
 
         responseDTO.setSkillsToEmpList(userService.getGSkillsToEmpList(requestDTO.getLoginId(), requestDTO.getBusinessUnit()));
+
+        responseDTO.setResultAttachmentGrp(attachmentsService.copyDmTemplates(responseDTO.getOperation().getAttachmentGrpTemplate(),
+                    "G", "SN", responseDTO.getOperation().getBusinessUnit(), requestDTO.getBusinessUnit()));
 
         return responseDTO;
     }
