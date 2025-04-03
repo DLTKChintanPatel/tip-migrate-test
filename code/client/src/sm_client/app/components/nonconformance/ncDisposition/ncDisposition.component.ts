@@ -254,7 +254,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	letterList: string[];
 	navigateBtnClick: boolean;
 	checkForTaskPlan: boolean;
-    ncLineItemchildNc: NcLineItem = {};
     ncDomainData: ExtendedNonconformanceDTO;
     canEditThisStatus: boolean;
     canEditWithoutReverse: boolean;
@@ -917,11 +916,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(popupView);
     }
 
-    updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-        uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
-    }
-
 
     enableDisableTaskPlanButton(): void {
         if (!super.objectIsEmpty(this.ncLineItem) && this.ncLineItem.detailTaskPlanReq == 'T') {
@@ -1291,8 +1285,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
-                "dataSource":     this.ncLineItemchildNc,
-                "dataSourceName": "ncLineItemchildNc",
+                "dataSource":     this.ncLineItem.childNc,
+                "dataSourceName": "ncLineItem.childNc",
                 "bindValue":      "ncStatus",
                 "helpdoc_key":    "NC_STATUS"
             },
@@ -1303,8 +1297,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
-                "dataSource":     this.ncLineItemchildNc,
-                "dataSourceName": "ncLineItemchildNc",
+                "dataSource":     this.ncLineItem.childNc,
+                "dataSourceName": "ncLineItem.childNc",
                 "bindValue":      "ncWhoResp",
                 "helpdoc_key":    "ASSIGNED_TO"
             },
@@ -1318,7 +1312,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "dataSource":            this.ncLineItem,
                 "dataSourceName":        "ncLineItem",
                 "bindValue":             "childDocNcsn",
-                "externalLinkEvent":     this.navigateToChildNc.bind(this),
+                "externalLinkEvent":     this.navigateToChildNc.bind(this, [this.stateName]),
                 "helpdoc_key":           "NC_CHILD_NUMBER"
             },
             {
@@ -1381,8 +1375,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
                 this.checkModifyNclineD();
                 this.getAllocatedBasedOnLetter();
+                this.getChildNc();
             } else {
-                this.ncLineItem = {};
+                this.ncLineItem = { "childNc": {} };
                 this.currentLetterScope.highestLine = '';
                 this.currentLetterScope.lineNumber = 0;
             }
@@ -1567,14 +1562,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-        uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
+        this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
+        uiLayoutUtils.activateTypeCodeSetup(this.combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType.bind(this));
+        this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
     openTaskPlanning(): void {
@@ -1629,10 +1624,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 });
             }
         }
-    }
-
-    warningClickOk(): void {
-        this.doFocus();
     }
 
     clickWarningYes(): void {
@@ -2545,9 +2536,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let pass = true;
 
         if (!listNullOrEmpty(selectedRows)) {
-            if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
-                this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
-            }
             let ncType: NcTypeExtDTO = selectedRows[0];
             this.domain.setSelectedListRow(null);
             let ncResults = this.domain.getNcList();
@@ -3055,14 +3043,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
     }
 
-    navigateToChildNc(): void {
-        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
-            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.stateName });
-        } else if (this.ncLineItem.childDocNcsn) {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.stateName });
-        }
-    }
-
     handleDefaultDispositionDesc(dispositionDesc: string): Promise<void> {
         let params: StandardDispositionListRequestDTO = {
             "shortDesc":    dispositionDesc,
@@ -3156,7 +3136,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "letterAndLine":              this.selectedLetter + lineNum.toString(),
                 "dispDescription":            '',
                 "ncInvestigation":            '',
-                "customerReportable":         this.domain.ncType.dfltCustomerReportableVal
+                "customerReportable":         this.domain.ncType.dfltCustomerReportableVal,
+                "childNc":                    {},
             };
         this.addedNewLine = true;
         this.getAllocatedBasedOnLetter().then(() => {
@@ -3396,6 +3377,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let promise1 = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         promise1.then(() => {
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
+            this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
             this.updateUiElementDataSource();
         });
     }
@@ -3529,8 +3511,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
+        uiLayoutUtils.setScreenViewOnly(this.combinedArrayOfAllSection);
         this.isQtyReadOnly = true;
     }
 
@@ -3596,9 +3578,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView);
-                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
-                this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
-                this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
+                this.disableIconsForViewOnlyUsers(this.combinedArrayOfAllSection);
+                this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.combinedArrayOfAllSection);
                 this.resetMemoTextFlags();
                 this.determineCanEditThisStatus();
                 if (isNullOrEmpty(this.ncData.nclinesD)) {
@@ -5117,26 +5099,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.warningClickOk();
                 } 
             });
-    }
-
-    getChildNc(): void {
-        if (!this.ncLineItem.childNc && this.ncLineItem.childDocNcsn) {
-            let params: NonconformanceGetRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.ncLineItem.businessUnit,
-                "ncsn":         this.ncLineItem.childDocNcsn
-            };
-            this.nonconformanceService.getNcRecord(params).subscribe(data => {
-                if (data.message) {
-                    let message = this.getVariMessage(data.message);
-                    this.displayErrorMessage(message);
-                } else {
-                    this.ncLineItem.childNc = data.ncRecord;
-                    this.ncLineItemchildNc = data.ncRecord;
-                    this.updateUiElementDataSource();
-                }
-            });
-        }
     }
 
     // Split Functionality

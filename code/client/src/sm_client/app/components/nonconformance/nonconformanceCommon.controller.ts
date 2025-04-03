@@ -238,7 +238,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
 	ncLineItemOrig: NcLineItem;
-    
+    combinedArrayOfAllSection: TipQaUiElement[][];    
    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -2368,9 +2368,9 @@ export class NonconformanceCommonController extends BaseComponentController {
             "modLinkSn":            this.ncRecord.ncsn,
             "originatingWorkOrder": this.ncRecord.workOrder,
             "ncEndItemSn":          this.ncRecord.ncEndItemSn,
-            "ncLotQty":             1,
-            "ncQtyInsp":            1,
-            "ncQtyNc":              1,
+            "ncLotQty":             this.ncLineItem.lineQty,
+            "ncQtyInsp":            this.ncLineItem.lineQty,
+            "ncQtyNc":              this.ncLineItem.lineQty,
         };
         this.ncData.ncRecord = newNcRecord;
         this.ncData.serialMaster = [];
@@ -2395,5 +2395,54 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.isNcCreateInit = true;
             this.navigateToIdentification(null, true);
         });
+    }
+
+    navigateToChildNc(stateName: string): void {
+	    this.domain.parentncsn = this.domain.getNcData().ncsn;
+        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
+            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
+        } else if (this.ncLineItem.childDocNcsn) {
+            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
+        }
+    }
+
+    doFocus (focusId?: string) {
+        if (!isNullOrEmptyString(focusId)) {
+            super.doFocus(focusId);
+        } else { //set focus for validation.
+            super.doFocus(this.focusId);
+        }
+    }
+
+    warningClickOk(): void {
+        this.doFocus();
+    }
+
+    getChildNc(): void {
+        if (!this.ncLineItem.childNc && this.ncLineItem.childDocNcsn) {
+            let params: NonconformanceGetRequestDTO = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.ncLineItem.businessUnit,
+                "ncsn":         this.ncLineItem.childDocNcsn
+            };
+            this.nonconformanceService.getNcRecord(params).subscribe(data => {
+                if (data.message) {
+                    let message = this.getVariMessage(data.message);
+                    
+            this.tipSharedService.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    this.warningClickOk();
+                } 
+            });
+                } else {
+                    this.ncLineItem.childNc = data.ncRecord ?? { "ncStatus": null, "ncWhoResp": null };
+                    this.updateUiElementDataSource();
+                }
+            });
+        }
+    }
+
+    updateUiElementDataSource(): void {
+        uiLayoutUtils.bindDataSourceToAllUiElements(this.combinedArrayOfAllSection, this);
     }
 }

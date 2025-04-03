@@ -1924,7 +1924,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.fromPartSerialModal = false;
             this.domain.partSerialModalParentNc = 0;  
-        } else if (this.domain.previousState && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
+        } else if (this.domain.previousState && isNullOrUndefined(this.domain.parentncsn) && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             let params = {
                 "ncsn": null,
                 "risn": null,
@@ -1952,7 +1952,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.siState = null;
             this.domain.isHistoryModalOpen = null;
         } else {
-            if (this.domain.getNcData().ncRecord.modLinkFrom == "NC" || objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
+            if ((this.domain.getNcData().ncRecord.modLinkFrom == "NC" || objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) && isNullOrUndefined(this.domain.parentncsn)) {
                 if (this.isEditingRecord()) {
                     let message = this.vari[0]["UNSAVED_QUERIES"];
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {

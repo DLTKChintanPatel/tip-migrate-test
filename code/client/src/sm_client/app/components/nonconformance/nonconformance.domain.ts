@@ -184,7 +184,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     popupOkClickedData: popupOkClickType;
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
-	
+    
     ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
     isFromChildNc: boolean;
