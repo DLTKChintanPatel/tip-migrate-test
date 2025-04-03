@@ -1841,8 +1841,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.nonconformanceService.getNcRecord(request)
             .subscribe(data => {
                 if (!data.message || data.messageType === 'INFO') {
-                    let tempChlidNcWhoResp = this.domain.getNcData().ncWhoResp ?? null;
-                    let tempChildNcStatus = this.domain.getNcData().ncStatus ?? null;
                     this.domain.setNcData(data);
                     let editingLineItem: NcLineItem = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem;
 
