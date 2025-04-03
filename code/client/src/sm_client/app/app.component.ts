@@ -623,7 +623,6 @@ export default class AppComponent extends BaseComponentController implements OnI
     setDefaultBU () {
         let loginId = this.angularDataService.getUser().getUserData().loginId;
         let defaultBU = this.newBU;
-        this.selectedBuOnChildGrid = this.userData.businessUnit;
         console.log("SET DEFAULTdata", defaultBU);
         let obj = {
             "loginId":   loginId,
@@ -1013,6 +1012,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     initiateChangeBU()  {
+        this.selectedBuOnChildGrid = this.userData.businessUnit;
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
             this.sfePreventCheckFrom = "changeBu";
             this.checkForSfeClockOnPrevention();
