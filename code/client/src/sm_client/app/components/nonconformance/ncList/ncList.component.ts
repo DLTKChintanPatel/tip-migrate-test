@@ -499,6 +499,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
 
 				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
+                this.ncListGrid.updateSelectedRowIndex(currentPageIndex);
 				this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
 				this.domain.pwAdmin = data.ncPwadmin;
 				this.ncPwAdmin = data.ncPwadmin;
