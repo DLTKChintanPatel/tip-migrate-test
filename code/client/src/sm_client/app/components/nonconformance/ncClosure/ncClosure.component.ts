@@ -1674,8 +1674,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     actuallyAppendStandardClosure(appendOrReplace: string): void {
-        if (this.standardClosureAttachSettings.attachmentGrp != 0) {
-            var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+        if (this.standardClosureAttachSettings.attachmentGrp || this.standardClsAttachTemplate) {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
             };

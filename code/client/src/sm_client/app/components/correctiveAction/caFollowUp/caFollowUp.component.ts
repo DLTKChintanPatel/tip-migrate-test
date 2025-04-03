@@ -1388,7 +1388,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     actuallyAppendStandardText (appendOrReplace: string): Promise<void> {
         let responsePromise = Promise.resolve();
-        if (this.standardTextAttachSettings.attachmentGrp != 0) {
+        if (this.standardTextAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
             let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}

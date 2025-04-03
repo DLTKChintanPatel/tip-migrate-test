@@ -158,7 +158,7 @@ export class StandardTextFindFormComponent implements OnInit {
             ...rowdata[0]
         }
 
-        if(this.attachmentSettings.attachmentGrp ) {
+        if (this.attachmentSettings.attachmentGrp || this.attachmentGrpTemplate) {
             this.copyAttachments().subscribe(res => {
                 if(res) {
                  okClickEvent.attachmentGrp = res;
