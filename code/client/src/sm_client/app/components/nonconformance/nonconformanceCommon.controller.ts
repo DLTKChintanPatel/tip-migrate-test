@@ -2398,10 +2398,11 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     navigateToChildNc(stateName: string): void {
+	    this.domain.parentncsn = this.domain.getNcData().ncsn;
         if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
-            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName });
+            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
         } else if (this.ncLineItem.childDocNcsn) {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName });
+            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
         }
     }
 
@@ -2434,7 +2435,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 } 
             });
                 } else {
-                    this.ncLineItem.childNc = data.ncRecord;
+                    this.ncLineItem.childNc = data.ncRecord ?? { "ncStatus": null, "ncWhoResp": null };
                     this.updateUiElementDataSource();
                 }
             });
