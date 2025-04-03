@@ -81,10 +81,6 @@ public class TablesNameDAO {
 
             // Use our helper method to close resources safely
             TablesNameDAO.close(resultSet, sessionImpl, connection);
-            // Set to null to avoid double-close in finally block
-            resultSet = null;
-            connection = null;
-            sessionImpl = null;
 
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -92,13 +88,13 @@ public class TablesNameDAO {
         } finally {
             // Close resources if they weren't already closed by the helper method
             try {
-                if (resultSet != null) {
+                if (resultSet != null && !resultSet.isClosed()) {
                     resultSet.close();
                 }
-                if (connection != null) {
+                if (connection != null && !connection.isClosed()) {
                     connection.close();
                 }
-                if (sessionImpl != null) {
+                if (sessionImpl != null && !sessionImpl.isClosed()) {
                     sessionImpl.close();
                 }
             } catch (Exception e) {
