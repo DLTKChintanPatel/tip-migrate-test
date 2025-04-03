@@ -152,6 +152,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     userEnabledModulesCopy: GSetupModuleExt[];
     selectedFavorite: favoriteItemType;
     moduleAccessMap: Map<string, boolean>;
+    selectedBuOnChildGrid: string;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
@@ -614,6 +615,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     cancelBUModal () {
         this.newBU = "";
+        this.selectedBuOnChildGrid = this.userData.businessUnit;
         // document.getElementById("defaultBUBtn").disabled = true;
         (document.getElementById("submitBU") as any).disabled = true;
     }
@@ -1010,6 +1012,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     initiateChangeBU()  {
+        this.selectedBuOnChildGrid = this.userData.businessUnit;
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
             this.sfePreventCheckFrom = "changeBu";
             this.checkForSfeClockOnPrevention();

@@ -59,9 +59,12 @@ export class TipAttachmentBarService {
       "authenticated": authenticated,
     };
     return this.angularDataService.retriveDMDocuments(params).toPromise().then(data => {
-      if (data.body.resultList && attachment.docRev) {
-        data.body.resultList = data.body.resultList.filter(item => item.docRev == attachment.docRev);
-      }
+      /*commenting out following condition as it vanishes the DM Link if Document has been updated after being linked
+      In attachments application should pull the latest document revision released.
+      Change made for TFS-2356999*/
+      // if (data.body.resultList) { //&& attachment.docRev
+      //   data.body.resultList = data.body.resultList.filter(item => item.docRev == attachment.docRev);
+      // }
       if (data.body.resultList && data.body.resultList.length > 0) {
         data.body.resultList.sort(this.compareDocRevs);
         let attachmentExtra: ExtendedTipAttachment = {
