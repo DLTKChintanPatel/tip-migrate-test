@@ -463,7 +463,6 @@ export class GridComponent implements OnInit, OnChanges {
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
 
-		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 		
 		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
@@ -581,11 +580,11 @@ export class GridComponent implements OnInit, OnChanges {
 	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, 
 			shouldUpdateHeader?: boolean): void {
 		const selectedRowKeys = selectedRows.map(row => row.rowKey);
+		const grid = this.getGridInstance();
 
 		if (keepPreviousSelections) {
 			this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
 		} else {
-			const grid = this.getGridInstance();
 			grid.selectRows(selectedRowKeys, keepPreviousSelections);
 		}
 		
@@ -615,6 +614,7 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 
 		this.currentGridState.allSelectedRows = allSelectedRows;
+		grid.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
 	}
 
 	updateGridCurrentStateMetaData(dataGrid: dxDataGrid) {		
