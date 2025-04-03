@@ -2454,7 +2454,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     actuallyAppendStandardText (appendOrReplace) {
-        if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
+        if (this.standardTextAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
             let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
