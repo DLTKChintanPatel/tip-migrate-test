@@ -1689,7 +1689,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     
     ncLetterSplit(selected, newNcQty) {
         let params: NonconformSplitLetterRequestDTO = {};
-        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.ncsn = this.domain.ncData.ncsn;
         params.businessUnit = this.userData.businessUnit;
         if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
             params.splitFromDisposition = true;
