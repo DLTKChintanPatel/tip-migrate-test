@@ -318,6 +318,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     this.domain.setQuery(params);
 					const datagrid = this.auditListGridComponent.getGridInstance();
 					this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.auditResponseDTO ? data.auditResponseDTO : []);
+                    this.auditListGridComponent.updateSelectedRowIndex(datagrid.pageIndex());
 					this.domain.currentGridResults = data.auditResponseDTO;
                 }
 
