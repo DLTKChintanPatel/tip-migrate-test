@@ -742,7 +742,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     allowReverse(): boolean {
-        let row = this.domain.getSelectedListRow();
+        let row = this.domain.getNcData();
         if (!row || this.domain.isNCOnHold()) {
             return false;
         }
@@ -844,10 +844,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     cancelChanges(): void {
         // Display confirmation message if there are unsaved changes
-        if (this.isEditingRecord()) {
+        if (this.isEditingRecord() && this.domain.isNcCreating) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.processCancelChanges();
+                    this.processCancelChanges(true);
                 }
             });
         } else {
@@ -855,7 +855,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
     
-    processCancelChanges(): void {
+    processCancelChanges(isNewRecord?: boolean): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
 			this.domain.isNcUpdating = false;
 			this.domain.isNcCreating = false;
@@ -863,16 +863,18 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 			this.dmWhereUsedDataChanged = false;
 			this.domain.dispositionManagerDispositionChanged = false;
 
-            if (this.domain.getListGridHeaderPageResults().length > 0 && this.domain.getSelectedListRow()) {
-                this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
-                if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
-                    this.unlockNc(this.domain.ncData.ncsn);
-                }
-                this.clearSelectedLetterAndLine();
-            } else {
-                this.domain.clearSelectedData();
+            if(!isNewRecord) {
+                this.setRecord(this.domain.ncData);
             }
-            this.navigateToPage('nclist');
+
+            if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
+                this.unlockNc(this.domain.ncData.ncsn);
+            }
+            this.clearSelectedLetterAndLine();
+            
+            if(isNewRecord) {
+                this.navigateToPage('nclist');
+            }
         });
         this.domain.dispatchEvent("CANCEL_DATA_ACTION_HISTORY");
     }
@@ -1199,7 +1201,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     isPurchasingDetailEnabled(): boolean {
-        return this.domain.selectedListRow && this.domain.selectedListRow.ncStatus && this.domain.getPwAdmin() && this.domain.getPwAdmin().allowViewPurchDetailsBtn == 'T' && !isNullOrUndefined(this.domain.getNcData().ncRecord?.ncRecNum) && !isNullOrEmpty(this.domain.getNcData().ncRecord?.ncRecNum);
+        return this.domain.getNcData() && this.domain.getNcData().ncStatus && this.domain.getPwAdmin() && this.domain.getPwAdmin().allowViewPurchDetailsBtn == 'T' && !isNullOrUndefined(this.domain.getNcData().ncRecord?.ncRecNum) && !isNullOrEmpty(this.domain.getNcData().ncRecord?.ncRecNum);
     }
 
     reassignNcPrompt(): void {
