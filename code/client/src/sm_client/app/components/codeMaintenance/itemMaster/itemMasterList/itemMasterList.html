@@ -134,7 +134,7 @@
                         <label class="pull-right">{{vari[0].COUNTRY_CODE}}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input id='itemMasterList8' type="text" class="form-control" [(ngModel)]="countryCode"
+                        <input id='itemMasterList8' type="text" class="form-control" [(ngModel)]="countryCode" maxlength="3"
                                [disabled]="clearCountryCode == 'T'" capitalize="true" name="none" autocomplete="off"
                                (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:7')">
                         <span [hidden]="clearCountryCode == 'T'" (click)="openCountryCodeFind()"
