@@ -863,17 +863,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 			this.dmWhereUsedDataChanged = false;
 			this.domain.dispositionManagerDispositionChanged = false;
 
-            if (this.domain.getListGridHeaderPageResults().length > 0 && this.domain.getSelectedListRow()) {
-                if(isNewRecord) {
-                    this.setRecord(this.domain.getListGridHeaderPageResults()[this.domain.currentNcRecordIndex]);
-                }
-                if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
-                    this.unlockNc(this.domain.ncData.ncsn);
-                }
-                this.clearSelectedLetterAndLine();
-            } else if(isNewRecord) {
-                this.domain.clearSelectedData();
+            if(!isNewRecord) {
+                this.setRecord(this.domain.ncData);
             }
+
+            if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
+                this.unlockNc(this.domain.ncData.ncsn);
+            }
+            this.clearSelectedLetterAndLine();
+            
             if(isNewRecord) {
                 this.navigateToPage('nclist');
             }
