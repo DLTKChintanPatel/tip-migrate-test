@@ -140,14 +140,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" RETURNING TRANSACTION_INTERFACE_ID into :transactionInterfaceId ;");
             sql.append(" END;");
 
-            // Track connection and statement for proper resource cleanup
             SessionImpl sessionImpl = (SessionImpl) sessionOra;
-            Connection conn = null;
-            CallableStatement query = null;
-            try {
-                // Get connection from Hibernate's connection provider
-                conn = sessionImpl.getJdbcConnectionAccess().obtainConnection();
-                query = conn.prepareCall(sql.toString());
+            Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection();
+            CallableStatement query = conn.prepareCall(sql.toString());
             query.setString("sourceCode","TIPQA");
             query.setLong("sourceHeaderId",1L);
             query.setLong("sourceLineId",1L);
@@ -200,34 +195,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             e.printStackTrace();
             logger.error("InterfaceTipQaToOracleDAO.insertIntoTransactionsInterface Exception[179] ", e);
             throw e;
-        } finally {
-            // Properly close JDBC resources to prevent connection leaks
-            try {
-                if (query != null) {
-                    query.close();
-                }
-                if (conn != null) {
-                    // Return connection to the pool instead of physically closing it
-                    try {
-                        sessionOra.getSessionFactory().getServiceRegistry()
-                            .getService(org.hibernate.engine.jdbc.connections.spi.ConnectionProvider.class)
-                            .closeConnection(conn);
-                    } catch (SQLException sqle) {
-                        logger.error("Error returning connection to pool", sqle);
-                    }
-                }
-            } catch (Exception ex) {
-                logger.error("Error closing database resources", ex);
-                // Don't rethrow to avoid masking the original exception
-            }
         }
     }
 
     void insertIntoRCVTransactionsLotInterface (Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp, Boolean insertLotNumber, Boolean insertLotExpirationDate, String sendReceiverNumberAsLotCode, Transaction tx,long id, AgentInfoDTO agentInfo) throws Exception {
-        // Track JDBC resources for proper cleanup
-        Connection conn = null;
-        CallableStatement cstmt = null;
-        
+
         try {
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 //            Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
