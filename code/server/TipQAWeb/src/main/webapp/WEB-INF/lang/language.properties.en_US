@@ -12304,3 +12304,4 @@ TRACEABLE_SUBCOMPONENT_INFO_POPUP=Traceable Subcomponent Info
 RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.
 TOTAL_DEFECT_QUANTITY=Total Defect Quantity
 EXISTING_LINKED_DM = Linked DMs with the same name already exist for the following attachments:\n%1%
+LEARNING_HUB=Learning Hub
