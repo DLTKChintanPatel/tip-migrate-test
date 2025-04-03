@@ -2748,7 +2748,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.resultRemarks = (this.resultRemarks || '') + '\n' + (this.standardTextModalValue || '');
         //this.updateDiscrepancyText();
 
-        if (this.standardTextAttachSettings.attachmentGrp != 0) {
+        if (this.standardTextAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
             let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
