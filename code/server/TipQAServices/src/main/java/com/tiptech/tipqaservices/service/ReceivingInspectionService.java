@@ -3332,7 +3332,7 @@ public class ReceivingInspectionService {
             BigDecimal min = rec.getSpecMin();
             BigDecimal max = rec.getSpecMax();
             if(measure == null) {
-                return true;
+                return false;
             }
             if(min != null && measure.compareTo(min) < 0) {
                 return true;
@@ -3880,6 +3880,11 @@ public class ReceivingInspectionService {
                                 numResChanged = true;
                             } else if (riNumResult.getMeasure().compareTo(rec.getMeasure()) != 0) {
                                 riNumResult.setMeasure(rec.getMeasure());
+                                numResChanged = true;
+                            }
+                        } else {
+                            if(riNumResult.getMeasure() != null) {
+                                riNumResult.setMeasure(null);
                                 numResChanged = true;
                             }
                         }
