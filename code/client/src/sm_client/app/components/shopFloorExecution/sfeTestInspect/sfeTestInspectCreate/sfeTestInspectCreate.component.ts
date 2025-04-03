@@ -700,7 +700,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     appendStandardRemarkModalValue(): void {
         this.dataObject.resultRemarks = (this.dataObject.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
-        if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
+        if (this.standardRemarkAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
             this.sfeTestInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, 
                 this.resultAttachSettings, this.standardTextAttachTemplate);
         }
