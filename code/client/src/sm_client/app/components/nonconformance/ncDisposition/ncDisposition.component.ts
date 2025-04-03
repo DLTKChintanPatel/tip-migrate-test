@@ -3211,6 +3211,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     clickDelete(): void {
+        if (this.getCannotDelete(this.currentLetterScope.currentNumber)) {
+            this.tipSharedService.messageDialogBoxService.show("LETTER_DELETE_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         if (!this.canDelete) {
             this.warningMessage = this.vari[0].CAN_NOT_DELETE_NC_LETTER;
             this.displayErrorMessage();
@@ -3285,7 +3289,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (index > -1) {
             if (!listNullOrEmpty(this.ncData.nclinesD)) {
                 this.currentLetterScope.currentNumber = index;
-                this.cannotDelete = this.getCannotDelete(index);
+                this.cannotDelete = false;
                 return this.ncData.nclinesD[index];
             }
         }
@@ -3299,11 +3303,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let ncLetter = this.ncData.nclinesD[index].ncLetter;
         let lineNumber = this.ncData.nclinesD[index].lineNumber;
         for (let i = index; i < this.ncData.nclinesD.length; i++) {
-            if (this.ncData.nclinesD[i].ncLetter == ncLetter) {
-                if (this.ncData.nclinesD[i].lineNumber > lineNumber) {
-                    higherExists = true;
-                    break;
-                }
+            if (this.ncData.nclinesD[i].ncLetter > ncLetter || (this.ncData.nclinesD[i].ncLetter == ncLetter && this.ncData.nclinesD[i].lineNumber > lineNumber)) {
+                higherExists = true;
+                break;
             }
         }
 

@@ -1238,8 +1238,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let pwa = this.domain.getPwAdmin();
 
         if (pwa && (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') &&
-                this.domain.selectedListRow && this.domain.selectedListRow.ncStatus) {
-            switch (this.domain.selectedListRow.ncStatus) {
+                this.domain.ncData && this.domain.ncData.ncStatus) {
+            switch (this.domain.ncData.ncStatus) {
                 case 'WD':
                 case 'WA':
                 case 'WCA':
@@ -1258,7 +1258,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 let nc = this.domain.getNcData();
                 if (this.domain.lockedByOther) {
                     result = false;
-                } else if (nc && nc.ncsn == this.domain.selectedListRow.ncsn) {
+                } else if (nc && nc.ncsn == this.domain.ncData.ncsn) {
                     //multiple work orders?
                     if (nc.workOrderList && nc.workOrderList.length > 1) {
                         result = false;
@@ -1388,7 +1388,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 let line = this.splitLetterData[i];
                 this.letterValues.push(line.ncLetter);
             }
-            this.disabledValues = this.letterValues.slice(0, this.letterValues.length - 1);
+            this.disabledValues = this.letterValues.length > 1 ? this.letterValues.slice(0, this.letterValues.length - 1) : this.letterValues;
             showModal("#splitLetterChoose");
         }
     }
@@ -1689,7 +1689,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     
     ncLetterSplit(selected, newNcQty) {
         let params: NonconformSplitLetterRequestDTO = {};
-        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.ncsn = this.domain.ncData.ncsn;
         params.businessUnit = this.userData.businessUnit;
         if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
             params.splitFromDisposition = true;
