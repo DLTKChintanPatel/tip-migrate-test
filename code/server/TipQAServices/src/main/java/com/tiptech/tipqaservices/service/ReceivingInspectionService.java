@@ -4122,16 +4122,16 @@ public class ReceivingInspectionService {
                 for(RICriteriaRecordDTO record: separateList){
                     if(!isNull(record.getMeasure())){
                         record.setStandardDeviation(standardDeviation);
-                        calculateFvalueAndKQualityIndexForRI(record, sumMeasures);
+                        calculateFvalueAndKQualityIndexForRI(record, sumMeasures, measureValues.size());
                     }
                 }
             }
         }
     }
 
-    public void calculateFvalueAndKQualityIndexForRI(RICriteriaRecordDTO record, BigDecimal sumMeasures){
+    public void calculateFvalueAndKQualityIndexForRI(RICriteriaRecordDTO record, BigDecimal sumMeasures, int measureValuesSize){
         if(isNull(record.getStandardDeviation())) return;
-        BigDecimal sampleMean = sumMeasures.divide(record.getSampleSize(),6, RoundingMode.HALF_UP);
+        BigDecimal sampleMean = sumMeasures.divide(BigDecimal.valueOf(measureValuesSize),6, RoundingMode.HALF_UP);
         BigDecimal specMin = record.getSpecMin();
         BigDecimal specMax = record.getSpecMax();
         BigDecimal kQualityIndex = BigDecimal.ZERO;
