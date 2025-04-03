@@ -118,9 +118,9 @@
 <ng-template #emailToEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box
-                [value]="options.value"
+                [(value)]="options.value"
                 [maxLength]="8"
-                (onValueChanged)="valueChanged($event, options)">
+                (valueChange)="valueChanged($event, options)">
         </dx-text-box>
         <i *ngIf="itemMasterRecord.businessUnit == userData.businessUnit && !isScreenReadOnly"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
