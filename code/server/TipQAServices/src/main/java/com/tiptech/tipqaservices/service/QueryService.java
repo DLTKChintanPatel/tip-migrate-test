@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
@@ -130,6 +131,10 @@ public class QueryService {
 
     @Autowired
     private CustomElementDAO customElementDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
 
 
     private final Map<String, Long> RI_CUSTOM_FIELD_IDS = Map.ofEntries(
@@ -893,6 +898,13 @@ public class QueryService {
         varCnt = processQueryGroup(result, node, objectMapper, joins, varCnt, queryType, buList, today, "AND");
 
         result.getJoins().addAll(joins.getJoins());
+
+        Map<String, Date> dates = result.getDates();
+        for(String key : dates.keySet()) {
+            String buTimeZoneId = businessUnitDAO.getBuTimeZone(userInfo.getBusinessUnit());
+            Date utcDate = dateUtils.convertToTimeZone(dates.get(key), buTimeZoneId, "UTC");
+            dates.put(key, utcDate);
+        }
 
         return result;
     }
