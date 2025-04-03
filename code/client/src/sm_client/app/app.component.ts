@@ -6799,7 +6799,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     openResourceCenter() {
-        let url = "https://education.deltek.com/web/tip-technologies/";
+        let url = " https://learning.deltek.com/category/tiptechnologies";
         window.open(url);
     }
 
