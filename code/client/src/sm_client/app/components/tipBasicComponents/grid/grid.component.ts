@@ -639,6 +639,23 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 	}
 
+	updateSelectedRowIndex(pageIndex: number) {
+		for(let i=0;i<this.currentGridState.allSelectedRows.length;i++) {
+			if(this.currentGridState.allSelectedRows[i].pageIndex === pageIndex) {
+				let currentRowIndex = this.currentGridState.pageData.get(pageIndex).findIndex(row => {
+					return row[this.currentGridState.rowKeyProperty ?? 'defaultKey'] === this.currentGridState.allSelectedRows[i].rowKey
+				})
+				if(currentRowIndex > -1) {
+					this.currentGridState.allSelectedRows[i].rowIndex = currentRowIndex;
+					if(this.currentGridState.selectedHeaderRow && this.currentGridState.selectedHeaderRow.rowKey === this.currentGridState.allSelectedRows[i].rowKey) {
+						this.currentGridState.selectedHeaderRow.rowIndex = currentRowIndex;
+						this.currentGridState.selectedHeaderRowIndex = currentRowIndex;
+					}
+				}
+			}
+		}
+	}
+
 	getRowKeysByRowIndexes(rowIndexes: number[]): any[] {
 		const grid = this.getGridInstance();
 		return rowIndexes.map(rowIndex => grid.getKeyByRowIndex(rowIndex));
