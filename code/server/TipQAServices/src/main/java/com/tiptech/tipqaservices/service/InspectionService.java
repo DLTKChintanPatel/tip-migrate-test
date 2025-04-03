@@ -749,16 +749,16 @@ public class InspectionService {
                 for(InspectionCriteriaDTO record: separateList){
                     if(!isNull(record.getMeasure())) {
                         record.setStddev(standardDeviation);
-                        calculateFvalueAndKQualityIndexForIp(record, sumMeasures);
+                        calculateFvalueAndKQualityIndexForIp(record, sumMeasures, measureValues.size());
                     }
                 }
             }
         }
     }
 
-    public void calculateFvalueAndKQualityIndexForIp(InspectionCriteriaDTO record, BigDecimal sumMeasures){
+    public void calculateFvalueAndKQualityIndexForIp(InspectionCriteriaDTO record, BigDecimal sumMeasures, int measureValuesSize){
         if(isNull(record.getStddev())) return;
-        BigDecimal sampleMean = sumMeasures.divide(record.getSampleSize(),6, RoundingMode.HALF_UP);
+        BigDecimal sampleMean = sumMeasures.divide(BigDecimal.valueOf(measureValuesSize),6, RoundingMode.HALF_UP);
         BigDecimal specMin = record.getSpecMin();
         BigDecimal specMax = record.getSpecMax();
         BigDecimal kQualityIndex = BigDecimal.ZERO;
