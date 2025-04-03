@@ -321,7 +321,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncTraceableHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
-        this.ncLineItem = {};
+        this.ncLineItem = { "childNc": {} };
 
         this.ncData = {};
         this.ncType = {};

@@ -1377,7 +1377,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.getAllocatedBasedOnLetter();
                 this.getChildNc();
             } else {
-                this.ncLineItem = {};
+                this.ncLineItem = { "childNc": {} };
                 this.currentLetterScope.highestLine = '';
                 this.currentLetterScope.lineNumber = 0;
             }
