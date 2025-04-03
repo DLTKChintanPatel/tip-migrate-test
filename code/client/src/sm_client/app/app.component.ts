@@ -152,6 +152,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     userEnabledModulesCopy: GSetupModuleExt[];
     selectedFavorite: favoriteItemType;
     moduleAccessMap: Map<string, boolean>;
+    selectedBuOnChildGrid: string;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
@@ -614,6 +615,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     cancelBUModal () {
         this.newBU = "";
+        this.selectedBuOnChildGrid = this.userData.businessUnit;
         // document.getElementById("defaultBUBtn").disabled = true;
         (document.getElementById("submitBU") as any).disabled = true;
     }
@@ -621,6 +623,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     setDefaultBU () {
         let loginId = this.angularDataService.getUser().getUserData().loginId;
         let defaultBU = this.newBU;
+        this.selectedBuOnChildGrid = this.userData.businessUnit;
         console.log("SET DEFAULTdata", defaultBU);
         let obj = {
             "loginId":   loginId,
