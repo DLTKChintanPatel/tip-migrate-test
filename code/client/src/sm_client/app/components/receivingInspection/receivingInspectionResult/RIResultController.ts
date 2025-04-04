@@ -76,7 +76,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     getUILayoutView: Function;
     initUISortingOptions: Function;
     setRIResultScreenViewOnly: Function; //setScreenViewOnly
-    getAllAttachmentBarSettings: Function;
     initializeFaiCompleteGrid: Function;
     @ViewChild("failedInventory") failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
@@ -335,7 +334,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     }
                 });
             }
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
 
@@ -429,8 +427,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
-        this.setupAttachBars(this.faiScopeSettings);
-        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     loadResultRemarks() {
