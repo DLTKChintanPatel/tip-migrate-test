@@ -187,7 +187,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService, 
@@ -212,7 +211,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.loadGridData = this.loadGridDataLocal.bind(this);
         this.updateGrid = this.updateGridLocal.bind(this);
         this.getUILayoutView = this.getUILayoutViewLocal.bind(this);
-        this.getAllAttachmentBarSettings = this.getAllAttachmentBarSettingsLocal.bind(this);
         this.defaultUiFields = this.defaultUiFieldsLocal.bind(this);
         this.initializeFaiCompleteGrid = this.initializeFaiCompleteGridLocal.bind(this);
         this.getSelectedMrbSerials = this.getSelectedMrbSerialsLocal.bind(this);
@@ -317,9 +315,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
 
         this.RiResultControllerFunctionalities();
-        this.elementComponentList.changes.subscribe(() => {
-            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-        });
 
         if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
             && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
@@ -571,17 +566,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getUILayoutViewLocal() {
         return [ this.RIDrawerView, this.criticalView, this.quantityView ];
-    }
-
-    getAllAttachmentBarSettingsLocal() {
-        let attachmentSettingsArray = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
-        if (this.criticalView) {
-            this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        }
-        if (this.quantityView) {
-            this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        }
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     defaultUiFieldsLocal() {
