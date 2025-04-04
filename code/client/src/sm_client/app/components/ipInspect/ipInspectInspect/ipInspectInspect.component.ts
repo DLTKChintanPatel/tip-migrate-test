@@ -1162,7 +1162,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         return [
             () => this.forceDefectValidation(rows),
             () => this.requireTextValidation(this.ipType, rows),
-            () => this.requirePassFailValidation(rows),
             () => this.duplicateSnCheckValidation(),
             () => this.validatePassFailQty(rows),
             () => this.validateSerialNumberforMeasurement(rows),
@@ -1238,39 +1237,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     });
                 } else if ( this.ipInspectInspectWarningData.length > 0 && this.ipType.frcDefectCodeFailCrit == "P" ) {
                     let message = this.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
-                    reject( message );
-                } else {
-                    resolve( true );
-                }
-            } else {
-                resolve( true );
-            }
-        });
-    }
-
-    requirePassFailValidation(rows: InspectionSaveCritDTO[]) {
-        //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
-        return new Promise( ( resolve, reject ) => {
-            if ( this.ipType.reqPassFail == "M" || this.ipType.reqPassFail == "P" ) {
-                this.ipInspectInspectWarningData = [];
-
-                for ( var i = 0; i < rows.length; i++) {
-                    if ( ( rows[i].passQty + rows[i].failQty ) < rows[i].sampleSize ) {
-                        this.ipInspectInspectWarningData.push(rows[i].critCode);
-                    }
-                }
-
-                if ( this.ipInspectInspectWarningData.length > 0 && this.ipType.reqPassFail == "M" ) {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            resolve( true );
-                        } else {
-                            reject("");
-                        }
-                    });
-                } else if ( this.ipInspectInspectWarningData.length > 0 && this.ipType.reqPassFail == "P" ) {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
                     reject( message );
                 } else {
                     resolve( true );
