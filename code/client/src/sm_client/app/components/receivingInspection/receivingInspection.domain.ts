@@ -171,9 +171,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     riIdentRec: RIIdentificationRecordDTO;
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
     initiationCriteria: boolean;
-    previewCriteria: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
-    allAttachmentBarComponents: TipAttachmentBarComponent[];  
+    previewCriteria: boolean; 
     performNextStepParams: any[];
     editClosedComment: string;
     setIdentificationToEditMode: boolean;
@@ -188,7 +186,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
 
     constructor() {
         super();
-        this.allAttachmentBarComponents = [];
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riPwAdmin = {};
@@ -242,8 +239,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.drawRedBorderRiIdent = {};
         this.customElementData = {};
         this.lookUpUIElementById = new Map<string|number, TipQaUiElement>();
-        this.allAttachmentBarSettings = [];
-        this.allAttachmentBarComponents = [];
         this.displayLabelID = {
             "supplier":            'SUPPLIER',
             "siteCode":            'SITE_CODE',

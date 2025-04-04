@@ -135,7 +135,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     @ViewChild(RITraceability) set riTraceabilityModalInit(element: RITraceability) {
         this.riTraceabilityModal.componentSetter(element);
     }
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     stateParams: StateParams;
 
@@ -364,11 +363,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
             }
-
-            this.elementComponentList.changes.subscribe(() => {
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-            });
         });
     }
 
@@ -2586,13 +2580,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.isFieldsReadOnly = true;
         let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
-    }
-
-    getAllAttachmentBarSettings () {
-        let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.revisionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     handlePartCriticalityCodeUpdate () {
