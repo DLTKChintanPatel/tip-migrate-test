@@ -2184,7 +2184,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "operationCode",
                 "ngBlurEvent":   this.getOperationCodeData.bind(this),
                 "ngClickEvent":  this.openOperationCodeFindForm.bind(this),
-                "ngChangeEvent": this.operationCodeChanged.bind(this),
                 "maxlength":     15
             },
             {
