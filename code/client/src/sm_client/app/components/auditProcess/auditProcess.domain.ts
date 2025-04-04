@@ -144,6 +144,7 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
         if(clearAddCol) {
             this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
         }
+        this.initGridStateInfo();
     }
 
     initGridStateInfo() {
