@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -28,7 +29,6 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.ImCustomData;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
@@ -437,7 +437,8 @@ public class ItemMasterService {
                     return response;
                 }
                 boolean isValidEmailTo = !(businessUnitDAO.getAcIdsBum(element.getEmailTo(), businessUnitList).isEmpty());
-                if(!isValidEmailTo){
+                AcIds acIds = businessUnitDAO.getAcIds(element.getEmailTo());
+                if(!isValidEmailTo || !"A".equals(acIds.getRStatus())){
                     response.setMessage("INVALID_LOGINID");
                     return response;
                 }
