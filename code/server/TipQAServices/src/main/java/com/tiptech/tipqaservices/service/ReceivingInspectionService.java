@@ -4616,7 +4616,6 @@ public class ReceivingInspectionService {
         reqtool.setPartNumber(riRecord.getPartNumber());
         reqtool.setFactoryCode(riRecord.getFactoryCode());
         reqtool.setLocationCode(riRecord.getLocation());
-        reqtool.setWorkCenter(riRecord.getLocation());
         reqtool.setProgramCode(riRecord.getProgramCode());
         reqtool.setProject(riRecord.getWdsProject());
         reqtool.setStepOrder(riRecord.getStepOrder());

@@ -128,7 +128,6 @@ public class SyncRiToolUsage {
         gtMasterUsage.setProject(riRecord.getWdsProject());
         gtMasterUsage.setFactoryCode(riRecord.getFactoryCode());
         gtMasterUsage.setLocateCode(riRecord.getLocation());
-        gtMasterUsage.setWorkCenter(riRecord.getLocation());
         gtMasterUsage.setProgramCode(riRecord.getProgramCode());
 
         return gtMasterUsage;
