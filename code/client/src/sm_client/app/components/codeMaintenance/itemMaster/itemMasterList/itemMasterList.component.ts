@@ -348,7 +348,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
 							const datagrid = this.dataGrid.getGridInstance();
 							this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
-                            this.dataGrid.updateSelectedRowIndex(data.pageIndex());
+                            this.dataGrid.updateSelectedRowIndex(datagrid.pageIndex());
 							this.domain.originalGridData = data.itemMasterList;
 							this.domain.currentGridResults =  this.domain.originalGridData;
 							for (let item of this.domain.originalGridData) {
