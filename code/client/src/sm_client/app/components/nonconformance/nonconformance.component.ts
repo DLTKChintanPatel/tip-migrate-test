@@ -520,7 +520,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         if (ncsnList.length > 10) {
             this.tipSharedService.messageDialogBoxService.show(this.vari[0].MAX_10_REPORT_ARE_ALLOWDED, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return Promise.resolve(true);
+            return Promise.resolve(false);
         } else if (ncsnList.length >= 2) {
             return this.tipSharedService.messageDialogBoxService.show(this.vari[0].GENERATE_REPORT_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
