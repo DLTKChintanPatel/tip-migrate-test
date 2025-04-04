@@ -3344,7 +3344,8 @@ public class ReceivingInspectionService {
         return false;
     }
 
-    private void validateCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord, List<String> warningsAccepted, Map<String, String[]> fails) throws Exception {
+    private void validateCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord,
+                                      List<String> warningsAccepted, Map<String, String[]> fails, boolean isCompleting) throws Exception {
         ResultAndMessage resultPair;
 
         BigDecimal max = null;
@@ -3487,7 +3488,7 @@ public class ReceivingInspectionService {
             }
         }
         // pass/fail count
-        if((passCnt + failCnt) < sampleSize) {
+        if(isCompleting && (passCnt + failCnt) < sampleSize) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(true);
             String temp = riSetup.getReqPassFail();
@@ -3602,7 +3603,7 @@ public class ReceivingInspectionService {
                 processed.add(first.getCritCode() + ":" + first.getCritSn());
 
                 if(!"X".equals(first.getCritType()) && !req.isDisableValidation()) {
-                    validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails);
+                    validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails, false);
                     String tempMessage = "";
                     if(fails.size() > 0) {
                         tempMessage = new ObjectMapper().writeValueAsString(fails);
@@ -6558,7 +6559,7 @@ public class ReceivingInspectionService {
             processed.add(first.getCritCode() + ":" + first.getCritSn());
 
             if(!"X".equals(first.getCritType())) {
-                validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails);
+                validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails, true);
             }
 
         }
