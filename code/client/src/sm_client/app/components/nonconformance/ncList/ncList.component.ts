@@ -481,6 +481,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;
 
+        if (this.ncListGrid && this.ncListGrid.getGridInstance() && !listNullOrEmpty(this.ncListGrid.getGridInstance().getCombinedFilter())) {
+            let loadoption = {filter: this.ncListGrid.getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.ncListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+        }
+
         if (params) {
             params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
@@ -499,6 +504,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
 
 				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
+                this.ncListGrid.updateSelectedRowIndex(currentPageIndex);
 				this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
 				this.domain.pwAdmin = data.ncPwadmin;
 				this.ncPwAdmin = data.ncPwadmin;
