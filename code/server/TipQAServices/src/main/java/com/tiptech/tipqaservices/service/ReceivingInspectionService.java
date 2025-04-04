@@ -3319,7 +3319,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private boolean criteriaIsFail(RICriteriaRecordDTO rec) {
+    private Boolean criteriaIsFail(RICriteriaRecordDTO rec) {
         if(rec.getAttribute() != null) {
             if("FAIL".equals(rec.getAttribute())) {
                 return true;
@@ -3332,7 +3332,7 @@ public class ReceivingInspectionService {
             BigDecimal min = rec.getSpecMin();
             BigDecimal max = rec.getSpecMax();
             if(measure == null) {
-                return true;
+                return null;
             }
             if(min != null && measure.compareTo(min) < 0) {
                 return true;
@@ -3389,10 +3389,11 @@ public class ReceivingInspectionService {
             boolean isFail = false;
 
             if(countRiResultRows(rec.getRiResultPk(), critList) != 1 || rec.getSampleSize() == BigDecimal.ONE) {
-                isFail = criteriaIsFail(rec);
-                if(isFail) {
+                Boolean isCriteriaFailed = criteriaIsFail(rec);
+                if (Boolean.TRUE.equals(isCriteriaFailed)) {
+                    isFail = true;
                     failCnt++;
-                } else {
+                } else if (Boolean.FALSE.equals(isCriteriaFailed)) {
                     passCnt++;
                 }
             } else {
