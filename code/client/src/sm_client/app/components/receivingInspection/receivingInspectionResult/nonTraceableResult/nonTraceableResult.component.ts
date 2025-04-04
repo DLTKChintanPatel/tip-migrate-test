@@ -148,7 +148,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     @ViewChild(TipLinkedNcCreationPromptComponent) set linkedNcCreationPromptComponentInit(element: TipLinkedNcCreationPromptComponent) {
         this.linkedNcCreationPrompt.componentSetter(element);
     }
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
         this.riNcHistoryModal.componentSetter(element);
     }
@@ -183,7 +182,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.cancelChanges = this.cancelNonTraceableResultChanges.bind(this);
         this.updateGrid = this.updateNonTraceableResultGrid.bind(this);
         this.getUILayoutView = this.getNonTraceableResultUILayoutView.bind(this);
-        this.getAllAttachmentBarSettings = this.getAllNonTraceableResultAttachmentBarSettings.bind(this);
         this.clearQuantities = this.clearNonTraceableResultQuantities.bind(this);
         this.defaultUiFields = this.defaultNonTraceableResultUiFields.bind(this);
         this.getSelectedMrbSerials = this.getNonTraceableResultSelectedMrbSerials.bind(this);
@@ -274,10 +272,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.setLanguageFromUiConfiguration();
             this.domain.clear();
         }
-
-        this.elementComponentList.changes.subscribe(() => {
-            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-        });
 
         if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
             && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
@@ -458,20 +452,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     getNonTraceableResultUILayoutView() {
         return [ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ];
-    }
-
-    getAllNonTraceableResultAttachmentBarSettings() {
-        let attachmentSettingsArray = [ this.inspectorsRemarksSettings, this.faiScopeSettings ];
-        if (this.inspectedQuantityView) {
-            this.inspectedQuantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        }
-        if (this.quantityView) {
-            this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        }
-        if (this.criticalView) {
-            this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        }
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     clearNonTraceableResultQuantities() {
