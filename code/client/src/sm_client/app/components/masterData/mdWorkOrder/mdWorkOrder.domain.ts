@@ -7,6 +7,8 @@ import { SfeWorkOrderPriority } from "src/sm_client/app/common/dataservice/domai
 import { WorkOrderNotesResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesResponseDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 
 type ApprovalGroupEventType = "WORK_ORDER_CREATE"
                               | "WORK_ORDER_SAVE"
@@ -44,6 +46,7 @@ export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,
     businessUnit: string;
     fracasIdentifierList: string[];
     gWarehouseList: string[];
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     
     constructor() {
         super();
