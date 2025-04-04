@@ -939,7 +939,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                     e.cancel = true;
                                 }
                                 e.row.data.measure = args.value;
-                                this.dataModified();
+                                if(e.row.data.measure === "") {
+                                    e.row.data.measure = null;
+                                }
+                                 this.dataModified();
                                 this.calculatePassFailQty(e.row.data);
                             }
 
