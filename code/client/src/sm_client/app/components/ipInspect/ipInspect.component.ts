@@ -854,13 +854,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-    workOrderChanged() {
-        if (this.domain.locus != "SFE") {
-            this.workOrderModified = true;
-        }
-        this.populateStepSubStep();
-    }
-
 
 
     async setDataForNewRecord(isInitiating?) {
