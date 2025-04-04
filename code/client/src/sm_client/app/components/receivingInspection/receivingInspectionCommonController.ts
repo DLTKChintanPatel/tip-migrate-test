@@ -91,11 +91,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
 
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
-
-        this.domain.allAttachmentBarSettings = [];
-        this.domain.allAttachmentBarComponents = [];
-
-
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
         }
@@ -1607,76 +1602,68 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     }
 
     saveChanges() {
-        let promise = new Promise<any>((resolve)=>{
-             resolve([]);
-        });
-        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectioncriteria')) {
-            promise = TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents);
-        }
-        promise.then(() => {
-            let Promises = [];
-            let preventCancelChanges = false;
-            // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
-            // Removed in response to TASK 1951501
-            if (this.domain.isIdentificationTabEdited) {
-                let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
-                this.domain.suffixFocusId = '';
-                this.saveFunction = this.saveChanges;
-                params.riRecord.dateInsp = dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-                params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-                params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
-                params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
-                if(this.domain.editClosedComment) {
-                    params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
-                    this.domain.editClosedComment = "";
-                }
-                lodash.forEach(params.transactList, item => {
-                    item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
-                });
-                let promise = new Promise((resolve, reject) => {
-                    this.receivingInspectionService.updateRiIdentificationRecord(params).subscribe(data => {
-                        if (data.message) {
-                            this.performNextStep = this.saveChanges;
-                            this.handleValidationErrors(data.message, true, true);
-                            preventCancelChanges = true;
-                            resolve([]);
-                        } else {
-                            let oldMemo = this.domain.riIdentRec.riRecord.resultText;
-                            this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
-                            this.domain.recordIsEdited = false;
-                            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                                this.unlockRecord(this.domain.currentSelectedRI.risn);
-                            }
-                            this.domain.clearIdentificationTab();
-                            this.domain.clearResultsTab();
-                            this.domain.riIdentRec.riRecord.resultText = oldMemo;
-                            this.domain.dispatchEvent('RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS');
-                            resolve([]);
-                            // this.saveCustomElementsData().then(() => {
-                                
-                            // });
-                        }
-                    });
-                });
-                Promises.push(promise);
-            } else if(this.domain.isResultsTabEdited) {
-                let promise = new Promise((resolve, reject) => {
-                    this.saveCustomElementsData().then(() => {
-                        resolve([]);
-                    });
-                });
-                Promises.push(promise);
+        let Promises = [];
+        let preventCancelChanges = false;
+        // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
+        // Removed in response to TASK 1951501
+        if (this.domain.isIdentificationTabEdited) {
+            let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+            this.domain.suffixFocusId = '';
+            this.saveFunction = this.saveChanges;
+            params.riRecord.dateInsp = dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+            params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+            params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
+            params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+            if(this.domain.editClosedComment) {
+                params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+                this.domain.editClosedComment = "";
             }
-            Promise.all(Promises).then(results => {
-                if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
-                    setTimeout(()=>{
-                        this.domain.cancelChanges();
-                    }, 0);
-                }
-                if (!preventCancelChanges) {
-                    this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
-                }
+            lodash.forEach(params.transactList, item => {
+                item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
             });
+            let promise = new Promise((resolve, reject) => {
+                this.receivingInspectionService.updateRiIdentificationRecord(params).subscribe(data => {
+                    if (data.message) {
+                        this.performNextStep = this.saveChanges;
+                        this.handleValidationErrors(data.message, true, true);
+                        preventCancelChanges = true;
+                        resolve([]);
+                    } else {
+                        let oldMemo = this.domain.riIdentRec.riRecord.resultText;
+                        this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                        this.domain.recordIsEdited = false;
+                        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                            this.unlockRecord(this.domain.currentSelectedRI.risn);
+                        }
+                        this.domain.clearIdentificationTab();
+                        this.domain.clearResultsTab();
+                        this.domain.riIdentRec.riRecord.resultText = oldMemo;
+                        this.domain.dispatchEvent('RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS');
+                        resolve([]);
+                        // this.saveCustomElementsData().then(() => {
+                            
+                        // });
+                    }
+                });
+            });
+            Promises.push(promise);
+        } else if(this.domain.isResultsTabEdited) {
+            let promise = new Promise((resolve, reject) => {
+                this.saveCustomElementsData().then(() => {
+                    resolve([]);
+                });
+            });
+            Promises.push(promise);
+        }
+        Promise.all(Promises).then(results => {
+            if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
+                setTimeout(()=>{
+                    this.domain.cancelChanges();
+                }, 0);
+            }
+            if (!preventCancelChanges) {
+                this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
+            }
         });
     }
         // Validation part

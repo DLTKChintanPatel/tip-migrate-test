@@ -3319,7 +3319,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private boolean criteriaIsFail(RICriteriaRecordDTO rec) {
+    private Boolean criteriaIsFail(RICriteriaRecordDTO rec) {
         if(rec.getAttribute() != null) {
             if("FAIL".equals(rec.getAttribute())) {
                 return true;
@@ -3332,7 +3332,7 @@ public class ReceivingInspectionService {
             BigDecimal min = rec.getSpecMin();
             BigDecimal max = rec.getSpecMax();
             if(measure == null) {
-                return true;
+                return null;
             }
             if(min != null && measure.compareTo(min) < 0) {
                 return true;
@@ -3344,7 +3344,8 @@ public class ReceivingInspectionService {
         return false;
     }
 
-    private void validateCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord, List<String> warningsAccepted, Map<String, String[]> fails) throws Exception {
+    private void validateCriteriaList(List<RICriteriaRecordDTO> critList, List<String> buList, RiSetup riSetup, RiRecord riRecord,
+                                      List<String> warningsAccepted, Map<String, String[]> fails, boolean isCompleting) throws Exception {
         ResultAndMessage resultPair;
 
         BigDecimal max = null;
@@ -3389,10 +3390,11 @@ public class ReceivingInspectionService {
             boolean isFail = false;
 
             if(countRiResultRows(rec.getRiResultPk(), critList) != 1 || rec.getSampleSize() == BigDecimal.ONE) {
-                isFail = criteriaIsFail(rec);
-                if(isFail) {
+                Boolean isCriteriaFailed = criteriaIsFail(rec);
+                if (Boolean.TRUE.equals(isCriteriaFailed)) {
+                    isFail = true;
                     failCnt++;
-                } else {
+                } else if (Boolean.FALSE.equals(isCriteriaFailed)) {
                     passCnt++;
                 }
             } else {
@@ -3486,7 +3488,7 @@ public class ReceivingInspectionService {
             }
         }
         // pass/fail count
-        if((passCnt + failCnt) < sampleSize) {
+        if(isCompleting && (passCnt + failCnt) < sampleSize) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(true);
             String temp = riSetup.getReqPassFail();
@@ -3601,7 +3603,7 @@ public class ReceivingInspectionService {
                 processed.add(first.getCritCode() + ":" + first.getCritSn());
 
                 if(!"X".equals(first.getCritType()) && !req.isDisableValidation()) {
-                    validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails);
+                    validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails, false);
                     String tempMessage = "";
                     if(fails.size() > 0) {
                         tempMessage = new ObjectMapper().writeValueAsString(fails);
@@ -3874,14 +3876,14 @@ public class ReceivingInspectionService {
                             riNumResult.setAttribute(rec.getAttribute());
                             numResChanged = true;
                         }
-                        if (rec.getMeasure() != null) {
-                            if (riNumResult.getMeasure() == null) {
-                                riNumResult.setMeasure(rec.getMeasure());
-                                numResChanged = true;
-                            } else if (riNumResult.getMeasure().compareTo(rec.getMeasure()) != 0) {
-                                riNumResult.setMeasure(rec.getMeasure());
-                                numResChanged = true;
-                            }
+                        if ((riNumResult.getMeasure() == null && rec.getMeasure() != null) ||
+                                (riNumResult.getMeasure() != null && rec.getMeasure() == null)) {
+                            riNumResult.setMeasure(rec.getMeasure());
+                            numResChanged = true;
+                        } else if (riNumResult.getMeasure() != null && rec.getMeasure() != null &&
+                                riNumResult.getMeasure().compareTo(rec.getMeasure()) != 0) {
+                            riNumResult.setMeasure(rec.getMeasure());
+                            numResChanged = true;
                         }
                         if (StringUtils.isEmpty(riNumResult.getSerialNum())) {
                             riNumResult.setSerialNum(rec.getSerialNum());
@@ -6556,7 +6558,7 @@ public class ReceivingInspectionService {
             processed.add(first.getCritCode() + ":" + first.getCritSn());
 
             if(!"X".equals(first.getCritType())) {
-                validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails);
+                validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings(), fails, true);
             }
 
         }

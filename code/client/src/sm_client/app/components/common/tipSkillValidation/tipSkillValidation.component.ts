@@ -47,7 +47,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     errorMessageShow: boolean;
     screenIsViewOnly: any;
     disableSupervisorOverride: boolean;
-    lookupParams: LookupParamsType;
+    lookupParams: SkillValidationParams;
     enums: Enums;
     drawRedBorder: boolean;
     authenticateWarningMessage: string;
@@ -405,7 +405,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
         return field == null || field == "";
     }
 
-    checkSkillValidation(params: LookupParamsType) {
+    checkSkillValidation(params: SkillValidationParams) {
         if (params) {
             this.lookupParams = params;
         } else {
@@ -421,7 +421,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     }
 }
 
-type LookupParamsType = {
+export type SkillValidationParams = {
     value?: string;
     valueSn?: number;
     valueType?: string;
