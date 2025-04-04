@@ -225,7 +225,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     this.doubleClickDelay = false;
                     this.domain.currentSelectedRI = e.data;
                     this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.indexOf(e.data);
-                    this.domain.modifiedRiIdentRec = {};
+                    this.domain.modifiedRiIdentRec = {} as ReceivingInspectionRecordDTO;
                     super.initializeRiRecord();
                     this.changeSelectedRow();
                     setTimeout(() => {
@@ -239,7 +239,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                                 this.doubleClickDelay = false;
                                 this.domain.currentSelectedRI = e.data;
                                 this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.indexOf(e.data);
-                                this.domain.modifiedRiIdentRec = {};
+                                this.domain.modifiedRiIdentRec = {} as ReceivingInspectionRecordDTO;;
                                 super.initializeRiRecord();
                                 this.changeSelectedRow();
                             }
