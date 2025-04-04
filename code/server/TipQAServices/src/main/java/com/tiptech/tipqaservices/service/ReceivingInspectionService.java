@@ -3876,14 +3876,14 @@ public class ReceivingInspectionService {
                             riNumResult.setAttribute(rec.getAttribute());
                             numResChanged = true;
                         }
-                        if (rec.getMeasure() != null) {
-                            if (riNumResult.getMeasure() == null) {
-                                riNumResult.setMeasure(rec.getMeasure());
-                                numResChanged = true;
-                            } else if (riNumResult.getMeasure().compareTo(rec.getMeasure()) != 0) {
-                                riNumResult.setMeasure(rec.getMeasure());
-                                numResChanged = true;
-                            }
+                        if ((riNumResult.getMeasure() == null && rec.getMeasure() != null) ||
+                                (riNumResult.getMeasure() != null && rec.getMeasure() == null)) {
+                            riNumResult.setMeasure(rec.getMeasure());
+                            numResChanged = true;
+                        } else if (riNumResult.getMeasure() != null && rec.getMeasure() != null &&
+                                riNumResult.getMeasure().compareTo(rec.getMeasure()) != 0) {
+                            riNumResult.setMeasure(rec.getMeasure());
+                            numResChanged = true;
                         }
                         if (StringUtils.isEmpty(riNumResult.getSerialNum())) {
                             riNumResult.setSerialNum(rec.getSerialNum());
