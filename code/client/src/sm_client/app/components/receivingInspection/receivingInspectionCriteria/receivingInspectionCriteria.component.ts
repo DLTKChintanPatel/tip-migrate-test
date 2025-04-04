@@ -959,21 +959,23 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             }
 
                             if (e.dataField == "passQty") {
+                                const value = this.convertToProperDecimalValue(args.event.target.value, 4);
                                 if (e.row.data.measurementType == "V") {
                                     if (!this.isUpDownOrEnterKeyPressed) {
-                                        this.showWarningForPassFail(e, args.event.target.value, "passQty");
+                                        this.showWarningForPassFail(e, value, "passQty");
                                     }
                                 } else {
-                                    this.updateValue(e, args.event.target.value, "passQty");
+                                    this.updateValue(e, value, "passQty");
                                 }
                             }
                             if (e.dataField == "failQty") {
+                                const value = this.convertToProperDecimalValue(args.event.target.value, 4);
                                 if (e.row.data.measurementType == "V") {
                                     if (!this.isUpDownOrEnterKeyPressed) {
-                                        this.showWarningForPassFail(e, args.event.target.value, "failQty");
+                                        this.showWarningForPassFail(e, value, "failQty");
                                     }
                                 } else {
-                                    this.updateValue(e, args.event.target.value, "failQty");
+                                    this.updateValue(e, value, "failQty");
                                 }
                             }
                             if (e.dataField == "operationStatus") {
