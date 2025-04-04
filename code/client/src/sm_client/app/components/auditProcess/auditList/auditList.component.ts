@@ -293,6 +293,12 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.domain.isPivotGridUpdated = false;
         this.domain.lastQuery = params;
 
+        
+        if (this.auditListGridComponent && this.auditListGridComponent.getGridInstance() && !listNullOrEmpty(this.auditListGridComponent.getGridInstance().getCombinedFilter())) {
+            let loadoption = {filter: this.auditListGridComponent.getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.auditListGridComponent.extractValidLoadOptionsAsPlainObject(loadoption);
+        }
+
         if (params) {
             params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
          //   $log.info(`queryNcList start: ${new Date().getTime() - this.domain.startMs}`);          
@@ -318,6 +324,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     this.domain.setQuery(params);
 					const datagrid = this.auditListGridComponent.getGridInstance();
 					this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.auditResponseDTO ? data.auditResponseDTO : []);
+                    this.auditListGridComponent.updateSelectedRowIndex(datagrid.pageIndex());
 					this.domain.currentGridResults = data.auditResponseDTO;
                 }
 

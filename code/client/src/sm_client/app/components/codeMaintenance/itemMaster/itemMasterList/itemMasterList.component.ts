@@ -264,8 +264,11 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     refreshData() {
         if ( this.domain.queryData ) {
-           this.loadGridData();
-           this.domain.isPivotGridUpdated = false;
+            if (this.dataGrid && this.dataGrid.getGridInstance()) {
+                this.dataGrid.getGridInstance().clearSelection();
+            }           
+            this.loadGridData();
+            this.domain.isPivotGridUpdated = false;
         }
     }
 
@@ -288,10 +291,14 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
 		} else {
 			params = this.prepareParamsForQuery();
-		
+            params.loadOptions = {};
 			if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
 				params.loadOptions = this.domain.gridStateInfo.loadOptions;
 			} 
+            if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
+                let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
+                params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+            }
 		}
         
         this.itemMasterdata = {};
@@ -341,6 +348,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
 							const datagrid = this.dataGrid.getGridInstance();
 							this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
+                            this.dataGrid.updateSelectedRowIndex(datagrid.pageIndex());
 							this.domain.originalGridData = data.itemMasterList;
 							this.domain.currentGridResults =  this.domain.originalGridData;
 							for (let item of this.domain.originalGridData) {

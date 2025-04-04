@@ -177,7 +177,7 @@ export class MemoTextFindFormComponent implements OnInit {
     }
     
     async copyAttachments(): Promise<number> {
-        if (!this.copyToAttachmentDTO || !this.attachmentSettings.attachmentGrp) {
+        if (!this.copyToAttachmentDTO || !(this.attachmentSettings.attachmentGrp || this.attachmentGrpTemplate)) {
             return 0;
         }
         if (this.textAction == 'R') {

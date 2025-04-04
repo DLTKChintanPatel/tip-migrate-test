@@ -142,6 +142,7 @@ export class BusinessUnitComponent implements OnInit {
                 this.scope.newBUSubmit();
             } else {
                 this.scope.updateBU(e.data.childBU);
+                this.scope.selectedBuOnChildGrid = e.data.childBU;
                 console.log(" CHILD CliCKED");
                 // this.isSelectedBU = true;
                 this.selectBuGrid.getGridInstance().clearSelection();
@@ -149,7 +150,7 @@ export class BusinessUnitComponent implements OnInit {
             }
         };
         gridConfig.onInitialized = (e) => {
-            e.component.selectRows([this.scope.userData.businessUnit], false);
+            e.component.selectRows([this.scope.selectedBuOnChildGrid], false);
         }
         this.detailBuGridConfig = gridConfig;
     }

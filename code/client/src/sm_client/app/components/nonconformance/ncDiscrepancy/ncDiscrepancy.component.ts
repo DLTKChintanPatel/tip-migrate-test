@@ -3671,7 +3671,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     actuallyAppendStandardDispo(appendOrReplace: string): Promise<void> {
         let responsePromise = Promise.resolve();
-        if (this.standardDispoAttachSettings.attachmentGrp != 0) {
+        if (this.standardDispoAttachSettings.attachmentGrp || this.standardDispAttachTemplate) {
             let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}

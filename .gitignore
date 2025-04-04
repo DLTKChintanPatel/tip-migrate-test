@@ -118,3 +118,4 @@ code/server/.idea/
 code/server/.scannerwork/*
 code/client/.scannerwork/*
 code/tools/DbUpdater/DBUpdaterApplication/.scannerwork/*
+code/client/src/sm_client/devextreme-license.ts
