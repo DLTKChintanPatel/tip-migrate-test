@@ -239,7 +239,14 @@ public class DatabaseConnection {
                 }
 
                 if((file.getName().contains("250325a") && "Update".equals(directoryName))) {
-                    syncGtMasterTooUsageFromRiToolUsage(connectionSettings, file.getName());
+                    try {
+                        syncGtMasterTooUsageFromRiToolUsage(connectionSettings, file.getName());
+                    } catch (Exception exception) {
+                        Log.appendLog("Error occurred while executing sql file " + file.getName() + ": "
+                                + exception.getMessage(), exception);
+                        exception.printStackTrace();
+                        continue;
+                    }
                 }
 
                 runSQLFile(connectionSettings, serverName, file);
@@ -798,14 +805,9 @@ public class DatabaseConnection {
         }
     }
 
-    public static void syncGtMasterTooUsageFromRiToolUsage(ConnectionSettings connectionSettings, String fileName) {
-        try {
-            if(!isFileAlreadyExecuted(fileName.substring(0, fileName.length() - 4), connectionSettings)) {
-                new SyncRiToolUsage().syncOldData(connectionSettings);
-            }
-        } catch (Exception exception) {
-            Log.appendLog("Error occurred while executing sql file " + fileName + ": " + exception.getMessage(), exception);
-            exception.printStackTrace();
+    public static void syncGtMasterTooUsageFromRiToolUsage(ConnectionSettings connectionSettings, String fileName) throws Exception {
+        if(!isFileAlreadyExecuted(fileName.substring(0, fileName.length() - 4), connectionSettings)) {
+            new SyncRiToolUsage().syncOldData(connectionSettings);
         }
     }
 
