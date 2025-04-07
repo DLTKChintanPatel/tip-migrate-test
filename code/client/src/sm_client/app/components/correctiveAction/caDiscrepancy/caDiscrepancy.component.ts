@@ -2412,6 +2412,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.standardTextGridConfig = this.geStandardTextGridConfig();
 		this.standardTextModalValue = '';
 		this.standardTextAttachSettings.attachmentGrp = 0;
+		this.standardTextAttachTemplate = 0;
 
 		this.standardTextGridData = [];
 		let params: StandardTextListRequestDTO = {

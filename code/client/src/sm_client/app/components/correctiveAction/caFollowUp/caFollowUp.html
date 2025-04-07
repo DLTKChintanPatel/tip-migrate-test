@@ -145,7 +145,8 @@
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
                             <button id='caFollowUpButton8' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                            <button id='caFollowUpButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardText()">{{vari[0].OK }}</button>
+                            <button id='caFollowUpButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" 
+                                [disabled]="!standardTextGridData?.length" (click)="appendStandardText()">{{vari[0].OK }}</button>
                         </div>
                     </div>
                 </div>
