@@ -610,12 +610,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.setNcTypeToNcProcessReportType();
         } else if (this.processReport.reportOption == "allNcInCq") {
             this.reportTypeDisable = false;
-            this.includePopUpInfoDisable = true;
+            this.includePopUpInfoDisable = false;
             this.printRelAttachDisable = false;
             this.setNcTypeToNcProcessReportType();
         } else if (this.processReport.reportOption == "selectedNc") {
             this.reportTypeDisable = false;
-            this.includePopUpInfoDisable = true;
+            this.includePopUpInfoDisable = false;
             this.printRelAttachDisable = false;
             this.setNcTypeToNcProcessReportType();
         }
