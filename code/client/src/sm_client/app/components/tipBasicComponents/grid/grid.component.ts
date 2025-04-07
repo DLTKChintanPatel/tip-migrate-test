@@ -740,21 +740,25 @@ export class GridComponent implements OnInit, OnChanges {
 			sessionStorage.removeItem(this.gridHelper.genericConfigName);
 		}
 
-		const customStore = new CustomStore({
-			"key": key,
-			"load": (loadOptions) => {
-				if(this.isValidLoadOptions(loadOptions)) {
-					const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
-					if (plainObject) {
-						params.loadOptions = { ...params.loadOptions, ...plainObject };
-					}                  
-					params.exportingData = this.isExporting ? true : false;
-					params.requireTotalCount = true;
-					
-					return queryFunc(params);
-				}
-			}
-		});
+		let useParamsFilter = true;
+        const customStore = new CustomStore({
+            "key": key,
+            "load": (loadOptions) => {
+                if(this.isValidLoadOptions(loadOptions)) {
+                    const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+                    if (useParamsFilter) {
+                        plainObject.filter = params.loadOptions?.filter;
+                        useParamsFilter = false;
+                    }
+                    if (plainObject) {
+                        params.loadOptions = plainObject;
+                    }
+                    params.exportingData = this.isExporting ? true : false;
+                    params.requireTotalCount = true;
+                    return queryFunc(params);
+                }
+            }
+        });
 
 		return customStore;
 	}	
