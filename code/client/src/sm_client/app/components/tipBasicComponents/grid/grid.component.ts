@@ -9,7 +9,7 @@ import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import dxDataGrid, { ColumnEditCellTemplateData, ContentReadyEvent, RowClickEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { off, on } from 'devextreme/events';
 import { LoadOptions } from 'devextreme/data';
 import $log from 'hlog'
@@ -797,7 +797,7 @@ export class GridComponent implements OnInit, OnChanges {
                 optionValue = GridHelper.handleNotEqualOperation(optionValue);
             }
 
-			if (i in loadOptions && !isNullOrEmpty(optionValue)) {
+			if (i in loadOptions && !isNullOrEmptyZeroAsNotNull(optionValue)) {
 				map.set(i, JSON.stringify(optionValue));
 			}
 		});
