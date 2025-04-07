@@ -54,7 +54,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     @ViewChild(GridComponent) auditListGridComponent: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    isExporting: boolean = false;
     lastSelectedRow: any;
     firstQuery: boolean = true;
     listQueryInitiated: boolean;
@@ -257,7 +256,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
         gridConfig.onInitNewRow = (e) => $log.info('onInitNewRow', e);                
       
-        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         gridConfig.toolbar = this.auditListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,  (() => this.openPivotGrid())));
