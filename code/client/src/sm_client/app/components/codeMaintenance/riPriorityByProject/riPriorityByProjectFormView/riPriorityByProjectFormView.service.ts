@@ -4,6 +4,8 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Observable } from 'rxjs';
+import { RiPriorityUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -16,13 +18,13 @@ export class RiPriorityByProjectFormViewService {
         this.angularDataService = angularDataService;
     }
 
-    saveOrUpdateRiPriority(params:  RiPriorityUpdateRequestDTO) {
+    saveOrUpdateRiPriority(params: RiPriorityUpdateRequestDTO): Observable<RiPriorityUpdateResponseDTO> {
         return this.angularDataService.saveOrUpdateRiPriority(params).pipe(
             map(response => response.body)
         );
     }
 
-    updateRiRecordsPriority(params:  RiPriorityUpdateRequestDTO ) {
+    updateRiRecordsPriority(params: RiPriorityUpdateRequestDTO): Observable<RiPriorityUpdateResponseDTO> {
         return this.angularDataService.updateRiRecordsPriority(params).pipe(
             map(response => response.body)
         );
