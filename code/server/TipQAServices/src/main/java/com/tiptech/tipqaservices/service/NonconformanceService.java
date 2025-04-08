@@ -11037,6 +11037,7 @@ public class NonconformanceService {
         for (NcGenericPop10 ncGenericPop10 : ncGenericPop10List) {
             ncGenericPop10.setNcLetterAndLineNumber(ncGenericPop10.getNcLetter() + ncGenericPop10.getLineNumber());
         }
+        populateDfltValsForNcGenericPopup10(ncGenericPop10List, response);
         response.setNcGenericPop10List(ncGenericPop10List);
         return response;
     }
@@ -11507,5 +11508,21 @@ public class NonconformanceService {
 
         response.setNcSerialDispList(ncSerialDispList);
         return response;
+    }
+
+    private void populateDfltValsForNcGenericPopup10(List<NcGenericPop10> ncGenericPopup10List, TipPopupRequestResponseDTO response) {
+        List<GDllCodes> gDllCodesForNcGenericPopup10 = gDllCodesDao.getDefaultGDllCodesByCodeTypeSn(
+                Arrays.asList(EnumTypes.G_DLL_CODE_TYPE_SN.NC_PREDISP_POPUP_9_POST_MORTEM_ANALYSIS_CODE.getValue()),
+                userInfo.getBusinessUnit());
+        String postMortemAnalysisCode = !ListUtils.isListNullOrEmpty(gDllCodesForNcGenericPopup10)
+                ? gDllCodesForNcGenericPopup10.get(0).getCodeId() : null;
+        boolean containsDefault = false;
+        for (NcGenericPop10 ncGenericPop10: ncGenericPopup10List) {
+            if (isNullorEmpty(ncGenericPop10.getPostMortemCode())) {
+                ncGenericPop10.setPostMortemCode(postMortemAnalysisCode);
+                containsDefault = true;
+            }
+        }
+        response.setContainsDefault(containsDefault);
     }
 }
