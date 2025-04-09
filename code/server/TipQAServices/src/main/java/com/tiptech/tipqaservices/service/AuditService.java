@@ -600,7 +600,12 @@ public class AuditService {
             if(isNullorEmpty(request.getMessage())){
                 BeanUtils.copyProperties(request.getAmRecord(), amRecord, PropertyHelper.getNullPropertyNames(request.getAmRecord()));
                 List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
-                AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+                // If audit is being created, use latest revision; otherwise keep existing revision
+                Long auditTypeRev = request.isIsAuditCreating() ? 0L : amRecord.getAuditTypeRev();
+                AmType amType = auditDAO.getAmType(amRecord.getAuditType(), auditTypeRev, businessUnits);
+                if(amType != null && amType.getTypeRev() != amRecord.getAuditTypeRev()){
+                    amRecord.setAuditTypeRev(amType.getTypeRev());
+                }
                 String  validationResp = this.isValidated(amRecord, amType, businessUnits, req.isUserAcceptedAllWarnings());
 
                 if(validationResp.isEmpty()){
@@ -3149,7 +3154,7 @@ public class AuditService {
         List<AmCommCrit> processToCommonCritList = new ArrayList();
 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnits);
+        AmType amType = auditDAO.getAmType(request.getAuditType(), 0, businessUnits);
 
         String critType = "S";
         String criteriaAssociationType = "specific";
@@ -3239,6 +3244,12 @@ public class AuditService {
             updateAmResultCriteria(amResultCriteriaList, amResultCriteria);  //Populate Process Code, Commodity Code, Part Group and Update Criteria Type
             if(!request.isIsPreview()){
                 AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+                // Update to latest audit type revision when initiating the audit
+                if(amRecord.getAuditTypeRev() != amType.getTypeRev()){
+                    amRecord.setAuditTypeRev(amType.getTypeRev());
+                    // Comment: This ensures that when an audit transitions from W to S, it uses the latest type revision
+                }
+
                 for(AmResult amResult: amResultCriteriaList){
                     amResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(amResult.getAttachmentGrpTemplate(),
                             "AM", "AM", amResult.getOrigBusinessUnit(), amResult.getBusinessUnit()));
