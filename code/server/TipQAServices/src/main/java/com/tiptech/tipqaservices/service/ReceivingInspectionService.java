@@ -7878,7 +7878,6 @@ public class ReceivingInspectionService {
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "RI" );
         gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
-        gHostTrans.setOperationCode( riRecord.getCurrentOperation() );
         gHostTrans.setReceiptLine(null);
 //        gHostTrans.setStepOrderSub( riRecord.getStepOrderSub() );
         gHostTrans.setOpControlInspection( "F" );
@@ -8641,7 +8640,6 @@ public class ReceivingInspectionService {
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "RI" );
         gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
-        gHostTrans.setOperationCode( riRecord.getCurrentOperation() );
         gHostTrans.setLineNumber(riRecord.getLineNumber());
         gHostTrans.setReceiptLine(null);
 //        gHostTrans.setStepOrderSub( riRecord.getStepOrderSub() );
