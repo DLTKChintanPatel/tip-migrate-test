@@ -30,9 +30,9 @@ public class RestRequestIntercepterConfig implements WebMvcConfigurer  {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         
-        registry.addResourceHandler("/views/**").
-        addResourceLocations("/views/").
-        setCacheControl(CacheControl.noCache());
+        registry.addResourceHandler("/views/**")
+                .addResourceLocations("/views/")
+                .setCacheControl(CacheControl.noCache());
   }
 
     @Override
