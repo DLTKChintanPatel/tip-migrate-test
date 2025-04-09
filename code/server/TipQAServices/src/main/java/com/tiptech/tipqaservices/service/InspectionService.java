@@ -2318,7 +2318,6 @@ public class InspectionService {
         gHostTrans.setModuleCode( "IP" );
         gHostTrans.setHostOrderNumber(hostOrderNumber);
         gHostTrans.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
-        gHostTrans.setOperationCode( inspectionResponseDTO.getOperation() );
         gHostTrans.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
         gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
         gHostTrans.setOpControlInspection( "T" );
@@ -2392,7 +2391,6 @@ public class InspectionService {
         gHostTrans.setModuleCode( "IP" );
         gHostTrans.setHostOrderNumber(hostOrderNumber);
         gHostTrans.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
-        gHostTrans.setOperationCode( inspectionResponseDTO.getOperation() );
         gHostTrans.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
         gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
         gHostTrans.setOpControlInspection( "T" );
