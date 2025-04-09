@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -146,7 +146,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
-            item.dateTransact = dateToFrmtDate(item.dateTransact);
+            item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
         let params: RICriteriaRequestDTO = {
@@ -252,7 +252,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                     this.domain.riIdentRec = data;
                     if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailed(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                     }
                     this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                     this.initializeUILayout(true);
@@ -364,7 +364,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             refDate = new Date(now - (milliMonth * this.domain.riSetup.newFaiMonthsNoReceipts));
             $log.info("refDate: ", refDate);
 
-            params.dateCompleted = dateToFrmtDate(refDate);
+            params.dateCompleted = dateToFrmtDateDetailed(refDate);
             regPromise = this.riInitiationService.riRecordsinRange(params).subscribe( result => {
                 hasReg = result.success;
             });
