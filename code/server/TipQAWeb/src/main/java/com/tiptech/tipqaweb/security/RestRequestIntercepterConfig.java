@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.security;
 
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.CacheControl;
 import org.springframework.http.MediaType;
 import org.springframework.web.servlet.config.annotation.ContentNegotiationConfigurer;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
@@ -28,10 +29,10 @@ public class RestRequestIntercepterConfig implements WebMvcConfigurer  {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry
-                .addResourceHandler("/views/**")
+        
+        registry.addResourceHandler("/views/**")
                 .addResourceLocations("/views/")
-                .setCachePeriod(BROWSER_CACHE_CONTROL);
+                .setCacheControl(CacheControl.noCache());
   }
 
     @Override
