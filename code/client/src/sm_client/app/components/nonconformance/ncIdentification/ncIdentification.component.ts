@@ -517,8 +517,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         
-
-        this.ncPwAdmin = this.domain.getPwAdmin();
         this.cleanupAssocWO();
         this.currentWorkflow = {};
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('nctypesetupuiconfig')) {
@@ -536,7 +534,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     
     ngAfterViewInit(): void {
         this.ncSerialListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncSerialListGridContainer, this.ncSerialListGenericName, this.ncSerialListGrid.getGridInstance());
-        this.activate();
+        this.getPwAdmin().then(() => {
+            this.ncPwAdmin = this.domain.getPwAdmin();
+            this.activate();
+        });
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
         }
