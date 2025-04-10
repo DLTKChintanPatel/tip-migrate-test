@@ -32,7 +32,7 @@ public class RestRequestIntercepterConfig implements WebMvcConfigurer  {
         
         registry.addResourceHandler("/views/**")
                 .addResourceLocations("/views/")
-                .setCacheControl(CacheControl.noCache());
+                .setCacheControl(CacheControl.noCache().mustRevalidate());
   }
 
     @Override
