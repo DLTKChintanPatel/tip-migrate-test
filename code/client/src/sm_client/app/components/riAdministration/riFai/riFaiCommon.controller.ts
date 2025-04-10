@@ -85,6 +85,9 @@ export class RiFaiCommonController extends BaseComponentController {
                 }
                 this.domain.siteCodeList.sort();
             });
+        } else if(this.domain.currentRecord) {
+            this.domain.currentRecord.siteCode = "";
+            this.domain.siteCodeList = [];
         }
     }
 }

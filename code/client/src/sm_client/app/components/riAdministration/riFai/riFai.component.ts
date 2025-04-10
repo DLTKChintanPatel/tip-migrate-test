@@ -17,6 +17,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
+import lodash from 'lodash';
 
 @Component({
 	selector: 'ri-fai',
@@ -159,8 +160,10 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             if ( !this.domain.selectedRow ) {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
+                this.domain.currentRecord = {};
                 this.uiRouter.stateService.go( 'app.rifai.rifaiquery' );
             } else {
+                this.domain.currentRecord = lodash.cloneDeep(this.domain.selectedRow);
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
             }
         });
@@ -285,6 +288,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0].supplierNumber) {
             this.domain.currentRecord.vnumber = selectedRow[0].supplierNumber;
+            this.domain.currentRecord.siteCode = selectedRow[0].siteCode ? selectedRow[0].siteCode : null;
             this.validateSupplierAndGetSiteCodes();
         }
     }
