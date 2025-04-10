@@ -3154,6 +3154,7 @@ public class AuditService {
         List<AmCommCrit> processToCommonCritList = new ArrayList();
 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //When Initiating Audit Record We need to get the latest revision of AM Type
         AmType amType = auditDAO.getAmType(request.getAuditType(), 0, businessUnits);
 
         String critType = "S";
@@ -3247,7 +3248,7 @@ public class AuditService {
                 // Update to latest audit type revision when initiating the audit
                 if(amRecord.getAuditTypeRev() != amType.getTypeRev()){
                     amRecord.setAuditTypeRev(amType.getTypeRev());
-                    // Comment: This ensures that when an audit transitions from W to S, it uses the latest type revision
+                    // This ensures that when an audit transitions from W to S, it uses the latest type revision
                 }
 
                 for(AmResult amResult: amResultCriteriaList){
