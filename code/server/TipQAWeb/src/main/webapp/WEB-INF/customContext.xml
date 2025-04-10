@@ -233,6 +233,9 @@
         </security:http>-->
 
     <bean id="samlExtensionUrlForwardingFilter" class="com.tiptech.tipqaweb.security.SamlExtensionUrlForwardingFilter" />
+    
+    <!-- Cache Control Filter bean -->
+    <bean id="cacheControlFilter" class="com.tiptech.tipqaweb.security.CacheControlFilter" />
     <bean id="customResponseAuthenticationConverter" class="com.tiptech.tipqaweb.security.CustomResponseAuthenticationConverter" />
     <bean id="customAssertionValidator" class="com.tiptech.tipqaweb.security.CustomAssertionValidator" />
 
