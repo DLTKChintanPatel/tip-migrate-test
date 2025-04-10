@@ -1377,7 +1377,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.getAllocatedBasedOnLetter();
                 this.getChildNc();
             } else {
-                this.ncLineItem = { "childNc": {} };
+                this.ncLineItem = {};
                 this.currentLetterScope.highestLine = '';
                 this.currentLetterScope.lineNumber = 0;
             }
@@ -3137,7 +3137,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "dispDescription":            '',
                 "ncInvestigation":            '',
                 "customerReportable":         this.domain.ncType.dfltCustomerReportableVal,
-                "childNc":                    {},
             };
         this.addedNewLine = true;
         this.getAllocatedBasedOnLetter().then(() => {
@@ -5037,11 +5036,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;
                             this.domain.previousState = null;
+                            this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                         }
-                    }
-                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
-                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
-                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {

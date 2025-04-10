@@ -874,7 +874,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.clearSelectedLetterAndLine();
             
             if(isNewRecord) {
-                this.navigateToPage('nclist');
+                if(this.domain.childNcNotSaved) {
+                    this.processNcToNxtState();
+                } else {
+                    this.navigateToPage('nclist');
+                }
             }
         });
         this.domain.dispatchEvent("CANCEL_DATA_ACTION_HISTORY");
