@@ -536,7 +536,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     validateRequestData(): boolean {
         let isValid = true;
-        if ((!this.domain.headerInfo.ncsn && !["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption)) || !this.userData.businessUnit) {
+        if ((!this.domain.headerInfo.ncsn && !["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption)) 
+            || !this.userData.businessUnit || !this.domain?.lastQuery?.queryType) {
             isValid = false;
         }
         return isValid;
