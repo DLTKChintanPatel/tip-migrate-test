@@ -2435,7 +2435,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 } 
             });
                 } else {
-                    this.ncLineItem.childNc = data.ncRecord ?? { "ncStatus": null, "ncWhoResp": null };
+                    this.ncLineItem.childNc = data.ncRecord;
                     this.updateUiElementDataSource();
                 }
             });
