@@ -1,10 +1,10 @@
 package com.tiptech.tipqaweb.security;
 
 import java.io.IOException;
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -32,7 +32,6 @@ public class CacheControlFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         
         // Only apply no-cache headers to HTML, JS, and CSS files
-        return !(path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css") || 
-                 path.equals("/") || path.equals("/index.spa.html") || path.equals("/login.html"));
+        return !(path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css"));
     }
 }
