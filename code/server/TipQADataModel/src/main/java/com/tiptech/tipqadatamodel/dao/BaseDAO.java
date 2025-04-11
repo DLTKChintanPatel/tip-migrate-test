@@ -1056,4 +1056,18 @@ public class BaseDAO {
 
         return result.toString();
     }
+
+    public static String escapeForSqlLike(String sql) {
+        if (sql == null) return null;
+
+        return sql.replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_")
+                .replace("[", "\\[")
+                .replace("]", "\\]")
+                .replace("{", "\\{")
+                .replace("}", "\\}")
+                .replace("'", "''");
+    }
+
 }

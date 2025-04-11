@@ -5991,7 +5991,7 @@ public class ItemDAO extends BaseDAO {
             // Handle numbers and strings
             if (filterOptions.get(2).isNumber()) {
                 if("contains".equals(operator)){
-                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                    value = "N'%" + filterOptions.get(2).asText() + "%'";
                 }else{
                     value = filterOptions.get(2).asText();
                 }
@@ -6002,10 +6002,12 @@ public class ItemDAO extends BaseDAO {
                 value = isMSSQLDatabase() ? "'" + filterValue + "'" :
                         "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
             } else {
+                String filterText = filterOptions.get(2).asText();
+                String escapedFilterText = "contains".equals(operator) ? escapeForSqlLike(filterText) : filterText.replace("'", "''");
                 if("contains".equals(operator)){
-                    value = "'%" + filterOptions.get(2).asText() + "%'";
+                    value = "N'%" + escapedFilterText + "%'";
                 }else{
-                    value = "'" + filterOptions.get(2).asText() + "'";
+                    value = "N'" + escapedFilterText + "'";
                 }
                 if (!isMSSQLDatabase()) {
                     dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
@@ -6014,7 +6016,7 @@ public class ItemDAO extends BaseDAO {
             }
 
             if ("contains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
+                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value + " ESCAPE '\\' ");
             }else{
                 baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
             }

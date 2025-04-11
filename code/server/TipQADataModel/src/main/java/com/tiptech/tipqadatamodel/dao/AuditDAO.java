@@ -1755,20 +1755,24 @@ public class AuditDAO extends BaseDAO{
                 value = isMSSQLDatabase() ? "'" + filterValue + "'" :
                         "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
             }  else {
-                    if("contains".equals(operator)){
-                        value = "'%" + filterOptions.get(2).asText() + "%'";
-                    }else{
-                        value = "'" + filterOptions.get(2).asText() + "'";
-                    }
-                    if(!isMSSQLDatabase()) {
-                        dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
-                        value = "UPPER(" + value + ")";
-                    }
+                String filterText = filterOptions.get(2).asText();
+                String escapedFilterText = "contains".equals(operator)
+                        ? escapeForSqlLike(filterText)
+                        : filterText.replace("'", "''");
+                if("contains".equals(operator)){
+                    value = "N'%" + escapedFilterText + "%'";
+                }else{
+                    value = "N'" + escapedFilterText + "'";
+                }
+                if(!isMSSQLDatabase()) {
+                    dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
+                    value = "UPPER(" + value + ")";
+                }
             }
 
 
             if ("contains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
+                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value + " ESCAPE '\\' ");
             }else{
                 baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
             }

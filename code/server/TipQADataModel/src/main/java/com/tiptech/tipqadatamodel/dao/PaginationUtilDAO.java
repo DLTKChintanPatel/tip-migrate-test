@@ -211,7 +211,7 @@ public class PaginationUtilDAO extends BaseDAO {
             dbColumnInfo.append(getFilterConditionSqlString(filteringTableAndColumns.getLeft(), filteringTableAndColumns.getRight()));
             String filterValue = getFilterValue(operator, filterOptions.get(2));
             if ("contains".equals(operator)) {
-                baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ");
+                baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ESCAPE '\\' ");
             } else {
                 if ("'null'".equals(filterValue)) {
                     filterValue = "NULL";
@@ -309,10 +309,14 @@ public class PaginationUtilDAO extends BaseDAO {
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
+            String filterText = filterValueNode.asText();
+            String escapedFilterText = "contains".equals(operator)
+                    ? escapeForSqlLike(filterText)
+                    : filterText.replace("'", "''");
             if ("contains".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "%'";
+                filterValue = "N'%" + escapedFilterText + "%'";
             } else {
-                filterValue = "'" + filterValueNode.asText() + "'";
+                filterValue = "N'" + escapedFilterText + "'";
             }
         }
         return filterValue;
