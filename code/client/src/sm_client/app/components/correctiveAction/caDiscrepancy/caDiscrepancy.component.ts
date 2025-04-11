@@ -45,6 +45,7 @@ import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHi
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 
 
 @Component({
@@ -2140,13 +2141,32 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         if ( this.currentLetterScope.currentNumber !== this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
             return;
         }
-        const index = this.getCALineIndex( this.getHighestCALine().caLetter );
-        this.caDiscrepancyData.calineD.splice( index, 1 );
-        this.currentLetterScope.currentNumber--;
-        this.caLineItem = this.getCALine( this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
-        this.currentLetterScope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
-        this.updateViews();
-        this.saveData(false, true);
+
+		const warningMessage = this.vari[0].DELETE_LETTER;
+		this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+			.then((result) => {
+				if (result === this.enums.MESSAGE_DIALOG_BOX.YES) {
+					// User clicked Yes, proceed with deletion
+					const index = this.getCALineIndex(this.getHighestCALine().caLetter);
+					this.caDiscrepancyData.calineD.splice(index, 1);
+					this.currentLetterScope.currentNumber--;
+					this.caLineItem = this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+					this.currentLetterScope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
+  
+					// Force view update
+					this.updateViews();
+  
+					// Save with callback to ensure view is refreshed after save
+					this.saveData(false, true).then(() => {
+						// Force another view update after save completes
+						setTimeout(() => {
+							this.updateViews();
+						}, 0);
+					});
+				}
+				// If result is false (user clicked No), do nothing
+		});
+
     }
 
     clickCancel () {
