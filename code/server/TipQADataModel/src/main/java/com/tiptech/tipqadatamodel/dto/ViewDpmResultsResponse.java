@@ -13,28 +13,27 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class ViewDpmResultsResponse extends GDpmResults{
+public class ViewDpmResultsResponse extends GDpmResults {
     private String partGroup;
     private String proprietary;
     private String countryCode;
 
-    public ViewDpmResultsResponse(Object[] element) {
-        this.dpmSn = element[0] != null ? ((Number)element[0]).longValue() : 0;
-        this.partNumber = (String)element[1];
-        this.operationCode = (String)element[2];
-        this.calcDate = (Date)element[3];
-        this.opportunityQty = element[4] != null? (BigDecimal)element[4] : BigDecimal.ZERO;
-        this.defectQty = element[5] != null? (BigDecimal)element[5] : BigDecimal.ZERO;
-        this.dpm1 = element[6] != null? (BigDecimal)element[6] : BigDecimal.ZERO;
-        this.dpm3 = element[7] != null? (BigDecimal)element[7] : BigDecimal.ZERO;
-        this.appliesTo = (String)element[8];
-        this.businessUnit = (String)element[9];
-        this.partGroup = (String)element[11];
-        this.proprietary = (String)element[12];
-        this.countryCode = (String)element[13];
+    public ViewDpmResultsResponse(BigDecimal dpmSn, String partNumber, String operationCode, Date calcDate, BigDecimal opportunityQty, BigDecimal defectQty, BigDecimal dpm1, BigDecimal dpm3, String appliesTo, String bu, BigDecimal GDpmResultsPk, String partGroup, String proprietary, String countryCode) {
+        this.dpmSn = dpmSn.longValue();
+        this.partNumber = partNumber;
+        this.operationCode = operationCode;
+        this.calcDate = calcDate;
+        this.opportunityQty = opportunityQty != null ? opportunityQty : BigDecimal.ZERO;
+        this.defectQty = defectQty != null ? defectQty : BigDecimal.ZERO;
+        this.dpm1 = dpm1 != null ? dpm1 : BigDecimal.ZERO;
+        this.dpm3 = dpm3 != null ? dpm3 : BigDecimal.ZERO;
+        this.appliesTo = appliesTo;
+        this.businessUnit = bu;
+        this.GDpmResultsPk = GDpmResultsPk.longValue();
+        this.partGroup = partGroup;
+        this.proprietary = proprietary;
+        this.countryCode = countryCode;
     }
-    
-
 
     public String getPartGroup() {
         return partGroup;
@@ -59,7 +58,4 @@ public class ViewDpmResultsResponse extends GDpmResults{
     public void setCountryCode(String countryCode) {
         this.countryCode = countryCode;
     }
-    
-    
-    
 }
