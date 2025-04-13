@@ -54,7 +54,7 @@ public class LicenseService {
         String qaVersion = TARGET_TIPQA_VERSION; 
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
-        /*Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);
+        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);
         TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
@@ -124,7 +124,7 @@ public class LicenseService {
             licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
             return licenseResponseDTO;
         }
-        */
+        
        
         return licenseResponseDTO;
     }    
@@ -138,7 +138,7 @@ public class LicenseService {
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
         boolean isLogout = licenseRequestDTO.getIsLogout();
-        /*Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);
+        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);
         TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
@@ -157,7 +157,7 @@ public class LicenseService {
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
             return licenseResponseDTO;
-        }*/
+        }
        
         return licenseResponseDTO;
     }    

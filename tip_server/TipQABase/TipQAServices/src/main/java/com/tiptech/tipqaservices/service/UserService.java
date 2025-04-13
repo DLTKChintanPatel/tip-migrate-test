@@ -205,7 +205,7 @@ public class UserService {
         else{
             licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString()); 
         }
-        /*licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
+        licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -216,7 +216,7 @@ public class UserService {
             userLoginResponseDTO.setOverageDelayInseconds(licenseResponseDTO.getOverageDelayInSeconds());
             logger.debug("License response message: " + resp);
             return userLoginResponseDTO;
-        }*/
+        }
 
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         if (Objects.isNull(gBusinessUnit)) {
