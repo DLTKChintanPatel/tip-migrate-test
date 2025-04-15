@@ -10543,8 +10543,8 @@ public class NonconformanceService {
                 ncGenericPop13.setRevision(0);
                 isDefaultSet = true;
                 ncGenericPop13List = List.of(ncGenericPop13);
+                populateDefaultValsForNcPredispPopup13(ncGenericPop13List, responseDTO, isDefaultSet);
             }
-            populateDefaultValsForNcPredispPopup13(ncGenericPop13List, responseDTO, isDefaultSet);
             responseDTO.setNcGenericPop13List(ncGenericPop13List);
         }
         return responseDTO;
@@ -10996,13 +10996,13 @@ public class NonconformanceService {
             ncGenericPopup1.setBusinessUnit(request.getBusinessUnit());
             ncGenericPopup1.setNcsn(request.getModuleSn());
             ncGenericPopup1List.add(ncGenericPopup1);
+            populateDfltValsForNcGenericPopup1(ncGenericPopup1List, response);
         } else if (ListUtils.isListNullOrEmpty(ncGenericPopup1List)) {
             NcGenericPop1 ncGenericPopup1 = new NcGenericPop1();
             ncGenericPopup1List.add(ncGenericPopup1);
             response.setNcGenericPopup1List(ncGenericPopup1List);
             return response;
         }
-        populateDfltValsForNcGenericPopup1(ncGenericPopup1List, response);
         response.setNcGenericPopup1List(ncGenericPopup1List);
         return response;
     }
