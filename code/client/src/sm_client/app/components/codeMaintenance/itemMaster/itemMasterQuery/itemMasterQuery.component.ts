@@ -546,8 +546,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
 
-                        uiLayoutObj = this.filterSavedUiViews(lodash.cloneDeep(uiLayoutObj));
-
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView]);
                         if (uiLayoutObj.generalView) {
@@ -2924,28 +2922,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             });
         }
     }
-
-    filterSavedUiViews(savedUiLayoutObj) {
-        if (savedUiLayoutObj) {
-            for (const [view, elements] of Object.entries(savedUiLayoutObj)) {
-                let savedUiLayoutView = lodash.cloneDeep(elements);
-                let defaultUiLayoutView = lodash.cloneDeep(this[view]);
-
-                savedUiLayoutObj[view] = this.filterUiView(savedUiLayoutView, defaultUiLayoutView);
-            }
-        }
-        return savedUiLayoutObj;
-    }
-
-    filterUiView(savedUiLayoutView, defaultUiLayoutView) {
-        if (savedUiLayoutView && defaultUiLayoutView) {
-            savedUiLayoutView = savedUiLayoutView.filter((savedElement) => {
-                return defaultUiLayoutView.findIndex((defaultElement) => savedElement.id == defaultElement.id) != -1;
-            });
-        }
-        return savedUiLayoutView;
-    }
-
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
