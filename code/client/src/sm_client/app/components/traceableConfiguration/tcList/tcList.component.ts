@@ -8,7 +8,7 @@ import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -20,7 +20,8 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
-import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
+import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'tc-list',
@@ -32,7 +33,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     tcListConfigGenericName: string;
     tcCompletionApprovalGridContainer: string;
     tcCompletionApprovalGridGenericName: string;
-    messageDialogBoxService: any;
+    messageDialogBoxService: MessageDialogBoxService;
     isScreenViewOnly: boolean;
     needListRefresh: boolean;
     tcListGridConfig: TipGridConfig<any>;
@@ -55,7 +56,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.domain.partNumberFindForm.componentSetter(element);
     }
-    tcListGridDataSource: TipGridDataSource<any>;
+    tcListGridDataSource: TipGridDataSource<SnUpperLevelDTO>;
     tcListGridHelper: GridHelper;
     approvalGridHelper: GridHelper;
 
@@ -101,7 +102,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
        var self = this;
 
-       if (!this.objectIsEmpty(this.domain.snUpperLevelFromModal)) {
+       if (!objectIsEmpty(this.domain.snUpperLevelFromModal)) {
            this.openTcCompletionApprovalModal();
        } else {
            this.domain.tcCompletionApprovalGridData = [];
@@ -175,8 +176,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            this.getCustomElementIdsFromUIConfig();
        });
        this.getSnPwadmin();
-       if (this.domain.gridSettings == undefined || this.domain.gridSettings == null) {
-           this.domain.gridSettings = {};
+       if (isNullOrUndefined(this.domain.getListGridSetting())) {
+           this.domain.setListGridSetting({});
        }
        this.firstLoad = true;
        this.sortOptions = null;
@@ -199,7 +200,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         );
         this.loadMapSource();
         this.tcListGridConfig = this.getListGridConfig();
-        this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
+        if(this.domain.currentGridResults.length > 0) {
+            this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
+        }
     }
    
 
@@ -208,7 +211,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.domain.tcList = [];
         }
         this.tcListGridDataSource.refreshMapSource();
-        
         this.domain.currentGridResults = this.tcListGridDataSource.getStoredArrayInMapSource();
     }
 
@@ -292,20 +294,17 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e );
-            // this.tcListGridDataSource.initializeSelectionOnContentReady(e.component, {
-            // forceSelection: true,
-            // changeRecordSelection: this.changeRowAfterInitialization.bind(this)
-            // });
 
             if (self.domain.tcList && self.domain.tcList.length > 0 && self.firstLoad) {
                 self.firstLoad = false;
-                if (!lodash.isEqual(self.domain.gridSettings, {})) {
-                    self.domain.gridSettings.selectedRowKeys = [];
-                    e.component.state(self.domain.gridSettings);
+                if (!lodash.isEqual(self.domain.listGridSettings, {})) {
+                    self.domain.listGridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.listGridSettings);
                 }
 
                 if (this.domain.allSelectedListRows.length == 0) {
@@ -331,12 +330,13 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             }
 
             self.domain.allSelectedListRows = e.component.getSelectedRowsData();
-            
             this.tcListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.setRecordAfterSortOrFilterChanged.bind(this)
+                changeRecordSelection: this.setRecordAfterSortOrFilterChanged.bind(this),
             });
             e.component.endUpdate();
+            this.tcListGridDataSource.storeState(e.component, this.domain.setListGridSetting.bind(this.domain));
         };
+
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
@@ -369,7 +369,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             }
         };
 
-        gridConfig.stateStoring = this.tcListGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.tcListGridHelper.initGridStateStoring(this.domain.getListGridSetting());
         gridConfig.toolbar = this.tcListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -434,10 +434,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     this.domain.tcSelectedRow = {};
                     this.domain.allSelectedListRows = [];
                     this.domain.currentRecordIndex = -1;
-                    let message = data.message;
-                    if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        //angular.element('#warningMessageTcList').modal('show');
+                    if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                        this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.domain.tcList = [];
                         this.loadMapSource();
@@ -448,7 +446,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         this.domain.currentRecordIndex = -1;
                         this.firstLoad = true;
                         this.loadMapSource();
-                        //this.dataGrid.getGridInstance().refresh();
                     }
                 });
             }
@@ -457,9 +454,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             if (params) {
                 params.rStatus = this.addCol.active.val ? 'A' : 'D';
                 this.tcListService.queryTraceableList(params).subscribe(data => {
-                    let message = data.message;
-                    if (message && !this.isMessageTypeInfo(message, data.messageType)) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    if (!isNullOrUndefinedOrOnlySpaces(data.message) && !this.isMessageTypeInfo(data.message, data.messageType)) {
+                        this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.tcList = data.tcList;
