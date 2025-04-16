@@ -49,7 +49,7 @@ public class RecordLockingController {
         RecordLockingResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"APQfrmApqProcess1075", "AMfrmAmType472", "AMfrmAMAudit384", "CMfrmCmProcess1130", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "RIfrmRIInspect2", "RSKfrmRskProcess1114",
-        "SFEfrmSfeProcess822", "SNfrmSnConfiguration5"};
+        "SFEfrmSfeProcess822", "SNfrmSnConfiguration5", "SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -78,7 +78,7 @@ public class RecordLockingController {
         RecordLockingResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"APQfrmApqProcess1075", "AMfrmAmType472", "AMfrmAMAudit384", "CMfrmCmProcess1130", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "RIfrmRIInspect2", "RSKfrmRskProcess1114",
-                "SFEfrmSfeProcess822", "SNfrmSnConfiguration5"};
+                "SFEfrmSfeProcess822", "SNfrmSnConfiguration5", "SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -105,7 +105,8 @@ public class RecordLockingController {
         RecordLockStatusDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"GTfrmGtMaintBase231","APQfrmApqProcess1075", "AMfrmAMAudit384", "AMfrmAmType472", "CMfrmCmProcess1130", "CHfrmChProcess502",
-        "CAfrmCaType416", "CAfrmCaProcess1", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "NCfrmNcProcess65", "RIfrmRIInspect2", "RSKfrmRskProcess1114", "SFEfrmSfeProcess822", "SNfrmSnConfiguration5"};
+        "CAfrmCaType416", "CAfrmCaProcess1", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "NCfrmNcProcess65", "RIfrmRIInspect2", "RSKfrmRskProcess1114", "SFEfrmSfeProcess822", "SNfrmSnConfiguration5",
+                "SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (aRequest != null && aRequest.validate()) {

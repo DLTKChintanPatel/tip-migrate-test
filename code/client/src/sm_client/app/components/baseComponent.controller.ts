@@ -33,6 +33,8 @@ import { NotificationService } from '../common/notification/notification.service
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
 import { UserData } from '../common/user/user';
+import { RecordLockStatusDTO } from '../common/dataservice/dto/recordLockStatusDTO.model';
+import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -76,6 +78,7 @@ class BaseComponentController {
     workOrderStatusListWithEmptyString: any;
     appDomain: AppDomain;
     angularDataService: AngularDataService;
+    recordLockIsProcessing: boolean;
 
     constructor(public name: string, angularDataService: AngularDataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
@@ -1141,58 +1144,6 @@ class BaseComponentController {
         return false;
     }
 
-    // Record Lock
-
-
-    fetchRecordLockStatus(sn, moduleCode, hideLoadPanel?: boolean) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       sn,
-            "moduleCode":   moduleCode
-        };
-        return firstValueFrom(this.angularDataService.recordLockStatus(params, hideLoadPanel).pipe(map(response => response.body)));
-    }
-
-    handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
-        showPromptIfLockedInOtherSession,
-        handleLockInOtherSession,
-        onClickOkInPrompt,
-        messageDialogBoxService
-    } = {
-        "showPromptIfLockedInOtherSession": true,
-        handleLockInOtherSession: null,
-        onClickOkInPrompt: null,
-        messageDialogBoxService: null,
-    }, hideLoadPanel?: boolean) {
-        return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
-            .then(data => {
-                if (data.message) {
-                    if (messageDialogBoxService) {
-                        messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                } else {
-                    if (this.isLockedByLoggedInUserButInDifferentSession({
-                        "isLocked":             data.isLocked,
-                        "lockedBy":             data.lockedBy,
-                        "lockedInOtherSession": data.lockedInOtherSession
-                    })) {
-                        if (messageDialogBoxService && showPromptIfLockedInOtherSession) {
-                            messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                                .then(() => onClickOkInPrompt && onClickOkInPrompt());
-                        }
-                        if (handleLockInOtherSession) {
-                            handleLockInOtherSession();
-                        }
-                    }
-                }
-            });
-    }
-
-    isLockedByLoggedInUserButInDifferentSession({ isLocked, lockedBy, lockedInOtherSession } = {isLocked: false, lockedBy: null, lockedInOtherSession: null}) {
-        return isLocked && lockedBy == this.userData.loginId && lockedInOtherSession === 'T';
-    }
-
     /**
     * @deprecated The method should not be used
     * Use TipSfeIncompleteOperationComponent instead
@@ -1401,15 +1352,6 @@ class BaseComponentController {
             return Promise.resolve(this.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false);
 
         }
-    }
-
-    generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
-        message = message.replace('%1%', recordLockInfoObj.lockedBy);
-        message = message.replace('%2%', recordLockInfoObj.lockedByName);
-        message = message.replace('%3%', dateToFrmtDateDetailed(frmtDateToDate(recordLockInfoObj.dateLocked)));
-
-        return message;
     }
 
     /** Set the screen in view only mode */
@@ -1687,7 +1629,7 @@ class BaseComponentController {
         $(':root').css('--mega-color', color);
     }
 
-    updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number, { //TODO: Can be removed by replacing existing use cases in future
         updateMethod,
         messageDialogBoxService
     }): Promise<void> {
@@ -2014,6 +1956,248 @@ class BaseComponentController {
             this.tipSharedService.messageDialogBoxService.show(suppressMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
+
+    /*Record Lock Start*/
+    //Lock Record
+    lockRecord(sn: number, domain: any): void {
+        if (domain.lockedSn != domain.currentSelectedSpecificInstructionRecord.specInstSn && !this.recordLockIsProcessing) {
+            this.recordLockIsProcessing = true;
+            this.doLock(sn, domain,).then(()=>{
+                this.recordLockIsProcessing = false;
+            });
+        }
+    }
+    
+    doLock(sn: number, domain: any): Promise<RecordLockStatusDTO> {
+        if (sn) {
+            let params: RecordLockingRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       sn,
+                "moduleCode":   domain.recordLockModuleCode
+            };
+
+            return firstValueFrom(this.angularDataService.lockRecord(params).pipe(map(result => result.body))).then( data => {
+                if (data && data.lockStatus) {
+                    if (data.lockStatus.lockedBy == this.userData.loginId) {
+                        domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
+                        if (data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSessionByDomain(sn, domain).then(() => {
+                                        return data.lockStatus;
+                                    });
+                                } else {
+                                    this.updateLockStatus(0, true, domain);
+                                }
+                                return data.lockStatus;
+                            });
+                        } else {
+                            this.updateLockStatus(sn, false, domain);
+                        }
+                    } else {
+                        domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
+                        this.updateLockStatus(0, true, domain);
+                    }
+                    return data.lockStatus;
+                }
+
+                return null;
+            });
+        }
+    }
+
+    updateRecordLockWithNewSessionByDomain(lockSn: number, domain: any): Promise<void> {
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   domain.recordLockModuleCode
+        };
+
+        return firstValueFrom(this.angularDataService.updateRecordLockWithNewSession(params).pipe(map(result => result.body))).then(data => {
+            if (data) {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.recordLock) {
+                    this.updateLockStatus(data.recordLock.lockSn, false, domain);
+                }
+            }
+        });
+    }
+
+    unlockRecord(sn: number, domain: any, cleanup?: boolean, hideLoadPanel?: boolean) {
+        if (sn != 0) {
+            let params: RecordLockingRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       sn,
+                "moduleCode":   domain.recordLockModuleCode
+            };
+
+            this.angularDataService.unLockRecord(params, cleanup).pipe(map(result => result.body)).subscribe();
+            domain.lockedSn = 0;
+        }
+    }
+
+    //Notification
+    onNotificationArrived(data, topic, domain) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenReadOnly(domain);
+            let message = generateRecordLockInfoMessage(this.vari, data);
+            domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            domain.lockedByOther = true;
+            domain.lockedSn = 0;
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, domain.recordLockModuleCode, {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
+                "handleLockInOtherSession": () => {
+                    this.setScreenReadOnly(domain);
+                    this.updateLockStatus(0, true, domain);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags(domain)
+            }, true);
+        }
+    }
+
+    handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
+        showPromptIfLockedInOtherSession,
+        handleLockInOtherSession,
+        onClickOkInPrompt,
+        messageDialogBoxService
+    } = {
+        "showPromptIfLockedInOtherSession": true,
+        handleLockInOtherSession: null,
+        onClickOkInPrompt: null,
+        messageDialogBoxService: null,
+    }, hideLoadPanel?: boolean) {
+        return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
+            .then(data => {
+                if (data.message) {
+                    if (messageDialogBoxService) {
+                        messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.isLockedByLoggedInUserButInDifferentSession({
+                        "isLocked":             data.isLocked,
+                        "lockedBy":             data.lockedBy,
+                        "lockedInOtherSession": data.lockedInOtherSession
+                    })) {
+                        if (messageDialogBoxService && showPromptIfLockedInOtherSession) {
+                            messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                                .then(() => onClickOkInPrompt && onClickOkInPrompt());
+                        }
+                        if (handleLockInOtherSession) {
+                            handleLockInOtherSession();
+                        }
+                    }
+                }
+            });
+    }
+
+    fetchRecordLockStatus(sn, moduleCode, hideLoadPanel?: boolean) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       sn,
+            "moduleCode":   moduleCode
+        };
+        return firstValueFrom(this.angularDataService.recordLockStatus(params, hideLoadPanel).pipe(map(response => response.body)));
+    }
+
+    isLockedByLoggedInUserButInDifferentSession({ isLocked, lockedBy, lockedInOtherSession } = {isLocked: false, lockedBy: null, lockedInOtherSession: null}) {
+        return isLocked && lockedBy == this.userData.loginId && lockedInOtherSession === 'T';
+    }
+
+    //Status check
+    lockStatusCheck(specInstSn: number, notificationService: NotificationService, domain: any): void {
+        this.checkRecordLockStatusbyDomain(specInstSn, domain).then( data => {
+            if (!objectIsEmpty(data)) {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.manageSubscription(domain.recordLockModuleCode + specInstSn + this.userData.businessUnit, this, domain.topicSubscribers, notificationService);
+                }
+            }
+        });
+    }
+
+    checkRecordLockStatusbyDomain(specInstSn: number, domain: any): Promise<RecordLockStatusDTO> {
+        let previouslock = lodash.cloneDeep(domain.lockedByOther);
+        domain.lockedByOther = false;
+        domain.recordLockStatusMessage = "";
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       specInstSn,
+            "moduleCode":   domain.recordLockModuleCode
+        };
+        return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(result => result.body))).then( data => {
+            if (data) {
+                if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                    domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+                    this.updateLockStatus(0, true, domain);
+                } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
+                    domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+                    if (data.lockedInOtherSession === 'T') {
+                        return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSessionByDomain(specInstSn, domain).then(() => {
+                                    return data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true, domain);
+                            }
+                            return data;
+                        });
+                    } else {
+                        this.updateLockStatus(specInstSn, false, domain);
+                    }
+                } else {
+                    this.updateLockStatus(0, false, domain);
+                    if(previouslock) {
+                        this.refreshSelectedRecord(domain);
+                    }
+                }
+                return data;
+            }
+
+            return null;
+        });
+    }
+
+    updateLockStatus(lockSn: number, lockByOther: boolean, domain: any) {
+        domain.lockedSn = lockSn;
+        domain.lockedByOther = lockByOther;
+    }
+
+    setScreenReadOnly(domain: any) {
+        domain.setScreenReadOnly();
+    }
+
+    resetEditFlags(domain: any) {
+        domain.resetEditFlags();
+    }
+
+    refreshSelectedRecord(domain: any): void {
+        domain.refreshSelectedRecord();
+    }
+
+    generateRecordLockInfoMessage(recordLockInfoObj) {
+        let message = !this.isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        message = message.replace('%1%', recordLockInfoObj.lockedBy);
+        message = message.replace('%2%', recordLockInfoObj.lockedByName);
+        message = message.replace('%3%', dateToFrmtDateDetailed(frmtDateToDate(recordLockInfoObj.dateLocked)));
+
+        return message;
+    }
+    /* Record Lock End */
 }
 
 export default BaseComponentController;
