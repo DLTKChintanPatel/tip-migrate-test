@@ -47,7 +47,9 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
     }
 
     clear () {
-        this.queryData = {};
+        this.queryData = {
+            active: true
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -154,7 +156,9 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
     }
 
     clearQueryData(){
-        this.queryData = {};
+        this.queryData = {
+            active: true
+        };
     }
 
 }
@@ -165,4 +169,5 @@ interface QueryType {
     skipFrequency?: number;
     overrideDays?: number;
     qualLotsReq?: number;
+    active?: boolean;
 }

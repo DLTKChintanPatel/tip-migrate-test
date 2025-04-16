@@ -239,7 +239,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "labelKey":                "PART_CERTIFICATION",
             "hasMemoAndAttachment":    true,
             "moduleTypeFoMemo":        "G",
-            "moduleTypeForAttachment": "G",
+            "moduleTypeForAttachment": "SR",
             "columns":                 this.getColumns(TAB_NAME.PART_CERTIFICATION),
         },
         {

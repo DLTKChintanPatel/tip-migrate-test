@@ -51,8 +51,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static org.apache.commons.collections4.CollectionUtils.emptyIfNull;
 
 /**
  *
@@ -176,7 +178,8 @@ public class SupplierMasterDAO extends BaseDAO{
 //
 //    }
     
-    public List<SupplierListResultDTO> getSupplierList(List<String> businessUnits, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req, int limit){
+    public List<SupplierListResultDTO> getSupplierList(List<String> businessUnits, SupplierBySiteCodeDTO buInfo,
+                                                       QueryOptionsDTO qOptions, QueryRequestDTO req, int limit){
         
         List<SelectDTO> selects = qOptions.getSelects();
         List<String> buList = new ArrayList<>(businessUnits);
@@ -284,7 +287,7 @@ public class SupplierMasterDAO extends BaseDAO{
             sql.append("G_VENDOR_SITES.SITE_CODE ");      // 69
         }
 
-        sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n"); //70
+        sql.append(", gvsy.SURVEY_LAST \n"); //70
         sql.append(", gvrs.LETTER_GROUP \n"); //71
         if(StringHelper.stringListHasSubstring(qOptions.getCriteria(),"SR_COMMODITY_STATUS")) {
             sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n"); //72
@@ -323,9 +326,9 @@ public class SupplierMasterDAO extends BaseDAO{
             sql.append(" AND gvrs.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
-        sql.append(" LEFT JOIN G_VENDOR_SURVEY G_VENDOR_SURVEY ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN G_VENDOR_SURVEY gvsy ON gvsy.SUPPLIER = G_VENDOR.V_NUMBER AND gvsy.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+            sql.append(" AND gvsy.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
         sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK in (SELECT max(ss1.SR_STAT_CHANGE_PK) FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = G_VENDOR.V_NUMBER AND ss1.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
@@ -1027,51 +1030,13 @@ public class SupplierMasterDAO extends BaseDAO{
         
     }
         
-    public List<String> getVNumbers(List<String> businessUnits, QueryOptionsDTO qOptions){
-        
-        StringBuilder sql = new StringBuilder(8192);
-        sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER \n");     //  0              
-        sql.append("FROM G_VENDOR \n");
-        sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
-        for ( String join : qOptions.getJoins() ) {
-            sql.append(join);
-            sql.append("\n");
-        }
-        sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
-        sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
-        sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
+    public List<String> getVNumbers(List<String> businessUnits, QueryOptionsDTO qOptions, String userBu){
+        SupplierBySiteCodeDTO buInfo = getSupplierBySiteCode(userBu);
+        QueryRequestDTO req = new QueryRequestDTO();
+        req.setrStatus("A");
 
-        sql.append("WHERE G_VENDOR.R_STATUS = 'A' \n");
-        
-        sql.append("AND G_VENDOR.BUSINESS_UNIT in :businessUnits \n");
-        
-        for ( String crit : qOptions.getCriteria() ) {
-            sql.append(crit);
-            sql.append("\n");
-        }
-        
-        logger.log(Level.DEBUG, "getVNumbers: " + sql.toString());
-        
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnits", businessUnits);
-
-        Map<String, List> vars = qOptions.getLists();
-        for ( String key : vars.keySet() ) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for ( String key : dates.keySet() ) {
-            query.setParameter(key, dates.get(key));
-        }
-        
-        List<String> queryResponse = query.list();
-        List<String> response = new ArrayList<>();
-        for(String item : queryResponse){
-            response.add(item);
-        }
-        
-        return response;
+        List<SupplierListResultDTO> queryList = getSupplierList(businessUnits, buInfo, qOptions, req, 0);
+        return emptyIfNull(queryList).stream().map(SupplierListResultDTO::getSupplier).collect(Collectors.toList());
     }
 
     public List<SupplierMasterAssocitedDocumentsForReportDTO> getGDmVendorRelListForReport (String businessUnit, String supplier, String siteCode, String loginId)  throws SQLException {

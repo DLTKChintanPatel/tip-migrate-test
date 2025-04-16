@@ -115,7 +115,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             list = this.getTcLowerLevelListForUpperLevel(snUpperLevel.ulsn);
         }
 
-        list = list.filter(tl => !this.canIgnoreLowerLevel(tl.llComponentType));
+        list = list.filter(tl => this.canIgnoreLowerLevel(tl.llComponentType));
 
         this.ulValInvokeTrace( list, failSilent ).then( a => {
             if (a) {

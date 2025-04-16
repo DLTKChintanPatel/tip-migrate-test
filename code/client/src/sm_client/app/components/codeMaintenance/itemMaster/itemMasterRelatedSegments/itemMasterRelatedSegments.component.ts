@@ -222,7 +222,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
 
     loadRelatedSegmentsData(): void {
         let params: GetRelatedSegmentListRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.itemMasterRecord.businessUnit,
             "partNumber": this.itemMasterRecord.partNumber,
             "rStatus": null
         };

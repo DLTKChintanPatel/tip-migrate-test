@@ -157,7 +157,7 @@
       <column length="30" name="SYSTEM_LOT"/>
     </property>
     <property name="hostOrderNumber" type="string">
-      <column length="20" name="HOST_ORDER_NUMBER"/>
+      <column length="50" name="HOST_ORDER_NUMBER"/>
     </property>
     <property name="shelfLifeExpire" type="timestamp">
       <column length="7" name="SHELF_LIFE_EXPIRE">

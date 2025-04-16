@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import lodash from 'lodash';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
@@ -170,7 +171,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
         const promises: Promise<ExtendedTipAttachment[]>[] = [];
         for (let attachment of response.body) {
           if (attachment.dmsn && attachment.dmsnBusinessUnit) {
-            promises.push(this.tipAttachmentBarService.loadDmAttachment(attachment, Boolean(this.userData)))
+            promises.push(this.tipAttachmentBarService.loadDmAttachment(attachment, Boolean(this.userData), this.settings.useDmTemplate))
           } else {
             const extendedAttachment: ExtendedTipAttachment = {
               filenameShort: "",
@@ -244,14 +245,20 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   }
 
   async downloadAttachment(attachment: ExtendedTipAttachment) {
+    let att = lodash.cloneDeep(attachment);
     this.maintenanceComponent.closeMaintenanceMenu();
     if (attachment.storeDoc != 'T' && attachment.storeFile != 'T' && !attachment.dmsn) {
       this.tipAttachmentBarService.redirectToUrl(attachment, this.vari)
     } else if (await this.tipAttachmentBarService.checkDmRecordBeforeDownload(attachment, this.vari)) {
-      await this.tipAttachmentBarService.warmDmTemplate(attachment, this.vari);
+      if (attachment.storeDoc == 'T' && attachment.storeFile == 'T') {
+        att.dmsn = 0; // setting dmsn to 0 so that attachment is downloaded from the CRIT_ATTACH table instead of the DM_REPOSITORY
+        if (!this.settings.isViewOnly) {
+          await this.tipAttachmentBarService.warmDmTemplate(this.vari);
+        }
+      }
       if (attachment.page || this.moduleTypeUsesLegacy() || !this.doesApplicationSupportSecureFileSystem()) {
         this.triggerUpdateViewingDoc(true);
-        this.tipAttachmentBarService.downloadFileAsLegacy(attachment, this.settings);
+        this.tipAttachmentBarService.downloadFileAsLegacy(att, this.settings);
       } else {
         this.downloadFileUsingComponent(attachment);
       }

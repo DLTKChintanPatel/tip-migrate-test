@@ -21,14 +21,11 @@ import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
-import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
@@ -346,55 +343,6 @@ public class CorrectiveActionControllerTest {
             System.out.println(testGetCaTypes + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetCaTypes + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getCATypesToGenerateCAFromAM method, of class
-     * CorrectiveActionController.
-     */
-    //@Ignore
-    @Test
-    public void testGetCATypesToGenerateCAFromAM() {
-        try {
-            //Arrange
-            CaTypesForAmRequestDTO req = null;
-            CorrectiveActionController instance = new CorrectiveActionController();
-            CaTypesResponseDTO expResult = null;
-
-            //Act
-            CaTypesResponseDTO result = instance.getCATypesToGenerateCAFromAM(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetCATypesToGenerateCAFromAM + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetCATypesToGenerateCAFromAM + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getCATypesToGenerateCAFromAM method, of class
-     * CorrectiveActionController.
-     */
-    //@Ignore
-    @Test
-    public void testGetCATypesToGenerateCAFromAM_EmptyRequest() {
-        try {
-            //Arrange
-            CaTypesForAmRequestDTO req = new CaTypesForAmRequestDTO();
-            CorrectiveActionController instance = new CorrectiveActionController();
-
-            //Act
-            CaTypesResponseDTO result = instance.getCATypesToGenerateCAFromAM(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetCATypesToGenerateCAFromAM + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetCATypesToGenerateCAFromAM + emptyRequest + testFailed + e);
         }
     }
 
@@ -963,55 +911,6 @@ public class CorrectiveActionControllerTest {
             System.out.println(testReassignCaRecord + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testReassignCaRecord + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of reassignCorrectiveAction method, of class
-     * CorrectiveActionController.
-     */
-    //@Ignore
-    @Test
-    public void testReassignCorrectiveAction() {
-        try {
-            //Arrange
-            CaStdLinesRequestDTO req = null;
-            CorrectiveActionController instance = new CorrectiveActionController();
-            CaStdLinesResponseDTO expResult = null;
-
-            //Act
-            CaStdLinesResponseDTO result = instance.reassignCorrectiveAction(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testReassignCorrectiveAction + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReassignCorrectiveAction + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of reassignCorrectiveAction method, of class
-     * CorrectiveActionController.
-     */
-    //@Ignore
-    @Test
-    public void testReassignCorrectiveAction_EmptyRequest() {
-        try {
-            //Arrange
-            CaStdLinesRequestDTO req = new CaStdLinesRequestDTO();
-            CorrectiveActionController instance = new CorrectiveActionController();
-
-            //Act
-            CaStdLinesResponseDTO result = instance.reassignCorrectiveAction(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testReassignCorrectiveAction + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReassignCorrectiveAction + emptyRequest + testFailed + e);
         }
     }
 

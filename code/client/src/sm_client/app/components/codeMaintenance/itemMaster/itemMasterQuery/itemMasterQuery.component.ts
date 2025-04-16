@@ -37,7 +37,7 @@ import {
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
 import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import {TipQaDropDownSelectOptions, TipQaUiElement} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiEvent} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
 import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import {SaveLayoutRequestDTO} from "../../../../common/dataservice/dto/saveLayoutRequestDTO.model";
@@ -48,6 +48,8 @@ import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { LoadOptions } from 'devextreme/data';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 type cureType = {
     displayValue: string,
@@ -105,6 +107,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     vari: any[];
+    zoomElement: TipQaUiElement;
     
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
@@ -159,6 +162,12 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.dataSegmentFindForm.componentSetter(e);
     }
 
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(e);
+    }
+
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
     constructor(itemMasterQueryService: ItemMasterQueryService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain) { /// inject uiMasterDomain and acsecuritydomain after migrate ac > security group
@@ -400,11 +409,11 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.queryData.partType = "";
     }
 
-    async handleEnterKey(): Promise<void> {
+    handleEnterKey(): void {
         if (!this.isFromUIConfig) {
             if (!this.handlingEnter) {
                 this.handlingEnter = true;
-                await this.performQuery();
+                this.performQuery();
                 setTimeout(() => {
                     this.handlingEnter = false;
                 }, 250);
@@ -412,18 +421,12 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }
     }
 
-   async performQuery() : Promise<void> {
-       if(this.domain.gridStateInfo){
-        this.domain.gridStateInfo = {};
-        this.domain.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
-        this.domain.gridStateInfo.pageData = new Map<number, any[]>();
-        this.domain.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
-        this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
-		this.domain.gridStateInfo.allSelectedRows = [];
-       }
-       this.domain.loadOptions = {};
-       this.navToTab('app.itemmaster.itemmasterlist');
-    }
+	performQuery() : void {
+		this.domain.initGridStateInfo();
+		
+		this.domain.gridStateInfo.listQueryInitiated = true;
+		this.navToTab('app.itemmaster.itemmasterlist');
+	}
 
     clear() : void {
         this.initializeVariables();
@@ -542,8 +545,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-
-                        uiLayoutObj = this.filterSavedUiViews(lodash.cloneDeep(uiLayoutObj));
 
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView]);
@@ -695,6 +696,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "dataSource": this.domain.queryData,
                 "bindValue": "partBuyer",
                 "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownPartBuyer.bind(this),
                 "ngEnterEvent": this.handleEnterKey.bind(this),
                 "maxlength": 12,
                 //"helpName":                "Buyer",
@@ -715,6 +717,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "dataSource": this.domain.queryData,
                 "bindValue": "partPlanner",
                 "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownPartPlanner.bind(this),
                 "ngEnterEvent": this.handleEnterKey.bind(this),
                 "maxlength": 12,
                 //"helpName":                "Planner",
@@ -737,11 +740,13 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "maxlength": 240,
                 //"helpName":                "Description",
                 "ngEnterEvent": this.handleEnterKey.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
                 "isLockIconVisible": false,
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
+                "isSummaryElement": true,
                 "helpdoc_key": "DESCRIPTION"
             },
             {
@@ -2918,28 +2923,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         }
     }
 
-    filterSavedUiViews(savedUiLayoutObj) {
-        if (savedUiLayoutObj) {
-            for (const [view, elements] of Object.entries(savedUiLayoutObj)) {
-                let savedUiLayoutView = lodash.cloneDeep(elements);
-                let defaultUiLayoutView = lodash.cloneDeep(this[view]);
-
-                savedUiLayoutObj[view] = this.filterUiView(savedUiLayoutView, defaultUiLayoutView);
-            }
-        }
-        return savedUiLayoutObj;
-    }
-
-    filterUiView(savedUiLayoutView, defaultUiLayoutView) {
-        if (savedUiLayoutView && defaultUiLayoutView) {
-            savedUiLayoutView = savedUiLayoutView.filter((savedElement) => {
-                return defaultUiLayoutView.findIndex((defaultElement) => savedElement.id == defaultElement.id) != -1;
-            });
-        }
-        return savedUiLayoutView;
-    }
-
-
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
@@ -2959,6 +2942,32 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "displayKey": 'Multiple Cure'
             },
         ];
+    }
+
+    drilldownPartBuyer(): void {
+        this.showInfoDrilldownFrom(this.domain.queryData.partBuyer, this.vari[0].BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+    }
+
+    drilldownPartPlanner(): void {
+        this.showInfoDrilldownFrom(this.domain.queryData.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
+            };
+            this.infoDrillDown.loadComponent().then(component => {
+                component.showInfoDrilldown(caption, params);
+            });
+        }
+    }
+
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     cleanup(eventType, transitionInfo?): boolean {

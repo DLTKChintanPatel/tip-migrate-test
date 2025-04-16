@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { FmeTypeCaRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeCaRelationRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -11,16 +10,10 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { NcTypeCaRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeCaRelationRequestDTO.model';
-import { RskTypeCaRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeCaRelationRequestDTO.model';
-import { CmTypeCaRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeCaRelationRequestDTO.model';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { CaTypesResponseDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesResponseDTO.model';
 import { CaRelationDTO } from 'src/sm_client/app/common/dataservice/dto/caRelationDTO.model';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { RskCaRelationDTO } from 'src/sm_client/app/common/dataservice/dto/rskCaRelationDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { NcCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncCustomDataGetRequestDTO.model';
@@ -29,11 +22,9 @@ import { ChCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { UIRouter } from '@uirouter/core';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { CaData, ExtendedCaRecord } from '../../correctiveAction/correctiveAction.domain';
+import { ExtendedCaRecord } from '../../correctiveAction/correctiveAction.domain';
 import lodash from 'lodash';
-import { CaStdLinesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model';
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
-import { CaStdLines } from 'src/sm_client/app/common/dataservice/domain/caStdLines.model';
 import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
@@ -41,6 +32,8 @@ import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.m
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LinkedCaCreationRskRecordType } from '../../riskManagement/rskTaskPlan/rskTaskPlan.component';
 import { ExtendedFmeRecord } from '../../failureModeEffects/failureModeEffects.domain';
+import { UserData } from 'src/sm_client/app/common/user/user';
+import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
 
 export type LinkedCaCreationParams = {
 	parentLines?: LinkedCaCreationLineLetterType[];
@@ -59,11 +52,12 @@ export type LinkedCaCreationParams = {
 	skipLetterSelection?: boolean;
 	currentModule?: string;
 	flowedOverCaValues?: ExtendedCaRecord;
+	stateToReturnFromParent?: string;
 }
 
 
 // TODO Migration: add other line item types when they are migrated (RSK, FME, CA); Remove properties added here if already included in other
-export type LinkedCaCreationLineLetterType = (NcLineItem | ChEvaluationDTO) & { 
+export type LinkedCaCreationLineLetterType = (NcLineItem | ChEvaluationDTO) & {
 	defaultAttachmentGrp?: number;
 	loadDefaultDiscrepancyDesc?: boolean;
 	discrepSourceMtsn?: number;
@@ -75,8 +69,8 @@ export type LinkedCaCreationLineLetterType = (NcLineItem | ChEvaluationDTO) & {
 
 export type LinkedCaCreationParentRecordType = (Nonconform | ExtendedChRecordType | CmRecord | LinkedCaCreationRskRecordType | ExtendedFmeRecord) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (FME, CA)
 
-export interface caTypeRelations extends BaseDTO {
-    caRelation?: (CaRelationDTO & RskCaRelationDTO)[];
+export interface CaTypeRelations extends BaseDTO {
+    caRelation?: CaRelationDTO[];
     caTypeList?: CaType[];
 }
 
@@ -113,24 +107,18 @@ export type LinkedCaRecordCreateDataInfo = {
 })
 export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit {
 
-	@Input() vari: any;	
+	@Input() vari: any;
 	@Output() cancelCreationUnlock = new EventEmitter();
 
 	@ViewChild('caTypeModal', { static: false }) caTypeModal: ElementRef;
 	@ViewChild('letterSelectForCa', { static: false }) letterSelectForCa: ElementRef;
-	
+
 	@ViewChild('letterDataGrid') letterDataGrid: GridComponent;
     @ViewChild('caTypeListGrid') caTypeListGrid: GridComponent;
-	
+
 	caTypeGridContainerLinkedCa: string = "caTypeGridContainerLinkedCa";
 	letterDataGridContainer: string = "letterDataGridContainer";
-	userData: any;
-	ncLikeModules: string[] = [
-		"NC",
-		"FME",
-		"RSK",
-		"CM",
-	];
+	userData: UserData;
 	caTypeDiscrepancyLoaded: boolean = false;
 	discrepancyAttachSettings: TipAttachmentSettings;
 	standardTextAttachSettings: TipAttachmentSettings;
@@ -149,7 +137,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 
-	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private uiRouter: UIRouter, private stateInfoService: StateInfoService) { 
+	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private uiRouter: UIRouter, private stateInfoService: StateInfoService) {
   	}
 
 	ngOnInit(): void {
@@ -238,105 +226,37 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		return rows;
 	}
 
-	isNcLikeModule(module: string): boolean {
-		return this.ncLikeModules.includes(module);
-	}
-
 	initCA(): void {
-		let prom: Promise<void>;
-		if (this.isNcLikeModule(this.parentModule)) {
-			let promise1: Promise<caTypeRelations>;
-			if (this.parentModule == 'NC') {
-				promise1 = this.initNc();
-			} else if (this.parentModule == 'FME') {
-				promise1 = this.initFme();
-			} else if (this.parentModule == 'RSK') {
-				promise1 = this.initRsk();
-			} else if (this.parentModule == 'CM') {
-				promise1 = this.initCm();
-			}
-
-			prom = promise1.then(data => {
-				if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, MESSAGE_DIALOG_BOX.OK);
-				} else {
-					let intersect: CaType[] = [];
-					if (data.caRelation && data.caRelation.length > 0 && data.caTypeList && data.caTypeList.length > 0) {
-						if (this.parentModule == 'RSK') {
-							data.caRelation = data.caRelation.filter(relation => relation.riskImpact == this.params.parentRecord.maxRiskImpact);
-						}
-						for (let i = 0 ; i < data.caRelation.length ; i++) {
-							let res = data.caTypeList.find(item => item.type == data.caRelation[i].type);
-							if (res) {
-								intersect.push(res);
-							}
-						}
-					} else {
-						intersect = data.caTypeList;
-					}
-					this.caTypeListGridData = intersect;
-				}
-			});
-		} else {
-			prom = this.nonNC().then(data => {
-				if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, MESSAGE_DIALOG_BOX.OK);
-				} else {
-					this.caTypeListGridData = data.caTypes;
-				}
-			});
-		}
-		prom.then(() => {
-			if (this.caTypeListGridData.length > 1) {
-				showModal(this.caTypeModal.nativeElement);
-			} else if (this.caTypeListGridData.length == 1) {
-				this.createCaWithCaType(this.caTypeListGridData[0]);
+		let request: CaTypesRequestDTO = {
+			"moduleCode":    this.parentModule,
+			"typeCode":      this.getTypeCode(),
+			"typeRev":       this.params.moduleRev,
+			"maxRiskImpact": this.params.parentRecord.maxRiskImpact,
+			"businessUnit":  this.userData.businessUnit
+		};
+		this.angularDataService.getCaTypesToGenerateCa(request).pipe(map(response => response.body)).subscribe(data => {
+			if (data.message) {
+				this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
 			} else {
-				this.tipSharedService.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, MESSAGE_DIALOG_BOX.OK);
+				this.caTypeListGridData = data.caTypes;
+				if (this.caTypeListGridData.length == 1) {
+					this.createCaWithCaType(this.caTypeListGridData[0]);
+				} else {
+					showModal(this.caTypeModal.nativeElement);
+				}
 			}
 		});
 	}
 
-	initNc(): Promise<caTypeRelations> {
-		let params: NcTypeCaRelationRequestDTO = {
-			"businessUnit": this.userData.businessUnit,
-			"ncType":       this.params.parentRecord.ncType
+	getTypeCode(): string {
+		const typeMapping = {
+			'CH':  this.params.parentRecord.chType,
+			'CM':  this.params.parentRecord.cmType,
+			'FME': this.params.parentRecord.fmeType,
+			'NC':  this.params.parentRecord.ncType,
+			'RSK': this.params.parentRecord.rskType
 		};
-		return firstValueFrom(this.tipSharedService.angularDataService.getNcTypeCaRelation(params).pipe(map(response => response.body)));
-	}
-
-	initFme(): Promise<caTypeRelations> {
-		let params: FmeTypeCaRelationRequestDTO = {
-			"businessUnit": this.userData.businessUnit,
-			"fmeType":      this.params.parentRecord.fmeType,
-			"fmeTypeRev":   this.params.moduleRev
-		};
-		return firstValueFrom(this.tipSharedService.angularDataService.getFmeTypeCaRelation(params).pipe(map(response => response.body)));
-	}
-
-	initRsk(): Promise<caTypeRelations> {
-		let params: RskTypeCaRelationRequestDTO = {
-			"businessUnit": this.userData.businessUnit,
-			"rskType":      this.params.parentRecord.rskType,
-			"rskTypeRev":   this.params.moduleRev
-		};
-		return firstValueFrom(this.tipSharedService.angularDataService.getRskTypeCaRelation(params).pipe(map(response => response.body)));
-	}
-
-	initCm(): Promise<caTypeRelations> {
-		let params: CmTypeCaRelationRequestDTO = {
-			"businessUnit": this.userData.businessUnit,
-			"cmType":       this.params.parentRecord.cmType,
-			"typeRev":      this.params.moduleRev
-		};
-		return firstValueFrom(this.tipSharedService.angularDataService.getCmTypeCaRelation(params).pipe(map(response => response.body)));
-	}
-
-	nonNC(): Promise<CaTypesResponseDTO> {
-		let params: BaseRequestDTO = {
-			"businessUnit": this.userData.businessUnit,
-		};
-		return firstValueFrom(this.tipSharedService.angularDataService.getCaTypesListForSpc(params).pipe(map(response => response.body)));
+		return typeMapping[this.parentModule] || '';
 	}
 
 	selectedCaType() {
@@ -539,7 +459,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 							});
 							processPromises.push(promise);
 						} else if (caType.caTypeExt.discrepancyDesc) {
-							let promise = this.handleDefaultDiscrepanyData(caType).then(()=>{
+							let promise = this.handleDefaultDiscrepanyData(caType.caTypeExt.discrepancyDesc).then(()=>{
 								this.params.parentLines[index].loadDefaultDiscrepancyDesc = true;
 								this.params.parentLines[index].discrepSourceMtsn = this.discrepSourceMtsn;
 								this.params.parentLines[index].discrepSourceBU = this.userData.businessUnit;
@@ -596,8 +516,16 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.uiRouter.stateService.go('app.correctiveaction.caidentification', { "caType": caType, "caReturnState": this.stateInfoService.getCurrentState(), "fromModule": this.parentModule, "caDataInfo": caDataInfo, "isCreateFromOtherMod": true, "flowOverItemMasterDataSegments": true  });
-		
+		this.uiRouter.stateService.go('app.correctiveaction.caidentification', 
+			{ 	"caType": caType, 
+				"caReturnState": this.stateInfoService.getCurrentState(), 
+				"fromModule": this.parentModule, 
+				"caDataInfo": caDataInfo, 
+				"isCreateFromOtherMod": true, 
+				"flowOverItemMasterDataSegments": true,
+				"stateToReturnFromParent": this.params.stateToReturnFromParent  }
+			);
+
 	}
 
 	shouldLoadDefaultDiscrepancyData(lineData: LinkedCaCreationLineLetterType): boolean {
@@ -612,52 +540,21 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		return lodash.get(lineData, "discrepSourceMtsn", 0) > 0;
 	}
 
-	handleDefaultDiscrepanyData(caType: CaType): Promise<void> {
+	handleDefaultDiscrepanyData(discrepancyDesc: string): Promise<void> {
 		if (!this.caTypeDiscrepancyLoaded) {
 			this.caTypeDiscrepancyLoaded = true;
-			return this.getDefaultDiscrepancyDescData(caType)
+			return this.getDefaultDiscrepancyDescData(discrepancyDesc)
 				.then((discrepancyDescData)=>{
-					this.discrepSourceMtsn = discrepancyDescData.standMessMtsn || discrepancyDescData.standardTextMtsn;
+					this.discrepSourceMtsn = discrepancyDescData.standardTextMtsn;
 					this.setStandardTextAttachSettings(discrepancyDescData);
-					return this.copyAttachmentGrpFrmStandTextToDiscrepancy();
+					return this.copyAttachmentGrpFrmStandTextToDiscrepancy(discrepancyDescData.attachmentGrpTemplate);
 				});
 		} else {
 			return Promise.resolve();
 		}
 	}
 
-	getDefaultDiscrepancyDescData(caType: CaType): Promise<CaStdLines & GStandardText & {moduleType?: string}> {
-		let discrepancyDesc = caType.caTypeExt.discrepancyDesc;
-		let discrepancyDescTable = caType.caTypeExt.discrepancyDescTable;
-		if (discrepancyDescTable == 'CaStdLines') {
-			return this.getMessageNumFromCaStdLines (caType, discrepancyDesc);
-		} else if (discrepancyDescTable == 'GStandardText') {
-			return this.getMessageNumFromGStandardText (discrepancyDesc);
-		}
-	}
-
-	getMessageNumFromCaStdLines(caType: CaType, discrepancyDesc: string): Promise<CaStdLines & {moduleType?: string}>  {
-		let params: CaStdLinesRequestDTO = {
-			"businessUnit":   this.userData.businessUnit,
-			"caType":         caType.type,
-			"useCaToStdText": caType.useCaToStdText,
-			"messagenum":     discrepancyDesc
-		};
-
-		return firstValueFrom(this.tipSharedService.angularDataService.getStandardText(params).pipe(map(response => response.body)))
-			.then(result => {
-				if (result.message) {
-					let warningMessage = result.message;
-					this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-					return {};
-				} else {
-					this.discrepSourceModule = "CA";
-					return { ...result.standardTexts[0], "moduleType": this.discrepSourceModule };
-				}
-			});
-	}
-
-	getMessageNumFromGStandardText(discrepancyDesc: string): Promise<GStandardText & {moduleType?: string}> {
+	getDefaultDiscrepancyDescData(discrepancyDesc: string): Promise<GStandardText & {moduleType?: string}> {
 		let params: StandardTextListRequestDTO = {
 			"standardText": {
 				"appliesToCaDiscrepancy": 'T',
@@ -688,7 +585,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
 	}
 
-	copyAttachmentGrpFrmStandTextToDiscrepancy(): Promise<void> {
+	copyAttachmentGrpFrmStandTextToDiscrepancy(attachmentGrpTemplate?: number): Promise<void> {
 		let responsePromise = Promise.resolve();
 		if (this.standardTextAttachSettings.attachmentGrp != 0) {
 			let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
@@ -700,6 +597,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = attachmentGrpTemplate;
 
 			copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";

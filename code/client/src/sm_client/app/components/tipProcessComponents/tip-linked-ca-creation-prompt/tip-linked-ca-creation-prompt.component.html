@@ -9,7 +9,8 @@
                 <div class="col-sm-6">
                     <div class="pull-right">
                         <button id='tip-linked-ca-creation-prompt.componentButton1' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{vari[0].CANCEL}}</button>
-                        <button id='tip-linked-ca-creation-prompt.componentButton2' class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedCaType()">{{vari[0].OK}}</button>
+                        <button id='tip-linked-ca-creation-prompt.componentButton2' class="btn btn-md btn-primary" data-dismiss="modal" 
+                            [disabled]="!caTypeListGridData?.length" (click)="selectedCaType()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>

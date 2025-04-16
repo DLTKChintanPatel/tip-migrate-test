@@ -8,7 +8,8 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
-
+import { IPSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPSetupResponseDTO.model";
+import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
@@ -114,6 +115,12 @@ export class IpMainIdentService {
 
     getLocationFactoryRelList(params: LocationCodeListRequestDTO) {
         return this.angularDataService.getLocationFactoryRelList(params).pipe(map(response => response.body));
+    }
+
+    getIpSetup(): Observable<IPSetupResponseDTO> {
+        return this.angularDataService.getIpSetup().pipe(
+            map(response => response.body)
+        );
     }
 
 

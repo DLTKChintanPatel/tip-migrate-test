@@ -3,7 +3,7 @@ import { StateParams } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import $log from 'hlog';
 import lodash from "lodash";
-import { CaLineAny, CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
+import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
 import { NotificationService } from "../../../common/notification/notification.service";
@@ -29,7 +29,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent, getGridInstance, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent,gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -43,7 +43,8 @@ import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dat
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
-import { TIP_POPUP_IDS } from "../../common/enums-angular";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 
 
 @Component({
@@ -88,6 +89,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	caLineItemOrig: CaLineItem;
 	lookUpFieldsForWarning: string[] = [];
 	standardTextModalValue: string;
+	standardTextAttachTemplate: number;
 	warningYesNoMessage: string;
 	descValidFailedLetter: string;
 	loginIdContainer: string;
@@ -1312,7 +1314,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		//TODO - Handle all elements in screen in proper way, not just Date Containment Due
 		if (!this.lookUpUIElementById.get("dateContainmentDue").isReadOnly) {
-			if (this.caRecord && (this.caRecord.caStatus != 'NEW' || this.caLineItem.containImplemented == 'T')) {
+			if (!this.canEditDateContainmentDue()) {
 				this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
 			}
 		}
@@ -2115,7 +2117,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.updateDateContainmentDueInGridList(date);
 					if (this.shouldLoadDefaultDiscrepancyText()) {
 						this.handleCaDiscrepancyLineLoad();
-						this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(() => {
+						this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt.discrepancyDesc).then(() => {
 							this.userAcceptedAllWarnings = true;
 							this.saveData().then(() => {
 								this.userAcceptedAllWarnings = false;
@@ -2293,7 +2295,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caLineItem.containImplemented === 'T' ? this.caLineItem.dateContainComplete = dateToFrmtDate(today) : this.caLineItem.dateContainComplete = null;
 		this.caLineItem.containImplemented === 'T' ? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
 		this.dataModified();
-		if (this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW') {
+		if (this.canEditDateContainmentDue()) {
 			this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = false;
 		} else if (this.caRecord) {
 			this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
@@ -2383,12 +2385,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return this.caType.caTypeExt && this.caType.caTypeExt.discrepancyDesc && ((!this.isNullOrEmpty(this.caData.caResults.modLinkSn) && (!this.caData.caResults.discrepMtsn || this.caData.caResults.discrepMtsn == 0)) || this.isNullOrEmpty(this.caData.caResults.modLinkSn));
 	}
 
-	getStandardTextMemo(selectedRowData): Promise<void> {
+	getStandardTextMemo(selectedRowData: GStandardText): Promise<void> {
 		$log.info('getStandardTextMemo()', JSON.stringify(selectedRowData));
 		let standardTextMemoReqDto: MemoRequestDTO = {
-			"moduleType": selectedRowData.moduleType || "CA",
-			"rStatus": "A",
-			"mtsn": selectedRowData.standMessMtsn || selectedRowData.standardTextMtsn,
+			"moduleType": 	'G',
+			"rStatus": 	  	'A',
+			"mtsn": 	  	selectedRowData.standardTextMtsn,
 			"businessUnit": selectedRowData.businessUnit
 		};
 		let memoTextPromise = Promise.resolve();
@@ -2401,8 +2403,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.standardTextModalValue = '';
 		}
 		this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
-		this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
 		this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
 		return memoTextPromise;
 	}
 
@@ -2410,9 +2412,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.standardTextGridConfig = this.geStandardTextGridConfig();
 		this.standardTextModalValue = '';
 		this.standardTextAttachSettings.attachmentGrp = 0;
+		this.standardTextAttachTemplate = 0;
 
 		this.standardTextGridData = [];
-		let params1: any = {
+		let params: StandardTextListRequestDTO = {
 			"standardText": {
 				"appliesToCaDiscrepancy": 'T',
 				"businessUnit": this.userData.businessUnit,
@@ -2421,31 +2424,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"businessUnit": this.userData.businessUnit,
 			"rStatus": 'A'
 		};
-		if (this.domain.caData && this.domain.caData.caTypes && this.domain.caData.caTypes.useCaToStdText === 'T') {
-			params1.module = 'CA';
-			params1.type = this.domain.caData.caTypes.type;
+		if (this.domain.caData?.caTypes?.useCaToStdText === 'T') {
+			params.module = 'CA';
+			params.type = this.domain.caData.caTypes.type;
 		}
-		this.caDiscrepancyService.getStandardTextList(params1).subscribe(data1 => {
-			if (data1.message) {
-				this.tipSharedService.uiRouter.stateService.go('error', { "data": data1.message });
+		this.caDiscrepancyService.getStandardTextList(params).subscribe(data => {
+			if (data.message) {
+				this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
-				for (let standardText of data1.standardTextList) {
-					if (standardText.appliesToCaDiscrepancy == 'T') {
-						//Avoid duplicate insertions into the array
-						if (!this.standardTextGridData.some(e => (
-							e.messagenum === standardText.shortDesc &&
-							e.businessUnit === standardText.businessUnit))) {
-							this.standardTextGridData.push({
-								"moduleType": "G",
-								"messagenum": standardText.shortDesc,
-								"standMessMtsn": standardText.standardTextMtsn,
-								"attachmentGrp": standardText.attachmentGrp,
-								"attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-								"businessUnit": standardText.businessUnit
-							});
-						}
-					}
-				}
+				this.standardTextGridData = data.standardTextList;
 			}
 		});
 		showModal('#standardTextSelect');
@@ -2491,10 +2478,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         }
     }
 
-	actuallyAppendStandardText(appendOrReplace) {
+	actuallyAppendStandardText(appendOrReplace: string): Promise<void> {
 		let responsePromise = Promise.resolve();
-		if (this.standardTextAttachSettings.attachmentGrp != 0) {
-			var copyAttachmentsDTO: any = {
+		if (this.standardTextAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
+			let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
 				"copyFromAttachmentDTO": {},
 				"copyToAttachmentDTO": {}
 			};
@@ -2503,6 +2490,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardTextAttachTemplate;
 
 			copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
@@ -2529,9 +2517,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return responsePromise;
 	}
 
-	handleDefaultDiscrepanyDesc(caTypeExt) {
-		return this.getDefaultDiscrepanyDescData(caTypeExt.discrepancyDesc, caTypeExt.discrepancyDescTable).then((discrepancyDescData) => {
-			this.caLineItem.discrepMtsn = discrepancyDescData?.standMessMtsn || discrepancyDescData?.standardTextMtsn;
+	handleDefaultDiscrepanyDesc(discrepancyDesc: string): Promise<void> {
+		return this.getDefaultDiscrepanyDescData(discrepancyDesc).then((discrepancyDescData) => {
+			this.caLineItem.discrepMtsn = discrepancyDescData?.standardTextMtsn;
 			this.caLineItem.discrepModuleType = discrepancyDescData?.moduleType || "CA";
 			return this.getStandardTextMemo(discrepancyDescData).then(() => {
 				return this.actuallyAppendStandardText('R');
@@ -2539,35 +2527,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		});
 	}
 
-	getDefaultDiscrepanyDescData(discrepancyDesc, discrepancyDescTable) {
-		if (discrepancyDescTable == 'CaStdLines') {
-			return this.getMessagenumFromCaStdLines(discrepancyDesc);
-		} else if (discrepancyDescTable == 'GStandardText') {
-			return this.getMessagenumFromGStandardText(discrepancyDesc);
-		}
-	}
-
-	getMessagenumFromCaStdLines(discrepancyDesc: string) {
-		let params = {
-			"businessUnit": this.userData.businessUnit,
-			"caType": this.caData.caTypes.type,
-			"useCaToStdText": this.caData.caTypes.useCaToStdText,
-			"messagenum": discrepancyDesc
-		};
-
-		return firstValueFrom(this.caDiscrepancyService.getStandardText(params))
-			.then(data => {
-				if (data.message) {
-					let warningMessage = data.message;
-					this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-				} else {
-					return { ...data.standardTexts[0], "moduleType": "CA" };
-				}
-			});
-	}
-
-	getMessagenumFromGStandardText(discrepancyDesc: string) {
-		let params = {
+	getDefaultDiscrepanyDescData(discrepancyDesc: string): Promise<GStandardText & {moduleType?: string}> {
+		const params: StandardTextListRequestDTO = {
 			"standardText": {
 				"appliesToCaDiscrepancy": 'T',
 				"businessUnit": this.userData.businessUnit,
@@ -2581,8 +2542,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return firstValueFrom(this.caDiscrepancyService.getStandardTextList(params))
 			.then(data => {
 				if (data.message) {
-					let warningMessage = data.message;
-					this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+					this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 					return {};
 				} else {
 					return { ...data.standardTextList[0], "moduleType": "G" };
@@ -2931,4 +2891,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             this.saveData();
         }
     }
+
+	canEditDateContainmentDue(): boolean {
+		return this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' && this.caPwadmin?.allowDateContainEdit == "T";
+	}
 }

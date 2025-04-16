@@ -2,7 +2,6 @@
 
 import {Injectable} from '@angular/core';
 import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {EventQueueService} from '../../../appEvent/event.queue.service';
 import {DomainEventTypes, TabInfo} from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import {CodeMaintenanceDomainInterface} from '../../../interfaces/codeMaintenanceDomain.interface';
 import {BusinessUnitDTO} from "../../../common/dataservice/dto/businessUnitDTO.model";
@@ -12,9 +11,8 @@ import {AcItemMasterUiConfig} from "../../../common/dataservice/domain/acItemMas
 import {TipAttachmentBarComponent} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
 import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
-import CustomStore from 'devextreme/data/custom_store';
-import { TipPaginatedGridStateInfo } from '../../tipBasicComponents/grid/grid.types';
 import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
+import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes
     | "SET_CURRENT_SCREEN"
@@ -40,7 +38,7 @@ type HeaderDataType = {
 @Injectable({
     providedIn: 'root',
 })
-export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> {
+export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> implements DomainInterface, CodeMaintenanceDomainInterface<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> {
     currentRecordIndex: number;
     currentGridResults: (GetItemMasterQueryResponseObject) [];
     recordEdited: boolean;
@@ -67,7 +65,6 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     buObject: BusinessUnitDTO;
     parentBuObject: BusinessUnitDTO;
 
-    firstLoad: boolean;
     uiConfig: AcItemMasterUiConfig;
     uiConfigObject: AcItemMasterUiConfig;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
@@ -83,10 +80,6 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     currentSelectedUpdateTcBomRecord: SnLowerLevelByPnDTO;
     disableItemControlFields: boolean;
 
-    itemMasterGridData = [];
-    currentItemMasterRecordIndex = -1;
-    itemMasterList = [];
-
     intervalControlListGridData: GItemMasterIntControl[];
     intervalControlRecord: GItemMasterIntControl;
     intervalControlRecordIndex: number;
@@ -94,19 +87,9 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     intervalControlListGridGenericName: string;
     intervalControlDataFail: any;
     intervalControlDataGrid: GridComponent;
-    currentPageIndex: number;
-    pageSize: number;
-    pageCount: number;
-    totalCount: number;
-    selectedRowKeys: any[] = [];
-    allSelectedListRows: (GetItemMasterQueryResponseObject) [];
-    loadOptions:  { [key: string]: string };
-    gridStateInfo?: TipPaginatedGridStateInfo;
-    previousState: string;
-    allSelectedRecordIndex: number;
-    navigationList: any[];
-    navigationIndex: number | undefined;
-    navigationAcrossPagesFlag: boolean = false;
+
+	previousState: string;
+	isPivotGridUpdated: boolean;
 
     constructor() {
         super();
@@ -121,11 +104,8 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
 
-        this.itemMasterGridData = [];
-        this.currentItemMasterRecordIndex = -1;
         this.currentRecordIndex = -1;
         this.currentGridResults = [];
-        this.itemMasterList = [];
         this.gridSettings = {};
         this.headerDisable = false;
         this.intervalControlListGridData = [];
@@ -138,12 +118,9 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.allAttachmentBarComponents = [];
         this.clearUpdateTcBomModalProperties();
         this.clear();
-        this.navigationList = [];
-        this.navigationIndex = -1;
     }
 
     clearUpdateTcBomModalProperties() : void {
-        this.firstLoad = true;
         this.updateTcBomLowerList = [];
         this.isTraceByRecordChanged = false;
         this.updateTcBomListGridDataResult = [];
@@ -174,22 +151,10 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
         this.gridSettings = {};
         this.uiConfig = {};
         this.initGridStateInfo();
-        this.allSelectedListRows = [];
-        this.loadOptions = {};
     }
 
     initGridStateInfo() {
-        const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
-		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-				|| !this.previousState.includes('app.itemmaster') || isObjectNullOrEmpty(this.queryData)) {
-			this.gridStateInfo = {};
-			this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
-			this.gridStateInfo.pageData = new Map<number, any[]>();
-            this.gridStateInfo.selectedRowDataAcrossPages = new Map<number, object>();
-            this.gridStateInfo.selectedRowDataAcrossPagesList = [];
-			this.gridStateInfo.allSelectedRows = [];
-            this.gridStateInfo.listQueryInitiated = listQueryInitiated;
-		}
+		this.resetGridStateInfo("partNumber");
 	}
 
     getUpdateTcBomLowerList(): SnLowerLevelByPnDTO[] {
@@ -352,65 +317,4 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
             usingChildren: false
         };
     }
-
-    getListGridCurrentPageResults(): GetItemMasterQueryResponseObject[] {
-		if (this.gridStateInfo.pageData.has(this.gridStateInfo.currentPageIndex)) {
-			return this.gridStateInfo.pageData.get(this.gridStateInfo.currentPageIndex);
-		} else {
-			return [];
-		}
-	}
-
-    getListGridHeaderPageResults() : GetItemMasterQueryResponseObject[] {
-		if (this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-			return this.gridStateInfo.pageData.get(this.gridStateInfo.selectedHeaderRowPageIndex);
-		} else {
-			return [];
-		}
-	}
-
-    getAllSelectedDataAcrossPages() : GetItemMasterQueryResponseObject[] {
-        return [];
-    }
-
-    getCurrentPageSelectedRowsData(): GetItemMasterQueryResponseObject[] {
-		const currentPageIndex = this.gridStateInfo.currentPageIndex;
-		const currentPageData = this.gridStateInfo.pageData.has(currentPageIndex) ? this.gridStateInfo.pageData.get(currentPageIndex) : [];
-		const selectedRowIndexes = this.gridStateInfo.selectedRowIndexesInPage.has(currentPageIndex) ? this.gridStateInfo.selectedRowIndexesInPage.get(currentPageIndex) : [];
-
-		const selectedRowsData = [];
-		currentPageData.forEach((data, index) => {
-			if(selectedRowIndexes.includes(index)) {
-				selectedRowsData.push(data);
-			}
-		});
-
-		return selectedRowsData;
-	}
-    updateHeaderRowSelectedIndex(): void {
-		if (this.gridStateInfo.selectedHeaderRowIndex != null || !this.gridStateInfo.pageData.has(this.gridStateInfo.selectedHeaderRowPageIndex)) {
-			return;
-		}
-
-		const pageData = this.getListGridHeaderPageResults(); 
-		const selectedRow = pageData[this.gridStateInfo.selectedHeaderRowIndex];
-
-    if (this.currentSelectedRecord.partNumber !== selectedRow.partNumber) {
-			const selectedIndex = pageData.findIndex(data => data.partNumber === this.currentSelectedRecord.partNumber);
-			if(selectedIndex != -1) {
-				this.gridStateInfo.selectedHeaderRowIndex = selectedIndex;
-			}
-		}
-	}
-
-    getSelectedRowDataAcrossPages() : GetItemMasterQueryResponseObject[] {
-        if(this.gridStateInfo?.selectedRowDataAcrossPagesList){
-            const allRowData: GetItemMasterQueryResponseObject[] = this.gridStateInfo.selectedRowDataAcrossPagesList
-                                .map(entry => entry.rowData);
-            return allRowData;
-        }else{
-            return [];
-        }
-    }
-
 }

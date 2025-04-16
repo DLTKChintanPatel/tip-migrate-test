@@ -346,7 +346,8 @@
             </div>
             <div class="modal-footer">
                 <button id='auditResultButton11' type="button" class="btn btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='auditResultButton12' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="caTypeSelectOKClick()">{{vari[0].OK}}</button>
+                <button id='auditResultButton12' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" 
+                    [disabled]="!caTypeListGridData?.length" (click)="caTypeSelectOKClick()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -472,8 +473,6 @@
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 
 <tip-data-segment-find-form [lang]='vari[0]' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-
-<tip-memo-text-find-form [lang]='vari[0]' *ngIf="memoTextFindForm.componentLoaded" [moduleType]="'appliesToAmResult'" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
 
 <tip-standard-text-find-form 
     *ngIf="standardTextFindForm.componentLoaded"

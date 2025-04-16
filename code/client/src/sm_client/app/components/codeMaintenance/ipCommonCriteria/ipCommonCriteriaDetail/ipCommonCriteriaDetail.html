@@ -287,7 +287,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <button id='ipCommonCriteriaDetailButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
+                        <button id='ipCommonCriteriaDetailButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction() || !critRecord.ipCommCritPk" (click)="loadCustomElements()">
                             {{vari[0].CUSTOM}}
                         </button>
                     </div>

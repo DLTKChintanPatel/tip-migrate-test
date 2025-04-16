@@ -5,4 +5,5 @@ export interface StandardRemarkDTO {
      businessUnit?: string;
      standardTextMtsn?: number;
      attachmentGrp?: number;
+     attachmentGrpTemplate?: number;
 }

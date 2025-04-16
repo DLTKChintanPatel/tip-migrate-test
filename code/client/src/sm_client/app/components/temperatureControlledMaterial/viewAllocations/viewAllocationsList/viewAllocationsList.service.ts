@@ -10,6 +10,7 @@ import { TCMViewAllocationMassUpdateRequestDTO } from 'src/sm_client/app/common/
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { Observable } from 'rxjs';
 import { ViewAllocationQueryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationQueryResponseDTO.model';
+import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -541,6 +542,10 @@ getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipG
         map(res => res.body)
     );
 }
+
+  getModuleSetupData(params: ModuleSetupRequestDTO) {
+    return this.angularDataService.getModuleSetupData(params).pipe(map(response => response.body));
+  }
 
 }
 

@@ -1,4 +1,4 @@
-import { isNullOrEmptyString } from "./objectUtils";
+import { isNullOrEmptyString, isNullOrUndefined } from "./objectUtils";
 
 export function stripTagsAndWhitespaceFromHTML(memoText: string): string {
     if (memoText) {
@@ -59,4 +59,8 @@ export function stringifyWithCircularReference(obj): string {
 
 export function areNonEmptyEqualStrings(a: string, b:string): boolean {
     return !isNullOrEmptyString(a) && !isNullOrEmptyString(b) && a === b;
+}
+
+export function denullString(s: string): string {
+    return isNullOrUndefined(s) ? "" : s;
 }

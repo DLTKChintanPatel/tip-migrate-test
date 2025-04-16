@@ -1059,7 +1059,7 @@ public class NcTypeDAO extends BaseDAO {
         return ncType;
     }
     
-    public List<CaRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) throws Exception{
+    public List<CaRelationDTO> getNcTypeCaRelation(List<String> businessUnitList, String ncType) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaRelationDTO> criteria = builder.createQuery(CaRelationDTO.class);

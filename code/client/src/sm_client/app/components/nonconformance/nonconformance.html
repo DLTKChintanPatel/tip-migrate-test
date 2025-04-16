@@ -255,42 +255,6 @@
     </div>
 </div>
 
-
-<!-- NC Type Select -->
-<div class="modal" id="NcTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <tip-grid
-                                    #ncTypeGrid
-                                    [gridContainer]="ncTypeListGridContainer"
-                                    [stateGenericName]="ncTypeListGenericName"
-                                    [gridConfig]="ncTypeListGridConfig"
-                                    [gridHelper]="ncTypeListGridHelper"
-                                    [lang]="vari[0]"
-                                    [results]="ncTypeListGridData"
-                                ></tip-grid>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id='nonconformanceButton27' type="button" class="btn-sm" data-dismiss="modal" (click)="ncTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
-                <button id='nonconformanceButton28' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="typeSelectOkDisabled(ncTypeGrid)" 
-                    [hidden]="domain.pwAdmin.allowDocumentCreation =='F'" (click)="ncTypeSelectOkClick(ncTypeGrid)">{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Nc Document Reversal: Warning Model -->
 <div class="modal" id="ncDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
@@ -540,8 +504,8 @@
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input id='nonconformance6' type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="listOfAllNc"/>
-                                    <label>{{vari[0].PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
+                                    <input id='nonconformance8' type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="selectedNc"/>
+                                    <label>{{vari[0].PRINT_SELECTED_NONCONFORMANCES}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
@@ -552,8 +516,8 @@
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input id='nonconformance8' type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="selectedNc"/>
-                                    <label>{{vari[0].PRINT_SELECTED_NONCONFORMANCES}}</label>
+                                    <input id='nonconformance6' type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="listOfAllNc"/>
+                                    <label>{{vari[0].PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                         </fieldset>
@@ -1086,6 +1050,11 @@
 <nc-work-flow-hold-status-prompt lang="vari[0]" *ngIf="domain.ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
 <tip-5why-popup [lang]="vari[0]" [modalTitle]="fiveWhyPopUpTitle" *ngIf="domain.popup5WhyComponent.componentLoaded" [moduleType]="moduleName"></tip-5why-popup>
 <tip-popup [lang]="vari[0]" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="moduleName" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>
-    
+<tip-nc-type-list-modal 
+    #ncTypeListModal 
+    [lang]="vari[0]" 
+    *ngIf="ncTypeListModal.componentLoaded" 
+    (onOkClicked)="ncTypeSelectOkClick($event)"
+></tip-nc-type-list-modal>
     
     

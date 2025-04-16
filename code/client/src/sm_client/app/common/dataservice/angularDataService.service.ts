@@ -1,4 +1,3 @@
-// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
@@ -1020,8 +1019,6 @@ import { CheckModifyDTO } from './dto/checkModifyDTO.model';
 import { NcLetterRequestDTO } from './dto/ncLetterRequestDTO.model';
 import { NcClsLetterRequestDTO } from './dto/ncClsLetterRequestDTO.model';
 import { NcClsLetterResponseDTO } from './dto/ncClsLetterResponseDTO.model';
-import { CaStdLinesRequestDTO } from './dto/caStdLinesRequestDTO.model';
-import { CaStdLinesResponseDTO } from './dto/caStdLinesResponseDTO.model';
 import { SimpleCodeRequestDTO } from './dto/simpleCodeRequestDTO.model';
 import { DefectCodeResponseDTO } from './dto/defectCodeResponseDTO.model';
 import { DispositionCodeResponseDTO } from './dto/dispositionCodeResponseDTO.model';
@@ -1164,12 +1161,6 @@ import { NonconformanceCleanupRequestDTO } from './dto/nonconformanceCleanupRequ
 import { MassReassignCommNcCaRequestDTO } from './dto/massReassignCommNcCaRequestDTO.model';
 import { MassReassCommNcCaReesponseDTO } from './dto/massReassCommNcCaReesponseDTO.model';
 import { MassRecordLockRequestDTO } from './dto/massRecordLockRequestDTO.model';
-import { FmeTypeCaRelationRequestDTO } from './dto/fmeTypeCaRelationRequestDTO.model';
-import { RskTypeCaRelationRequestDTO } from './dto/rskTypeCaRelationRequestDTO.model';
-import { CmTypeCaRelationRequestDTO } from './dto/cmTypeCaRelationRequestDTO.model';
-import { CmTypeCaRelationResponseDTO } from './dto/cmTypeCaRelationResponseDTO.model';
-import { RskTypeCaRelationResponseDTO } from './dto/rskTypeCaRelationResponseDTO.model';
-import { FmeTypeCaRelationResponseDTO } from './dto/fmeTypeCaRelationResponseDTO.model';
 import { ChCustomDataGetResponseDTO } from './dto/chCustomDataGetResponseDTO.model';
 import { ChCustomDataGetRequestDTO } from './dto/chCustomDataGetRequestDTO.model';
 import { CreateMultiNcDTO } from './dto/createMultiNcDTO.model';
@@ -1835,7 +1826,6 @@ import { IpRecordDeleteRequestDTO } from './dto/ipRecordDeleteRequestDTO.model';
 import { IPInspectionResponseDTO } from "./dto/iPInspectionResponseDTO.model";
 import { IpFaiDetaillistRequestDTO } from "./dto/ipFaiDetaillistRequestDTO.model";
 import { IpFaiDetaillistResponseDTO } from "./dto/ipFaiDetaillistResponseDTO.model";
-import { InsertCommonCriteriaRequestDTO } from "./dto/insertCommonCriteriaRequestDTO.model";
 import { InsertCommonCriteriaResponseDTO } from "./dto/insertCommonCriteriaResponseDTO.model";
 import { DeleteInspectionRowRequestDTO } from "./dto/deleteInspectionRowRequestDTO.model";
 import { ToolNumberEnteredValidateRequestDTO } from "./dto/toolNumberEnteredValidateRequestDTO.model";
@@ -2086,7 +2076,6 @@ import { AmTypeToCaTypeListRequestDTO } from './dto/amTypeToCaTypeListRequestDTO
 import { AmApprovalRequestDTO } from './dto/amApprovalRequestDTO.model';
 import { AmApprovalResponseDTO } from './dto/amApprovalResponseDTO.model';
 import { AuditResultAddRequestDTO } from './dto/auditResultAddRequestDTO.model';
-import { CaTypesForAmRequestDTO } from './dto/caTypesForAmRequestDTO.model';
 import { CreateLinkedCAFromAMRequestDTO } from './dto/createLinkedCAFromAMRequestDTO.model';
 import { CriteriaDetailsResponseDTO } from './dto/criteriaDetailsResponseDTO.model';
 import { DeleteBlankResultRequestDTO } from './dto/deleteBlankResultRequestDTO.model';
@@ -2925,6 +2914,7 @@ import { SerialNumberByStepRequestDTO } from './dto/serialNumberByStepRequestDTO
 import { WorkinstructionListForWorkOrderRequestDTO } from './dto/workinstructionListForWorkOrderRequestDTO.model';
 import { SnToolUsageListDTO } from './dto/snToolUsageListDTO.model';
 import { SupplierPartNumberRelResponseDTO } from './dto/supplierPartNumberRelResponseDTO.model';
+import { CaTypesRequestDTO } from './dto/caTypesRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4406,7 +4396,7 @@ export class AngularDataService {
         return this.doPut<FindFormReceiverResponseDTO>('find/getReceiverList', params).pipe(map(response => response.body));
     }
 
-    getStandardDispositionList(params: StandardDispositionListRequestDTO) {
+    getStandardDispositionList(params: StandardDispositionListRequestDTO): Observable<StandardDispositionListResponseDTO> {
         return this.doPut<StandardDispositionListResponseDTO>('cm/getStandardDispositionList', params).pipe(
             map(response => response.body)
         )
@@ -4446,7 +4436,7 @@ export class AngularDataService {
         );
     }
 
-    getDmTypeList(params: DmTypeListRequestDTO) {
+    getDmTypeList(params: DmTypeListRequestDTO): Observable<HttpResponse<DmTypeListResponseDTO>>  {
         return this.doPut<DmTypeListResponseDTO>('dm/dmTypeList', params);
     }
 
@@ -4797,13 +4787,13 @@ export class AngularDataService {
         );
     }
 
-    getStandardRemarkMemo(params: MemoRequestDTO) {
+    getStandardRemarkMemo(params: MemoRequestDTO): Observable<MemoResponseDTO> {
         return this.doPut<MemoResponseDTO>('memo', params, true).pipe(
             map(response => response.body)
         );
     }
 
-    copyAttachments(params: AttachmentCopyRequestDTO) {
+    copyAttachments(params: AttachmentCopyRequestDTO): Observable<number> {
         return this.doPut<number>('copyAttachments', params).pipe(
             map(response => response.body),
         );
@@ -6730,10 +6720,6 @@ export class AngularDataService {
         return this.doPut<NcClsLetterResponseDTO>('nc/getNcSerialDispListWithLetterLine', params);
     }
 
-    getStandardText(params: CaStdLinesRequestDTO) {
-        return this.doPut<CaStdLinesResponseDTO>('ca/standardText', params);
-    }
-
     nonconformanceDefectCodes(request: SimpleCodeRequestDTO) {
         return this.doPut<DefectCodeResponseDTO[]>('Nonconformances/DefectCodes', request);
     }
@@ -7063,6 +7049,8 @@ export class AngularDataService {
     }
 
     getSerialNumberRange(params: SerialNumberRangeRequestDTO) {
+        params.activateSnSpecialChars = this.getUser().getUserData().businessUnitObj.activateSnSpecialChars == "T";
+        params.specialCharacters = this.getUser().getUserData().businessUnitObj.activateSnSpecialChars == "T" ? this.getUser().getUserData().businessUnitObj.specialCharacters : null
         return this.doPut<SerialNumberRangeResponseDTO>('getSerialNumberRange', params);
     }
 
@@ -7339,18 +7327,6 @@ export class AngularDataService {
 
     massLockRecords(params: MassRecordLockRequestDTO) {
         return this.doPut<RecordLockingResponseDTO>("performMassRecordLock", params, true);
-    }
-
-    getFmeTypeCaRelation(params: FmeTypeCaRelationRequestDTO) {
-        return this.doPut<FmeTypeCaRelationResponseDTO>('fme/getFmeTypeCaRelation', params);
-    }
-
-    getRskTypeCaRelation(params: RskTypeCaRelationRequestDTO) {
-        return this.doPut<RskTypeCaRelationResponseDTO>('rsk/getRskTypeCaRelation', params);
-    }
-
-    getCmTypeCaRelation(params: CmTypeCaRelationRequestDTO) {
-        return this.doPut<CmTypeCaRelationResponseDTO>('cm/getCmTypeCaRelation', params);
     }
 
     getSavedCustomElementDataForCh(params: ChCustomDataGetRequestDTO) {
@@ -10139,10 +10115,6 @@ export class AngularDataService {
         return this.doPut<CorrectiveActionResponseDTO>('ca/createLinkedCA', params);
     }
 
-    getCaTypesListForCaGeneration(params: CaTypesForAmRequestDTO) {
-        return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromAM', params);
-    }
-
     saveCa6MPopupData(params: Ca6MPopupDataDTO) {
         return this.doPut<BaseDTO>("ca/saveCa6MPopupData", params);
     }
@@ -10757,10 +10729,6 @@ export class AngularDataService {
         return this.doPut<AttachmentResponseDTO>('getAttachment', params);
     }
 
-    ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
-        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', params);
-    }
-
     ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
         return this.doPut<DeleteInspectionRowRequestDTO>('IPInspection/delete', params);
     }
@@ -10779,10 +10747,6 @@ export class AngularDataService {
 
     getSingleCommonCriteriaLookup(qryParms: SingleCommonCriteriaLookupRequestDTO) {
         return this.doPut<SingleCommonCriteriaLookupResponseDTO>('singleCommonCriteriaLookup', qryParms);
-    }
-
-    setInsertCommonCriteria(qryParms: InsertCommonCriteriaRequestDTO) {
-        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', qryParms);
     }
 
     addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {
@@ -13608,5 +13572,9 @@ saveOrUpdateAccessControlModule(params) {
 
     snDeleteToolList(params: SnToolUsageListDTO) {
         return this.doPut<BaseDTO>('sn/deleteToolList', params);
+    }
+
+    getCaTypesToGenerateCa(params: CaTypesRequestDTO): Observable<HttpResponse<CaTypesResponseDTO>> {
+        return this.doPut<CaTypesResponseDTO>('ca/getCaTypesToGenerateCa', params);
     }
 }

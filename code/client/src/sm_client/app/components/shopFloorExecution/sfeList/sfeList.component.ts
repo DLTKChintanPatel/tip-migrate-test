@@ -138,6 +138,23 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     ngOnDestroy(): void {
+        // MEMORY LEAK FIX: Clean up interval timers to prevent memory leaks
+        // These interval subscriptions are created in two places:
+        // 1. Lines ~653-656: When tracking elapsed time with startStampClick()
+        // 2. Lines ~1185-1190: During grid initialization for running timers
+        // Without this cleanup, these continue running in the background even after
+        // navigating away from this component, causing progressive browser slowdown
+        if (this.domain.current && this.domain.current.intervals) {
+            // Unsubscribe from each interval timer to stop background processing
+            this.domain.current.intervals.forEach(intervalTimer => {
+                if (intervalTimer) {
+                    intervalTimer.unsubscribe();
+                }
+            });
+            // Clear the array to help with garbage collection
+            this.domain.current.intervals = [];
+        }
+        // Call parent class destroy method to handle other cleanup
         super.onDestroy();
     }
 

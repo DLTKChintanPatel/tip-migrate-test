@@ -47,6 +47,7 @@ import { BaseDTO } from "../../common/dataservice/dto/baseDTO.model";
 import { NcSerialCreateListDTO } from "../../common/dataservice/dto/ncSerialCreateListDTO.model";
 import { Observable } from "rxjs";
 import { NcSerialMasterListResponseDTO } from "../../common/dataservice/dto/ncSerialMasterListResponseDTO.model";
+import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -434,6 +435,10 @@ export class NonconformanceService {
 
     getNcSerialDispListWithLetterLine(params: NcSerialCreateListDTO): Observable<NcSerialMasterListResponseDTO> {
         return this.angularDataService.getNcSerialDispListWithLetterLine(params).pipe(map(response => response.body));
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO) {
+        return this.angularDataService.getItemMaster(params).pipe(map(result => result.body));
     }
 }
 

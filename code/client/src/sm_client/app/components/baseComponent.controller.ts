@@ -712,7 +712,8 @@ class BaseComponentController {
     }
 
     regexFromCommaList(str) {
-        let reg = new RegExp(str.replace(/,/g, '|'));
+        let safeStr: string = str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        let reg = new RegExp(safeStr.replace(/,/g, '|'));
         return reg;
     }
 

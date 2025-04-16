@@ -40,6 +40,7 @@ import { AssetFamilyFindFormModule } from "../../common/findFormAngular/assetFam
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
 
 @NgModule({
     imports: [
@@ -84,6 +85,7 @@ import { CommodityFindFormModule } from "../../common/findFormAngular/commodityF
         ReassigneeFindFormModule,
         ProcessFindFormModule,
         CommodityFindFormModule,
+        CustomerFindFormModule,
         //Find form module imports - end
     ],
     declarations: [QueryBuilderComponent],

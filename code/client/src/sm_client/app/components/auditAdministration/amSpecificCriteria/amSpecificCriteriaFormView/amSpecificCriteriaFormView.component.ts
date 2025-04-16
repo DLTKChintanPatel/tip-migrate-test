@@ -9,7 +9,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
@@ -78,38 +78,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.changeRecordTo(this.domain.getNewRecord(this.userData));
-            this.createNewComment();
-            this.setMemoAndAttachment();
-        });
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.changeRecordTo(this.domain.currentSelectedRecord);
-            this.setMemoAndAttachment();
-        });
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
-            if (!this.validationCheck()){
-                TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar])
-                    .then(() => {
-                        this.saveData();
-                    });
-            }
-        });
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar])
-                .then(() => {
-                    this.changeRecordTo(this.domain.getCurrentSelectedRecord());
-                    this.setMemoAndAttachment();
-                });
-        });
-
-        this.getAttachmentSettings();
         this.loadDescriptionListsData();
-        this.changeRecordTo(this.domain.currentSelectedRecord);
-        this.setMemoAndAttachment();
     }
 
     ngOnDestroy(): void {
@@ -151,31 +120,14 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
-    changeRecordTo(record: AmCriteria) {
-        this.domain.record = record ? lodash.cloneDeep(record) : {};
-        this.recordChanged(this.domain.record);
-    }
-
     setMemoAndAttachment() : void {
-        const isAttachmentReadOnly = 
-            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) 
-            || this.domain.currentSelectedRecord?.rstatus == 'I' 
-            || this.domain.record.businessUnit != this.userData.businessUnit;
-
-        this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
-        this.instructionAttachSettings.businessUnit = lodash.get(this.domain.record, 'businessUnit');
-        this.instructionAttachSettings.isViewOnly = isAttachmentReadOnly;
-        this.dmTemplateAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
-        this.dmTemplateAttachSettings.businessUnit = lodash.get(this.domain.record, 'businessUnit');
-        this.dmTemplateAttachSettings.isViewOnly = isAttachmentReadOnly;
-        this.auditTextHistAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrpTemplate', 0);
-        this.auditTextHistAttachSettings.isViewOnly = isAttachmentReadOnly;
         this.getMemo();
+        this.getAttachmentSettings();
     }
 
     getAttachmentSettings() {
         this.instructionAttachSettings = {
-            isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.record.businessUnit != this.userData.businessUnit,
+            isViewOnly:          this.readOnly,
             moduleType:          "AM",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
@@ -186,7 +138,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             viewingDoc:          false
         };
         this.dmTemplateAttachSettings = {
-            isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.record.businessUnit != this.userData.businessUnit,
+            isViewOnly:          this.readOnly,
             moduleType:          "AM",
             canInsertAttachment: true,
             maxAttachmentSize:   0,
@@ -194,7 +146,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             canShowProprietary:  true,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            useDmTemplate:       true,
+            excludeDocRev:       true
         };
         this.auditTextHistAttachSettings = {
             isViewOnly:          true,
@@ -269,6 +223,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     }
 
     saveData() {
+        if (this.validationCheck()) {
+            return;
+        }
         if (this.domain.record && this.domain.record.partNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
         }
@@ -457,7 +414,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.readOnly = 
             this.domain.isViewOnly() 
             || (objectIsEmpty(record) && !this.domain.isNewRecord())
-            || this.domain.record.businessUnit != this.userData.businessUnit;
+            || this.domain.record.businessUnit != this.userData.businessUnit
+            || this.domain.record.rstatus == 'I';
+        this.setMemoAndAttachment();
     }
 
     updateDmWhereUsedList(): void {

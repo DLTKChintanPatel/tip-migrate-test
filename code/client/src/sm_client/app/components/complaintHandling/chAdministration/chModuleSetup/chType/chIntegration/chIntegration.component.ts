@@ -39,7 +39,8 @@ export class ChIntegrationComponent extends ChTypeCommonController implements On
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.ncTypes = data.ncTypeList.map(item => item.typeCode);
+                    let dupArr = data.ncTypeList.map(item => item.typeCode);
+                    this.domain.ncTypes=["",...dupArr];
                 }
             });
         }

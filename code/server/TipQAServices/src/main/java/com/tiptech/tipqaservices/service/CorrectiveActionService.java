@@ -10,13 +10,14 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
-import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
 import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
+import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
+import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
+import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
@@ -35,11 +37,13 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
+import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -67,7 +71,6 @@ import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocumentsRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CaMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
-import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetail;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeader;
@@ -83,10 +86,13 @@ import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
+import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
+import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
+import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
@@ -105,10 +111,12 @@ import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -211,8 +219,6 @@ import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseResponseDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
@@ -220,7 +226,6 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
@@ -266,6 +271,7 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -358,9 +364,6 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private SrSetupDAO srSetupDAO;
-
-    @Autowired
-    private CaStdLinesDAO caStdLinesDAO;
 
     @Autowired
     private NextDateInRange nextDateInRange;
@@ -482,6 +485,21 @@ public class CorrectiveActionService extends BaseDAO {
     @Autowired
     private UiLayoutService uiLayoutService;
 
+    @Autowired
+    private ChTypeDAO chTypeDAO;
+
+    @Autowired
+    private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private FmeTypeDAO fmeTypeDAO;
+
+    @Autowired
+    private NcTypeDAO ncTypeDAO;
+
+    @Autowired
+    private RskTypeDAO rskTypeDAO;
+
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -505,73 +523,6 @@ public class CorrectiveActionService extends BaseDAO {
         }
         return receivingCorrectiveActionResponseDTOList;
     }
-
-    // TODO Remove
-    /*public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception {
-        CaListResponseDTO response = new CaListResponseDTO();
-        QueryOptionsDTO qOptions = new QueryOptionsDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToView = allowDenyMap.get("CATypesView");
-        List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), userInfo.getRestrictCustomer(), request.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
-        List<CAListResultDTO> caRecords = new ArrayList<>();
-        
-        List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
-        
-        for (CAListResultDTO caRecord : tempCaRecords) {
-            expitems.add(new ExportItemDTO<>(caRecord.getCaPn(), caRecord.getProprietary(), caRecord.getCountryCode(), caRecord));
-        }
-        
-        List<CAListResultDTO> caRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
-
-        //Filter those which doesn't have cause code
-        for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
-            CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
-            if (("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())) && 
-                    !isNullorEmpty(userInfo.getRestrictSupplier())) {
-                caRecords.add(caRecord);
-            } else {
-                List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
-                boolean hasCauseCode = false;
-                for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
-                    hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
-                }
-                if (hasCauseCode) {
-                    caRecords.add(caRecord);
-                }
-            }
-
-        }
-
-        HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
-
-        //CATypes which are available to view and/or edit
-        for (String key : caTypesToView) {
-            caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-        }
-
-        //Keep CATypes which are available to view only(not available for edit)
-        for (String key : caTypesToEdit) {
-            caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
-        }
-
-        //Mark flag in read only CAs.
-        for (CAListResultDTO caRecord : caRecords) {
-            if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
-                caRecord.setIsCaViewOnly(Boolean.TRUE);
-            } else {
-                caRecord.setIsCaViewOnly(Boolean.FALSE);
-            }
-        }
-
-        //Set Pwadmin object for CA in response
-        CaPwadmin caPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
-
-        response.setCAResponseDTO(caRecords);
-        response.setCaPwadmin(caPwAdmin);
-        return response;
-    }*/
 
     private void appToFracas(StringBuilder sql) {
         sql.append("((EXISTS (SELECT CASN FROM CALINE_CA_CO \n");
@@ -2823,14 +2774,6 @@ public class CorrectiveActionService extends BaseDAO {
         }
     }
 
-    public CaStdLinesResponseDTO getStandardText(CaStdLinesRequestDTO req) {
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<CaStdLines> caStandardTexts = caStdLinesDAO.getStandardText(businessUnitList, req.getCaType(), req.getUseCaToStdText(), req.getMessagenum());
-        CaStdLinesResponseDTO response = new CaStdLinesResponseDTO();
-        response.setStandardTexts(caStandardTexts);
-        return response;
-    }
-
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHistDTO caType) throws Exception {
         BaseDTO response = new BaseDTO();
 //        boolean hasTaskPlan = true;
@@ -2992,39 +2935,6 @@ public class CorrectiveActionService extends BaseDAO {
             response.setMessage(createdCaInfo == null ? "ERROR ENCOUNTERED" : createdCaInfo.getMessage());
             response.setMessageType(createdCaInfo == null ? EnumTypes.MESSAGE_TYPE.ERROR : createdCaInfo.getMessageType());
         }
-        return response;
-    }
-
-    public CaTypesResponseDTO getCATypesToGenerateCAFromAM(CaTypesForAmRequestDTO request) throws Exception {
-        CaTypesResponseDTO response = new CaTypesResponseDTO();
-
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        AmType amTypeRecord = auditDAO.getAmType(request.getAmType(), request.getAmTypeRev(), buList);
-        List<String> caListBySecurityGrp = securityDAO.getUserCATypesCreate(userInfo.getBusinessUnit(), buList, userInfo.getSecurityGroups());
-        List<String> caTypesFromAmType = new ArrayList<>();
-        List<String> finalCaTypes = new ArrayList<>();
-
-        String module = "";
-        if (StringUtils.isNotEmpty(userInfo.getRestrictSupplier())) {
-            module = "PS";
-        }
-
-        if (amTypeRecord.getUseTypeToCaTypeRel().equals("T")) {
-            caTypesFromAmType = auditDAO.getCaTypesBasedOnAmType(request.getAmType(), buList);
-        }
-        if (caTypesFromAmType != null && !caTypesFromAmType.isEmpty()) {
-            for (int i = 0; i < caListBySecurityGrp.size(); i++) {
-                for (int j = 0; j < caTypesFromAmType.size(); j++) {
-                    if ((caListBySecurityGrp.get(i)).equals(caTypesFromAmType.get(j))) {
-                        finalCaTypes.add(caListBySecurityGrp.get(i));
-                    }
-                }
-            }
-        } else {
-            finalCaTypes = caListBySecurityGrp;
-        }
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(finalCaTypes, buList, module);
-        response.setCaTypes(caTypes);
         return response;
     }
 
@@ -3974,6 +3884,7 @@ public class CorrectiveActionService extends BaseDAO {
                 approvalReq.setCaWhoResp(req.getCaWhoResp());
                 approvalReq.setIsCreateApprovalGroup(req.getIsCreateApprovalGroup());
                 approvalReq.setIsInternalUser(req.getIsInternalUser());
+                approvalReq.setReassignTo(req.getCaWhoResp());
                 CaBaseDTO apprResponse = new CaBaseDTO();
                 addApprovalAftereProcessOrReversetoWA(fetched, caType, businessUnitList, approvalReq, apprResponse, false);
                 if(apprResponse.getIsCreateApprovalGroup() != null && apprResponse.getIsCreateApprovalGroup()) {
@@ -5015,5 +4926,58 @@ public class CorrectiveActionService extends BaseDAO {
         }
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaMarineLocationPopupList());
         return new BaseDTO();
+    }
+
+    public CaTypesResponseDTO getCaTypesToGenerateCa(CaTypesRequestDTO req) {
+        CaTypesResponseDTO response = new CaTypesResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        String useTypeToCaTypeRel;
+        switch (req.getModuleCode()) {
+            case "AM" -> {
+                AmType amType = auditDAO.getAmType(req.getTypeCode(), req.getTypeRev(), buList);
+                useTypeToCaTypeRel = isNull(amType) ? "F" : amType.getUseTypeToCaTypeRel();
+            }
+            case "CH" -> {
+                ChType chType = chTypeDAO.getChType(req.getTypeCode(), req.getTypeRev(), buList);
+                useTypeToCaTypeRel = isNull(chType) ? "F" : chType.getUseTypeToCaTypeRel();
+            }
+            case "CM" -> {
+                CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(req.getTypeCode(), req.getTypeRev(), buList);
+                useTypeToCaTypeRel = isNull(cmType) ? "F" : cmType.getUseCmTypeToCaTypeRel();
+            }
+            case "FME" -> {
+                FmeTypeHist fmeType = fmeTypeDAO.getFmeTypeHist(req.getTypeCode(), req.getTypeRev(), buList);
+                useTypeToCaTypeRel = isNull(fmeType) ? "F" : fmeType.getUseFmeTypeToCaTypeRel();
+            }
+            case "NC" -> {
+                NcTypeHist ncType = ncTypeDAO.getNcTypeHist(req.getTypeCode(), req.getTypeRev(), req.getBusinessUnit());
+                useTypeToCaTypeRel = isNull(ncType) ? "F" : ncType.getUseTypeToCaTypeRel();
+            }
+            case "RSK" -> {
+                RskTypeHist rskType = rskTypeDAO.getRskTypeHist(req.getTypeCode(), req.getTypeRev(), buList);
+                useTypeToCaTypeRel = isNull(rskType) ? "F" : rskType.getUseRskTypeToCaTypeRel();
+            }
+            default -> throw new IllegalStateException("Unexpected moduleCode value: " + req.getModuleCode());
+        }
+        Set<String> caTypeSet = new HashSet<>();
+        if ("T".equals(useTypeToCaTypeRel)) {
+            caTypeSet = correctiveActionDAO.getRelatedCaTypes(req, buList);
+        }
+        response.setCaTypes(getAllowedCaTypes(buList, caTypeSet, useTypeToCaTypeRel));
+        return response;
+    }
+
+    public List<CaType> getAllowedCaTypes(List<String> buList, Set<String> caTypeSet, String useTypeToCaTypeRel) {
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        String module = StringUtils.isNotEmpty(userInfo.getRestrictSupplier()) ? "PS" : "";
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, buList, module);
+        caTypes.sort(Comparator
+                .comparing(CaType::getTypeOrder, Comparator.nullsLast(Comparator.naturalOrder()))
+                .thenComparing(CaType::getType));
+        if ("T".equals(useTypeToCaTypeRel)) {
+            caTypes = caTypes.stream().filter(caType -> caTypeSet.contains(caType.getType())).toList();
+        }
+        return caTypes;
     }
 }

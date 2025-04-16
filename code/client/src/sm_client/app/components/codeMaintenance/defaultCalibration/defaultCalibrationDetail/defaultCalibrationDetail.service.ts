@@ -8,6 +8,9 @@ import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/g
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { IpCommonCriteriaBaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipCommonCriteriaBaseRequestDTO.model";
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model";
+import { Observable } from "rxjs";
+import { GtCalCriteriaSpecificCalibrationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model";
+import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
 
 @Injectable({
     providedIn : 'root'
@@ -27,7 +30,7 @@ export class DefaultCalibrationDetailService {
         );
     }
 
-    getMemoText(request: MemoRequestDTO) {
+    getMemoText(request: MemoRequestDTO): Observable<MemoResponseDTO> {
         return this.angularDataService.getMemo(request).pipe(
             map(response => response.body)
         );
@@ -39,7 +42,7 @@ export class DefaultCalibrationDetailService {
         );
     }
 
-    getDefaultCalibrationList(request: GtCalCriteriaSpecificCalibrationRequestDTO) {
+    getDefaultCalibrationList(request: GtCalCriteriaSpecificCalibrationRequestDTO): Observable<GtCalCriteriaSpecificCalibrationResponseDTO> {
         return this.angularDataService.getSpecificCalibrationList(request).pipe(
             map(response => response.body)
         );

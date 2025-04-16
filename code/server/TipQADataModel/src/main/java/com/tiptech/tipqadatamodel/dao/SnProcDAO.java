@@ -2477,7 +2477,7 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
         snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
 
-        if (!"".equals(serialNum) && (aRequest.isFromTestInspectScreen() && isNull(reInspectionValue))) {
+        if (!"".equals(serialNum) && (!aRequest.isFromTestInspectScreen() || (aRequest.isFromTestInspectScreen() && isNull(reInspectionValue)))) {
             Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(aRequest.getOperationCode(), aRequest.getBusinessUnit(), 
                     aRequest.getPartNumber(), serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub(), isFromInterface);
             snTransCurr.setReworkStep(rework ? "T" : "F");

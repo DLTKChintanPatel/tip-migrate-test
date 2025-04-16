@@ -11,7 +11,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { DefaultCalibrationCommonController } from '../defaultCalibrationCommon.controller';
-import { DefaultCalibrationDomain } from '../defaultCalibration.domain';
+import { DefaultCalibrationDomain, GtCalCriteriaExtendedType } from '../defaultCalibration.domain';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -29,6 +29,8 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 type selectType = {
     label?: string,
@@ -38,14 +40,14 @@ type selectType = {
 @Component({
 	selector: 'default-calibration-detail',
     templateUrl: './defaultCalibrationDetail.html'
-  })
+})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     gdtPrimaryList: string[];
     qtyTypeList: string[];
     isDataModified: boolean;
-    critRecord: any;       
+    critRecord: GtCalCriteriaExtendedType;
     isToolNumberDisable: boolean;
     specMinDisable: boolean;
     specMaxDisable: boolean;
@@ -116,25 +118,12 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 alert(this.critRecord.measurementType);
             }
         };
-
-        let ls = {
-            "cricDate": new Date()
-        };
-        this.critDate = ls.cricDate;
-
-
+        this.critDate = new Date();
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            if (this.domain.doCreateNew) {
-                this.createNewCrit();
-            } else {
-                this.loadDataOnScreen();
-            }
+            this.loadDataOnScreen();
         } );
-
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
         this.updateButtons();
     }
 
@@ -143,10 +132,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_DOMAIN_OBJ', () => {
             this.updateDomainCritObjectOnTabChange();
-        } );
-
-        this.subscribeToEventQueueService(this.domain, 'CREATE_NEW_CRIT', () => {
-            this.createNewCrit();
         } );
 
         this.subscribeToEventQueueService(this.domain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
@@ -163,7 +148,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     ngAfterViewInit() {
         this.defaultCalibrationGridHelper = new GridHelper(this.angularDataService, this.defaultCalibrationListGridContainer, this.defaultCalibrationHistoryListGenericName, this.defaultCalibrationDetailDataGrid.getGridInstance());
         this.defaultCalibrationGridConfig = this.listGetGridConfig();
-
         this.initAttachmentBars();
         this.getEditorConfig();
     }
@@ -215,11 +199,12 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         };
         this.defaultCalibrationDetailService.getDefaultCalibrationList(params).subscribe(data=>{
             if (data.message) {
-                this.specificCalibrationQueryWarningMessage = this.vari[0][data.message] || data.message;
+                this.specificCalibrationQueryWarningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(this.specificCalibrationQueryWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.critRecord = this.getCurrentBURelatedCriteria(data.gtCalCriteriaList);
-
+                if(!listNullOrEmpty(data.gtCalCriteriaList)) {
+                    this.critRecord = data.gtCalCriteriaList[0];
+                }
                 this.dataLoading = true;
                 this.preloadQtyType = true;
                 this.toleranceControlDisable = true;
@@ -251,11 +236,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                     if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                         this.loadInstructionMemoText();
                     }
-                    this.updateHeaderInfo( this.critRecord );
                     this.numberRowsPerPiece = this.critRecord.preloadQtyType == "S" ? false : true;
-                } else {
-                    this.domain.deleteDisable = true;
-                    this.updateHeaderInfo();
                 }
                 this.manageScreenAccess();
                 this.getValue();
@@ -266,32 +247,16 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         });
     }
 
-    getCurrentBURelatedCriteria(criteriaList: GtCalCriteria[]) {
-        if (!criteriaList || criteriaList.length == 0) {
-            return;
-        }
-        return criteriaList.find((element) => (element.businessUnit == this.userData.businessUnit && element.critCode == "DFLT"));
-    }
-
     manageScreenAccess () {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = this.domain.modifiedCritRecord || this.isDataModified ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        this.domain.accessType = this.userData.menuAccessMap.GTfrmGtDfltCrit477.accessType;
+        if ( this.domain.accessType != "E" || isObjectNullOrEmpty(this.critRecord) || (this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             this.preloadQtyType = true;
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.domain.deleteDisable = true;
-            if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != "E" ) {
-                this.domain.createNewDisable = true;
-            }
-        } else if ( this.domain.modifiedCritRecord || this.isDataModified ) {
-            this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true;
-        } else if ( this.domain.selectedListRow ) {
-            this.domain.createNewDisable = false;
-            this.domain.deleteDisable = false;
         }
         this.updateButtons();
     }
@@ -376,31 +341,32 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         this.dataChanged();
     }
 
-    loadInstructionMemoText () {
-        // crit instruction
+    loadInstructionMemoText(): Promise<void> {
         let memoTextReqDto: MemoRequestDTO = {
             "moduleType":   "GT",
             "rStatus":      "A",
             "mtsn":         this.critRecord.instMtsn,
-            "businessUnit": this.critRecord.businessUnit
+            "businessUnit": this.critRecord.businessUnit,
+            "useHistory":   'T'
         };
+        return new Promise<void>((resolve) => {
+            if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+                this.defaultCalibrationDetailService.getMemoText( memoTextReqDto ).subscribe( data => {
+                        if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                            this.dataLoading = true;
+                            this.critRecord.instText = data.memoHtml;
+                        } else {
+                            this.critRecord.instText = "";
+                        }
+                        this.dataLoading = false;
+                        resolve();
+                    } );
+            } else {
+                this.critRecord.instText = "";
+                resolve();
+            }
+        });
 
-        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.defaultCalibrationDetailService.getMemoText( memoTextReqDto ))
-                .then( data => {
-                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.dataLoading = true;
-                        this.critRecord.instText = data.memoHtml;
-                    } else {
-                        this.critRecord.instText = "";
-                    }
-                    this.dataLoading = false;
-                    return Promise.resolve();
-                } );
-        } else {
-            this.critRecord.instText = "";
-            return  Promise.resolve();
-        }
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted: any, resultElementArrayList: any, fieldName: string ) {
@@ -414,7 +380,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         }
     }
 
-    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: any[] ) {
+    getFieldValue ( fieldName: string, value: string, indexField: string, listOfObjects: GClassCode[] | GInspSkillLevel[] ) {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( ( item ) => {
@@ -424,33 +390,27 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 val = row[ fieldName ];
             }
         }
-        $log.info( "getFieldValue: ", val );
         return val;
     }
 
-    populateDescriptionField ( descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects ) {
-        console.log();
+    populateDescriptionField ( descToBeSet: string, descProperty: string, codePropertyNeedToBeMatched: string, listOfObjects: GClassCode[] | GInspSkillLevel[] ) {
         let value = this.getFieldValue( descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
-        $log.info( "populateDescriptionField: ", value );
         this[descToBeSet] = value;
         this.dataChanged();
     }
 
     visibleAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrpViewable = attachmentGrp;
-        this.critRecord.isVisibleAttachmentRevised = "T";
         this.dataChanged();
     }
 
     dmTemplateAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrpTemplate = attachmentGrp;
-        this.critRecord.isDmAttachmentRevised = "T";
         this.dataChanged();
     }
 
     instAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrp = attachmentGrp;
-        this.critRecord.isInstAttachmentRevised = "T";
     }
 
     updateDomainCritObjectOnTabChange () {
@@ -478,53 +438,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             this.isDataModified = true;
             this.domain.saveDataDisable = false;
         }
-    }
-
-    createNewCrit () {
-        this.domain.doCreateNew = false;
-        this.domain.recordCreationInProcess = true;
-        this.domain.saveDataDisable = false;
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
-        this.critRecord = {};
-        this.critRecord.measurementType = "A";
-        this.critRecord.units2 = "";
-        this.critRecord.classification = "";
-        this.critRecord.partNumber = null;
-        this.critRecord.operationCode = null;
-        this.critRecord.processCode = null;
-        this.critRecord.customerNumber = null;
-        this.critRecord.preloadQtyType = "1";
-        this.critRecord.forceCompReplacementCount = 0;
-        this.critRecord.attachmentGrpViewable = 0;
-        this.critRecord.attachmentGrp = 0;
-        this.critRecord.attachmentGrpTemplate = 0;
-        this.critRecord.toolNumbersRequired = "F";
-        this.critRecord.minimumNumberToolsRequired = 0;
-        this.critRecord.allowAttributeSpecs = "F";
-        this.critRecord.requireRevision = "F";
-        this.critRecord.isReviewTextRevised = "F";
-        this.critRecord.prvntIfPriorCritIncmp = "F";
-        this.critRecord.critSn = 0;
-        this.critRecord.measurementReq = "F";
-        this.critRecord.businessUnit = this.userData.businessUnit;
-        this.critRecord.accountability = "C";
-        this.critRecord.toleranceType = "T";
-        this.critRecord.critDate = null;
-        this.critDate = null;
-        this.dmTemplateAttachmentSettings.attachmentGrp = 0;
-        this.visibleAttachmentSettings.attachmentGrp = 0;
-        this.isToolNumberDisable = true;
-        this.critRecord.instText = "";
-        this.emptyDescriptionFields();
-        this.defaultPreloadDataCaptureInfo();
-        this.handleTolearenceTypeSelection();
-        this.updateHeaderInfo( this.critRecord );
-        if ( this.critRecord.classification ) {
-            this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
-        }
-        this.updateButtons();
-        this.dataChanged();
     }
 
     handleTolearenceTypeSelection () {
@@ -589,27 +502,44 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         this.dataChanged();
     }
 
+    /**
+     ** Since input type is "text" in html,
+     ** the numeric value is treated as string in browser,
+     ** even though we have defined the properties as number.
+     ** All the extra logic below is to work around that.
+     */
     calculateToleranceFieldValues () {
         if ( !this.dataLoading ) {
-            if ( this.critRecord.toleranceType == "B" && this.critRecord.target != null ) {
-                this.critRecord.specMin = parseFloat( this.critRecord.target ) - parseFloat( this.critRecord.bilateralTolerance );
-                this.critRecord.specMax = parseFloat( this.critRecord.target ) + parseFloat( this.critRecord.bilateralTolerance );
-                this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
-                this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
-                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
-                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
-                this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
-            }
-            if ( this.critRecord.toleranceType == "U" && this.critRecord.target != null ) {
-                this.critRecord.specMin = parseFloat( this.critRecord.target ) - parseFloat( this.critRecord.negativeTolerance );
-                this.critRecord.specMax = parseFloat( this.critRecord.target ) + parseFloat( this.critRecord.positiveTolerance );
-                this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
-                this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
-                this.critRecord.negativeTolerance = this.convertToDecimalPlaces( this.critRecord.negativeTolerance );
-                this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
+            const processedValues = this.handleNumericValues();
+            if(!isNaN(processedValues.target)) {
+                if(this.critRecord.toleranceType == "B" && !isNaN(processedValues.bilateralTolerance)) {
+                    this.critRecord.specMin = this.convertToDecimalPlaces(processedValues.target - processedValues.bilateralTolerance);
+                    this.critRecord.specMax = this.convertToDecimalPlaces(processedValues.target + processedValues.bilateralTolerance);
+                } else if(this.critRecord.toleranceType == "U" && !isNaN(processedValues.negativeTolerance) && !isNaN(processedValues.positiveTolerance)) {
+                    this.critRecord.specMin = this.convertToDecimalPlaces(processedValues.target - processedValues.negativeTolerance);
+                    this.critRecord.specMax = this.convertToDecimalPlaces(processedValues.target + processedValues.positiveTolerance);
+                }
             }
             this.dataChanged();
         }
+    }
+
+    handleNumericValues() {
+        //* Number(null) = Number("") = 0
+        //* Empty field should not be replaced with 0.
+        const processedValues = {
+            target              : isNullOrEmptyString(this.critRecord.target) ? NaN : Number(this.critRecord.target),
+            bilateralTolerance  : isNullOrEmptyString(this.critRecord.bilateralTolerance) ? NaN : Number(this.critRecord.bilateralTolerance),
+            negativeTolerance   : isNullOrEmptyString(this.critRecord.negativeTolerance) ? NaN : Number(this.critRecord.negativeTolerance),
+            positiveTolerance   : isNullOrEmptyString(this.critRecord.positiveTolerance) ? NaN : Number(this.critRecord.positiveTolerance)
+        }
+
+        this.critRecord.target              = isNaN(processedValues.target) ? this.critRecord.target : this.convertToDecimalPlaces(processedValues.target);
+        this.critRecord.bilateralTolerance  = isNaN(processedValues.bilateralTolerance) ? this.critRecord.bilateralTolerance : this.convertToDecimalPlaces(processedValues.bilateralTolerance);
+        this.critRecord.negativeTolerance   = isNaN(processedValues.negativeTolerance) ? this.critRecord.negativeTolerance : this.convertToDecimalPlaces(processedValues.negativeTolerance);
+        this.critRecord.positiveTolerance   = isNaN(processedValues.positiveTolerance) ? this.critRecord.positiveTolerance : this.convertToDecimalPlaces(processedValues.positiveTolerance);
+
+        return processedValues;
     }
 
     emptyCharecteristicFields () {
@@ -623,9 +553,9 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         }
     }
 
-    convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
-            return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
+    convertToDecimalPlaces(fieldValue?: number): number {
+        if (!isNullOrUndefined(fieldValue) && !isNaN(fieldValue) && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+            return Number(fieldValue.toFixed(this.critRecord.minimumDecimalPrecision));
         }
         return fieldValue;
     }
@@ -662,9 +592,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         gridConfig.columns = this.defaultCalibrationDetailService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
         gridConfig.paging = {
             "enabled": false
         };
@@ -672,16 +599,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             "mode": "virtual"
         };
         gridConfig.height = 300;
-        
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady( e );
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-
         gridConfig.stateStoring = this.defaultCalibrationGridHelper.initGridStateStoring()
         gridConfig.toolbar = this.defaultCalibrationGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -719,7 +636,6 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

@@ -294,8 +294,8 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         this.dataChanged();
     }
 
-    valueChanged(e: ValueChangedEvent, options: any): void {
-        options.setValue(e.value);
+    valueChanged(e, options: any): void {
+        options.key.emailTo = e;
         options.key.isModified = true;
         this.dataChanged();
     }

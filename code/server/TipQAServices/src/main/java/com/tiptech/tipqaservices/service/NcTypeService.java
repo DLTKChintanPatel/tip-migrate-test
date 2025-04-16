@@ -71,11 +71,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import static java.util.Objects.isNull;
@@ -132,6 +129,9 @@ public class NcTypeService {
     
     @Autowired
     private  DefectCodesDAO  defectCodesDAO;
+
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
         NcTypeHistoryListResponseDTO response = new NcTypeHistoryListResponseDTO();
@@ -141,19 +141,11 @@ public class NcTypeService {
         return response;
     }
     
-    public NcTypeCaRelationResponseDTO getNcTypeCaRelation(NcTypeCaRelationRequestDTO request) throws Exception{
+    public NcTypeCaRelationResponseDTO getNcTypeCaRelation(NcTypeCaRelationRequestDTO request) {
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setCaRelation(ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType()));
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, "");
-        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
-            CaType caType1 = (CaType) o1;
-            CaType caType2 = (CaType) o2;
-            return (caType1.getType().compareTo(caType2.getType()));
-        });
-        response.setCaTypeList(caTypes);
+        response.setCaTypeList(correctiveActionService.getAllowedCaTypes(businessUnitList, null, "F"));
         return response;
     }
   

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils';
@@ -12,6 +12,10 @@ import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { StandardRemarkDTO } from 'src/sm_client/app/common/dataservice/dto/standardRemarkDTO.model';
+import { UserData } from 'src/sm_client/app/common/user/user';
+import { StandardRemarkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardRemarkRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 
 @Component({
   selector: 'tip-standard-text-find-form',
@@ -26,13 +30,14 @@ export class StandardTextFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    userData: any;
+    userData: UserData;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<StandardRemarkDTO> = {};
     editorConfig: Properties;
     attachmentSettings: TipAttachmentSettings;
     memoText: string;
     copyToAttachmentDTO: AttachmentRequestDTO;
+    attachmentGrpTemplate: number;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
@@ -68,13 +73,14 @@ export class StandardTextFindFormComponent implements OnInit {
         this.editorConfig = FindFormTextAttachmentUtils.getDefaultFindFormTextEditorConfig();
     }
 
-    getMemoTextAndAttachment (rowdata) {
-        let param = {
+    getMemoTextAndAttachment(rowdata: StandardRemarkDTO): void {
+        const param: MemoRequestDTO = {
             "moduleType": 'G',
             "businessUnit": rowdata.businessUnit,
             "rStatus": 'A',
             "mtsn": rowdata.standardTextMtsn
         };
+        this.attachmentGrpTemplate = rowdata.attachmentGrpTemplate;
         this.attachmentSettings.attachmentGrp = rowdata.attachmentGrp;
         this.attachmentSettings.businessUnit = rowdata.businessUnit;
         this.angularDataService.getStandardRemarkMemo( param ).subscribe( data => {
@@ -105,12 +111,13 @@ export class StandardTextFindFormComponent implements OnInit {
     }
 
     copyAttachments() {
-        const copyAttachmentsDTO = {
+        const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             "copyFromAttachmentDTO": {
-                "moduleType": this.attachmentSettings.moduleType,
-                "rStatus": "A",
-                "businessUnit": this.attachmentSettings.businessUnit,
-                "attachmentGrp": this.attachmentSettings.attachmentGrp,
+                "moduleType":            this.attachmentSettings.moduleType,
+                "rStatus":               "A",
+                "businessUnit":          this.attachmentSettings.businessUnit,
+                "attachmentGrp":         this.attachmentSettings.attachmentGrp,
+                "attachmentGrpTemplate": this.attachmentGrpTemplate
             },
             "copyToAttachmentDTO":   this.copyToAttachmentDTO
         };
@@ -122,8 +129,8 @@ export class StandardTextFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
 
-        let params = {
-            businessUnit : this.businessUnit,
+        const params: StandardRemarkRequestDTO = {
+            businessUnit : this.businessUnit || this.userData.businessUnit,
             module : this.module,
             shortDesc : this.findFormData.shortDesc,
         }
@@ -151,7 +158,7 @@ export class StandardTextFindFormComponent implements OnInit {
             ...rowdata[0]
         }
 
-        if(this.attachmentSettings.attachmentGrp ) {
+        if (this.attachmentSettings.attachmentGrp || this.attachmentGrpTemplate) {
             this.copyAttachments().subscribe(res => {
                 if(res) {
                  okClickEvent.attachmentGrp = res;

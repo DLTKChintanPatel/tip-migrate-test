@@ -13,6 +13,7 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
+import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
 
 
 export class BusinessUnitSetupCommonController extends BaseComponentController {
@@ -202,8 +203,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     // save data
     saveData() {
-        if (!this.domain.currentBuRecord.businessUnit || (this.domain.newRec && this.domain.currentBuRecord.businessUnit.length < 3)) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT, this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (!this.validateBURecordBeforeSave()) {
             return;
         }
 
@@ -471,6 +471,20 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     isGet() {
         return !this.domain.saveDataDisable || this.domain.createNewDisable || this.domain.screenIsViewOnly || this.domain.accessType != 'E';
+    }
+
+    validateBURecordBeforeSave(): boolean {
+        let validationMessage: string; 
+        if (!this.domain.currentBuRecord.businessUnit || (this.domain.newRec && this.domain.currentBuRecord.businessUnit.length < 3)) {
+            validationMessage = this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT;
+        } else if(this.domain.currentBuRecord.activateSnSpecialChars == 'T' && isNullOrEmptyZeroAsNotNull(this.domain.currentBuRecord.specialCharacters)) {
+            validationMessage = this.vari[0].PLEASE_ENTER_ONE_OR_MORE_COMMA_DELIMITED_SPECIAL_CHARACTERS_BEFORE_CONTINUING;
+        } else {
+            return true;
+        }
+
+        this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return false;
     }
 
 }

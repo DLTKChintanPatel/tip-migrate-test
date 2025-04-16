@@ -21,9 +21,9 @@
                 </div>
                 <div class="col-md-8 col-sm-8">
                     <button id='specificCriteriaButton1' class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
-                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0)" (click)="openCopyWizard()">{{vari[0].COPY_WIZARD}}</button>
-                    <button id='specificCriteriaButton3' class="btn btn-md btn-default" *ngIf="domain.ipSetup?.enableIpCriteriaImport === 'T' && domain.ipPwadmin?.allowIpCriteriaImport === 'T'" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0)"
-                         (click)="importIpCriteria()">{{vari[0].IMPORT_CRITERIA}}</button>
+                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="domain.viewOnly" (click)="openCopyWizard()">{{vari[0].COPY_WIZARD}}</button>
+                    <button id='specificCriteriaButton3' class="btn btn-md btn-default" *ngIf="domain.ipSetup?.enableIpCriteriaImport === 'T' && domain.ipPwadmin?.allowIpCriteriaImport === 'T'" 
+                        [disabled]="domain.viewOnly" (click)="importIpCriteria()">{{vari[0].IMPORT_CRITERIA}}</button>
                 </div>
             </div>
         </div>
@@ -112,7 +112,7 @@
 <tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
 <tip-process-find-form [lang]="vari[0]" *ngIf="processFindForm.componentLoaded" (onOkClicked)="processFindFormGridClickOK($event)"></tip-process-find-form>
 <tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form [lang]="vari[0]" [modalClass]="'modal2'" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 
 <!-- Copy Wizard Modal -->

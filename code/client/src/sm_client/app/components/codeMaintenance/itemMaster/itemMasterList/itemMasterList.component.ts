@@ -47,8 +47,7 @@ import {listNullOrEmpty} from "../../../../utils/listUtils";
 import lodash from 'lodash';
 import { GetItemMasterQueryRequestDTO } from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
-import { LoadOptions } from "devextreme/data";
-import { isNullOrEmpty, isNullOrUndefined } from "../../../../utils/objectUtils";
+import { isNullOrUndefined } from "../../../../utils/objectUtils";
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { GetItemMasterQueryResponseDTO } from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
 import {frmtDateToDate} from "../../../../utils/dateUtils";
@@ -136,6 +135,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     isExporting: boolean = false;
     customStore: CustomStore;
     isActive: boolean = true;
+    isPivotGridUpdated: boolean = false;
 
     constructor(itemMasterListService: ItemMasterListService,
                 itemMasterDomain: ItemMasterDomain, public tipSharedService: TipSharedService) {
@@ -157,7 +157,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.pivotContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_CONTAINER;
         this.pivotGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_GENERIC_NAME;
         this.isActive = this.domain.queryData.activeDeactive;
-        this.domain.gridStateInfo.listQueryInitiated  = false;
+        this.isPivotGridUpdated = false;
+		this.domain.isPivotGridUpdated = false;
 
         this.subscribeToEventQueueService(this.domain, "RELOAD_ITEM_MASTER_LIST", () => {
             this.refreshData();
@@ -190,8 +191,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         }
         this.setupGrid();
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent.getPivotInstance());
-        this.pivotGridConfig = this.getPivotGridConfig();
     }
+	
     getItemListGridConfig(): TipGridConfig<GetItemMasterQueryResponseObject> {
         let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         this.firstLoad = true;
@@ -207,12 +208,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         
         gridConfig.groupPanel = {
             "visible": true
-        };
-       
-        gridConfig.selection = {"mode": this.isActive ? 'multiple' : 'single', 
-            "allowSelectAll": true,
-            "showCheckBoxesMode": 'always',
-            "selectAllMode": 'page'
         };
 
         const superOnContentReady = gridConfig.onContentReady;
@@ -238,132 +233,42 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             superOnIninitialized(e);
                
         };
-
-        gridConfig.onExporting = (e) => { 
-            GridHelper.handleExporting(e, (value) => this.isExporting = value)
-        };
+		
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
 
         return gridConfig;
+    }      
+
+    openPivotGrid() {
+		if(!this.domain.isPivotGridUpdated) {
+			this.setPivotGridConfig();
+			this.updatePivotDataSource();
+			this.domain.isPivotGridUpdated = true;
+		}
+	}
+
+    setPivotGridConfig(): void {
+        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
+        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
     }
 
-    
-    updateSelectedRowsForNewPageSize(oldPageSize: any, newPageSize: any) {
-        const updatedSelectedRows: TipPaginatedGridRowMetaData[] = [];
-
-        this.domain.gridStateInfo?.selectedRowDataAcrossPagesList.forEach(selectedRow => {
-          // Calculate the absolute position of the row across all pages
-          const absoluteRowPosition = 
-            (selectedRow.pageIndex * oldPageSize) + selectedRow.rowIndex;
-    
-          // Calculate new page index and row index based on new page size
-          const newPageIndex = Math.floor(absoluteRowPosition / newPageSize);
-          const newRowIndex = absoluteRowPosition % newPageSize;
-    
-          // Create updated row entry
-          updatedSelectedRows.push({
-            ...selectedRow,
-            pageIndex: newPageIndex,
-            rowIndex: newRowIndex
-          });
-        });
-
-        console.log("onOptionChanged updateSelectedRowsForNewPageSize updatedSelectedRows", updatedSelectedRows);
-    
-        // Update the selected rows list
-        this.domain.gridStateInfo.selectedRowDataAcrossPagesList = [];
-        this.domain.gridStateInfo.selectedRowDataAcrossPagesList.push(...updatedSelectedRows);
+    updatePivotDataSource() {
+        const params = this.prepareParamsForQuery();
+        params.requireTotalCount = true;
+		this.performItemMasterListQuery(params, true).then((data) => {
+			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+		});
     }
-    
-
-    onSelectionChangedHandler(e){
-        const dataGrid = this.dataGrid.getGridInstance();
-        const currentPageRowKeys = dataGrid.getDataSource().items().map((row: any) => row.id);
-        const addedKeys = e.selectedRowKeys.filter((key: any) => !this.domain.selectedRowKeys.includes(key));
-        const selectedRowOnCurrentPage = addedKeys.find(key => 
-            currentPageRowKeys.includes(key)
-        );
-
-        const currentPage = dataGrid.pageIndex(); // Get the current page index
-       
-        this.domain.allSelectedListRows = e.selectedRowsData;
-        if (selectedRowOnCurrentPage) {
-            GridHelper.scrollToSelectedListRowStandard(dataGrid);
-        }
-        
-        const currentPageKeys = this.domain.gridStateInfo.selectedRowDataAcrossPagesList
-        .filter((entry) => entry.pageIndex === currentPage) // Check if pageIndex matches
-        .map((entry) => entry.rowData?.partNumber?.toString() ?? "");  
-        
-        const removedKeys = currentPageKeys.filter((key: any) => !e.selectedRowKeys.includes(k => k.toString().includes(key))); 
-        this.deselectRecordAndUpdateSelectionMapAccrossPages(removedKeys);
-        this.selectCurrentRecordAndSetInHeader(e.selectedRowsData, dataGrid);
-    
-    }
-    deselectRecordAndUpdateSelectionMapAccrossPages(removedKeys: any[]) {
-    if (removedKeys.length > 0) {
-        removedKeys.forEach((key: any) => {
-            const indexToRemove = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.findIndex(
-                (entry) => entry.rowData?.partNumber === key
-              );
-           
-            if (indexToRemove !== -1) {
-                const listLengthBeforeRemoval = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length;
-                this.domain.gridStateInfo.selectedRowDataAcrossPagesList.splice(indexToRemove, 1);
-                if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length > 0 && indexToRemove == listLengthBeforeRemoval-1 ){
-                    this.domain.allSelectedRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length-1;
-                }
-            }
-            
-            setTimeout(() => { 
-            if(key.toString().trim() === this.domain.currentSelectedRecord?.partNumber?.toString().trim() && this.domain.getSelectedRowDataAcrossPages().length > 0 && !isNullOrUndefined(this.domain.allSelectedRecordIndex) && Number(this.domain.allSelectedRecordIndex) > -1){
-                let updateSelectedRowData = this.domain.getSelectedRowDataAcrossPages()[this.domain.allSelectedRecordIndex];
-                this.setRecord(updateSelectedRowData);
-                this.domain.setCurrentSelectedRecord(updateSelectedRowData);    
-            }
-            }, 1000);
-        });
-    }
-    }
-    selectCurrentRecordAndSetInHeader(selectedRowsData: any, dataGrid: dxDataGrid<any, any>) {
-        console.log("onSelectionChangedHandler currentSelectedRecord", this.domain.currentSelectedRecord);
-        if (selectedRowsData.length > 0 ){
-            let selectedRowData = selectedRowsData[selectedRowsData.length-1]; 
-           
-            if (selectedRowData) {
-                const visibleRows = dataGrid.getVisibleRows();
-                const rowIndex = visibleRows.findIndex(
-                    row => row.data.partNumber === selectedRowData.partNumber
-                );
-                
-                if (rowIndex >= 0) {
-                    this.domain.currentRecordIndex = rowIndex;
-                    this.domain.currentPageIndex = dataGrid.pageIndex();
-                    
-                    const entryToAdd = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.find(
-                        (entry) => entry.rowData.partNumber === selectedRowData.partNumber
-                      );
-
-                    if(!entryToAdd){
-                        this.setRecord(selectedRowData);
-                        this.domain.setCurrentSelectedRecord(selectedRowData);
-                        let objectRowMetaData: TipPaginatedGridRowMetaData = {rowIndex: rowIndex, pageIndex: dataGrid.pageIndex(), rowData: selectedRowData};
-                        this.domain.gridStateInfo?.selectedRowDataAcrossPagesList?.push(objectRowMetaData);
-                        this.domain.allSelectedRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.length-1;
-                    }
-                }
-        }    
-        }
-        
-    }
-    
 
     refreshData() {
         if ( this.domain.queryData ) {
-           this.domain.gridStateInfo.listQueryInitiated = true;
-           this.loadGridData();
+            if (this.dataGrid && this.dataGrid.getGridInstance()) {
+                this.dataGrid.getGridInstance().clearSelection();
+            }           
+            this.loadGridData();
+            this.domain.isPivotGridUpdated = false;
         }
     }
 
@@ -375,25 +280,29 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     setupGrid(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.domain.gridStateInfo.listQueryInitiated = true;
-        this.domain.initGridStateInfo();
         this.loadGridData();
     }
 
     loadGridData(): void {
-        let params: GetItemMasterQueryRequestDTO = {
-            ...this.domain.queryData
-        };
-        params.dateModifiedFrom = this.domain.queryData.dateModifiedFrom ? dateToFrmtDate(this.domain.queryData.dateModifiedFrom) : this.domain.queryData.dateModifiedFrom;
-        params.dateModifiedTo = this.domain.queryData.dateModifiedTo ? dateToFrmtDate(this.domain.queryData.dateModifiedTo) : this.domain.queryData.dateModifiedTo;
-        params.maxRecordCount = this.userData.setupObj.maxRecordCount;
-        if(this.domain.loadOptions && Object.keys(this.domain.loadOptions).length > 0)
-        {
-            params.loadOptions = this.domain.loadOptions;
-        } 
+        let params: GetItemMasterQueryRequestDTO = {};
+
+		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+			params = { RStatus: 'A', rStatus: 'A', businessUnit: this.userData.businessUnit };
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
+		} else {
+			params = this.prepareParamsForQuery();
+            params.loadOptions = {};
+			if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
+				params.loadOptions = this.domain.gridStateInfo.loadOptions;
+			} 
+            if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
+                let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
+                params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+            }
+		}
         
-        this.convertCheckBoxToValues(params);
         this.itemMasterdata = {};
+        this.domain.isPivotGridUpdated = false;
 
         if (params) {
             this.setupCustomStoreForQuery(params);        
@@ -401,12 +310,21 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         
     }
 
+    prepareParamsForQuery() {
+        let params: GetItemMasterQueryRequestDTO = {
+            ...this.domain.queryData
+        };
+        params.dateModifiedFrom = this.domain.queryData.dateModifiedFrom ? dateToFrmtDate(this.domain.queryData.dateModifiedFrom) : this.domain.queryData.dateModifiedFrom;
+        params.dateModifiedTo = this.domain.queryData.dateModifiedTo ? dateToFrmtDate(this.domain.queryData.dateModifiedTo) : this.domain.queryData.dateModifiedTo;
+        this.convertCheckBoxToValues(params);
+        return params;
+    }
+
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-		this.domain.gridStateInfo.rowKey = "partNumber";
 		this.customStore = this.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performItemMasterListQuery(params));
 	}
 
-	performItemMasterListQuery(params: GetItemMasterQueryRequestDTO) {
+	performItemMasterListQuery(params: GetItemMasterQueryRequestDTO, isPivotGridQuery: boolean = false) {
 		return firstValueFrom(this.itemMasterListService.getItemMasterList(params))
 				.then((data) => {
 					if (data.message && data.messageType != "INFO") {
@@ -418,7 +336,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 							"data":       [],
 							"totalCount": 0
 						});
-					}else{
+					} else if (!isPivotGridQuery) {
 						if (data.message) {
 							this.itemMasterdata = data;
 							this.warningMessage = this.getVariMessage(data.message);
@@ -430,8 +348,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
 							const datagrid = this.dataGrid.getGridInstance();
 							this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
-							this.domain.gridStateInfo.rowKey = "partNumber";
-							//this.dataGrid.updateGridCurrentStateMetaData(datagrid);
+                            this.dataGrid.updateSelectedRowIndex(datagrid.pageIndex());
 							this.domain.originalGridData = data.itemMasterList;
 							this.domain.currentGridResults =  this.domain.originalGridData;
 							for (let item of this.domain.originalGridData) {
@@ -439,13 +356,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 							}
 							this.domain.newQueryExecuted = true;
 							this.domain.modifiedItemMasterRecord = null; 
-							return Promise.resolve( {
-								"data":       data.itemMasterList,
-								"totalCount": data.totalCount
-							});
 						}
-						
-					}  
+					}
+                    return Promise.resolve( {
+                        "data":       data.itemMasterList,
+                        "totalCount": data.totalCount
+                    });
 				}) .catch(err => {
 					console.log(err);
 					return Promise.resolve({
@@ -670,11 +586,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         return additionalColumns;
     }
 
-    updatePivotDataSource() : void {
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.currentGridResults,
-            this.buildAdditionalGridColumns());
-    }
-
     //Find Forms
     openPartFind() : void {
         if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == "T" || this.clearPartFamily == "F") {
@@ -764,12 +675,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 			"dataSource": this.customStore,
 			"gridContainer": this.gridContainer,
 			"gridHelper": this.gridHelper,
+			"isMultiSelect": this.isActive,
             "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
 			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
 		} as TipGridConfigPreparationParams;
 	}
 
-    //commenting out this as this being handled in onSelectionChanged 
     listGridSelect(rowData: GetItemMasterQueryResponseObject, navigateToPage: boolean): void {
 
 		this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
@@ -779,28 +690,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.changeSelectedRow(false, navigateToPage);
     }
    
-    loadSelectedListRow(selectedListRow: GetItemMasterQueryResponseObject, navigateToPage?: boolean): void {
-        console.log("loadSeletedListRow ===>",selectedListRow);
-        if (selectedListRow) {
-            let request = {
-                "partNumber": selectedListRow.partNumber,
-                "businessUnit": selectedListRow.businessUnit,
-                //"fetchFlowableCustomElements": selectedListRow.cus
-            };
-            this.tipSharedService.angularDataService.getItemMaster(request)
-                .subscribe(data => {
-                    console.log("loadSelectedListRow ===>", data);
-                    if (!data.message || data.messageType === 'INFO') {
-                        this.setRecord(data.itemMaster);
-                    }
-                });
-        }
-    }
     changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
         let dataGrid = this.dataGrid.getGridInstance();
+		const allSelectedListRows = this.domain.getAllSelectedListRows();
         if (dataGrid && shouldUpdateDatagrid) {
-            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
-                dataGrid.selectRows(this.domain.allSelectedListRows, false);
+            if (allSelectedListRows && allSelectedListRows.length > 1) {
+                dataGrid.selectRows(allSelectedListRows, false);
             } else {
                 dataGrid.selectRows([this.domain.getCurrentSelectedRecord()], false);
             }

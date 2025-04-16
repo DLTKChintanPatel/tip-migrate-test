@@ -10,4 +10,6 @@ export interface SerialNumberRangeRequestDTO {
     snUniqueOrSnPn?: string;
     partNumber?: string;
     removeStarting?: boolean;
+    specialCharacters?: string;
+    activateSnSpecialChars?: boolean;
 }

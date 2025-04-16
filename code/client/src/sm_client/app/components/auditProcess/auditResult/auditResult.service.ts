@@ -7,7 +7,6 @@ import { AmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/
 import { AmCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCustomDataSaveRequestDTO.model";
 import { AuditIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model";
 import { AuditResultAddRequestDTO } from "src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model";
-import { CaTypesForAmRequestDTO } from "src/sm_client/app/common/dataservice/dto/caTypesForAmRequestDTO.model";
 import { CreateLinkedCAFromAMRequestDTO } from "src/sm_client/app/common/dataservice/dto/createLinkedCAFromAMRequestDTO.model";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { DeleteBlankResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteBlankResultRequestDTO.model";
@@ -23,6 +22,9 @@ import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataserv
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
 import { AllCombineAttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model";
+import { Observable } from "rxjs";
+import { CaTypesResponseDTO } from "src/sm_client/app/common/dataservice/dto/caTypesResponseDTO.model";
+import { CaTypesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -94,10 +96,8 @@ export class AuditResultService {
         );
     }
 
-    getCaTypesListForCaGeneration(request: CaTypesForAmRequestDTO) {
-        return this.angularDataService.getCaTypesListForCaGeneration(request).pipe(
-            map(res => res.body)
-        );
+    getCaTypesToGenerateCa(request: CaTypesRequestDTO): Observable<CaTypesResponseDTO> {
+        return this.angularDataService.getCaTypesToGenerateCa(request).pipe(map(res => res.body));
     }
 
     getSavedCustomElementDataForAm(request: AmCustomDataGetRequestDTO) {

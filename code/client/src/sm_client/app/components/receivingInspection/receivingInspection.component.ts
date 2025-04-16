@@ -360,13 +360,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.cancelChanges();
-            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                this.unlockRecord(this.domain.currentSelectedRI.risn);
-            }
-            this.domain.dispatchEvent('CANCEL_RECEIVING_INSPECTION_CHANGES');
-        });
+        this.domain.cancelChanges();
+        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+            this.unlockRecord(this.domain.currentSelectedRI.risn);
+        }
+        this.domain.dispatchEvent('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
 
     openSkipLotModal() {

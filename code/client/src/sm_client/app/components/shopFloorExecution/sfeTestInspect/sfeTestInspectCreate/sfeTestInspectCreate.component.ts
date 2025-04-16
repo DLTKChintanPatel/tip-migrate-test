@@ -130,7 +130,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     isToolsValidationFail: any;
     validationWarningMessage: any;
     supplierNumberField: boolean;
-    ClockOffCompletingSFEOP: any;
     gSerialAssignList: any;
     gSerialUnassigned: any;
     assignedSerialNumbers: any[];
@@ -154,6 +153,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     shopToolsAdded: SFEToolUsageDTO[];
     shopToolsDeleted: SFEToolUsageDTO[];
     isQueryParamsChanged: boolean;
+	standardTextAttachTemplate: number;
     @ViewChild('multiDefectGrid') multiDefectDataGrid: GridComponent;
     @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
     @ViewChild('tiBOMPartRevGrid ') tiBOMPartRevGrid: GridComponent;
@@ -425,6 +425,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
         this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
+        this.saveResultAttachments(data.resultAttachmentGrp);
         if (this.dataObject.ncsn != null) { 
             if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
                 this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
@@ -450,6 +451,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance") && this.entryStateParams.ncsn) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
+            this.isMultiple = this.dataObject.isSingleOrMultipleDefect !== 'single';
+            this.isRetest = this.dataObject.isRetest;
             if (this.dataObject && objectIsEmpty(this.dataObject.serialNumberList)) {
                 this.dataObject.serialNumberList = [];
             }
@@ -573,13 +576,12 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorOptions.onValueChanged = (evt) => {
-                let key = e.row.data;
                 for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
                     if (this.dataObject.defectCodeList[i].defectCode == evt.value) {
-                        key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
-                        key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
-                        key.isNcRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
-                        key.defectCode = evt.value;
+                        e.component.cellValue(e.row.rowIndex, "failChainRequired", this.dataObject.defectCodeList[i].forceFailChain === "T");
+                        e.component.cellValue(e.row.rowIndex, "ncRequired", this.dataObject.defectCodeList[i].forceNcCreation === "T");
+                        e.component.cellValue(e.row.rowIndex, "defectCode", evt.value);
+                        e.component.cellValue(e.row.rowIndex, "isNcRequired", this.dataObject.defectCodeList[i].forceNcCreation === "T");
                     }
                 }
                 if (e.row) {
@@ -644,7 +646,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.multiDefectDataGrid.getGridInstance().selectRows(this.multiDefectDataGrid.getGridInstance().keyOf(item), false);
     }
 
-    saveResultAttachments(attachmentGrp): void {
+    saveResultAttachments(attachmentGrp: number): void {
         this.resultAttachSettings.attachmentGrp = attachmentGrp;
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
@@ -693,12 +695,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.standardRemarkModalValue = (data.text || '');
             });
         this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
     }
 
     appendStandardRemarkModalValue(): void {
         this.dataObject.resultRemarks = (this.dataObject.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
-        if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
-            this.sfeTestInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
+        if (this.standardRemarkAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
+            this.sfeTestInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, 
+                this.resultAttachSettings, this.standardTextAttachTemplate);
         }
     }
 
@@ -823,9 +827,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     "siteCode":                 null,
                     "isNcRequired":             row.isNcRequired
                 };
-                if (param.isNcRequired == true) {
-                    defects.push(this.createNCDefectRecord(param));
-                }
+                defects.push(this.createNCDefectRecord(param));
             });
         } else {
             let param = {
@@ -870,9 +872,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     createNC(): void {
-        if (!this.checkRemainingOpenQuantity()) {
-            return;
-        }
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
 
         this.sfeTestInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
@@ -1065,10 +1064,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.isMultiple) {
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
-        if (!this.checkRemainingOpenQuantity() || this.priorStepOrdersIncomplete()) {
+        this.processOkClick();
+    }
+
+    processOkClick() {
+        if (this.priorStepOrdersIncomplete()) {
             return;
         }
-
         // SFE Action Item validation
         this.checkSerialsForNcHoldStatusWorkflow().then(() => {
             if (!this.ignoreActionItemValidationWhenCompleting) {
@@ -1372,9 +1374,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
                             this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
                             this.dataObject.parentPartNumber = this.dataObject.partNumber;
-                            this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
+                            this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber ? 
+                                                                this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase() : "";
                             this.dataObject.selectedSerials.length = 0;
-                            this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                            let serial = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber?.toUpperCase();
+                            this.dataObject.selectedSerials.push(serial ?? "");
                             this.dataObject.defectFCChildNum++;
                         } else { //TI record is a single defect, thus only one FC child per parent.
                             this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
@@ -1473,7 +1477,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     checkClockOff(): void {
         this.getUserPreference().then(() => {
-            if (this.ClockOffCompletingSFEOP) {
+            if (this.domain.ClockOffCompletingSFEOP) {
                 this.domain.tipSfeClockComponent.runClockOff( this.userData.loginId, this.domain, this.userData).then( result => {
                     if ( result.clockedOff ) {
                         this.getFinalClockState();
@@ -2390,6 +2394,36 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     updateSerialNumber(serialNumber): void {
         this.componentDetails.serialNumber = serialNumber;
     }
+
+    onBlurStartingSerial() {
+        let selectedStartingSerialNum = this.dataObject.serialNumberList[0]
+        let isSerialNumValid = this.gSerialAssignList.findIndex(item => item.serialnum === selectedStartingSerialNum);
+        if (isNullOrEmpty(selectedStartingSerialNum)) {
+            return;
+        }
+        if (isSerialNumValid != -1) {
+            let elementIndex = this.domain.serialNumbers.indexOf(selectedStartingSerialNum);
+            if (elementIndex > -1) {
+                this.domain.assignedSerialNumbers = [];
+                this.domain.assignedSerialNumbers.push(this.domain.serialNumbers[elementIndex]);
+                this.domain.serialNumbers.splice(elementIndex, 1);
+                this.populateOkButtonState();
+            }
+            this.dataObject.inspQty = this.domain.assignedSerialNumbers.length;
+            this.populateOkButtonState();
+            this.clickSubmitSNBeforeValidation();
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_VALID_SERIAL_NUMBER'), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    populateOkButtonState() {
+        if (this.domain.assignedSerialNumbers.length == 0) {
+            this.disOkButton = true;
+        } else {
+            this.disOkButton = false;
+        }
+    }
     
 
     clickSubmitSNBeforeValidation(): void {
@@ -2414,22 +2448,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             return this.ncWorkFlowStatus.loadComponent().then(element => {
                 return element.openNcWorkflowHoldStatusPrompt(params);
             })
-    }
-
-    checkRemainingOpenQuantity(): boolean {
-        let transactedQty: number = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted +
-                            this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap +
-                            this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
-        let remainingQty: number = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - transactedQty;
-        if (this.dataObject.inspQty > remainingQty) {
-            let warningMessage: string = this.getVariMessage("INSPECTION_QUANTITY_IS_GREATER_THAN_REMAINING_OPEN_QUANTITY");
-            warningMessage = warningMessage.replace("%1%", this.dataObject.inspQty.toString());
-            warningMessage = warningMessage.replace("%2%", remainingQty.toString());
-            this.showOkWarningMessageForTestInspCret(warningMessage);
-            return false;
-        } else {
-            return true;
-        }
     }
 
     getValidationOjbect() {

@@ -42,6 +42,7 @@ import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critA
 import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 var inputElem = null;
 
 @Component({
@@ -1161,7 +1162,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         return [
             () => this.forceDefectValidation(rows),
             () => this.requireTextValidation(this.ipType, rows),
-            () => this.requirePassFailValidation(rows),
             () => this.duplicateSnCheckValidation(),
             () => this.validatePassFailQty(rows),
             () => this.validateSerialNumberforMeasurement(rows),
@@ -1237,39 +1237,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     });
                 } else if ( this.ipInspectInspectWarningData.length > 0 && this.ipType.frcDefectCodeFailCrit == "P" ) {
                     let message = this.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
-                    reject( message );
-                } else {
-                    resolve( true );
-                }
-            } else {
-                resolve( true );
-            }
-        });
-    }
-
-    requirePassFailValidation(rows: InspectionSaveCritDTO[]) {
-        //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
-        return new Promise( ( resolve, reject ) => {
-            if ( this.ipType.reqPassFail == "M" || this.ipType.reqPassFail == "P" ) {
-                this.ipInspectInspectWarningData = [];
-
-                for ( var i = 0; i < rows.length; i++) {
-                    if ( ( rows[i].passQty + rows[i].failQty ) < rows[i].sampleSize ) {
-                        this.ipInspectInspectWarningData.push(rows[i].critCode);
-                    }
-                }
-
-                if ( this.ipInspectInspectWarningData.length > 0 && this.ipType.reqPassFail == "M" ) {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            resolve( true );
-                        } else {
-                            reject("");
-                        }
-                    });
-                } else if ( this.ipInspectInspectWarningData.length > 0 && this.ipType.reqPassFail == "P" ) {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace( "%1%", this.ipInspectInspectWarningData.join(", ") );
                     reject( message );
                 } else {
                     resolve( true );
@@ -1619,23 +1586,29 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } );
     }
 
-    openStandardRemarks () {
-        this.memoTextFindForm.loadComponent().then((element)=>{
-            element.showFindForm(false);
+    openStandardRemarks(): void {
+        this.memoTextFindForm.loadComponent().then((element) => {
+            const copyToAttachmentDTO: AttachmentRequestDTO = {
+                "moduleType":    this.resultRemarksAttachSettings.moduleType,
+                "rStatus":       "A",
+                "businessUnit":  this.resultRemarksAttachSettings.businessUnit,
+                "attachmentGrp": this.resultRemarksAttachSettings.attachmentGrp
+            };
+            element.showFindForm(false, true, copyToAttachmentDTO);
         });
     }
 
-    memoTextFindFormGridClickOK ( data: MemoTextFindFormResponse ) {
-
-        if ( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result ) {
-            this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result = data.memoText + this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result;
+    memoTextFindFormGridClickOK(data: MemoTextFindFormResponse): void {
+        let rowData = this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex];
+        if (data.textAction == 'P' && rowData.result) {
+            rowData.result = data.memoText + "\n" + rowData.result;
+        } else if (data.textAction == 'A' && rowData.result) {
+            rowData.result = rowData.result + "\n" + data.memoText;
         } else {
-            this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].result = data.memoText;
+            rowData.result = data.memoText;
         }
-
-        this.processResultsRemarks(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
-        this.dataModified(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
-        this.setHasChanged();
+        this.saveResultRemarksAttachments(data.attachmentGrp);
+        this.changedMemotext();
     }
 
     createTimeStamp () {
@@ -1650,6 +1623,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     saveResultRemarksAttachments ( attachmentGrp ) {
         this.dataModified(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
         this.setHasChanged();
+        this.resultRemarksAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.selectedCriteria.resultAttachmentGrp = attachmentGrp;
         this.processResultsAttachment( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
     }
@@ -1729,8 +1703,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     changedMemotext () {
         this.dataModified(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
         this.setHasChanged();
-        this.processResultsRemarks( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
-        this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex].isTextRevised = true;
         this.processResultsRemarks( this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex] );
     }
  //  TODO:  doesnot use anywhere. check from SFE
@@ -2830,7 +2802,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         //     'editing.allowUpdating': 'vm.gridcanedit'
         // };
         gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig['editing'] =  { 
+            "mode": 'cell',
+            "allowUpdating": true
+        };
         gridConfig.onContentReady = ( e ) => {
             let  dataGrid = this.customDataGrid?.getGridInstance();
             this.customDataCalcGridInstance = e.component;

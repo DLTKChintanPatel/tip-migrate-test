@@ -10,6 +10,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'specific-criteria-review',
@@ -61,7 +62,7 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
             this.critRecord.isApprovedByModified = "T";
             this.domain.record = this.critRecord;
             this.codeMaintenanceFormViewComponent.valueChanged()
-            this.saveRecord();
+            this.saveDataToDb();
         }
     }
 
@@ -87,6 +88,6 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
     recordChanged(record: RiCriteria) {
         this.domain.record = record;
         this.loadDataOnScreen();
-        this.domain.viewOnly = this.domain.isViewOnly() || (this.objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.domain.viewOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }

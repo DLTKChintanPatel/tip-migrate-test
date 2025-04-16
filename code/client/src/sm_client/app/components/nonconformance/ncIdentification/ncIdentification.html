@@ -811,40 +811,6 @@
     </div>
 </div>
 
-<!-- NC Type Select -->
-<div class="modal" id="NcTypeChange" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_ANOTHER_NC_TYPE_TO_APPLY}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <tip-grid
-                                    #ncTypeUpdateListGrid
-                                    [gridContainer]="ncTypeUpdateListGridContainer"
-                                    [stateGenericName]="ncTypeListGenericName"
-                                    [gridConfig]="ncTypeListGridConfig"
-                                    [gridHelper]="ncTypeListGridHelper"
-                                    [lang]="vari[0]"
-                                    [results]="ncTypeListGridData"
-                                ></tip-grid>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id='ncIdentificationButton52' type="button" class="btn-sm" data-dismiss="modal" (click)="ncTypeSelectCancelClick()">{{vari[0].CANCEL}}</button>
-                <button id='ncIdentificationButton53' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="changeDocumentType()">{{vari[0].APPLY}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- NC Serial List  -->
 <div class="modal" id="NcSerialList" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">

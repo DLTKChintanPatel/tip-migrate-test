@@ -168,6 +168,7 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         this.domain.onBusinessUnitUpdated(this.userData);
         this.activate();
         this.setupReport();
+        this.record.caSupplier = this.userData.restrictSupplier;
     }
 
     ngOnDestroy(): void {

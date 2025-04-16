@@ -131,7 +131,8 @@ export class StandardDispositionFormView extends BaseComponentController impleme
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrpTemplate', 0),
             viewingDoc:          false,
-            useDmTemplate:       true
+            useDmTemplate:       true,
+            excludeDocRev:       true
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.toolbarAttachSettings);

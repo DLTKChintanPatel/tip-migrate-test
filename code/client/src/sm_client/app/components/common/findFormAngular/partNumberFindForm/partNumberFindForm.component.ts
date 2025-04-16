@@ -42,6 +42,7 @@ export class PartNumberFindFormComponent implements OnInit {
     auxillaryDataLoaded = false;
     pnFindFormCustomStore: CustomStore;
 	isExporting: boolean = false;
+    @Input() modalClass: string = "modal";
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

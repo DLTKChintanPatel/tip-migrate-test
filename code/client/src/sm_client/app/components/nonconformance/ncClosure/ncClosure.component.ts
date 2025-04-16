@@ -46,6 +46,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { TIP_POPUP_IDS } from "../../common/enums-angular";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
+import { TipSfeClockComponent } from "../../common/tipSfeClockAngular/tipSfeClock.component";
 
 
 interface NcSerialClosure extends NcSerialMaster {
@@ -78,6 +79,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     isScreenViewOnly: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
+    }
+    @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
+        this.domain.tipSfeClockComponent.componentSetter(element);
     }
 
     sortableOptionsGeneralView: TipUiSortableOptions;
@@ -125,6 +129,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     standardClosureGridData: GStandardClosure[];
     standardClosureGridConfig: TipGridConfig<GStandardClosure>;
     standardClosureModalValue: string;
+	standardClsAttachTemplate: number;
     loginIdGridData: GApprGroupsToLoginRel[];
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     continueWithoutSaving: boolean;
@@ -133,6 +138,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     headerMessage: string;
     isDoneButtonClicked: boolean;
     splittedWarningMsgs: string[];
+    ClockOffCompletingSFEOP: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -920,6 +926,23 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         || data.message == "COMPLETE_LINKED_FAI_FROM_IP" || data.message == "COMPLETE_LINKED_FAI_FROM_RI") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
+
+                    if (data.message == "OPERATION_COMPLETED" && this.ncRecord.modLinkFrom == "IP" && this.stateName.includes("app.shopfloorexecution")) {
+                        this.getUserPreference().then(() => {
+                            if (this.ClockOffCompletingSFEOP) {
+                                this.domain.externalDomain.offClockOffWarn = true;
+                                this.domain.tipSfeClockComponent.loadComponent().then(element => {
+                                    element.runClockOff(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
+                                        this.domain.externalDomain.offClockOffWarn = false;
+                                        if ( result.clockedOff ) {
+                                            this.getClockState();
+                                        }
+                                    });
+                                });
+                            }
+                        });
+                    }
+
                     this.domain.failedLinkedRecMessage = "";
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
@@ -1635,6 +1658,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
         this.standardClosureAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardClsAttachTemplate = selectedRowData.attachmentGrpTemplate;
     }
 
     appendStandardClosure(): void {
@@ -1650,8 +1674,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     actuallyAppendStandardClosure(appendOrReplace: string): void {
-        if (this.standardClosureAttachSettings.attachmentGrp != 0) {
-            var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+        if (this.standardClosureAttachSettings.attachmentGrp || this.standardClsAttachTemplate) {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
             };
@@ -1660,6 +1684,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardClosureAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardClosureAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardClsAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.clsAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
@@ -1797,7 +1822,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             return false;
                         }
                     }
-                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
@@ -1806,6 +1830,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {
@@ -2172,6 +2197,21 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     isPopupRequired() {
         return (this.ncType?.frcCmpltClsPop == 'T' && this.ncRecord?.ncStatus == 'WCL');
+    }
+
+    getUserPreference (): Promise<any[]>{
+        let params = {
+            "loginId": this.userData.loginId,
+        };
+        return firstValueFrom(this.ncClosureService.getUserPref( params )).then( data =>{
+            if ( data.ldata ) {
+                let userPrefdata = JSON.parse( data.ldata );
+                this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
+            } else {
+                this.ClockOffCompletingSFEOP = false;
+            }
+            return Promise.resolve([]);
+        } );
     }
 
 }

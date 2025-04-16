@@ -14,6 +14,9 @@ import { NcSerialCreateDTO } from "src/sm_client/app/common/dataservice/dto/ncSe
 import { ReassignNcRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignNcRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
+import { UserSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsResponseDTO.model";
+import { Observable } from "rxjs";
 
 @Injectable({
     providedIn: "root"
@@ -76,6 +79,12 @@ export class NcClosureService {
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
         return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(result => result.body));
+    }
+
+    getUserPref(params: UserSettingsRequestDTO): Observable<UserSettingsResponseDTO> {
+        return this.angularDataService.getUserPref(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {

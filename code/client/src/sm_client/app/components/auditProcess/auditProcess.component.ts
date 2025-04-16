@@ -132,7 +132,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         
     ngOnDestroy(): void {
         super.onDestroy();
-        this.domain.clearAndInitiate();
     }
 
     drilldownAssignedTo() {
@@ -179,7 +178,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "queryType":    query.queryType,
             "conditions":   query.conditions,
             "loginID":      this.userData.loginId,
-            "loadOptions":  this.domain.loadOptions
+            "loadOptions":  this.domain.gridStateInfo.loadOptions
         };
 
         this.auditProcessService.deleteAudit(params)
@@ -188,6 +187,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
                     this.uiRouter.stateService.go('app.auditprocess.auditlist');
                 }
@@ -252,19 +252,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     allowPrev(): boolean {
-        if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
-            return (this.domain.getSelectedRowDataAcrossPages() && !this.domain.recordChanged && this.domain.allSelectedRecordIndex > 0) ? true: false;
-        }else{
-            return (this.domain.getListGridHeaderPageResults() && !this.domain.recordChanged && this.domain.currentAuditRecordIndex > 0) ? true: false;
-        }  
+        return !this.domain.recordChanged;
     }
 
     allowNext(): boolean {
-        if(this.domain.getSelectedRowDataAcrossPages()  && this.domain.getSelectedRowDataAcrossPages().length > 1){
-            return (this.domain.getSelectedRowDataAcrossPages() && !this.domain.recordChanged && this.domain.allSelectedRecordIndex < (this.domain.getSelectedRowDataAcrossPages().length - 1)) ? true: false;
-        }else{
-            return (this.domain.getListGridHeaderPageResults() && !this.domain.recordChanged && this.domain.currentAuditRecordIndex < (this.domain.getListGridHeaderPageResults().length - 1)) ? true : false;
-        }
+        return !this.domain.recordChanged;
     }
 
     saveChanges() {
@@ -310,7 +302,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     reloadList(data: AuditListResponseDTO) {
-        this.domain.clearAndInitiate(false);
         
         this.domain.setAuditList(data.auditResponseDTO);
         this.domain.setCurrentGridResults(data.auditResponseDTO);
@@ -589,11 +580,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (this.domain.getAuditList().length > 0 && !this.isReocredReadOnly()) {
-            if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
-                canView = true;
-            }
-            if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S") {
+        if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly()) {
+            if ((this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") 
+                || (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S")) {
                 canView = true;
             }
         }
@@ -709,7 +698,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
             params.amsnList = selectedRows.map(item => item.rowData.amsn);  
         }else if(this.processReport.reportOption == "selectedHeaderAm"){
-          //  const matchedRow = this.domain.gridStateInfo.selectedRowDataAcrossPagesList.find(row => row.rowIndex == this.domain.gridStateInfo.selectedHeaderRowIndex);
             const headerRow = this.domain.gridStateInfo?.selectedHeaderRow;
             const matchedRow = this.domain.gridStateInfo.allSelectedRows?.find(row => row.rowIndex == headerRow?.rowIndex);
             params.amsnList = matchedRow?.rowData.amsn;  
@@ -851,28 +839,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     ncPopupDataClickCancel() : void {
         this.domain.dispatchEvent("POP_UP_DATA_CANCEL_CLICKED");
     }
-
-    // async navigationClicked(data){
-    //     if(data.index > -1){
-    //         this.domain.gridStateInfo = data.currentGridState;
-    //         if(this.domain.getSelectedRowDataAcrossPages() && this.domain.getSelectedRowDataAcrossPages().length > 1){
-    //             this.domain.allSelectedRecordIndex = data.index;
-    //             if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList && this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex])
-    //                 {
-    //                     this.domain.currentAuditRecordIndex = this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].rowIndex;
-    //                     if(this.domain.gridStateInfo.selectedRowDataAcrossPagesList[this.domain.allSelectedRecordIndex].pageIndex !== this.domain.currentPageIndex){
-    //                          this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
-    //                     } 
-    //                 }
-    //         }else{
-    //             this.domain.currentAuditRecordIndex = data.index;
-    //         }
-    //         await this.setRecord(data.record);
-    //         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('auditlist')) {
-    //             this.domain.dispatchEvent("AM_RECORD_CHANGED");
-    //         }
-    //     }
-    // }
 
     navigationClicked(data): void {
         this.selectGridRow(data);

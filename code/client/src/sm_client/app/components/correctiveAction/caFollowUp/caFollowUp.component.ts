@@ -78,6 +78,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	hasTaskPlans: boolean;
 	caRecordOrig: ExtendedCaRecord;
 	standardTextModalValue: string;
+    standardTextAttachTemplate: number;
 	changeDetectorRef: ChangeDetectorRef;
 	continueWithoutSaving: boolean;
 	prevFollowUpAttachGrp: number;
@@ -237,7 +238,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		}
 
 		if (this.shouldLoadDefaultFollowUpCommentData()) {
-			this.handleDefaultFollowUpCommentData(this.caType.caTypeExt).then(() => {
+			this.handleDefaultFollowUpCommentData(this.caType.caTypeExt.followUpDesc).then(() => {
 				this.saveData();
 				this.domain.canLoadFollowUpCommentData = false;
 			});
@@ -245,24 +246,38 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	}
 
 	shouldLoadDefaultFollowUpCommentData(): boolean {
-        return this.caType && this.caType.caTypeExt && this.caType.caTypeExt.followUpDesc && !(this.caRecord.attachGrpFlw || this.caRecord.followupText)
+        return this.caType?.caTypeExt?.followUpDesc && !(this.caRecord.attachGrpFlw || this.caRecord.followupText)
             && (this.domain.canLoadFollowUpCommentData || this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'WCA' || this.caRecord.caStatus == 'WA');
     }
 
-    handleDefaultFollowUpCommentData(caTypeExt) {
-        return this.getDefaultFollowUpDescData(caTypeExt.followUpDesc, caTypeExt.followUpDescTable).then((followUpDescData)=>{
+    handleDefaultFollowUpCommentData(followUpDesc :string): Promise<void> {
+        return this.getDefaultDiscrepanyDescData(followUpDesc).then((followUpDescData)=>{
             return this.getStandardTextMemo(followUpDescData).then(() => {
                 return this.actuallyAppendStandardText('R');
             });
         });
     }
 
-    getDefaultFollowUpDescData (followUpDesc, followUpDescTable): Promise<CaStdLines & GStandardText> {
-        if (followUpDescTable == 'CaStdLines') {
-            return this.getMessagenumFromCaStdLines (followUpDesc);
-        } else if (followUpDescTable == 'GStandardText') {
-            return this.getMessagenumFromGStandardText (followUpDesc);
-        }
+    getDefaultDiscrepanyDescData(followUpDesc :string): Promise<GStandardText>  {
+        let params: StandardTextListRequestDTO = {
+            "standardText": {
+                "appliesToCaFollowup": 'T',
+                "businessUnit":        this.userData.businessUnit,
+                "RStatus":             'A',
+                "shortDesc":           followUpDesc
+            },
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
+        };
+
+        return firstValueFrom(this.caFollowUpService.getStandardTextList(params)).then( data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return {};
+            } else {
+                return data.standardTextList[0];
+            }
+        } );
     }
 
 	initAttachmentBars () {
@@ -281,7 +296,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
         this.standardTextAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "CA",
+            "moduleType":          "G",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -1335,12 +1350,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         }
     }
 
-	getStandardTextMemo ( selectedRowData ): Promise<void> {
+	getStandardTextMemo(selectedRowData: GStandardText): Promise<void> {
         $log.info( 'getStandardTextMemo()', JSON.stringify( selectedRowData ) );
         let standardTextMemoReqDto = {
-            "moduleType":   selectedRowData.moduleType || "CA",
+            "moduleType":   'G',
             "rStatus":      "A",
-            "mtsn":         selectedRowData.standMessMtsn || selectedRowData.standardTextMtsn,
+            "mtsn":         selectedRowData.standardTextMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
 
@@ -1354,8 +1369,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             this.standardTextModalValue = '';
         }
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
-        this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
         return memoTextPromise;
     }
 
@@ -1373,8 +1388,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     actuallyAppendStandardText (appendOrReplace: string): Promise<void> {
         let responsePromise = Promise.resolve();
-        if (this.standardTextAttachSettings.attachmentGrp != 0) {
-            var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+        if (this.standardTextAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
             };
@@ -1383,6 +1398,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardTextAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.followupAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
@@ -1423,56 +1439,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.lockCaRecord(this.caRecord.casn);
     }
 
-	getMessagenumFromCaStdLines (followUpDesc :string): Promise<CaStdLines> {
-        let params: CaStdLinesRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "caType":         this.caData.caTypes.type,
-            "useCaToStdText": this.caData.caTypes.useCaToStdText,
-            "messagenum":     followUpDesc
-        };
-
-        return firstValueFrom(this.caFollowUpService.getStandardText( params ))
-            .then( data => {
-                if ( data.message ) {
-                    let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return {};
-                } else {
-                    return { ...data.standardTexts[0], "moduleType": "CA" };
-                }
-            } );
-    }
-
-    getMessagenumFromGStandardText (followUpDesc :string): Promise<GStandardText>  {
-        let params: StandardTextListRequestDTO = {
-            "standardText": {
-                "appliesToCaDiscrepancy": 'T',
-                "businessUnit":           this.userData.businessUnit,
-                "RStatus":                'A',
-                "shortDesc":              followUpDesc
-            },
-            "businessUnit": this.userData.businessUnit,
-            "rStatus":      'A'
-        };
-
-        return firstValueFrom(this.caFollowUpService.getStandardTextList( params ))
-            .then( data => {
-                if ( data.message ) {
-                    let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return {};
-                } else {
-                    return { ...data.standardTextList[0], "moduleType": "G" };
-                }
-            } );
-    }
-
 	
     showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
+		this.standardTextModalValue = '';
+		this.standardTextAttachSettings.attachmentGrp = 0;
+		this.standardTextAttachTemplate = 0;
 
         this.standardTextGridData = [];
-        let params1: StandardTextListRequestDTO = {
+        let params: StandardTextListRequestDTO = {
             "standardText": {
                 "appliesToCaFollowup": 'T',
                 "businessUnit":        this.userData.businessUnit,
@@ -1481,32 +1456,16 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             "businessUnit": this.userData.businessUnit,
             "rStatus":      'A'
         };
-        if (this.domain.caData && this.domain.caData.caTypes && this.domain.caData.caTypes.useCaToStdText === 'T') {
-            params1.module = 'CA';
-            params1.type = this.domain.caData.caTypes.type;
+        if (this.domain.caData?.caTypes?.useCaToStdText === 'T') {
+            params.module = 'CA';
+            params.type = this.domain.caData.caTypes.type;
         }
-        this.caFollowUpService.getStandardTextList(params1).subscribe(data1 => {
-            if ( data1.message ) {
-                this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data1.message } );
-            } else {
-                for (let standardText of data1.standardTextList) {
-                    if (standardText.appliesToCaFollowup == 'T') {
-                        //Avoid duplicate insertions into the array
-                        if (!this.standardTextGridData.some(e => (
-                            e.messagenum === standardText.shortDesc &&
-                                            e.businessUnit === standardText.businessUnit))) {
-                            this.standardTextGridData.push({
-                                "moduleType":             "G",
-                                "messagenum":             standardText.shortDesc,
-                                "standMessMtsn":          standardText.standardTextMtsn,
-                                "attachmentGrp":          standardText.attachmentGrp,
-                                "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                "businessUnit":           standardText.businessUnit
-                            });
-                        }
-                    }
-                }
-            }
+        this.caFollowUpService.getStandardTextList(params).subscribe(data => {
+			if (data.message) {
+				this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+			} else {
+				this.standardTextGridData = data.standardTextList;
+			}
         });
 		showModal('#standardTextSelect');
     }

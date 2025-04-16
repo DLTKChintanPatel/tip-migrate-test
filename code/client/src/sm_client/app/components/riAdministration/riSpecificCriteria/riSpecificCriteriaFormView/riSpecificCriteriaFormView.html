@@ -373,7 +373,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <button id='riSpecificCriteriaFormViewButton5' class="btn btn-md btn-primary" [disabled]="disableCustomFunction()" (click)="loadCustomElements()">
+                            <button id='riSpecificCriteriaFormViewButton5' class="btn btn-md btn-primary" [disabled]="disableCustomFunction() || !domain.record.riCriteriaPk" (click)="loadCustomElements()">
                                 {{vari[0].CUSTOM}}
                             </button>
                         </div>

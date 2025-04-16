@@ -35,7 +35,8 @@ import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
 import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
-import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar-1/tip-nav-bar.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal.module";
 
 @NgModule({
     imports: [
@@ -73,6 +74,7 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar-1/tip-
         TipSfeIncompleteOperationModule,
         TipPopupModule,
         TipNavigationBarModule,
+        NcTypeListModalModule,
         UIRouterModule.forChild({
             states: [
                 nonconformanceState

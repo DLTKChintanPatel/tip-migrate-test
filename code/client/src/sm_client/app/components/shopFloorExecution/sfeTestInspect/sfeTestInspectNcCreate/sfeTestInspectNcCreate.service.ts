@@ -40,7 +40,7 @@ export class SfeTestInspectNcCreateService {
                 "dataField":    'serial'
             },
             {
-                "caption":      lang['QUANTITY'],
+                "caption":      lang['TOTAL_DEFECT_QUANTITY'],
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "alignment":    "center",

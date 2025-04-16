@@ -65,24 +65,15 @@
     <div class="pull-right">
         <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
         <button id='auditProcessButton3' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-        <!-- <tip-nav-bar 
-            [lang]= "vari[0]"
-            [navigationList] = "domain.navigationList"
-            [currentRecordIndex] = "domain.navigationIndex"
-            [currentGridState] = "domain.gridStateInfo"
-            [navigationAcrossPages] = "domain.navigationAcrossPagesFlag"
-            [hidden] = "isHidden()"
-            [allowPrevious] = "allowPrev()"
-            [allowNext] = "allowNext()"
-            (onNavigation) = "navigationClicked($event)"></tip-nav-bar> -->
-            <tip-nav-bar 
-            *ngIf = "!isHidden()"
-            [lang]= "vari[0]"
-            [currentGridState] = "domain.gridStateInfo"
-            [allowPrevious] = "allowPrev()"
-            [allowNext] = "allowNext()"
-            (onNavigation) = "navigationClicked($event)"
-             ></tip-nav-bar>    
+        
+		<tip-nav-bar 
+		*ngIf = "!isHidden()"
+		[lang]= "vari[0]"
+		[currentGridState] = "domain.gridStateInfo"
+		[allowPrevious] = "allowPrev()"
+		[allowNext] = "allowNext()"
+		(onNavigation) = "navigationClicked($event)"
+			></tip-nav-bar>    
         <button id='auditProcessButton8' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         <button id='auditProcessButton9' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="canDeleteAudit()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button id='auditProcessButton10' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -292,16 +283,16 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='auditProcess2' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllAm"
-                                    (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
-                                    <label>{{vari[0].PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY}}</label>
+                                    <input id='auditProcess3' type="radio" [(ngModel)]="processReport.reportOption" value="allAmInCq"
+                                    (focus)="helpModalListener(vari[0].PRINT_ALL_AUDITS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
+                                    <label>{{vari[0].PRINT_ALL_AUDITS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='auditProcess3' type="radio" [(ngModel)]="processReport.reportOption" value="allAmInCq"
-                                    (focus)="helpModalListener(vari[0].PRINT_ALL_AUDITS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
-                                    <label>{{vari[0].PRINT_ALL_AUDITS_IN_CURRENT_QUERY}}</label>
+                                    <input id='auditProcess2' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllAm"
+                                    (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
+                                    <label>{{vari[0].PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             

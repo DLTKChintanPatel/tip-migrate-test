@@ -2,9 +2,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import BaseComponentController from '../../baseComponent.controller';
 import { RiSpecificCriteriaDomain } from './riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import $log from 'hlog';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import lodash from 'lodash';
@@ -21,9 +21,6 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     messageDialogBoxService: MessageDialogBoxService;
     dateTypes: string[];
     riSpecificCriteriaService: any;
-    instructionAttachmentBar: TipAttachmentBarComponent;
-    dmTemplateAttachmentBar: TipAttachmentBarComponent;
-    visibleAttachmentBar: TipAttachmentBarComponent;
     displayToleranceWarning: boolean;
     validData: boolean;
     lookupObj: { partNumber: string; operationCode: string; processCode: string; supplier: string; manufacturer: string; };
@@ -31,7 +28,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     inspectionLevelDisable: boolean;
 
     constructor(name: string, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, riSpecificCriteriaService: any) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riSpecificCriteriaDomain, tipSharedService);
         this.domain = riSpecificCriteriaDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
@@ -46,12 +43,6 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         this.domain.disableCopyHeader = true;
     }
 
-    setAttachmentBarsInCommon(instructionAttachmentBar: TipAttachmentBarComponent, dmTemplateAttachmentBar: TipAttachmentBarComponent, visibleAttachmentBar: TipAttachmentBarComponent) {
-        this.instructionAttachmentBar = instructionAttachmentBar;
-        this.dmTemplateAttachmentBar = dmTemplateAttachmentBar;
-        this.visibleAttachmentBar = visibleAttachmentBar;
-    }
-
     convertDataForServer(record: any) {
         for (let dateType of this.dateTypes) {
             record[dateType] = record[dateType] ? dateToFrmtDate(record[dateType]) : null;
@@ -63,7 +54,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             if (dateType == 'dateExpires') {
                 record[dateType] = record[dateType] ? dateToFrmtDateYyyyMmDd(frmtDateToDate(record[dateType])) : null;
             } else {
-                record[dateType] = record[dateType] ? new Date(dateToFrmtDateYyyyMmDd(record[dateType])) : null;
+                record[dateType] = record[dateType] ? new Date(dateToFrmtDateDetailed(record[dateType])) : null;
             }
         }
     }
@@ -191,7 +182,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     checkIfNoMethodSpecified () {
-        return !this.domain.record.planCode ? true : false;
+        return !this.domain.record.planCode;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {
@@ -240,7 +231,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                         }
                     });
                 } else {
-                    this.customToleranceWarning(saveToDb, false, record);
+                    this.customToleranceWarning(saveToDb, true, record);
                 }
             } else {
                 this.customToleranceWarning(saveToDb, true, record);
@@ -273,13 +264,6 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         }
     }
 
-    saveAttachmentAndDataToDb() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar])
-            .then(() => {
-                this.saveDataToDb();
-            });
-    }
-
     saveDataToDb () {
         if (this.domain.charDimPropertiesChanged) {
             this.prepareCharDimPropertiesForDB();
@@ -302,7 +286,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             requiredToolsList:    this.domain.requiredToolsList,
             businessUnit:         this.userData.businessUnit,
             isCreating:           this.domain.isNewRecord(),
-            isUpdating:           recordCopy.riCriteriaPk > 0 ? true : false,
+            isUpdating:           recordCopy.riCriteriaPk > 0,
             userAcceptedWarnings: this.domain.userAcceptedWarnings,
             customElement:        this.domain.customDataEdited && recordCopy.toleranceType == 'C' ? this.domain.segmentRecord : null
         };
@@ -492,7 +476,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     recordChanged(record: RiCriteria) {
         this.domain.record = record;
-        this.domain.viewOnly = this.domain.isViewOnly() || (this.objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.domain.viewOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
     updateRecordInGrid(record: any, filterBy: Function) {
@@ -519,16 +503,18 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
-        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
-        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.domain.record.critCode, "Criteria Instructions", null);
-        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-                this.domain.record.critCode, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+        if (lodash.size(this.domain.allAttachmentBarComponents)) {
+            this.domain.allAttachmentBarComponents.forEach(att => {
+                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            });
+            this.domain.instructionAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrp;
+            this.domain.dmTemplateAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+            this.domain.instructionAttachmentBarCommon.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                this.domain.record.critCode, "Criteria Instructions", null);
+            this.domain.dmTemplateAttachmentBarCommon.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+                    this.domain.record.critCode, "DM Template Toolbar", null);
+            TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        }
     }
+
 }

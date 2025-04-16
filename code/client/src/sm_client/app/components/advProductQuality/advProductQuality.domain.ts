@@ -253,4 +253,9 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     getRiskAssessmentLevelList() {
         return this.riskAssessmentLevelList;
     }
+
+    updateDataForGanttChart(apqTaskPlanList: ApqTaskPlan[]): void {
+        this.headerInfo.taskPlanData = apqTaskPlanList ? apqTaskPlanList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1) : [];
+        this.headerInfo.hasTaskPlan = this.headerInfo.taskPlanData.length > 0;
+    }
 }

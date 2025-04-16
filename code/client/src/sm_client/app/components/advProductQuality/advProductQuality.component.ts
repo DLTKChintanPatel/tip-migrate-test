@@ -887,8 +887,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.headerInfo.taskPlanData = data.apqTaskPlanList ? data.apqTaskPlanList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1) : [];
-                    this.domain.headerInfo.hasTaskPlan = this.domain.headerInfo.taskPlanData.length > 0;
+                    this.domain.updateDataForGanttChart(data.apqTaskPlanList);
                 }
             });
     }

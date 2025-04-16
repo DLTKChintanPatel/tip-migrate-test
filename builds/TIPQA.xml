@@ -2609,15 +2609,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </substitution>
                     </substitutionList>
                 </substitute>
-				<copyFile>
-                    <destination>${installDir}\apache-tomcat\conf\server.xml</destination>
-                    <origin>${installDir}\config_backup\server.xml</origin>
-                    <ruleList>
-                        <fileExists>
-                            <path>${installDir}\config_backup\server.xml</path>
-                        </fileExists>
-                    </ruleList>
-                </copyFile>
                <substitute>
                     <explanation>Setup Tomcat for HSTS</explanation>
                     <files>${installDir}\config_backup\web.xml</files>
@@ -2663,15 +2654,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </substitution>
                     </substitutionList>
                 </substitute>
-				<copyFile>
-                    <destination>${installDir}\apache-tomcat\conf\web.xml</destination>
-                    <origin>${installDir}\config_backup\web.xml</origin>
-                    <ruleList>
-                        <fileExists>
-                            <path>${installDir}\config_backup\web.xml</path>
-                        </fileExists>
-                    </ruleList>
-                </copyFile>
                 <readFile>
                     <name>serviceBatContent</name>
                     <path>${installdir}\apache-tomcat\bin\service.bat</path>
@@ -2718,43 +2700,102 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </setInstallerVariableFromScriptOutput>
                         <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
-                            <execArgs>-cp "${installDir}" KeyValueFileReader "${tomcatDir}\conf\server.xml" "protocol"</execArgs>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "protocol"</execArgs>
                             <name>connectorProtocol</name>
                         </setInstallerVariableFromScriptOutput>
                         <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
-                            <execArgs>-cp "${installDir}" KeyValueFileReader "${tomcatDir}\conf\server.xml" "keystorePass"</execArgs>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystorePass" "certificateKeystorePassword"</execArgs>
                             <name>keyStorePassword</name>
                         </setInstallerVariableFromScriptOutput>
                         <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreType" "certificateKeystoreType"</execArgs>
+                            <name>keystoreType</name>
+                        </setInstallerVariableFromScriptOutput>
+                         <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreFile" "certificateKeystoreFile"</execArgs>
+                            <name>sslKeyStorePath</name>
+                        </setInstallerVariableFromScriptOutput>
+                         <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "port"</execArgs>
+                            <name>sslPort</name>
+                        </setInstallerVariableFromScriptOutput>
+                       
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "certificateKeystoreFile"</execArgs>
+                            <name>certificateKeystoreFile</name>
+                        </setInstallerVariableFromScriptOutput>
+
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
                             <execArgs>-cp "${installDir}" TIPEncryptor "${keyStorePassword}" "${defaultSecretKey}"</execArgs>
                             <name>keyStorePassword</name>
-                        </setInstallerVariableFromScriptOutput>
-                        <substitute>
-                            <files>${tomcatDir}\conf\server.xml</files>
-                            <type>regexp</type>
+                             <ruleList>
+                        <ruleGroup>
                             <ruleList>
                                 <compareValues>
                                     <logic>equals</logic>
                                     <value1>org.apache.coyote.http11.Http11NioProtocol</value1>
                                     <value2>${connectorProtocol}</value2>
                                 </compareValues>
+                                <compareValues>
+                                 <logic>equals</logic>
+                                 <value1>${certificateKeystoreFile}</value1>
+                                 <value2>Pattern not found in the file.</value2>
+                        </compareValues>
                             </ruleList>
-                            <substitutionList>
-                                <substitution>
-                                    <pattern>keystorePass="[^"]+"</pattern>
-                                    <value>keystorePass="${keyStorePassword}"</value>
-                                </substitution>
-                            </substitutionList>
-                        </substitute>
-                    </actionList>
-                    <onErrorActionList>
-                        <showInfo>
-                            <text>Error setting up HTTPS on Tomcat.</text>
-                        </showInfo>
-                    </onErrorActionList>
-                </actionGroup>
+                        </ruleGroup>
+                    </ruleList>
+                        </setInstallerVariableFromScriptOutput>
+
+                    <!-- https configuration substitute -->
+                    <substitute>
+                    <files>${tomcatDir}\conf\server.xml</files>
+                    <type>regexp</type>
+                    <ruleList>
+                        <compareValues>
+                            <logic>does_not_equal</logic>
+                            <value1>${keystoreType}</value1>
+                            <value2>Pattern not found in the file.</value2>
+                        </compareValues>
+                    </ruleList>
+                    <substitutionList>
+                        <substitution>
+                            <pattern>port="8080" protocol="HTTP/1.1"</pattern>
+                            <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" sslImplementationName="com.tiptech.cryptoutility.CustomOpenSSLImplementation" maxThreads="150" scheme="https" secure="true" clientAuth="false" SSLEnabled="true"
+                            sslEnabledProtocols="TLSv1.2"</value>
+                        </substitution>
+                        <substitution>
+                            <pattern>connectionTimeout="20000"</pattern>
+                            <value></value>
+                        </substitution>
+                        <substitution>
+                            <pattern>redirectPort="8443"</pattern>
+                            <value></value>
+                        </substitution>
+                        <substitution>
+                            <pattern>&lt;SSLHostConfig/&gt;</pattern>
+                            <value>&lt;SSLHostConfig  ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256" sslProtocol="TLS" &gt; &lt;Certificate
+                                certificateKeystoreFile="${sslKeyStorePath}"
+                                certificateKeystorePassword="${keyStorePassword}"
+                                certificateKeystoreType="${keystoreType}"
+                        /&gt;&lt;/SSLHostConfig&gt; </value>
+                        </substitution>
+                    </substitutionList>
+                    
+                    </substitute>  
+                            </actionList>
+                            <onErrorActionList>
+                                <showInfo>
+                                    <text>Error setting up HTTPS on Tomcat.</text>
+                                </showInfo>
+                            </onErrorActionList>
+               </actionGroup>
+
                 <renameFile>
                     <destination>${installDir}\apache-tomcat-9.0.44-obsolete\</destination>
                     <origin>${installDir}\apache-tomcat-9.0.44\</origin>
@@ -3464,6 +3505,32 @@ Click "No" to continue for new installation.
                         </compareText>
                     </ruleList>
                 </setInstallerVariable>
+                <actionGroup>
+                    <explanation>Set useHttps variable while upgrading.</explanation>
+                    <actionList>
+                        <setInstallerVariableFromScriptOutput>
+                            <exec>${java_executable}</exec>
+                            <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\apache-tomcat\conf\server.xml" "keystoreType" "certificateKeystoreType"</execArgs>
+                            <name>keystoreType</name>
+                        </setInstallerVariableFromScriptOutput>            
+                    <setInstallerVariable>
+                          <name>useHttps</name>
+                          <value>True</value>
+                          <ruleList>
+                            <compareValues>
+                            <logic>does_not_equal</logic>
+                            <value1>${keystoreType}</value1>
+                            <value2>Pattern not found in the file.</value2>
+                            </compareValues>
+                          </ruleList>
+                    </setInstallerVariable>
+                    </actionList>
+                    <ruleList>
+                         <isTrue>
+                             <value>${preserveSettings}</value>
+                         </isTrue>
+                    </ruleList>
+                </actionGroup>
                 <showQuestion>
                     <default>no</default>
                     <run>0</run>

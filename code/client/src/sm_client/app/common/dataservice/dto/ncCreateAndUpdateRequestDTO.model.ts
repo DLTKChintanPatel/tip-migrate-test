@@ -6,6 +6,7 @@ import { TraceableElementDTO } from '../dto/traceableElementDTO.model';
 import { NcCreateRequestDTO } from '../dto/ncCreateRequestDTO.model';
 import { DefectDTO } from '../dto/defectDTO.model';
 import { NcCustomElementDataDTO } from '../dto/ncCustomElementDataDTO.model';
+import { NclineD } from '../domain/nclineD.model';
 export interface NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     isNcCreating?: boolean;
     isNcUpdating?: boolean;
@@ -38,4 +39,6 @@ export interface NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     hasFlowOverData?: boolean;
     customElementsData?: NcCustomElementDataDTO[];
     fromModuleName?: string;
+    parentNcLineItem?: Ncline;
+    parentNcLineD?: NclineD;
 }

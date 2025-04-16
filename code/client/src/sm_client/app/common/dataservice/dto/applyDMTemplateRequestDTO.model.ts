@@ -11,6 +11,6 @@ export interface ApplyDMTemplateRequestDTO{
     proprietary?: string;
     attachmentGrp?: number;
     reuseAttachGrp?: boolean;
-    dmTemplate?: boolean;
     page?: number;
+    storeFile?: string;
 }

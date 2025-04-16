@@ -14,6 +14,9 @@ import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataser
 import { SaveMultipleRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { Observable } from 'rxjs';
+import { RiSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupResponseDTO.model';
+import { RiPwadminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riPwadminResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -30,12 +33,12 @@ export class RiSpecificCriteriaService {
         .pipe(map(response => response.body));
     }
 
-    getRiSetup(params: BusinessUnitOnlyRequestDTO) {
+    getRiSetup(params: BusinessUnitOnlyRequestDTO): Observable<RiSetupResponseDTO> {
         return this.angularDataService.getRiSetup(params)
         .pipe(map(response => response.body));
     }
 
-    getRiPwAdmin(params: pwAdminRequestDTO) {
+    getRiPwAdmin(params: pwAdminRequestDTO): Observable<RiPwadminResponseDTO> {
         return this.angularDataService.getRiPwAdmin(params)
         .pipe(map(response => response.body));
     }

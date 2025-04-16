@@ -282,6 +282,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     inspectorRemarkFirstLoad: boolean;
     linkedNCExist: boolean;
     acceptedIpTransactPkList: number[];
+    prevInspectorsAttachGrp; number;
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
     @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(element);
@@ -456,6 +457,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.allowPrintLabel = this.inspectionData.ipTypeObj.labelSn === 1 && !isObjectNullOrEmpty(this.domain.inspectDetails.ipRec.dateCompleted);
                 this.bindDataToScreen();
                 this.inspectorRemarksAttachSettings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
+                this.prevInspectorsAttachGrp = this.inspectionData.ipRec.attachmentGrp;
                 this.getTotalNcQtyForLinkedNC();
                 this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
                 this.checkNcWorkFlowValidation();
@@ -2056,14 +2058,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         if (this.domain.locus == "SFE") {
                             if (this.ClockOffCompletingSFEOP) {
                                 this.domain.externalDomain.offClockOffWarn = true;
-                                // runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                                //     this.domain.externalDomain.offClockOffWarn = false;
-                                //     if ( result.clockedOff ) {
-                                //         this.getFinalClockState();
-                                //     }
-                                // });
                                 this.domain.tipSfeClockComponent.loadComponent().then(element => {
-                                    element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
+                                    element.runClockOff(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                                         this.domain.externalDomain.offClockOffWarn = false;
                                         if ( result.clockedOff ) {
                                             this.getFinalClockState();
@@ -3179,7 +3175,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             } );
         } );
 
-        await this.createInstResultCombinedAttachmentGrp(defects, uniqueCriteriaList);
+        if (this.inspectionData.ipTypeObj.critInstToNc == 'T' || this.inspectionData.ipTypeObj.critRmrkToNc == 'T') {
+            await this.createInstResultCombinedAttachmentGrp(defects, uniqueCriteriaList);
+        }
 
         const nonconformanceListDto: NonconformanceListDto = {
             "ncsn":                this.ncsn ? this.ncsn : 0,
@@ -3969,8 +3967,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.inspectionData.ipRec.remarksUpdated = true;
     }
 
-    saveinspectorRemarksAttachments(attachment) {
-        this.inspectionData.ipRec.attachmentGrp = attachment;
+    saveinspectorRemarksAttachments(attachmentGrp: number): void {
+        this.inspectorRemarksAttachSettings.attachmentGrp = attachmentGrp;
+        this.inspectionData.ipRec.attachmentGrp = attachmentGrp;
         this.dataModified();
         this.setHasChanged();
     }
@@ -3982,13 +3981,19 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     addStandardRemarks () {
-        this.moduleTypeForStandardRemark = 'appliesToIpCriteria';
+        this.moduleTypeForStandardRemark = 'appliesToIpResult';
         this.memoTextFindForm.loadComponent().then(element => {
-            element.showFindForm(false, true);
+            const copyToAttachmentDTO: AttachmentRequestDTO = {
+                "moduleType":    this.inspectorRemarksAttachSettings.moduleType,
+                "rStatus":       "A",
+                "businessUnit":  this.inspectorRemarksAttachSettings.businessUnit,
+                "attachmentGrp": this.inspectorRemarksAttachSettings.attachmentGrp
+            };
+            element.showFindForm(false, true, copyToAttachmentDTO);
         })
     }
 
-    memoTextFindFormGridClickOK ( data: MemoTextFindFormResponse) {
+    memoTextFindFormGridClickOK(data: MemoTextFindFormResponse): void {
         if (data.textAction == 'P' && this.currentInspectorRemarks ) {
             this.currentInspectorRemarks = data.memoText + "\n" + this.currentInspectorRemarks;
         } else if (data.textAction == 'A' && this.currentInspectorRemarks ) {
@@ -3997,8 +4002,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.currentInspectorRemarks = data.memoText;
         }
         this.inspectionData.ipRec.remarksUpdated = true;
-        this.dataModified();
-        this.setHasChanged();
+        this.saveinspectorRemarksAttachments(data.attachmentGrp);
     }
 
     viewSpcPastResults() {
@@ -4268,11 +4272,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponent = this.traceableRecord ? this.inspectorRemarksAttach : this.inspectorRemarks;
-        dmAttachmentBarComponent.settings.prevAttachGrp = dmAttachmentBarComponent.settings.attachmentGrp;
-        dmAttachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
-        dmAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber, null, "Inspector Remarks", this.domain.ipSelectRow.ipsn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([dmAttachmentBarComponent]);
+        let attachmentBarComponent = this.traceableRecord ? this.inspectorRemarksAttach : this.inspectorRemarks;
+        attachmentBarComponent.settings.prevAttachGrp = this.prevInspectorsAttachGrp;
+        attachmentBarComponent.settings.attachmentGrp = this.inspectionData.ipRec.attachmentGrp;
+        attachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow.partNumber, null, "Inspector Remarks", this.domain.ipSelectRow.ipsn);
+        TipAttachmentBarComponent.updateDmWhereUsedList([attachmentBarComponent]);
     }
 
     resetTraceableIpQuantitiesAndActionCode(): void {
