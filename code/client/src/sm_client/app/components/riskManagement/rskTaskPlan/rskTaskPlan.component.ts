@@ -238,6 +238,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                         this.isModified = true;
                         e.row.data[e.dataField] = args.value;
                         e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
+                        e.setValue(args.value);
                         if(["ptAreasOfImp", "dateActionDue", "dateExtended"].indexOf(e.dataField) != -1) {
                             this.updateReEvalRiskRatio(e.row.data);
                         }
