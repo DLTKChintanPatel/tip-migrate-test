@@ -498,20 +498,19 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 if (e.row.data && e.row.data.isEditable == false) {
                     e.editorOptions.readOnly = true;
                 }
+                e.editorOptions.onValueChanged = (args: any) => {
+                    if(!isNullOrUndefined(e.dataField)) {
+                        e.row.data[e.dataField] = args.value;
+                        this.isRowUpdated = true;
+                        e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
+                    }
+                };
             }
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isRowUpdated) {
                     this.saveButtonClick();
                 }
             };
-            if (e.parentType != 'headerRow') {
-                e.editorOptions.onValueChanged = (args: any) => {
-                    if(!isNullOrUndefined(e.dataField)) {
-                        e.setValue(args.value);
-                        this.isRowUpdated = true;
-                    }
-                };
-            }
         };
 
         gridConfig.onEditingStart = (e) =>{
