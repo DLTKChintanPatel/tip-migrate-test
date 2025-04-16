@@ -235,6 +235,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         e.row.data[e.dataField] = args.value;
                         this.lockFmeRecord(this.fmeRecord.fmesn);
                         this.isModified = true;
+                        e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
                         if(textBoxAndDateDataFields.indexOf(e.dataField) == -1) {
                             this.updateRpn(e.row.data);
                         }
