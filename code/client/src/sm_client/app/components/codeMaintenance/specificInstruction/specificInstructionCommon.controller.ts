@@ -351,5 +351,18 @@ export class SpecificInstructionCommonController extends BaseComponentController
         return true;
     }
 
-
+    dataModified() {
+        this.domain.isDataModified = true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.saveDataDisable = false;
+        // WR-2019-MFG-PLAN-0031.07
+        if (this.domain.currentSelectedSpecificInstructionRecord.planNumber && this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus == null
+             || this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus == undefined) {
+            this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus = "NEW";
+        }
+        if(this.domain.currentSelectedSpecificInstructionRecord.specInstSn) {
+            this.lockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain);
+        }
+    }
 }   
