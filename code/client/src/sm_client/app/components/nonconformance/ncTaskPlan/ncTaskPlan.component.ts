@@ -503,6 +503,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         e.row.data[e.dataField] = args.value;
                         this.isRowUpdated = true;
                         e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
+                        e.setValue(args.value);
                     }
                 };
             }
