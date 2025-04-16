@@ -313,6 +313,9 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 this.displayDetail = false;
             }
             this.domain.dispatchEvent("CANCEL_CHANGES");
+            if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
+            }
         });
     
     }

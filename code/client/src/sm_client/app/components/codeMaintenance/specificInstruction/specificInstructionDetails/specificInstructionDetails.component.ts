@@ -33,6 +33,7 @@ import { EditorComponent } from '@tinymce/tinymce-angular';
 import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DomSanitizer } from '@angular/platform-browser';
 import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -145,7 +146,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     // @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
 
 constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
-    private changeDetectorRef: ChangeDetectorRef, private sanitizer: DomSanitizer) {
+    private changeDetectorRef: ChangeDetectorRef, private sanitizer: DomSanitizer, public notificationService: NotificationService) {
         super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService);
         super.activate();
         let self = this;
@@ -286,6 +287,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         } else {
             this.initializeVariables();
         }
+        this.lockStatusCheck(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain)
     }
 
     ngAfterViewChecked(): void {
@@ -386,7 +388,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                 this.domain.currentSelectedSpecificInstructionRecord = lodash.cloneDeep(this.originalSpecificInstruction);
                 this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
-                this.loadSpecificInstrucion(lodash.cloneDeep(this.specificInstructionRecord)).then(() => this.domain.dataModified());
+                this.loadSpecificInstrucion(lodash.cloneDeep(this.specificInstructionRecord)).then(() => this.dataModified());
                 this.specificInstructionRecord.planApprovalStatus = "NEW";
                 this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
                 this.specificInstructionRecord.workOrder = this.domain.snSetupObj.substWorkOrder;
@@ -880,13 +882,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     saveVisibleAttachment ( attachmentGrp ) {
-        this.domain.dataModified();
+        this.dataModified();
         this.specificInstructionRecord.attachmentGrpViewable = attachmentGrp;
         this.updateRecordChangedField();
     }
 
     saveSpecificInstructionVisibleAttachment ( attachmentGrp ) {
-        this.domain.dataModified();
+        this.dataModified();
         this.specificInstructionRecord.attachmentGrp = attachmentGrp;
         this.updateRecordChangedField();
     }
@@ -933,7 +935,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     updateSpecificInstructionText () {
         if (!this.domain.screenIsViewOnly) {
-            this.domain.dataModified();
+            this.dataModified();
             this.isSpecificInstructionCommentUpdated = true;
         }
     }
@@ -1549,7 +1551,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if (showAssetTypeDataSegmentModal) {
                     this.setAssetSegmentPromptInputLabel();
                     showModal("#assetTypeDataSegmentModal");
-                    this.domain.dataModified();
+                    this.dataModified();
                     return;
                 }
             }
@@ -1562,7 +1564,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.prepareElementToDisplay(newElementToAdd);
             self.createHtml(newElementToAdd);
         }
-        this.domain.dataModified();
+        this.dataModified();
     }
 
     prepareElementToDisplay( elementToView ) {
@@ -2351,7 +2353,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
                         this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(tempTimeLapseEvent), 1 );
                     });
-                    this.domain.dataModified();
+                    this.dataModified();
                 }
             });
     }
