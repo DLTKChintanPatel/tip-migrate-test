@@ -385,6 +385,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                         this.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
                         this.isRowUpdated = true;
                         e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
+                        e.setValue(args.value);
                     }
                 }
             }
