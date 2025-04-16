@@ -486,7 +486,7 @@
                     [(value)]="record.manufactureDate"
                     (onValueChanged)="dataChanged()"
                     [readOnly]="disableEditRecord()" 
-                    [ngClass]="{'required-field': domain.newRecord && record.requireManufactureDate == 'T'}" 
+                    [cssClassMap]="{'required-field': domain.newRecord && record.requireManufactureDate == 'T'}" 
                     width="80%" 
                     (onValueChanged)="updateExpirationDate()" 
                     (onFocusIn)="helpModalListener(vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED, 'DATE_OF_INV_MANUFACTURE_SHIPPED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
