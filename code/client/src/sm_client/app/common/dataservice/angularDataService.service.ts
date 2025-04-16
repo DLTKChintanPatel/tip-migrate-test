@@ -11475,8 +11475,8 @@ export class AngularDataService {
         return this.doPut<LoggedInUsersResponseDTO>('getLoggedInUsersList', params);
     }
 
-    getModuleLicenseUsageData() {
-        return this.doPut<LoggedInUsersResponseDTO>("getModuleLicenseUsageData");
+    getModuleLicenseUsageData(params: BaseRequestDTO) {
+        return this.doPut<LoggedInUsersResponseDTO>("getModuleLicenseUsageData", params);
     }
     getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<SecGrpToRskTypeRelResponseDTO>("securityGroup/rskTypeRel/list", params);
