@@ -76,7 +76,7 @@ export class NotificationService implements OnDestroy {
     topicSubscribe(topic, scope) {
         let subscriptionId = this.ws.subscribe(`/topics/${topic}`, (data) => {
             console.log("Websocket: subscribed");
-            scope.onNotificationArrived(JSON.parse(data.body), topic);
+            scope.onNotificationArrived(JSON.parse(data.body), topic, scope.domain);
         });
         let sub = this.getSubscription(topic, scope);
         if (sub) {

@@ -36,6 +36,18 @@
             <!-- </div> -->
         </div>
         <div class="col-md-4 col-sm-4">
+            <button id='lockRecordBtn' 
+                class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
+                [hidden]="domain.lockedSn == 0 && !domain.lockedByOther" 
+                [disabled] = "isNullOrEmpty(domain.currentSelectedSpecificInstructionRecord)">
+                    <i class="fa fa-lock fa-lg"></i>
+            </button>
+            <button id='lockRecordBtn' 
+                class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+                [hidden]="domain.lockedSn != 0 || domain.lockedByOther" 
+                [disabled] = "isNullOrEmpty(domain.currentSelectedSpecificInstructionRecord)">
+                    <i class="fa fa-unlock fa-lg"></i>
+            </button>   
             <button id='specificInstructionButton7' class="btn" title="Refresh" (click)="refreshSpecificInstructionsList()" [disabled]="domain.isDataModified" [hidden]="hideRefreshBtn"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
             <button id='specificInstructionButton8' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!prevEnabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button id='specificInstructionButton9' class="btn" title="Back" (click)="prevRecord()" [disabled]="!prevEnabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -56,14 +68,14 @@
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].OPERATION_CODE}}</label>
                     <span class="required" [hidden]="!domain.isCreatingNewSpecificInstruction">*</span>
-                    <input id="operationCodeField" type="text" maxlength="15" (ngModelChange)="domain.dataModified()" [ngClass]="{'input-white-bk': domain.isCreatingNewSpecificInstruction}"
+                    <input id="operationCodeField" type="text" maxlength="15" (ngModelChange)="dataModified()" [ngClass]="{'input-white-bk': domain.isCreatingNewSpecificInstruction}"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" readonly name="operationCodeField" autocomplete="off"
                     (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:1')" >
                     <span (click)="openOperationFindForm()" [hidden]="!domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin has-feedback" >
                     <label>{{ vari[0].PART_NUMBER}}</label>
-                    <input type="text" id="partNumberInput" list="partNumberMRUList" (ngModelChange)="domain.dataModified()" maxlength="50" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partNumber" name="none" class="form-control"
+                    <input type="text" id="partNumberInput" list="partNumberMRUList" (ngModelChange)="dataModified()" maxlength="50" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partNumber" name="none" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction"
                     (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:2')" >
                     <datalist id="partNumberMRUList" [disabled]="!domain.isCreatingNewSpecificInstruction">
@@ -86,19 +98,19 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].STEP_ORDER}}</label>
-                    <input id='specificInstruction3' type="text" validate-number max="9999999999" min="1" (ngModelChange)="domain.dataModified()" 
+                    <input id='specificInstruction3' type="text" validate-number max="9999999999" min="1" (ngModelChange)="dataModified()" 
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrder" makeValidFloatingPointData [integerLen]="10" [floatLen]="0" name="none"
                     class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:6')" >
                 </div>
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].PART_REVISION}}</label>
-                    <input id='specificInstruction4' type="text" maxlength="20" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partRevision" name="none" class="form-control"
+                    <input id='specificInstruction4' type="text" maxlength="20" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partRevision" name="none" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || domain.snSetupObj.turnOffPartRevSpecInst == 'T'"
                     capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
                 </div>
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].ROUTING_NUMBER}}</label>
-                    <input id='specificInstruction5' type="text" validate-number max="999999999" min="0" (ngModelChange)="domain.dataModified()"
+                    <input id='specificInstruction5' type="text" validate-number max="999999999" min="0" (ngModelChange)="dataModified()"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" name="none"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan"
                     (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:8')" >
@@ -118,13 +130,13 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].SUB_STEP_ORDER}}</label>
-                    <input id='specificInstruction8' type="text" validate-number max="9999999999" min="1" (ngModelChange)="domain.dataModified()" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
+                    <input id='specificInstruction8' type="text" validate-number max="9999999999" min="1" (ngModelChange)="dataModified()" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrderSub" name="none" class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction"
                     (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:11')" >
                 </div>
                 <div class="equal-margin has-feedback" >
                     <label>{{ vari[0].ROUTE_CODE}}</label>
-                    <input type="text" id="specificInstructionRouteCodeTextField" maxlength="50" (ngModelChange)="domain.dataModified()" capitalize="true"
+                    <input type="text" id="specificInstructionRouteCodeTextField" maxlength="50" (ngModelChange)="dataModified()" capitalize="true"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan" name="specificInstructionRouteCodeTextField" autocomplete="off"
                     (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:12')" >
@@ -132,7 +144,7 @@
                 </div>
                 <div class="equal-margin has-feedback">
                     <label>{{ vari[0].WORK_ORDER}}</label>
-                    <input id='specificInstruction9' type="text" list="workOrderMRUList" maxlength="50" (ngModelChange)="domain.dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
+                    <input id='specificInstruction9' type="text" list="workOrderMRUList" maxlength="50" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan == true" name="none"
                     (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:13')" >
                     <datalist id="workOrderMRUList" [disabled]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan == true">
