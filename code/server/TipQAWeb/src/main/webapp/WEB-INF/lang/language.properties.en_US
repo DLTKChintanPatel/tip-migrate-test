@@ -12305,3 +12305,4 @@ RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has alrea
 TOTAL_DEFECT_QUANTITY=Total Defect Quantity
 EXISTING_LINKED_DM = Linked DMs with the same name already exist for the following attachments:\n%1%
 LEARNING_HUB=Learning Hub
+NON_SERIALIZED_WARN_MSG_PREVENT=The Traceability Method being used requires Serial Numbers for the lot quantity.

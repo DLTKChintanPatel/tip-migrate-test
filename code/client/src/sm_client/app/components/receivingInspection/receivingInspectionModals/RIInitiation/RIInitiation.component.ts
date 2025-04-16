@@ -1,12 +1,12 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import $log from 'hlog';
-import lodash from 'lodash';
+import lodash, { isNull } from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -29,6 +29,7 @@ import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -54,6 +55,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     oldIiType: string;
     originalTransactList: RiTransactDTO[];
     defaultInspectionTypeSet: boolean;
+    itemMasterData: ItemMasterDTO;
     @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
@@ -129,14 +131,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
      }
 
     clickOK() {
-        let promise =new Promise<any>((resolve)=>{
-            resolve([]);
-        });
+        let promises: Promise<void>[] = [this.validateTraceabilityOfSi()];
         this.reinspectionConfirmed = false;
         if (this.savedManufacturer != this.inspectionParams.manufacturer) {
-            promise = this.manufacturerChanged();
+            promises.push(this.manufacturerChanged());
         }
-        promise.then(() => {
+        Promise.all(promises).then(() => {
             this.validateInitialization(false);
         });
     }
@@ -434,6 +434,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "partNumber":   self.domain.currentSelectedRI.partNumber
         };
         firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
+            this.itemMasterData = data1.itemMaster;
             if (data1.message) {
                 self.tipSharedService.messageDialogBoxService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' && !this.isSourceInspRecord()) {
@@ -950,7 +951,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     isSourceInspAndNotLotControlled() {
         return this.isSourceInspRecord()
-                && this.domain.currentSelectedRI.isLotControlled != 'T';
+                && this.domain.currentSelectedRI.isLotControlled != 'T' ;
     }
     openRIInitiationModal() {
         ($(this.riinitiationmodal.nativeElement) as any).modal('show');
@@ -1025,6 +1026,50 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         return isValidatingIdentificationTab ? 
                 {...riInitiateModalValidatedFields, ...identificationTabValidatedFields} 
                 : riInitiateModalValidatedFields;
+    }
+
+    
+    validateTraceabilityOfSi(): Promise<void> { 
+        return new Promise<void>((resolve, reject) => {
+            let isSiPartTraceBySerialNumber = this.isPartNumTraceBySerial();
+            if (this.isSourceInspRecord() 
+                && (this.domain.currentSelectedRI.isSerialized == 'T' || isSiPartTraceBySerialNumber) 
+                && (isNullOrUndefined(this.transactList) || this.transactList.length == 0)) {
+                if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "P") {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    reject();
+                } else if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "M") {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NON_SERIALIZED_WARN_MSG, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve();
+                        } else {
+                            this.showRIInitiationModal();
+                            reject();
+                        }
+                    });
+                }
+            } else {
+                resolve();
+            }
+        })
+    }
+
+    isPartNumLotControlled(): boolean {
+        return this.itemMasterData?.traceByHeatCode == 'T' || this.itemMasterData?.traceByLotCode == 'T'
+        || this.itemMasterData?.traceByDateCode == 'T';
+    }
+
+    isPartNumTraceBySerial(): boolean {
+        return this.itemMasterData?.traceBySerialNumber == 'T';
+    }
+
+    disableAddSerialsBtn(): boolean {
+        return this.isSourceInspAndNotSerialize() && !this.isPartNumTraceBySerial();
+    }
+
+    disableTraceabilityBtn(): boolean {
+        return !this.canAddOrRemoveTraceability() && !this.isPartNumLotControlled();
     }
 }
 
