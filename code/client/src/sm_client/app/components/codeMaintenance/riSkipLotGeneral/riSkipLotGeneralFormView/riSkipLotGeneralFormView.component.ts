@@ -13,6 +13,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/riSkipLotTmpl.model';
 import { PartGroupFindFormComponent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { RiSkipLotTmplUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSkipLotTmplUpdateRequestDTO.model';
 
 @Component({
     selector: 'ri-skip-lot-general-form-view',
@@ -53,8 +54,8 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
         super.onDestroy();
     }
 
-    saveData() {
-        let params = {
+    saveData(): void {
+        let params: RiSkipLotTmplUpdateRequestDTO = {
             riSkipLotTmplRecord: {
                 ...this.record
             },
@@ -64,12 +65,13 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
 
         this.riSkipLotGeneralFormViewService.updateSaveRiSkipLotTmpl(params).subscribe(data => {
             if(data.message){
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if(data.message === 'DUPLICATE_RI_SKIP_LOT_TEMPLATE' || data.message == 'PLEASE_ENTER_A_VALID_PART_GROUP') {
+                let warningMessage = this.getVariMessage(data.message);
+                if(data.message == 'PLEASE_ENTER_A_VALID_PART_GROUP') {
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                         $('#partGroup').focus();
                     });
                 } else {
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].PART_GROUP));
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
             } else if (data.riSkipLotTmplRecord){

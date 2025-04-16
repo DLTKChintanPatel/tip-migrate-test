@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
@@ -44,9 +45,13 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
 
 public class BaseDAO {
     
@@ -977,5 +982,78 @@ public class BaseDAO {
                 .append("WHERE RankedQuery.rn = 1");
 
         return cte;
+    }
+
+    public boolean isInterfaceDbTypeMSSQL(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        String databaseType = isNull(interfaceProfile) ? null : interfaceProfile.getInterfaceDbType();
+        return EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue().equals(databaseType);
+    }
+
+    public String getTransformedFilterWithNestedQuery(String filter, String fieldName, String replaceQuery) {
+        String regex = "\\b" + fieldName + "\\s*(=|!=|>|<|>=|<=|IN|LIKE)\\s*(\\(?[^)]+\\)?)";
+        Pattern pattern = Pattern.compile(regex, Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(filter);
+
+        StringBuffer result = new StringBuffer();
+
+        while (matcher.find()) {
+            String operator = matcher.group(1);
+            String value = matcher.group(2).trim();
+
+            boolean hasClosingParen = value.charAt(value.length() - 1) == ')';
+            if (hasClosingParen) {
+                value = value.replaceAll("[()]", "");
+            }
+
+            String replacement = String.format(
+                    "EXISTS(%s %s %s)%s", replaceQuery, operator, value, hasClosingParen ? ")" : ""
+            );
+
+            matcher.appendReplacement(result, replacement);
+        }
+        matcher.appendTail(result);
+
+        return result.toString();
+    }
+
+    public static String getTransformBooleanValues(String query, String columnName) {
+        String[] truePrefixes = {"true", "tru", "tr", "t"};
+        String[] falsePrefixes = {"false", "fals", "fal", "fa", "f"};
+
+        String trueRegex = String.join("|", truePrefixes); // t|tr|tru|true
+        String falseRegex = String.join("|", falsePrefixes); // f|fa|fal|fals|false
+
+        String regex = "(?i)(LOWER\\(\\s*" + columnName + "\\s*\\)\\s*(LIKE|=)\\s*LOWER\\('\\%?(" + trueRegex + "|" + falseRegex + ")\\%?'\\))|"
+                + "(?i)(" + columnName + "\\s*(LIKE|=)\\s*'\\%?(" + trueRegex + "|" + falseRegex + ")\\%?')";
+
+
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(query);
+
+        StringBuffer result = new StringBuffer();
+
+        while (matcher.find()) {
+            String matchedText = matcher.group();
+
+            for (String prefix : truePrefixes) {
+                if (matchedText.toLowerCase().contains(prefix)) {
+                    matchedText = matchedText.replaceAll("(?i)" + prefix, "T");
+                    break;
+                }
+            }
+
+            for (String prefix : falsePrefixes) {
+                if (matchedText.toLowerCase().contains(prefix)) {
+                    matchedText = matchedText.replaceAll("(?i)" + prefix, "F");
+                    break;
+                }
+            }
+
+            matcher.appendReplacement(result, Matcher.quoteReplacement(matchedText));
+        }
+        matcher.appendTail(result);
+
+        return result.toString();
     }
 }

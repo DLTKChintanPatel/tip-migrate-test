@@ -115,9 +115,6 @@
 <tip-skill-level-find-form [lang]="vari[0]"  *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
 <tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams
 "></tip-operation-find-form>
-<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
-
-
 
 <ng-template #findFormDataViewTemplate let-options="options">
     <div class="cell-findform-editbox">

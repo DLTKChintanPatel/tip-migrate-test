@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
-import com.tiptech.tipqadatamodel.dto.CaRelationDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -314,36 +313,6 @@ public class CmTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.NE, "cmTypeCaTypeRelPk", cmTypeCaTypeRelPk));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(CmTypeCaTypeRel.class, conditions);
-    }
-
-    public List<CaRelationDTO> getCmTypeCaRelation(List<String> businessUnitList, String cmType) throws Exception{
-        List<CaRelationDTO> response = new ArrayList<>();
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
-                " FROM  CA_TYPE_HIST ca \n" +
-                " INNER JOIN  \n" +
-                "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
-                "     FROM CA_TYPE_HIST \n" +
-                "     WHERE BUSINESS_UNIT in :businessUnitList \n"+
-                "     GROUP BY TYPE ) cc \n" +
-                " ON ca.TYPE = cc.TYPE \n" +
-                " AND ca.TYPE_REV = cc.max_rev \n" +
-                " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
-                " AND ca.TYPE IN ( SELECT CA_TYPE FROM CM_TYPE_CA_TYPE_REL WHERE CM_TYPE = :cmType AND BUSINESS_UNIT in :businessUnitList) \n" );
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("cmType", cmType);
-        query.setParameterList("businessUnitList", businessUnitList);
-        List<Object[]> queryResponse = query.list();
-        for (Object item[] : queryResponse) {
-            CaRelationDTO temp = new CaRelationDTO();
-            temp.setType((String) item[0]);
-            temp.setTypeDesc((String) item[1]);
-            temp.setBusinessUnit((String) item[2]);
-            response.add(temp);
-        }
-        return response;
     }
 
     public List<String> getAllCmTypeHist(List<String> buList, List<String> viewAllowedCMTypes) {

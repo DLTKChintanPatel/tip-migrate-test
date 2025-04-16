@@ -76,12 +76,12 @@ public class BusinessUnitDAO extends BaseDAO {
     }
     
     @Transactional
-    public AcIdsBum getAcIdsBum(String loginId, List<String> businessUnitList) {
+    public List<AcIdsBum> getAcIdsBum(String loginId, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
-        AcIdsBum acIdsBum =  querySingle(AcIdsBum.class, conditions);
-        return acIdsBum;
+        List<AcIdsBum> acIdsBums = queryList(AcIdsBum.class, conditions);
+        return acIdsBums;
     }
 
     @Transactional

@@ -714,12 +714,18 @@ public class WorkOrderService {
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
 
         if(!isNullorEmpty(request.getStartingSerial())){
+            WorkOrderRequestDTO workOrderRequest = new WorkOrderRequestDTO();
+            workOrderRequest.setBusinessUnit(request.getBusinessUnit());
+            workOrderRequest.setWorkOrder(request.getWorkOrder());
+            WorkOrderResponseDTO workOrderResponse = getWorkOrder(workOrderRequest);
+
             SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
             serialNumberRangeRequestDTO.setStartingSerial(request.getStartingSerial());
             serialNumberRangeRequestDTO.setEndingSerial(request.getEndingSerial());
             serialNumberRangeRequestDTO.setBusinessUnit(request.getBusinessUnit());
             serialNumberRangeRequestDTO.setPartNumber(request.getPartNumber());
             serialNumberRangeRequestDTO.setQuantity(0);
+            serialNumberRangeRequestDTO.setSerialPattern(workOrderResponse.getWorkOrder().getSnPattern());
             List<String> selectedSerials = serialNumberRangeService.getSerialNumberRange(serialNumberRangeRequestDTO).getSerialNumbers();
             response.setgSerialSelectedList(selectedSerials);
         }
@@ -1309,6 +1315,7 @@ public class WorkOrderService {
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
+                gWorkOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
@@ -1328,6 +1335,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
+                gWorkOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);

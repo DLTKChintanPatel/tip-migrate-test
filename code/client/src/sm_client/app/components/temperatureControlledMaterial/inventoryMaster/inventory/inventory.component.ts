@@ -270,7 +270,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     assetNumberRequired() {
-        return this.domain.imSetup && (this.domain.imSetup.reqToolNum === 'T' || this.domain.imSetup.toolNumValidate == 'V');
+        return (this.domain.imSetup && (this.domain.imSetup.reqToolNum === 'T' || this.domain.imSetup.toolNumValidate == 'V')) &&
+        (!this. record || this.record.statusType != "OUT");
     }
 
     allowShelfAndStorageLifeExpirationDate() {
@@ -540,7 +541,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             || !this.domain.currentSelectedIM 
             || this.domain.copyRecordWIP  
             || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord)
-            || (this.record.inventoryStatus && this.record.inventoryStatus == 'OUT') );
+            || (this.record && this.record.statusType && this.record.statusType == 'OUT') );
     }
 
     disableFldBasedOnConditionForReceiver() {

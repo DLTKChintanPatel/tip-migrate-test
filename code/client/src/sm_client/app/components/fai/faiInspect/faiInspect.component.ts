@@ -11,7 +11,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { StandardTextFindFormComponent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -52,6 +52,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     goingToStateWithoutSaving: string;
     zoomElement: TipQaUiElement;
     linkedNCExist: boolean;
+    prevAttachGrp: number;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
@@ -817,11 +818,13 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.domain.isNewRecord = false;
         this.dmWhereUsedValueChanged = false;
         this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        this.prevAttachGrp = this.domain.currentRecord.faiScopeAttachGrp;
         this.loadUiLayout();
     }
 
     saveFaiScopeAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ) {
         $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
+        this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
         this.valChanged();
@@ -1282,18 +1285,14 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         });
     }
 
-    standardTextFindFormGridClickOK (selectedRows: any[]) {
-        let memo = selectedRows[0].memoText;
-        let attachmentGrp = selectedRows[0].attachmentGrp;
-        let attachmentGrpUpdated = selectedRows[0].attachmentGrpUpdated;
-
+    standardTextFindFormGridClickOK(standardText: StandardTextFindFormOkClickEvent): void {
         if ( this.domain.currentRecord.faiScope ) {
-            this.domain.currentRecord.faiScope = this.domain.currentRecord.faiScope + "\n" + memo;
+            this.domain.currentRecord.faiScope = this.domain.currentRecord.faiScope + "\n" + standardText.memoText;
         } else {
-            this.domain.currentRecord.faiScope = memo;
+            this.domain.currentRecord.faiScope = standardText.memoText;
         }
-        if (attachmentGrpUpdated) {
-            this.saveFaiScopeAttachments(attachmentGrp);
+        if (standardText.attachmentGrpUpdated) {
+            this.saveFaiScopeAttachments(standardText.attachmentGrp);
         }
         this.valChanged();
     }
@@ -1309,7 +1308,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         if(this.dmWhereUsedValueChanged && faiScopeAttach) {
             let req: DmWhereUsedRequestDTO = {
                 dmWhereUsedDTOList: [{
-                    prevAttachGrp: faiScopeAttach.settings.attachmentGrp,
+                    prevAttachGrp: this.prevAttachGrp,
                     attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
                     moduleType:    faiScopeAttach.settings.moduleType,
                     businessUnit:  faiScopeAttach.settings.businessUnit,
@@ -1330,7 +1329,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         }
 
         if(faiScopeAttach) {
-            faiScopeAttach.settings.prevAttachGrp = faiScopeAttach.settings.attachmentGrp;
+            faiScopeAttach.settings.prevAttachGrp = this.prevAttachGrp;
             faiScopeAttach.settings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
             faiScopeAttach.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentRecord.partNumber, null, "Scope of First Article Inspection", this.domain.currentRecord.ipsn);
             TipAttachmentBarComponent.updateDmWhereUsedList([ faiScopeAttach ]);

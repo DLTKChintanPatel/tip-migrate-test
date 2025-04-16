@@ -11,7 +11,6 @@ import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GtAssetToStockRoomRelDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
@@ -216,9 +215,6 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private RiTransactDAO riTransactDAO;
-
-    @Autowired
-    GVendorDAO gVendorDAO;
 
     @Autowired
     private QueryService queryService;
@@ -1398,7 +1394,7 @@ public class TCMInventoryMasterService {
                 request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
                 SnLowerLevel snLowerLevel = materialAllocationSnLowerLevelMap.get(materialAllocation).get(0);
                 materialAllocation.setSnLowerLevelPk(snLowerLevel.getSnLowerLevelPk());
-                BigDecimal transactionQuantity = workingQty.multiply(snLowerLevel.getLlQuantity());
+                BigDecimal transactionQuantity = workingQty.multiply((isNull(snLowerLevel.getLlQuantity()) ? BigDecimal.ZERO : snLowerLevel.getLlQuantity()));
                 validateMaterialAllocation(materialAllocations, snLowerLevel.getLlPartNumber(), transactionQuantity, request);
             }
 
@@ -1453,7 +1449,7 @@ public class TCMInventoryMasterService {
                     BigDecimal currentQuantity = transactionQuantity;
                     for(int i=0; i< snLowerLevelList.size() - 1; i++) {
                         if(snLowerLevelList.get(i).getIssuedQuantity() != null) {
-                            currentQuantity = currentQuantity.add(snLowerLevelList.get(i).getIssuedQuantity());
+                            currentQuantity = currentQuantity.add(Objects.requireNonNullElse(snLowerLevelList.get(i).getIssuedQuantity(), BigDecimal.ZERO));
                         }
                     }
 
@@ -1477,7 +1473,7 @@ public class TCMInventoryMasterService {
                 }
                 if (allocationStatus.getTransactionType().equals("N") && transactionQuantity.compareTo(snLowerLevel.getIssuedQuantity()) <= 0) {
                     for(SnLowerLevel item : snLowerLevelList) {
-                        item.setIssuedQuantity(item.getIssuedQuantity().subtract(snQuantity));
+                        item.setIssuedQuantity(Objects.requireNonNullElse(item.getIssuedQuantity(), BigDecimal.ZERO).subtract(snQuantity));
                         traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(item);
                     }
                 }

@@ -11,6 +11,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { RiSkipLotTmplUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSkipLotTmplUpdateRequestDTO.model';
 
 @Component({
 	selector: 'ri-skip-lot-general',
@@ -60,20 +61,24 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
 		this.deleteOrReactivateSelectedRecord(true);
 	}            
 
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        let params = {
+    deleteOrReactivateSelectedRecord(isReactivating: boolean): void {
+        let params: RiSkipLotTmplUpdateRequestDTO = {
             "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
             "riSkipLotTmplRecord": {
                 ...this.domain.currentSelectedRecord
             },
-            "isNew": false
+            "isNew": false,
+            "isReactivating": isReactivating
         };
 
-		params.riSkipLotTmplRecord.rstatus = isReactivating == true ? "A" : "I";
+        if (!isReactivating) {
+            params.riSkipLotTmplRecord.rstatus = 'I';
+        }
 
         this.riSkipLotGeneralService.updateSaveRiSkipLotTmpl(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = data.message;
+                let warningMessage = this.getVariMessage(data.message);
+                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].PART_GROUP));
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

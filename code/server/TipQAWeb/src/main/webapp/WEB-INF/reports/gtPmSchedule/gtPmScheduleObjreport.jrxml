@@ -23,6 +23,8 @@
 	<field name="masterStatus" class="java.lang.String"/>
 	<field name="pmStatus" class="java.lang.String"/>
 	<field name="locationCmnts" class="java.lang.String"/>
+	<field name="pmIntervalFrequancy" class="java.math.BigDecimal"/>
+	<field name="intervalType" class="java.lang.String"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -172,6 +174,30 @@
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{statCodeLoginFullName}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="180" y="14" width="68" height="14" uuid="2ab7bd88-0e5f-4ebe-bef9-ae40a467ece0">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pmIntervalFrequancy}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="250" y="14" width="75" height="14" uuid="7a80a4ba-6fcc-4605-8c85-2f84568f1480">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{intervalType}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="14" splitType="Stretch">

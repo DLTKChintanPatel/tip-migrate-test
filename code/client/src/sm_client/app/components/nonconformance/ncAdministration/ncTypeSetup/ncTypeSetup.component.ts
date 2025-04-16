@@ -150,11 +150,14 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             ncTypeReq["useEmailForNc"] = this.domain.ncType.useEmailForNc;
 
             for (let prop in this.domain.ncType) {
-                //if (this.domain.ncType[prop] != this.domain.originalNcType[prop] ) {
                 ncTypeReq[prop] = this.domain.ncType[prop];
-                // }
             }
         }
+        if (!this.checkValidityBeforeSaving()) {
+            return;
+        }
+        ncTypeReq["gageValidate"] = this.domain.ncType.activateGtFieldSection == "F" ? "O" : this.domain.ncType.gageValidate;
+        ncTypeReq["gtCommRefValidate"] = this.domain.ncType.activateGtFieldSection == "F" ? "O" : this.domain.ncType.gtCommRefValidate;
 
         if (ncTypeReq.invokeTraceControl != 'N' && ncTypeReq.promptForTraceability != 'T') {
             let warningMessage = this.getVariMessage('TRACEABILITY_PROMPT_REQUIRED_WHEN_ITEM_MASTER_TRACEABILITY_ENABLED');
@@ -437,5 +440,16 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                     this.domain.popupCodeSetupData = data;
                 }
             });
+    }
+
+    
+    checkValidityBeforeSaving() {
+        if (this.domain.ncType.activateGtFieldSection === 'T' && this.domain.ncType.appliesToGt === 'F') {
+            this.showWarningMessage('TYPE_INTEGRATION_MUST_HAVE_GENERATE_FROM_GT_ENABLED').then(() => {
+                this.uiRouter.stateService.go('app.nctypesetup.nctypesetupintegration.type');
+            });
+            return false;
+        }
+        return true;
     }
 }

@@ -73,6 +73,9 @@ import { REQUIRED_LINE_NUM_FOR_TIP_POPUP, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } 
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
 import { ShopFloorWorkOrderItem } from "../shopFloorExecution/shopFloorExecution.types";
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
+import { NcTypeRecResponseDTO } from "../../common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -192,7 +195,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     alreadyWarnedForClockOn: boolean;
     doExtendChecks: boolean;
     currentWorkflow: WorkFlowDataType;
-	ncTypeListGenericName: string;
 	customElementData: any;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     customElementMemoUpdating: boolean;
@@ -209,10 +211,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     validData: boolean;
     focusId: string
     originalNCDrawerView: TipQaUiElement[] = [];
-	ncTypeListGridContainer: string;
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
-	ncTypeListGridData: NcTypeExtDTO[] = [];
-    ncTypeSetupDomain: NcTypeSetupDomain;
+	ncTypeSetupDomain: NcTypeSetupDomain;
     hasDestroyedSerial: boolean;
     ncData: ExtendedNonconformanceDTO;
     ncDataCopy: ExtendedNonconformanceDTO;
@@ -238,7 +237,8 @@ export class NonconformanceCommonController extends BaseComponentController {
     recordLockIsProcessing: boolean = false;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
-    
+	ncLineItemOrig: NcLineItem;
+    combinedArrayOfAllSection: TipQaUiElement[][];    
    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -257,7 +257,6 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.allAttachmentBarComponents = [];
         this.domain.updateTcModalRecord = {};
         this.domain.isNcUpdating = false;
-        this.domain.isNcCreating = false;
         this.domain.isCustomDataLoading = false;
         this.dmWhereUsedDataChanged = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess();
@@ -634,6 +633,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     ncDataWasSaved() {
+		if (this.domain.isNcCreating) {
+			this.domain.isGridUninitializedAfterRecordCreation = true
+		}
         this.domain.isNcCreating = false;
         this.domain.isNcCreateInit = false;
         this.domain.isNcUpdating = false;
@@ -820,7 +822,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         for (let i = 0; i < dataToSave.length; ++i) {
             dataToSave[i].docRevision = docRevision;
         }
-        let ncsn = updatingParentNc ? this.domain.ncRecordSaved.ncsn : this.ncRecord.ncsn;
+        let ncsn = updatingParentNc ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn : this.ncRecord.ncsn;
         
         if (ncsn && this.domain.isCustomDataLoading != true) {
             let params: NcCustomDataSaveRequestDTO = {
@@ -1453,79 +1455,23 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    getNcTypeListGridConfigs(container: string, gridComponent: GridComponent, gridHelper: GridHelper): TipGridConfig<NcTypeExtDTO> {
-        let gridConfig = GridComponent.getGridDefaultConfig(container);
-        gridConfig.columns = this.getNcTypeListGridColumns();
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
-            let dataGrid = e.component;
-            let keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                if (!listNullOrEmpty(this.ncTypeListGridData)) {
-                    e.component.selectRowsByIndexes([0]);
-                }
-            }
-        };
-        gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    this.ncTypeSelectOkClick(gridComponent);
-                }
-            }
-        };
-        gridConfig.onKeyDown = (e) => {
-            if (e.event.key == 'Enter') {
-                e.handled = true;
-                this.ncTypeSelectOkClick(gridComponent);
-            }
-        };
-        gridConfig.stateStoring = gridHelper.initGridStateStoring();
-        gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
-
-        return gridConfig;
-    }
-
-    getNcTypeListGridColumns(): TipGridColumn[] {
-        let columns: TipGridColumn[] = [
-            {
-                "alignment": 'center',
-                "dataField": 'typeCode',
-                "caption":   this.vari[0].NC_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "caption":   this.vari[0].NC_TYPE_DESCRIPTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeSrClass',
-                "caption":   this.vari[0].TYPE_CLASSIFICATION
-            }
-        ];
-        return columns;
-    }
-
-    ncTypeSelectOkClick(gridComponent: GridComponent): void {
-        let dataGrid = gridComponent.getGridInstance();
-        let selectedRows = dataGrid.getSelectedRowsData();
+    ncTypeSelectOkClick(selectedRows: NcTypeRecResponseDTO[]): void {
         let pass = true;
 
         if (!listNullOrEmpty(selectedRows)) {
             if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
                 this.unlockNc(this.domain.getNcData().ncsn);
             }
+            let ncType: NcTypeExtDTO = selectedRows[0];
+            this.domain.setSelectedListRow(null);
+            this.domain.clearSelectedData();
+
+            this.domain.isNcCreating = true;
+            this.domain.isNcCreateInit = true;
             if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
                 $('#ncDisposition').hide();
             }
-            let ncType = selectedRows[0];
-            this.domain.setSelectedListRow(null);
-            this.domain.clearSelectedData();
-            hideModal('#NcTypeSelect');
+
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {
                 if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
@@ -1536,32 +1482,12 @@ export class NonconformanceCommonController extends BaseComponentController {
                 }
             }
             if (pass) {
-                this.domain.isNcCreateInit = true;
                 this.domain.setNcType(ncType);
                 this.domain.ncTypeObject = ncType;
                 this.clearSelectedLetterAndLine();
                 this.navigateToIdentification(null, true);
             }
         }
-    }
-
-    ncTypeSelectCancelClick(): void {
-        this.domain.isNcCreating = false;
-        this.domain.isNcCreateInit = false;
-    }
-
-    typeSelectOkDisabled(gridComponent: GridComponent): boolean {
-        let retval = false;
-        if (!this.ncTypeListGridData || this.ncTypeListGridData.length < 1) {
-            retval = true;
-        } else {
-            let dataGrid = gridComponent.getGridInstance();;
-            let selectedRows = dataGrid.getSelectedRowsData();
-            if (!selectedRows || selectedRows.length < 1) {
-                retval = true;
-            }
-        }
-        return retval;
     }
 
     addDataSegment(): void {
@@ -2344,5 +2270,179 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.domain.externalCreateFlag = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord 
             && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' 
             && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
+    }
+
+    loadPartNumberDetailsForChildNc(ncRecord: ExtendedNonconform): Promise<void> {
+        if (ncRecord.ncPn) {
+            let params: ItemMasterRequestDTO = {
+                "partNumber":   ncRecord.ncPn,
+                "businessUnit": this.userData.businessUnit
+            };
+            return firstValueFrom(this.nonconformanceService.getItemMaster(params)).then(data => {
+                if (data.itemMaster) {
+                    this.setPartInfoFromItemMaster(ncRecord, data.itemMaster);
+                }
+            });
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    setPartInfoFromItemMaster(ncRecord: ExtendedNonconform, rec: ItemMasterDTO): void {
+        ncRecord.ncBuyer = rec.partBuyer;
+        ncRecord.ncPn = rec.partNumber;
+        ncRecord.ncPnDesc = rec.partDesc;
+        ncRecord.planner = rec.partPlanner;
+        /**
+         * Only if there is no workorder or receiver number or PO
+         */
+        if (!ncRecord.workOrder && !ncRecord.ncRecNum  && !ncRecord.ncPo) {
+            ncRecord.ncPnRev = rec.partRevision;
+        }
+        ncRecord.ncFactoryCode = rec.factoryCode;
+        ncRecord.ncCommodity = rec.commRefNum;
+        ncRecord.ncModelNumber = rec.modelNumber;
+        ncRecord.ncPartCriticality = rec.partCriticalityCode;
+        ncRecord.partFamily = rec.partFamily;
+        ncRecord.mslLevel = rec.mslLevel;
+        ncRecord.unitOfMeasure = rec.unitOfMeasure;
+        ncRecord.productGroup = rec.prodGroup;
+        ncRecord.productSubgroup = rec.productSubgroup;
+        ncRecord.ncDrawNum = rec.drawingNumber;
+        ncRecord.ncPnCost = rec.partStdCost;
+        if (ncRecord.ncQtyNc && ncRecord.ncPnCost) {
+            ncRecord.partExtendedCost = ncRecord.ncPnCost * ncRecord.ncQtyNc;
+        } else {
+            ncRecord.partExtendedCost = null;
+        }
+        ncRecord.ncSerials = rec.traceBySerialNumber;
+        if (rec.traceByLotCode == 'T' || rec.traceByHeatCode == 'T' || rec.traceByDateCode == 'T') {
+            ncRecord.ncLotControlled = 'T';
+        } else {
+            ncRecord.ncLotControlled = 'F';
+        }
+    }
+
+    saveParentNcInfo(): void {
+        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {
+            "parentNcData":         lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData),
+            "ncsn":                 this.ncRecord.ncsn,
+            "ncnumber":             this.ncRecord.ncnumber,
+            "ncFailChain":          this.ncRecord.ncFailChain,
+            "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+            "ncLineDCompSerialNum": this.ncRecord.ncLineDCompSerialNum,
+            "ncLineItem":           this.ncLineItem,
+            "ncLineItemOrig":       this.ncLineItemOrig,
+            "ncLetter":             this.ncLineItem.ncLetter,
+            "lineNumber":           this.ncLineItem.lineNumber,
+            "docRevision":          this.ncLineItem.revision,
+            "isTextRevised":        this.ncLineItem.isTextRevised,
+            "dispMtsn":             this.ncLineItem.dispMtsn,
+            "dispDescription":      this.ncLineItem.dispDescription,
+            "isInvestTextRevised":  this.ncLineItem.isInvestTextRevised,
+            "investigationMtsn":    this.ncLineItem.investigationMtsn,
+            "ncInvestigation":      this.ncLineItem.ncInvestigation,
+            "nclines":              this.ncData.nclines,
+            "nclinesD":             this.ncData.nclinesD,
+            "previousState":        this.tipSharedService.stateInfoService.getCurrentState(),
+        }
+    }
+
+    initiateChildNcCreation(ncType: NcTypeExtDTO): void {
+        this.ncData = this.domain.getNcData();
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
+        this.ncData.ncsn = 0;
+        this.ncData.ncnumber = ncType.typeCode + "-NEW";
+        this.ncData.ncStatus = "NEW";
+        let newNcRecord: ExtendedNonconform = {
+            "ncsn":                 0,
+            "ncnumber":             ncType.typeCode + "-NEW",
+            "ncType":               ncType.typeCode,
+            "ncFailChain":          this.ncRecord.ncFailChain,
+            "ncFailChainLvl":       this.ncRecord.ncFailChainLvl,
+            "ncLocation":           this.ncRecord.ncLocation,
+            "ncProject":            this.ncRecord.ncProject,
+            "ncContract":           this.ncRecord.ncContract,
+            "ncPriority":           this.ncRecord.ncPriority,
+            "modLinkFrom":          'NC',
+            "modLinkSn":            this.ncRecord.ncsn,
+            "originatingWorkOrder": this.ncRecord.workOrder,
+            "ncEndItemSn":          this.ncRecord.ncEndItemSn,
+            "ncLotQty":             this.ncLineItem.lineQty,
+            "ncQtyInsp":            this.ncLineItem.lineQty,
+            "ncQtyNc":              this.ncLineItem.lineQty,
+        };
+        this.ncData.ncRecord = newNcRecord;
+        this.ncData.serialMaster = [];
+        if (this.ncLineItem.dispPn) {
+            this.ncData.ncPn = this.ncLineItem.dispPn;
+            this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+        }
+        if (this.ncLineItem.dispPnSn) {
+            this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+            this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+        }
+        this.loadPartNumberDetailsForChildNc(this.ncData.ncRecord).then(() => {
+            this.domain.setNcData(this.ncData);
+            this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
+            this.ncType = ncType;
+            this.domain.setNcType(this.ncType);
+            this.domain.ncTypeObject = this.ncType;
+            this.domain.isNcCreateInit = true;
+            this.saveParentNcInfo();
+            this.domain.stateToReturn = this.tipSharedService.stateInfoService.getCurrentState();
+            this.domain.childNcNotSaved = true;
+            this.domain.isNcCreateInit = true;
+            this.navigateToIdentification(null, true);
+        });
+    }
+
+    navigateToChildNc(stateName: string): void {
+	    this.domain.parentncsn = this.domain.getNcData().ncsn;
+        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
+            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
+        } else if (this.ncLineItem.childDocNcsn) {
+            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
+        }
+    }
+
+    doFocus (focusId?: string) {
+        if (!isNullOrEmptyString(focusId)) {
+            super.doFocus(focusId);
+        } else { //set focus for validation.
+            super.doFocus(this.focusId);
+        }
+    }
+
+    warningClickOk(): void {
+        this.doFocus();
+    }
+
+    getChildNc(): void {
+        if (!this.ncLineItem.childNc && this.ncLineItem.childDocNcsn) {
+            let params: NonconformanceGetRequestDTO = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.ncLineItem.businessUnit,
+                "ncsn":         this.ncLineItem.childDocNcsn
+            };
+            this.nonconformanceService.getNcRecord(params).subscribe(data => {
+                if (data.message) {
+                    let message = this.getVariMessage(data.message);
+                    
+            this.tipSharedService.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    this.warningClickOk();
+                } 
+            });
+                } else {
+                    this.ncLineItem.childNc = data.ncRecord;
+                    this.updateUiElementDataSource();
+                }
+            });
+        }
+    }
+
+    updateUiElementDataSource(): void {
+        uiLayoutUtils.bindDataSourceToAllUiElements(this.combinedArrayOfAllSection, this);
     }
 }

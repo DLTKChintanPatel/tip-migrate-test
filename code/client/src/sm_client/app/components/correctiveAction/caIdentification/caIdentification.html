@@ -287,9 +287,9 @@
 <ng-template #linkedDocumentViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.modLinkSn > 0 ? options.data.modLinkSn : null}}
-        <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0 0.5px 0 0.5px; margin-right: 5px;"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
-        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link pull-right cell-external-link"
+        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
             (click)="navigateToLinkedDocument(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -299,9 +299,9 @@
         <dx-text-box [value]="options.value" [maxLength]="8"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onLinkedDocumentNumberChanged($event, options)" >
         </dx-text-box>
-        <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0  0.5px 0 0.5px; margin-right: 5px;"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
-        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link pull-right cell-external-link"
+        <i *ngIf="options.data.modLinkSn" class="fa fa-external-link absolute-icon-middle-right cell-external-link" style="padding: 0 0 0 0; margin: 0px 15px;"
             (click)="navigateToLinkedDocument(options.rowIndex)"></i>
     </div>
 </ng-template>

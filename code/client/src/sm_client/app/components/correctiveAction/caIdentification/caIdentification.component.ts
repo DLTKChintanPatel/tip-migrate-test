@@ -282,6 +282,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.domain.sName = this.uiRouter.globals.current.name;
 		this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : this.stateParams.caReturnState;
+		this.domain.stateToReturnFromParent = this.domain.stateToReturnFromParent ? this.domain.stateToReturnFromParent : this.stateParams.stateToReturnFromParent;
 		this.currentDateExtended = this.domain.selectedListRow ? this.domain.selectedListRow.caExtension : null;
 		//if redirected from a ca-link
 		let url = new URL(window.location.href);

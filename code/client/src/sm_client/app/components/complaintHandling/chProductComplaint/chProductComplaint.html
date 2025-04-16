@@ -260,61 +260,6 @@
     </div>
 </div>
 
-<!-- Standard Dispo Modal -->
- <div class="modal" id="standardDispoSelect" tabindex="-1" role="dialog" data-backdrop="static" >
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].STANDARD_DISPOSITION}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <tip-grid #standardDispGrid
-                                    [gridContainer]="standardDispoGridContainer" 
-                                    [gridConfig]="standardDispoGridConfig"
-                                    [results]="standardDispoGridData" 
-                                    [stateGenericName]="standardDispGridGenericName" 
-                                    [gridHelper]="standardDispGridHelper"
-                                    [lang]="vari[0]">
-                                </tip-grid>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div attr.title="{{vari[0].CONTENT}}">
-                            <label>{{vari[0].CONTENT}}</label>
-                            <span (click)="openZoomMemoForChProduct(null, chStdDisElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
-                            <dx-html-editor id='chProductComplaintHTMLEditor1' #standardDispContainer
-                                [(value)]="standardDispoModalValue"
-                                [readOnly]="true"
-                                [disabled]="false"
-                            ></dx-html-editor>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tip-attachment-bar 
-                            #standardDispAttach
-                            [vari]="vari"
-                            [(settings)]="standardDispoAttachSettings"
-                        ></tip-attachment-bar>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id='chProductComplaintButton21' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='chProductComplaintButton22' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardDispo()">{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!--Alllocate/Deallocate Modal  -->
 <div class="modal" id="allocateDeallocate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

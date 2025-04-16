@@ -101,7 +101,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{vari[0].APPROVAL_REJECTION_REASON}}">{{vari[0].APPROVAL_REJECTION_REASON}}</label><span *ngIf="caType.caTypeExt.reqApprRejectReason == 'P'" class="required">*</span>
+                        <label attr.title="{{vari[0].APPROVAL_REJECTION_REASON}}">{{vari[0].APPROVAL_REJECTION_REASON}}</label><span *ngIf="caType?.caTypeExt?.reqApprRejectReason == 'P'" class="required">*</span>
                         <select id="apprRejectReasonField" class="form-control" [(ngModel)]="apprRejectReason"
                         [ngClass]="{'required-field': reqApprRejectReason}">
                         <option *ngFor="let item of apprRejectReasons" [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
@@ -110,7 +110,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span *ngIf="caType.caTypeExt.reqApprRejectComment == 'P'" class="required">*</span>
+                        <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span *ngIf="caType?.caTypeExt?.reqApprRejectComment == 'P'" class="required">*</span>
                         <dx-html-editor id='caApprovalsHTMLEditor2' #apprRejectComments
                             [(value)]="apprRejectComment"
                             [readOnly]="false"
@@ -227,7 +227,7 @@
 </div>
 
 <tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="CA_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
-
+<tip-info-drill-down *ngIf="infoDrillDownComponent.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <ng-template #approvedbyDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvedby}}

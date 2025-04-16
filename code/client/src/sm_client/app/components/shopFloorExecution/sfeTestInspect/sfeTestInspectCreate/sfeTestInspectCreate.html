@@ -93,11 +93,12 @@
                             </div>
                             <div>
                                 <label>{{vari[0].OPERATION_CODE}}</label>
-                                <input type="text" class="form-control" id="operationCode"  [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off">
+                                <input type="text" class="form-control" id="operationCode" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.operationCode" 
+                                    [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (ngModelChange)="queryParamsChanged()" readonly>
                             </div>
                             <div>
                                 <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly || disableStartingSN" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off">
+                                <input id="sfeTestInspectCreate11" type="text" class="form-control" [(ngModel)]="dataObject.serialNumberList[0]" [disabled]="inspectionViewOnly || disableStartingSN" (ngModelChange)="queryParamsChanged()" (blur)="onBlurStartingSerial()" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">

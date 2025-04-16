@@ -3,8 +3,6 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveRequestDTO;
@@ -31,7 +29,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.servlet.http.HttpSession;
@@ -402,26 +399,6 @@ public class CmTypeController {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
             response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "cm/getCmTypeCaRelation", method = RequestMethod.PUT)
-    public @ResponseBody
-    CmTypeCaRelationResponseDTO getCmTypeCaRelation(@RequestBody CmTypeCaRelationRequestDTO aRequest) {
-        CmTypeCaRelationResponseDTO response = null;
-        //This end-point is being called from find-form component
-        try {
-            if (aRequest != null && aRequest.validate()) {
-                response = cmTypeService.getCmTypeCaRelation(aRequest);
-            }
-
-
-        } catch (Exception ex) {
-            logger.error(ex.getMessage(), ex);
-            response = new CmTypeCaRelationResponseDTO();
-            response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

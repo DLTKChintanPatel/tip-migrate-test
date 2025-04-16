@@ -216,11 +216,10 @@ export class ApqRiskStatusGanttChartComponent {
 
     getStartTime(apqTask: ApqTaskPlan, childTaskList: ApqTaskPlan[]) {
         let startTime = undefined;
-        if (apqTask && apqTask.isHeader == "T") {
+        if (apqTask.isHeader == "T") {
             startTime = lodash.min(childTaskList.map(childTask => this.getStartTimeForChildTask(childTask)));
-        }
-        if (apqTask) {
-            startTime = lodash.min([ this.getStartTimeForChildTask(apqTask), startTime ]);
+        } else {
+            startTime = this.getStartTimeForChildTask(apqTask);
         }
         return startTime;
     }
@@ -231,11 +230,10 @@ export class ApqRiskStatusGanttChartComponent {
 
     getEndTime(apqTask: ApqTaskPlan, childTaskList: ApqTaskPlan[]) {
         let endTime = undefined;
-        if (apqTask && apqTask.isHeader == "T") {
+        if (apqTask.isHeader == "T") {
             endTime = lodash.max(childTaskList.map(childTask => this.getEndTimeForChildTask(childTask)));
-        }
-        if (apqTask) {
-            endTime = lodash.max([ this.getEndTimeForChildTask(apqTask), endTime ]);
+        } else {
+            endTime = this.getEndTimeForChildTask(apqTask);
         }
         return endTime;
     }
@@ -335,7 +333,6 @@ export class ApqRiskStatusGanttChartComponent {
 
     showGanttChartModal() {
         this.chartVisible = true;
-        this.ganttChartConfig = this.getGanttConfig();
         showModal("#apqStatusGanttChartModal");
     }
 

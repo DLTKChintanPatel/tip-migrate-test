@@ -109,6 +109,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 		super.onInit();
         this.isScreenViewOnly = false;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.isFromNcUIConfig = true;
@@ -1504,7 +1505,6 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             return false;
                         }
                     }
-                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
@@ -1513,6 +1513,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {

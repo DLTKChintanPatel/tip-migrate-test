@@ -22,3 +22,4 @@ reports
 temp
 .angular
 **/*.html-modified.js
+/.scannerwork

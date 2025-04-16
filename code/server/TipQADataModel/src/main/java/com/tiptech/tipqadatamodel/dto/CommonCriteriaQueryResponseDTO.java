@@ -21,6 +21,7 @@ public class CommonCriteriaQueryResponseDTO {
     private BigDecimal maxScore;
     private BigDecimal weight;
     private String passFailRequired;
+    private long attachmentGrpTemplate;
 
     public String getCritDesc() {
         return critDesc;
@@ -84,5 +85,13 @@ public class CommonCriteriaQueryResponseDTO {
 
     public void setPassFailRequired(String passFailRequired) {
         this.passFailRequired = passFailRequired;
+    }
+
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
 }

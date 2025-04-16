@@ -433,7 +433,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'hostOrderNumber',
-                "caption":      lang["HOST_ORDER_NUMBER"]
+                "caption":      lang["HOST_ORDER_NUMBER"],
+                "editorOptions": { "maxLength": 50 }
             },
             {
                 "allowEditing": true,

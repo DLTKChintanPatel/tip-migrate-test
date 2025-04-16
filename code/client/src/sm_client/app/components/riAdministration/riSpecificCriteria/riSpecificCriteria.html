@@ -21,9 +21,9 @@
                 </div>
                 <div class="col-md-8 col-sm-8">
                     <button id='riSpecificCriteriaButton1' class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader || domain.record?.rstatus != 'A'" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
-                    <button id='riSpecificCriteriaButton2' class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.record?.rstatus != 'A'" (click)="openCopyWizard()">{{vari[0].COPY_WIZARD}}</button>
+                    <button id='riSpecificCriteriaButton2' class="btn btn-md btn-default" [disabled]="domain.viewOnly" (click)="openCopyWizard()">{{vari[0].COPY_WIZARD}}</button>
                     <button id='riSpecificCriteriaButton3' class="btn btn-md btn-default" *ngIf="domain.riSetup?.enableRiCriteriaImport === 'T' && domain.riPwadmin?.allowRiCriteriaImport === 'T'" 
-                    [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.record?.rstatus != 'A'" (click)="importRiCriteria()">{{vari[0].IMPORT_CRITERIA}}</button>
+                        [disabled]="domain.viewOnly" (click)="importRiCriteria()">{{vari[0].IMPORT_CRITERIA}}</button>
                 </div>
             </div>
         </div>

@@ -36,6 +36,7 @@ import { GSkillsToEmp } from "src/sm_client/app/common/dataservice/domain/gSkill
 import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 @Component({
@@ -115,6 +116,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     thisContext: any;
     isAttachmentRevised: string;
     upper: any;
+	standardTextAttachTemplate: number;
 
     @ViewChild(GridComponent) standardTextGridComponent: GridComponent;
     @ViewChild(GridComponent) sourceResultsGridComponent: GridComponent;
@@ -2718,6 +2720,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardTextAttachTemplate = selectedRowData.attachmentGrpTemplate;
     }
 
     showStandardText() {
@@ -2745,8 +2748,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.resultRemarks = (this.resultRemarks || '') + '\n' + (this.standardTextModalValue || '');
         //this.updateDiscrepancyText();
 
-        if (this.standardTextAttachSettings.attachmentGrp != 0) {
-            var copyAttachmentsDTO: any = {
+        if (this.standardTextAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
             };
@@ -2755,6 +2758,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardTextAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.resultAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";

@@ -2,18 +2,18 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, Compiler, ComponentRef, Injector, ViewContainerRef, NgModule, NgModuleRef, ComponentFactoryResolver, ComponentFactory, ChangeDetectorRef } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartitionedHtmlStringsAndSpanIds, SpecificInstructionDomain } from '../specificInstruction.domain';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { StateOrName, UIRouter } from '@uirouter/core';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
 import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
-import { map } from 'rxjs/operators';
+import { delay, map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -24,7 +24,7 @@ import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/as
 import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
@@ -403,7 +403,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!this.specificInstructionRecord.routeCode) {
                 this.specificInstructionRecord.routeNumber = "";
             }
-            if (!this.objectIsEmpty(this.domain.selectedStep)) {
+            if (!objectIsEmpty(this.domain.selectedStep)) {
                 this.specificInstructionRecord.operationCode = this.domain.selectedStep.operationCode;
                 this.specificInstructionRecord.stepOrder = this.domain.selectedStep.stepOrder;
                 this.specificInstructionRecord.stepOrderSub = this.domain.selectedStep.stepOrderSub;
@@ -431,6 +431,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.isCreatingNewSpecificInstruction = true;
         this.domain.screenIsViewOnly = false;
         this.domain.isCopyHeaderDisable = true;
+        this.domain.auditTrailDisable = true;
         this.originalRStatus = 'A';
 
         if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
@@ -497,10 +498,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.deleteDisable = !this.canEditSpecInst();
         this.domain.isCopyHeaderDisable = false;
         this.domain.reactivateDisable = !this.canEditSpecInst() || this.domain.accessType != 'E';
-        this.domain.auditTrailDisable = false;
         this.domain.isCreatingNewSpecificInstruction = false;
-        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord 
-            : this.getDefaultEmptySpecificInstructionRecord();
+        this.specificInstructionRecord = !objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? 
+                                                        this.domain.currentSelectedSpecificInstructionRecord : 
+                                                        this.getDefaultEmptySpecificInstructionRecord();
+        this.domain.auditTrailDisable = !(this.specificInstructionRecord.snSpecInstructionsPk > 0);
         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable: 0;
@@ -556,7 +558,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.isInMfgPlanSpecificInstruction()) {
             let planApprovalStatus;
             let specificInstructionsPlanNumber;
-            if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)) {
+            if (!objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)) {
                 planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
                 specificInstructionsPlanNumber = this.domain.currentSelectedSpecificInstructionRecord.planNumber;
             }

@@ -62,14 +62,21 @@ public class DateUtils {
 
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
 
-    private static final List<String> DATE_FORMATS = List.of(
+    public static final List<String> DATE_FORMATS = List.of(
             "yyyy-MM-dd",
             "dd-MM-yyyy",
             "MM/dd/yyyy",
             "dd/MM/yyyy",
             "yyyy/MM/dd",
             "yyyy-MM-dd HH:mm:ss",
-            "dd-MM-yyyy HH:mm:ss"
+            "dd-MM-yyyy HH:mm:ss",
+            "yyyy/MM/dd HH:mm:ss",
+            "yyyy-MM-dd'T'HH:mm:ss",
+            "yyyy/MM/dd'T'HH:mm:ss",
+            "yyyy-MM-dd'T'HH:mm:ss.SSSX", // Handles 'Z' or time zones
+            "yyyy/MM/dd'T'HH:mm:ss.SSSX",
+            "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+            "yyyy/MM/dd'T'HH:mm:ss.SSSXXX"
     );
 
     private static enum GAgeHoursEnum {
@@ -665,7 +672,7 @@ public class DateUtils {
         Date date;
         date = null;
         try {
-            if ( ! StringHelper.isNullorEmpty(iso) ) {
+            if ( ! isNullorEmpty(iso) ) {
                 date = sdf.parse(iso);
             }
         } catch (ParseException e) {
@@ -772,8 +779,16 @@ public class DateUtils {
         return convertTimeZone(date, sourceTimeZone, "UTC");
     }
 
+    public Date convertTimezoneUserToUTC(Date date) {
+        return this.convertToUTCTimezone(date, timeZoneInfo.getTimeZone());
+    }
+
     public Date convertToBuTimeZone(Date date, String targetTimeZone) {
         return convertTimeZone(date, "UTC", targetTimeZone);
+    }
+
+    public Date convertTimezoneUTCToUser(Date date) {
+        return this.convertToBuTimeZone(date, timeZoneInfo.getTimeZone());
     }
 
 
@@ -1004,13 +1019,46 @@ public class DateUtils {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
             if (pattern.contains("HH") || pattern.contains("mm") || pattern.contains("ss")) {
                 LocalDateTime.parse(dateStr, formatter);
-            } else {
+            } else if (pattern.contains("XXX") || pattern.contains("XX") || pattern.contains("X")) { // Time zone handling
+                ZonedDateTime.parse(dateStr, formatter);
+            }  else {
                 LocalDate.parse(dateStr, formatter);
             }
             return true;
         } catch (DateTimeParseException e) {
             return false;
         }
+    }
+
+    public Date parseToUserTimeZone(String dateString) {
+        if (dateString == null || dateString.isEmpty()) {
+            return null;
+        }
+
+        // Loop through custom formats
+        LocalDateTime localDateTime = null;
+        for (String format : DATE_FORMATS) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
+            try {
+                // Parse with ZonedDateTime but discard the time zone info. Just take the date and time from the string
+                if (dateString.contains("XXX") || dateString.contains("XX") || dateString.contains("X")) {
+                    localDateTime = ZonedDateTime.parse(dateString, formatter).toLocalDateTime();
+                } else if (dateString.contains("HH") || dateString.contains("mm") || dateString.contains("ss")) {
+                    localDateTime = LocalDateTime.parse(dateString, formatter);
+                }  else {
+                    localDateTime = LocalDate.parse(dateString, formatter).atStartOfDay();
+                }
+                break;
+            } catch (Exception ignored) {}
+        }
+        if (localDateTime!= null) {
+            // Apply the user's time zone without changing the date
+            ZoneId zoneId = ZoneId.of(timeZoneInfo.getTimeZone());
+            ZonedDateTime zonedDateTime = ZonedDateTime.of(localDateTime, zoneId);
+            return Timestamp.valueOf(zonedDateTime.toLocalDateTime());
+        }
+
+        return null;
     }
 }
 

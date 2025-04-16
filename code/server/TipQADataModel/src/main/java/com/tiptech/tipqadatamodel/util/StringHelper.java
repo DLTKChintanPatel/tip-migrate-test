@@ -586,4 +586,8 @@ public final class StringHelper {
         return isNullorEmpty(text) ? "" : text.replaceAll("(?i)(<br>)+$", "");
     }
 
+    public static boolean areEqualMatchIfNullAndEmpty(String one, String two) {
+        return areEqual(denull(one), denull(two));
+    }
+
 }

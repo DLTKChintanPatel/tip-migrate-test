@@ -23,7 +23,7 @@
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button id='customerMasterAddressButton6' class="btn" [attr.title]="vari[0].DELETE"
-                        [disabled]="(addressDataEdited == true  || currentScreenViewOnly)"
+                        [disabled]="isDeleteDisabled()"
                         (click)="deleteAddress()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

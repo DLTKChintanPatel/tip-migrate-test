@@ -166,7 +166,7 @@ const caNextEscDate = {
 }
 
 const caPriority = {
-    "operation":   'numeric',
+    "operation":   'text',
     "columnValue": 'caPriority'
 }
 

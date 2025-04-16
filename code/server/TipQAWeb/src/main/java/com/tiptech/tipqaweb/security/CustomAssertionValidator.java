@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.security;
 
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.saml2.core.Saml2ResponseValidatorResult;
 import org.springframework.security.saml2.provider.service.authentication.OpenSaml4AuthenticationProvider;
@@ -13,13 +14,15 @@ import static org.opensaml.saml.saml2.assertion.SAML2AssertionValidationParamete
 
 public class CustomAssertionValidator implements Converter<OpenSaml4AuthenticationProvider.AssertionToken, Saml2ResponseValidatorResult>  {
 
+    private String responseSkewTime = PropertyUtil.getSystemPropertiesValue("saml.response.skew");
+    private String authnMaxTime = PropertyUtil.getSystemPropertiesValue("saml.authentication.max.time");
 
     @Override
     public Saml2ResponseValidatorResult convert(OpenSaml4AuthenticationProvider.AssertionToken source) {
 
         Consumer<Map<String, Object>> validationContextParameters = params -> {
-            params.put(CLOCK_SKEW, Duration.ofMinutes(5)); // response skew time
-            params.put(STMT_AUTHN_MAX_TIME, Duration.ofMinutes(5)); // max authentication age
+            params.put(CLOCK_SKEW, Duration.ofMinutes(Long.valueOf(responseSkewTime))); // response skew time
+            params.put(STMT_AUTHN_MAX_TIME, Duration.ofMinutes(Long.valueOf(authnMaxTime))); // max authentication age
         };
 
         Converter<OpenSaml4AuthenticationProvider.AssertionToken, Saml2ResponseValidatorResult> delegate = OpenSaml4AuthenticationProvider.

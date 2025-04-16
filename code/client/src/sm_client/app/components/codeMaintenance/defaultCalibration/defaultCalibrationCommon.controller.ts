@@ -29,15 +29,7 @@ export class DefaultCalibrationCommonController extends BaseComponentController 
         return true;
     }
 
-    updateHeaderInfo ( critRecord?: any ) {
-        this.domain.headerData.critCode = critRecord ? critRecord.critCode : "";
-        this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
-        this.domain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";
-    }
-
     updateButtons () {
-        $( '#createNewCritButton' ).prop( 'disabled', this.domain.createNewDisable );
-        $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
         $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
         $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
     }

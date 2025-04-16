@@ -1880,7 +1880,6 @@ public class GageAndToolService {
         gtMaster.setWhoConfirmed(userInfo.getLoginId());
         gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
         gtMaster.setDueDate(null);
-        gtMaster.setLocationCode(null);
         return gtMaster;
     }
 
@@ -2176,7 +2175,6 @@ public class GageAndToolService {
                 gtMaster.setDueDate(null);
                 gtMaster.setDateModified(currentDbDate);
                 gtMaster.setWhoModified(userInfo.getLoginId());
-                gtMaster.setLocationCode(null);
                 gtMaster.setToolCriticalityCode(transaction.getToolCriticalityCode());
                 gtMaster.setPriority(transaction.getPriority());
                 this.clearEscalationInfoOnCheckIn(gtMaster);
@@ -4268,7 +4266,10 @@ public class GageAndToolService {
         }
         if(!isNullorEmpty(updateCalRecord.getCritCode())){
         gtProcessDAO.saveGtCalResult(updateCalRecord);
-        insertRecordOnDmWhere(gtMaster, updateCalRecord.getCritCode(), 0L, updateCalRecord.getInstAttachmentGrp());
+        insertRecordOnDmWhere(gtMaster, updateCalRecord.getCritCode(), updateCalRecord.getInstAttachmentGrp(),
+                updateCalRecord.getGtsn(), "Inserted Criteria Instructions");
+        insertRecordOnDmWhere(gtMaster, updateCalRecord.getCritCode(), updateCalRecord.getResultAttachmentGrp(),
+                updateCalRecord.getGtsn(), "Result");
 
         copyProperties( updateCalRecord, response );
         } else {
@@ -4535,37 +4536,6 @@ public class GageAndToolService {
 
     }
 
-    private long processDMTemplatesAndGetResultAttachment (
-            GtCalResult calResult, GtCriteriaDTO criteria ) throws Exception {
-        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
-        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
-        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
-        copyFromRequestDTO.setModuleType( "GT" );
-        copyFromRequestDTO.setrStatus( "A" );
-
-        if ( criteria != null && criteria.getAttachmentGrpTemplate() > 0 ) {
-            copyFromRequestDTO.setBusinessUnit( criteria.getBusinessUnit() );
-            copyFromRequestDTO.setAttachmentGrp( criteria.getAttachmentGrpTemplate() );
-
-            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
-            attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
-
-            org.apache.commons.beanutils.BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
-            copyToRequestDTO.setBusinessUnit( calResult.getBusinessUnit() );
-            attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
-
-            long resultAttachmentGrp
-                    = attachmentsService.copyDMTemplatesToModule(
-                    attachmentCopyRequestDTO,
-                    userInfo.getMasterBusinessUnit(),
-                    userInfo.getLoginId() );
-
-            return resultAttachmentGrp;
-        } else {
-            return 0;
-        }
-    }
-
     private List<gtToolCriteriaSaveDTO> createGtToolCriteria ( GtCalRecord gtCalRecord, List<GtCriteriaDTO> gtCriteriaDTO ) throws Exception {
         List<gtToolCriteriaSaveDTO> response = new ArrayList<>();
         for(GtCriteriaDTO crit : gtCriteriaDTO){
@@ -4595,13 +4565,18 @@ public class GageAndToolService {
                 } else {
                     calResult.setInstAttachmentGrp(0L);
                 }
-                calResult.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(calResult, crit));
+                String srcModule = "DFLT".equals(crit.getCritCode()) && "DFLT".equals(crit.getToolNum()) ? "IP" : "GT";
+                calResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(crit.getAttachmentGrpTemplate(),
+                        srcModule, "GT", crit.getBusinessUnit(), calResult.getBusinessUnit()));
 
                 //TIPQA doesn't save hidden criteria
                 gtProcessDAO.saveGtCalResult( calResult );
 
-                GtMaster gtMaster = gtMasterDao.getGtMaster(crit.getBusinessUnit(), crit.getToolNum());
-                insertRecordOnDmWhere(gtMaster, calResult.getCritCode(), 0L, calResult.getInstAttachmentGrp());
+                GtMaster gtMaster = gtMasterDao.getGtMaster(gtCalRecord.getBusinessUnit(), gtCalRecord.getToolNum());
+                insertRecordOnDmWhere(gtMaster, calResult.getCritCode(), calResult.getInstAttachmentGrp(),
+                        calResult.getGtsn(), "Inserted Criteria Instructions");
+                insertRecordOnDmWhere(gtMaster, calResult.getCritCode(), calResult.getResultAttachmentGrp(),
+                        calResult.getGtsn(), "Result");
 
                 //TIPQA doesn't save hidden criteria
                 gtToolCriteriaDTO toolCriteria = new gtToolCriteriaDTO();
@@ -6508,13 +6483,11 @@ public class GageAndToolService {
         }
     }
 
-    private void insertRecordOnDmWhere(GtMaster gtMaster, String critCode, long prevAttGrp, long currAttGrp) throws SQLException {
-
+    private void insertRecordOnDmWhere(GtMaster gtMaster, String critCode, long currAttGrp,
+                                       long gtsn, String attachBarName) throws SQLException {
         if(isNull(gtMaster)) {
             return;
         }
-
-        long gtsn = !isNull(gtMaster.getCalGtsn()) ? gtMaster.getCalGtsn().longValue() : (!isNull(gtMaster.getPmGtsn()) ? gtMaster.getPmGtsn().longValue() : 0);
 
         DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
         List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
@@ -6523,7 +6496,7 @@ public class GageAndToolService {
         dmWhereUsedDTO.setBusinessUnit(gtMaster.getBusinessUnit());
         dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
         dmWhereUsedDTO.setPrevAttachGrp(0L);
-        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setAttachBarName(attachBarName);
         dmWhereUsedDTO.setSeqSuppNum(String.valueOf(gtsn));
         dmWhereUsedDTO.setPartAssetNum(gtMaster.getToolNum());
         dmWhereUsedDTO.setCritTaskSerial(critCode);

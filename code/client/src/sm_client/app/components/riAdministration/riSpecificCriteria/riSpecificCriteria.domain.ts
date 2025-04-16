@@ -12,6 +12,8 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/RiCritRequiredTools.model';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { UserData } from 'src/sm_client/app/common/user/user';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes;
 
@@ -59,6 +61,10 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     workInstructions: any;
     isCritCreated: boolean;
     newSpecCritList: RiCriteria[];
+    instructionAttachmentBarCommon: TipAttachmentBarComponent;
+    dmTemplateAttachmentBarCommon: TipAttachmentBarComponent;
+    visibleAttachmentBarCommon: TipAttachmentBarComponent;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     constructor () {
         super();
@@ -99,11 +105,11 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
         ]
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(userData: UserData) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(userData: UserData): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -117,6 +123,8 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
         this.copyWizQuery = {};
         this.newHeaderObj = {};
         this.charDimProperties = {};
+        this.riPwadmin = {};
+        this.riSetup = {};
     }
 
     getOriginalGridData() {
@@ -259,7 +267,12 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
         };
         this.copyWizQuery = {};
     }
-
+    
+    setAttachmentBarsInCommon(instructionAttachmentBar: TipAttachmentBarComponent, dmTemplateAttachmentBar: TipAttachmentBarComponent, visibleAttachmentBar: TipAttachmentBarComponent) {
+        this.instructionAttachmentBarCommon = instructionAttachmentBar;
+        this.dmTemplateAttachmentBarCommon = dmTemplateAttachmentBar;
+        this.visibleAttachmentBarCommon = visibleAttachmentBar;
+    }
 }
 
 interface RiSpecificCriteriaQueryData {

@@ -12,12 +12,14 @@ import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAtta
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { map } from 'rxjs/operators';
+import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 export interface MemoTextFindFormResponse {
     memoText?: string,
     textAction?: string,
-    attachmentGrp?: number,
-    attachmentSettings?: TipAttachmentSettings
+    attachmentGrp?: number
 }
 
 @Component({
@@ -30,6 +32,7 @@ export class MemoTextFindFormComponent implements OnInit {
     @Input() moduleType: string | undefined;
     @Output() onOkClicked= new EventEmitter<MemoTextFindFormResponse>();
     multiSelect: boolean = false;
+    copyToAttachmentDTO: AttachmentRequestDTO;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
     userData: any;
@@ -46,6 +49,7 @@ export class MemoTextFindFormComponent implements OnInit {
     memoResponseObj: MemoRequestDTO | null;
     textAction: string;
     addCheckBoxForTextAction: boolean;
+    attachmentGrpTemplate: number;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -154,21 +158,42 @@ export class MemoTextFindFormComponent implements OnInit {
             } else {
                 this.memoText = data?.text;
                 this.memoResponseObj = data;
+                this.attachmentSettings.businessUnit = memoTextRowData.businessUnit;
                 this.attachmentSettings.attachmentGrp = memoTextRowData.attachmentGrp;
+                this.attachmentGrpTemplate = memoTextRowData.attachmentGrpTemplate;
             }
         });
     }
 
-    memoTextGridClickOK() {
+    async memoTextGridClickOK() {
         let response: MemoTextFindFormResponse = {
             memoText: this.memoText,
-            attachmentGrp: this.attachmentSettings.attachmentGrp,
-            attachmentSettings: this.attachmentSettings,
+            attachmentGrp: await this.copyAttachments(),
             textAction: this.textAction,
         }
 
         this.onOkClicked.emit(response);
         this.findFormComponent.hideFindForm();
+    }
+    
+    async copyAttachments(): Promise<number> {
+        if (!this.copyToAttachmentDTO || !(this.attachmentSettings.attachmentGrp || this.attachmentGrpTemplate)) {
+            return 0;
+        }
+        if (this.textAction == 'R') {
+            this.copyToAttachmentDTO.attachmentGrp = 0;
+        }
+        const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+            copyFromAttachmentDTO: {
+                moduleType:            this.attachmentSettings.moduleType,
+                rStatus:               'A',
+                businessUnit:          this.attachmentSettings.businessUnit,
+                attachmentGrp:         this.attachmentSettings.attachmentGrp,
+                attachmentGrpTemplate: this.attachmentGrpTemplate
+            },
+            "copyToAttachmentDTO":   this.copyToAttachmentDTO
+        };
+        return firstValueFrom(this.angularDataService.copyAttachments(copyAttachmentsDTO));
     }
 
     getMemoTextAndAttachment(rowData) {
@@ -184,12 +209,13 @@ export class MemoTextFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(multiSelect?: boolean, addCheckBoxForText?: boolean) {
+    showFindForm(multiSelect?: boolean, addCheckBoxForText?: boolean, copyToAttachmentDTO?: AttachmentRequestDTO) {
         this.clearFields();
         if (addCheckBoxForText) {
             this.addCheckBoxForTextAction = addCheckBoxForText;
             this.textAction = 'P';
         }
+        this.copyToAttachmentDTO = copyToAttachmentDTO;
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

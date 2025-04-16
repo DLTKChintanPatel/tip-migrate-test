@@ -22,7 +22,7 @@ public class StandardRemarkDAO extends BaseDAO {
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "SELECT SHORT_DESC, BUSINESS_UNIT, STANDARD_TEXT_MTSN, ATTACHMENT_GRP \n" );
+        sql.append( "SELECT SHORT_DESC, BUSINESS_UNIT, STANDARD_TEXT_MTSN, ATTACHMENT_GRP, ATTACHMENT_GRP_TEMPLATE \n" );
         sql.append( "FROM G_STANDARD_TEXT \n" );
         sql.append( "WHERE R_STATUS = 'A' \n" );
         switch ( moduleType ) {

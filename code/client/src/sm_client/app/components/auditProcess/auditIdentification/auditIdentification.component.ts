@@ -1857,7 +1857,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let drawAsterisksList = this.getFieldsForDrawingAsterisks();
             drawAsterisksList.forEach(fieldObj => {
                 this.lookUpUIElementById.get(fieldObj.requiredField).isRequired = false;
-                if (this.amTypeData[fieldObj.validationField] == "V") {
+                if (this.amTypeData[fieldObj.validationField] == "V" || this.amTypeData[fieldObj.validationField] == "T") {
                     this.lookUpUIElementById.get(fieldObj.requiredField).isRequired = true;
                 }
             });
@@ -1955,6 +1955,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         currentGridResults.push(data.auditIdentificationData.amRecord);
                         this.domain.setCurrentGridResults(currentGridResults);
                         this.domain.currentAuditRecordIndex = this.domain.getCurrentGridResults().length - 1;
+
+						if (isAuditCreating) {
+							this.domain.isGridUninitializedAfterRecordCreation = true;
+						}
                     }
                     this.unlockAudit(false);
                     this.clearRecordChanged();

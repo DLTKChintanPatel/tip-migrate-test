@@ -19,7 +19,7 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
-import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -441,7 +441,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 this.gridKey = e.selectedRowsData[0];
             }
 
-            if (e.currentDeselectedRowKeys[0]) {
+            if (e.currentDeselectedRowKeys[0] && (!this.oldRow || e.selectedRowsData[0].tpsn !== this.oldRow.tpsn)) {
                 let currentDeselectedRowIndex = e.component.getRowIndexByKey( e.currentDeselectedRowKeys[0] );
                 if (currentDeselectedRowIndex != -1) {
                     let deselectedRow = this.ncTaskPlanGridData[currentDeselectedRowIndex];
@@ -829,8 +829,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     validateTaskPlans (continueWithoutResultComment: boolean = false,
         continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false) {
-        // let map = new Map<string, any[]>();
-        for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
+		let dateActionDueRequiredButEmptyForTasks = "";
+			
+        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
             if(this.oldRow && !this.areSimilarTaskPlan(this.oldRow, this.ncTaskPlanGridData[i])) {
                 continue;
             }
@@ -882,8 +883,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 }
             }
             if (this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue && !skipDateActionDueValidation) {
-                this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                dateActionDueRequiredButEmptyForTasks += "\n" + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
+				this.ncTaskPlanGrid.refocusGridRow(this.ncTaskPlanGridData[i]);
                 this.validFail = true;
                 if (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T') {
                     this.ncTaskPlanGridData[i].taskComplete = 'F';
@@ -897,6 +898,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.validFail = true;
+					this.ncTaskPlanGrid.refocusGridRow(this.ncTaskPlanGridData[i]);
                 }
             }
             /**Check if object is date type
@@ -905,9 +907,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 */
             this.ncTaskPlanGridData[i].dateExtended = this.ncTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
             this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue ? dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null;
-
-
         }
+
+		if (!isNullOrEmptyString(dateActionDueRequiredButEmptyForTasks) && this.validFail) {
+			this.warningMessage = this.getVariMessage('TASKS_REQ_DATE_ACTION_DUE') + dateActionDueRequiredButEmptyForTasks;
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+		}
     }
 
     dateExtendedValidation () {
@@ -960,6 +965,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.hideLoadPanel = hideLoadPanel;
         this.cleanUp = cleanup;
         this.isSaveButtonClicked = isSaveButtonClicked;
+
         if (!isFromDateExtension) {
             this.validateTaskPlans(continueWithoutResultComment, continueWithoutAssignTo, skipDateActionDueValidation);
         }
@@ -986,7 +992,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             ncLettersList = [ this.currentLetter ];
             lineNumbers = [ this.lineNumber ];
         }
-
         
         if(isSaveButtonClicked) {
             this.sendNcTaskPlanAssigneeEmail();
@@ -994,6 +999,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
         return TipAttachmentBarComponent.saveAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.convertDateToStringBeforeSave();
+			
+			this.ncTaskPlanGridData.forEach(task => {
+				task.tpsn = task.tpsn < 0 ? 0 : task.tpsn;
+			});
+
             let request: NcTaskPlanUpdateDTO = {
                 "businessUnit":              this.userData.businessUnit,
                 "ncsn":                      this.ncRecord.ncsn,
@@ -1254,9 +1264,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             return;
         }
 
+		this.isRowUpdated = true;
+
         for (var i = 0; i < selectedRows.length; i++) {
             // Use the task sequence from the task plan template when lastSequence is 0
-            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence;
+            let taskSequence = lastSequence == 0 ? selectedRows[i].taskSequence : lastSequence;
             let taskObject = {
                 "index":                   0,
                 "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
@@ -1294,7 +1306,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "taskId":                  1,
                 "taskPlanMtsn":            0,
                 "taskSequence":            taskSequence,
-                "tpsn":                    0,
+                "tpsn":                    this.domain.getTemporaryTpsn(),
                 "whoModified":             this.userData.loginId,
                 "resultsText":             '',
                 "taskPlanText":            selectedRows[i].ncTaskCodeText,
@@ -1528,6 +1540,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
+                    }
+                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
+                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {

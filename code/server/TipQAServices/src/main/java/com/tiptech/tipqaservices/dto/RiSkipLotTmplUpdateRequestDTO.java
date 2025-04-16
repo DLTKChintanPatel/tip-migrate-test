@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class RiSkipLotTmplUpdateRequestDTO extends BaseRequestDTO {
     private RiSkipLotTmpl riSkipLotTmplRecord;
     private boolean isNew;
+    private boolean isReactivating;
 
     public RiSkipLotTmpl getRiSkipLotTmplRecord() {
         return riSkipLotTmplRecord;
@@ -31,5 +32,13 @@ public class RiSkipLotTmplUpdateRequestDTO extends BaseRequestDTO {
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isIsReactivating() {
+        return isReactivating;
+    }
+
+    public void setIsReactivating(boolean isReactivating) {
+        this.isReactivating = isReactivating;
     }
 }

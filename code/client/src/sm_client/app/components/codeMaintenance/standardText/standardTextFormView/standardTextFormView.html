@@ -9,20 +9,30 @@
             </div>
         </div>
         <div class="row equal-margin">
-            <div class="col-sm-4">
+            <div class="col-md-2 col-sm-4">
                 <label>{{vari[0].REVISED_BY}}</label>
                 <input id='standardTextFormView2' type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:1')" />
             </div>
-            <div class="col-sm-4">
+            <div class="col-md-2 col-sm-4">
                 <label>{{vari[0].DATE_REVISED}}</label>
                 <input id='standardTextFormView3' type="text" class="form-control" [(ngModel)]="record.dateModifiedText" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:2')" />
             </div>
-            <div class="col-sm-4">
+            <div class="col-md-2 col-sm-4">
                 <label>{{vari[0].BUSINESS_UNIT}}</label>
                 <input id='standardTextFormView4' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '1fc08309e55de175287b7deab9a42bb0dc10a1999401dae91bb5b76e98fea5a2:3')" />
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-2 col-sm-4">
+                <label>{{vari[0].DM_TEMPLATE_TOOLBAR}}</label>
+                <tip-attachment-bar #dmTemplateToolbar
+                    [vari]="vari"
+                    [(settings)]="dmTemplateToolbarSettings"
+                    (saveAttachmentGrp)="dmTemplateToolbarSaveEvent($event)">
+                </tip-attachment-bar>
             </div>
         </div>
         <div class="row equal-margin">

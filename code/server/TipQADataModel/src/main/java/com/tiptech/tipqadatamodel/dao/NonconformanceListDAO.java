@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.NcRecordColumns;
+import com.tiptech.tipqadatamodel.enums.PartNumberFindFromColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -37,8 +38,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "NonconformanceListDAO")
@@ -543,8 +546,6 @@ public class NonconformanceListDAO extends BaseDAO {
         List<SelectDTO> selects = qOptions.getSelects();
         Long skipRows = 0L;
         Long takeRows = 0L;
-        String sortSelector = "";
-        String sortOrder = "";
         Long totalCount = 0L;
         String filterString = "";
         String lockString = "";
@@ -561,20 +562,36 @@ public class NonconformanceListDAO extends BaseDAO {
         } else {
             currentDate = "SYSDATE";
         }
-
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
-            Pair<String, String> sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
-            sortSelector = sortOptions.getLeft();
-            sortOrder = sortOptions.getRight();
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
         if (loadOptions.containsKey("filter")) {
+            StringBuilder delayMinQuery = new StringBuilder();
+            delayMinQuery.append("SELECT 1 ")
+                    .append("FROM NC_AGING ")
+                    .append("WHERE NC_AGING.NCSN = NONCONFORM.NCSN ")
+                    .append("AND NC_AGING.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT ")
+                    .append("GROUP BY NC_AGING.NCSN, NC_AGING.BUSINESS_UNIT ")
+                    .append("HAVING SUM(NC_AGING.DELAY_MIN)");
+
             Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+
+            filterString = getTransformedFilterWithNestedQuery(filterString, "NC_AGING.DELAY_MIN", delayMinQuery.toString());
+
+            filterString = getTransformBooleanValues(filterString, "NC_TYPE_HIST.PHYSICAL_ACCOUNTABILITY");
+
+            String falsyOnHoldQuery = "(NC_HOLD_REL.IS_ON_HOLD = 'F' OR NC_HOLD_REL.IS_ON_HOLD IS NULL OR NC_HOLD_REL.IS_ON_HOLD = '')";
+            filterString = filterString.replaceAll("(?i)NC_HOLD_REL\\.IS_ON_HOLD\\s*<>\\s*('T')", falsyOnHoldQuery);
+            filterString = filterString.replaceAll("(?i)NC_HOLD_REL\\.IS_ON_HOLD\\s*=\\s*('F')", falsyOnHoldQuery);
+            filterString = filterString.replaceAll("(?i)LOWER\\(NC_HOLD_REL\\.IS_ON_HOLD\\)\\s+LIKE\\s+LOWER\\('%F%'\\)", falsyOnHoldQuery);
         }
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
@@ -636,14 +653,19 @@ public class NonconformanceListDAO extends BaseDAO {
             final String queryAlias = "PR";
             sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, finalNcListCte.getCteName(), queryAlias));
 
-            if (StringUtils.isEmpty(sortSelector)) {
+            if (isListNullOrEmpty(sortOptions)) {
                 sql.append("ORDER BY " + queryAlias + ".NCSN" + " DESC");
             } else {
-                Map<String, String> columnInfo = NcRecordColumns.getMappedColumn(sortSelector);
-                if (columnInfo == null) {
-                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                for (int i = 0; i< sortOptions.size(); i++) {
+                    String sortSelector = sortOptions.get(i).getLeft();
+                    String sortOrder = sortOptions.get(i).getRight();
+                    Map<String, String> columnInfo = NcRecordColumns.getMappedColumn(sortSelector);
+                    if (columnInfo == null) {
+                        columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                    }
+                    sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0));
+                    sql.append("\n");
                 }
-                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias));
             }
 
             if (exportingData == null || !exportingData) {

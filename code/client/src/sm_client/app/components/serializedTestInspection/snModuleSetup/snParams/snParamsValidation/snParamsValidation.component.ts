@@ -18,7 +18,7 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
     cdbOptions: string[];
     validationTypes2: BasicDropdownElement[];
     nmpOptions: BasicDropdownElement[];
-    SerialPartNumberOptions: BasicDropdownElement[];
+    serialPartNumberOptions: BasicDropdownElement[];
 
     constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, 
         private snParamsValidationService: SnParamsValidationService,  snParamsService: SnParamsService) {
@@ -53,7 +53,7 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
             "name": this.vari[0]['NMP_PREVENT']
         } ];
 
-        this.SerialPartNumberOptions = [ {
+        this.serialPartNumberOptions = [ {
             "id":   'S',
             "name": "Unique Serial Number"
         }, {

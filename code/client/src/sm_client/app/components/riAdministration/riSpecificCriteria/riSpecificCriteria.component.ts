@@ -15,7 +15,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/f
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import $log from 'hlog';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -83,8 +83,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     showError: boolean;
     uploadedCritRecord: RiCriteria;
 
-    constructor(riSpecificCriteriaService: RiSpecificCriteriaService,
-        riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
+    constructor(riSpecificCriteriaService: RiSpecificCriteriaService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("riSpecificCriteria", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaService);
         this.domain = riSpecificCriteriaDomain;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
@@ -136,13 +135,13 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
 
     getRiSetup () {
-        if ( !this.domain.riSetup ||  !this.domain.riSetup.risetupSn ) {
+        if ( !this.domain.riSetup || !this.domain.riSetup.risetupSn ) {
             let params: BusinessUnitOnlyRequestDTO = {
                 businessUnit: this.userData.businessUnit,
             };
             this.riSpecificCriteriaService.getRiSetup(params).subscribe( data => {
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                    let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
@@ -154,15 +153,14 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
 
     getRiPwAdmin () {
-        if ( !this.domain.riPwadmin) {
+        if (!this.domain.riPwadmin || !this.domain.riPwadmin.riPwadminPk) {
             let params: pwAdminRequestDTO = {
                 loginId:      this.userData.loginId,
                 businessUnit: this.userData.businessUnit,
             };
             this.riSpecificCriteriaService.getRiPwAdmin(params).subscribe( data => {
-                $log.info( "getRiPwAdmin: ", data );
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                    let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
@@ -304,9 +302,6 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
                 this.specCritWizList = data.riCriteriaRecords ?  data.riCriteriaRecords : [];
                 let element:HTMLElement = document.getElementById('fndContResultCopyFrom') as HTMLElement;
                 element.click();
-                // setTimeout(() => {
-                //     angular.element("#fndContResultCopyFrom").trigger('click');
-                // }, 100);
                 this.refreshQueryResultGrid();
             }
         });
@@ -364,9 +359,6 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             $("#newHeaderTab").show();
             let element:HTMLElement = document.getElementById('fndContNewCopyTo') as HTMLElement;
             element.click();
-            // setTimeout(() => {
-            //     angular.element("#fndContNewCopyTo").trigger('click');
-            // }, 100);
         } else {
             let warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -590,7 +582,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
      
     manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent) {
-        if (rows && rows.length > 0 && rows[0] && rows[0].manufacturer) {
+        if (rows && rows.length > 0 && rows[0]?.manufacturer) {
             if (this.findFormTarget == 'main') {
                 this.domain.record.manufacturer = rows[0].manufacturer;
             } else if (this.findFormTarget == 'copyCriteria') {
@@ -609,7 +601,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
      
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
-        if (rows && rows.length > 0 && rows[0] && rows[0].supplierNumber) {
+        if (rows && rows.length > 0 && rows[0]?.supplierNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.record.supplier = rows[0].supplierNumber;
             } else if (this.findFormTarget == 'copyCriteria') {
@@ -628,7 +620,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
      
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
-        if (rows && rows.length > 0 && rows[0] && rows[0].partNumber) {
+        if (rows && rows.length > 0 && rows[0]?.partNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.record.partNumber = rows[0].partNumber;
             } else if (this.findFormTarget == 'copyCriteria') {

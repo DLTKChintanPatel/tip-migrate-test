@@ -136,6 +136,7 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
         this.record = {};
         this.siteCodes = [ '' ];
         this.setupReport();
+        this.record.caSupplier = this.userData.restrictSupplier;
         this.updateSiteCode();
         this.partNumberMRUValues = this.caReportsLateLetterService.getMRUList('partNumberMRU');
         this.supplierMRUValues = this.caReportsLateLetterService.getMRUList('supplierMRU');

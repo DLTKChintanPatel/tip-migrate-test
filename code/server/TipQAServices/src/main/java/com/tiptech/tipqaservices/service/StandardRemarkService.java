@@ -43,6 +43,7 @@ public class StandardRemarkService {
                 dto.setStandardTextMtsn( item.getStandardTextMtsn() );
                 dto.setShortDesc( item.getShortDesc() );
                 dto.setAttachmentGrp( item.getAttachmentGrp() );
+                dto.setAttachmentGrpTemplate(item.getAttachmentGrpTemplate());
                 remarks.add( dto );
             }
         }

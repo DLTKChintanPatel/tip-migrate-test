@@ -11,6 +11,7 @@ import dxPivotGrid from "devextreme/ui/pivot_grid";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { Subscription } from 'rxjs';
 
 export type CommonStateStoringConfig = {
     enabled?: DxoStateStoringComponent["enabled"];
@@ -37,6 +38,11 @@ export class TipDxListHelper {
     instance: dxDataGrid | dxTreeList | dxPivotGrid;
     warningMessage: string;
     selectedGridColumnsWithOriginalOrder: any;
+    
+    // MEMORY LEAK FIX: Track all subscriptions for proper cleanup
+    private subscriptions: Subscription[] = [];
+    // Track custom stores to dispose them properly
+    private customStores: CustomStore[] = [];
 
     constructor(private angularDataService: AngularDataService, container: string, genericConfigName: string, instance: dxDataGrid | dxTreeList| dxPivotGrid) {
         this.container = container;
@@ -59,9 +65,12 @@ export class TipDxListHelper {
     }
 
     getCustomStore() {
-        return new CustomStore({
+        // MEMORY LEAK FIX: Track custom store for disposal
+        const store = new CustomStore({
             load: () => Promise.resolve({data: this.configList})
         });
+        this.customStores.push(store);
+        return store;
     }
 
     initGridStateStoring(predefinedState?, setSelectedRowKeysEmpty?: boolean) {
@@ -473,5 +482,46 @@ export class TipDxListHelper {
                 return i;
             }
         }
+    }
+    
+    /**
+     * MEMORY LEAK FIX: Dispose method to clean up resources
+     * Components should call this in their ngOnDestroy to prevent memory leaks
+     */
+    dispose() {
+        // Unsubscribe from all tracked subscriptions
+        if (this.subscriptions && this.subscriptions.length > 0) {
+            this.subscriptions.forEach(subscription => {
+                if (subscription && typeof subscription.unsubscribe === 'function') {
+                    subscription.unsubscribe();
+                }
+            });
+            this.subscriptions = [];
+        }
+        
+        // Clear custom stores
+        this.customStores = [];
+        
+        // Clear collections that might hold references
+        if (this.configList) {
+            this.configList = [];
+        }
+        
+        if (this.configListMap) {
+            this.configListMap.clear();
+        }
+        
+        // Remove references to UI components
+        if (this.selectBoxInstance) {
+            this.selectBoxInstance = null;
+        }
+        
+        // Don't clear the instance as it's managed by the component
+        
+        // Clear other properties to help garbage collection
+        this.userData = null;
+        this.securityGroups = null;
+        this.selectedLayoutConfig = null;
+        this.selectedGridColumnsWithOriginalOrder = null;
     }
 }

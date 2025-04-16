@@ -289,25 +289,31 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess8' type="radio" [(ngModel)]="processReport.reportOption" value="currentToolNumber"
-                                        (focus)="helpModalListener(vari[0].CURRENT_ASSET_NUMBER, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:6')"/>
-                                        {{vari[0].CURRENT_ASSET_NUMBER}}</label>
+                                        <input id='gtProcess8' type="radio" [(ngModel)]="processReport.reportOption" 
+                                            value="currentToolNumber" name="reportOption"
+                                            (focus)="helpModalListener(vari[0].CURRENT_ASSET_NUMBER, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:6')"/>
+                                            {{vari[0].CURRENT_ASSET_NUMBER}}
+                                    </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess9' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllToolNumbers"
-                                        (focus)="helpModalListener(vari[0].LIST_OF_SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:7')"/>
-                                        {{vari[0].LIST_OF_SELECTED_ASSET_NUMBERS}}</label>
+                                        <input id='gtProcess9' type="radio" [(ngModel)]="processReport.reportOption" 
+                                            value="listOfAllToolNumbers" name="reportOption"
+                                            (focus)="helpModalListener(vari[0].LIST_OF_SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:7')"/>
+                                            {{vari[0].LIST_OF_SELECTED_ASSET_NUMBERS}}
+                                    </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess10' type="radio" [(ngModel)]="processReport.reportOption" value="selectedToolNumbers"
-                                        (focus)="helpModalListener(vari[0].SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
-                                        {{vari[0].SELECTED_ASSET_NUMBERS}}</label>
+                                        <input id='gtProcess10' type="radio" [(ngModel)]="processReport.reportOption" 
+                                            value="selectedToolNumbers" name="reportOption"
+                                            (focus)="helpModalListener(vari[0].SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
+                                            {{vari[0].SELECTED_ASSET_NUMBERS}}
+                                    </label>
                                 </div>
                             </div>
                         </fieldset>
@@ -346,7 +352,7 @@
                                             <div class="col-sm-12">
                                                 <label>
                                                     <input id='gtProcess13' type="radio" [(ngModel)]="processReport.measurements"
-                                                        value="printWithCriteria"
+                                                        value="printWithCriteria" name="measurements"
                                                         [disabled]="!processReport.includeDetailedMeasurement"
                                                         (focus)="helpModalListener(vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:11')" />
                                                     {{vari[0].PRINT_WITH_CRITERIA}}
@@ -357,7 +363,7 @@
                                             <div class="col-sm-12">
                                                 <label>
                                                     <input id='gtProcess14' type="radio" [(ngModel)]="processReport.measurements"
-                                                        value="printAsCompletelist"
+                                                        value="printAsCompletelist" name="measurements"
                                                         [disabled]="!processReport.includeDetailedMeasurement"
                                                         (focus)="helpModalListener(vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:12')" />
                                                     {{vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}

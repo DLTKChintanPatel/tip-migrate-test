@@ -2,20 +2,32 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
+import java.util.regex.Pattern;
 
 import static java.util.Objects.isNull;
 
@@ -211,7 +223,7 @@ public class PaginationUtilDAO extends BaseDAO {
             return baseResultInfo.toString();
         }
         StringBuilder filterString = new StringBuilder();
-
+        filterOptions = removeNullFromFilterOption(filterOptions);
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
@@ -225,6 +237,34 @@ public class PaginationUtilDAO extends BaseDAO {
         }
 
         return filterString.toString();
+    }
+    /**
+     * Removes null nodes from the given filter option. E.g.: [null, 'or', ['amsn', '=', 105]] -> [['amsn', '=', 105]]
+     *
+     * @param filterOption The filter option to remove null nodes from.
+     * @return The filter option with null nodes removed.
+     */
+    public JsonNode removeNullFromFilterOption(JsonNode filterOption) {
+        ArrayNode arrayNode = (ArrayNode) filterOption;
+        for (int i = 0; i < arrayNode.size(); i++) {
+            if (isLogicalOperator(arrayNode.get(i).asText())) {
+                boolean isNullFound = false;
+                if (i > 0 && arrayNode.get(i - 1).isNull()) {
+                    arrayNode.remove(i - 1);
+                    isNullFound = true;
+                    i--;
+                }
+                if ( i + 1 < arrayNode.size() && arrayNode.get(i + 1).isNull()) {
+                    arrayNode.remove(i + 1);
+                    isNullFound = true;
+                }
+                if (isNullFound) {
+                    arrayNode.remove(i);
+                    i++;
+                }
+            }
+        }
+        return arrayNode;
     }
 
     public String getFilterConditionSqlString(String tableName, List<String> columnNames) {
@@ -263,6 +303,11 @@ public class PaginationUtilDAO extends BaseDAO {
             } else {
                 filterValue = filterValueNode.asText();
             }
+        } else if (dateUtils.isValidDate(filterValueNode.asText())) {
+            // Handle date values
+            String value = normalizeDateString(filterValueNode.asText(), false);
+            filterValue = isMSSQLDatabase() ? "'" + value + "'" :
+                    "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
             if ("contains".equals(operator)) {
                 filterValue = "'%" + filterValueNode.asText() + "%'";
@@ -304,22 +349,17 @@ public class PaginationUtilDAO extends BaseDAO {
         return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
     }
 
-    public Pair<String, String> getSortOptions(String sortOptionsString) {
-        Pair<String, String> result = new Pair<>();
+    public ArrayList<Pair<String, String>> getSortOptions(String sortOptionsString) {
+        ArrayList<Pair<String, String>> result = new ArrayList<>();
         try {
-            JsonNode rootNode = objectMapper.readTree(sortOptionsString);
-            String sortOrder = "";
-            if (rootNode.isArray() && rootNode.size() > 0) {
-                JsonNode firstElement = rootNode.get(0);
+            JsonNode orderList = objectMapper.readTree(sortOptionsString);
+            if (orderList.isArray() && orderList.size() > 0) {
 
-                String sortSelector = firstElement.get("selector").asText();
-                boolean desc = firstElement.get("desc").asBoolean();
-                if (desc) {
-                    sortOrder = "DESC";
-                } else {
-                    sortOrder = "ASC";
+                for (JsonNode item : orderList) {
+                    String sortSelector = item.get("selector").asText();
+                    String sortOrder = item.get("desc").asBoolean() ? "DESC" : "ASC";
+                    result.add(new Pair<>(sortSelector, sortOrder));
                 }
-                result = new Pair<>(sortSelector, sortOrder);
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -338,7 +378,8 @@ public class PaginationUtilDAO extends BaseDAO {
         return filterString;
     }
 
-    public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias) {
+    public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias,
+                                     boolean firstOrder) {
         Pair<List<String>, List<String>> aliasAndColumnNames = getAliasAndColumnNames(columnInfo);
         List<String> sortingColumn = aliasAndColumnNames.getRight();
         if (aliasAndColumnNames.getLeft().size() > 0) {
@@ -346,7 +387,7 @@ public class PaginationUtilDAO extends BaseDAO {
         }
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("ORDER BY ");
+        sql.append(firstOrder ? "ORDER BY " : ", ");
         if (sortingColumn.size() == 1) {
             sql.append(mainResultAlias + "." + sortingColumn.get(0) + " " + sortOrder + "\n");
         } else {
@@ -364,7 +405,7 @@ public class PaginationUtilDAO extends BaseDAO {
             }
 
             sql.append(getNestedConcatString(sortColStrList));
-            sql.append(" " + sortOrder + "\n");
+            sql.append(" " + sortOrder);
         }
         return sql.toString();
     }
@@ -414,6 +455,33 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         }
 
+    }
+
+    public String normalizeDateString (String isoString, boolean skipConvert) {
+        if (isoString == null || isoString.isEmpty()) {
+            return null;
+        }
+
+        Date date = dateUtils.parseToUserTimeZone(isoString);
+        if (date == null) {
+            throw new IllegalArgumentException("Invalid date format: " + isoString);
+        }
+        if (!skipConvert) {
+            date = dateUtils.convertToUTCTimezone(date);
+        }
+        return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
+    }
+
+
+
+    public boolean isDateField(String dateString) {
+        String[] datePatternList = {"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$", "^\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}$"};
+        for (String isoDatePattern : datePatternList) {
+            if (dateString.matches(isoDatePattern)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

@@ -28,7 +28,6 @@ import NonconformanceService from "../../../nonconformance/nonconformance.servic
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { TipAuditTrailComponent } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 
 export type StepOrderStepOrderSubPair = {
     stepOrder?: number,
@@ -110,11 +109,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
         this.operationFindForm.componentSetter(element);
-    }
-
-    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
-        this.auditTrailComponent.componentSetter(element);
     }
     
     constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
@@ -1157,7 +1151,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             "businessUnit": this.userData.businessUnit,
             "stepOrderParam":   stepParams
         }
-        this.auditTrailComponent.loadComponent().then(element => {
+        this.domain.auditTrailComponent.loadComponent().then(element => {
             element.showAuditTrail("WO_OP", JSON.stringify(params), this.domain.selectedListRow.businessUnit);
         });
     }

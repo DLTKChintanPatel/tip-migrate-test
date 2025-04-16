@@ -33,4 +33,10 @@
         </create>
         <drop></drop>
     </database-object>
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_SAMPLE_PLANS_EXT_PK" ON "G_SAMPLE_PLANS_EXT" ("G_SAMPLE_PLANS_PK")
+        </create>
+        <drop></drop>
+    </database-object>
 </hibernate-mapping>

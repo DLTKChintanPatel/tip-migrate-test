@@ -19,7 +19,6 @@ import { dateToFrmtDate, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_c
 import { AmCustomData } from 'src/sm_client/app/common/dataservice/domain/amCustomData.model';
 import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
@@ -46,7 +45,6 @@ import { AmAuditToPartNumTabDTO } from 'src/sm_client/app/common/dataservice/dto
 import { AmAuditToProcTabDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToProcTabDTO.model';
 import { AmAuditToPgrpTabDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToPgrpTabDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { CaTypesForAmRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesForAmRequestDTO.model';
 import { AmApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amApprovalRequestDTO.model';
 import { AuditResultAddRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
@@ -64,6 +62,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -185,11 +184,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     @ViewChild('auditToCaListGrid') auditToCaListGridComponent: GridComponent;
     @ViewChild('generatingCaSelectListGrid') generatingCaSelectListGridComponent: GridComponent;
     @ViewChild('caTypeListGrid') caTypeListGridComponent: GridComponent;
-    
-    memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
-    @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
-        this.memoTextFindForm.componentSetter(element);
-    }
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
@@ -535,6 +529,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.selectedRows = e.key;
                 e.component.selectRows(e.key, false);
             }
+            if (e.column.allowEditing) {
+                e.component.editCell(e.rowIndex, e.columnIndex);
+            }
         };
 
         this.gridConfig.onEditingStart = (e) => {
@@ -574,14 +571,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (this.lookUpUIElementById) {
-                if(this.params?.auditApproved == 'T')
-                {
-                    this.lookUpUIElementById.get("resultText").isReadOnly = true;
-                    this.resultAttachSettings.isViewOnly = true;
-                } else{
-                    this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
-                    this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
-                }  
+                this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
+                this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly; 
             }
         };
 
@@ -2276,17 +2267,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     generatingCaSelectOKClick() {
         let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
         let selectedCriterias = dataGrid.getSelectedRowsData();
-        if (selectedCriterias && selectedCriterias.length > 0) {
+        if (selectedCriterias?.length > 0) {
             hideModal('#generateCaSelect');
             this.caTypeListGridData = [];
             this.caTypeListGridConfig = this.getCaTypeListGrid();
-            let request: CaTypesForAmRequestDTO = {
-                "amType":       this.auditCriteriaAndDetails.amType.auditTypeCode,
-                "amTypeRev":    this.auditCriteriaAndDetails.amType.typeRev,
+            let request: CaTypesRequestDTO = {
+                "moduleCode":   "AM",
+                "typeCode":     this.auditCriteriaAndDetails.amType.auditTypeCode,
+                "typeRev":      this.auditCriteriaAndDetails.amType.typeRev,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.auditResultService.getCaTypesListForCaGeneration(request)
+            this.auditResultService.getCaTypesToGenerateCa(request)
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -2295,8 +2287,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         this.caTypeListGridData = data.caTypes;
                         showModal('#CaTypeSelect');
                     }
-                    for (let i = 0; i < selectedCriterias.length; i++) {
-                        this.getCriteriaSectionMemoText(selectedCriterias[i]);
+                    for (let selectedCrit of selectedCriterias) {
+                        this.getCriteriaSectionMemoText(selectedCrit);
                     }
                 });
         }
@@ -2894,7 +2886,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     canMarkUnapproved() {
         if (this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.amType) {
             let amType = this.auditCriteriaAndDetails.amType;
-            if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+            if ((this.domain.amRecord.auditStatus != 'S' && this.domain.amRecord.auditStatus != 'C') || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
                 return false;
             }
             return true;

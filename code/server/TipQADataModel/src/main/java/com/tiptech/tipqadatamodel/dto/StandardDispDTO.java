@@ -4,13 +4,12 @@ package com.tiptech.tipqadatamodel.dto;
 import java.math.BigDecimal;
 
 public class StandardDispDTO {
-//    private long GStandardDispPk;
-//    private long uniquesn;
     private String shortDesc;
     private String businessUnit;
     private Long standardDispMtsn;
     private long attachmentGrp;
     private String factoryCode;
+    private long attachmentGrpTemplate;
      
     public StandardDispDTO(Object[] queryResult){
         this.shortDesc = (String)queryResult[0];
@@ -22,22 +21,10 @@ public class StandardDispDTO {
             this.attachmentGrp = ((BigDecimal) queryResult[3]).longValueExact();
         }
         this.factoryCode = (String)queryResult[4];
-    }    
-//    public long getGStandardDispPk() {
-//        return GStandardDispPk;
-//    }
-//
-//    public void setGStandardDispPk(long GStandardDispPk) {
-//        this.GStandardDispPk = GStandardDispPk;
-//    }
-//
-//    public long getUniquesn() {
-//        return uniquesn;
-//    }
-//
-//    public void setUniquesn(long uniquesn) {
-//        this.uniquesn = uniquesn;
-//    }
+        if (queryResult[5] != null) {
+            this.attachmentGrpTemplate = ((Number) queryResult[5]).longValue();
+        }
+    }
 
     public String getShortDesc() {
         return shortDesc;
@@ -77,5 +64,13 @@ public class StandardDispDTO {
 
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
+    }
+
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
 }

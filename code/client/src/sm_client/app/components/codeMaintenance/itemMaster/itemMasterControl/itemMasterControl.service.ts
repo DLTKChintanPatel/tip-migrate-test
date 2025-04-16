@@ -39,7 +39,7 @@ export class ItemMasterControlService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemoText(params)
             .pipe(map(response => response.body));
     }
 

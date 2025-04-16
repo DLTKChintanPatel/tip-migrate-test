@@ -54,21 +54,21 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
 
     openPartGroupFindForm() {
         this.partGroupFindFormComponent.showFindForm();
-      }
+    }
   
-      partGroupFindFormGridClickOK( rows ){
+    partGroupFindFormGridClickOK( rows ){
         this.domain.queryData.partGroup = rows[0].partGroup;
-      }
+    }
   
 
-    queryData(){
+    queryData(): void{
         $log.info( 'query' );
         let params = {
             "partGroup":     this.domain.queryData.partGroup,
             "skipFrequency": this.domain.queryData.skipFrequency,
             "overrideDays":  this.domain.queryData.overrideDays,
             "qualLotsReq":   this.domain.queryData.qualLotsReq,
-            "rstatus":       'A',
+            "rstatus":       this.domain.queryData.active ? 'A' : 'I',
             "businessUnit":  this.userData.businessUnit
         };
         this.riSkipLotGeneralQueryService.getRiSkipLotTmplList( params )
@@ -84,7 +84,8 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
                     this.domain.setCurrentGridResults(data.riSkipLotTmplList);
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            } );
+            } 
+        );
     }
 
 }

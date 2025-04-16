@@ -16,6 +16,7 @@ public class DmTypeListRequestDTO {
     private String dmTypeCode;
     private String typeDesc;
     private boolean forDmViewerQuery;
+    private boolean forDmFindForm;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -63,5 +64,13 @@ public class DmTypeListRequestDTO {
 
     public void setForDmViewerQuery(boolean forDmViewerQuery) {
         this.forDmViewerQuery = forDmViewerQuery;
+    }
+
+    public boolean isForDmFindForm() {
+        return forDmFindForm;
+    }
+
+    public void setForDmFindForm(boolean forDmFindForm) {
+        this.forDmFindForm = forDmFindForm;
     }
 }

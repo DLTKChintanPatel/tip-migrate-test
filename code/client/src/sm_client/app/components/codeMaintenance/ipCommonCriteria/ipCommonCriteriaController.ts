@@ -352,7 +352,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                         }
                     });
                 } else {
-                    this.customToleranceWarning(saveToDb, false, record);
+                    this.customToleranceWarning(saveToDb, true, record);
                 }
             } else {
                 this.customToleranceWarning(saveToDb, true, record);
@@ -469,6 +469,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 this.setRecord( data.critRecord);
 
                 this.ipCommonCriteriaDomain.isReactivating = false;
+                this.ipCommonCriteriaDomain.customDataEdited = false;
             }
             return isSuccess;
         } );

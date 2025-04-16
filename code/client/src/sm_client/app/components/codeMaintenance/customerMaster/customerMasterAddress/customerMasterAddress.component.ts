@@ -11,7 +11,7 @@ import {CustomerMasterDeleteAddressRequestDTO} from "../../../../common/dataserv
 import {CustomerMasterSaveAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveAddressRequestDTO.model";
 import $log from "hlog";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'customer-master-address',
@@ -241,6 +241,10 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
             this.selectedAddressCopy = lodash.cloneDeep(address);
         }
     }
+
+	isDeleteDisabled() : boolean {
+		return this.addressDataEdited  || this.currentScreenViewOnly || isObjectNullOrEmpty(this.selectedAddress);
+	}
 
     cleanup(eventType, transitionInfo?) : boolean {
         $log.info("cleanup eventType =" + eventType);

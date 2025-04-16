@@ -301,7 +301,8 @@ export type SfeTestInspCreateSetup = TestInspectCreateSetupResponseDTO & {
     multipleDefectFailureParentSerialNumber?: any;
     parentSerialNumber?: any;
     multipleDefectFailureParentPartNumber?: string
-    parentPartNumber?: string
+    parentPartNumber?: string;
+    isRetest?: boolean;
 }
 
 export type ProductIdentReportType = {

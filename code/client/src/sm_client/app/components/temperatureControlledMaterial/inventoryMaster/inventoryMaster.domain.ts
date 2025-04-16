@@ -83,6 +83,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     partNumberOnly: boolean;
     allAttachmentBarSettings: any[];
     risn: number;
+    moduleSetup: boolean;
 
     constructor() {
         super();

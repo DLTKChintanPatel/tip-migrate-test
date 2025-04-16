@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class NcTypeCaRelationRequestDTO extends BaseRequestDTO{
     private String ncType;
+    private long ncTypeRev;
 
     public String getNcType() {
         return ncType;
@@ -19,6 +20,14 @@ public class NcTypeCaRelationRequestDTO extends BaseRequestDTO{
 
     public void setNcType(String ncType) {
         this.ncType = ncType;
+    }
+
+    public long getNcTypeRev() {
+        return ncTypeRev;
+    }
+
+    public void setNcTypeRev(long ncTypeRev) {
+        this.ncTypeRev = ncTypeRev;
     }
 
     public NcTypeCaRelationRequestDTO() {

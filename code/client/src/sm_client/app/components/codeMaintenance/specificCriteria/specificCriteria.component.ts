@@ -375,7 +375,6 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
                 this.handleFocus(warningMessage);
             });
         } else {
-            $("#copyCriteriaResultTab").show();
             if (this.domain.newHeaderObj.partNumber) {
                 this.angularDataService.addMRUEntry('partNumberMRU', this.domain.newHeaderObj.partNumber);
             }
@@ -393,18 +392,17 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         return true;
     }
 
-    validateNewCritEntries() {
+    validateNewCritEntries(){
         this.mergeNewHeaderWithSelectedCritRows();
         let params: SaveMultipleIpSpecCritRequestDTO = {
             "ipCritList":   this.selectedCritCopyFromList,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "userAcceptedWarnings": this.domain.userAcceptedWarnings,
+            
         };
         this.specificCriteriaService.validateIpSpecCritList(params).subscribe(data =>{
             if (data.message && data.message != "IP_CRIT_EXIST") {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.handleFocus(warningMessage);
-                });
+                this.handleValidationErrors(data.message, this.validateNewCritEntries);
             } else {
                 if (data.message == "IP_CRIT_EXIST") {
                     this.showError = true;
@@ -416,6 +414,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
                     this.showError = false;
                     this.domain.newSpecCritList = data.ipCritList;
                     this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
+                    $("#copyCriteriaResultTab").show();
                     let element: HTMLElement = document.getElementById('fndContResults') as HTMLElement;
                     element.click();
                     // setTimeout(() => {

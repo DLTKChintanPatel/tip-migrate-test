@@ -88,7 +88,7 @@
       <column length="30" name="SYSTEM_LOT"/>
     </property>
     <property name="hostOrderNumber" type="string">
-      <column length="20" name="HOST_ORDER_NUMBER"/>
+      <column length="50" name="HOST_ORDER_NUMBER"/>
     </property>
     <property name="paymentDisp" type="string">
       <column length="1" name="PAYMENT_DISP"/>

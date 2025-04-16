@@ -9,6 +9,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CaApprovalsComponent } from "./caApprovals.component";
 import { CaApprovalsState } from "./caApprovals.state";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 
 @NgModule({
@@ -19,6 +20,7 @@ import { CaApprovalsState } from "./caApprovals.state";
 		TipTrimSpaceModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
+        TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         UIRouterModule.forChild({
           states: [

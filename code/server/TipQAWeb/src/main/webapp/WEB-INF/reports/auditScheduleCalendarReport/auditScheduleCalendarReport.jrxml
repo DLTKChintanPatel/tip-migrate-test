@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="auditScheduleCalendarReport" pageWidth="792" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="auditScheduleCalendarReport" pageWidth="792" pageHeight="612" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -582,7 +582,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Scheduled"]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="162" y="43" width="50" height="15" uuid="f597337b-56f1-49b8-b083-026a6ff377bf">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -599,7 +599,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JanS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="212" y="43" width="50" height="15" uuid="7a9d617a-b8a2-46e4-9480-7e2efdc821a0">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -616,7 +616,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{FebS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="262" y="43" width="50" height="15" uuid="f26a0b71-5b10-48a4-b9c2-4ea3592490d6">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -633,7 +633,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MarS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="312" y="43" width="50" height="15" uuid="9622ccc7-24ed-402e-8d56-3c539eb5db6c">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -650,7 +650,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AprS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="362" y="43" width="50" height="15" uuid="40b92bab-388b-4aea-afdf-21410f3d3444">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -667,7 +667,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MayS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="412" y="43" width="50" height="15" uuid="a803cb0e-2704-440d-ab9a-618ee2c3893c">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -684,7 +684,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JunS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="462" y="43" width="50" height="15" uuid="42d3ae93-59b4-4f42-b848-32f696eb78be">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -701,7 +701,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JulS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="512" y="43" width="50" height="15" uuid="6329a4ff-8536-4bb8-864d-b7d49ce307a5">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -718,7 +718,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AugS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="562" y="43" width="50" height="15" uuid="670e1d36-7d24-402e-8373-00a9b9a9ab74">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -735,7 +735,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{SepS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="612" y="43" width="50" height="15" uuid="7190536d-d414-4206-a892-15924fc17ec4">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -752,7 +752,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{OctS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="662" y="43" width="50" height="15" uuid="e05ab7a0-6bad-4dc4-8579-6821d0f83f8c">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -769,7 +769,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{NovS}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="712" y="43" width="50" height="15" uuid="320d0e80-cf2b-4b06-bc2e-232c626a52b3">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -890,7 +890,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA["No CAs"]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="162" y="58" width="50" height="15" uuid="efa152e0-2216-408d-a096-f96e093a56ef">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -907,7 +907,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JanA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="212" y="58" width="50" height="15" uuid="368551f0-6f0d-44dd-b815-984aab188fb3">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -924,7 +924,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{FebA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="262" y="58" width="50" height="15" uuid="d86ff27e-4dc5-4266-aa16-2255c89a0742">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -941,7 +941,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MarA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="312" y="58" width="50" height="15" uuid="9b30d0d2-08da-426b-889f-4175499cd482">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -958,7 +958,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AprA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="362" y="58" width="50" height="15" uuid="6f45ce2d-7361-4fab-96ba-02fdd5505f08">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -975,7 +975,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MayA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="412" y="58" width="50" height="15" uuid="4f0180f2-37e6-4134-bfeb-209a7121d8e9">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -992,7 +992,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JunA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="462" y="58" width="50" height="15" uuid="96580855-72b5-4524-886c-a89bc428f3e1">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1009,7 +1009,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JulA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="512" y="58" width="50" height="15" uuid="fcbfbc6a-9cfe-4bd1-bc45-416d47b29e24">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1026,7 +1026,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AugA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="562" y="58" width="50" height="15" uuid="536b62f0-769c-4705-af4f-0c467d54e9d6">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1043,7 +1043,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{SepA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="612" y="58" width="50" height="15" uuid="8f9e4aa0-6046-432d-a7b4-2add02e58ea4">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1060,7 +1060,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{OctA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="662" y="58" width="50" height="15" uuid="9ec33d80-edcb-4481-aa77-ea5c0cd33bee">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1077,7 +1077,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{NovA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="712" y="58" width="50" height="15" uuid="a759208f-f220-40c9-a70d-b5965f7334ef">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1094,7 +1094,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{DecA}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="162" y="73" width="50" height="15" uuid="bbd18f91-71da-4840-b22b-68e92895ac28">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1111,7 +1111,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JanC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="212" y="73" width="50" height="15" uuid="d12d3621-8d7b-4ef8-b1ed-13ad6a5d3021">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1128,7 +1128,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{FebC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="262" y="73" width="50" height="15" uuid="66a72076-889e-4973-b426-8e6ee0fc7a35">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1145,7 +1145,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MarC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="312" y="73" width="50" height="15" uuid="6744cdf7-ae9f-49d6-a9e8-08747977abec">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1162,7 +1162,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AprC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="362" y="73" width="50" height="15" uuid="7d2ffa5d-e4b3-4230-b381-6c25b0e8bb2c">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1179,7 +1179,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MayC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="412" y="73" width="50" height="15" uuid="00448f99-99b1-4c35-9f2a-ad5d9ec49916">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1196,7 +1196,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JunC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="462" y="73" width="50" height="15" uuid="08e57ccc-9aad-4b93-9ed4-82b23f174a30">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1213,7 +1213,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JulC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="512" y="73" width="50" height="15" uuid="cd738859-6f13-46af-a70a-7888330aa3a3">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1230,7 +1230,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AugC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="562" y="73" width="50" height="15" uuid="071abb26-e15b-4c53-9843-3629257afcd3">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1247,7 +1247,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{SepC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="612" y="73" width="50" height="15" uuid="3efe0f91-d7f0-4428-93c1-10352b46f290">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1264,7 +1264,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{OctC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="662" y="73" width="50" height="15" uuid="e05bd466-5669-4054-9b31-879230725c4f">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1281,7 +1281,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{NovC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="712" y="73" width="50" height="15" uuid="a04d0cee-c9ee-47a5-9f35-1da348da8dfd">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1298,7 +1298,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{DecC}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="162" y="88" width="50" height="15" uuid="03b00181-ebe5-46d5-aabc-acdb2c74aa36">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1315,7 +1315,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JanCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="212" y="88" width="50" height="15" uuid="7f86abad-3a48-4285-846a-664334adfb47">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1332,7 +1332,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{FebCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="262" y="88" width="50" height="15" uuid="cae690bb-7223-4452-bdb9-c23173af51ba">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1349,7 +1349,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MarCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="312" y="88" width="50" height="15" uuid="c0e3accf-7faa-413c-a745-0876e85baa83">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1366,7 +1366,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AprCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="362" y="88" width="50" height="15" uuid="117d5ac6-f839-47ac-b9d3-1c22b24953d6">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1383,7 +1383,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MayCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="412" y="88" width="50" height="15" uuid="f4c7142b-165a-47dd-9f34-def074697e08">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1400,7 +1400,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JunCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="462" y="88" width="50" height="15" uuid="c5d1dd9c-442e-4279-a40c-a1d6699232ee">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1417,7 +1417,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JulCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="512" y="88" width="50" height="15" uuid="b2c360b6-37d3-4202-b634-299e3587f89d">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1434,7 +1434,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AugCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="562" y="88" width="50" height="15" uuid="03b7a84c-d80a-49e1-9796-a012e18fb130">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1451,7 +1451,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{SepCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="612" y="88" width="50" height="15" uuid="affa298a-a11a-49b9-9649-a5b04f870940">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1468,7 +1468,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{OctCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="662" y="88" width="50" height="15" uuid="fa12b348-2169-456f-ace7-c0e48f7eb397">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1485,7 +1485,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{NovCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="712" y="88" width="50" height="15" uuid="e8738ab6-fafe-4375-8b67-42de71cc21ca">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1502,7 +1502,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{DecCl}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="162" y="103" width="50" height="15" uuid="f6295fc2-3ab6-47d7-83b0-6b26f019fb1d">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1519,7 +1519,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JanN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="212" y="103" width="50" height="15" uuid="c7f98aa9-2dc4-4e9a-91f1-8dd1e4e2282f">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1536,7 +1536,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{FebN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="262" y="103" width="50" height="15" uuid="4201cc73-3573-4e5e-9341-e6da77976790">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1553,7 +1553,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MarN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="312" y="103" width="50" height="15" uuid="6ff4aaf4-6b03-41c9-a95a-e8bf49046623">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1570,7 +1570,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AprN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="362" y="103" width="50" height="15" uuid="a50c2091-1378-4284-8eab-1cbcab998969">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1587,7 +1587,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MayN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="412" y="103" width="50" height="15" uuid="55345c63-80fb-434f-b916-c3b0b468dd80">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1604,7 +1604,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JunN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="462" y="103" width="50" height="15" uuid="de2a6ebe-cf6a-4e13-a3fa-58d5f1e5f382">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1621,7 +1621,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{JulN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="512" y="103" width="50" height="15" uuid="5724b736-b925-434d-a0b8-560ea4296e21">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1638,7 +1638,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{AugN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="562" y="103" width="50" height="15" uuid="db968ffd-be68-4af6-a1b2-7d94f43f5f00">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1655,7 +1655,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{SepN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="612" y="103" width="50" height="15" uuid="63f6b5fb-68c5-422b-aea0-35eab9a879f9">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1672,7 +1672,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{OctN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="662" y="103" width="50" height="15" uuid="93806c25-d86b-4940-bd91-5cae5d339f84">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -1689,7 +1689,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$V{NovN}]]></textFieldExpression>
 				</textField>
-				<textField pattern="" isBlankWhenNull="false">
+				<textField pattern="" isBlankWhenNull="true">
 					<reportElement x="712" y="103" width="50" height="15" uuid="ee1a703c-cd90-4044-a7fd-9d6bef526593">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>

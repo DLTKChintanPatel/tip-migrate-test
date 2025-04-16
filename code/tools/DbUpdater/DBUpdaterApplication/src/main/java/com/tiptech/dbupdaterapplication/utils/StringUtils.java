@@ -5,4 +5,8 @@ public class StringUtils {
     public static String toStringValue(Object obj) {
         return obj == null ? null: String.valueOf(obj);
     }
+
+    public static boolean isNullOrEmpty(String aValue) {
+        return org.apache.commons.lang3.StringUtils.isEmpty(aValue);
+    }
 }

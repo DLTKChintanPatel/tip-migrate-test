@@ -6,17 +6,18 @@ import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
 import com.tiptech.migratesrattachment.MigrateSrAttachmentUtil;
+import com.tiptech.synctoolusage.SyncRiToolUsage;
 import com.tiptech.tipqadatamodel.util.TipCryptoUtil;
 import com.tiptech.tmpersonnelmaster.TmPersonnelMasterUtil;
 import com.tiptech.updateamtypeuiconfig.ConvertAmTypeUiconfigResult;
 import com.tiptech.updatedelaymin.UpdateDelayMin;
+import com.tiptech.updatenctype.NcTypeUtil;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.MetadataSources;
 import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -229,6 +230,21 @@ public class DatabaseConnection {
                     } catch (Exception e) {
                         Log.appendLog("Error occurred while executing sql file "+file.getName()+ ": "+ e.getMessage(), e);
                         e.printStackTrace();
+                        continue;
+                    }
+                }
+
+                if ((file.getName().contains("250318a") && "Update".equals(directoryName))) {
+                    migrateMbuNcTypesToCbu(connectionSettings);
+                }
+
+                if((file.getName().contains("250325a") && "Update".equals(directoryName))) {
+                    try {
+                        syncGtMasterTooUsageFromRiToolUsage(connectionSettings, file.getName());
+                    } catch (Exception exception) {
+                        Log.appendLog("Error occurred while executing sql file " + file.getName() + ": "
+                                + exception.getMessage(), exception);
+                        exception.printStackTrace();
                         continue;
                     }
                 }
@@ -732,7 +748,7 @@ public class DatabaseConnection {
                     String encryptedPassword = element.getAttribute("password");
                     String password = cryptoUtil.decrypt(encryptedPassword);
                     String fullConnectionUrl = element.getAttribute("url");
-                    String databaseName = StringUtils.substringAfter(fullConnectionUrl, "databaseName=");
+                    String databaseName = StringUtils.substringBetween(fullConnectionUrl, "databaseName=", ";");
                     String databaseType = fullConnectionUrl.contains("jdbc:sqlserver://") ? "mssql" : "oracle";
                     String connectionUrl = databaseType.equals("oracle") ? fullConnectionUrl : getSanitizedConnectionUrl(fullConnectionUrl);
 
@@ -776,6 +792,22 @@ public class DatabaseConnection {
             migrateSrAttachmentUtil.transferAttachmentsAfterMigration(connectionSettings);
         } catch (Exception e) {
             throw e;
+        }
+    }
+
+    public static void migrateMbuNcTypesToCbu(ConnectionSettings connectionSettings) throws Exception {
+        try {
+            new NcTypeUtil().migrateNcTypesFromMbuBu(connectionSettings);
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public static void syncGtMasterTooUsageFromRiToolUsage(ConnectionSettings connectionSettings, String fileName) throws Exception {
+        if(!isFileAlreadyExecuted(fileName.substring(0, fileName.length() - 4), connectionSettings)) {
+            new SyncRiToolUsage().syncOldData(connectionSettings);
         }
     }
 

@@ -5,13 +5,14 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { CaClsLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model";
 import { CalineDListDTO } from "src/sm_client/app/common/dataservice/dto/calineDListDTO.model";
 import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
-import { CaStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model";
 import { DateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dateRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { Observable } from "rxjs";
+import { StandardTextListResponseDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -36,11 +37,7 @@ export class CaDiscrepancyService {
         return this.angularDataService.getNextDateInRange(request).pipe(map(result => result.body));
     }
 
-    getStandardText(request: CaStdLinesRequestDTO) {
-        return this.angularDataService.getStandardText(request).pipe(map(result => result.body));
-    }
-
-    getStandardTextList(request: StandardTextListRequestDTO) {
+    getStandardTextList(request: StandardTextListRequestDTO): Observable<StandardTextListResponseDTO> {
         return this.angularDataService.getStandardTextList(request).pipe(map(result => result.body));
     }
 
@@ -65,7 +62,7 @@ export class CaDiscrepancyService {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
-                "dataField": 'messagenum',
+                "dataField": 'shortDesc',
                 "dataType":  'string',
                 "caption":   lang["STANDARD_TEXT_CODE"]
             },

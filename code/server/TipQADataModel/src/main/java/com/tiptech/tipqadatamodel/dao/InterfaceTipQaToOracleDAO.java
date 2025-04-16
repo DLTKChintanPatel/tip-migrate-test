@@ -113,36 +113,41 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         long success = -1;
 
-        try {
-            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            Date currentDateInInterfaceTimeZone = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-            java.sql.Timestamp now = new java.sql.Timestamp(currentDateInInterfaceTimeZone.getTime());
-            Long transactionOwner = getTransactionOwner(agentInfo);
-            StringBuilder sql = new StringBuilder();
-            sql.append("BEGIN ");
-            sql.append(" INSERT INTO APPS.MTL_TRANSACTIONS_INTERFACE");
-            sql.append(" (");
-            sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_HEADER_ID,SOURCE_LINE_ID,PROCESS_FLAG,");
-            sql.append(" TRANSACTION_MODE,LAST_UPDATED_BY,LAST_UPDATE_DATE,CREATION_DATE,");
-            sql.append(" CREATED_BY,LAST_UPDATE_LOGIN,TRANSACTION_DATE,");
-            sql.append(" ORGANIZATION_ID,TRANSACTION_QUANTITY,TRANSACTION_UOM,");
-            sql.append(" TRANSACTION_TYPE_ID,ITEM_SEGMENT1,TRANSACTION_SOURCE_NAME,SUBINVENTORY_CODE,OPERATION_SEQ_NUM,PROJECT_ID,TASK_ID,LOCATOR_ID,");
-            sql.append(" REVISION");
-            sql.append(" )");
-            sql.append(" VALUES (");
-            sql.append(" APPS.MTL_MATERIAL_TRANSACTIONS_S.NEXTVAL,:sourceCode,:sourceHeaderId,:sourceLineId,:processFlag,");
-            sql.append(" :transactionMode,:lastUpdatedBy,:lastUpdateDate,:creationDate,");
-            sql.append(" :createdBy,:lastUpdateLogin,:transactionDate,");
-            sql.append(" :organizationId,:transactionQuantity,:transactionUom,");
-            sql.append(" :transactionTypeId,:itemSegment1,:transactionSourceName,:subinventoryCode,:operationSeqNum,:projectId,:taskId,:locatorId,");
-            sql.append(" :revision");
-            sql.append(" )");
-            sql.append(" RETURNING TRANSACTION_INTERFACE_ID into :transactionInterfaceId ;");
-            sql.append(" END;");
 
-            SessionImpl sessionImpl = (SessionImpl) sessionOra;
-            Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection();
-            CallableStatement query = conn.prepareCall(sql.toString());
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        Date currentDateInInterfaceTimeZone = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        java.sql.Timestamp now = new java.sql.Timestamp(currentDateInInterfaceTimeZone.getTime());
+        Long transactionOwner = getTransactionOwner(agentInfo);
+        StringBuilder sql = new StringBuilder();
+        sql.append("BEGIN ");
+        sql.append(" INSERT INTO APPS.MTL_TRANSACTIONS_INTERFACE");
+        sql.append(" (");
+        sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_HEADER_ID,SOURCE_LINE_ID,PROCESS_FLAG,");
+        sql.append(" TRANSACTION_MODE,LAST_UPDATED_BY,LAST_UPDATE_DATE,CREATION_DATE,");
+        sql.append(" CREATED_BY,LAST_UPDATE_LOGIN,TRANSACTION_DATE,");
+        sql.append(" ORGANIZATION_ID,TRANSACTION_QUANTITY,TRANSACTION_UOM,");
+        sql.append(" TRANSACTION_TYPE_ID,ITEM_SEGMENT1,TRANSACTION_SOURCE_NAME,SUBINVENTORY_CODE,OPERATION_SEQ_NUM,PROJECT_ID,TASK_ID,LOCATOR_ID,");
+        sql.append(" REVISION");
+        sql.append(" )");
+        sql.append(" VALUES (");
+        sql.append(" APPS.MTL_MATERIAL_TRANSACTIONS_S.NEXTVAL,:sourceCode,:sourceHeaderId,:sourceLineId,:processFlag,");
+        sql.append(" :transactionMode,:lastUpdatedBy,:lastUpdateDate,:creationDate,");
+        sql.append(" :createdBy,:lastUpdateLogin,:transactionDate,");
+        sql.append(" :organizationId,:transactionQuantity,:transactionUom,");
+        sql.append(" :transactionTypeId,:itemSegment1,:transactionSourceName,:subinventoryCode,:operationSeqNum,:projectId,:taskId,:locatorId,");
+        sql.append(" :revision");
+        sql.append(" )");
+        sql.append(" RETURNING TRANSACTION_INTERFACE_ID into :transactionInterfaceId ;");
+        sql.append(" END;");
+
+        // Track connection and statement for proper resource cleanup
+        SessionImpl sessionImpl = (SessionImpl) sessionOra;
+        Connection conn = null;
+        CallableStatement query = null;
+        try {
+            // Get connection from Hibernate's connection provider
+            conn = sessionImpl.getJdbcConnectionAccess().obtainConnection();
+            query = conn.prepareCall(sql.toString());
             query.setString("sourceCode","TIPQA");
             query.setLong("sourceHeaderId",1L);
             query.setLong("sourceLineId",1L);
@@ -195,6 +200,24 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             e.printStackTrace();
             logger.error("InterfaceTipQaToOracleDAO.insertIntoTransactionsInterface Exception[179] ", e);
             throw e;
+        } finally {
+            // Properly close JDBC resources to prevent connection leaks
+            try {
+                if (query != null && !query.isClosed()) {
+                    query.close();
+                }
+                if (conn != null && !conn.isClosed()) {
+                    // Return connection to the pool instead of physically closing it
+                    try {
+                       conn.close();
+                    } catch (SQLException sqle) {
+                        logger.error("Error returning connection to pool", sqle);
+                    }
+                }
+            } catch (Exception ex) {
+                logger.error("Error closing database resources", ex);
+                // Don't rethrow to avoid masking the original exception
+            }
         }
     }
 
