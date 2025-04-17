@@ -571,7 +571,8 @@ export  class ReceivingInspectionCriteriaService {
             "cellTemplate": (cellElement, options) => {
                 const container = $(cellElement);
                 if (options.data && options.data.measurementType == 'V' ) {
-                    container[0].innerText = options.data.standardDeviation?.toFixed(6);
+                    container[0].innerText = isNullOrUndefined(options.data.standardDeviation) ? 
+                                                options.data.standardDeviation : options.data.standardDeviation.toFixed(6);
                 } else {
                     container[0].innerText = '';
                 }

@@ -21,6 +21,7 @@ import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCrit
 import lodash from "lodash";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 @Injectable()
 export  class IpInspectInspectService {
@@ -852,7 +853,8 @@ export  class IpInspectInspectService {
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data && options.data.measurementType == 'V' ) {
-                        container[0].innerText = options.data.stddev?.toFixed(6);
+                        container[0].innerText = isNullOrUndefined(options.data.stddev) ? 
+                                                    options.data.stddev : options.data.stddev.toFixed(6);
                     } else {
                         container[0].innerText = '';
                     }
