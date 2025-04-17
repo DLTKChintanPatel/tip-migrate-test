@@ -20,7 +20,7 @@ import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/d
 import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
 import lodash from "lodash";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
-import { formatToFixedPoint } from "src/sm_client/app/utils/numberUtils";
+import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 
 @Injectable()
 export  class IpInspectInspectService {
@@ -697,7 +697,7 @@ export  class IpInspectInspectService {
                 "caption":      lang["K_CRITERION"],
                 "cssClass":     'readonly',
                 "allowEditing": false,
-                "format":       formatToFixedPoint('fixedPoint', 6)
+                "format":       formatNumberValue('fixedPoint', 6)
             },
             {
                 "alignment":    'center',
@@ -706,7 +706,7 @@ export  class IpInspectInspectService {
                 "caption":      lang["F_CRITERION"],
                 "cssClass":     'readonly',
                 "allowEditing": false,
-                "format":       formatToFixedPoint('fixedPoint', 6)
+                "format":       formatNumberValue('fixedPoint', 6)
             },
             {
                 "alignment":    'center',
@@ -715,7 +715,7 @@ export  class IpInspectInspectService {
                 "caption":      lang["K_QUALITY_INDEX"],
                 "cssClass":     'readonly',
                 "allowEditing": false,
-                "format":       formatToFixedPoint('fixedPoint', 6)
+                "format":       formatNumberValue('fixedPoint', 6)
             },
             {
                 "alignment":    'center',
@@ -724,7 +724,7 @@ export  class IpInspectInspectService {
                 "caption":      lang["F_VALUE"],
                 "cssClass":     'readonly',
                 "allowEditing": false,
-                "format":       formatToFixedPoint('fixedPoint', 6)
+                "format":       formatNumberValue('fixedPoint', 6)
             },
             {
                 "alignment":          'center',
