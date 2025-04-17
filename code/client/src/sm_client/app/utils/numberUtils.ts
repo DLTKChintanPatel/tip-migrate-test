@@ -23,3 +23,10 @@ export const positiveIntegerValidation = {
         }
     }
 };
+
+export function formatToFixedPoint(formatType: string, maxFractionDigits: number) {
+    return {
+            type: formatType,
+            precision: maxFractionDigits
+        };
+};
