@@ -550,7 +550,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngClickEvent":        this.openPartFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngBlurEvent":         this.loadPartNumberDetails.bind(this),
-                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
