@@ -24,7 +24,7 @@ import { RIDeleteCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { SaveRiNumCustomDataCalcHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiNumCustomDataCalcHistRequestDTO.model';
 import lodash from "lodash";
-import { formatToFixedPoint } from "src/sm_client/app/utils/numberUtils";
+import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 
 @Injectable()
 export  class ReceivingInspectionCriteriaService {
@@ -643,7 +643,7 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['K_CRITERION'],
             "cssClass":     'readonly',
             "allowEditing": false,
-            "format":       formatToFixedPoint('fixedPoint', 6)
+            "format":       formatNumberValue('fixedPoint', 6)
         },
         {
             "alignment":    'center',
@@ -652,7 +652,7 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['F_CRITERION'],
             "cssClass":     'readonly',
             "allowEditing": false,
-            "format":       formatToFixedPoint('fixedPoint', 6)
+            "format":       formatNumberValue('fixedPoint', 6)
         },
         {
             "alignment":    'center',
@@ -661,7 +661,7 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['K_QUALITY_INDEX'],
             "cssClass":     'readonly',
             "allowEditing": false,
-            "format":       formatToFixedPoint('fixedPoint', 6)
+            "format":       formatNumberValue('fixedPoint', 6)
         },
         {
             "alignment":    'center',
@@ -670,7 +670,7 @@ export  class ReceivingInspectionCriteriaService {
             "caption":      lang['F_VALUE'],
             "cssClass":     'readonly',
             "allowEditing": false,
-            "format":       formatToFixedPoint('fixedPoint', 6)
+            "format":       formatNumberValue('fixedPoint', 6)
         },
         {
             "alignment":          'center',
