@@ -17,8 +17,6 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
-  object_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(object_exists, -955);
   editionable_error EXCEPTION;
   PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
@@ -112,7 +110,6 @@ BEGIN
 	  	Execute Immediate 
 		'create or replace TRIGGER STG_COMM_CODE_TRG BEFORE INSERT ON STG_COMM_CODE FOR EACH ROW WHEN ((NEW.COMM_CODE_ID IS NULL) OR (NEW.COMM_CODE_ID = 0)) BEGIN :NEW.COMM_CODE_ID := STG_COMM_CODE_SEQ.NEXTVAL; END;';	  
       EXCEPTION
-		WHEN object_exists THEN NULL;
 		WHEN editionable_error THEN NULL;
       END;
 	  
