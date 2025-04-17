@@ -759,12 +759,53 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    updatePartTraceBySerialNum() {
-        if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord.traceBySerialNumber == "T") {
+    validatePartTraceBySerialNum() {
+        let message = ""
+        if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord?.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
-                case "M":
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NON_SERIALIZED_WARN_MSG, this.enums.MESSAGE_DIALOG_BOX.OK);
+                case "P":
+                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", this.vari[0].SERIAL_NUMBERS);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.siPartTraceBySerialNumber = "T";
+                    });
                     break;
+                case "M":
+                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", this.vari[0].SERIAL_NUMBERS);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.siPartTraceBySerialNumber = "T";
+                        }
+                    });
+                    break; 
+            }
+        }
+    }
+
+    validatePartTraceByLot() {
+        let message = ""
+        if (this.isLotControlled == "F" && (this.siPartRecord?.traceByHeatCode == 'T' || this.siPartRecord?.traceByLotCode == 'T'
+            || this.siPartRecord?.traceByDateCode == 'T')) {
+            switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
+                case "P":
+                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+                        this.isLotControlled = "T";
+                    });
+                    break;
+                case "M":
+                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.isLotControlled = "T";
+                        }
+                    });
+                    break; 
             }
         }
     }

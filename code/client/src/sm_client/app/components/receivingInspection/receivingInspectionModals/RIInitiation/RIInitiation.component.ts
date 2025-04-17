@@ -131,7 +131,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
      }
 
     clickOK() {
-        let promises: Promise<void>[] = [this.validateTraceabilityOfSi()];
+        let promises: Promise<void>[] = [this.validateTraceability()];
         this.reinspectionConfirmed = false;
         if (this.savedManufacturer != this.inspectionParams.manufacturer) {
             promises.push(this.manufacturerChanged());
@@ -1029,17 +1029,19 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     
-    validateTraceabilityOfSi(): Promise<void> { 
+    validateTraceability(): Promise<void> { 
         return new Promise<void>((resolve, reject) => {
-            let isSiPartTraceBySerialNumber = this.isPartNumTraceBySerial();
-            if (this.isSourceInspRecord() 
-                && (this.domain.currentSelectedRI.isSerialized == 'T' || isSiPartTraceBySerialNumber) 
-                && (isNullOrUndefined(this.transactList) || this.transactList.length == 0)) {
+            let missingParams = this.getMissingSiRequiredParams();
+            if (!isNullOrEmpty(missingParams)) {
                 if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "P") {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", missingParams);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     reject();
                 } else if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "M") {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NON_SERIALIZED_WARN_MSG, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", missingParams);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             resolve();
@@ -1053,6 +1055,69 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 resolve();
             }
         })
+    }
+
+    getMissingSiRequiredParams(): string {
+        let missingParams = [this.shouldWarnSiForSerial(), this.shouldWarnSiForLotCode(), this.shouldWarnSiForDateCode(), this.shouldWarnSiForHeatCode()];
+        let missingParamsMsg = "";
+        missingParams.forEach(param => {
+            if (!isNullOrEmpty(param)) {
+                if (!isNullOrEmpty(missingParamsMsg)) {
+                    missingParamsMsg += ", ";
+                }
+                missingParamsMsg += param;
+            }
+        });
+        return missingParamsMsg;
+    }
+
+    shouldWarnSiForSerial(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isSerialized == 'T' || this.isPartNumTraceBySerial()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.beginningSn))) {
+            missingParam = "Serial Numbers";
+        }
+        return missingParam;
+    }
+
+    shouldWarnSiForLotCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.lotCode))) {
+            missingParam = "Lot Code";
+        } 
+        return missingParam;
+    }
+
+    shouldWarnSiForDateCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 
+        || currentTransactList.some(row => !row.dateCode))) {
+            missingParam = "Date Code";
+        } 
+        return missingParam;
+    }
+
+    shouldWarnSiForHeatCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.heatCode) 
+        )) {
+            missingParam = "Heat Code";
+        } 
+        return missingParam;
     }
 
     isPartNumLotControlled(): boolean {
