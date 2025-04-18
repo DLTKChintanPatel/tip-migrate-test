@@ -978,12 +978,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                         window.localStorage.removeItem('validateSuperviseOverride');
                         window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                         window.localStorage.removeItem('overConsumptionWarningDetail');
-                        window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
                         window.localStorage.removeItem('whoApproved');
-                        window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
                         window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                         window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
-                        window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
                         window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                     }
                     let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
@@ -1198,12 +1195,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                     window.localStorage.removeItem('validateSuperviseOverride');
                     window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                     window.localStorage.removeItem('overConsumptionWarningDetail');
-                    window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
                     window.localStorage.removeItem('whoApproved');
-                    window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
                     window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                     window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
-                    window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
                     window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                 }
                 self.disableGT = true;
