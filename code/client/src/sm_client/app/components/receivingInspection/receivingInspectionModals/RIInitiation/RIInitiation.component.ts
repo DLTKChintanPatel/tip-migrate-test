@@ -1,7 +1,7 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import $log from 'hlog';
-import lodash, { isNull } from 'lodash';
+import lodash from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -951,7 +951,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     isSourceInspAndNotLotControlled() {
         return this.isSourceInspRecord()
-                && this.domain.currentSelectedRI.isLotControlled != 'T' ;
+                && this.domain.currentSelectedRI.isLotControlled != 'T';
     }
     openRIInitiationModal() {
         ($(this.riinitiationmodal.nativeElement) as any).modal('show');
