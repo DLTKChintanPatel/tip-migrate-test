@@ -496,25 +496,25 @@
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
-                            <div class="row" style="margin-bottom:60px">
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <input id='nonconformance5' type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="selectedCurNc"/>
-                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_NONCONFORMANCE}}</label>
+                                    <label>{{vari[0].PRINT_CURRENT_RECORD}}</label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:60px">
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <input id='nonconformance8' type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="selectedNc"/>
                                     <label>{{vari[0].PRINT_SELECTED_NONCONFORMANCES}}</label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:60px">
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <input id='nonconformance7' type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="allNcInCq"/>
                                     <label>{{vari[0].PRINT_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:5px">
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <input id='nonconformance6' type="radio" name="reportOption" [(ngModel)]="processReport.reportOption" (ngModelChange)="ncReportOptionChanged()" value="listOfAllNc"/>
                                     <label>{{vari[0].PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
