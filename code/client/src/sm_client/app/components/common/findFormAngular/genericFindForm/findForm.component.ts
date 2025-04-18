@@ -3,7 +3,7 @@ import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'find-form',
@@ -128,6 +128,7 @@ export class FindFormComponent implements AfterViewInit {
 			this.selectFirstRow = !ignoreSelection;
 			const dataGrid = this.findFormService.getGridInstance();
 			const isSingleSelectionMode = dataGrid.getGridInstance().option('selection.mode') !== 'multiple';
+			const rowSelectionKey = this.findFormService.getGridInfo()?.rowSelectionKey;
 			dataGrid.getGridInstance().option("onContentReady", (e) => {
 				let keys = e.component.getSelectedRowKeys();
 				let gridData = this.findFormService.getGridInfo()?.gridData;
@@ -141,7 +142,11 @@ export class FindFormComponent implements AfterViewInit {
 			dataGrid.getGridInstance().option("onRowClick", (e) => {
 				let dataGrid = this.findFormService.getGridInstance().getGridInstance();
 				if (dataGrid) {
-					dataGrid.selectRows([ e.data ], false);
+					if (!isNullOrEmpty(rowSelectionKey)) {
+						dataGrid.selectRows([ e.data[rowSelectionKey] ], false);
+					} else {
+						dataGrid.selectRows([ e.data ], false);
+					}
 				}
 			});
 
