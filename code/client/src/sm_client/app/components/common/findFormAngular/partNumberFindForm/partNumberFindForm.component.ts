@@ -287,6 +287,7 @@ export class PartNumberFindFormComponent implements OnInit {
 
         const params = this.getFindPartNumberQueryParams();
         this.gridInfo.gridData = this.getCustomStoreForPartNumberQuery(params);
+        this.gridInfo.rowSelectionKey = "partNumber";
         this.findFormComponent.navigateToListTab();
             
     }
