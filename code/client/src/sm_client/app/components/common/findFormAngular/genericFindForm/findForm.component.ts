@@ -3,6 +3,7 @@ import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'find-form',
@@ -126,18 +127,30 @@ export class FindFormComponent implements AfterViewInit {
 			//select first row if user queries and navigates to list tab and no row is selected
 			this.selectFirstRow = !ignoreSelection;
 			const dataGrid = this.findFormService.getGridInstance();
+			const isSingleSelectionMode = dataGrid.getGridInstance().option('selection.mode') !== 'multiple';
 			dataGrid.getGridInstance().option("onContentReady", (e) => {
 				let keys = e.component.getSelectedRowKeys();
-				if (keys.length == 0 && this.selectFirstRow) {
+				let gridData = this.findFormService.getGridInfo()?.gridData;
+				const hasGridSingleResult = !isNullOrUndefined(gridData) && gridData.length === 1;
+				if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult)) {
 					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
 				}
 				this.selectFirstRow = false;
 			});
 
+			dataGrid.getGridInstance().option("onRowClick", (e) => {
+				let dataGrid = this.findFormService.getGridInstance().getGridInstance();
+				if (dataGrid) {
+					dataGrid.selectRows([ e.data ], false);
+				}
+			});
+
 			if(!this.preserveSelection) {
 				const dataGrid = this.findFormService.getGridInstance();
 				dataGrid.getGridInstance().clearSelection();
-				GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+				if (isSingleSelectionMode) {
+					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+				}
 				this.preserveSelection = true;
 			}
 		} else {
