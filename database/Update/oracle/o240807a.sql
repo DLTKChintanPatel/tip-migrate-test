@@ -13,160 +13,162 @@
 
 SET DEFINE OFF;
 
+DECLARE	
+	editionable_error EXCEPTION;
+	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 -- Create the procedure to backfill the DM_WHERE_USED table
-CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
-    attachmentModule NVARCHAR2,
-    whereUsedModule NVARCHAR2,
-    attachBarName NVARCHAR2,
-    sourceTable NVARCHAR2,
-    attchmentGrpColumn NVARCHAR2,
-    dateRevisedColumn NVARCHAR2 DEFAULT NULL,
-    revisedByColumn NVARCHAR2 DEFAULT NULL,
-    partAssetNumColumn NVARCHAR2 DEFAULT NULL,
-    critTaskSerialColumn NVARCHAR2 DEFAULT NULL,
-    paramTypeCodeValue NVARCHAR2 DEFAULT NULL,
-    paramTypeCodeColumn NVARCHAR2 DEFAULT NULL,
-    seqSuppNumColumn NVARCHAR2 DEFAULT NULL,
-    operationCodeColumn NVARCHAR2 DEFAULT NULL,
-    planNumberColumn NVARCHAR2 DEFAULT NULL,
-    planRevisionColumn NVARCHAR2 DEFAULT NULL,
-    revisionColumn NVARCHAR2 DEFAULT NULL,
-    uniqueColumn NVARCHAR2 DEFAULT NULL,
-    joinTable NVARCHAR2 DEFAULT NULL,
-    joinCondition NVARCHAR2 DEFAULT NULL,
-    whereCondition NVARCHAR2 DEFAULT NULL,
-    useSrcTableForPartNum NVARCHAR2 DEFAULT 'N',
-    useJoinTableForSeqNum NVARCHAR2 DEFAULT 'N',
-    useJoinTableForRevInfo NVARCHAR2 DEFAULT 'N'
-) AS
-    critTable NVARCHAR2(40);
-    grpTable NVARCHAR2(40);
-    revTable NVARCHAR2(40) := 'src';
-    sqlStmt CLOB;
-    editionable_error EXCEPTION;
-    PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
-    critTable := attachmentModule || '_CRIT_ATTACH';
-    grpTable := attachmentModule || '_GRP_TO_ATTACH';
-    IF useJoinTableForRevInfo = 'Y' THEN revTable := 'src2';
-    END IF;
-
-    sqlStmt := '
-    MERGE INTO DM_WHERE_USED target 
-    USING (
-        SELECT 
-            grp.AT_SN, 
-            grp.ATTACHMENT_GRP, 
-            grp.BUSINESS_UNIT, 
-            crit.DMSN_BUSINESS_UNIT, 
-            crit.DMSN, 
-            crit.STORE_DOC, ' || 
-            CASE 
-                WHEN dateRevisedColumn IS NULL THEN 'NULL' 
-                ELSE revTable || '.' || dateRevisedColumn 
-            END || ' AS DATE_REVISED, ' || 
-            CASE 
-                WHEN revisedByColumn IS NULL THEN 'NULL' 
-                ELSE revTable || '.' || revisedByColumn 
-            END || ' AS REVISED_BY, ' || 
-            CASE 
-                WHEN partAssetNumColumn IS NULL THEN 'NULL' 
-                WHEN joinTable IS NOT NULL AND useSrcTableForPartNum = 'N' THEN 'src2.' || partAssetNumColumn 
-                ELSE 'src.' || partAssetNumColumn 
-            END || ' AS PART_ASSET_NUM, ' || 
-            CASE 
-                WHEN critTaskSerialColumn IS NULL THEN 'NULL' 
-                ELSE 'src.' || critTaskSerialColumn 
-            END || ' AS CRIT_TASK_SERIAL, ' || 
-            CASE 
-                WHEN paramTypeCodeValue IS NOT NULL THEN '''' || paramTypeCodeValue || '''' 
-                WHEN paramTypeCodeColumn IS NOT NULL THEN 'src.' ||  paramTypeCodeColumn 
-                ELSE 'NULL' 
-            END || ' AS PARAM_TYPE_CODE, ' || 
-            CASE 
-                WHEN seqSuppNumColumn IS NULL THEN 'NULL' 
-                WHEN joinTable IS NOT NULL AND useJoinTableForSeqNum = 'Y' THEN 'src2.' || seqSuppNumColumn 
-                ELSE 'src.' || seqSuppNumColumn 
-            END || ' AS SEQ_SUPP_NUM, ' || 
-            CASE 
-                WHEN operationCodeColumn IS NULL THEN 'NULL' 
-                ELSE 'src.' || operationCodeColumn 
-            END || ' AS OPERATION_CODE, ' || 
-            CASE 
-                WHEN planNumberColumn IS NULL THEN 'NULL' 
-                WHEN joinTable IS NOT NULL THEN 'src2.' || planNumberColumn 
-            END || ' AS PLAN_NUMBER, ' || 
-            CASE 
-                WHEN planRevisionColumn IS NULL THEN 'NULL' 
-                WHEN joinTable IS NOT NULL THEN 'src2.' || planRevisionColumn 
-            END || ' AS PLAN_REVISION, 
-            ROW_NUMBER() OVER (
-                PARTITION BY grp.AT_SN, grp.BUSINESS_UNIT 
-                ORDER BY ' || 
-                CASE 
-                    WHEN dateRevisedColumn IS NULL THEN 'grp.AT_SN' 
-                    ELSE revTable || '.' || dateRevisedColumn || ' DESC' 
-                END || '
-            ) AS ROW_NUM 
-        FROM ' || sourceTable || ' src ' || 
-        CASE 
-            WHEN joinTable IS NULL THEN '' 
-            ELSE 'JOIN ' || joinTable || ' src2 
-                ON ' || joinCondition || ' 
-                AND src.BUSINESS_UNIT = src2.BUSINESS_UNIT ' 
-        END || 
-        'JOIN ' || grpTable || ' grp 
-            ON grp.ATTACHMENT_GRP = src.' || attchmentGrpColumn || ' 
-                AND ' || 
-                CASE 
-                    WHEN sourceTable = 'G_SETUP' THEN 'grp.BUSINESS_UNIT = ''???'' '
-                    ELSE 'grp.BUSINESS_UNIT = src.BUSINESS_UNIT '
-                END || 
-                'AND grp.R_STATUS = ''A'' 
-        JOIN ' || critTable || ' crit 
-            ON crit.AT_SN = grp.AT_SN 
-                AND crit.AT_REV = grp.AT_REV 
-                AND crit.BUSINESS_UNIT = grp.BUSINESS_UNIT 
-                AND crit.DMSN > 0 
-        WHERE ' || 
-        CASE 
-            WHEN whereCondition IS NULL THEN '1 = 1 ' 
-            ELSE whereCondition 
-        END || 
-        CASE 
-            WHEN revisionColumn IS NULL THEN '' 
-            ELSE 'AND src.' || revisionColumn || '= 
-                (SELECT MAX(subSrc.' || revisionColumn || ') 
-                FROM ' || sourceTable || ' subSrc 
-                WHERE src.BUSINESS_UNIT = subSrc.BUSINESS_UNIT ' || 
-                CASE 
-                    WHEN uniqueColumn IS NULL THEN ') ' 
-                    ELSE 'AND subSrc.' || uniqueColumn || '= src.' || uniqueColumn || ') ' 
-                END
-        END || '
-    ) source 
-    ON (target.AT_SN = source.AT_SN 
-        AND target.MODULE_CODE = ''' || attachmentModule || ''' 
-        AND target.BUSINESS_UNIT = source.BUSINESS_UNIT) 
-    WHEN NOT MATCHED THEN 
-        INSERT (AT_SN, ATTACHMENT_GRP, BUSINESS_UNIT, ORIGINATING_BUSINESS_UNIT, 
-                MODULE_CODE, WHERE_USED_MODULE, ATTACH_BAR_NAME, 
-                DMSN, LINKED, DATE_REVISED, REVISED_BY, 
-                PART_ASSET_NUM, CRIT_TASK_SERIAL, PARAM_TYPE_CODE, SEQ_SUPP_NUM, 
-                OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION) 
-        VALUES (source.AT_SN, source.ATTACHMENT_GRP, source.BUSINESS_UNIT, source.DMSN_BUSINESS_UNIT, 
-                ''' || attachmentModule || ''', ''' || whereUsedModule || ''', ''' || attachBarName || ''', 
-                source.DMSN, source.STORE_DOC, NVL(source.DATE_REVISED, SYSDATE), NVL(source.REVISED_BY, ''system''), 
-                source.PART_ASSET_NUM, source.CRIT_TASK_SERIAL, source.PARAM_TYPE_CODE, source.SEQ_SUPP_NUM, 
-                source.OPERATION_CODE, source.PLAN_NUMBER, source.PLAN_REVISION) 
-        WHERE source.ROW_NUM = 1
-    ';
+    EXECUTE IMMEDIATE q'[
+    CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
+        attachmentModule NVARCHAR2,
+        whereUsedModule NVARCHAR2,
+        attachBarName NVARCHAR2,
+        sourceTable NVARCHAR2,
+        attchmentGrpColumn NVARCHAR2,
+        dateRevisedColumn NVARCHAR2 DEFAULT NULL,
+        revisedByColumn NVARCHAR2 DEFAULT NULL,
+        partAssetNumColumn NVARCHAR2 DEFAULT NULL,
+        critTaskSerialColumn NVARCHAR2 DEFAULT NULL,
+        paramTypeCodeValue NVARCHAR2 DEFAULT NULL,
+        paramTypeCodeColumn NVARCHAR2 DEFAULT NULL,
+        seqSuppNumColumn NVARCHAR2 DEFAULT NULL,
+        operationCodeColumn NVARCHAR2 DEFAULT NULL,
+        planNumberColumn NVARCHAR2 DEFAULT NULL,
+        planRevisionColumn NVARCHAR2 DEFAULT NULL,
+        revisionColumn NVARCHAR2 DEFAULT NULL,
+        uniqueColumn NVARCHAR2 DEFAULT NULL,
+        joinTable NVARCHAR2 DEFAULT NULL,
+        joinCondition NVARCHAR2 DEFAULT NULL,
+        whereCondition NVARCHAR2 DEFAULT NULL,
+        useSrcTableForPartNum NVARCHAR2 DEFAULT 'N',
+        useJoinTableForSeqNum NVARCHAR2 DEFAULT 'N',
+        useJoinTableForRevInfo NVARCHAR2 DEFAULT 'N'
+    ) AS
+        critTable NVARCHAR2(40);
+        grpTable NVARCHAR2(40);
+        revTable NVARCHAR2(40) := 'src';
+        sqlStmt CLOB;
     BEGIN
+        critTable := attachmentModule || '_CRIT_ATTACH';
+        grpTable := attachmentModule || '_GRP_TO_ATTACH';
+        IF useJoinTableForRevInfo = 'Y' THEN revTable := 'src2';
+        END IF;
+
+        sqlStmt := '
+        MERGE INTO DM_WHERE_USED target 
+        USING (
+            SELECT 
+                grp.AT_SN, 
+                grp.ATTACHMENT_GRP, 
+                grp.BUSINESS_UNIT, 
+                crit.DMSN_BUSINESS_UNIT, 
+                crit.DMSN, 
+                crit.STORE_DOC, ' || 
+                CASE 
+                    WHEN dateRevisedColumn IS NULL THEN 'NULL' 
+                    ELSE revTable || '.' || dateRevisedColumn 
+                END || ' AS DATE_REVISED, ' || 
+                CASE 
+                    WHEN revisedByColumn IS NULL THEN 'NULL' 
+                    ELSE revTable || '.' || revisedByColumn 
+                END || ' AS REVISED_BY, ' || 
+                CASE 
+                    WHEN partAssetNumColumn IS NULL THEN 'NULL' 
+                    WHEN joinTable IS NOT NULL AND useSrcTableForPartNum = 'N' THEN 'src2.' || partAssetNumColumn 
+                    ELSE 'src.' || partAssetNumColumn 
+                END || ' AS PART_ASSET_NUM, ' || 
+                CASE 
+                    WHEN critTaskSerialColumn IS NULL THEN 'NULL' 
+                    ELSE 'src.' || critTaskSerialColumn 
+                END || ' AS CRIT_TASK_SERIAL, ' || 
+                CASE 
+                    WHEN paramTypeCodeValue IS NOT NULL THEN '''' || paramTypeCodeValue || '''' 
+                    WHEN paramTypeCodeColumn IS NOT NULL THEN 'src.' ||  paramTypeCodeColumn 
+                    ELSE 'NULL' 
+                END || ' AS PARAM_TYPE_CODE, ' || 
+                CASE 
+                    WHEN seqSuppNumColumn IS NULL THEN 'NULL' 
+                    WHEN joinTable IS NOT NULL AND useJoinTableForSeqNum = 'Y' THEN 'src2.' || seqSuppNumColumn 
+                    ELSE 'src.' || seqSuppNumColumn 
+                END || ' AS SEQ_SUPP_NUM, ' || 
+                CASE 
+                    WHEN operationCodeColumn IS NULL THEN 'NULL' 
+                    ELSE 'src.' || operationCodeColumn 
+                END || ' AS OPERATION_CODE, ' || 
+                CASE 
+                    WHEN planNumberColumn IS NULL THEN 'NULL' 
+                    WHEN joinTable IS NOT NULL THEN 'src2.' || planNumberColumn 
+                END || ' AS PLAN_NUMBER, ' || 
+                CASE 
+                    WHEN planRevisionColumn IS NULL THEN 'NULL' 
+                    WHEN joinTable IS NOT NULL THEN 'src2.' || planRevisionColumn 
+                END || ' AS PLAN_REVISION, 
+                ROW_NUMBER() OVER (
+                    PARTITION BY grp.AT_SN, grp.BUSINESS_UNIT 
+                    ORDER BY ' || 
+                    CASE 
+                        WHEN dateRevisedColumn IS NULL THEN 'grp.AT_SN' 
+                        ELSE revTable || '.' || dateRevisedColumn || ' DESC' 
+                    END || '
+                ) AS ROW_NUM 
+            FROM ' || sourceTable || ' src ' || 
+            CASE 
+                WHEN joinTable IS NULL THEN '' 
+                ELSE 'JOIN ' || joinTable || ' src2 
+                    ON ' || joinCondition || ' 
+                    AND src.BUSINESS_UNIT = src2.BUSINESS_UNIT ' 
+            END || 
+            'JOIN ' || grpTable || ' grp 
+                ON grp.ATTACHMENT_GRP = src.' || attchmentGrpColumn || ' 
+                    AND ' || 
+                    CASE 
+                        WHEN sourceTable = 'G_SETUP' THEN 'grp.BUSINESS_UNIT = ''???'' '
+                        ELSE 'grp.BUSINESS_UNIT = src.BUSINESS_UNIT '
+                    END || 
+                    'AND grp.R_STATUS = ''A'' 
+            JOIN ' || critTable || ' crit 
+                ON crit.AT_SN = grp.AT_SN 
+                    AND crit.AT_REV = grp.AT_REV 
+                    AND crit.BUSINESS_UNIT = grp.BUSINESS_UNIT 
+                    AND crit.DMSN > 0 
+            WHERE ' || 
+            CASE 
+                WHEN whereCondition IS NULL THEN '1 = 1 ' 
+                ELSE whereCondition 
+            END || 
+            CASE 
+                WHEN revisionColumn IS NULL THEN '' 
+                ELSE 'AND src.' || revisionColumn || '= 
+                    (SELECT MAX(subSrc.' || revisionColumn || ') 
+                    FROM ' || sourceTable || ' subSrc 
+                    WHERE src.BUSINESS_UNIT = subSrc.BUSINESS_UNIT ' || 
+                    CASE 
+                        WHEN uniqueColumn IS NULL THEN ') ' 
+                        ELSE 'AND subSrc.' || uniqueColumn || '= src.' || uniqueColumn || ') ' 
+                    END
+            END || '
+        ) source 
+        ON (target.AT_SN = source.AT_SN 
+            AND target.MODULE_CODE = ''' || attachmentModule || ''' 
+            AND target.BUSINESS_UNIT = source.BUSINESS_UNIT) 
+        WHEN NOT MATCHED THEN 
+            INSERT (AT_SN, ATTACHMENT_GRP, BUSINESS_UNIT, ORIGINATING_BUSINESS_UNIT, 
+                    MODULE_CODE, WHERE_USED_MODULE, ATTACH_BAR_NAME, 
+                    DMSN, LINKED, DATE_REVISED, REVISED_BY, 
+                    PART_ASSET_NUM, CRIT_TASK_SERIAL, PARAM_TYPE_CODE, SEQ_SUPP_NUM, 
+                    OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION) 
+            VALUES (source.AT_SN, source.ATTACHMENT_GRP, source.BUSINESS_UNIT, source.DMSN_BUSINESS_UNIT, 
+                    ''' || attachmentModule || ''', ''' || whereUsedModule || ''', ''' || attachBarName || ''', 
+                    source.DMSN, source.STORE_DOC, NVL(source.DATE_REVISED, SYSDATE), NVL(source.REVISED_BY, ''system''), 
+                    source.PART_ASSET_NUM, source.CRIT_TASK_SERIAL, source.PARAM_TYPE_CODE, source.SEQ_SUPP_NUM, 
+                    source.OPERATION_CODE, source.PLAN_NUMBER, source.PLAN_REVISION) 
+            WHERE source.ROW_NUM = 1
+        ';
         EXECUTE IMMEDIATE sqlStmt;
-        EXCEPTION
-            WHEN editionable_error THEN NULL;
-    END;
-END;
+    END; ]'; 
+ 	EXCEPTION
+	WHEN editionable_error THEN NULL;
+END;   
 /
 
 DECLARE 
