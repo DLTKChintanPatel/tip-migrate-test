@@ -21,6 +21,8 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     dataChanged: boolean;
     currentSelectedRecord: ExtendedTmSetup;
     originalRecord: ExtendedTmSetup;
+    // Keeps the very first original record for edge cases where multiple cancellations occur
+    savedOriginalRecord: ExtendedTmSetup;
     currentRecordIndex: number;
     recordNotEditing: boolean;
     firstLoad: boolean;
@@ -34,6 +36,8 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     module: string;
     dataGrid: GridComponent;
     latestTmSetupSn?: number;
+    // Flag to indicate the record was recently canceled
+    recordRecentlyCanceled: boolean;
 
     constructor () {
         super();
@@ -53,10 +57,12 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
         this.dataChanged = false;
         this.currentSelectedRecord = null;
         this.originalRecord = null;
+        this.savedOriginalRecord = null;
         this.currentRecordIndex = 0;
         this.recordNotEditing = true;
         this.firstLoad = true;
         this.allAttachmentBarComponent = [];
+        this.recordRecentlyCanceled = false;
     }
 
     getSelectedListRow() {
