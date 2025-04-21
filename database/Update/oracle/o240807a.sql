@@ -43,6 +43,8 @@ CREATE OR REPLACE PROCEDURE backfillDmWhereUsed(
     grpTable NVARCHAR2(40);
     revTable NVARCHAR2(40) := 'src';
     sqlStmt CLOB;
+    editionable_error EXCEPTION;
+    PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
     critTable := attachmentModule || '_CRIT_ATTACH';
     grpTable := attachmentModule || '_GRP_TO_ATTACH';
@@ -159,8 +161,11 @@ BEGIN
                 source.OPERATION_CODE, source.PLAN_NUMBER, source.PLAN_REVISION) 
         WHERE source.ROW_NUM = 1
     ';
-    
-    EXECUTE IMMEDIATE sqlStmt;
+    BEGIN
+        EXECUTE IMMEDIATE sqlStmt;
+        EXCEPTION
+            WHEN editionable_error THEN NULL;
+    END;
 END;
 /
 
