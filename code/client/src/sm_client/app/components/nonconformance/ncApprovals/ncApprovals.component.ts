@@ -822,8 +822,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                 //alert('Admin as approver');
                                 let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
 								this.showMarkAsApprovedMessage(markAsApprovalMsg);
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
-                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
                                     window.localStorage.setItem('ncType', this.ncType.typeCode);
                                     window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -841,9 +840,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     super.unlockNc(this.ncRecord.ncsn);
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
-                                } else {
-                                    showModal('#changeApprovalModel');
-                                }
                             } else {
                                 showModal('#changeApprovalModel');
                             }
