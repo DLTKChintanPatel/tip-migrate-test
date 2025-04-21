@@ -842,8 +842,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
                                 } else {
-                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                                    this.showNcApprovalsWarning();
+                                    showModal('#changeApprovalModel');
                                 }
                             } else {
                                 showModal('#changeApprovalModel');
