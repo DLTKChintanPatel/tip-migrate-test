@@ -41,7 +41,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
   }
 
-  okClicked() {
+  okClicked(): void {
     this.modalRef.hide();
 
     if (this.forFileUrl) {
@@ -51,11 +51,11 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
     }
   }
 
-  cancelClicked() {
+  cancelClicked(): void {
     this.modalRef.hide();
   }
 
-  showModal() {
+  showModal(): void {
     this.url = "";
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.inputModal, {
@@ -74,7 +74,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       });
   }
 
-  linkUrlChecks() {
+  linkUrlChecks(): void {
     if (this.url.indexOf(FILE_URL_PREFIX) === 0) {
       this.messageDialogService.show(this.vari[0].ATTEMPTED_TO_ENTER_LOCAL_PATH_AS_WEB_ADDRESS, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].WARNING);
       return;
@@ -82,11 +82,11 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
     this.linkCommonChecks(this.url);
   }
 
-  linkFileChecks() {
+  linkFileChecks(): void {
     this.linkCommonChecks(this.url.startsWith(FILE_URL_PREFIX) ? this.url : `${FILE_URL_PREFIX}${this.url}`);
   }
 
-  linkCommonChecks(url) {
+  linkCommonChecks(url: string): void {
     let params: AttachmentUpdateRequestDTO = {
       "updateKind": "Insert",
       "moduleType": this.settings.moduleType,
@@ -108,7 +108,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       });
   }
 
-  linkUrl(params: AttachmentUpdateRequestDTO) {
+  linkUrl(params: AttachmentUpdateRequestDTO): void {
     const promise = this.tipAttachmentBarService.linkUrl(params)
       .then(response => {
         params.atSn = response.atSn;
@@ -125,7 +125,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
     this.allPromisesUsedForSave.push(promise);
   }
 
-  async complete() {
+  async complete(): Promise<void> {
     try {
       await Promise.all(this.allPromisesUsedForSave)
     } catch (ex) {
