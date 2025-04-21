@@ -10,6 +10,8 @@
 DECLARE
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 
 BEGIN
   filename := 'o220913b';
@@ -28,6 +30,7 @@ BEGIN
     EXECUTE IMMEDIATE
 	  'DROP VIEW G_AGENT_STATUS_V';
 	  
+	BEGIN
 	  EXECUTE IMMEDIATE
 		'CREATE OR REPLACE FORCE NONEDITIONABLE VIEW G_AGENT_STATUS_V 
 		(AGENT_STATUS_PK, 
@@ -70,6 +73,9 @@ BEGIN
 		left outer join G_AGENT_OPTIONS GAO on GAO.AGENT_OPTIONS_PK = GAS.AGENT_OPTIONS_PK 
 		left outer join G_AGENT_OPTIONS GA2 on GA2.AGENT_OPTIONS_PK = GAS.INTERFACE_OPTIONS_PK 
         left outer join G_AGENTS GA on GA.AGENT_PK = GAS.AGENT_PK';
+	EXCEPTION
+	    WHEN editionable_error THEN NULL;
+	END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
