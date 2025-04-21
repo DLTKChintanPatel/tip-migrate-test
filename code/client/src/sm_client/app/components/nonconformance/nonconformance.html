@@ -521,6 +521,21 @@
                                 </div>
                             </div>
                         </fieldset>
+                        <div class="row" style="margin-top:10px;">
+                            <div class="col-sm-12">
+                                <div>
+                                    <input id='nonconformance18' [disabled]="processReport.reportOption != 'selectedCurNc'" type="checkbox" [(ngModel)]="processReport.onlySelectedLines"/>
+                                    <label>{{vari[0].ONLY_PRINT_SELECTED_LINES_ON_REPORT}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12" style="margin-top:10px;">
+                                <select id='nonconformanceDropdown2' multiple [(ngModel)]="processReport.selectedLetters" [disabled]="!processReport.onlySelectedLines" class="form-control">
+                                    <option *ngFor="let type of processReport.letters" [value]="type">{{type}}</option>
+                                </select>
+                            </div>
+                        </div> 
                     </div>
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
@@ -616,21 +631,6 @@
                         </fieldset>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div>
-                            <input id='nonconformance18' [disabled]="processReport.reportOption != 'selectedCurNc'" type="checkbox" [(ngModel)]="processReport.onlySelectedLines"/>
-                            <label>{{vari[0].ONLY_PRINT_SELECTED_LINES_ON_REPORT}}</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <select id='nonconformanceDropdown2' multiple [(ngModel)]="processReport.selectedLetters" [disabled]="!processReport.onlySelectedLines" class="form-control">
-                            <option *ngFor="let type of processReport.letters" [value]="type">{{type}}</option>
-                        </select>
-                    </div>
-                </div> 
             </div>
         </div>
     </div>
