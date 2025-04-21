@@ -72,8 +72,6 @@ BEGIN
 			  :NEW.FME_APPROVALS_PK := FME_APPROVALS_SEQ.NEXTVAL;
 			END;';
 	EXCEPTION
-	  WHEN object_exists THEN
-	  NULL;
 	  WHEN editionable_error THEN 
       NULL;
 	END;

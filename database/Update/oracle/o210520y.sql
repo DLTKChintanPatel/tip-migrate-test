@@ -67,8 +67,6 @@ BEGIN
 			  :NEW.FME_TYPE_RPT_TYPE_REL_PK := FME_TYPE_RPT_TYPE_REL_SEQ.NEXTVAL;
 			END;';
 	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
       WHEN editionable_error THEN
         NULL;
 	END;
