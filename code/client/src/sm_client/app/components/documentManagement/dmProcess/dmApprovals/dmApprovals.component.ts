@@ -509,13 +509,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 								this.clearChangeAppr();
 							}
 						});
-                    } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
-                        if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                    } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                             this.setItemInLocalStorageAndShowModal('ACC')
-                        } else {
-                            this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
                     } else {
                         this.clearChangeAppr();
                         this.changeAppr.from = "APP";
@@ -551,13 +546,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 								this.clearChangeAppr();
 							}
 						});
-                    } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
-                        if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
-                            this.setItemInLocalStorageAndShowModal('REJ');
-                        } else {
-                            this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
+                    } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
+                        this.setItemInLocalStorageAndShowModal('REJ');
                     } else {
                         this.clearChangeAppr();
                         this.changeAppr.from = "REJ";
