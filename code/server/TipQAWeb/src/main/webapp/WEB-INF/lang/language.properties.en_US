@@ -6744,7 +6744,6 @@ ONLY_GENERATE_UID_FOR_ITEM_MASTER_WHERE_TRACE_BY_UID=Only Generate UIDs for Item
 ONLY_IMAGE_FILES_WITH_A_FILE_EXTENSION_OF_PNG_GIF_JPG_JPEG_BMP_WMF_ARE_ALLOWED_TO_BE_ATTACHED=Only image files with a file extension of .png, .gif, .jpg, .jpeg, .bmp, .wmf are allowed to be attached
 ONLY_INSERT_CRIT_CAN_DELETE=Only manually inserted criteria may be deleted.
 ONLY_POSITIVE_VALUES_ARE_ALLOWED=Only Positive Values are allowed
-ONLY_PRINT_SELECTED_LINES_ON_REPORT=Only Print Selected Lines on Report
 ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION=Only Send Receiving Disposition Transactions For Completed Inspection
 ONLY_WAITING_INSP_PREVIEW_WARRING=Only Waiting inspections can be previewed
 ONTIME=On Time
@@ -12304,4 +12303,5 @@ EXISTING_LINKED_DM = Linked DMs with the same name already exist for the followi
 LEARNING_HUB=Learning Hub
 PRINT_CURRENT_RECORD=Print Current Record
 PRINT_SELECTED_NONCONFORMANCES=Print selected Nonconformance(s)
+ONLY_PRINT_SELECTED_LINES_ON_REPORT=Only Print Selected Letter/Lines on Report
 
