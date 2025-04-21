@@ -1275,7 +1275,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setElementState("salesOrderNumber", "F", this.myType.salesOrdNumValidate, "F");
             this.setElementState("salesOrderLineNumber", "F", this.myType.salesOrdLineNumValidate, "F");
             this.setElementState("commRefNum", "F", this.myType.commCodeValidate, "F");
-            this.setElementState("partNumber", this.myType.editPn, this.myType.pnValidate, "F");
+            this.setElementState("partNumber", this.myType.editPn == 'T' ? 'F' : 'T', this.myType.pnValidate, "F");
             this.setElementState("location", "F", this.myType.locationValidate, "F");
             this.setElementState("factoryCode", "F", this.myType.factoryValidate, "F");
             this.setElementState("warehouse", "F", this.myType.warehouseValidate, "F");
@@ -1283,9 +1283,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setElementState("operationCode", "F", this.myType.operationValidate, "F");
             this.setElementState("workCenter", "F", this.myType.wcValidate, "F");
             this.setElementState("programCode", "F", this.myType.programValidate, "F");
-            this.setElementState("project", this.myType.editProject, this.myType.projectValidate, "F");
-            this.setElementState("contract", this.myType.editContract, "O", "F");
-            this.setElementState("dateInsp", this.myType.alwDtEntOnLot, "O", "F");
+            this.setElementState("project", this.myType.editProject == 'T' ? 'F' : 'T', this.myType.projectValidate, "F");
+            this.setElementState("contract", this.myType.editContract == 'T' ? 'F' : 'T', "O", "F");
+            this.setElementState("dateInsp", this.myType.alwDtEntOnLot == 'T' ? 'F' : 'T', "O", "F");
             this.setElementState("stepOrder", "F", "O", this.myType.requireStepOrder);
             this.setElementState("stepOrderSub", "F", "O", this.myType.requireStepOrderSub);
             // r nmbr validate
