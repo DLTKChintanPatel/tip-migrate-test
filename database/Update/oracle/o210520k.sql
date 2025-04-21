@@ -68,8 +68,6 @@ BEGIN
 			  :NEW.FME_MEMO_TEXT_PK := FME_MEMO_TEXT_SEQ.NEXTVAL;
 			END;';
 	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
 	  WHEN editionable_error THEN
         NULL;
 	END;

@@ -92,8 +92,6 @@ BEGIN
 			  :NEW.FME_PROCESS_REPORT_PK := FME_PROCESS_REPORT_SEQ.NEXTVAL;
 			END;';
   EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
 	  WHEN editionable_error THEN
     NULL;
 	END;

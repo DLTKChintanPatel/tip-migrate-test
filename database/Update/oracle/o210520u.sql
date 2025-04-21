@@ -103,8 +103,6 @@ BEGIN
 			  :NEW.FME_TASK_PLAN_HIST_PK := FME_TASK_PLAN_HIST_SEQ.NEXTVAL;
 			END;';
   EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
 	  WHEN editionable_error THEN
     NULL;
 	END;
