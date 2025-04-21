@@ -13,6 +13,10 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+  trigger_does_not_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
 BEGIN
   filename := 'o240305a';
   res := update_begin_step(filename, '10.0.0.18');
@@ -86,11 +90,15 @@ BEGIN
 		END;
 		
 		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER NC_POPUP_TRG';
+			EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
 		  execute immediate 
           'CREATE OR REPLACE TRIGGER NC_POPUP_TRG BEFORE INSERT ON NC_POPUP FOR EACH ROW WHEN ((NEW.NC_POPUP_PK IS NULL) OR (NEW.NC_POPUP_PK < 1)) BEGIN :NEW.NC_POPUP_PK := NC_POPUP_SEQ.NEXTVAL; END;';
 		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
+		  WHEN editionable_error THEN NULL;
+		  WHEN object_exists THEN NULL;
 		END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

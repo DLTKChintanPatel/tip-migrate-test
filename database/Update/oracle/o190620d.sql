@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190620d';
   res := update_begin_step(filename, '7.10.9');
@@ -55,8 +57,12 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_PO_LINE_ITEM_CLAUSE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER STG_PO_LINE_ITEM_CLAUSE_TRG BEFORE INSERT ON STG_PO_LINE_ITEM_CLAUSE FOR EACH ROW WHEN ((NEW.PO_LINE_ITEM_CLAUSE_ID IS NULL) OR (NEW.PO_LINE_ITEM_CLAUSE_ID = 0)) BEGIN :NEW.PO_LINE_ITEM_CLAUSE_ID := STG_PO_LINE_ITEM_CLAUSE_SEQ.NEXTVAL; END;';
+	  BEGIN
+		Execute Immediate
+		'CREATE OR REPLACE TRIGGER STG_PO_LINE_ITEM_CLAUSE_TRG BEFORE INSERT ON STG_PO_LINE_ITEM_CLAUSE FOR EACH ROW WHEN ((NEW.PO_LINE_ITEM_CLAUSE_ID IS NULL) OR (NEW.PO_LINE_ITEM_CLAUSE_ID = 0)) BEGIN :NEW.PO_LINE_ITEM_CLAUSE_ID := STG_PO_LINE_ITEM_CLAUSE_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+		WHEN editionable_error THEN NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
