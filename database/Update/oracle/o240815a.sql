@@ -18,6 +18,10 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 	PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+	editionable_error EXCEPTION;
+  	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+	trigger_does_not_exist EXCEPTION;
+	PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
 	
 BEGIN
 	filename := 'o240815a';
@@ -91,6 +95,11 @@ BEGIN
 		END;
 		
 		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER NC_CA_POPUP_TRG';
+			EXCEPTION 
+				WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_CA_POPUP_TRG 
 				BEFORE INSERT ON NC_CA_POPUP 
 				FOR EACH ROW 
@@ -100,6 +109,7 @@ BEGIN
 				END;';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
 		END;
 
 
