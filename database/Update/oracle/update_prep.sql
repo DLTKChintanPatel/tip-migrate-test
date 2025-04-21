@@ -42,40 +42,48 @@ Commit;
 --
 -- --------------------------------------------------------------------------
 
-CREATE OR REPLACE function update_begin_step (p_update_filename IN VARCHAR2, p_version IN VARCHAR2)
-RETURN NUMBER
-AS
-  v_version varchar2(10 char);
-  v_completed DATE;
-  v_result NUMBER;
-  v_count NUMBER;
+DECLARE
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
-  v_result := 1;
-  select count(*) into v_count from sql_update WHERE update_filename = p_update_filename;
-  if v_count > 0 Then
-    BEGIN
-      SELECT version into v_version
-        FROM sql_update
-        WHERE update_filename = p_update_filename;
-      
-      SELECT completed into v_completed
-        FROM sql_update
-        WHERE update_filename = p_update_filename;  
-      
-      IF v_completed IS NULL then
+  EXECUTE IMMEDIATE
+  'CREATE OR REPLACE function update_begin_step (p_update_filename IN VARCHAR2, p_version IN VARCHAR2)
+  RETURN NUMBER
+  AS
+    v_version varchar2(10 char);
+    v_completed DATE;
+    v_result NUMBER;
+    v_count NUMBER;
+  BEGIN
+    v_result := 1;
+    select count(*) into v_count from sql_update WHERE update_filename = p_update_filename;
+    if v_count > 0 Then
+      BEGIN
+        SELECT version into v_version
+          FROM sql_update
+          WHERE update_filename = p_update_filename;
+        
+        SELECT completed into v_completed
+          FROM sql_update
+          WHERE update_filename = p_update_filename;  
+        
+        IF v_completed IS NULL then
+          v_result := 0;
+        ELSE
+          v_result := 1;
+        end if;  
+      END;
+    ELSE
+      BEGIN
+        insert into SQL_UPDATE (UPDATE_FILENAME, VERSION, STARTED)
+          VALUES (p_update_filename, p_version, sysdate );
         v_result := 0;
-      ELSE
-        v_result := 1;
-      end if;  
-    END;
-  ELSE
-    BEGIN
-      insert into SQL_UPDATE (UPDATE_FILENAME, VERSION, STARTED)
-        VALUES (p_update_filename, p_version, sysdate );
-      v_result := 0;
-    END;
-  end if; 
-  RETURN v_result;
+      END;
+    end if; 
+    RETURN v_result;
+  END;'
+  EXCEPTION 
+    WHEN editionable_error THEN NULL;
 END;
 /
 Commit;
@@ -98,16 +106,25 @@ end;
 /
 Commit;
 
-CREATE OR REPLACE procedure update_end_step (p_update_filename IN VARCHAR2)
-AS
-  v_result NUMBER;
+
+DECLARE
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
-  select count(*) into v_result from sql_update WHERE update_filename = p_update_filename;
-  if v_result > 0 Then
-    UPDATE sql_update
-      SET completed = sysdate
-      WHERE update_filename = p_update_filename;
-  end if;    
+  EXECUTE IMMEDIATE
+  'CREATE OR REPLACE procedure update_end_step (p_update_filename IN VARCHAR2)
+  AS
+    v_result NUMBER;
+  BEGIN
+    select count(*) into v_result from sql_update WHERE update_filename = p_update_filename;
+    if v_result > 0 Then
+      UPDATE sql_update
+        SET completed = sysdate
+        WHERE update_filename = p_update_filename;
+    end if;    
+  END;'
+  EXCEPTION
+    WHEN editionable_error THEN NULL;
 END;
 /
 Commit;
