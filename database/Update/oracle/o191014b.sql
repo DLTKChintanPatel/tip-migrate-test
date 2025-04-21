@@ -13,6 +13,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o191014b';
   res := update_begin_step(filename, '10.0.0.06');
@@ -98,10 +100,12 @@ BEGIN
 	  
 	  Execute Immediate
 	  'CREATE SEQUENCE G_WORK_ORDERS_AUDIT_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
-	  
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER G_WORK_ORDERS_AUDIT_TRG BEFORE INSERT ON G_WORK_ORDERS_AUDIT FOR EACH ROW WHEN ((NEW.G_WORK_ORDERS_AUDIT_PK IS NULL) OR (NEW.G_WORK_ORDERS_AUDIT_PK = 0)) BEGIN :NEW.G_WORK_ORDERS_AUDIT_PK := G_WORK_ORDERS_AUDIT_SEQ.NEXTVAL; END;';
-	  
+	  BEGIN
+		Execute Immediate
+		'CREATE OR REPLACE TRIGGER G_WORK_ORDERS_AUDIT_TRG BEFORE INSERT ON G_WORK_ORDERS_AUDIT FOR EACH ROW WHEN ((NEW.G_WORK_ORDERS_AUDIT_PK IS NULL) OR (NEW.G_WORK_ORDERS_AUDIT_PK = 0)) BEGIN :NEW.G_WORK_ORDERS_AUDIT_PK := G_WORK_ORDERS_AUDIT_SEQ.NEXTVAL; END;';
+		EXCEPTION
+		WHEN editionable_error THEN NULL;
+	  END
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
