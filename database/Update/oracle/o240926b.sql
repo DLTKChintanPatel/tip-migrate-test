@@ -19,6 +19,10 @@ DECLARE
 	res NUMBER;
 	object_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+  trigger_does_not_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
 	
 BEGIN
 	filename := 'o240926b';
@@ -78,6 +82,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP7_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_GENERIC_POP7_TRG 
         BEFORE INSERT ON NC_GENERIC_POP7
@@ -87,7 +95,8 @@ BEGIN
           :NEW.NC_GENERIC_POP7_PK := NC_GENERIC_POP7_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 
@@ -124,6 +133,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER CA_CONCLUSION_POPUP_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER CA_CONCLUSION_POPUP_TRG 
         BEFORE INSERT ON CA_CONCLUSION_POPUP
@@ -133,7 +146,8 @@ BEGIN
           :NEW.CA_CONCLUSION_POPUP_PK := CA_CONCLUSION_POPUP_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 
@@ -171,6 +185,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER CA_CONCLUSION_POPUP_HIST_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER CA_CONCLUSION_POPUP_HIST_TRG 
         BEFORE INSERT ON CA_CONCLUSION_POPUP_HIST
@@ -180,7 +198,8 @@ BEGIN
           :NEW.CA_CONCLUSION_POPUP_HIST_PK := CA_CONCLUSION_POPUP_HIST_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 
@@ -232,6 +251,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER NC_FAILURE_LEVEL_POPUP_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_FAILURE_LEVEL_POPUP_TRG 
         BEFORE INSERT ON NC_FAILURE_LEVEL_POPUP
@@ -241,7 +264,8 @@ BEGIN
           :NEW.NC_FAILURE_LEVEL_POPUP_PK := NC_FAILURE_LEVEL_POPUP_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 
@@ -294,6 +318,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER NC_FAILURE_LEVEL_POP_HIST_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_FAILURE_LEVEL_POP_HIST_TRG 
         BEFORE INSERT ON NC_FAILURE_LEVEL_POPUP_HIST
@@ -303,7 +331,8 @@ BEGIN
           :NEW.NC_FAILURE_LEVEL_POP_HIST_PK := NC_FAILURE_LEVEL_POP_HIST_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 
@@ -350,6 +379,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP10_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_GENERIC_POP10_TRG 
         BEFORE INSERT ON NC_GENERIC_POP10
@@ -359,7 +392,8 @@ BEGIN
           :NEW.NC_GENERIC_POP10_PK := NC_GENERIC_POP10_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 		-- ----------------------------------------------------------------------
