@@ -81,7 +81,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     invalidPO: boolean;
     invalidPOLine: boolean;
     invalidInput: boolean;
-    siPartRecord: GItemMaster;
+    siPartRecord: GItemMaster | ItemMasterDTO;
     shipmentList: RiPoLineShipment[];
     createdQty: number;
     zeroQty: boolean;
@@ -272,6 +272,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siPartTraceBySerialNumber = itemMasterRecord.traceBySerialNumber;
         this.isLotControlled = (itemMasterRecord.traceByHeatCode == 'T' || itemMasterRecord.traceByLotCode == 'T'
                 || itemMasterRecord.traceByDateCode == 'T') ? 'T' : 'F';
+        this.siPartRecord = itemMasterRecord;;
     }
 
     openNcSupplierFindForm() {
