@@ -16,6 +16,8 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  editionable_error EXCEPTION;
+	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190923d';
   res := update_begin_step(filename, '10.0.0.06');
@@ -46,10 +48,12 @@ BEGIN
 	  
 	  Execute Immediate
 	  'CREATE SEQUENCE G_OPERATION_EXT_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
-	  
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER G_OPERATION_EXT_TRG BEFORE INSERT ON G_OPERATION_EXT FOR EACH ROW WHEN ((NEW.OPERATION_EXT_ID IS NULL) OR (NEW.OPERATION_EXT_ID = 0)) BEGIN :NEW.OPERATION_EXT_ID := G_OPERATION_EXT_SEQ.NEXTVAL; END;';
-	  
+	  BEGIN
+      Execute Immediate
+      'CREATE OR REPLACE TRIGGER G_OPERATION_EXT_TRG BEFORE INSERT ON G_OPERATION_EXT FOR EACH ROW WHEN ((NEW.OPERATION_EXT_ID IS NULL) OR (NEW.OPERATION_EXT_ID = 0)) BEGIN :NEW.OPERATION_EXT_ID := G_OPERATION_EXT_SEQ.NEXTVAL; END;';
+      EXCEPTION
+        WHEN editionable_error THEN NULL;
+	  END
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

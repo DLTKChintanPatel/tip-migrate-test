@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190917e';
   res := update_begin_step(filename, '10.0.0.06');
@@ -68,6 +70,7 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_LOT_TRANSACTIONS_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
+    BEGIN
 	  Execute Immediate 
 	  'CREATE OR REPLACE TRIGGER STG_LOT_TRANSACTIONS_SEQ_TR
 		BEFORE INSERT ON STG_LOT_TRANSACTIONS
@@ -76,7 +79,9 @@ BEGIN
 		BEGIN
 		  :NEW.STG_LOT_TRANSACTIONS_ID := STG_LOT_TRANSACTIONS_SEQ.NEXTVAL; 
 		END;';
-	  
+		EXCEPTION
+		  WHEN editionable_error THEN NULL;
+	END
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
