@@ -256,7 +256,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                 this.inventoryOutStatusListData = data.inventoryStatusList ? data.inventoryStatusList.sort() : [];
                 this.inventoryOutStatusList = data.inventoryStatusList ? data.inventoryStatusList.map(row => {
                     if (row.defaultForNew === 'T' && this.currentRecord) {
-                        this.currentRecord.inventoryStatus = row.title;
+                        this.currentRecord.inventoryOutStatus = row.title;
                     }
                     return row.title;
                 }).sort() : [];

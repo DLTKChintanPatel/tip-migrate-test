@@ -1148,6 +1148,9 @@ public class TCMInventoryMasterService {
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
 
+        if(workOrder == null || inventory == null) {
+            throw new TIPException("PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY");
+        }
         if(!isNull(inventory.getLifeLimitExpDate())){
             Date currDate = dateUtils.getTruncateDBDate();
             if(currDate.after(inventory.getLifeLimitExpDate())){
@@ -1161,7 +1164,7 @@ public class TCMInventoryMasterService {
         List<SnUpperLevelDTO> tcmConfigurationForWo = traceableConfigurationListDAO.getTraceableConfigurationList(request.getBusinessUnit(), businessUnitList, request.getWorkOrder());
         SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         /*validate that the Upper Level Work Order has a related Traceable Configuration*/
-        if (tcmConfigurationForWo == null || tcmConfigurationForWo.size() == 0) {
+        if (tcmConfigurationForWo == null || tcmConfigurationForWo.isEmpty()) {
             throw new TIPException("NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER");
         }
 
@@ -1181,45 +1184,36 @@ public class TCMInventoryMasterService {
         response.setSnBomLower(snBomLower);
         TcmPwadmin tcmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TcmPwadmin.class);
 
-        if(workOrder != null && inventory != null) {
-            TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
-            GItemMaster gItemMasterRecord = itemDAO.getItemMaster(inventory.getPartNumber(), businessUnitList);
-            GItemMasterExt gItemMasterExtRecord = gItemMasterRecord != null ? itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), gItemMasterRecord.getBusinessUnit()) : null;
-            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT") && hasPermissionForLabWorkOnly(tCMInventoryStatus.getAlwTransAllocLabWorkOnly(), tcmPwadmin.getAllowTransAllocLabWork())) {
-                MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
-                materialAllocation.setWorkOrder(workOrder.getWorkOrder());
-                materialAllocation.setPartNumber(gItemMasterRecord.getPartNumber());
-                materialAllocation.setPartDesc(gItemMasterRecord.getPartDesc());
-                materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                materialAllocation.setInventoryStatus(tCMInventoryStatus.getTitle());
-                materialAllocation.setBusinessUnit(request.getBusinessUnit());
-                materialAllocation.setLotCode(inventory.getLotCode());
-                materialAllocation.setContainer(inventory.getContainer());
-                materialAllocation.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
-                materialAllocation.setRemainingRoomMinutes(!isNull(inventory.getRemainingRoomMinutes()) ? inventory.getRemainingRoomMinutes() : 0);
-                materialAllocation.setCoolerExpirationDate(null);
-                materialAllocation.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
-                materialAllocation.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
-                if(gItemMasterExtRecord != null) {
-		            materialAllocation.setSuppressMatAllocToHost(gItemMasterExtRecord.getSuppressMatAllocToHost());
-                    materialAllocation.setRemainingCoolerMinutes(gItemMasterExtRecord.getCoolerLifeMinutes());
-                } else {
-                    materialAllocation.setRemainingCoolerMinutes(null);
-                }
-                response.setMaterialAllocation(materialAllocation);
-            } else {
-                if(!isNull(tCMInventoryStatus)){
-                    if(!tCMInventoryStatus.getStatus().equals("OUT")){
-                        throw new TIPException("PLEASE_ENTER_OUT_STATUS_INVENTORY");
-                    }
-                    else if("T".equals(tCMInventoryStatus.getAlwTransAllocLabWorkOnly()) && "F".equals(tcmPwadmin.getAllowTransAllocLabWork())){
-                        throw new TIPException("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
-                    }
-                }
-            }
-        } else {
-            throw new TIPException("PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY");
+        TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
+        GItemMaster gItemMasterRecord = itemDAO.getItemMaster(inventory.getPartNumber(), businessUnitList);
+        GItemMasterExt gItemMasterExtRecord = gItemMasterRecord != null ? itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), gItemMasterRecord.getBusinessUnit()) : null;
+        if (tCMInventoryStatus == null) {
+            throw new TIPException("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+        } else if (!hasPermissionForLabWorkOnly(tCMInventoryStatus.getAlwTransAllocLabWorkOnly(), tcmPwadmin.getAllowTransAllocLabWork())) {
+            throw new TIPException("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
         }
+        MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
+        materialAllocation.setWorkOrder(workOrder.getWorkOrder());
+        materialAllocation.setInventoryItemNumber(inventory.getInventoryItemNumber());
+        materialAllocation.setInventoryStatus(tCMInventoryStatus.getTitle());
+        materialAllocation.setStatus(tCMInventoryStatus.getStatus());
+        materialAllocation.setBusinessUnit(request.getBusinessUnit());
+        materialAllocation.setLotCode(inventory.getLotCode());
+        materialAllocation.setContainer(inventory.getContainer());
+        materialAllocation.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+        materialAllocation.setRemainingRoomMinutes(!isNull(inventory.getRemainingRoomMinutes()) ? inventory.getRemainingRoomMinutes() : 0);
+        materialAllocation.setCoolerExpirationDate(null);
+        materialAllocation.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
+        materialAllocation.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
+        if (gItemMasterExtRecord != null) {
+            materialAllocation.setPartNumber(gItemMasterRecord.getPartNumber());
+            materialAllocation.setPartDesc(gItemMasterRecord.getPartDesc());
+            materialAllocation.setSuppressMatAllocToHost(gItemMasterExtRecord.getSuppressMatAllocToHost());
+            materialAllocation.setRemainingCoolerMinutes(gItemMasterExtRecord.getCoolerLifeMinutes());
+        } else {
+            materialAllocation.setRemainingCoolerMinutes(null);
+        }
+        response.setMaterialAllocation(materialAllocation);
 
         return response;
     }
@@ -1527,35 +1521,6 @@ public class TCMInventoryMasterService {
                     gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, true);
                 }
             }
-
-            List<MaterialExpirSupOverride> materialExpirSupOverrides = request.getMaterialExpirSupOverrides();
-            List<Long> savedPk = new ArrayList();
-            List<ImMaterialAllocation> newSavedMaterialAllocations = new ArrayList<>();
-            for(MaterialExpirSupOverride item : materialExpirSupOverrides){
-                newSavedMaterialAllocations.addAll(tcmInventoryDAO.getMaterialAllocations(item.getWorkOrder(), item.getInventoryItemNumber(),
-                        userInfo.getLoginId(), currentDate, request.getBusinessUnit(), null));
-            }
-
-            for(ImMaterialAllocation record : newSavedMaterialAllocations){
-                if(savedPk.stream().filter(item -> record.getImMaterialAllocationPk() == item).collect(Collectors.toList()).size() == 0) {
-                    MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getWorkOrder().equals(record.getWorkOrder())
-                            && item.getInventoryItemNumber().equals(record.getInventoryItemNumber())
-                            && item.getModLinkPk() == null)
-                            .findFirst()
-                            .orElse(null);
-                    if(expirSupOverride != null) {
-                        if(!isNullorEmpty(expirSupOverride.getComments())) {
-                            long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
-                            expirSupOverride.setOverrideMtsn(mtsn);
-                        }
-                        expirSupOverride.setModLinkPk(record.getImMaterialAllocationPk());
-                        expirSupOverride.setBusinessUnit(record.getBusinessUnit());
-                        expirSupOverride.setDateApproved(currentDate);
-                        savedPk.add(record.getImMaterialAllocationPk());
-                    }
-                }
-            }
-            tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         }
         return response;
     }

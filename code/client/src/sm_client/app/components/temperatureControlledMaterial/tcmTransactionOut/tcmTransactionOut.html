@@ -130,7 +130,7 @@
                         (keydown)="keydown($event, 'workOrder')"
                         [disabled]="screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')">
                         <datalist id="workOrderMRUList">
-                            <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workCenterMRUData}}"></option>
+                            <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}">{{workOrderMRUData}}</option>
                         </datalist>   
                     <span class="input-group-btn">
                         <button id='tcmTransactionOutButton7' type="button" (click)="openWorkOrderFindForm()" class="btn btn-default"
