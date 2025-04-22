@@ -100,8 +100,6 @@ BEGIN
       WHEN editionable_error THEN
         NULL;
       END;
-      
-      dbms_output.put_line(concat('finished ', filename));	
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
