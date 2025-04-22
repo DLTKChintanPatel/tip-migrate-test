@@ -70,7 +70,7 @@ BEGIN
 			END;';
 	   EXCEPTION
 		  WHEN editionable_error THEN
-			  NULL
+			  NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------

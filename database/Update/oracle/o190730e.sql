@@ -50,7 +50,7 @@ BEGIN
 	  Execute Immediate
 	  'CREATE OR REPLACE TRIGGER G_LOGGED_IN_USERS_SEQ_TR BEFORE INSERT ON G_LOGGED_IN_USERS FOR EACH ROW WHEN ((NEW.G_LOGGED_IN_USERS_PK IS NULL) OR (NEW.G_LOGGED_IN_USERS_PK = 0)) BEGIN :NEW.G_LOGGED_IN_USERS_PK := G_LOGGED_IN_USERS_SEQ.NEXTVAL; END;';
 	  EXCEPTION WHEN editionable_error THEN NULL;
-	  END
+	  END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

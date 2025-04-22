@@ -42,7 +42,7 @@ BEGIN
       Execute Immediate
       'CREATE OR REPLACE TRIGGER AM_RESULT_TRG BEFORE INSERT ON AM_RESULT FOR EACH ROW WHEN ((NEW.AM_RESULT_PK IS NULL) OR (NEW.AM_RESULT_PK < 1)) BEGIN :NEW.AM_RESULT_PK := AM_RESULT_SEQ.NEXTVAL; END;';
 	  EXCEPTION WHEN editionable_error THEN NULL;
-    END
+    END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

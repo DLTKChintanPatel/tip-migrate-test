@@ -81,7 +81,7 @@ BEGIN
 		END;';
 		EXCEPTION
 		  WHEN editionable_error THEN NULL;
-	END
+	END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

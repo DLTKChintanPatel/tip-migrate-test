@@ -53,7 +53,7 @@ BEGIN
       'CREATE OR REPLACE TRIGGER G_OPERATION_EXT_TRG BEFORE INSERT ON G_OPERATION_EXT FOR EACH ROW WHEN ((NEW.OPERATION_EXT_ID IS NULL) OR (NEW.OPERATION_EXT_ID = 0)) BEGIN :NEW.OPERATION_EXT_ID := G_OPERATION_EXT_SEQ.NEXTVAL; END;';
       EXCEPTION
         WHEN editionable_error THEN NULL;
-	  END
+	  END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
