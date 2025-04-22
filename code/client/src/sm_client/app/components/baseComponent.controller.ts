@@ -2014,6 +2014,10 @@ class BaseComponentController {
             this.tipSharedService.messageDialogBoxService.show(suppressMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
+
+    isSamlUserWithSuppressSsoApprovalTurnedOff(): boolean {
+        return window.localStorage.getItem('ssoapproverlogin') == "true" && this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T'
+    }
 }
 
 export default BaseComponentController;
