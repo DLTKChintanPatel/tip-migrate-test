@@ -14,9 +14,9 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 
 BEGIN 
-	EXECUTE IMMEDIATE
-		-- Create the procedure to add PM Due Date to the Fast Find Tab
-		'CREATE OR REPLACE PROCEDURE AddNextPMDueDateFastFindTab (
+	-- Create the procedure to add PM Due Date to the Fast Find Tab
+	EXECUTE IMMEDIATE q'[		
+		CREATE OR REPLACE PROCEDURE AddNextPMDueDateFastFindTab (
 			qFieldId                IN  NUMBER,
 			qFieldGroupingKey       IN  NVARCHAR2,
 			qFieldDbField           IN  NVARCHAR2,
@@ -24,8 +24,8 @@ BEGIN
 			qTypeFieldsQOrder       IN  NUMBER,
 			qTypeFieldsGroupingKey  IN  NVARCHAR2 DEFAULT NULL
 		) AS
-			displayKey                  NVARCHAR2(50) := ''DATE_NEXT_PM_DUE'';
-			qOpGroupName                NVARCHAR2(20) := ''date'';
+			displayKey                  NVARCHAR2(50) := 'DATE_NEXT_PM_DUE';
+			qOpGroupName                NVARCHAR2(20) := 'date';
 			mruName                     NVARCHAR2(30) := NULL;
 			modalName                   NVARCHAR2(120) := NULL;
 			qTypeQuickfieldQOrder       NUMBER;
@@ -33,10 +33,10 @@ BEGIN
 			
 			BEGIN
 				INSERT INTO Q_FIELD (Q_FIELD.ID, Q_FIELD.DISPLAY_KEY, Q_FIELD.GROUPING_KEY, Q_FIELD.Q_OP_GROUP_NAME, Q_FIELD.DB_FIELD, Q_FIELD.FORCE_UPPER)
-				VALUES (qFieldId, displayKey, qFieldGroupingKey, ''date'', qFieldDbField, ''F'');
+				VALUES (qFieldId, displayKey, qFieldGroupingKey, 'date', qFieldDbField, 'F');
 			EXCEPTION
 				WHEN DUP_VAL_ON_INDEX THEN
-					-- If the record exists, check if DISPLAY_KEY is not ''DATE_NEXT_PM_DUE'' and update it
+					-- If the record exists, check if DISPLAY_KEY is not 'DATE_NEXT_PM_DUE' and update it
 					UPDATE Q_FIELD
 					SET Q_FIELD.DISPLAY_KEY = displayKey
 					WHERE Q_FIELD.ID = qFieldId AND Q_FIELD.DISPLAY_KEY != displayKey;
@@ -70,7 +70,8 @@ BEGIN
 				WHEN DUP_VAL_ON_INDEX THEN
 					NULL;
 			END;
-		END;';
+		END;
+	]';
 	EXCEPTION
 		WHEN editionable_error THEN NULL;
 
