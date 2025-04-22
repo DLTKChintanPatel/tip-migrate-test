@@ -81,7 +81,7 @@ BEGIN
       END;
     end if; 
     RETURN v_result;
-  END;'
+  END;';
   EXCEPTION 
     WHEN editionable_error THEN NULL;
 END;
@@ -122,7 +122,7 @@ BEGIN
         SET completed = sysdate
         WHERE update_filename = p_update_filename;
     end if;    
-  END;'
+  END;';
   EXCEPTION
     WHEN editionable_error THEN NULL;
 END;

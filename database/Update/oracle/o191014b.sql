@@ -105,7 +105,7 @@ BEGIN
 		'CREATE OR REPLACE TRIGGER G_WORK_ORDERS_AUDIT_TRG BEFORE INSERT ON G_WORK_ORDERS_AUDIT FOR EACH ROW WHEN ((NEW.G_WORK_ORDERS_AUDIT_PK IS NULL) OR (NEW.G_WORK_ORDERS_AUDIT_PK = 0)) BEGIN :NEW.G_WORK_ORDERS_AUDIT_PK := G_WORK_ORDERS_AUDIT_SEQ.NEXTVAL; END;';
 		EXCEPTION
 		WHEN editionable_error THEN NULL;
-	  END
+	  END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

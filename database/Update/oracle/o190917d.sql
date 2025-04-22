@@ -14,7 +14,7 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  ditionable_error EXCEPTION;
+  editionable_error EXCEPTION;
   PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190917d';
