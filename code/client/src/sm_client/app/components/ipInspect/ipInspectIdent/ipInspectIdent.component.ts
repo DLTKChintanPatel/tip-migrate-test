@@ -37,7 +37,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
@@ -1787,7 +1787,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
                         this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow.ipsn, this.domain.ipSelectRow.ipsn, data.ipRec.partNumber);
                     }
+
+					const ipRecCopy = getShallowCopiedPropertiesWithRefIntact(this.domain.inspectDetails.ipRec, data.ipRec);
                     this.domain.inspectDetails = data;
+					this.domain.inspectDetails.ipRec = ipRecCopy;
+
                     if(lodash.get("this.domain.inspectDetails.ipRec", "orderDate",null)) {
                         this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
                     }
