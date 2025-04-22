@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o221026a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -74,7 +76,9 @@ BEGIN
     BEGIN
        EXECUTE IMMEDIATE
           'CREATE OR REPLACE TRIGGER G_AGENT_LOG_TRG BEFORE INSERT ON G_AGENT_LOG FOR EACH ROW WHEN ((NEW.LOG_ID IS NULL) OR (NEW.LOG_ID < 1)) BEGIN :NEW.LOG_ID := G_AGENT_LOG_SEQ.NEXTVAL; END;';
-    END;
+    EXCEPTION
+		WHEN editionable_error THEN NULL;
+	END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
