@@ -6466,7 +6466,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        this.hasNonOutTransaction = false;
+        this.hasNonOutMaterial = false;
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
@@ -7135,7 +7135,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (choice == MESSAGE_DIALOG_BOX.OK) {
                 return;
             }
-            this.hasNonOutTransaction = true;
+            this.hasNonOutMaterial = true;
         } else if (msg) {
             this.showMessageBox(msg, MESSAGE_DIALOG_BOX.OK);
             return;
@@ -7182,7 +7182,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isInventoryStatusValidForTransact(transOut: boolean) {
         if (!transOut) {
-            this.hasNonOutTransaction = true;
+            this.hasNonOutMaterial = true;
             return this.messageDialogBoxService.show(this.getVariMessage('INVENTORY_NOT_OUT_STATUS_ONLY_NEGATIVE_ALLOCATIONS_ALLOWED'), MESSAGE_DIALOG_BOX.OK);
         } else {
             return Promise.resolve();

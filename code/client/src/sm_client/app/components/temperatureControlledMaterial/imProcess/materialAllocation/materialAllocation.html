@@ -8,7 +8,7 @@
             <div class="pull-right">
                 <button id='materialAllocationButton1' class="btn btn-md btn-primary" [disabled]="domain.isScreenReadOnly || !domain.canSubmit"
                     (click)="checkAllocationPrompt()">Submit</button>
-                <button id='materialAllocationButton2' [disabled]="cancelButtonDisabled()" class="btn btn-md btn-primary" (mousedown)="cancelAllChanges();clearInventoryNumberLocalStorage()">Cancel</button>
+                <button id='materialAllocationButton2' [disabled]="cancelButtonDisabled()" class="btn btn-md btn-primary" (mousedown)="cancelAllChanges()">Cancel</button>
             </div>
         </div>
     </div>
@@ -56,9 +56,12 @@
             <div class="row no-gutters has-feedback">
                 <label>{{vari[0].ALLOCATION_STATUS}}</label>
                 <span class="required">*</span>
-                <select id='materialAllocationDropdown1' [disabled]="domain.isScreenReadOnly" [(ngModel)]="submitData.allocationStatus" (ngModelChange)="allocationStatusChanged()"
-                        class="form-control required-field" (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'Allocation_Status', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:1')">
-                        <option *ngFor="let allocationStatus of allocationStatusList" [value]="allocationStatus.allocStatus">{{ allocationStatus.allocStatus | uppercase }}</option>
+                <select id='materialAllocationDropdown1' class="form-control required-field" [disabled]="domain.isScreenReadOnly"
+                    [(ngModel)]="submitData.allocationStatus" (ngModelChange)="allocationStatusChanged()"
+                    (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'Allocation_Status', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:1')">
+                    <option *ngFor="let allocationStatus of filteredAllocationStatusList" [value]="allocationStatus.allocStatus">
+                        {{ allocationStatus.allocStatus | uppercase }}
+                    </option>
                 </select>
             </div>
         </div>
@@ -163,7 +166,7 @@
 
         <div class="col-md-offset-1 col-md-2">
             <label class="ng-binding">{{vari[0].UNIT_OF_MEASURE}}</label>
-            <input id='materialAllocation2' type="text" validate-number [(ngModel)]="lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
+            <input id='materialAllocation2' type="text" [(ngModel)]="lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vari[0].QTY_PER_ASSEMBLY}}</label>
@@ -218,59 +221,6 @@
                 [gridHelper]="lowerGridHelper"
                 [lang]="vari[0]">
             </tip-grid>
-        </div>
-    </div>
-</div>
-
-<!-- Expired Material Authorization Override Modal -->
-<div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
-            </div>
-            <div class="modal-body">
-                <div *ngIf="errorMessageShow" style="color: red"><span>{{ getVariMessage(authenticateWarningMessage) }}</span></div>
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
-                        <label >{{ vari[0].LOGIN_ID }}</label>
-                    </div>
-                    <div class="col-sm-3">
-                        <input id="loginIdInput" type="text" [(ngModel)]="supervisorLoginId" class="form-control" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')">
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrillDown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                    </div>
-                    <div class="col-sm-2">
-                        <label >{{ vari[0].PASSWORD }}</label>
-                    </div>
-                    <div class="col-sm-3">
-                        <input id="passwordInput" type="password" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:4')">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class=" col-sm-offset-9 col-sm-2">
-                        <button id="authenticateSupervisor" type="button" class="btn btn-sm btn-primary" (click)="validateSupervisor()">{{vari[0].AUTHENTICATE }}</button>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
-                        <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                        <!-- <textarea  class="form-control" rows="6" [(ngModel)]="" [disabled]="!" (ngModelChange)="updateResultText()" [ngClass]="{'required-field': drawRedBorder}"></textarea> -->
-                        <dx-html-editor id='materialAllocationHTMLEditor1' #overrideCommentsContainer
-                            [(value)]="overrideComments"
-                            [disabled]="!supervisorAuthenticateSuccess">
-                        </dx-html-editor>
-                        <tip-attachment-bar #resultsAttachments
-                            [vari]="vari"
-                            [(settings)]="resultsAttachSettings"
-                            (saveAttachmentGrp)="saveResultAttachments($event)">
-                        </tip-attachment-bar>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id='materialAllocationButton10' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelOverride()">{{vari[0].CANCEL}}</button>
-                <button id='materialAllocationButton11' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
-            </div>
         </div>
     </div>
 </div>
@@ -398,13 +348,6 @@
     [lang]="vari[0]" 
     (onOkClicked)="twoPaneDone()">
 </tip-two-pane-form>
-
-<tip-material-expiration-warning-messages
-    [lang]="vari[0]" 
-    *ngIf="materialExpirationWarningMessageComponent.componentLoaded" 
-    (onOverrideClicked)="openMaterialExpirSupervisorOverrideModal($event)"
-    (onCancelClicked)="cancelClickedFromWarnModal($event)">
-</tip-material-expiration-warning-messages>
 
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
 
