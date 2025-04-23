@@ -13,6 +13,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190711d';
   res := update_begin_step(filename, '7.10.10');
@@ -86,9 +88,13 @@ BEGIN
 	  
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_RECEIVER_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
-
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER STG_RECEIVER_TRG BEFORE INSERT ON STG_RECEIVER FOR EACH ROW WHEN ((NEW.RECEIVER_ID IS NULL) OR (NEW.RECEIVER_ID = 0)) BEGIN :NEW.RECEIVER_ID := STG_RECEIVER_SEQ.NEXTVAL; END;';
+	  
+	  BEGIN
+		Execute Immediate
+	  	'CREATE OR REPLACE TRIGGER STG_RECEIVER_TRG BEFORE INSERT ON STG_RECEIVER FOR EACH ROW WHEN ((NEW.RECEIVER_ID IS NULL) OR (NEW.RECEIVER_ID = 0)) BEGIN :NEW.RECEIVER_ID := STG_RECEIVER_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+		WHEN editionable_error THEN NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
