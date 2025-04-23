@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o210519e';
   res := update_begin_step(filename, '10.0.0.16');
@@ -75,8 +77,8 @@ BEGIN
 		'CREATE OR REPLACE TRIGGER RSK_PWADMIN_TRG BEFORE INSERT ON RSK_PWADMIN FOR EACH ROW
 		WHEN ((NEW.RSK_PWADMIN_PK IS NULL) OR (NEW.RSK_PWADMIN_PK < 1)) BEGIN :NEW.RSK_PWADMIN_PK := RSK_PWADMIN_SEQ.NEXTVAL; END;';
 	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
+	  WHEN object_exists THEN NULL;
+	  WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------

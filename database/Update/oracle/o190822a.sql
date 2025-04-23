@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190822a';
   res := update_begin_step(filename, '7.10.11');
@@ -66,9 +68,12 @@ BEGIN
       Execute Immediate
       'CREATE SEQUENCE G_EMAIL_MSG_WEB_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
 
-      Execute Immediate
-      'CREATE OR REPLACE TRIGGER G_EMAIL_MSG_WEB_TRG BEFORE INSERT ON G_EMAIL_MSG_WEB FOR EACH ROW WHEN ((NEW.G_EMAIL_MSG_WEB_PK IS NULL) OR (NEW.G_EMAIL_MSG_WEB_PK = 0)) BEGIN :NEW.G_EMAIL_MSG_WEB_PK := G_EMAIL_MSG_WEB_SEQ.NEXTVAL; END;';
-
+      BEGIN
+        Execute Immediate
+        'CREATE OR REPLACE TRIGGER G_EMAIL_MSG_WEB_TRG BEFORE INSERT ON G_EMAIL_MSG_WEB FOR EACH ROW WHEN ((NEW.G_EMAIL_MSG_WEB_PK IS NULL) OR (NEW.G_EMAIL_MSG_WEB_PK = 0)) BEGIN :NEW.G_EMAIL_MSG_WEB_PK := G_EMAIL_MSG_WEB_SEQ.NEXTVAL; END;';
+      EXCEPTION
+        WHEN editionable_error THEN NULL;
+      END;
       ------------------------------------------------------------------------
       --This EXECUTE MUST be here to prevent this batch from running again
       ------------------------------------------------------------------------
