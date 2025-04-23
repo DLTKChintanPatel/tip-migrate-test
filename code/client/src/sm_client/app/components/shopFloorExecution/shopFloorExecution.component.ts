@@ -15,7 +15,7 @@ import { copyProperties, isMapNullOrUndefinedOrEmpty, isNullOrEmpty, isNullOrEmp
 import { BasicDropdownElement, TipBooleanType } from "../../types/tipBasicTypes";
 import { GROUP_MANAGEMENT_VALIDATION, QEBase, softwareTypes, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
-import { SfeGridInfo, SfeInstructionData, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, ToolNumberEntryType, GroupManagementCompletionStatus, ValidationFailObj, DataSegmentListingValidationObj, OpStepObj, ShopFloorOperationInfo, TcLowerLevel, SetWorkingQuantityParam, IssuedQuantityMapEntry, ProductIdentReportType, OpCritRequiredToolsExtended } from './shopFloorExecution.types';
+import { SfeGridInfo, SfeInstructionData, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, ToolNumberEntryType, GroupManagementCompletionStatus, ValidationFailObj, DataSegmentListingValidationObj, OpStepObj, ShopFloorOperationInfo, TcLowerLevel, SetWorkingQuantityParam, IssuedQuantityMapEntry, ProductIdentReportType, OpCritRequiredToolsExtended, TcmInventoryDTO } from './shopFloorExecution.types';
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent, WorkOrderFindFormListEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -158,6 +158,7 @@ import { SplitterSettingsDTO } from '../../common/dataservice/dto/splitterSettin
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SerialNumberByStepRequestDTO } from '../../common/dataservice/dto/serialNumberByStepRequestDTO.model';
+import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
 
 
 @Component({
@@ -235,7 +236,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     overConsumptionAuthorizationFromTransactionModal: boolean = false;
     showDetailsForQty: boolean = false;
     suppressingMatAllocForInventory: boolean = false;
-    tempInventoryItemData: any = {};
+    tempInventoryItemData: TcmInventoryDTO = {};
     selectedLotCode: string = null;
     selectedLotCodeDisabled: boolean = true;
     productIdentReport: ProductIdentReportType = {};
@@ -6712,7 +6713,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         if (!objectIsEmpty(this.tempInventoryItemData)) {
             let params: TCMInventorySaveOrUpdateRequestDTO = {
-                "inventory":                        { ...this.tempInventoryItemData },
+                "inventory":                        { ...this.tempInventoryItemData } as TcmInventory,
                 "businessUnit":                     this.userData.businessUnit,
                 "manufactureDateValidationIgnored": true,
                 "isNew":                            false,
@@ -7098,9 +7099,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.tempInventoryGridData = inventoryItem;
             let itemMaster = result.itemMaster;
             if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > (+inventoryItem.remainingRoomMinutes)) {
-                let warningMessage = this.getVariMessage("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_OK");
-                warningMessage = warningMessage.replace("%1%", '(' + inventoryItem.remainingRoomMinutes + ')');
-                warningMessage = warningMessage.replace("%2%", '(' + itemMaster.roomLifeWarningMinutes + ')');
+                let warningMessage = this.getVariMessage("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES");
+                warningMessage = warningMessage.replace("%1%", inventoryItem.remainingRoomMinutes);
+                warningMessage = warningMessage.replace("%2%", itemMaster.roomLifeWarningMinutes?.toString());
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.continueTransaction();
                 });
@@ -7276,13 +7277,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     continuePrepareTempInventoryItemDataOnBlur(): void {
         this.tempInventoryItemData.dateContainerOpened = frmtDateToDate(this.tempInventoryItemData.dateContainerOpened);
 
-        if(!isNullOrUndefined(this.tempInventoryItemData.remainingHandlingLifeMinutes)
-        && !isNullOrUndefined(this.tempInventoryItemData.handlingLifeWarningMinutes)){
-          if(this.tempInventoryItemData.remainingHandlingLifeMinutes < this.tempInventoryItemData.handlingLifeWarningMinutes){
-        this.tempInventoryItemData.validationFailMessage = this.getVariMessage("THE_HANDLING_LIFE_EXPIRATION_DATE_IS_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
-                                                            .replace("%1%", this.getDateToFrmtDateDetailed(this.tempInventoryItemData.handlingLifeExpirationDate))
-                                                            .replace("%2%", this.tempInventoryItemData.handlingLifeWarningMinutes.toString());
-           }
+        if (this.tempInventoryItemData.inventoryStatusType == 'OUT'
+            && !isNullOrUndefined(this.tempInventoryItemData.remainingHandlingLifeMinutes)
+            && !isNullOrUndefined(this.tempInventoryItemData.handlingLifeWarningMinutes)
+            && this.tempInventoryItemData.remainingHandlingLifeMinutes < this.tempInventoryItemData.handlingLifeWarningMinutes) {
+            this.tempInventoryItemData.validationFailMessage = this.getVariMessage("THE_REMAINING_HANDLING_LIFE_MINUTES_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
+                                                                .replace("%1%", this.tempInventoryItemData.remainingHandlingLifeMinutes.toString())
+                                                                .replace("%2%", this.tempInventoryItemData.handlingLifeWarningMinutes.toString());
         }
 
         this.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
@@ -7358,7 +7359,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     dateContainerOpenedChanged(): void {
         if (!isNullOrEmpty(this.tempInventoryItemData.dateContainerOpened) && !isNullOrEmpty(this.tempshelfLifeDaysWip)) {
-            this.tempInventoryItemData.shelfLifeWipExpirationDate.setDate(this.tempInventoryItemData.dateContainerOpened.getDate() + this.tempshelfLifeDaysWip);
+            const expirationDate = new Date(this.tempInventoryItemData.shelfLifeWipExpirationDate);
+            const openedDate = new Date(this.tempInventoryItemData.dateContainerOpened);
+            expirationDate.setDate(openedDate.getDate() + this.tempshelfLifeDaysWip);
+            this.tempInventoryItemData.shelfLifeWipExpirationDate = expirationDate;
         }
     }
 

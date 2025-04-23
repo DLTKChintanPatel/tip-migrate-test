@@ -122,6 +122,9 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
             data.partNumber = data.inventoryRecord.partNumber;
             data.continue = false;
             data.message = getVariMessage(this.vari, data.message);
+            if (data.takeConfirmation) {
+                data.message += ' ' + getVariMessage(this.vari, 'DO_YOU_WISH_TO_CONTINUE');
+            }
             return data;
         });
     }
