@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190917b';
   res := update_begin_step(filename, '10.0.0.06');
@@ -62,16 +64,19 @@ BEGIN
 	  'ALTER TABLE G_SN_TRANSACTIONS ADD CONSTRAINT G_SN_TRANSACTIONS_PK PRIMARY KEY (G_SN_TRANSACTIONS_PK)';
 	  
 	  Execute Immediate 
-	  'CREATE SEQUENCE G_SN_TRANSACTIONS_SEQ START WITH 1 INCREMENT BY 1 CACHE 20'; 
+	  'CREATE SEQUENCE G_SN_TRANSACTIONS_SEQ START WITH 1 INCREMENT BY 1 CACHE 20';
 
-	  Execute Immediate 
-	  'CREATE OR REPLACE TRIGGER G_SN_TRANSACTIONS_SEQ_TR
-		BEFORE INSERT ON G_SN_TRANSACTIONS
-		FOR EACH ROW 
-		WHEN ((NEW.G_SN_TRANSACTIONS_PK IS NULL) OR (NEW.G_SN_TRANSACTIONS_PK < 1))
-		BEGIN
-		  :NEW.G_SN_TRANSACTIONS_PK := G_SN_TRANSACTIONS_SEQ.NEXTVAL; 
-		END;';
+      BEGIN
+	    Execute Immediate
+          'CREATE OR REPLACE TRIGGER G_SN_TRANSACTIONS_SEQ_TR
+            BEFORE INSERT ON G_SN_TRANSACTIONS
+            FOR EACH ROW
+            WHEN ((NEW.G_SN_TRANSACTIONS_PK IS NULL) OR (NEW.G_SN_TRANSACTIONS_PK < 1))
+            BEGIN
+              :NEW.G_SN_TRANSACTIONS_PK := G_SN_TRANSACTIONS_SEQ.NEXTVAL;
+            END;';
+        EXCEPTION WHEN editionable_error THEN NULL;
+        END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

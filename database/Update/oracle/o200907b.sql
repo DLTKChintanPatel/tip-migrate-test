@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200907b';
   res := update_begin_step(filename, '10.0.0.15');
@@ -68,6 +70,8 @@ BEGIN
 	  Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_CUSTOM_DATA_TRG BEFORE INSERT ON SR_CUSTOM_DATA FOR EACH ROW 
 		WHEN ((NEW.SR_CUSTOM_DATA_PK IS NULL) OR (NEW.SR_CUSTOM_DATA_PK < 1)) BEGIN :NEW.SR_CUSTOM_DATA_PK := SR_CUSTOM_DATA_SEQ.NEXTVAL; END;';
+	EXCEPTION
+		WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------
