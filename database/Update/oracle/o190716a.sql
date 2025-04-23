@@ -18,6 +18,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190716a';
   res := update_begin_step(filename, '7.10.10');
@@ -57,8 +59,12 @@ BEGIN
 	  Execute Immediate
 	  'CREATE SEQUENCE G_AGENT_LOG_DETAIL_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
 	  
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER G_AGENT_LOG_DETAIL_TRG BEFORE INSERT ON G_AGENT_LOG_DETAIL FOR EACH ROW WHEN ((NEW.AGENT_LOG_DETAIL_ID IS NULL) OR (NEW.AGENT_LOG_DETAIL_ID = 0)) BEGIN :NEW.AGENT_LOG_DETAIL_ID := G_AGENT_LOG_DETAIL_SEQ.NEXTVAL; END;';
+	  BEGIN 
+      Execute Immediate
+      'CREATE OR REPLACE TRIGGER G_AGENT_LOG_DETAIL_TRG BEFORE INSERT ON G_AGENT_LOG_DETAIL FOR EACH ROW WHEN ((NEW.AGENT_LOG_DETAIL_ID IS NULL) OR (NEW.AGENT_LOG_DETAIL_ID = 0)) BEGIN :NEW.AGENT_LOG_DETAIL_ID := G_AGENT_LOG_DETAIL_SEQ.NEXTVAL; END;';
+		EXCEPTION
+			WHEN editionable_error THEN NULL;
+    END; 
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

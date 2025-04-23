@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190609a';
   res := update_begin_step(filename, '7.10.9');
@@ -110,8 +112,12 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_ITEM_MASTER_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-	  Execute Immediate
-	  'create or replace TRIGGER STG_ITEM_MASTER_TRG BEFORE INSERT ON STG_ITEM_MASTER FOR EACH ROW WHEN ((NEW.ITEM_MASTER_ID IS NULL) OR (NEW.ITEM_MASTER_ID = 0)) BEGIN :NEW.ITEM_MASTER_ID := STG_ITEM_MASTER_SEQ.NEXTVAL; END;';
+	  BEGIN
+	  	Execute Immediate 
+		'create or replace TRIGGER STG_ITEM_MASTER_TRG BEFORE INSERT ON STG_ITEM_MASTER FOR EACH ROW WHEN ((NEW.ITEM_MASTER_ID IS NULL) OR (NEW.ITEM_MASTER_ID = 0)) BEGIN :NEW.ITEM_MASTER_ID := STG_ITEM_MASTER_SEQ.NEXTVAL; END;';
+      EXCEPTION
+		WHEN editionable_error THEN NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
