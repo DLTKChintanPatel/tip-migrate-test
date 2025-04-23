@@ -3681,7 +3681,7 @@ public class ShopFloorService {
             // Parse the filter options into SQL using PaginationUtilDAO
             filterString = paginationUtilDAO.getFilterString(filterOptions, result);
             // Replace table references if needed (similar to how partNumberList does it)
-            filterString = filterString.replaceAll("G_WORK_ORDERS", "WO");
+          //  filterString = filterString.replaceAll("G_WORK_ORDERS", "WO");
         }
         
         // Get total count and paginated data
