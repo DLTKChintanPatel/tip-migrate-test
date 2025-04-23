@@ -13,6 +13,10 @@ DECLARE
 	res NUMBER;
 	object_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+	editionable_error EXCEPTION;
+  	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+	trigger_does_not_exist EXCEPTION;
+	PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
 	
 BEGIN
 	filename := 'o240918a';
@@ -78,6 +82,11 @@ BEGIN
                         WHEN object_exists THEN NULL;
                 END;
                 
+				BEGIN
+					EXECUTE IMMEDIATE 'DROP TRIGGER NC_MARINE_LOCATION_POPUP_TRG';
+					EXCEPTION 
+						WHEN trigger_does_not_exist THEN NULL;
+				END;
                 BEGIN
                     EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER "NC_MARINE_LOCATION_POPUP_TRG"
                         BEFORE INSERT ON NC_MARINE_LOCATION_POPUP
@@ -88,6 +97,7 @@ BEGIN
                         END;';
                     EXCEPTION
                         WHEN object_exists THEN NULL;
+						WHEN editionable_error THEN NULL;
                 END;
             END;
 
@@ -143,6 +153,11 @@ BEGIN
                         WHEN object_exists THEN NULL;
                 END;
                 
+				BEGIN
+					EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP13_TRG';
+					EXCEPTION 
+						WHEN trigger_does_not_exist THEN NULL;
+				END;
                 BEGIN
                     EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER "NC_GENERIC_POP13_TRG"
                         BEFORE INSERT ON NC_GENERIC_POP13
@@ -153,6 +168,7 @@ BEGIN
                         END;';
                     EXCEPTION
                         WHEN object_exists THEN NULL;
+						WHEN editionable_error THEN NULL;
                 END;
             END;
 
@@ -208,6 +224,11 @@ BEGIN
                         WHEN object_exists THEN NULL;
                 END;
                 
+				BEGIN
+                    EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP13_HIST_TRG';
+                    EXCEPTION
+					    WHEN trigger_does_not_exist THEN NULL;
+				END;
                 BEGIN
                     EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER "NC_GENERIC_POP13_HIST_TRG"
                         BEFORE INSERT ON NC_GENERIC_POP13_HIST
@@ -218,6 +239,7 @@ BEGIN
                         END;';
                     EXCEPTION
                         WHEN object_exists THEN NULL;
+						WHEN editionable_error THEN NULL;
                 END;
             END;
 
@@ -259,6 +281,11 @@ BEGIN
                         WHEN object_exists THEN NULL;
                 END;
                 
+				BEGIN
+                    EXECUTE IMMEDIATE 'DROP TRIGGER NC_CONCLUSION_POPUP_TRG';
+                    EXCEPTION
+					    WHEN trigger_does_not_exist THEN NULL;
+				END;
                 BEGIN
                     EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER "NC_CONCLUSION_POPUP_TRG"
                         BEFORE INSERT ON NC_CONCLUSION_POPUP
@@ -269,6 +296,7 @@ BEGIN
                         END;';
                     EXCEPTION
                         WHEN object_exists THEN NULL;
+						WHEN editionable_error THEN NULL;
                 END;
             END;
 
@@ -311,6 +339,11 @@ BEGIN
                         WHEN object_exists THEN NULL;
                 END;
                 
+				BEGIN
+                    EXECUTE IMMEDIATE 'DROP TRIGGER NC_CONCLUSION_POPUP_HIST_TRG';
+                    EXCEPTION
+					    WHEN trigger_does_not_exist THEN NULL;
+				END;
                 BEGIN
                     EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER "NC_CONCLUSION_POPUP_HIST_TRG"
                         BEFORE INSERT ON NC_CONCLUSION_POPUP_HIST
@@ -321,6 +354,7 @@ BEGIN
                         END;';
                     EXCEPTION
                         WHEN object_exists THEN NULL;
+						WHEN editionable_error THEN NULL;
                 END;
             END;
 

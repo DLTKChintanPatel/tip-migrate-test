@@ -16,6 +16,8 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o191204b';
   res := update_begin_step(filename, '10.0.0.08');
@@ -81,9 +83,12 @@ BEGIN
 		
 		Execute Immediate
 		'CREATE SEQUENCE RI_SUB_TIER_ASSO_AUDIT_SEQ  MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
-		
-		Execute Immediate
-		'CREATE OR REPLACE TRIGGER RI_SUB_TIER_ASSO_AUDIT_TRG BEFORE INSERT ON RI_SUB_TIER_ASSO_AUDIT FOR EACH ROW  WHEN ((NEW.RI_SUB_TIER_ASSO_AUDIT_PK IS NULL) OR (NEW.RI_SUB_TIER_ASSO_AUDIT_PK < 1)) BEGIN :NEW.RI_SUB_TIER_ASSO_AUDIT_PK := RI_SUB_TIER_ASSO_AUDIT_SEQ.NEXTVAL; END;';
+		BEGIN
+			Execute Immediate
+			'CREATE OR REPLACE TRIGGER RI_SUB_TIER_ASSO_AUDIT_TRG BEFORE INSERT ON RI_SUB_TIER_ASSO_AUDIT FOR EACH ROW  WHEN ((NEW.RI_SUB_TIER_ASSO_AUDIT_PK IS NULL) OR (NEW.RI_SUB_TIER_ASSO_AUDIT_PK < 1)) BEGIN :NEW.RI_SUB_TIER_ASSO_AUDIT_PK := RI_SUB_TIER_ASSO_AUDIT_SEQ.NEXTVAL; END;';
+		EXCEPTION
+            WHEN editionable_error THEN NULL;
+        END;
 		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

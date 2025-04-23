@@ -37,7 +37,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
@@ -550,7 +550,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngClickEvent":        this.openPartFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngBlurEvent":         this.loadPartNumberDetails.bind(this),
-                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
@@ -1275,7 +1275,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setElementState("salesOrderNumber", "F", this.myType.salesOrdNumValidate, "F");
             this.setElementState("salesOrderLineNumber", "F", this.myType.salesOrdLineNumValidate, "F");
             this.setElementState("commRefNum", "F", this.myType.commCodeValidate, "F");
-            this.setElementState("partNumber", this.myType.editPn, this.myType.pnValidate, "F");
+            this.setElementState("partNumber", this.myType.editPn == 'T' ? 'F' : 'T', this.myType.pnValidate, "F");
             this.setElementState("location", "F", this.myType.locationValidate, "F");
             this.setElementState("factoryCode", "F", this.myType.factoryValidate, "F");
             this.setElementState("warehouse", "F", this.myType.warehouseValidate, "F");
@@ -1283,9 +1283,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setElementState("operationCode", "F", this.myType.operationValidate, "F");
             this.setElementState("workCenter", "F", this.myType.wcValidate, "F");
             this.setElementState("programCode", "F", this.myType.programValidate, "F");
-            this.setElementState("project", this.myType.editProject, this.myType.projectValidate, "F");
-            this.setElementState("contract", this.myType.editContract, "O", "F");
-            this.setElementState("dateInsp", this.myType.alwDtEntOnLot, "O", "F");
+            this.setElementState("project", this.myType.editProject == 'T' ? 'F' : 'T', this.myType.projectValidate, "F");
+            this.setElementState("contract", this.myType.editContract == 'T' ? 'F' : 'T', "O", "F");
+            this.setElementState("dateInsp", this.myType.alwDtEntOnLot == 'T' ? 'F' : 'T', "O", "F");
             this.setElementState("stepOrder", "F", "O", this.myType.requireStepOrder);
             this.setElementState("stepOrderSub", "F", "O", this.myType.requireStepOrderSub);
             // r nmbr validate
@@ -1787,7 +1787,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
                         this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow.ipsn, this.domain.ipSelectRow.ipsn, data.ipRec.partNumber);
                     }
+
+					const ipRecCopy = getShallowCopiedPropertiesWithRefIntact(this.domain.inspectDetails.ipRec, data.ipRec);
                     this.domain.inspectDetails = data;
+					this.domain.inspectDetails.ipRec = ipRecCopy;
+
                     if(lodash.get("this.domain.inspectDetails.ipRec", "orderDate",null)) {
                         this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
                     }

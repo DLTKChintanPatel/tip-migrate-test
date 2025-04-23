@@ -13,6 +13,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190626b';
   res := update_begin_step(filename, '7.10.9');
@@ -65,8 +67,12 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_REPAIR_ORDER_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER STG_REPAIR_ORDER_TRG BEFORE INSERT ON STG_REPAIR_ORDER FOR EACH ROW WHEN ((NEW.REPAIR_ORDER_ID IS NULL) OR (NEW.REPAIR_ORDER_ID = 0)) BEGIN :NEW.REPAIR_ORDER_ID := STG_REPAIR_ORDER_SEQ.NEXTVAL; END;';
+	  BEGIN
+		Execute Immediate
+		'CREATE OR REPLACE TRIGGER STG_REPAIR_ORDER_TRG BEFORE INSERT ON STG_REPAIR_ORDER FOR EACH ROW WHEN ((NEW.REPAIR_ORDER_ID IS NULL) OR (NEW.REPAIR_ORDER_ID = 0)) BEGIN :NEW.REPAIR_ORDER_ID := STG_REPAIR_ORDER_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+		WHEN editionable_error THEN NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
