@@ -2956,8 +2956,9 @@ public class TCMInventoryMasterService {
         if(!isNull(inventory)){
             List<TcmInventory> inventoryList = new ArrayList<>();
             TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), relatedBusinessUnits);
-            if(!isNull(tCMInventoryStatus) && !isNullorEmpty(tCMInventoryStatus.getInActive())) {
+            if (!isNull(tCMInventoryStatus)) {
                 inventory.setInventoryStatusInactive(tCMInventoryStatus.getInActive());
+                inventory.setInventoryStatusType(tCMInventoryStatus.getStatus());
             }
             inventoryList.add(inventory);
             tcmInventoryListDTO.setInventoryList(inventoryList);

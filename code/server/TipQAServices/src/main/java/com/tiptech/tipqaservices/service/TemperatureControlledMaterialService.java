@@ -329,11 +329,13 @@ public class TemperatureControlledMaterialService {
 
                 if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
-                            "THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED"));
+                            PropertyUtil.getString("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES")
+                                    .replace("%1%", String.valueOf(inventoryRecord.getRemainingRoomMinutes()))
+                                    .replace("%2%", String.valueOf(inventoryRecord.getRoomLifeWarningMinutes()))));
                     continue;
                 } else {
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
-                            PropertyUtil.getString("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_WARN")
+                            PropertyUtil.getString("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES")
                                     .replace("%1%", String.valueOf(inventoryRecord.getRemainingRoomMinutes()))
                                     .replace("%2%", String.valueOf(inventoryRecord.getRoomLifeWarningMinutes()))));
                     valid = false;
@@ -362,7 +364,8 @@ public class TemperatureControlledMaterialService {
                         modifyPreviousWarnings(invalidInventoryList, false);
                     }
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO( false, record,
-                            "THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED"));
+                            PropertyUtil.getString("SHELF_LIFE_WIP_EXPIRED")
+                                    .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                     continue;
                 } else {
                     if(!valid) {
@@ -370,7 +373,8 @@ public class TemperatureControlledMaterialService {
                     }
                     valid = false;
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
-                            "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED"));
+                        PropertyUtil.getString("SHELF_LIFE_WIP_EXPIRED")
+                                .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                 }
             }
             if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) < 0
@@ -388,7 +392,7 @@ public class TemperatureControlledMaterialService {
                 }
                 valid = false;
                 invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
-                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION_WARN")
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION")
                                 .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
             }
             if (inventoryRecord.getLifeLimitExpDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getLifeLimitExpDate())) {
@@ -747,7 +751,7 @@ public class TemperatureControlledMaterialService {
                     && record.getRemainingCoolerMinutes().compareTo(record.getCoolerLifeWarningMinutes()) < 0) {
                 valid = false;
                 invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
-                        PropertyUtil.getString("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN")
+                        PropertyUtil.getString("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES")
                                 .replace("%1%", String.valueOf(record.getRemainingCoolerMinutes()))
                                 .replace("%2%", String.valueOf(record.getCoolerLifeWarningMinutes()))));
             }
@@ -763,7 +767,8 @@ public class TemperatureControlledMaterialService {
                         modifyPreviousWarnings(invalidInventoryList, false);
                     }
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
-                            "THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED"));
+                        PropertyUtil.getString("SHELF_LIFE_WIP_EXPIRED")
+                                .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                     continue;
                 } else {
                     if(!valid) {
@@ -771,7 +776,8 @@ public class TemperatureControlledMaterialService {
                     }
                     valid = false;
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
-                            "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED"));
+                        PropertyUtil.getString("SHELF_LIFE_WIP_EXPIRED")
+                                .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                 }
             }
             if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) < 0
@@ -789,7 +795,7 @@ public class TemperatureControlledMaterialService {
                 }
                 valid = false;
                 invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
-                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION_WARN")
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION")
                                 .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
             }
             if (valid) {
