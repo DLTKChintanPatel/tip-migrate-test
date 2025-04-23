@@ -19,6 +19,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200427a';
   res := update_begin_step(filename, '10.0.0.12');
@@ -66,8 +68,12 @@ BEGIN
 			NULL;
 		END;
 		
-		execute immediate
-		'CREATE OR REPLACE TRIGGER SN_SPEC_INST_REVIEW_HIST_TRG BEFORE INSERT ON SN_SPEC_INST_REVIEW_HIST FOR EACH ROW WHEN ((NEW.SN_SPEC_INST_REVIEW_HIST_PK IS NULL) OR (NEW.SN_SPEC_INST_REVIEW_HIST_PK < 1)) BEGIN :NEW.SN_SPEC_INST_REVIEW_HIST_PK := SN_SPEC_INST_REVIEW_HIST_SEQ.NEXTVAL; END;';		
+		BEGIN
+			execute immediate
+			'CREATE OR REPLACE TRIGGER SN_SPEC_INST_REVIEW_HIST_TRG BEFORE INSERT ON SN_SPEC_INST_REVIEW_HIST FOR EACH ROW WHEN ((NEW.SN_SPEC_INST_REVIEW_HIST_PK IS NULL) OR (NEW.SN_SPEC_INST_REVIEW_HIST_PK < 1)) BEGIN :NEW.SN_SPEC_INST_REVIEW_HIST_PK := SN_SPEC_INST_REVIEW_HIST_SEQ.NEXTVAL; END;';		
+		EXCEPTION
+			WHEN editionable_error THEN NULL;
+		END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

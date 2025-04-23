@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o210924q';
   res := update_begin_step(filename, '10.0.0.16');
@@ -66,6 +68,8 @@ BEGIN
 			 WHEN ((NEW.CM_TYPE_TASK_PLAN_TMPLT_PK IS NULL) OR (NEW.CM_TYPE_TASK_PLAN_TMPLT_PK < 1)) BEGIN
 			  :NEW.CM_TYPE_TASK_PLAN_TMPLT_PK := CM_TYPE_TASK_PLAN_TMPLT_SEQ.NEXTVAL;
 			END;';
+	EXCEPTION
+		WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------
