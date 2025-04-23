@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
+import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.NCTypeTaskPLanTemplateRequestDTO;
@@ -157,7 +158,6 @@ public class NonconformanceTaskService {
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(request.getBusinessUnit(), request.getNcsn(), request.getLetters(), request.getLineNumbers());
-        boolean haveWhoResp = false;
         String newWhoResp = "";
                 
         if(!isNull(ncTaskPlansFromDb)){
@@ -260,10 +260,21 @@ public class NonconformanceTaskService {
             }
             BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanDTO);
             responseList.add(ncTaskPlanDTO);
-            
-            if (!haveWhoResp && "WCL".equals(ncRecord.getNcStatus()) && !isTaskPlanCompleted(ncTaskPlanDTO)) {
-                newWhoResp = ncTaskPlanDTO.getAssignTo();
-                haveWhoResp = true;
+        }
+
+        if("WCL".equals(ncRecord.getNcStatus())) {
+            List<String> businessUnits  = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
+            List<TaskPlanDataDTO> taskplanList = nonconformanceTaskDAO.getTaskPlanDataForSQM(businessUnits, ncRecord.getNcsn() , null, null, null);
+            taskplanList.sort(Comparator.comparing(TaskPlanDataDTO::getTaskSequence).thenComparing(TaskPlanDataDTO::getNcLetter).thenComparing(TaskPlanDataDTO::getLineNumber));
+
+            for (TaskPlanDataDTO taskPlanData : taskplanList) {
+                NcTaskPlanDTO ncTaskPlanDTO = new NcTaskPlanDTO();
+                BeanUtils.copyProperties(taskPlanData, ncTaskPlanDTO);
+
+                if (!isTaskPlanCompleted(ncTaskPlanDTO)) {
+                    newWhoResp = taskPlanData.getAssignTo();
+                    break;
+                }
             }
         }
 
