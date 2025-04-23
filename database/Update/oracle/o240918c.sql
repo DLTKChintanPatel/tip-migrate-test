@@ -16,6 +16,10 @@ DECLARE
 	res NUMBER;
 	object_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+	editionable_error EXCEPTION;
+  	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+	trigger_does_not_exist EXCEPTION;
+	PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
 	
 BEGIN
 	filename := 'o240918c';
@@ -80,6 +84,11 @@ BEGIN
 		END;
 		
 		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER NC_CLS_POPUP_TRG';
+			EXCEPTION 
+				WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_CLS_POPUP_TRG
         BEFORE INSERT ON NC_CLS_POPUP
         FOR EACH ROW
@@ -89,6 +98,7 @@ BEGIN
         END;';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
 		END;
 
 
@@ -137,6 +147,11 @@ BEGIN
 		END;
 		
 		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP8_TRG';
+			EXCEPTION 
+				WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_GENERIC_POP8_TRG 
         BEFORE INSERT ON NC_GENERIC_POP8
         FOR EACH ROW
@@ -146,6 +161,7 @@ BEGIN
         END;';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
 		END;
 
 
@@ -194,6 +210,11 @@ BEGIN
 		END;
 		
 		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER NC_PD_POPUP_TRG';
+			EXCEPTION 
+				WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_PD_POPUP_TRG 
         BEFORE INSERT ON NC_PD_POPUP
         FOR EACH ROW
@@ -203,6 +224,7 @@ BEGIN
         END;';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
 		END;
 
 		-- ----------------------------------------------------------------------
