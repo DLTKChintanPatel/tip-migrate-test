@@ -39,7 +39,19 @@ public enum WorkOrderFindFromColumns {
     partFamily(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_FAMILY")),
     priorityRating(Map.of("dbName", "G_PROJECT", "columnName1", "PRIORITY_RATING")),
     lotCode(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "LOT_CODE")),
-    woSerialCount(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WO_SERIAL_COUNT"));
+    woSerialCount(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WO_SERIAL_COUNT")),
+    routeNumber(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ROUTE_NUMBER")),
+    templateRoutingSeqIdUsed(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "TEMPLATE_ROUTING_SEQ_ID_USED")),
+    templateRouteCodeUsed(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "TEMPLATE_ROUTE_CODE_USED")),
+    templateRouteRevUsed(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "TEMPLATE_ROUTE_REV_USED")),
+    planNumber(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PLAN_NUMBER")),
+    planRevision(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PLAN_REVISION")),
+    woOffset(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WO_OFFSET")),
+    routeType(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ROUTE_TYPE")),
+    projectId(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PROJECT_ID")),
+    taskId(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "TASK_ID")),
+    planningGroup(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PLANNING_GROUP")),
+    hostOrganization(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "HOST_ORGANIZATION"));
 
     private Map<String, String> workOrderListColumnIndicator;
 

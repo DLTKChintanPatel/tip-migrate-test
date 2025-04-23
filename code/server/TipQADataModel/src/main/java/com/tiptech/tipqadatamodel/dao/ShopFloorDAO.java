@@ -1946,6 +1946,8 @@ public class ShopFloorDAO extends BaseDAO {
         
         // Add additional filter if provided
         if (filterString != null && !filterString.isEmpty()) {
+            // Fix for WO.WORK_ORDER reference - replace with G_WORK_ORDERS.WORK_ORDER
+          //  String correctedFilter = filterString.replace("WO.WORK_ORDER", "G_WORK_ORDERS.WORK_ORDER");
             sqlBuilder.append("AND ");
             sqlBuilder.append(filterString);
             sqlBuilder.append(" \n");
