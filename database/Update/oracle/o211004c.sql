@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o211004c';
   res := update_begin_step(filename, '10.0.0.16');
@@ -67,7 +69,9 @@ BEGIN
         Execute Immediate
             'CREATE OR REPLACE TRIGGER TRACEABLE_CUSTOM_DATA_TRG BEFORE INSERT ON TRACEABLE_CUSTOM_DATA FOR EACH ROW 
             WHEN ((NEW.TRACEABLE_CUSTOM_DATA_PK IS NULL) OR (NEW.TRACEABLE_CUSTOM_DATA_PK < 1)) BEGIN :NEW.TRACEABLE_CUSTOM_DATA_PK := TRACEABLE_CUSTOM_DATA_SEQ.NEXTVAL; END;';
-        END;
+        EXCEPTION
+			WHEN editionable_error THEN NULL;
+		END;
   		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

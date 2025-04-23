@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o191014a';
   res := update_begin_step(filename, '10.0.0.06');
@@ -33,15 +35,18 @@ BEGIN
 	  
 	  Execute Immediate
 	  'CREATE SEQUENCE MAT_EXPIRE_SUP_OVERRIDE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';	
-
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER MAT_EXPR_SUP_OVERRIDE_TR
-		BEFORE INSERT ON MATERIAL_EXPIR_SUP_OVERRIDE
-		FOR EACH ROW 
-		WHEN ((NEW.MATERIAL_EXPIR_SUP_OVERRIDE_PK IS NULL) OR (NEW.MATERIAL_EXPIR_SUP_OVERRIDE_PK < 1))
-		BEGIN
-		  :NEW.MATERIAL_EXPIR_SUP_OVERRIDE_PK := MAT_EXPIRE_SUP_OVERRIDE_SEQ.NEXTVAL;
-		END;';
+	  BEGIN
+		  Execute Immediate
+		  'CREATE OR REPLACE TRIGGER MAT_EXPR_SUP_OVERRIDE_TR
+			BEFORE INSERT ON MATERIAL_EXPIR_SUP_OVERRIDE
+			FOR EACH ROW 
+			WHEN ((NEW.MATERIAL_EXPIR_SUP_OVERRIDE_PK IS NULL) OR (NEW.MATERIAL_EXPIR_SUP_OVERRIDE_PK < 1))
+			BEGIN
+			  :NEW.MATERIAL_EXPIR_SUP_OVERRIDE_PK := MAT_EXPIRE_SUP_OVERRIDE_SEQ.NEXTVAL;
+			END;';
+		   EXCEPTION
+			WHEN editionable_error THEN NULL;
+      END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

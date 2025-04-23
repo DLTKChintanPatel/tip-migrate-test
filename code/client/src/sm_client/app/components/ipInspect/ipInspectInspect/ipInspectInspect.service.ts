@@ -20,6 +20,8 @@ import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/d
 import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
 import lodash from "lodash";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 @Injectable()
 export  class IpInspectInspectService {
@@ -695,7 +697,8 @@ export  class IpInspectInspectService {
                 "dataField":    'kCriterion',
                 "caption":      lang["K_CRITERION"],
                 "cssClass":     'readonly',
-                "allowEditing": false
+                "allowEditing": false,
+                "format":       formatNumberValue('fixedPoint', 6)
             },
             {
                 "alignment":    'center',
@@ -703,7 +706,8 @@ export  class IpInspectInspectService {
                 "dataField":    'fCriterion',
                 "caption":      lang["F_CRITERION"],
                 "cssClass":     'readonly',
-                "allowEditing": false
+                "allowEditing": false,
+                "format":       formatNumberValue('fixedPoint', 6)
             },
             {
                 "alignment":    'center',
@@ -711,7 +715,8 @@ export  class IpInspectInspectService {
                 "dataField":    'kQualityIndex',
                 "caption":      lang["K_QUALITY_INDEX"],
                 "cssClass":     'readonly',
-                "allowEditing": false
+                "allowEditing": false,
+                "format":       formatNumberValue('fixedPoint', 6)
             },
             {
                 "alignment":    'center',
@@ -719,7 +724,8 @@ export  class IpInspectInspectService {
                 "dataField":    'fValue',
                 "caption":      lang["F_VALUE"],
                 "cssClass":     'readonly',
-                "allowEditing": false
+                "allowEditing": false,
+                "format":       formatNumberValue('fixedPoint', 6)
             },
             {
                 "alignment":          'center',
@@ -847,7 +853,8 @@ export  class IpInspectInspectService {
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data && options.data.measurementType == 'V' ) {
-                        container[0].innerText = options.data.stddev;
+                        container[0].innerText = isNullOrUndefined(options.data.stddev) ? 
+                                                    options.data.stddev : options.data.stddev.toFixed(6);
                     } else {
                         container[0].innerText = '';
                     }

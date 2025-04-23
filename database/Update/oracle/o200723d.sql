@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200723d';
   res := update_begin_step(filename, '10.0.0.14');
@@ -66,10 +68,13 @@ BEGIN
 			NULL;
 		END;
 		
+		BEGIN
 		execute immediate
 		'CREATE OR REPLACE TRIGGER STG_ALT_ITEM_TRG BEFORE INSERT ON STG_ALT_ITEM FOR EACH ROW 
 		WHEN ((NEW.STG_ALT_ITEM_ID IS NULL) OR (NEW.STG_ALT_ITEM_ID < 1)) BEGIN :NEW.STG_ALT_ITEM_ID := STG_ALT_ITEM_SEQ.NEXTVAL; END;';		
-
+		EXCEPTION
+			WHEN editionable_error THEN NULL;
+		END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
