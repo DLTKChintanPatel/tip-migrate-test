@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190609b';
   res := update_begin_step(filename, '7.10.9');
@@ -52,8 +54,12 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_ASL_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER STG_ASL_TRG BEFORE INSERT ON STG_ASL FOR EACH ROW WHEN ((NEW.ASL_ID IS NULL) OR (NEW.ASL_ID = 0)) BEGIN :NEW.ASL_ID := STG_ASL_SEQ.NEXTVAL; END;';
+	  BEGIN
+		Execute Immediate
+		'CREATE OR REPLACE TRIGGER STG_ASL_TRG BEFORE INSERT ON STG_ASL FOR EACH ROW WHEN ((NEW.ASL_ID IS NULL) OR (NEW.ASL_ID = 0)) BEGIN :NEW.ASL_ID := STG_ASL_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+		WHEN editionable_error THEN NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -77,7 +77,8 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     tcCompletionApprovalGridData: any[];
     traceableConfigList: any[];
     lastQuery: any;
-    gridSettings: any;
+    listGridSettings: any;
+    detailGridSettings: any;
     qfQuery: any;
     tipDownloadFileComponent: TipDownloadFileComponent;
     tcDetailListForUpperLevel: TcGetResponseDTO[];
@@ -241,11 +242,19 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.massEntrycurrentLowerIndex= data;
     }
 
-    getGridSetting() {
-        return this.gridSettings;
+    getListGridSetting() {
+        return this.listGridSettings;
     }
 
-    setGridSetting(gridSetting: any) {
-        this.gridSettings = gridSetting;
+    setListGridSetting(gridSetting: any) {
+        this.listGridSettings = gridSetting;
+    }
+
+    getDetailGridSetting() {
+        return this.detailGridSettings;
+    }
+
+    setDetailGridSetting(gridSetting: any) {
+        this.detailGridSettings = gridSetting;
     }
 }

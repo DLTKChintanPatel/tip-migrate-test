@@ -56,3 +56,13 @@ export function getJsonObjFromUrl(url: string) {
     console.log(parsedObject);
     return parsedObject;
 }
+
+export function getShallowCopiedPropertiesWithRefIntact(a: any, b: any): any {
+	for (const key in a) {
+		if (b.hasOwnProperty(key)) {
+			a[key] = b[key];
+		}
+	}
+
+	return a;
+}

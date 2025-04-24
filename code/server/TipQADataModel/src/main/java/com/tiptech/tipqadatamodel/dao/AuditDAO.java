@@ -1760,12 +1760,12 @@ public class AuditDAO extends BaseDAO{
                     }else{
                         value = "'" + filterOptions.get(2).asText() + "'";
                     }
+                    if(!isMSSQLDatabase()) {
+                        dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
+                        value = "UPPER(" + value + ")";
+                    }
             }
 
-            if(!isMSSQLDatabase()) {
-                dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
-                value = "UPPER(" + value + ")";
-            }
 
             if ("contains".equals(operator)) {
                 baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);

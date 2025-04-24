@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o221205a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -75,8 +77,8 @@ BEGIN
 			execute immediate 
       'CREATE OR REPLACE TRIGGER G_WORK_ORDER_CALL_BOARD_TRG BEFORE INSERT ON G_WORK_ORDER_CALL_BOARD FOR EACH ROW WHEN ((NEW.G_WORK_ORDER_CALL_BOARD_PK IS NULL) OR (NEW.G_WORK_ORDER_CALL_BOARD_PK < 1)) BEGIN :NEW.G_WORK_ORDER_CALL_BOARD_PK := G_WORK_ORDER_CALL_BOARD_SEQ.NEXTVAL; END;';
 		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
+		  WHEN object_exists THEN NULL;
+		  WHEN editionable_error THEN NULL;
 		END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

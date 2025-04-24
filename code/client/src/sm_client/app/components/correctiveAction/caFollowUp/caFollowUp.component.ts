@@ -1442,6 +1442,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	
     showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
+		this.standardTextModalValue = '';
+		this.standardTextAttachSettings.attachmentGrp = 0;
+		this.standardTextAttachTemplate = 0;
 
         this.standardTextGridData = [];
         let params: StandardTextListRequestDTO = {

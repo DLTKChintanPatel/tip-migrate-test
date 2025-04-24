@@ -368,7 +368,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         this.initializeRiRecord();
     }
 
-    initializeRiRecord() {
+    initializeRiRecord(selectionChanged: boolean = false) {
         this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord)));
         this.domain.recordNew = false;
         let params:any = {};
@@ -390,7 +390,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         }
                         customerNamePromise.then((customerName) => {
                             data.riRecord.customerName = !isNullOrUndefined(customerName) ? customerName : null;
-                            this.initializeRiRecordWithData(data);
+                            this.initializeRiRecordWithData(data, selectionChanged);
                             resolve([]);
                         });
                     }
@@ -399,7 +399,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
     }
 
-    initializeRiRecordWithData(data) {
+    initializeRiRecordWithData(data, selectionChanged: boolean = false) {
         if (this.domain.riMaintenanceListData) {
             let index = this.domain.riMaintenanceListData.findIndex(element => element.risn === data.riRecord.risn);
             if (index >= 0) {
@@ -450,8 +450,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
         this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
         this.loadRiComment();
-        this.domain.dispatchEvent('RI_MAINTENANCE_RECORD_CHANGED');
+        if(!selectionChanged){
+            this.domain.dispatchEvent('RI_MAINTENANCE_RECORD_CHANGED');
+        }
     }
+
     loadRiComment() {
         let memoTextReqDto = {
             "moduleType":   "RI",

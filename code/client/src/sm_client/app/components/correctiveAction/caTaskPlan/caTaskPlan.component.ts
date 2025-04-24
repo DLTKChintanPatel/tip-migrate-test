@@ -444,6 +444,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					} else {
 						e.row.data[e.dataField] = args.value;
 						e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
+						e.setValue(args.value);
 						this.isModified = true;
 						this.lockCaRecord(this.caRecord.casn);
 					}
