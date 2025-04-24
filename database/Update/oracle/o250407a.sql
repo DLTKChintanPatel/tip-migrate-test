@@ -1,11 +1,11 @@
 /*
-    Quality Database Modification SQL Script
-    Copyright (C) TIP Technologies, Inc. 1989-2025
-    mods by: Enosis
-    date: 04/07/2025
-    versions: 10.19
-    issue: 2293066
-    desc: Increase the size of MANUFACTURER_SN table of the GT_MASTER and GT_MASTER_HIST tables.
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2025
+   mods by: Enosis
+   date: 04/07/2025
+   versions: 10.19
+   issue: 2293066
+   desc: Increase the size of MANUFACTURER_SN table of the GT_MASTER, GT_MASTER_HIST, STG_GAGE_MASTER tables.
 */
 
 DECLARE 
