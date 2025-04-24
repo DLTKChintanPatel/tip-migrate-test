@@ -586,6 +586,23 @@ public class LookupController {
         return response;
     }
     
+    @RequestMapping(value = "/find/getPoNumberPerModuleWithPagination", method = RequestMethod.PUT)
+    public FindFormPoListResponseDTO getPoNumberPerModuleWithPagination(@RequestBody FindFormPoListRequestDTO req) {
+        FindFormPoListResponseDTO response = null;
+        //this end-point is being called from tip-po-number-find-form with pagination
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getPoNumberPerModuleWithPagination(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormPoListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/find/getLoginIdList", method = RequestMethod.PUT)
     public FindFormLoginIdResponseDTO getLoginIdList(@RequestBody FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = null;
