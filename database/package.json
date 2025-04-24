@@ -1,0 +1,12 @@
+{
+    "name": "tip-database",
+    "version": "1.0.0",
+    "description": "Database scripts for TIP",
+    "scripts": {
+      "test:py": "python generator/test.py"
+    },
+    "keywords": ["database", "tip"],
+    "author": "TIP Technologies",
+    "license": "UNLICENSED",
+    "private": true
+  }
