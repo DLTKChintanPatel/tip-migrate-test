@@ -17,7 +17,7 @@ def generate_filename(db_prefix, date_obj, letter):
     )
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate database migration scripts for both Oracle and SQLServer")
+    parser = argparse.ArgumentParser(description="Generate database  scripts for both Oracle and SQLServer")
     
     # Required arguments
     parser.add_argument("-l", "--letter", required=True,
