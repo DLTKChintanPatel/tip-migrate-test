@@ -1250,7 +1250,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             });
             
             e.component.endUpdate();
-            this.domain.tcLowerLevelListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+            this.domain.tcLowerLevelListGridDataSource.storeState(e.component, this.domain.setDetailGridSetting.bind(this.domain));
         };
 
        
@@ -1525,7 +1525,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        };
 
 
-        gridConfig.stateStoring = this.tcLowerLevelListGridHelper?.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.stateStoring = this.tcLowerLevelListGridHelper?.initGridStateStoring(this.domain.getDetailGridSetting());
         gridConfig.toolbar = this.tcLowerLevelListGridHelper?.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }

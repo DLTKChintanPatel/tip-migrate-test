@@ -14,6 +14,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200306g';
   res := update_begin_step(filename, '10.0.0.11');
@@ -56,7 +58,11 @@ BEGIN
 		NULL;
 	END;
 
+	BEGIN
 	  Execute Immediate 'CREATE OR REPLACE TRIGGER OP_TIME_LAPSE_BATCH_REL_TRG BEFORE INSERT ON OP_TIME_LAPSE_BATCH_REL FOR EACH ROW  WHEN ((NEW.OP_TIME_LAPSE_BATCH_REL_PK IS NULL) OR (NEW.OP_TIME_LAPSE_BATCH_REL_PK < 1)) BEGIN :NEW.OP_TIME_LAPSE_BATCH_REL_PK := OP_TIME_LAPSE_BATCH_REL_SEQ.NEXTVAL; END;';
+	EXCEPTION
+		WHEN editionable_error THEN NULL;
+    END;
 
 
 	  -- ----------------------------------------------------------------------

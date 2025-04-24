@@ -498,20 +498,26 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 if (e.row.data && e.row.data.isEditable == false) {
                     e.editorOptions.readOnly = true;
                 }
+                e.editorOptions.onValueChanged = (args: any) => {
+                    if(!isNullOrUndefined(e.dataField)) {
+                        /* This (e.row.data[e.dataField] = args.value) line and e.setValue both lines are necessary:
+                            1. This line ensures the value is assigned to the column correctly.
+                            2. e.setValue value is assigned to the column and triggers setCellValue in the service class.
+                            e.setValue sometimes fails to assign the value correctly, causing issues.
+                            This hotfix is applied to all task plan components.
+                            After R&D, ensure the proper solution is applied to all task plan components.*/
+                        e.row.data[e.dataField] = args.value;
+                        this.isRowUpdated = true;
+                        e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
+                        e.setValue(args.value);
+                    }
+                };
             }
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isRowUpdated) {
                     this.saveButtonClick();
                 }
             };
-            if (e.parentType != 'headerRow') {
-                e.editorOptions.onValueChanged = (args: any) => {
-                    if(!isNullOrUndefined(e.dataField)) {
-                        e.setValue(args.value);
-                        this.isRowUpdated = true;
-                    }
-                };
-            }
         };
 
         gridConfig.onEditingStart = (e) =>{

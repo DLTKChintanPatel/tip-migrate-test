@@ -43,6 +43,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     riMaintenanceListGridHelper: GridHelper;
     doubleClickDelay: boolean;
+    suppressSelectionEvent = false;
 
     constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
         public riMaintenanceListService: RiMaintenanceListService, public tipSharedService: TipSharedService) {
@@ -250,13 +251,18 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         };
 
         gridConfig.onSelectionChanged = (e) => {
+            if(this.suppressSelectionEvent){
+                this.suppressSelectionEvent = false;
+                return ;
+            }
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRI = e.selectedRowsData[0];
                 this.domain.currentRIIndex = this.domain.currentRiMaintenanceGridResults.indexOf(e.selectedRowsData[0]);
-                super.initializeRiRecord();
-            } else {
-                this.clearGridSelection();
-            }
+                super.initializeRiRecord(true).then(()=>{
+                    this.suppressSelectionEvent = true;
+                    this.changeSelectedRow();
+                });          
+            } 
         };
 
         return gridConfig;

@@ -536,7 +536,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     validateRequestData(): boolean {
         let isValid = true;
-        if ((!this.domain.headerInfo.ncsn && !["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption)) || !this.userData.businessUnit) {
+        if ((!this.domain.headerInfo.ncsn && !["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption)) 
+            || !this.userData.businessUnit || !this.domain?.lastQuery?.queryType) {
             isValid = false;
         }
         return isValid;
@@ -610,12 +611,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.setNcTypeToNcProcessReportType();
         } else if (this.processReport.reportOption == "allNcInCq") {
             this.reportTypeDisable = false;
-            this.includePopUpInfoDisable = true;
+            this.includePopUpInfoDisable = false;
             this.printRelAttachDisable = false;
             this.setNcTypeToNcProcessReportType();
         } else if (this.processReport.reportOption == "selectedNc") {
             this.reportTypeDisable = false;
-            this.includePopUpInfoDisable = true;
+            this.includePopUpInfoDisable = false;
             this.printRelAttachDisable = false;
             this.setNcTypeToNcProcessReportType();
         }
@@ -873,7 +874,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.clearSelectedLetterAndLine();
             
             if(isNewRecord) {
-                this.navigateToPage('nclist');
+                if(this.domain.childNcNotSaved) {
+                    this.processNcToNxtState();
+                } else {
+                    this.navigateToPage('nclist');
+                }
             }
         });
         this.domain.dispatchEvent("CANCEL_DATA_ACTION_HISTORY");
