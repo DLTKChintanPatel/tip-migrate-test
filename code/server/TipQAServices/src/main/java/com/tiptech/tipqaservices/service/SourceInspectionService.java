@@ -357,6 +357,17 @@ public class SourceInspectionService {
             return response;
         }
 
+        if ("T".equals(siConfig.getAppliesToSiPoNumber())) {
+            ValidationType validationType = ValidationType.fromString(siConfig.getPoNumberValidate());
+            String usePoLine = ("F".equals(siConfig.getReqPoLineNumSi())) ? "F" : "T";
+            resultPair = validationService.validatePO(request.getPoNumber(), request.getLineNumber(), request.getReleaseNum(), request.getBusinessUnit(), usePoLine, validationType, false);
+            if(resultPair != null && !resultPair.isSuccessful) {
+                response.setMessage("PO_SET_VALID_REQUIRED");
+                response.setIsSuccess(false);
+                return response;
+            }
+        }
+
         Set<String> warnSet = new HashSet<>();
         if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusNotify())) {
             warnSet.add(siConfig.getSrStatusNotify());
