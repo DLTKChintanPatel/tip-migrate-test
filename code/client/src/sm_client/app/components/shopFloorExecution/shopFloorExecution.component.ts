@@ -6466,6 +6466,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
             return;
         }
+        this.hasNonOutTransaction = false;
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
@@ -7088,57 +7089,28 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.overrideInv = true;
         this.showDetailsForQty = true;
         this.savedInventoryItemData = null;
-        this.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
-            if (!isNullOrEmpty(inventoryItem.shelfLifeExpirationDate) && new Date(result.currentDate).setHours(0, 0, 0, 0) > new Date(inventoryItem.shelfLifeExpirationDate).getTime()) {
-                this.tempInventoryGridData = inventoryItem;
-                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                this.expirationWarningFromMaterialAllocationLoad = true;
-                if (this.userData.samlUser != true) {
-                    setTimeout(() => {this.domain.materialExpirationWarningMessageComponent.loadComponent().then(element => {
-                        element.openMaterialExpirationWarningMessages(warningMessage, [inventoryItem]);
-                    });
-                    }, 0);
-                } else {
-                    this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, inventoryItem as unknown as MaterialAllocationDTO);
-                }
-            } else if (!isNullOrEmpty(inventoryItem.shelfLifeWipExpirationDate) && new Date(result.currentDate) > new Date(inventoryItem.shelfLifeWipExpirationDate)) {
-                this.tempInventoryGridData = inventoryItem;
-                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
-                this.expirationWarningFromMaterialAllocationLoad = true;
-                if (this.userData.samlUser != true) {
-                    setTimeout(() => {
-                        this.domain.materialExpirationWarningMessageComponent.loadComponent().then(element => {
-                            element.openMaterialExpirationWarningMessages(warningMessage, [inventoryItem]);
-                        });
-                    }, 0);
-                } else {
-                    this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, inventoryItem as unknown as MaterialAllocationDTO);
-                }
-            } else {
-                this.tempInventoryGridData = inventoryItem;
-                let params: ItemMasterRequestDTO = {
-                    "businessUnit": this.currentLowerRecord.businessUnit,
-                    "partNumber":   this.currentLowerRecord.llPartNumber
-                };
-                this.shopFloorExecutionService.getItemMaster(params).subscribe(result =>{
-                    this.tempInventoryGridData = inventoryItem;
-                    let itemMaster = result.itemMaster;
-                    if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > (+inventoryItem.remainingRoomMinutes)) {
-                        let warningMessage = this.getVariMessage("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_OK");
-                        warningMessage = warningMessage.replace("%1%", '(' + inventoryItem.remainingRoomMinutes + ')');
-                        warningMessage = warningMessage.replace("%2%", '(' + itemMaster.roomLifeWarningMinutes + ')');
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.continueTransaction();
-                        });
-                    } else {
-                        this.continueTransaction();
-                    }
+        this.tempInventoryGridData = inventoryItem;
+        let params: ItemMasterRequestDTO = {
+            "businessUnit": this.currentLowerRecord.businessUnit,
+            "partNumber":   this.currentLowerRecord.llPartNumber
+        };
+        this.shopFloorExecutionService.getItemMaster(params).subscribe(result =>{
+            this.tempInventoryGridData = inventoryItem;
+            let itemMaster = result.itemMaster;
+            if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > (+inventoryItem.remainingRoomMinutes)) {
+                let warningMessage = this.getVariMessage("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_OK");
+                warningMessage = warningMessage.replace("%1%", '(' + inventoryItem.remainingRoomMinutes + ')');
+                warningMessage = warningMessage.replace("%2%", '(' + itemMaster.roomLifeWarningMinutes + ')');
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.continueTransaction();
                 });
+            } else {
+                this.continueTransaction();
             }
         });
     }
 
-    selectInventoryItemNumber(): void {
+    async selectInventoryItemNumber(): Promise<void> {
         if (isNullOrEmpty(this.selectedInventoryItemNumber) && this.userData.businessUnitObj.materialTransaction == 'T' && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P') {
             this.messageDialogBoxService.show(this.vari[0].AN_INVENTORY_NUMBER_IS_REQUIRED_TO_BE_ENTERED, MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.openInventoryItemNumberPrompt();
@@ -7157,62 +7129,60 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let workOrderAllocationParams : TcmInventoryWorkOrderDataDTO = {
             "workOrder": this.woNumber
         };
-
-        this.shopFloorExecutionService.checkWorkOrderAllocationStatus(workOrderAllocationParams).subscribe(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-            } else {
-                let params: TCMInventoryFindFormQueryRequestDTO = {
-                    "inventoryItemNumber": this.selectedInventoryItemNumber
-                };
-                this.shopFloorExecutionService.findInventoryItemNumberList(params).subscribe(data => {
-                    if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let inventoryList = data.inventoryList ? data.inventoryList : [];
-                        if (inventoryList.length > 0) {
-                            let pnList = inventoryList.map(item => item.partNumber);
-                            let lotCodeList = inventoryList.map(item => item.lotCode);
-                            //let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-                            //let rows = dataGrid.getSelectedRowsData();
-                            if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
-                                this.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    this.openInventoryItemNumberPrompt();
-                                });
-                                return;
-                            }
-
-                            let transOut = false;
-                            for (let row of inventoryList) {
-                                if (row.status == "OUT") {
-                                    transOut = true;
-                                }
-                            }
-                            this.isInventoryStatusValidForTransact(transOut).then(() => {
-                                if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
-                                    this.duplicateInventoryValidated = true;
-                                    this.validateDuplicateInventoryItemNumber().then(validInventory => {
-                                        if (validInventory) {
-                                            this.continueSelectInventoryItemNumber(inventoryList);
-                                        }
-                                    });
-                                } else {
-                                    this.duplicateInventoryValidated = false;
-                                    this.continueSelectInventoryItemNumber(inventoryList);
-                                }
-                            });
-
-                        } else {
-                            this.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), MESSAGE_DIALOG_BOX.OK);
-                        }
-                    }
-                });
+        const { message: msg } = await firstValueFrom(this.shopFloorExecutionService.checkWorkOrderAllocationStatus(workOrderAllocationParams));
+        if (msg == "WORK_ORDER_CONTAINS_NON_OUT_TRANSACTIONS") {
+            const choice = await this.showMessageBox(msg, MESSAGE_DIALOG_BOX.OKCONTINUE);
+            if (choice == MESSAGE_DIALOG_BOX.OK) {
+                return;
             }
-        });
+            this.hasNonOutTransaction = true;
+        } else if (msg) {
+            this.showMessageBox(msg, MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        const params: TCMInventoryFindFormQueryRequestDTO = {
+            "inventoryItemNumber": this.selectedInventoryItemNumber
+        };
+        const data = await firstValueFrom( this.shopFloorExecutionService.findInventoryItemNumberList(params));
+        if (data.message) {
+            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let inventoryList = data.inventoryList ? data.inventoryList : [];
+        if (!inventoryList?.length) {
+            this.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), MESSAGE_DIALOG_BOX.OK);
+        }
+        let pnList = inventoryList.map(item => item.partNumber);
+        if (pnList.indexOf(this.currentLowerRecord.llPartNumber) == -1) {
+            this.messageDialogBoxService.show(this.getVariMessage('PN_ON_IIN_NOT_MATCH_SELECTED'), MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.openInventoryItemNumberPrompt();
+            });
+            return;
+        }
+
+        let transOut = false;
+        for (let row of inventoryList) {
+            if (row.status == "OUT") {
+                transOut = true;
+            }
+        }
+        await this.isInventoryStatusValidForTransact(transOut);
+        if (this.selectedInventoryItemNumber != this.originalLowerTcInventoryItemNumber) {
+            this.duplicateInventoryValidated = true;
+            const validInventory = await this.validateDuplicateInventoryItemNumber();
+            if (validInventory) {
+                this.continueSelectInventoryItemNumber(inventoryList);
+            }
+        } else {
+            this.duplicateInventoryValidated = false;
+            this.continueSelectInventoryItemNumber(inventoryList);
+        }
     }
 
     isInventoryStatusValidForTransact(transOut: boolean) {
         if (!transOut) {
+            this.hasNonOutTransaction = true;
             return this.messageDialogBoxService.show(this.getVariMessage('INVENTORY_NOT_OUT_STATUS_ONLY_NEGATIVE_ALLOCATIONS_ALLOWED'), MESSAGE_DIALOG_BOX.OK);
         } else {
             return Promise.resolve();
@@ -7284,7 +7254,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.messageDialogBoxService.show(warnMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.populateValuesForInactiveInventory(true);
-                                this.prepareLowerLevelTransactionTypeList(this.lowerLevelTransactionTypeList);
                                 this.continuePrepareTempInventoryItemDataOnBlur();
                             } else {
                                 this.selectedInventoryItemNumber = null;

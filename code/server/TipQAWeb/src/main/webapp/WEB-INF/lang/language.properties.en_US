@@ -11871,7 +11871,6 @@ ENTER_OPERATION_CODE_FOR_ASSIGNMENT = Please Enter an Operation Code to Denote A
 ENTER_OPERATION_CODE_FOR_REASSIGNMENT = Please Enter an Operation Code to Denote Reassignment before continuing
 ENTER_OPERATION_CODE_FOR_UNASSIGNMENT = Please Enter an Operation Code to Denote Unassignment before continuing
 ENABLED_MODULES=Enabled Modules
-INVENTORY_NOT_OUT_STATUS_ONLY_NEGATIVE_ALLOCATIONS_ALLOWED = Warning: The Inventory is not in an 'OUT' status, so only Negative Allocations are allowed.
 INVENTORY_NOT_OUT_STATUS_CANNOT_ALLOCATE_TO_WORK_ORDER = The Inventory is not in an 'OUT' status and cannot be allocated to a Work Order.
 FIND_IP_TYPE = Find IP Type
 ENTER_VALID_IP_TYPE = Please enter a valid IP Type before continuing
@@ -12303,4 +12302,4 @@ PRINT_SELECTED_NONCONFORMANCES=Print selected Nonconformance(s)
 ONLY_PRINT_SELECTED_LINES_ON_REPORT=Only Print Selected Letter/Lines on Report
 SHELF_LIFE_EXPIRED = The Shelf-Life Expiration Date (%1%) has expired and material cannot be checked out.
 SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION_WARN = The Inventory Item Number Shelf Life Expiration Date (%1%) has expired or is near expiration. Do you wish to continue?
-
+OK_TO_CONTINUE = Ok to Continue
