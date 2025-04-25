@@ -12301,6 +12301,7 @@ RETEST_INSPECTION_WARNING=This Serial Number / Part Number combination has alrea
 TOTAL_DEFECT_QUANTITY=Total Defect Quantity
 EXISTING_LINKED_DM = Linked DMs with the same name already exist for the following attachments:\n%1%
 LEARNING_HUB=Learning Hub
+ENTER_VALID_ASSET_NUMBER_FOR_TRANSACTION_BEFORE_CONTINUING=The Asset Number Entered (%1%) has not been Transacted Out so it cannot be Transferred In. Please review.
 PRINT_CURRENT_RECORD=Print Current Record
 PRINT_SELECTED_NONCONFORMANCES=Print selected Nonconformance(s)
 ONLY_PRINT_SELECTED_LINES_ON_REPORT=Only Print Selected Letter/Lines on Report
