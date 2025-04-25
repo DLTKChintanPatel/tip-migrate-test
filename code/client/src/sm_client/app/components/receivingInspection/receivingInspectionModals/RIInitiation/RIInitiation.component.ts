@@ -5,8 +5,8 @@ import lodash from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -29,6 +29,7 @@ import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -54,6 +55,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     oldIiType: string;
     originalTransactList: RiTransactDTO[];
     defaultInspectionTypeSet: boolean;
+    itemMasterData: ItemMasterDTO;
     @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
@@ -129,14 +131,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
      }
 
     clickOK() {
-        let promise =new Promise<any>((resolve)=>{
-            resolve([]);
-        });
+        let promises: Promise<void>[] = [this.validateTraceability()];
         this.reinspectionConfirmed = false;
         if (this.savedManufacturer != this.inspectionParams.manufacturer) {
-            promise = this.manufacturerChanged();
+            promises.push(this.manufacturerChanged());
         }
-        promise.then(() => {
+        Promise.all(promises).then(() => {
             this.validateInitialization(false);
         });
     }
@@ -146,7 +146,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
-            item.dateTransact = dateToFrmtDate(item.dateTransact);
+            item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
         let params: RICriteriaRequestDTO = {
@@ -252,7 +252,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                     this.domain.riIdentRec = data;
                     if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailed(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                     }
                     this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                     this.initializeUILayout(true);
@@ -364,7 +364,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             refDate = new Date(now - (milliMonth * this.domain.riSetup.newFaiMonthsNoReceipts));
             $log.info("refDate: ", refDate);
 
-            params.dateCompleted = dateToFrmtDate(refDate);
+            params.dateCompleted = dateToFrmtDateDetailed(refDate);
             regPromise = this.riInitiationService.riRecordsinRange(params).subscribe( result => {
                 hasReg = result.success;
             });
@@ -434,6 +434,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "partNumber":   self.domain.currentSelectedRI.partNumber
         };
         firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
+            this.itemMasterData = data1.itemMaster;
             if (data1.message) {
                 self.tipSharedService.messageDialogBoxService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' && !this.isSourceInspRecord()) {
@@ -1025,6 +1026,115 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         return isValidatingIdentificationTab ? 
                 {...riInitiateModalValidatedFields, ...identificationTabValidatedFields} 
                 : riInitiateModalValidatedFields;
+    }
+
+    
+    validateTraceability(): Promise<void> { 
+        return new Promise<void>((resolve, reject) => {
+            let missingParams = this.getMissingSiRequiredParams();
+            if (!isNullOrEmpty(missingParams)) {
+                if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "P") {
+                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", missingParams);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    reject();
+                } else if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "M") {
+                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", missingParams);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve();
+                        } else {
+                            this.showRIInitiationModal();
+                            reject();
+                        }
+                    });
+                }
+            } else {
+                resolve();
+            }
+        })
+    }
+
+    getMissingSiRequiredParams(): string {
+        let missingParams = [this.shouldWarnSiForSerial(), this.shouldWarnSiForLotCode(), this.shouldWarnSiForDateCode(), this.shouldWarnSiForHeatCode()];
+        let missingParamsMsg = "";
+        missingParams.forEach(param => {
+            if (!isNullOrEmpty(param)) {
+                if (!isNullOrEmpty(missingParamsMsg)) {
+                    missingParamsMsg += ", ";
+                }
+                missingParamsMsg += param;
+            }
+        });
+        return missingParamsMsg;
+    }
+
+    shouldWarnSiForSerial(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isSerialized == 'T' || this.isPartNumTraceBySerial()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.beginningSn))) {
+            missingParam = "Serial Numbers";
+        }
+        return missingParam;
+    }
+
+    shouldWarnSiForLotCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.lotCode))) {
+            missingParam = "Lot Code";
+        } 
+        return missingParam;
+    }
+
+    shouldWarnSiForDateCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 
+        || currentTransactList.some(row => !row.dateCode))) {
+            missingParam = "Date Code";
+        } 
+        return missingParam;
+    }
+
+    shouldWarnSiForHeatCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.heatCode) 
+        )) {
+            missingParam = "Heat Code";
+        } 
+        return missingParam;
+    }
+
+    isPartNumLotControlled(): boolean {
+        return this.itemMasterData?.traceByHeatCode == 'T' || this.itemMasterData?.traceByLotCode == 'T'
+        || this.itemMasterData?.traceByDateCode == 'T';
+    }
+
+    isPartNumTraceBySerial(): boolean {
+        return this.itemMasterData?.traceBySerialNumber == 'T';
+    }
+
+    disableAddSerialsBtn(): boolean {
+        return this.isSourceInspAndNotSerialize() && !this.isPartNumTraceBySerial();
+    }
+
+    disableTraceabilityBtn(): boolean {
+        return !this.canAddOrRemoveTraceability() && !this.isPartNumLotControlled();
     }
 }
 

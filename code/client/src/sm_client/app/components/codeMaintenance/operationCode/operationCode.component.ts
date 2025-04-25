@@ -281,11 +281,15 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode) {
             this.newOperationCode = "";
             this.newOperationCodeDesc = "";
-            if (!objectIsEmpty(this.mdManufacturingPlanDomain)
+            if (this.isFromMfgPlan && !objectIsEmpty(this.mdManufacturingPlanDomain)
             && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
                 this.newPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
                 this.newPlanRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
                 this.newPlanApprovalStatus = "NEW";
+            } else {
+                this.newPlanNumber = 0;
+                this.newPlanRevision = 0;
+                this.newPlanApprovalStatus = "APPROVED";
             }
             showModal("#copyOperationCodeModal");
             //angular.element("#copyOperationCodeModal").modal("show");
