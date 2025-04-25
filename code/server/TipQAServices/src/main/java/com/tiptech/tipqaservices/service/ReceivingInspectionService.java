@@ -2231,11 +2231,11 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
-        response.setMessage(validateInitialization(session, riSetup, riRecord, req, itemMaster, false));
+        response.setMessage(validateInitialization(session, riSetup, riRecord, req, itemMaster));
         return response;
     }
 
-    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
+    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         List<String> warningsAccepted = req.getUserAcceptedWarnings();
@@ -2310,7 +2310,7 @@ public class ReceivingInspectionService {
             String usePoLine = ("O".equals(riRecord.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi())) ? "F" : "T";
             resultPair = validationService.validatePO(
                     session, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum(), businessUnit,
-                    usePoLine, validationType, isFromInterface);
+                    usePoLine, validationType, false);
             addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
         }
 
