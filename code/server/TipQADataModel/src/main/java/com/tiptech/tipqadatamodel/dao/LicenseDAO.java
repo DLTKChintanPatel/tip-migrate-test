@@ -48,6 +48,7 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static org.springframework.util.Assert.isNull;
 
 
@@ -514,8 +515,9 @@ public class LicenseDAO extends BaseDAO {
             criteria.orderBy(builder.desc(maxPingTimeExpr));
     
             List<Tuple> auditList = session.createQuery(criteria).list();
-            
-            businessUnitList.addAll(auditList.stream().map(item -> item.get(0).toString()).toList());
+            if(!isListNullOrEmpty(auditList)) {
+                businessUnitList.addAll(auditList.stream().map(item -> item.get(0).toString()).toList());
+            }
         } catch (Exception ex) {
             logger.error(ex);
             throw ex;

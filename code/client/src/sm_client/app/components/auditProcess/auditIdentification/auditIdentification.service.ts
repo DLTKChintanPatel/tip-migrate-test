@@ -94,7 +94,7 @@ export class AuditIdentificationService {
         );
     }
 
-    auditInitiate(params: AuditInitiateRequestDTO) {
+    auditInitiate(params: AuditInitiateRequestDTO): Observable<CreateOrUpdateAuditRequestDTO> {
         return this.angularDataService.auditInitiate(params).pipe(
             map(res => res.body)
         );

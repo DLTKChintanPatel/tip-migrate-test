@@ -51,7 +51,7 @@
       </column>
     </property>
     <property name="certificateNum" type="string">
-      <column length="30" name="CERTIFICATE_NUM">
+      <column length="60" name="CERTIFICATE_NUM">
         <comment>Certification Number: A user-defined field that can contain alpha numeric values.</comment>
       </column>
     </property>
