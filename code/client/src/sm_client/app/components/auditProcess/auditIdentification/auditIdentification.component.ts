@@ -312,8 +312,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.auditParams) {
             this.domain.setAuditIdentificationParams(this.auditParams);
         }
-        if (this.domain.getAuditIdentificationParams()?.auditTypeCode) {
-            this.loadUILayoutIdentification(this.domain.getAuditIdentificationParams().auditTypeCode, this.domain.getAuditIdentificationParams().auditTypeRev);
+
+        const auditParams = this.domain.getAuditIdentificationParams();
+        if (auditParams?.auditTypeCode) {
+            const amTypeRev = auditParams.auditTypeRev ?? auditParams.typeRev;
+            this.loadUILayoutIdentification(auditParams.auditTypeCode, amTypeRev);
         }
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -543,13 +546,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     loadUILayoutIdentification(auditType: string, revision: number) {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
+        let amTypeBusinessUnit = this.domain.getAmType() ? this.domain.getAmType().businessUnit : null;
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     auditType,
                 "typeRev":      revision,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": amTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
