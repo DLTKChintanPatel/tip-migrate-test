@@ -1782,7 +1782,19 @@ public class DashboardService {
                 result.set(i, temp);
             }
         }
-        
+
+        result.removeIf(r ->
+                acIdsBums.stream()
+                        .anyMatch(a ->
+                                a.getBusinessUnit().equals(r.getBusinessUnit()) &&
+                                        a.getLoginid().equals(r.getLoginid()) &&
+                                        "F".equals(a.getAllowBuAccess())
+                        ) &&
+                        r.hasAnyNonZeroCount() == false
+        );
+
+
+
         response.setDashboardAssignedToCountList(result);
         return response;
     }
