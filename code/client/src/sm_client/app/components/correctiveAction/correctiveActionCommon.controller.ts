@@ -180,7 +180,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             .then(data => {
                 if (data?.caResults && (!data.message || data.messageType === 'INFO')) {
                     this.updateDomainData(data);
-                    this.domain.clearPreviousStateData();
+                    if(!this.domain.allowPreviousModule){
+                        this.domain.clearPreviousStateData();
+                    }
                     this.domain.dispatchEvent('CA_RECORD_CHANGED');
                     this.setCaTypeAllowEdit();
                 }
