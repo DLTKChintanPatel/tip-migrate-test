@@ -749,7 +749,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         gridConfig.columns = this.receivingInspectionCriteriaService.getReceivingInspectionCriteriaColumns( this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain.RICriteriaListData, this.inspectionData, this.canEditCriteriaGridAndResults, this);
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
-            "mode":            "infinite",
+            "mode":            "standard",
             "showScrollbar":   "always",
             "useNative":       false,
             "scrollByContent": true,
