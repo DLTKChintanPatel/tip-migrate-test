@@ -321,7 +321,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncTraceableHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
-        this.ncLineItem = { "childNc": {} };
+        this.ncLineItem = {};
 
         this.ncData = {};
         this.ncType = {};
@@ -2660,7 +2660,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "ncDesc":                     '',
                 "ncInvestigation":            '',
                 "responsibleUser":            null,
-                "childNc":                    {},
             };
         if (this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A') {
             this.ncLineItem.ncDesc = lodash.cloneDeep(this.ncRecord.ncSummary);
@@ -3798,9 +3797,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
-                    }
-                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
-                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;

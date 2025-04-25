@@ -91,6 +91,17 @@
     <listener>
         <listener-class>com.tiptech.tipqaweb.listener.TipServletContextListener</listener-class>
     </listener>
+    
+    <!-- Cache Control Filter to prevent browser caching -->
+    <filter>
+        <filter-name>cacheControlFilter</filter-name>
+        <filter-class>com.tiptech.tipqaweb.security.CacheControlFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>cacheControlFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
 	<error-page>
 		<location>/WEB-INF/generalError.html</location>
 	</error-page>

@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o210519k';
   res := update_begin_step(filename, '10.0.0.16');
@@ -66,8 +68,8 @@ BEGIN
 		'CREATE OR REPLACE TRIGGER RSK_CUSTOM_DATA_TRG BEFORE INSERT ON RSK_CUSTOM_DATA FOR EACH ROW
 		WHEN ((NEW.RSK_CUSTOM_DATA_PK IS NULL) OR (NEW.RSK_CUSTOM_DATA_PK < 1)) BEGIN :NEW.RSK_CUSTOM_DATA_PK := RSK_CUSTOM_DATA_SEQ.NEXTVAL; END;';
 	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
+	  WHEN object_exists THEN NULL;
+	  WHEN editionable_error THEN NULL;
 	END;
 
 
