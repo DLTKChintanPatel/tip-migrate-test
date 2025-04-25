@@ -5,7 +5,6 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map, mapTo } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';
 import { LoggedInUsersResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersResponseDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -30,8 +29,8 @@ export class LoggedInUsersListService {
         );
     }
 
-    getModuleLicenseUsageData(params: BaseRequestDTO): Observable<LoggedInUsersResponseDTO> {
-        return this.angularDataService.getModuleLicenseUsageData(params).pipe(
+    getModuleLicenseUsageData(): Observable<LoggedInUsersResponseDTO> {
+        return this.angularDataService.getModuleLicenseUsageData().pipe(
             map(response => response.body)
         );
     }

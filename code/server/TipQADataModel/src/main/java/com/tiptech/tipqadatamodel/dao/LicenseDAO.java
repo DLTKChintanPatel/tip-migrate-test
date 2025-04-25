@@ -47,7 +47,6 @@ import java.util.Arrays;
 import java.util.Base64;
 import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static org.springframework.util.Assert.isNull;
 
@@ -64,8 +63,8 @@ public class LicenseDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(LicenseDAO.class);
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
     
     @Autowired
     private GSetupDAO gSetupDAO;
@@ -118,33 +117,26 @@ public class LicenseDAO extends BaseDAO {
 
     public synchronized boolean recordHourlyCount(Date timeNow) {
         Session session = sessionFactory.getCurrentSession();
-        List<String> businessUnitList = businessUnitDAO.getAllBusinessUnitList().stream().map(businessUnit -> businessUnit.getBusinessUnit()).collect(Collectors.toList());
-        businessUnitList.add("!!!");
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dateHour", timeNow));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", "!!!"));
+        GAuditHourlyCnt gAuditHourlyCnt = querySingle(session, GAuditHourlyCnt.class, conditions);
 
-        for(int i = 0; i<businessUnitList.size();i++) {
-            String businessUnit = businessUnitList.get(i);
-            List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, "dateHour", timeNow));
-            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-            GAuditHourlyCnt gAuditHourlyCnt = querySingle(session, GAuditHourlyCnt.class, conditions);
-
-            if(gAuditHourlyCnt == null) {
-                logger.debug("recordHourlyCount != null");
-                insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "T", businessUnit);    // workflow: TIPQA
-                insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "S", businessUnit);    // workflow: TIPSFE
-                insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "R", businessUnit);    // workflow: READONLY
-            } else {
-                logger.info("Recording hourly user count skipped");
-            }
+        if(gAuditHourlyCnt == null) {
+            logger.debug("recordHourlyCount != null");
+            insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "T");    // workflow: TIPQA
+            insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "S");    // workflow: TIPSFE
+            insertGAuditHourlyCntForSpecificWorkFlow(session, timeNow, "R");    // workflow: READONLY
+        } else {
+            logger.info("Recording hourly user count skipped");
         }
-
 
         return true;
     }
     
-    private void insertGAuditHourlyCntForSpecificWorkFlow(Session session, Date timeNow, String workflow, String businessUnit) {
+    private void insertGAuditHourlyCntForSpecificWorkFlow(Session session, Date timeNow, String workflow) {
 
-        List<Object[]> list = getTotalLoggedInUserListForCounting(session, workflow, businessUnit);
+        List<Object[]> list = getTotalLoggedInUserListForCounting(session, workflow);
 
         long totalUser = 0;
 
@@ -170,7 +162,7 @@ public class LicenseDAO extends BaseDAO {
                 GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
                 hourlyCount.setDateHour(timeNow);
                 hourlyCount.setUserCount(Long.valueOf(totalUser));
-                hourlyCount.setBusinessUnit(businessUnit);
+                hourlyCount.setBusinessUnit("!!!");
                 hourlyCount.setWorkflow(workflow);
                 session.save(hourlyCount);
             } catch(Exception ex) {
@@ -179,29 +171,18 @@ public class LicenseDAO extends BaseDAO {
         }
     }
 
-    public List<Object[]> getTotalLoggedInUserListForCounting(Session session, String workflow, String businessUnit) {
+    public List<Object[]> getTotalLoggedInUserListForCounting(Session session, String workflow) {
 
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT DISTINCT ga.OSUSER, ga.MACHINE, asge.VIEW_ONLY_SECURITY_GROUP, ga.MODULEID FROM  G_AUDIT ga \n");
         sql.append("INNER JOIN   AC_ID_SECGRP_REL aisr on aisr.LOGINID  = ga.LOGINID and aisr.BUSINESS_UNIT = ga.BUSINESS_UNIT \n");
         sql.append("INNER JOIN AC_SECURITY_GROUP asg on asg.SECURITY_GROUP = aisr.SECURITY_GROUP  and asg.BUSINESS_UNIT = aisr.BUSINESS_UNIT \n");
         sql.append("INNER JOIN AC_SECURITY_GROUP_EXT asge on asge.AC_SECURITY_GROUP_PK = asg.AC_SECURITY_GROUP_PK \n");
-        if(!businessUnit.equals("!!!")) {
-            sql.append("where ga.BUSINESS_UNIT = :businessUnit");
-        }
         if(workflow.equals("R")) {
-            if(!businessUnit.equals("!!!")) {
-                sql.append(" and ga.READ_ONLY = 'T'");
-            } else {
-                sql.append("where ga.READ_ONLY = 'T'");
-            }
+            sql.append("where ga.READ_ONLY = 'T'");
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        if(!businessUnit.equals("!!!")) {
-            query.setParameter("businessUnit", businessUnit);
-        }
-
         return query.getResultList();
     }
 
