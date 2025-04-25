@@ -89,7 +89,7 @@
         <column name="MANUFACTURER" length="25"/>
     </property>
     <property name="manufacturerSn" type="string">
-        <column name="MANUFACTURER_SN" length="20"/>
+        <column name="MANUFACTURER_SN" length="40"/>
     </property>
     <property name="modelNum" type="string">
         <column name="MODEL_NUM" length="50"/>
