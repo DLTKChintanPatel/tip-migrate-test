@@ -624,7 +624,7 @@
             <div class="row">
                 <input id='inventory37' capitalize="true" [disabled]="domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly"
                        (ngModelChange)="dataChanged()" class="form-control" type="text"
-                       [(ngModel)]="record.certificateNumber" maxlength="50"
+                       [(ngModel)]="record.certificateNumber" maxlength="60"
                        style="width:80%" name="none" autocomplete="off"
                        (focus)="helpModalListener(vari[0].CERTIFICATE_NUMBER, 'CERTIFICATE_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:39')">
             </div>
