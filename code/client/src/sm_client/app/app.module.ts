@@ -171,8 +171,6 @@ export function initializeApp(restService: RestService, angularDataService: Angu
             window.localStorage.removeItem('overConsumptionWarningDetail');
             window.localStorage.removeItem('whoApproved');
             window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
-            window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
-            window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
         }
         // userService.validateUser(data).then(user => {
         //   angularDataService.initLanguate();
