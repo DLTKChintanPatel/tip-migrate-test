@@ -53,7 +53,7 @@
         <column name="CAL_INT_OR_EXT" length="1" not-null="true" default="'I'"/>
     </property>
     <property name="certificateNum" type="string">
-        <column name="CERTIFICATE_NUM" length="30"/>
+        <column name="CERTIFICATE_NUM" length="60"/>
     </property>
     <property name="frequency" type="java.lang.Long">
         <column name="FREQUENCY" precision="10" scale="0"/>
