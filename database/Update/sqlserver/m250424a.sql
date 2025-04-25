@@ -13,7 +13,7 @@ DECLARE @filename VARCHAR(10)
 DECLARE @res INT
 DECLARE @ex INT
 SELECT @filename = 'o250424a'
-EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
+EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.1';
 IF @res = 1
 BEGIN
     PRINT 'skipped ' + @filename 
