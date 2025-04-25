@@ -6,7 +6,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { ExtendedRiSetup } from "../../../riAdministration/riParameters/riParameters.domain";
-import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 @Injectable({
     providedIn: 'root',
 })
@@ -493,7 +493,7 @@ export class RiAuditTrailService {
             "dataField":          'shelfLifeExpire',
             "caption":            lang['SHELF_LIFE_EXPIRATION'],
             "calculateCellValue": (data) => {
-                let cellValue = (data) ? this.dateToFrmtDateDetailed(data.shelfLifeExpire) : '';
+                let cellValue = (data) ? dateToFrmtDateDetailed(data.shelfLifeExpire) : '';
                 return cellValue;
             },
         },
@@ -596,35 +596,6 @@ export class RiAuditTrailService {
         }
         return columns;
     }
-
-    dateToFrmtDateDetailed(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let str = "" + (date.getMonth() + 1);
-            let pad = "00";
-            let month = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getDate();
-            let day = pad.substring(0, pad.length - str.length) + str;
-            pad = "0000";
-            str = "" + date.getFullYear();
-            let year = pad.substring(0, pad.length - str.length) + str;
-            pad = "00";
-            str = "" + date.getHours();
-            let hours = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getMinutes();
-            let minutes = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getSeconds();
-            let seconds = pad.substring(0, pad.length - str.length) + str;
-            let amOrPm = parseInt(hours) >= 12 ? ' pm' : ' am';
-
-            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
-            return frmtDate;
-        } else {
-            return null;
-        }
-    }
-
-   
 }
 
 
