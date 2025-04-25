@@ -49,6 +49,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 
 
 /**
@@ -518,8 +519,9 @@ public class LicenseDAO extends BaseDAO {
             criteria.orderBy(builder.desc(maxPingTimeExpr));
     
             List<Tuple> auditList = session.createQuery(criteria).list();
-            
-            businessUnitList.addAll(auditList.stream().map(item -> item.get(0).toString()).toList());
+            if(!isListNullOrEmpty(auditList)) {
+                businessUnitList.addAll(auditList.stream().map(item -> item.get(0).toString()).toList());
+            }
         } catch (Exception ex) {
             logger.error(ex);
             throw ex;

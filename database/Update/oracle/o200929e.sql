@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200929e';
   res := update_begin_step(filename, '10.0.0.15');
@@ -69,6 +71,8 @@ BEGIN
 			WHEN ((NEW.G_CATEGORY_PK IS NULL) OR (NEW.G_CATEGORY_PK < 1)) BEGIN :NEW.G_CATEGORY_PK := G_CATEGORY_SEQ.NEXTVAL; END;';
 		EXCEPTION
 		WHEN object_exists THEN
+			NULL;
+		WHEN editionable_error THEN 
 			NULL;
 		END;
 

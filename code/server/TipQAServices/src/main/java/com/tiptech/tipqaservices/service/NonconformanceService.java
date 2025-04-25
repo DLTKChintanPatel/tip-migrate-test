@@ -4847,6 +4847,25 @@ public class NonconformanceService {
                     if (isNullorEmpty(response.getMessage()) && !req.isOnlyValidating()) {
                         this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
                     }
+
+                    String newWhoResp = "";
+                    List<String> businessUnits  = businessUnitService.getChildParentBusinessUnitList(nonconformObj.getBusinessUnit());
+                    List<TaskPlanDataDTO> taskplanList = nonconformanceTaskDAO.getTaskPlanDataForSQM(businessUnits, nonconformObj.getNcsn() , null, null, null);
+                    taskplanList.sort(Comparator.comparing(TaskPlanDataDTO::getTaskSequence).thenComparing(TaskPlanDataDTO::getNcLetter).thenComparing(TaskPlanDataDTO::getLineNumber));
+
+                    for (TaskPlanDataDTO taskPlanData : taskplanList) {
+                        NcTaskPlanDTO ncTaskPlanDTO = new NcTaskPlanDTO();
+                        BeanUtils.copyProperties(taskPlanData, ncTaskPlanDTO);
+
+                        if (!nonconformanceTaskService.isTaskPlanCompleted(ncTaskPlanDTO)) {
+                            newWhoResp = taskPlanData.getAssignTo();
+                            break;
+                        }
+                    }
+
+                    if(!isNullorEmpty(newWhoResp)) {
+                        nonconformObj.setNcWhoResp(newWhoResp);
+                    }
                 }
                 break;
             case CLS:

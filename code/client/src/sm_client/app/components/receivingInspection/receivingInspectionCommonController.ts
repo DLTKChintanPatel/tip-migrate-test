@@ -6,7 +6,7 @@ import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
@@ -20,7 +20,6 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
@@ -1439,7 +1438,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             params.riRecord.srcDateInserted = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
         }
         params.validationNotRequired = true;
-        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate));
+        params.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(params.calculatedShelfLifeExpirationDate);
         return firstValueFrom(this.receivingInspectionService.updateRiIdentificationRecord(params)).then(data => {
             if (data.message) {
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
@@ -1610,10 +1609,10 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
-            params.riRecord.dateInsp = dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-            params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-            params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
-            params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+            params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateInsp);
+            params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateCreated);
+            params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
+            params.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(params.calculatedShelfLifeExpirationDate);
             if(this.domain.editClosedComment) {
                 params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
                 this.domain.editClosedComment = "";

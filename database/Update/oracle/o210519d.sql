@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o210519d';
   res := update_begin_step(filename, '10.0.0.16');
@@ -302,8 +304,8 @@ BEGIN
 		'CREATE OR REPLACE TRIGGER RSK_TYPE_HIST_TRG BEFORE INSERT ON RSK_TYPE_HIST FOR EACH ROW
 		WHEN ((NEW.RSK_TYPE_HIST_PK IS NULL) OR (NEW.RSK_TYPE_HIST_PK < 1)) BEGIN :NEW.RSK_TYPE_HIST_PK := RSK_TYPE_HIST_SEQ.NEXTVAL; END;';
 	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
+	  WHEN object_exists THEN NULL;
+	  WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------

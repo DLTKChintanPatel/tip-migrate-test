@@ -62,6 +62,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
   sequence_dose_not_exist EXCEPTION;
   PRAGMA EXCEPTION_INIT(sequence_dose_not_exist, -2289);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o220601b';
   res := update_begin_step(filename, '10.0.0.17');
@@ -102,8 +104,8 @@ BEGIN
 		  Execute Immediate
 			'CREATE OR REPLACE TRIGGER G_SKILL_LEVEL_OVERRIDE_TRG BEFORE INSERT ON G_SKILL_LEVEL_OVERRIDE_2 FOR EACH ROW WHEN ((NEW.SKILL_LEVEL_OVR_PK IS NULL) OR (NEW.SKILL_LEVEL_OVR_PK < 1))  BEGIN :NEW.SKILL_LEVEL_OVR_PK :=  G_SKILL_LEVEL_OVERRIDE_SEQ.NEXTVAL;END;';
 		  EXCEPTION
-			  WHEN trigger_exist OR object_exists THEN
-				NULL;
+			  WHEN trigger_exist OR object_exists THEN NULL;
+			  WHEN editionable_error THEN NULL;
 		END;
 		
 	  -- ----------------------------------------------------------------------
