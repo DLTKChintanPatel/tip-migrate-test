@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
     mods by: Enosis
-       date: 04/25/2025
+       date: 04/11/2025
    versions: 10.19.1
       issue: 2302422
        desc: Updating G_UI_ELEMENTS_REVISION column to NULL in G_UI_RECORDS_TO_ELEMENTS table for the screens where data can be imported.
