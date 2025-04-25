@@ -189,55 +189,6 @@
     </div>
 </div>
 
-<!-- Expired Material Authorization Override Modal -->
-<div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
-            </div>
-            <div class="modal-body">
-                <div *ngIf="errorMessageShow" style="color: red"><span>{{ getVariMessage(authenticateWarningMessage) }}</span></div>
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
-                        <label >{{ vari[0].LOGIN_ID }}</label>
-                    </div>
-                    <div class="col-sm-3">
-                        <input id="loginIdInput" type="text" [(ngModel)]="supervisorLoginId" class="form-control" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrillDown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                    </div>
-                    <div class="col-sm-2">
-                        <label >{{ vari[0].PASSWORD }}</label>
-                    </div>
-                    <div class="col-sm-3">
-                        <input id="passwordInput" type="password" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class=" col-sm-offset-9 col-sm-2">
-                        <button id="authenticateSupervisor" type="button" class="btn btn-sm btn-primary" (click)="validateSupervisor()">{{vari[0].AUTHENTICATE }}</button>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
-                        <label class="wrap-lablel" style="width:80px;" title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                        <textarea class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
-                        <tip-attachment-bar #resultsAttachment
-                            [vari]="vari"
-                            [(settings)]="resultsAttachSettings"
-                            (saveAttachmentGrp)="saveResultAttachments($event)">
-                        </tip-attachment-bar>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id='tcmTransactionOutButton15' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelOverride()">{{vari[0].CANCEL}}</button>
-                <button id='tcmTransactionOutButton16' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- TCM Filtered Work Order BOM Modal -->
 <div class="modal" id="tcmFilteredWorkOrderBomModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:1140px;">
@@ -425,6 +376,5 @@
     statusType="IN"
     (onOkClicked)="selectInventoryItemNumberFindClickOK($event)">
 </tip-inventory-item-number-find-form>
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari[0]"></tip-download-file>
 <tip-transaction-in-and-out-warning [lang]="vari[0]" *ngIf="transactionInAndOutWarningModal.componentLoaded" (onOkClicked)="transactionInAndOutWarningModalClickOk($event)"></tip-transaction-in-and-out-warning>

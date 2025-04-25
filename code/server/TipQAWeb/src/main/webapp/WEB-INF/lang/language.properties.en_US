@@ -10418,9 +10418,6 @@ THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN=The Inventory I
 THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT=The Inventory Item's Inventory Status (%1%) is set to Prevent Check-Out
 THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID=The Inventory Item's Inventory Status is invalid
 THE_INVENTORY_ITEM_NUMBER_CANNOT_BE_TRANSACTED_WITH_NO_SHELF_LIFE_EXPIRATION_DATE_WITH_A_PRE_RELEASE_NUMBER_ENTERED_AUTHORIZING_THE_USE=The Inventory Item Number cannot be transacted with no Shelf Life Expiration Date with a Pre Release Number entered authorizing the use
-THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED=The Inventory Item Number Shelf Life Days Expiration Date has expired
-THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION=The Inventory Item Number Shelf Life Expiration Date has expired or is near expiration.
-THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_WARN=The Inventory Item Number Shelf Life Expiration Date has expired or is near expiration. Do you wish to continue?
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN=The Inventory Item Number Shelf Life Expiration Date is near expiration. Do you wish to continue?
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED=The Inventory Item Number Shelf Life WIP Expiration Date has expired
 THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED=The Inventory record has expired material and cannot be transacted
@@ -12304,4 +12301,6 @@ LEARNING_HUB=Learning Hub
 PRINT_CURRENT_RECORD=Print Current Record
 PRINT_SELECTED_NONCONFORMANCES=Print selected Nonconformance(s)
 ONLY_PRINT_SELECTED_LINES_ON_REPORT=Only Print Selected Letter/Lines on Report
+SHELF_LIFE_EXPIRED = The Shelf-Life Expiration Date (%1%) has expired and material cannot be checked out.
+SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION_WARN = The Inventory Item Number Shelf Life Expiration Date (%1%) has expired or is near expiration. Do you wish to continue?
 
