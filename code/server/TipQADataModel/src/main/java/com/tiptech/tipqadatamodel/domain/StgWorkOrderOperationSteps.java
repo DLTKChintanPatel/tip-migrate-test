@@ -6,9 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Lob;
 import lombok.AllArgsConstructor;
 
 import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
 
 @AllArgsConstructor
@@ -27,7 +34,13 @@ public class StgWorkOrderOperationSteps extends StgBase {
     private String priorityOverrideType;
     private String skillLevel;
     private String launchExternalType;
-    private String operationRemarks;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "OPERATION_REMARKS", columnDefinition = "CLOB", nullable = true)
+    private Clob operationRemarksClob;
+    private String operationRemarks;     // Non-DB field
     private String altOperation;
     private String operationDesc;
     private String opControlInspection;
@@ -152,12 +165,22 @@ public class StgWorkOrderOperationSteps extends StgBase {
         this.launchExternalType = launchExternalType;
     }
 
+    public Clob getOperationRemarksClob() {
+        return operationRemarksClob;
+    }
+
+    public void setOperationRemarksClob(Clob operationRemarksClob) throws SQLException {
+        this.operationRemarksClob = operationRemarksClob;
+        this.operationRemarks = clobToString(operationRemarksClob);
+    }
+
     public String getOperationRemarks() {
         return operationRemarks;
     }
 
-    public void setOperationRemarks(String operationRemarks) {
+    public void setOperationRemarks(String operationRemarks) throws SQLException {
         this.operationRemarks = operationRemarks;
+        this.operationRemarksClob = stringToClob(operationRemarks);
     }
 
     public String getAltOperation() {
