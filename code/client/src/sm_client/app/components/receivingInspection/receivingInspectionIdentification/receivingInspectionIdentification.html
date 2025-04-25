@@ -31,7 +31,7 @@
                     </div>
                 </fieldset>
             </div>
-            <div class="tipitem margin-betn-divs" *ngIf="domain.modifiedRiIdentRec?.riRecord?.inspOrigin != 'S'">
+            <div class="tipitem margin-betn-divs">
                 <div class=" col-md-12">
                     <button id='receivingInspectionIdentificationButton3' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !canAddOrRemoveSerial()"
                         (click)="openAddOrRemoveSerialModal()">{{vari[0].ADDREMOVE_SN}}</button>

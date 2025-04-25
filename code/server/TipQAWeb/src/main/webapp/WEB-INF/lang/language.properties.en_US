@@ -2942,7 +2942,7 @@ DEFAULT_UID_REGISTRY_OUTPUT_DIRECTORY=Default UID Registry Output Directory
 DEFAULT_VALUE_FOR_ALLOW_REVISION_DIFF_FIELD=Default value for Allow Revision Difference field
 DEFAULT_VALUE_FOR_REVISION_SUPERSEDES_PREVISION_REVISIONS_CHECK_BOX=Default Value for  Revision Supersedes Previous Revisions Check box
 DEFECT=Defect
-DEFECTQTY=Defect_Qty
+DEFECTQTY=Defect Qty
 DEFECTS=Defects
 DEFECTS_PER_MILLION_RATING_WEIGHT=Defects per Million Rating Weight
 DEFECT_CODE=Defect Code
@@ -12305,4 +12305,6 @@ ENTER_VALID_ASSET_NUMBER_FOR_TRANSACTION_BEFORE_CONTINUING=The Asset Number Ente
 PRINT_CURRENT_RECORD=Print Current Record
 PRINT_SELECTED_NONCONFORMANCES=Print selected Nonconformance(s)
 ONLY_PRINT_SELECTED_LINES_ON_REPORT=Only Print Selected Letter/Lines on Report
-
+NON_SERIALIZED_WARN_MSG_PREVENT=The Traceability Method being used requires %1% for the lot quantity.
+NON_SERIALIZED_WARN_MSG_SOFT=The Traceability Method being used requires %1% for the lot quantity. \n Do you wish to continue?
+LOT_HEAT_DATE = Lot Code/ Date Code/ Heat Code

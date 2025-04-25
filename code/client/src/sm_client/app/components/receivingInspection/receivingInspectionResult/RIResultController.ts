@@ -8,7 +8,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
@@ -30,7 +30,6 @@ import { RiResultSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
@@ -245,10 +244,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                data.riRecord.dateInsp = dateToFrmtDate(data.riRecord.dateInsp); //data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
+                data.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(data.riRecord.dateInsp);
                 this.domain.riIdentRec = data;
                 if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(data) ?? {};
                 if (!this.domain.modifiedRiIdentRec.riRecord) {
@@ -1132,9 +1131,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.editClosedComment = self.domain.editClosedComment;
             self.domain.editClosedComment = "";
         }
-        params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
-        params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
-        params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
+        params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateInsp);
+        params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateCreated);
+        params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
         if (self.domain.modifiedRiIdentRec.riRecord.resultText != self.domain.riIdentRec.riRecord.resultText) {
             params.inspectorMemoText = self.domain.modifiedRiIdentRec.riRecord.resultText;
             params.inspectorMemoChanged = true;
@@ -1976,7 +1975,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
                 if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec) ?? {};
                 if (!this.domain.modifiedRiIdentRec.riRecord) {
@@ -1989,8 +1988,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     formatDate(riRecord) {
-        riRecord.dateInsp = dateToFrmtDate(riRecord.dateInsp);
-        riRecord.dateCreated = dateToFrmtDate(riRecord.dateCreated);
+        riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(riRecord.dateInsp);
+        riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(riRecord.dateCreated);
     }
 
     openZoomMemo( ) {

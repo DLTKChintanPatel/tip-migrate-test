@@ -11269,7 +11269,7 @@ stgSpecificCriteria.getSiteCode() : null,
         if(className.equals(GRepairOrders.class)) {
             properties = new String[] {"dateCreated", "dateClosed"};
         } else if(className.equals(RiRecord.class)) {
-            properties = new String[] {"dateRec", "dateCompleted"};
+            properties = new String[] {"dateRec", "dateCompleted", "dueDate"};
         } else if (className.equals(SnBomLower.class)) {
             properties = new String[] {"llEffectStartDate", "llEffectEndDate", "llComponentReleaseDate"};
         } else if(className.equals(GWorkOrders.class)) {
@@ -11282,7 +11282,6 @@ stgSpecificCriteria.getSiteCode() : null,
         for(String property : properties) {
             propertiesMap.put(property, true);
         }
-        propertiesMap.put("hostLastImportDate",true);
         timezoneConversionFieldMap.put(className, propertiesMap);
         return propertiesMap;
     }

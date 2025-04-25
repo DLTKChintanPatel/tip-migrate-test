@@ -16,6 +16,11 @@ public class ValidationResponse {
     public ValidationResponse() {
     }
 
+    public ValidationResponse(String fieldName, String validationType) {
+        this.fieldName = fieldName;
+        this.validationType = validationType;
+    }
+
     public ValidationResponse(String fieldName, String validationType, String letter) {
         this.fieldName = fieldName;
         this.validationType = validationType;
