@@ -292,7 +292,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     labelHeader: string;
     isNcWorkFlowResolved: boolean;
     isFromPartialBatchComplete: boolean;
-    hasNonOutTransaction: boolean;
+    hasNonOutMaterial: boolean;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -4478,7 +4478,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     isAllowedNegativeAllocationOnly(): boolean {
-        return this.isInactiveInventoryItemNumber || this.hasNonOutTransaction;
+        return this.isInactiveInventoryItemNumber || this.hasNonOutMaterial;
     }
 
     transactionTypeDropDownChange(): void {

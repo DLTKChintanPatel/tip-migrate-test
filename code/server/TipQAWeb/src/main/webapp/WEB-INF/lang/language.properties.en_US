@@ -7409,7 +7409,6 @@ PLEASE_ENTER_NC_TYPE=Please select NC Type.
 PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE=Please enter New Route Code before continuing
 PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE=Please enter greater then Zero New Route Code Number before continuing
 PLEASE_ENTER_NOTIFICATION_DESCRIPTION=Please enter 'Notification Description'
-PLEASE_ENTER_OUT_STATUS_INVENTORY=The Inventory Item's Inventory Status (%1%) is set to an "In" Status and cannot be Allocated to a Work Order
 PLEASE_ENTER_PASSFAIL_TO_CONTINUE=Please enter a Pass or Fail before continuing
 PLEASE_ENTER_PERSONNEL_ID=Please enter a valid Personnel Id.
 PLEASE_ENTER_PERSONNEL_TYPE=Please enter a valid Personnel Type.

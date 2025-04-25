@@ -326,27 +326,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         }
                     });
                     return;
-                } else if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "TCM_MAT_ALLOC_OVERRIDE") {
-                    console.log("Module = " + window.localStorage.getItem("moduleName"));
-                    this.overConsumptionAuthorizationFromTransactionModal =  true;
-                    let params: any = {
-                        "loginId":                   this.userData.loginId,
-                        "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),
-                        "ssoUser":                   true
-                    };
-
-                    this.angularDataService.supervisorAuthenticateForSamlUsers(params).subscribe(data => {
-                        console.log ("Data" + data);
-                        if ( data.message) {
-                            this.warningMessage =  this.getVariMessage(data.message);
-                            console.log(data.message);
-                            showModal('#generalWarnOk');
-                        } else {
-                            this.supervisorAuthenticateSuccess = true;
-                            showModal('#supervisorOverride');
-                        }
-                    });
-                    return;
                 }
             }
         }
@@ -621,21 +600,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     }
                 });
             });
-        } else if (window.localStorage.getItem("moduleName") == "TCM_MAT_ALLOC_OVERRIDE" && this.overrideComments) {
-            let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers')) : [];
-            let record: any = {};
-            record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberTcmMatAlloc");
-            record.overrideComments = this.overrideComments;
-            record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp;
-            inventoryOverrideItemNumbers.push(record);
-            window.localStorage.setItem('inventoryOverrideTcmMatAllocItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
-            window.localStorage.setItem('whoApproved', this.userData.loginId);
-			hideModal("#supervisorOverride");
-            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
-            showModal("#generalWarnOk");
-			setTimeout(() => {
-                this.clearMaterialExpLocalStorage();
-            }, 300);
         } else if (window.localStorage.getItem("moduleName") == "SFE_MAT_ALLOC_SUPERVISOR_OVERRIDE" && this.overrideComments) {
             let inventoryOverrideItemNumbers = window.localStorage.getItem('sfeMatAllocationItemNumbers') != null ? JSON.parse(window.localStorage.getItem('sfeMatAllocationItemNumbers')) : [];
             let record: any = {};
