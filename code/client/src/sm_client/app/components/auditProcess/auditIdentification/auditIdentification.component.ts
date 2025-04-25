@@ -1844,11 +1844,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getFieldsForDrawingAsterisks() {
         return [
-            {requiredField: "location", validationField: "locationValidate"},
-            {requiredField: "supplier", validationField: "supplierValidate"},
-            {requiredField: "factoryCode", validationField: "factoryValidate"},
             {requiredField: "programCode", validationField: "programValidate"},
-            {requiredField: "project", validationField: "projectValidate"},
             {requiredField: "fracasIdentifier", validationField: "fracasValidate"},
             {requiredField: "customerNumber", validationField: "customerValidate"},
             {requiredField: "summary", validationField: "forceSummary"},
@@ -1865,11 +1861,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.lookUpUIElementById.get(fieldObj.requiredField).isRequired = true;
                 }
             });
-
-            this.lookUpUIElementById.get("siteCode").isRequired = false;
-            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById.get("supplier").isRequired == true) {
-                this.lookUpUIElementById.get("siteCode").isRequired = true;
-            }
 
             this.lookUpUIElementById.get("scheduledDate").isRequired = false;
             if (!this.lookUpUIElementById.get("scheduledDate").isReadOnly) {
@@ -1979,15 +1970,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getValidationFieldWithCorrespondingAmRecordField() {
         return [
-            {requiredField: "location", amRecordBindField: "location"},
-            {requiredField: "supplier", amRecordBindField: "supplier"},
-            {requiredField: "factoryCode", amRecordBindField: "factoryCode"},
             {requiredField: "programCode", amRecordBindField: "programCode"},
-            {requiredField: "project", amRecordBindField: "project"},
             {requiredField: "fracasIdentifier", amRecordBindField: "fracasIdentifier"},
             {requiredField: "customerNumber", amRecordBindField: "customerNumber"},
             {requiredField: "summary", amRecordBindField: "summary"},
-            {requiredField: "siteCode", amRecordBindField:"siteCode"},
             {requiredField: "scheduledDate", amRecordBindField:"scheduledDate"},
             {requiredField: "customerName", amRecordBindField: "customerName"}
         ];
@@ -2675,31 +2661,31 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
 
         this.isLocationCodeReq = false;
-        if (this.lookUpUIElementById.get("location").isRequired == true) {
+        if (this.amTypeData?.locationValidate == 'V') {
             this.isLocationCodeReq = true;
         }
 
         this.isSupplierReq = false;
-        if (this.lookUpUIElementById.get("supplier").isRequired == true) {
+        if (this.amTypeData?.supplierValidate == 'V' || this.amTypeData?.reqSupSiteCode == 'T') {
             this.isSupplierReq = true;
         }
 
         this.isFactoryCodeReq = false;
-        if (this.lookUpUIElementById.get("factoryCode").isRequired == true) {
+        if (this.amTypeData?.factoryValidate == 'V') {
             this.isFactoryCodeReq = true;
         }
 
         this.isProjectReq = false;
-        if (this.lookUpUIElementById.get("project").isRequired == true) {
+        if (this.amTypeData?.projectValidate == 'V') {
             this.isProjectReq = true;
         }
 
         this.isSiteCodeReq = false;
-        if (this.lookUpUIElementById.get("siteCode").isRequired == true) {
+        if (this.amTypeData?.siteCodeValidate == 'V' || this.amTypeData?.reqSupSiteCode == 'T') {
             this.isSiteCodeReq = true;
         }
 
-        this.isFromPreview = isPreview ? true : false;
+        this.isFromPreview = isPreview;
         if (isPreview) {
             showModal('#setAuditParams');
         } else {
@@ -2721,13 +2707,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.isFromInitiate = false;
     }
 
-    clickOkSetAuditParameters(isPreview: boolean = false) {
-        if (this.domain && this.domain.getAmType() && this.domain.getAmType().reqSupSiteCode == 'T' &&
+    clickOkSetAuditParameters(userAcceptedAllWarnings = false): void {
+        if (this.amTypeData?.reqSupSiteCode == 'T' &&
             (!this.setParams.siteCode || !this.setParams.supplier)) {
             this.warningMessage = this.getVariMessage("SUPPLIER_SITECODE_REQ_ON_AM_INITIATE");
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.isFromPreview = false;
-            this.isFromInitiate = false;
             return;
         }
 
@@ -2735,24 +2719,27 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.angularDataService.addMRUEntry('supplierMRU', this.setParams.supplier);
         }
         let params: AuditInitiateRequestDTO = {
-            "amsn":         this.auditIdentificationData.amRecord.amsn,
-            "supplier":     this.setParams.supplier,
-            "siteCode":     this.setParams.siteCode,
-            "project":      this.setParams.project,
-            "locationCode": this.setParams.locationCode,
-            "factoryCode":  this.setParams.factoryCode,
-            "auditType":    this.auditIdentificationData.amRecord.auditType,
-            "typeRev":      this.auditIdentificationData.amRecord.auditTypeRev,
-            "businessUnit": this.userData.businessUnit,
-            "isPreview":    isPreview ? true : false
+            "amsn":                    this.auditIdentificationData.amRecord.amsn,
+            "supplier":                this.setParams.supplier,
+            "siteCode":                this.setParams.siteCode,
+            "project":                 this.setParams.project,
+            "locationCode":            this.setParams.locationCode,
+            "factoryCode":             this.setParams.factoryCode,
+            "auditType":               this.auditIdentificationData.amRecord.auditType,
+            "typeRev":                 this.auditIdentificationData.amRecord.auditTypeRev,
+            "businessUnit":            this.userData.businessUnit,
+            "isPreview":               this.isFromPreview,
+            "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
         this.auditIdentificationService.auditInitiate(params).subscribe(data =>{
             if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.handleValidationErrors(data.message);
             } else {
-                if (isPreview) {
+                hideModal('#setAuditParams');
+                if (this.isFromPreview) {
                     this.domain.previewCritDataList = data.criteriaDetailsResponseListDTO || [];
                     this.openPreviewCritGridModal();
+                    this.isFromPreview = false;
                 } else {
                     this.auditIdentificationData.amRecord = data.amRecord;
                     this.amRecord = data.amRecord;
@@ -2762,7 +2749,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     auditList.forEach((row) => {
                         if (row.amsn == this.auditIdentificationData.amRecord.amsn) {
                             row.auditStatus = "S";
-                            return;
                         }
                     });
                     this.loadUILayoutIdentification(data.amRecord.auditType, data.amRecord.auditTypeRev);
@@ -2773,11 +2759,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.clearRecordChanged();
                     this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditresult');
                 }
-            }
-            this.isFromPreview = false;
-            this.isFromInitiate = false;
-            if (!isPreview) {
-                this.unlockAudit();
             }
         });
     }
@@ -3175,7 +3156,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    showNextWarningMessage(): boolean {
+    showNextWarningMessage(): void {
         if (this.savedDataWarningMsgs.length > 0) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
@@ -3185,10 +3166,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             });
             this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
             showModal('#warningMessYesNoAmIdent');
-            return false;
+        } else if (this.isFromPreview || this.isFromInitiate) {
+            this.clickOkSetAuditParameters(true);
         } else {
             this.clickSaveIdentification(true);
-            return true;
         }
     }
 

@@ -82,7 +82,7 @@
                                 className="form-control input-sm "
                                 [(value)]="newNc.dueDate"
                                 (onValueChanged)="setChanged()"
-                                [ngClass]="{'required-field': redBorder['dueDate']}">
+                                [cssClassMap]="{'required-field': redBorder['dueDate']}">
                             </tip-date-field>
                         </div>
                         <div class="col-md-1 col-sm-3">
