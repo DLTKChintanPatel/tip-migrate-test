@@ -16,6 +16,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o230522e';
   res := update_begin_step(filename, '10.0.0.17');
@@ -63,6 +65,8 @@ BEGIN
         WHEN ((NEW.G_WO_OP_STEP_SERIAL_REL_PK IS NULL) OR (NEW.G_WO_OP_STEP_SERIAL_REL_PK < 1)) BEGIN
           :NEW.G_WO_OP_STEP_SERIAL_REL_PK := G_WO_OP_STEP_SERIAL_REL_SEQ.NEXTVAL;
         END;';
+      EXCEPTION
+        WHEN editionable_error THEN NULL;
     END;
 
     BEGIN

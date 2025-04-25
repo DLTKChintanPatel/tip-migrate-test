@@ -2318,7 +2318,6 @@ public class InspectionService {
         gHostTrans.setModuleCode( "IP" );
         gHostTrans.setHostOrderNumber(hostOrderNumber);
         gHostTrans.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
-        gHostTrans.setOperationCode( inspectionResponseDTO.getOperation() );
         gHostTrans.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
         gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
         gHostTrans.setOpControlInspection( "T" );
@@ -2392,7 +2391,6 @@ public class InspectionService {
         gHostTrans.setModuleCode( "IP" );
         gHostTrans.setHostOrderNumber(hostOrderNumber);
         gHostTrans.setQaOrderNumber( inspectionResponseDTO.getOrderNum() );
-        gHostTrans.setOperationCode( inspectionResponseDTO.getOperation() );
         gHostTrans.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
         gHostTrans.setPersonnelId(userDAO.getPersonnelId(userInfo.getLoginId()));
         gHostTrans.setOpControlInspection( "T" );
@@ -3110,14 +3108,16 @@ public class InspectionService {
             if ( ( "S".equals( ipCriteria.getPeriodType() ) && ( !isNull( ipCriteria.getDateNextLoad() ) && ipCriteria.getDateNextLoad().after( currentDBDate ) ) ) ) {
                 loadThisCrit = false;
             }
-            if ( ( "E".equals( ipCriteria.getPeriodType() ) && ( isNull( ipCriteria.getDateExpires() ) || ( !isNull( ipCriteria.getDateExpires() ) && ipCriteria.getDateExpires().before( currentDBDate ) ) ) ) ) {
-                loadThisCrit = false;
-            }
-            if ( ( "E".equals( ipCriteria.getPeriodType() ) && ( qtyCompare == 1 ) && ( "P".equals( ipCriteria.getQuantityType() ) ) && ( totalQtyCompare == 1 ) ) ) {
-                loadThisCrit = false;
-            }
-            if ( ( "E".equals( ipCriteria.getPeriodType() ) && ( "L".equals( ipCriteria.getQuantityType() ) ) && ( qtyPlusOneCompare == 1 ) ) ) {
-                loadThisCrit = false;
+            if (("E".equals(ipCriteria.getPeriodType()))) {
+                if ((!isNull(ipCriteria.getDateExpires()) && ipCriteria.getDateExpires().before(currentDBDate))) {
+                    loadThisCrit = false;
+                }
+                if (("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1)) {
+                    loadThisCrit = false;
+                }
+                if (("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == 1)) {
+                    loadThisCrit = false;
+                }
             }
             if ( ( "Q".equals( ipCriteria.getPeriodType() ) && ( "P".equals( ipCriteria.getQuantityType() ) ) && ( totalQtyCompare <= 0 ) ) ) {
                 loadCritHidden = true;

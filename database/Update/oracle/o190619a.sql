@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190619a';
   res := update_begin_step(filename, '7.10.9');
@@ -58,8 +60,12 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_PROJECT_SEQ START WITH 1 INCREMENT BY 1'; 
 
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER STG_PROJECT_TRG BEFORE INSERT ON STG_PROJECT FOR EACH ROW WHEN ((NEW.PROJECT_ID IS NULL) OR (NEW.PROJECT_ID = 0)) BEGIN :NEW.PROJECT_ID := STG_PROJECT_SEQ.NEXTVAL; END; ';
+	  BEGIN
+		Execute Immediate
+		'CREATE OR REPLACE TRIGGER STG_PROJECT_TRG BEFORE INSERT ON STG_PROJECT FOR EACH ROW WHEN ((NEW.PROJECT_ID IS NULL) OR (NEW.PROJECT_ID = 0)) BEGIN :NEW.PROJECT_ID := STG_PROJECT_SEQ.NEXTVAL; END; ';
+	  EXCEPTION
+		WHEN editionable_error THEN NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

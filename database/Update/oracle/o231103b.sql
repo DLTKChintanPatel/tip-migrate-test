@@ -20,6 +20,8 @@ DECLARE
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 	PRAGMA EXCEPTION_INIT(duplicate_keys_found, -1452);
+	editionable_error EXCEPTION;
+  	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 	
 BEGIN
 	filename := 'o231103b';
@@ -93,6 +95,7 @@ BEGIN
 				END;';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+    			WHEN editionable_error THEN NULL;
 		END;
 		
 		BEGIN
@@ -136,6 +139,7 @@ BEGIN
 				END;';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
 		END;
 
 		BEGIN

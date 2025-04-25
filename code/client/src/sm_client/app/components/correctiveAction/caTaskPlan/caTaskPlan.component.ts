@@ -444,6 +444,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					} else {
 						e.row.data[e.dataField] = args.value;
 						e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
+						e.setValue(args.value);
 						this.isModified = true;
 						this.lockCaRecord(this.caRecord.casn);
 					}
@@ -1382,7 +1383,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 // this.domain.setCaReturnState(null);
-                this.domain.clearPreviousStateData();
+				if(!this.domain.allowPreviousModule){
+					this.domain.clearPreviousStateData();
+				}
                 break;
             case "tip:download":
                 if ( this.capaAttachSettings.viewingDoc || this.followUpAttachSettings.viewingDoc ) {
