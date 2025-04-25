@@ -748,7 +748,7 @@ public class DatabaseConnection {
                     String encryptedPassword = element.getAttribute("password");
                     String password = cryptoUtil.decrypt(encryptedPassword);
                     String fullConnectionUrl = element.getAttribute("url");
-                    String databaseName = StringUtils.substringAfter(fullConnectionUrl, "databaseName=");
+                    String databaseName = StringUtils.substringBetween(fullConnectionUrl, "databaseName=", ";");
                     String databaseType = fullConnectionUrl.contains("jdbc:sqlserver://") ? "mssql" : "oracle";
                     String connectionUrl = databaseType.equals("oracle") ? fullConnectionUrl : getSanitizedConnectionUrl(fullConnectionUrl);
 

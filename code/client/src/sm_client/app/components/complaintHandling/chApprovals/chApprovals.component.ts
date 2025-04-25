@@ -703,7 +703,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp);
                                 showModal('#markAsApproval');
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                 window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());
                                 window.localStorage.setItem('chType', this.chTypeObject.chType);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
@@ -781,7 +781,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = this.getVariMessage('DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO').replace( "%1%", this.selectedRowData.presp );
                                 showModal('#markAsReject');
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                 window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());
                                 window.localStorage.setItem('chType', this.chTypeObject.chType);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
