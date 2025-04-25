@@ -215,13 +215,14 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-md-2 col-sm-2">
+                    <div class="col-sm-3">
                         <label>{{vari[0].SUPPLIER}}</label>
                         <span [hidden]="!isSupplierReq" class="required">*</span>
                     </div>
-                    <div class="col-md-5 col-sm-5">
-                        <input id='auditIdentification1' class="form-control" type="text" list="supplierMRUList" [(ngModel)]="setParams.supplier" [disabled]="isSupplierReadOnly" capitalize="true" name="none" autocomplete="off" 
-                            (blur)="validateSupplierAndGetSiteCodes()"
+                    <div class="col-sm-5">
+                        <input id='auditIdentification1' class="form-control" type="text" list="supplierMRUList" 
+                            [(ngModel)]="setParams.supplier" capitalize="true" [disabled]="isSupplierReadOnly" 
+                            (blur)="validateSupplierAndGetSiteCodes()" [ngClass]="{'required-field': isSupplierReq}"
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:0')" >
                         <datalist id="supplierMRUList">
                             <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
@@ -230,46 +231,50 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
+                    <div class="col-sm-3">
                         <label>{{vari[0].SITE_CODE}}</label>
                         <span [hidden]="!isSiteCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
                         <select id='auditIdentificationDropdown1' [(ngModel)]="setParams.siteCode" class="form-control"
-                            [disabled]="isSiteCodeReadOnly" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:1')">
+                            [disabled]="isSiteCodeReadOnly" [ngClass]="{'required-field': isSiteCodeReq}"
+                            (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:1')">
                             <option *ngFor="let temp of previewSiteCodeList" [value]="temp">{{temp}}</option>
                         </select>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-2">
+                <div class="row margin-btn-rows" *ngIf="isFromInitiate">
+                    <div class="col-sm-3">
                         <label>{{vari[0].PROJECT}}</label>
                         <span [hidden]="!isProjectReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <input id='auditIdentification2' class="form-control" type="text" [(ngModel)]="setParams.project" [disabled]="isProjectReadOnly" capitalize="true" name="none" autocomplete="off"
+                        <input id='auditIdentification2' class="form-control" type="text" [(ngModel)]="setParams.project" 
+                        [disabled]="isProjectReadOnly" capitalize="true" [ngClass]="{'required-field': isProjectReq}"
                         (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:2')" >
                         <span (click)="!isProjectReadOnly && openProjectFindForm()" style="pointer-events: auto; cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
+                    <div class="col-sm-3">
                         <label>{{vari[0].LOCATION_CODE}}</label>
                         <span [hidden]="!isLocationCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select id='auditIdentificationDropdown2' [(ngModel)]="setParams.locationCode" class="form-control" [disabled]="isLocationCodeReadOnly" 
+                        <select id='auditIdentificationDropdown2' [(ngModel)]="setParams.locationCode" class="form-control" 
+                            [disabled]="isLocationCodeReadOnly" [ngClass]="{'required-field': isLocationCodeReq}"
                             (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:3')" >
                             <option *ngFor="let temp of auditIdentificationData?.amRecord?.locationCodeList" [value]="temp">{{temp}}</option>
                         </select>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
-                        <label >{{vari[0].FACTORY_CODE}}</label><span [hidden]="!isFactoryCodeReq" class="required">*</span>
+                <div class="row margin-btn-rows" *ngIf="isFromInitiate">
+                    <div class="col-sm-3">
+                        <label>{{vari[0].FACTORY_CODE}}</label><span [hidden]="!isFactoryCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select id='auditIdentificationDropdown3' [(ngModel)]="setParams.factoryCode" class="form-control" [disabled]="isFactoryCodeReadOnly"
+                        <select id='auditIdentificationDropdown3' [(ngModel)]="setParams.factoryCode" class="form-control" 
+                            [disabled]="isFactoryCodeReadOnly" [ngClass]="{'required-field': isFactoryCodeReq}"
                             (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:4')" >
                             <option *ngFor="let temp of auditIdentificationData?.amRecord?.factoryCodeList" [value]="temp">{{temp}}</option>
                         </select>
@@ -277,8 +282,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='auditIdentificationButton10' type="button" class="btn btn-md btn-default" data-dismiss="modal" (click)="cancelSetAuditParameters(isFromPreview)">{{vari[0].CANCEL}}</button>
-                <button id='auditIdentificationButton11' type="button" class="btn btn-md btn-primary" data-dismiss="modal" (click)="clickOkSetAuditParameters(isFromPreview)">{{vari[0].OK}}</button>
+                <button id='auditIdentificationButton10' type="button" class="btn btn-md btn-default" data-dismiss="modal" (click)="cancelSetAuditParameters()">{{vari[0].CANCEL}}</button>
+                <button id='auditIdentificationButton11' type="button" class="btn btn-md btn-primary" (click)="clickOkSetAuditParameters()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

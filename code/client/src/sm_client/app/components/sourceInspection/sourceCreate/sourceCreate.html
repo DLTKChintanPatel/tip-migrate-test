@@ -169,12 +169,12 @@
                             <div class="col-sm-12">
                                 <div class="col-sm-6">
                                     <label>{{vari[0].SERIALIZED_SOURCE_INSP}}</label>
-                                    <input id='sourceCreate10' type="checkbox" [(ngModel)]="siPartTraceBySerialNumber" [disabled]="disPartTraceBySerialNumber" (ngModelChange)="updatePartTraceBySerialNum()"
+                                    <input id='sourceCreate10' type="checkbox" [(ngModel)]="siPartTraceBySerialNumber" [disabled]="disPartTraceBySerialNumber" (ngModelChange)="validatePartTraceBySerialNum()"
                                         tipTrueFalseValue trueValue="T" falseValue="F" class="sqm-checkbox">
                                 </div>
                                 <div class="col-sm-6">
                                     <label>{{vari[0].TRACEABLE_SOURCE_INSP}}</label>
-                                    <input id='sourceCreate11' type="checkbox" [(ngModel)]="isLotControlled" (ngModelChange)="updatePartTraceBySerialNum()"
+                                    <input id='sourceCreate11' type="checkbox" [(ngModel)]="isLotControlled" (ngModelChange)="validatePartTraceByLot()"
                                         tipTrueFalseValue trueValue="T" falseValue="F" class="sqm-checkbox">
                                     <br/><br/>
                                 </div>

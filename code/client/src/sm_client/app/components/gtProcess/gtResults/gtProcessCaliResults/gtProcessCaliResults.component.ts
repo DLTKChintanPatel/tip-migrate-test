@@ -449,7 +449,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "dataSource":        this.currentCalibRec,
             "bindValue":         "cirtificateNumber",
             "ngChangeEvent":     this.screenDataModified.bind(this),
-            "maxlength":         30,
+            "maxlength":         60,
             "helpdoc_key":      "CERTIFICATE_NUMBER"
 
         },

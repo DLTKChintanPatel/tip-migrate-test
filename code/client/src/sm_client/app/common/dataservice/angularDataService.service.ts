@@ -3643,6 +3643,10 @@ export class AngularDataService {
     }
 
     /** Begin Date Services */
+    /**
+     *  @deprecated
+     * Instead use the dateUtils method
+    */
     //Convert date object into detailed date string (mm/dd/yyyy)
     dateToFrmtDate(dateObj: Date): string | undefined {
         if (dateObj) {
@@ -3662,6 +3666,11 @@ export class AngularDataService {
         }
     }
 
+    
+    /**
+     *  @deprecated
+     * Instead use the dateUtils method
+    */
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
     dateToFrmtDateDetailed(dateObj: Date): string | null {
         if (dateObj) {
@@ -3689,6 +3698,11 @@ export class AngularDataService {
             return null;
         }
     }
+
+    /**
+     *  @deprecated
+     * Instead use the dateUtils method
+    */
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
     dateToFrmtDateDetailedWithoutAmPm(dateObj: Date): string | null {
         if (dateObj) {
@@ -3715,19 +3729,6 @@ export class AngularDataService {
             } else {
                 return frmtDate;
             }
-        } else {
-            return null;
-        }
-    }
-
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate: string, ignoreSeconds: boolean): Date | null {
-        if (strDate) {
-            let date = new Date(strDate);
-            if (ignoreSeconds) {
-                date.setSeconds(0);
-            }
-            return date;
         } else {
             return null;
         }

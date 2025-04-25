@@ -1002,7 +1002,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             },
             {
                 "id":                      "releaseNum",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "RELEASE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockPoFld == 'T',
@@ -1040,7 +1040,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             },
             {
                 "id":                      "lineNumber",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "PO_LINE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockPoLineFld == 'T',

@@ -8,9 +8,7 @@ import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
-import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -67,52 +65,6 @@ public class IPInspectionControllerTest {
 
     @AfterClass
     public static void tearDownClass() {
-    }
-
-    /**
-     * Test of ipInspection method, of class IPInspectionController.
-     */
-    //@Ignore
-    @Test
-    public void testIpInspection() {
-        try {
-            //Arrange
-            InspectionListingRequestDTO req = null;
-            IPInspectionController instance = new IPInspectionController();
-            InspectionResponseDTO expResult = null;
-
-            //Act
-            InspectionResponseDTO result = instance.ipInspection(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testIpInspection + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testIpInspection + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of ipInspection method, of class IPInspectionController.
-     */
-    //@Ignore
-    @Test
-    public void testIpInspection_EmptyRequest() {
-        try {
-            //Arrange
-            InspectionListingRequestDTO req = new InspectionListingRequestDTO();
-            IPInspectionController instance = new IPInspectionController();
-
-            //Act
-            InspectionResponseDTO result = instance.ipInspection(req);
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testIpInspection + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testIpInspection + emptyRequest + testFailed + e);
-        }
     }
 
     /**

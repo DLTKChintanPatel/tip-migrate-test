@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200923h';
   res := update_begin_step(filename, '10.0.0.15');
@@ -128,8 +130,8 @@ BEGIN
 		'CREATE OR REPLACE TRIGGER APQ_TYPE_TRG BEFORE INSERT ON APQ_TYPE FOR EACH ROW 
 		WHEN ((NEW.APQ_TYPE_PK IS NULL) OR (NEW.APQ_TYPE_PK < 1)) BEGIN :NEW.APQ_TYPE_PK := APQ_TYPE_SEQ.NEXTVAL; END;';
 	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
+	  WHEN object_exists THEN NULL;
+	  WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------

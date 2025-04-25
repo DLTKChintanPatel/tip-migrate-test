@@ -3977,7 +3977,7 @@ public class ManufacturingPlanService {
     
     public ReportResponseDTO fillManufacturingPlanReport(String compiledReportFilePath, GetManufacturingPlanReportRequestDTO request, List <AttachmentRequestDTO> attachmentList, AttachmentManager attachMgr) throws JRException, Throwable {
         List<String> businessUnits = new ArrayList<>(1);
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());;
         List<String> businessUnitListForReport = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ReportResponseDTO response = new ReportResponseDTO();
         Map parameters = new HashMap();
