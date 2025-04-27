@@ -150,6 +150,7 @@ import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
@@ -611,7 +612,8 @@ public class ImportExportBuSettingsService {
         );
     }
 
-    private void importDataFromMigrationDtoToDb(ResultantMigrationDTO migrationDTO, ImportTracker importTracker) {
+    private BaseDTO importDataFromMigrationDtoToDb(ResultantMigrationDTO migrationDTO, ImportTracker importTracker) {
+        BaseDTO response;
         setLoginIdMapInImportTracker(importTracker, importTracker.getConfiguration().getBusinessUnitList());
         dmTypeMigrationService.importAllDmType(importTracker, migrationDTO);
         apqTypeMigrationService.importBatch(importTracker, migrationDTO);
@@ -620,7 +622,7 @@ public class ImportExportBuSettingsService {
         caTypeMigrationService.importBatch(importTracker, migrationDTO);
         amTypeMigrationService.importBatch(importTracker, migrationDTO);
         chTypeMigrationService.importBatch(importTracker, migrationDTO);
-        ncTypeMigrationService.importBatch(importTracker, migrationDTO);
+        response = ncTypeMigrationService.importBatch(importTracker, migrationDTO);
         acParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
         tmParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
         tcmParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
@@ -631,6 +633,7 @@ public class ImportExportBuSettingsService {
         snParametersMigrationService.importSingleRecord(importTracker, migrationDTO);
         spcParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
         rskTypeMigrationService.importBatch(importTracker, migrationDTO);
+        return response;
     }
 
     public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws Exception {
@@ -685,7 +688,8 @@ public class ImportExportBuSettingsService {
         tracker.logComplete();
     }
 
-    public void importBuSettings(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
+    public BaseDTO importBuSettings(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
+        BaseDTO response = new BaseDTO();
         importConfiguration.setBusinessUnit(userInfo.getBusinessUnit());
         importConfiguration.setBusinessUnitList(businessUnitService.getBusinessUnitList(importConfiguration.getBusinessUnit()));
         ImportTracker importTracker = new ImportTracker(exportImportLogDAO, dateUtils, userInfo.getBusinessUnit());
@@ -703,7 +707,7 @@ public class ImportExportBuSettingsService {
                 ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
                 populateMigrationDtoFromExtractedFolder(importTracker, migrationDTO);
                 AttachmentMigrationService.populateAttachmentGrpMapForImport(importTracker, migrationDTO);
-                importDataFromMigrationDtoToDb(migrationDTO, importTracker);
+                response = importDataFromMigrationDtoToDb(migrationDTO, importTracker);
             } catch (IOException | ClassNotFoundException e) {
                 importTracker.getMigrationLoggerService().exception("Cannot Extract / Read / Parse files.", e);
             } finally {
@@ -718,6 +722,7 @@ public class ImportExportBuSettingsService {
             importTracker.logComplete();
             throw new IOException("No write permission");
         }
+        return response;
     }
 
     private String getParentDirForMigration() {

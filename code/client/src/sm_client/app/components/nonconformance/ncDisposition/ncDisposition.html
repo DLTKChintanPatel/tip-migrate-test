@@ -127,7 +127,7 @@
                         className="row tipitem margin-betn-divs"
                         [(list)]="childView"
                         [options]="sortableOptionsChildView"
-                        *ngIf="isFromNcUIConfig || (childView && childView.length > 0)">
+                        *ngIf="isFromNcUIConfig || (childView && childView.length > 0) && !isNullOrUndefined(ncLineItem.childNc)">
                         <div *ngFor="let element of childView"
                         class="tip-ui-sortable-item"
                         [ngClass]="{
@@ -658,40 +658,6 @@
     </div>
 </div>
 
-<!-- NC Type Select -->
-<div class="modal" id="NcTypeList" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_ENTER_NC_TYPE}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <tip-grid 
-                                    #ncTypeListGrid
-                                    [gridContainer]="ncTypeListGridContainer"
-                                    [gridConfig]="ncTypeListGridConfig"
-                                    [lang]="vari[0]"
-                                    [results]="ncTypeListGridData"
-                                    [stateGenericName]="ncTypeListGenericName"
-                                    [gridHelper]="ncTypeListGridHelper"
-                                ></tip-grid>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id='ncDispositionButton35' type="button" class="btn-sm" data-dismiss="modal" (click)="cancelCreatingChildNc()">{{vari[0].CANCEL}}</button>
-                <button id='ncDispositionButton36' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="createChildNc()">{{vari[0].APPLY}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!--Saving Confirmation-->
 <div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="margin-top: 200px;width:700px;height:500px;" role="document">
@@ -1060,3 +1026,10 @@
             class="glyphicon glyphicon-info-sign show-pointert" (click)="openNonconformance(options.rowIndex)"></i>
     </div>
 </ng-template>
+
+<tip-nc-type-list-modal 
+    #ncTypeListModal 
+    [lang]="vari[0]" 
+    *ngIf="ncTypeListModal.componentLoaded" 
+    (onOkClicked)="createChildNc($event)"
+></tip-nc-type-list-modal>

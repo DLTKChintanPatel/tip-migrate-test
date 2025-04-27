@@ -33,7 +33,7 @@ public class StandardDispDAO extends BaseDAO {
         NativeQuery query;
         List<StandardDispDTO> response = new ArrayList();
         if (useNcFactoryRelationship) {
-            sql.append("SELECT G.SHORT_DESC, G.BUSINESS_UNIT, G.STAND_DISP_MTSN, G.ATTACHMENT_GRP, N.FACTORY_CODE ");
+            sql.append("SELECT G.SHORT_DESC, G.BUSINESS_UNIT, G.STAND_DISP_MTSN, G.ATTACHMENT_GRP, N.FACTORY_CODE, G.ATTACHMENT_GRP_TEMPLATE ");
             sql.append("FROM G_STANDARD_DISP G, NC_STD_DSP_TO_FCT N ");
             sql.append("WHERE G.UNIQUESN = N.UNIQUESN AND N.FACTORY_CODE = :factoryCode ");
             sql.append("AND N.ORIG_BUSINESS_UNIT = G.BUSINESS_UNIT ");  //JPC 3/10/16 ID#31955 use ORIG_BUSINESS_UNIT as they key along with uniquesn.
@@ -45,7 +45,7 @@ public class StandardDispDAO extends BaseDAO {
             query.setParameterList("businessUnits", businessUnits);
         } else {
             //Build the query string:
-            sql.append("SELECT SHORT_DESC, BUSINESS_UNIT, STAND_DISP_MTSN, ATTACHMENT_GRP, '' as FACTORY_CODE \n");
+            sql.append("SELECT SHORT_DESC, BUSINESS_UNIT, STAND_DISP_MTSN, ATTACHMENT_GRP, '' as FACTORY_CODE, ATTACHMENT_GRP_TEMPLATE \n");
             sql.append("FROM G_STANDARD_DISP ");
             sql.append("WHERE R_STATUS = 'A' ");
             sql.append("AND BUSINESS_UNIT IN :businessUnits ");

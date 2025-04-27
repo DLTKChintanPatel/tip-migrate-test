@@ -16,6 +16,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
   v_pk_exists number := 0;
 BEGIN
   filename := 'o210122a';
@@ -89,7 +91,7 @@ BEGIN
 			NULL;
 		END;
 	  
-
+        BEGIN
 		Execute Immediate 
 		'CREATE OR REPLACE TRIGGER STG_INV_TRANSACTION_SEQ_TR
 			BEFORE INSERT ON STG_INV_TRANSACTIONS
@@ -98,7 +100,9 @@ BEGIN
 			BEGIN
 			:NEW.STG_INV_TRANSACTION_ID := STG_INV_TRANSACTION_SEQ.NEXTVAL; 
 			END;';
-	  
+			EXCEPTION
+              WHEN editionable_error THEN NULL;
+	    END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

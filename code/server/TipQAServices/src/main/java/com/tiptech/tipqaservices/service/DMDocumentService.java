@@ -535,7 +535,11 @@ public class DMDocumentService {
         if(utilService.isSupplierRestricted()){
             viewAllowedTypeList = allowDenyMap.get("DMTypesView");
         }
-        if (request.getForDmViewerQuery()) {
+        if (request.isForDmFindForm()) {
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
+            viewAllowedTypeList = allowDenyMap.get("DMTypesView");
+            response.setDmTypeList(dmTypeDAO.getDmTypeList(businessUnitList, viewAllowedTypeList));
+        } else if (request.getForDmViewerQuery()) {
             List<String> businessUnitList = new ArrayList<>();
             if (!isNullorEmpty(request.getBusinessUnit())) {
                 businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
@@ -780,47 +784,32 @@ public class DMDocumentService {
 
     public ApplyDMTemplateResponseDTO applyDMTemplate ( ApplyDMTemplateRequestDTO req ) {
         ApplyDMTemplateResponseDTO response = new ApplyDMTemplateResponseDTO();
-        DMAttachmentRequestDTO dmAttachReq = new DMAttachmentRequestDTO();
-        dmAttachReq.setBusinessUnit( req.getDmsnBusinessUnit() );
-        dmAttachReq.setMasterBusinessUnit( businessUnitDAO.getGBusinessUnit( req.getDmsnBusinessUnit() ).getParentBu() );
-        dmAttachReq.setLoginId( req.getLoginId() );
-        dmAttachReq.setDmsn( req.getDmsn() );
-        dmAttachReq.setFilename( req.getFilename() );
-        dmAttachReq.setAtRev( 0 );
         AttachmentUpdateRequestDTO attachUpdateReq = new AttachmentUpdateRequestDTO();
-        if (req.isDmTemplate()) {
+        PropertyHelper.copyProperties(req, attachUpdateReq);
+        if ("T".equals(req.getStoreFile())) {
             try {
+                DMAttachmentRequestDTO dmAttachReq = new DMAttachmentRequestDTO();
+                dmAttachReq.setBusinessUnit( req.getDmsnBusinessUnit() );
+                dmAttachReq.setMasterBusinessUnit(businessUnitDAO.getGBusinessUnit( req.getDmsnBusinessUnit() ).getParentBu());
+                dmAttachReq.setLoginId( req.getLoginId() );
+                dmAttachReq.setDmsn( req.getDmsn() );
+                dmAttachReq.setAtRev( 0 );
                 AttachmentResponseDTO dmAttachResponse = attachmentsDAO.getDMAttachment(dmAttachReq);
                 if (dmAttachResponse == null || dmAttachResponse.getAttachment() == null || dmAttachResponse.getAttachment().length == 0) {
                     response.setMessage("NO_ATTACH_FOUND");
                     return response;
                 }
-                attachUpdateReq.setStoreDoc( "F" );
                 attachUpdateReq.setAttachment( dmAttachResponse.getAttachment() );
             } catch (SQLException e) {
                 response.setMessage(e.getMessage());
                 return response;
             }
-        } else {
-            attachUpdateReq.setStoreDoc( "T" );
-            attachUpdateReq.setDocRev( req.getDocRev() );
         }
-
         attachUpdateReq.setUpdateKind( UpdateKind.Insert );
-        attachUpdateReq.setAttachmentGrp( req.getAttachmentGrp() );
-        attachUpdateReq.setReuseAttachGrp( req.isReuseAttachGrp() );
-        attachUpdateReq.setFilename( req.getFilename() );
-        attachUpdateReq.setBusinessUnit( req.getBusinessUnit() );
         attachUpdateReq.setDocViewed( "F" );
-        attachUpdateReq.setProprietary( req.getProprietary().equals( "T" ) ? "T" : "F" );
         attachUpdateReq.setAtSn( 0 );
         attachUpdateReq.setAtRev( 0 );
-        attachUpdateReq.setStoreFile( "T" );
-        attachUpdateReq.setModuleType( req.getModuleType() );
-        attachUpdateReq.setLoginId(userInfo.getLoginId());
-        attachUpdateReq.setDmsn(req.getDmsn());
-        attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
-        attachUpdateReq.setPage(req.getPage());
+        attachUpdateReq.setStoreDoc("T");
         AttachmentResponseDTO attachUpdateResponse;
         try {
             attachUpdateResponse = attachmentsDAO.updateAttachment( attachUpdateReq );

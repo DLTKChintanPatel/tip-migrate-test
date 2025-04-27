@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.ChCritAttach;
 import com.tiptech.tipqadatamodel.domain.ChGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.DmCritAttach;
 import com.tiptech.tipqadatamodel.domain.DmGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.FmeCritAttach;
 import com.tiptech.tipqadatamodel.domain.FmeGrpToAttach;
@@ -1069,6 +1070,9 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument, String documentStoredAs) throws SQLException {
+        if (isNullorEmpty(docRev)) {
+            docRev = dmDocumentDAO.getLatestReleasedDocRev(session, businessUnit, dmsn);
+        }
         List<DmRepository> resultList = getDMRepositoryByRev(session, dmsn, docRev, businessUnit, documentStoredAs);
 
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
@@ -1080,8 +1084,7 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDmsn(dmsn);
             responseDTO.setDmsnBusinessUnit(businessUnit);
             responseDTO.setDocRev(docRev);
-            responseDTO.setMessage("Success: ");// This code is incorrect, the following line should be used
-//            responseDTO.setDocRev(getDocRevForDmrsn(session, row.getDmrsn(), row.getBusinessUnit()));
+            responseDTO.setMessage("Success: ");
 
             return responseDTO;
         } else {
@@ -1089,20 +1092,6 @@ public class AttachmentsDAO extends BaseDAO {
         }
         return responseDTO;
     }
-
-//    This code should be added later
-//
-//    public String getDocRevForDmrsn(Session session, long dmrsn, String businessUnit) {
-//        List<QueryCondition> conditions = new ArrayList<>();
-//        conditions.add(new QueryCondition(ConditionType.EQ, "DMRSN", dmrsn));
-//        conditions.add(new QueryCondition(ConditionType.EQ, "BUSINESS_UNIT", businessUnit));
-//        List<DmReleased> results = queryList(DmReleased.class, conditions, session);
-//        if (!results.isEmpty()) {
-//            return results.get(0).getDocRev();
-//        } else {
-//            return null;
-//        }
-//    }
 
     public List<DmRepository> getDMRepositoryByRev(Session session, long dmsn, String docRev, String busUnit, String documentStoredAs) {
         StringBuilder sql = new StringBuilder(200);

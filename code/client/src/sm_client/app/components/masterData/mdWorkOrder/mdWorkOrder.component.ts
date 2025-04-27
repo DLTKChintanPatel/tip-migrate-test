@@ -13,7 +13,6 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import lodash from "lodash";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 
 @Component({
@@ -22,9 +21,8 @@ import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-tra
 })
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
-    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
-        this.auditTrailComponent.componentSetter(element);
+        this.domain.auditTrailComponent.componentSetter(element);
     }
     constructor(public mdWorkOrderService: MdWorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
         super('mdWorkOrder', domain, tipSharedService);
@@ -440,7 +438,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     }
 
     showWoAuditTrails(): void {
-        this.auditTrailComponent.loadComponent()
+        this.domain.auditTrailComponent.loadComponent()
             .then(element => {
                 element.showAuditTrail("G", this.domain.selectedListRow.workOrder, this.domain.selectedListRow.businessUnit);
             })

@@ -189,7 +189,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
                 e.component.selectRows([e.data], false);
             }
         };
-        gridConfig.stateStoring = this.eventTypeListGridHelper.initGridStateStoring(this.domain.gridSettings);
+        gridConfig.stateStoring = this.eventTypeListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.eventTypeListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }

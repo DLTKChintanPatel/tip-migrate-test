@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
@@ -135,7 +134,6 @@ import com.tiptech.tipqadatamodel.domain.CA5WhyPopup;
 import com.tiptech.tipqadatamodel.domain.CA5WhyPopupAudit;
 import com.tiptech.tipqadatamodel.domain.CH5WhyPopup;
 import com.tiptech.tipqadatamodel.domain.CH5WhyPopupAudit;
-import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.ChEnvironment;
@@ -1160,9 +1158,6 @@ public class CommonCodeMaintService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
-
-    @Autowired
-    private CaStdLinesDAO caStdLinesDAO;
 
     @Autowired
     private GModelNumberDAO gModelNumberDAO;
@@ -7347,12 +7342,6 @@ public class CommonCodeMaintService {
         StandardTextListResponseDTO response = new StandardTextListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setStandardTextList(gStandardTextDAO.getStandardTextListForCa(request.getStandardText(), request.getrStatus(), businessUnits));
-        //also need to get ca_std_line
-        List<CaStdLines> stdLines = caStdLinesDAO.getStandardText(businessUnits, null, "F", null);
-        for (CaStdLines ln : stdLines) {
-            GStandardText txt = new GStandardText(ln.getMessagenum(), ln.getStandMessMtsn(), ln.getBusinessUnit(), ln.getAttachmentGrp());
-            response.addStandardText(txt);
-        }
         return response;
     }
 
@@ -7394,7 +7383,8 @@ public class CommonCodeMaintService {
 
     public InspectionLevelUpdateResponseDTO updateSaveInspectionLevel(InspectionLevelUpdateRequestDTO request) throws Exception {
         InspectionLevelUpdateResponseDTO response = new InspectionLevelUpdateResponseDTO();
-        GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(request.getInspectionLevel().getBusinessUnit(), request.getInspectionLevel().getInspectionLevel());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GSampleLevels sample = gSampleLevelsDAO.getInspectionLevel(businessUnitList, request.getInspectionLevel().getInspectionLevel());
         if (sample != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_INSPECTION_LEVEL");
         } else if (request.isIsDeleting()) {
@@ -9536,7 +9526,7 @@ public class CommonCodeMaintService {
         for (BigDecimal value : values) {
             acc = acc.add(value.subtract(average).pow(2));
         }
-        return SpcService.bigSqrt(acc.divide(new BigDecimal(values.size()), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
+        return SpcService.bigSqrt(acc.divide(new BigDecimal(values.size() > 1 ? values.size()-1 : 1), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
     }
 
     public BigDecimal calculateAverage(List<BigDecimal> values) {

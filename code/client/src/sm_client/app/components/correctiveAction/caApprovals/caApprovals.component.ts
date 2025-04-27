@@ -696,8 +696,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 							let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
 							this.ApprUserName = this.userData.loginId;
 							this.showMarkAsApprovedMessage(markAsApprovalMsg);
-						} else if (window.localStorage.getItem('ssoapproverlogin') == "true") {
-							if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+						} else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
 								window.localStorage.setItem('moduleSn', this.caRecord.casn.toString());
 								window.localStorage.setItem('caType', this.caType.type);
 								window.localStorage.setItem('businessUnit', this.userData.businessUnit);
@@ -714,10 +713,6 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 								super.unlockCa(this.caRecord.casn);
 								window.open("../saml/login", '_blank');
 								showModal('#newuserDetectMessage');
-							} else {
-								this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-								this.showCaApprovalsWarning(this.warningMessage);
-							}
 						} else {
 							this.changeApprovalType = "APR";
 							showModal('#changeApprovalModel');
@@ -750,8 +745,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 							let markAsRejectMsg = this.vari[0].MARK_LINE_AS_REJECT;
 							markAsRejectMsg = markAsRejectMsg.replace("%1%", this.selectedRowData.presp);
 							this.showMarkAsRejectMessage(markAsRejectMsg);
-						} else if (window.localStorage.getItem('ssoapproverlogin') == "true") {
-							if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+						} else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
 								window.localStorage.setItem('moduleSn', this.caRecord.casn.toString());
 								window.localStorage.setItem('caType', this.caType.type);
 								window.localStorage.setItem('businessUnit', this.userData.businessUnit);
@@ -767,10 +761,6 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 								window.open("../saml/login", '_blank');
 								showModal('#newuserDetectMessage');
-							} else {
-								this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-								this.showCaApprovalsWarning(this.warningMessage);
-							}
 						} else {
 							this.changeApprovalType = "REJ";
 							showModal('#changeApprovalModel');

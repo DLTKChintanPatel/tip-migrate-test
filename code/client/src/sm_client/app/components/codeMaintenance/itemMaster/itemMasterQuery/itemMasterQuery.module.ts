@@ -25,6 +25,8 @@ import {TipAdminUiDrawerModule} from "../../../tipBasicComponents/tip-admin-ui-d
 import {DxCheckBoxModule} from "devextreme-angular";
 import {TipUiSortableModule} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 
 @NgModule({
     imports: [
@@ -48,6 +50,8 @@ import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.mod
         DxCheckBoxModule,
         TipUiSortableModule,
         TipQaUiModule,
+        TipInfoDrilldownModule,
+        TipZoomMemoFormModule
     ],
     declarations: [ItemMasterQuery]
 })

@@ -302,9 +302,6 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
                 this.specCritWizList = data.riCriteriaRecords ?  data.riCriteriaRecords : [];
                 let element:HTMLElement = document.getElementById('fndContResultCopyFrom') as HTMLElement;
                 element.click();
-                // setTimeout(() => {
-                //     angular.element("#fndContResultCopyFrom").trigger('click');
-                // }, 100);
                 this.refreshQueryResultGrid();
             }
         });
@@ -362,9 +359,6 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             $("#newHeaderTab").show();
             let element:HTMLElement = document.getElementById('fndContNewCopyTo') as HTMLElement;
             element.click();
-            // setTimeout(() => {
-            //     angular.element("#fndContNewCopyTo").trigger('click');
-            // }, 100);
         } else {
             let warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -588,7 +582,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
      
     manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent) {
-        if (rows && rows.length > 0 && rows[0] && rows[0].manufacturer) {
+        if (rows && rows.length > 0 && rows[0]?.manufacturer) {
             if (this.findFormTarget == 'main') {
                 this.domain.record.manufacturer = rows[0].manufacturer;
             } else if (this.findFormTarget == 'copyCriteria') {
@@ -607,7 +601,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
      
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
-        if (rows && rows.length > 0 && rows[0] && rows[0].supplierNumber) {
+        if (rows && rows.length > 0 && rows[0]?.supplierNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.record.supplier = rows[0].supplierNumber;
             } else if (this.findFormTarget == 'copyCriteria') {
@@ -626,7 +620,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
      
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
-        if (rows && rows.length > 0 && rows[0] && rows[0].partNumber) {
+        if (rows && rows.length > 0 && rows[0]?.partNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.record.partNumber = rows[0].partNumber;
             } else if (this.findFormTarget == 'copyCriteria') {

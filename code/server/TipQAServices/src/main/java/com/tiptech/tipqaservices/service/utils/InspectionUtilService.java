@@ -265,7 +265,7 @@ public class InspectionUtilService {
                 (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg().add(scrapQtyCount)) == 0) &&
                 "F".equals(operationStep.getOpControlInspection()))) {
             response = "C";
-        } else if("F".equals(operationStep.getOpControlManufacturing()) &&
+        } else if(("I".equals(operationStep.getLaunchExternalType()) || "F".equals(operationStep.getOpControlManufacturing())) &&
                 (orderQty != null && qtyAcceptedAndQtyScrappedCount != null && orderQty.compareTo(qtyAcceptedAndQtyScrappedCount) == 0) &&
                 "T".equals(operationStep.getOpControlInspection())){
             response = "C";

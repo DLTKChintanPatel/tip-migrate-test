@@ -541,7 +541,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             || !this.domain.currentSelectedIM 
             || this.domain.copyRecordWIP  
             || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord)
-            || (this.record.inventoryStatus && this.record.inventoryStatus == 'OUT') );
+            || (this.record && this.record.statusType && this.record.statusType == 'OUT') );
     }
 
     disableFldBasedOnConditionForReceiver() {

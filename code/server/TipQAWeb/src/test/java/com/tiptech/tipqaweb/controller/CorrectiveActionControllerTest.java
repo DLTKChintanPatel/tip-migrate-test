@@ -21,8 +21,6 @@ import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
@@ -913,55 +911,6 @@ public class CorrectiveActionControllerTest {
             System.out.println(testReassignCaRecord + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testReassignCaRecord + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of reassignCorrectiveAction method, of class
-     * CorrectiveActionController.
-     */
-    //@Ignore
-    @Test
-    public void testReassignCorrectiveAction() {
-        try {
-            //Arrange
-            CaStdLinesRequestDTO req = null;
-            CorrectiveActionController instance = new CorrectiveActionController();
-            CaStdLinesResponseDTO expResult = null;
-
-            //Act
-            CaStdLinesResponseDTO result = instance.reassignCorrectiveAction(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testReassignCorrectiveAction + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReassignCorrectiveAction + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of reassignCorrectiveAction method, of class
-     * CorrectiveActionController.
-     */
-    //@Ignore
-    @Test
-    public void testReassignCorrectiveAction_EmptyRequest() {
-        try {
-            //Arrange
-            CaStdLinesRequestDTO req = new CaStdLinesRequestDTO();
-            CorrectiveActionController instance = new CorrectiveActionController();
-
-            //Act
-            CaStdLinesResponseDTO result = instance.reassignCorrectiveAction(req);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testReassignCorrectiveAction + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testReassignCorrectiveAction + emptyRequest + testFailed + e);
         }
     }
 

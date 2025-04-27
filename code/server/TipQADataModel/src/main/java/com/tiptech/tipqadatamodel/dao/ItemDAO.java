@@ -78,6 +78,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static org.springframework.beans.BeanUtils.copyProperties;
@@ -1727,17 +1728,13 @@ public class ItemDAO extends BaseDAO {
         if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
-        String sortSelector = "";
-        String sortOrder = "";
         Long totalCount = 0L;
         String filterString = "";
         String lockString = "";
         String currentDate = "";
-
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
-            Pair<String, String> sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
-            sortSelector = sortOptions.getLeft();
-            sortOrder = sortOptions.getRight();
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
         if (loadOptions.containsKey("filter")) {
@@ -1920,11 +1917,16 @@ public class ItemDAO extends BaseDAO {
                 "FROM \n" +
                 "    PaginatedResults PR "+lockString+"\n");
 
-        if(StringUtils.isEmpty(sortSelector)) {
+        if(isListNullOrEmpty(sortOptions)) {
             sql.append("ORDER BY G_ITEM_MASTER_PK DESC \n");
         } else {
-            Map<String, String> columnInfo = PartNumberFindFromColumns.getMappedColumn(sortSelector);
-            sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR"));
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = PartNumberFindFromColumns.getMappedColumn(sortSelector);
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
+                sql.append("\n");
+            }
         }
 
         if(exportingData != null && !exportingData) {
@@ -4705,8 +4707,6 @@ public class ItemDAO extends BaseDAO {
     public Map<Long, List<GetItemMasterQueryResponseObject>> getItemMasterQueryResultWithPagination(GetItemMasterQueryRequestDTO request, List<String> businessUnitList, String loginId) {
         StringBuilder sql = new StringBuilder(2048);
         ObjectMapper objectMapper = new ObjectMapper();
-        String sortSelector = "";
-        String sortOrder = "";
         Long skipRows = 0L;
         Long takeRows = 0L;
         Long totalCount = 0L;
@@ -4714,6 +4714,9 @@ public class ItemDAO extends BaseDAO {
         String filterString = "";
         String currentDate = "";
         Map<String, String> loadOptions = request.getLoadOptions();
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             lockString = "WITH (NOLOCK)";
@@ -4722,23 +4725,9 @@ public class ItemDAO extends BaseDAO {
             currentDate = "SYSDATE";
         }
 
-        if(loadOptions.containsKey("sort")){
-            String sortOptionsString = loadOptions.get("sort");
-            try {
-                JsonNode rootNode = objectMapper.readTree(sortOptionsString);
-
-                if (rootNode.isArray() && rootNode.size() > 0) {
-                    JsonNode firstElement = rootNode.get(0);
-
-                    sortSelector = firstElement.get("selector").asText();
-                    boolean desc = firstElement.get("desc").asBoolean();
-                    if(desc){
-                        sortOrder = "DESC";
-                    }
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
         if(loadOptions.containsKey("filter")){
@@ -5596,24 +5585,29 @@ public class ItemDAO extends BaseDAO {
                 "CROSS JOIN \n" +
                 "    CountCTE CC "+lockString+"\n");
 
-        if (sortSelector.isEmpty()) {
+        if(isListNullOrEmpty(sortOptions)) {
             sql.append(" ORDER BY PR.G_ITEM_MASTER_PK DESC \n ");
-        }else if(!sortSelector.isEmpty()){
-            Map<String, String> columnInfo = ItemMasterListColumns.getMappedColumn(sortSelector);
-            if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
-            {
-                sql.append("ORDER BY PR."+columnInfo.get("columnName1")+" "+sortOrder);
-            }else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
-                    (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
-                if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
+        } else {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = ItemMasterListColumns.getMappedColumn(sortSelector);
+                sql.append(i == 0 ? "ORDER BY " : ", ");
+                if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
                 {
-                    sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
-                }else{
-                    sql.append("ORDER BY CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
+                    sql.append("PR."+columnInfo.get("columnName1")+" "+sortOrder);
+                }else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
+                        (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
+                    if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
+                    {
+                        sql.append("CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
+                    }else{
+                        sql.append("CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
+                    }
                 }
             }
+            sql.append("\n");
         }
-
 
         if(request.getExportingData() != null && !request.getExportingData())
         {
@@ -5977,8 +5971,7 @@ public class ItemDAO extends BaseDAO {
 
     private String parseFilterOptionsToSqlString(JsonNode filterOptions) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
-            StringBuilder dbColumnInfo = new StringBuilder();
-            StringBuilder dbColumnInfo1 = new StringBuilder();
+            String dbColumnInfo = "";
             StringBuilder baseResultInfo = new StringBuilder();
             String column = filterOptions.get(0).asText();
             String operator = filterOptions.get(1).asText();
@@ -5989,12 +5982,10 @@ public class ItemDAO extends BaseDAO {
 
 
             if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
-
-                dbColumnInfo.append("CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))");
+                dbColumnInfo = "CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("
+                        +mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))";
             }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
-                dbColumnInfo.append(mappedColumn.get("dbName"));
-                dbColumnInfo.append(".");
-                dbColumnInfo.append(mappedColumn.get("columnName1"));
+                dbColumnInfo = mappedColumn.get("dbName") +"." + mappedColumn.get("columnName1");
             }
 
             // Handle numbers and strings
@@ -6004,14 +5995,21 @@ public class ItemDAO extends BaseDAO {
                 }else{
                     value = filterOptions.get(2).asText();
                 }
-            } else if (dateUtils.isValidDate(filterOptions.get(2).asText()) && !isMSSQLDatabase()) {
+            } else if (dateUtils.isValidDate(filterOptions.get(2).asText())) {
                 // Handle date values
-                value = "TO_DATE('" +  paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText()) + "', 'YYYY-MM-DD HH24:MI:SS')";
+                boolean skipConvert = Set.of("hostLastImportDate").contains(column);
+                String filterValue = paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText(), skipConvert);
+                value = isMSSQLDatabase() ? "'" + filterValue + "'" :
+                        "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
             } else {
                 if("contains".equals(operator)){
                     value = "'%" + filterOptions.get(2).asText() + "%'";
                 }else{
                     value = "'" + filterOptions.get(2).asText() + "'";
+                }
+                if (!isMSSQLDatabase()) {
+                    dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
+                    value = "UPPER(" + value + ")";
                 }
             }
 

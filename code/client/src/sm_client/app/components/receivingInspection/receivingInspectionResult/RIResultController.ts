@@ -31,7 +31,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
@@ -76,7 +76,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     getUILayoutView: Function;
     initUISortingOptions: Function;
     setRIResultScreenViewOnly: Function; //setScreenViewOnly
-    getAllAttachmentBarSettings: Function;
     initializeFaiCompleteGrid: Function;
     @ViewChild("failedInventory") failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
@@ -335,7 +334,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     }
                 });
             }
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
     }
 
@@ -429,8 +427,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
-        this.setupAttachBars(this.faiScopeSettings);
-        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
 
     loadResultRemarks() {
@@ -1932,55 +1928,27 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     // Standard Remarks
     openStandardRemarks() {
-        // setTimeout(() => {
-        //     angular.element('#memoTextQuery').modal('show');
-        //     openMemoTextFindForm(this, "appliesToRiResult");
-        // }, 0);
-        //this.memoTextModuleType = "appliesToRiResult";
-        //this.memoTextFindForm.showFindForm();
-        this.memoTextFindForm.loadComponent().then(element=>{
-            element.showFindForm(false);
-        });
-
-    }
-
-    memoTextFindFormGridClickOK(e) {
-        // angular.element("#memoTextQuery").modal("hide");
-        let data = e.memoText;
-        let attachmentGrp= e.attachmentGrp;
-        let attachSetting = e.attachmentSettings;
-        if (this.domain.modifiedRiIdentRec.riRecord.resultText) {
-            this.domain.modifiedRiIdentRec.riRecord.resultText = data + this.domain.modifiedRiIdentRec.riRecord.resultText;
-        } else {
-            this.domain.modifiedRiIdentRec.riRecord.resultText = data;
-        }
-        this.setupAttachBars(this.inspectorsRemarksSettings);
-        this.appendStandardTextAttach(attachSetting);
-        this.valueChanged();
-    }
-
-    appendStandardTextAttach (attachSetting) {
-        if ( attachSetting.attachmentGrp != 0 ) {
-            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
-                "copyFromAttachmentDTO": {},
-                "copyToAttachmentDTO":   {}
+        this.memoTextFindForm.loadComponent().then(element => {
+            const copyToAttachmentDTO: AttachmentRequestDTO = {
+                "moduleType":    this.inspectorsRemarksSettings.moduleType,
+                "rStatus":       "A",
+                "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
+                "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
             };
-
-            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = attachSetting.moduleType;
-            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = attachSetting.businessUnit;
-            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = attachSetting.attachmentGrp;
-
-            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.inspectorsRemarksSettings.moduleType;
-            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.inspectorsRemarksSettings.businessUnit;
-            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.inspectorsRemarksSettings.attachmentGrp;
-
-            this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO )
-                .subscribe( result => {
-                    this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = this.inspectorsRemarksSettings.attachmentGrp = result;
-                } );
+            element.showFindForm(false, true, copyToAttachmentDTO);
+        });
+    }
+    
+    memoTextFindFormGridClickOK(data: MemoTextFindFormResponse): void {
+        let rowData = this.domain.modifiedRiIdentRec.riRecord;
+        if (data.textAction == 'P' && rowData) {
+            rowData.resultText = data.memoText + "\n" + rowData.resultText;
+        } else if (data.textAction == 'A' && rowData.resultText ) {
+            rowData.resultText = rowData.resultText + "\n" + data.memoText;
+        } else {
+            rowData.resultText = data.memoText;
         }
+        this.inspectorsRemarksSaveEvent(data.attachmentGrp);
     }
 
     valueChanged() {

@@ -19,7 +19,6 @@ import { dateToFrmtDate, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_c
 import { AmCustomData } from 'src/sm_client/app/common/dataservice/domain/amCustomData.model';
 import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
@@ -185,11 +184,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     @ViewChild('auditToCaListGrid') auditToCaListGridComponent: GridComponent;
     @ViewChild('generatingCaSelectListGrid') generatingCaSelectListGridComponent: GridComponent;
     @ViewChild('caTypeListGrid') caTypeListGridComponent: GridComponent;
-    
-    memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
-    @ViewChild(MemoTextFindFormComponent) set memoTextFindFormInit(element: MemoTextFindFormComponent) {
-        this.memoTextFindForm.componentSetter(element);
-    }
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {

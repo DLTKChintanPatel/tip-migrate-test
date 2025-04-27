@@ -163,6 +163,9 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
                 }
                 this.siteCodeList.sort();
             });
+        } else if(this.domain.queryData) {
+            this.domain.queryData.siteCode = "";
+            this.siteCodeList = [];
         }
     }
 
@@ -189,6 +192,8 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0].supplierNumber) {
             this.domain.queryData.vnumber = selectedRow[0].supplierNumber;
+            this.domain.queryData.siteCode = selectedRow[0].siteCode ? selectedRow[0].siteCode : null;
+            this.validateSupplierAndGetSiteCodes();
         }
     }
     

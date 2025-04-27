@@ -140,6 +140,12 @@ class TreeListHelpers {
     const insertedRow : any = this.worksheet.addRow(row);
     if (!isNullOrEmptyString(row.backgroundColor)) {
       insertedRow.style.backgroundColor = row.backgroundColor;
+    } else {
+      if (!isNullOrEmptyString(row.serialNumber) && row.serialNumber === 'NONCONFORM' && !isNullOrEmptyString(row.ncnumber)) {
+        if (!isNullOrEmptyString(row.ncStatus)) {
+          row.ncStatus === 'CLS' ? insertedRow.style.backgroundColor = '33ff33' : insertedRow.style.backgroundColor = 'ff3333';
+        }
+      }
     }
     if (!isNullOrEmptyString(row.textColor)) {
       insertedRow.style.textColor = row.textColor;

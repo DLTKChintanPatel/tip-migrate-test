@@ -229,6 +229,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     break;
                 }

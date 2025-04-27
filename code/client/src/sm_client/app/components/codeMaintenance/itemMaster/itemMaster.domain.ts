@@ -2,7 +2,6 @@
 
 import {Injectable} from '@angular/core';
 import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {EventQueueService} from '../../../appEvent/event.queue.service';
 import {DomainEventTypes, TabInfo} from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import {CodeMaintenanceDomainInterface} from '../../../interfaces/codeMaintenanceDomain.interface';
 import {BusinessUnitDTO} from "../../../common/dataservice/dto/businessUnitDTO.model";
@@ -12,7 +11,6 @@ import {AcItemMasterUiConfig} from "../../../common/dataservice/domain/acItemMas
 import {TipAttachmentBarComponent} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
 import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
-import { TipPaginatedGridStateInfo } from '../../tipBasicComponents/grid/grid.types';
 import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
 
@@ -91,6 +89,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     intervalControlDataGrid: GridComponent;
 
 	previousState: string;
+	isPivotGridUpdated: boolean;
 
     constructor() {
         super();
@@ -155,10 +154,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     }
 
     initGridStateInfo() {
-		if (!this.gridStateInfo || !this.gridStateInfo.shouldUpdateSelectionOnNextLoad 
-				|| !this.previousState.includes('app.itemmaster') || isObjectNullOrEmpty(this.queryData)) {
-			this.resetGridStateInfo();
-		}
+		this.resetGridStateInfo("partNumber");
 	}
 
     getUpdateTcBomLowerList(): SnLowerLevelByPnDTO[] {

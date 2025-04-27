@@ -1019,8 +1019,6 @@ import { CheckModifyDTO } from './dto/checkModifyDTO.model';
 import { NcLetterRequestDTO } from './dto/ncLetterRequestDTO.model';
 import { NcClsLetterRequestDTO } from './dto/ncClsLetterRequestDTO.model';
 import { NcClsLetterResponseDTO } from './dto/ncClsLetterResponseDTO.model';
-import { CaStdLinesRequestDTO } from './dto/caStdLinesRequestDTO.model';
-import { CaStdLinesResponseDTO } from './dto/caStdLinesResponseDTO.model';
 import { SimpleCodeRequestDTO } from './dto/simpleCodeRequestDTO.model';
 import { DefectCodeResponseDTO } from './dto/defectCodeResponseDTO.model';
 import { DispositionCodeResponseDTO } from './dto/dispositionCodeResponseDTO.model';
@@ -1828,7 +1826,6 @@ import { IpRecordDeleteRequestDTO } from './dto/ipRecordDeleteRequestDTO.model';
 import { IPInspectionResponseDTO } from "./dto/iPInspectionResponseDTO.model";
 import { IpFaiDetaillistRequestDTO } from "./dto/ipFaiDetaillistRequestDTO.model";
 import { IpFaiDetaillistResponseDTO } from "./dto/ipFaiDetaillistResponseDTO.model";
-import { InsertCommonCriteriaRequestDTO } from "./dto/insertCommonCriteriaRequestDTO.model";
 import { InsertCommonCriteriaResponseDTO } from "./dto/insertCommonCriteriaResponseDTO.model";
 import { DeleteInspectionRowRequestDTO } from "./dto/deleteInspectionRowRequestDTO.model";
 import { ToolNumberEnteredValidateRequestDTO } from "./dto/toolNumberEnteredValidateRequestDTO.model";
@@ -4399,7 +4396,7 @@ export class AngularDataService {
         return this.doPut<FindFormReceiverResponseDTO>('find/getReceiverList', params).pipe(map(response => response.body));
     }
 
-    getStandardDispositionList(params: StandardDispositionListRequestDTO) {
+    getStandardDispositionList(params: StandardDispositionListRequestDTO): Observable<StandardDispositionListResponseDTO> {
         return this.doPut<StandardDispositionListResponseDTO>('cm/getStandardDispositionList', params).pipe(
             map(response => response.body)
         )
@@ -4439,7 +4436,7 @@ export class AngularDataService {
         );
     }
 
-    getDmTypeList(params: DmTypeListRequestDTO) {
+    getDmTypeList(params: DmTypeListRequestDTO): Observable<HttpResponse<DmTypeListResponseDTO>>  {
         return this.doPut<DmTypeListResponseDTO>('dm/dmTypeList', params);
     }
 
@@ -4790,13 +4787,13 @@ export class AngularDataService {
         );
     }
 
-    getStandardRemarkMemo(params: MemoRequestDTO) {
+    getStandardRemarkMemo(params: MemoRequestDTO): Observable<MemoResponseDTO> {
         return this.doPut<MemoResponseDTO>('memo', params, true).pipe(
             map(response => response.body)
         );
     }
 
-    copyAttachments(params: AttachmentCopyRequestDTO) {
+    copyAttachments(params: AttachmentCopyRequestDTO): Observable<number> {
         return this.doPut<number>('copyAttachments', params).pipe(
             map(response => response.body),
         );
@@ -6721,10 +6718,6 @@ export class AngularDataService {
 
     getNcSerialDispListWithLetterLine(params: NcSerialCreateListDTO): Observable<HttpResponse<NcSerialMasterListResponseDTO>> {
         return this.doPut<NcClsLetterResponseDTO>('nc/getNcSerialDispListWithLetterLine', params);
-    }
-
-    getStandardText(params: CaStdLinesRequestDTO) {
-        return this.doPut<CaStdLinesResponseDTO>('ca/standardText', params);
     }
 
     nonconformanceDefectCodes(request: SimpleCodeRequestDTO) {
@@ -10736,10 +10729,6 @@ export class AngularDataService {
         return this.doPut<AttachmentResponseDTO>('getAttachment', params);
     }
 
-    ipInsertCommonCriteria(params: InsertCommonCriteriaRequestDTO) {
-        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', params);
-    }
-
     ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
         return this.doPut<DeleteInspectionRowRequestDTO>('IPInspection/delete', params);
     }
@@ -10758,10 +10747,6 @@ export class AngularDataService {
 
     getSingleCommonCriteriaLookup(qryParms: SingleCommonCriteriaLookupRequestDTO) {
         return this.doPut<SingleCommonCriteriaLookupResponseDTO>('singleCommonCriteriaLookup', qryParms);
-    }
-
-    setInsertCommonCriteria(qryParms: InsertCommonCriteriaRequestDTO) {
-        return this.doPut<InsertCommonCriteriaResponseDTO>('IPInspection/insertcommoncriteria', qryParms);
     }
 
     addIpCommonCriteria(params: AddCommonCriteriaRequestDTO) {

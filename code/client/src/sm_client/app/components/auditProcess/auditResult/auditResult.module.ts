@@ -7,7 +7,6 @@ import { AuditResultComponent } from "./auditResult.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { FormsModule } from "@angular/forms";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { MemoTextFindFormModule } from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
 import { StandardTextFindFormModule } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.module";
 import { CommonCriteriaFindFormModule } from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -32,7 +31,6 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         }),
         TipZoomMemoFormModule,
         DataSegmentFindFormModule,
-        MemoTextFindFormModule,
         StandardTextFindFormModule,
         CommonCriteriaFindFormModule,
         TipAttributeDirectivesModule,

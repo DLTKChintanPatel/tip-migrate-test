@@ -8,5 +8,6 @@ export const NcCauseCorrectiveActionState: Ng2StateDeclaration = {
   params: {
     "reverse":        false,
     "autoDisplayPopup84": false,
+    "stateToReturn":        null
   }
 };

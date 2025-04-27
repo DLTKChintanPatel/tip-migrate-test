@@ -8,7 +8,6 @@ import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { ChEvaluationDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model";
 import { ChLetterListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model";
-import { StandardDispDTO } from "src/sm_client/app/common/dataservice/dto/standardDispDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -77,8 +76,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     chEvaluation: ChEvaluationExtendedDTO;
     chEvaluationOrig: ChEvaluationExtendedDTO;
 
-    standardDispoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    standardDispGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -92,7 +89,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     serialAssignGridHelper: GridHelper;
     loginIdGridHelper: GridHelper;
-    standardDispGridHelper: GridHelper;
     letterListGridHelper: GridHelper;
 
     sortableOptionsGeneralView : TipUiSortableOptions;
@@ -130,10 +126,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     invalidField: WarningMessageType;
     originalCasn: number;
 
-    standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
-    standardDispoGridData: StandardDispDTO[];
-    standardDispoModalValue: string;
-
     letterListGridData: ChLetterListResponseDTO[];
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
@@ -147,11 +139,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
-    @ViewChild('standardDispGrid') standardDispDataGrid: GridComponent;
     @ViewChild('letterListGrid') letterListDataGrid: GridComponent;
-    standardDispoAttachSettings: TipAttachmentSettings;
-
-    @ViewChild('standardDispAttach') standardDispAttachmentComponet: TipAttachmentBarComponent;
 
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
@@ -176,8 +164,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     @ViewChild(DefectCodeFindFormComponent) set defectCodeFindFormInit(element: DefectCodeFindFormComponent) {
         this.defectCodeFindFormComponent.componentSetter(element);
     }
-
-    @ViewChild("standardDispContainer") standardDispContainer: DxHtmlEditorComponent;
 
 
     constructor(public chEvaluationService: ChEvaluationService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, 
@@ -315,13 +301,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.standardTextFindFormGridClickOK(standartTextFindFormEvent.memoText, standartTextFindFormEvent.attachmentGrp, standartTextFindFormEvent.attachmentGrpUpdated);
         })
 
-        this.chStdDisElement = {
-            "id":         "tancstddis",
-            "isReadOnly": true,
-            "dataSource": this,
-            "bindValue":  "standardDispoModalValue"
-        };
-
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
@@ -343,7 +322,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     ngAfterViewInit(): void {
         this.initAttachmentBars();
         this.initGridHelpers();
-        this.setEditorConfigForStandardDisp();
         this.loadData( );
 
         if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
@@ -361,14 +339,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     initGridHelpers(): void {
         this.serialAssignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
         this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
-        this.standardDispGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.standardDispoGridContainer, this.standardDispGridGenericName, this.standardDispDataGrid.getGridInstance());
         this.letterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
     }
 
 
     initiateGridContainerAndGenericNames(): void {
-        this.standardDispoGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_STANDARD_DISP_GRID_CONTAINER;
-        this.standardDispGridGenericName =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_STANDARD_DISP_GRID_GENERIC_NAME;
         this.serialAssignGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_SERIAL_ASSIGN_GRID_CONTAINER;
         this.serialAssignGridGenericName =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_SERIAL_ASSIGN_GRID_GENERIC_NAME;
         this.letterListGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CH_PROD_COMP_LETTER_LIST_GRID_CONTAINER;
@@ -2337,18 +2312,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         }
     }
 
-    setEditorConfigForStandardDisp() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.standardDispContainer, editorConfig);
-    }
-
     navigateToNonconformance (): void {
         if (this.chEvaluation.ncsn) {
             this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName });
@@ -2417,10 +2380,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     userCanEditEvaluation(): boolean {
         return this.userData.menuAccessMap.CHtsEvaluation503 && this.userData.menuAccessMap.CHtsEvaluation503.accessType == 'E';
-    }
-
-    appendStandardDispo(): void {
-
     }
 
     openPopup(popupVal) {

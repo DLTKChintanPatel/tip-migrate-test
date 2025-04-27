@@ -307,7 +307,7 @@
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
 			<option *ngFor="let dropdownObj of getDropDownList()" [value]="dropdownObj.id ?? dropdownObj.name" [hidden]="dropdownObj.isItemDeleted">
-				{{dropdownObj.name + " - " + dropdownObj.description}}
+				{{dropdownObj.name + (dropdownObj.description ? " - " + dropdownObj.description : '')}}
 			</option>
 		</select>
 	</div>

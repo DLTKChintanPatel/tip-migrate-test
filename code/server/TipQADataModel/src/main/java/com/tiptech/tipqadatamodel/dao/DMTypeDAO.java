@@ -562,4 +562,11 @@ public class DMTypeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(DmType.class, conditions);
     }
+
+    public List<DmType> getDmTypeList(List<String> businessUnitList, List<String> allowedDmTypes) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "dmTypeCode", allowedDmTypes));
+        return queryList(DmType.class, conditions);
+    }
 }

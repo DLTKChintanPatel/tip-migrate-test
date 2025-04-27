@@ -1869,7 +1869,6 @@ public class SourceInspectionService {
                 //req.setOperation(siRecord.getOperationCode());
                 req.setFactoryCode(siRecord.getFactoryCode());
                 req.setLocationCode(siRecord.getLocation());
-                req.setWorkCenter(siRecord.getLocation());
                 req.setProgramCode(siRecord.getProgramCode());
                 req.setProject(siRecord.getWdsProject());
                 req.setStepOrder(siRecord.getStepOrder());

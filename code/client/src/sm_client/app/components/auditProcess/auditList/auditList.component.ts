@@ -22,7 +22,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import { LoadOptions } from 'devextreme/data';
-import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { ColumnMappingUtil, ColumnMetadata } from '../../tipBasicComponents/grid/columnMappingUtil.util';
 import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
@@ -54,7 +54,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     @ViewChild(GridComponent) auditListGridComponent: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    isExporting: boolean = false;
     lastSelectedRow: any;
     firstQuery: boolean = true;
     listQueryInitiated: boolean;
@@ -119,10 +118,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.refreshData();
         });
-        if(this.domain.isRecordRefreshing) {
-            this.refreshData();
-            this.domain.isRecordRefreshing = false;
-        }
     }
     
 
@@ -137,16 +132,12 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
        
         if (this.vari) {
-            this.setPwadmin().then((data) => {
-				this.auditListGridConfig = this.listGridConfig();
-			});
+            this.setPwAdminAndLoadGridConfig();
             
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.angularDataService.returnLanguage();
-                this.setPwadmin().then((data) => {
-					this.auditListGridConfig = this.listGridConfig();
-				});
+                this.setPwAdminAndLoadGridConfig();
             });
         }
        
@@ -160,18 +151,28 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     setupGrid(): void{
-        if (this.domain.lastQuery  && !this.passedQuery) {
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.auditListGridComponent);
+			this.loadAuditList();
+		} else if (this.domain.isRecordRefreshing) {
+            this.refreshData();
+            this.domain.isRecordRefreshing = false;
+        } else if (this.domain.lastQuery  && !this.passedQuery) {
             this.refreshData();
         } else if (this.passedQuery) {
-            this.domain.gridStateInfo.listQueryInitiated = true;
             this.loadAuditList(this.passedQuery);
             this.passedQuery = null;
         } else if (!isNullOrEmpty(this.domain.lastQuery)) {
             this.queryArg.autoLoad = false;
             this.loadAuditList(this.domain.lastQuery);
         }
-
     }
+
+	setPwAdminAndLoadGridConfig(): void {
+		this.setPwadmin().then((data) => {
+			this.auditListGridConfig = this.listGridConfig();
+		});
+	}
 
     navigateBasedOnStatus(rowData: AuditListResultDTO) {
         console.log("rowdata", rowData);
@@ -255,7 +256,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
         gridConfig.onInitNewRow = (e) => $log.info('onInitNewRow', e);                
       
-        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         gridConfig.toolbar = this.auditListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,  (() => this.openPivotGrid())));
@@ -273,28 +273,29 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     queryData(queryParams: QueryParamsType) {
-        if(this.domain.gridStateInfo){
-            this.domain.gridStateInfo = {};
-            this.domain.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
-            this.domain.gridStateInfo.pageData = new Map<number, any[]>();
-			this.domain.gridStateInfo.allSelectedRows = [];
-			this.domain.gridStateInfo.loadOptions = {};
-        }
+        this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
         this.domain.isPivotGridUpdated = false;
         this.loadAuditList(queryParams.params, queryParams.querySource);
     }
 
-    loadAuditList(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
+    loadAuditList(params?: QueryBuilderQueryType, qsource?: QuerySourceType) {
         if (!isNullOrUndefined(qsource) && qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        
-        this.domain.gridStateInfo.listQueryInitiated = true;
+
+		if (isObjectNullOrEmpty(params)) {
+            params = { queryType: 'AM', rStatus: 'A', conditions: '{}' };
+        }
+
         this.domain.isPivotGridUpdated = false;
         this.domain.lastQuery = params;
 
-      //  this.domain.initGridStateInfo();
+        
+        if (this.auditListGridComponent && this.auditListGridComponent.getGridInstance() && !listNullOrEmpty(this.auditListGridComponent.getGridInstance().getCombinedFilter())) {
+            let loadoption = {filter: this.auditListGridComponent.getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.auditListGridComponent.extractValidLoadOptionsAsPlainObject(loadoption);
+        }
 
         if (params) {
             params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
@@ -305,7 +306,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-        this.domain.gridStateInfo.rowKey = "amsn";
 		this.customStore = this.auditListGridComponent.setupCustomStoreForQuery("amsn", params, (params) => this.performListQuery(params));
 	}
 
@@ -322,6 +322,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                     this.domain.setQuery(params);
 					const datagrid = this.auditListGridComponent.getGridInstance();
 					this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.auditResponseDTO ? data.auditResponseDTO : []);
+                    this.auditListGridComponent.updateSelectedRowIndex(datagrid.pageIndex());
 					this.domain.currentGridResults = data.auditResponseDTO;
                 }
 

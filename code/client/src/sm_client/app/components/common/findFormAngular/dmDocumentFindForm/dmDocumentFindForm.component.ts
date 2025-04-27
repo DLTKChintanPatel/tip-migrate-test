@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,7 +9,6 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { KeywordRequestDTO } from '../../../../common/dataservice/dto/keywordRequestDTO.model';
 import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCategoryRequestDTO.model';
-
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { LocationFindFormComponent } from '../locationFindForm/locationFindForm.component';
 import { DepartmentFindFormComponent } from '../departmentFindForm/departmentFindForm.component';
@@ -21,6 +20,10 @@ import { ProgramFindFormComponent } from '../programFindForm/programFindForm.com
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
 import { ListDMDocumentsRequestDTO } from '../../../../common/dataservice/dto/listDmDocumentsRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { UserData } from 'src/sm_client/app/common/user/user';
+import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
+import { firstValueFrom, map } from 'rxjs';
+import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 
 @Component({
   selector: 'tip-dm-document-find-form',
@@ -35,7 +38,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    userData: any;
+    userData: UserData;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
@@ -82,7 +85,8 @@ export class DmDocumentFindFormComponent implements OnInit {
     loginIdFind: string;
     partNumberMRUValues: string[];
     dmNumberMRUValues: string[];
-    dmTypeList: string[];
+    dmTypeList: DmType[];
+    filteredDmTypeCodes: string[];
     keywordList: string[];
     dmCategoryList: string[];
     showDmDocumentFindForm: boolean;
@@ -105,15 +109,19 @@ export class DmDocumentFindFormComponent implements OnInit {
         this.findDmDocumentQueryResult = false;     
     }
 
-    loadAuxiliaryData() {
+    async loadAuxiliaryData() {
         if(!this.auxillaryDataLoaded) {
             this.auxillaryDataLoaded = true;
             this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
             this.dmNumberMRUValues = this.angularDataService.getMRUList("dmNumberMRU");
-            this.populateDMTypeList();
+            await this.populateDMTypeList();
             this.populateKeywordList();
             this.populateDMCategoryList();
         }
+        const useAsFillInTemplate = this.findFillInTemplates ? "T" : "F";
+        this.filteredDmTypeCodes = this.dmTypeList
+            .filter(dmType => dmType.useAsFillInTemplate == useAsFillInTemplate)
+            .map(dmType =>  dmType.dmTypeCode);
     }
 
     prepareGridInfo() {
@@ -509,8 +517,17 @@ export class DmDocumentFindFormComponent implements OnInit {
         this.findFormComponent.showFindForm();
     }
 
-    populateDMTypeList () {
-        this.dmTypeList = [ "" ].concat(this.userData.allowDenyMap.DMTypesView);
+    async populateDMTypeList() {
+        let params: DmTypeListRequestDTO = {
+            businessUnit:        this.userData.businessUnit,
+            forDmFindForm:       true
+        };
+        const data = await firstValueFrom(this.angularDataService.getDmTypeList(params).pipe(map(response => response.body)));
+        if (data.message) {
+            this.messageDialogBoxService.show(data.message, new Enums().MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.dmTypeList = data.dmTypeList;
+        }
     }
 
     populateKeywordList () {
@@ -557,6 +574,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     showFindForm(additionalInfo?: {}, multiSelect?: boolean, findFillInTemplates?: boolean) {
         this.clearFields();
         this.additionalInfo = additionalInfo;
+        this.findFillInTemplates = findFillInTemplates;
         this.loadAuxiliaryData();
         if(findFillInTemplates) this.modalTitle = this.lang.FIND_DM_TEMPLATE;
         else this.modalTitle = this.lang.FIND_DM_DOCUMENT;

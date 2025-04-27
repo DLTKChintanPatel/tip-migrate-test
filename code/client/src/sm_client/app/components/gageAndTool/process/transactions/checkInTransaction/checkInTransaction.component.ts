@@ -379,12 +379,14 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
+                super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.checkNavigationValidity()) {
-                    doLogout = false;
-                } else {
-                    this.domain.stateChanging = true;
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
+                this.domain.stateChanging = true;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");

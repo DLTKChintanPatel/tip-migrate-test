@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import java.util.List;
 
@@ -48,6 +49,8 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private boolean hasFlowOverData;
     private List<NcCustomElementDataDTO> customElementsData;
     private String fromModuleName;
+    private Ncline parentNcLineItem;
+    private NclineD parentNcLineD;
 
     public boolean isFromInterface() {
         return fromInterface;
@@ -308,6 +311,22 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         result = true;
 
         return result;
+    }
+
+    public Ncline getParentNcLineItem() {
+        return parentNcLineItem;
+    }
+
+    public void setParentNcLineItem(Ncline parentNcLineItem) {
+        this.parentNcLineItem = parentNcLineItem;
+    }
+
+    public NclineD getParentNcLineD() {
+        return parentNcLineD;
+    }
+
+    public void setParentNcLineD(NclineD parentNcLineD) {
+        this.parentNcLineD = parentNcLineD;
     }
 
     @Override

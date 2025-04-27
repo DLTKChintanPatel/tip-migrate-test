@@ -23,7 +23,7 @@
             </div>
             <div class="equal-margin" [hidden]="userData.businessUnitObj.materialTransaction == 'F' ">
                 <label>{{ vari[0].HOST_TRANSACTION_TYPE_ID }}</label>
-                <input id='allocationStatusFormView4' maxlength="20" type="text" class="form-control input-sm" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  [(ngModel)]="record.hostTransactionTypeId" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                <input id='allocationStatusFormView4' maxlength="50" type="text" class="form-control input-sm" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  [(ngModel)]="record.hostTransactionTypeId" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].HOST_TRANSACTION_TYPE_ID, 'Transaction_ID', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:3')">
             </div>
             <div class="equal-margin" [hidden]="userData.businessUnitObj.materialTransaction == 'F' ">

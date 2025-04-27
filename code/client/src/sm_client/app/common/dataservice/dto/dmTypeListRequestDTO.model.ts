@@ -5,4 +5,5 @@ export interface DmTypeListRequestDTO extends BaseRequestDTO {
     dmTypeCode?: string;
     typeDesc?: string;
     forDmViewerQuery?: boolean;
+    forDmFindForm?: boolean;
 }

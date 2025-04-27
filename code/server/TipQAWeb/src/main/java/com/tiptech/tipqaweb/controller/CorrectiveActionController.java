@@ -97,8 +97,6 @@ import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseRequestDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
@@ -695,29 +693,6 @@ public class CorrectiveActionController {
             response = new ReassignCaResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/ca/standardText", method = RequestMethod.PUT)
-    public @ResponseBody
-    CaStdLinesResponseDTO reassignCorrectiveAction(@RequestBody CaStdLinesRequestDTO req) {
-        CaStdLinesResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"CAfrmCaType416", "CAtsDiscrepancy336", "CAtsFollowup336", "NCtsDisposition349"};
-        try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null && req.validate()) {
-                    response = correctiveActionService.getStandardText(req);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
-        } catch (Exception e) {
-            response = new CaStdLinesResponseDTO();
-            //System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
         }
         return response;
     }

@@ -408,7 +408,7 @@ public class AuditTrailService {
             if(auditTrailTables.get(classType).equals("workOrder")){
                 Collections.sort(rowData, new Comparator<Object>() {
                     public int compare(final Object object1, final Object object2) {
-                        return ((GWorkOrdersAudit)object1).getDateModifiedRouting().after(((GWorkOrdersAudit)object2).getDateModifiedRouting()) ? -1 : 1;
+                        return ((GWorkOrdersAudit)object1).getWorkOrderRevision() > (((GWorkOrdersAudit)object2).getWorkOrderRevision()) ? -1 : 1;
                     }}
                 );
             }

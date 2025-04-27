@@ -187,6 +187,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
                     this.uiRouter.stateService.go('app.auditprocess.auditlist');
                 }
@@ -301,7 +302,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     reloadList(data: AuditListResponseDTO) {
-        this.domain.clearAndInitiate(false);
         
         this.domain.setAuditList(data.auditResponseDTO);
         this.domain.setCurrentGridResults(data.auditResponseDTO);
@@ -580,11 +580,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (this.domain.getAuditList().length > 0 && !this.isReocredReadOnly()) {
-            if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
-                canView = true;
-            }
-            if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S") {
+        if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly()) {
+            if ((this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") 
+                || (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S")) {
                 canView = true;
             }
         }

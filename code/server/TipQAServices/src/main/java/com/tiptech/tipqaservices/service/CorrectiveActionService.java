@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
-import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
@@ -72,7 +71,6 @@ import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocumentsRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CaMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
-import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetail;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeader;
@@ -221,8 +219,6 @@ import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseResponseDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
@@ -368,9 +364,6 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private SrSetupDAO srSetupDAO;
-
-    @Autowired
-    private CaStdLinesDAO caStdLinesDAO;
 
     @Autowired
     private NextDateInRange nextDateInRange;
@@ -2779,14 +2772,6 @@ public class CorrectiveActionService extends BaseDAO {
         if (caLine.getIsTextRevised().equalsIgnoreCase("T")) {
             caLine.setClosureMtsn(memoService.saveMemo("CA", caLine.getBusinessUnit(), caLine.getClosureComment(), 0L));
         }
-    }
-
-    public CaStdLinesResponseDTO getStandardText(CaStdLinesRequestDTO req) {
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<CaStdLines> caStandardTexts = caStdLinesDAO.getStandardText(businessUnitList, req.getCaType(), req.getUseCaToStdText(), req.getMessagenum());
-        CaStdLinesResponseDTO response = new CaStdLinesResponseDTO();
-        response.setStandardTexts(caStandardTexts);
-        return response;
     }
 
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHistDTO caType) throws Exception {

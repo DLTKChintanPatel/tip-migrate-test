@@ -523,7 +523,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.syncFieldEnabled = false;
         if (this.itemMasterRecord) {
             if (this.userData.businessUnit != this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A"
-                && this.userData.businessUnitObj.buIsMasterBu == "T" && this.domain.parentBuObject.allowMassUpdateItemMaster == "T"
+                && this.userData.businessUnitObj.buIsMasterBu == "T" && lodash.get(this.domain, 'parentBuObject.allowMassUpdateItemMaster') == "T"
                 && this.domain.accessType == "E") {
                 this.syncFieldEnabled = true;
             } else if (this.userData.businessUnit == this.itemMasterRecord.businessUnit && this.itemMasterRecord.RStatus == "A" && this.domain.accessType == "E") {
@@ -805,7 +805,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "screenName": `${this.name}:${securityGroup}`,
                 "typeCode": 'IM',
                 "typeRev": this.uiConfig ? this.uiConfig.uiConfigRev : 1,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": !isNullOrEmpty(this.itemMasterRecord.businessUnit) ? this.itemMasterRecord.businessUnit : this.userData.businessUnit 
             };
 
             //* grid component is initialized at this point.
@@ -1280,6 +1280,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
+                "isSummaryElement": true,
                 "helpdoc_key": "DESCIPTION"
             },
             {
@@ -3033,7 +3034,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
                                     let params: MemoRequestDTO = {
-                                        "businessUnit": this.userData.businessUnit,
+                                        "businessUnit": !isNullOrEmpty(this.itemMasterRecord.businessUnit) ? this.itemMasterRecord.businessUnit : this.userData.businessUnit,
                                         "moduleType": "G",
                                         "rStatus": 'A',
                                         "mtsn": dataFromDb[i].textMtsn

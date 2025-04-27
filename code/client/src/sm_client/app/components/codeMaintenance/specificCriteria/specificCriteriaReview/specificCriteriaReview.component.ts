@@ -94,7 +94,7 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
             this.critRecord.approvedBy = this.userData.loginId;
             this.critRecord.isApprovedByModified = "T";
             this.codeMaintenanceFormViewComponent.valueChanged()
-            this.saveRecord();
+            this.saveDataToDb();
         }
     }
 

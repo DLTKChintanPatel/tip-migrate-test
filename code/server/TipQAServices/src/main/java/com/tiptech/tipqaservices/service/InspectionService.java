@@ -736,18 +736,65 @@ public class InspectionService {
 
         for(Map.Entry<String, List<InspectionCriteriaDTO>> entry : criteriaRecordMap.entrySet()){
             List<InspectionCriteriaDTO> separateList = entry.getValue();
-            long countValidRecords = separateList.stream().filter( record -> record.getMeasure() != null).count();
-            if(countValidRecords == (long)separateList.size()){
-                List<BigDecimal> measureValues  = new ArrayList<>();
-                for(InspectionCriteriaDTO record: separateList){
+            List<BigDecimal> measureValues  = new ArrayList<>();
+            BigDecimal sumMeasures = BigDecimal.ZERO;
+            for(InspectionCriteriaDTO record: separateList){
+                if(!isNull(record.getMeasure())){
                     measureValues.add(new BigDecimal(record.getMeasure().toString()));
+                    sumMeasures = sumMeasures.add(record.getMeasure());
                 }
+            }
+            if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
                 for(InspectionCriteriaDTO record: separateList){
-                    record.setStddev(standardDeviation);
+                    if(!isNull(record.getMeasure())) {
+                        record.setStddev(standardDeviation);
+                        calculateFvalueAndKQualityIndexForIp(record, sumMeasures, measureValues.size());
+                    }
                 }
             }
         }
+    }
+
+    public void calculateFvalueAndKQualityIndexForIp(InspectionCriteriaDTO record, BigDecimal sumMeasures, int measureValuesSize){
+        if(isNull(record.getStddev())) return;
+        BigDecimal sampleMean = sumMeasures.divide(BigDecimal.valueOf(measureValuesSize),6, RoundingMode.HALF_UP);
+        BigDecimal specMin = record.getSpecMin();
+        BigDecimal specMax = record.getSpecMax();
+        BigDecimal kQualityIndex = BigDecimal.ZERO;
+        BigDecimal fValue = BigDecimal.ZERO;
+        BigDecimal stdDev = record.getStddev();
+
+        if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
+            String toleranceType = record.getToleranceType();
+            BigDecimal minQualityIndex = BigDecimal.ZERO;
+            if (specMin != null) {
+                minQualityIndex = sampleMean.subtract(specMin).divide(stdDev, 6, RoundingMode.HALF_UP);
+            }
+            BigDecimal maxQualityIndex = BigDecimal.ZERO;
+            if (specMax != null) {
+                maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev, 6, RoundingMode.HALF_UP);
+            }
+            switch ( toleranceType ) {
+                case "N":
+                    kQualityIndex = minQualityIndex;
+                    break;
+                case "X":
+                    kQualityIndex = maxQualityIndex;
+                    break;
+                case "M":
+                case "B":
+                case "U":
+                    kQualityIndex = minQualityIndex.min(maxQualityIndex);
+                    fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                    break;
+                default:
+                    break;
+            }
+        }
+        record.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
+        record.setfValue(fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO);
+
     }
 
     public List<SerialDTO> getIpTransectList(String bu, Long ipsn, String workOrder) {
@@ -1303,7 +1350,6 @@ public class InspectionService {
         response1.setBusinessUnit(userInfo.getBusinessUnit());
         response1.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
         response1.setLoginId(userInfo.getLoginId());
-        processDMTemplatesAndUpdateCriteriaDTOList(response1);
         criteriaDTOList = response1.getSpecificCriteriaDTOList();
         req.setSpecificCriteriaDTOList(criteriaDTOList);
 
@@ -1765,7 +1811,8 @@ public class InspectionService {
             } else {
                 ipResult.setInstAttachmentGrp(0L);
             }
-            ipResult.setResultAttachmentGrp( dto.getResultAttachmentGrp() );
+            ipResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(dto.getAttachmentGrpTemplate(),
+                    "IP", "IP", ipResult.getOriginatingBusinessUnit(), ipResult.getBusinessUnit()));
             ipResult.setRejectQty( BigDecimal.ZERO );
             ipResult.setFaiComplete( "F" );
             ipResult.setCp( BigDecimal.ZERO );
@@ -1796,8 +1843,8 @@ public class InspectionService {
             if ( !"H".equals( ipResult.getCritType() ) ) {
                 //TIPQA doesn't save hidden criteria in IP_RESULT
                 inspectionDAO.saveIpResult( ipResult );
-                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
-
+                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getResultAttachmentGrp(), "Result Remarks");
             }
             if ( ( "S".equals( ipResult.getCritType() ) || "H".equals( ipResult.getCritType() ) ) && ( !"N".equals( dto.getPeriodType() ) ) ) {
                 Map criteriaMap = getInitialCriteria( ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev(), ipSetup.getReqCritApproval() );
@@ -2034,7 +2081,6 @@ public class InspectionService {
                 if ( !"H".equals( ipResult.getCritType() ) ) {
                     //TIPQA doesn't save hidden criteria in IP_RESULT
                     inspectionDAO.saveIpResult( ipResult );
-                    insertRecordOnDmWhere(ipRecord, dto.getCritCode(), dto.getAttachmentGrp());
                 }
                 if ( ( "S".equals( ipResult.getCritType() ) || "H".equals( ipResult.getCritType() ) ) && ( !"N".equals( dto.getPeriodType() ) ) ) {
                     Map criteriaMap = getInitialCriteria( ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev(), inspectionResponseDTO.getIpSetup().getReqCritApproval() );
@@ -3029,46 +3075,8 @@ public class InspectionService {
             }
 
             inspectionResponseDTO.setSpecificCriteriaDTOList( criteriaDTOList );
-            processDMTemplatesAndUpdateCriteriaDTOList( inspectionResponseDTO );
         }
         return inspectionResponseDTO;
-    }
-
-    private void processDMTemplatesAndUpdateCriteriaDTOList (
-            InspectionResponseDTO responseDTO ) throws Exception {
-        if ( isNull( responseDTO ) ) {
-            throw new IllegalArgumentException( DebugUtility.objToString( responseDTO, InspectionResponseDTO.class ) );
-        }
-        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
-        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
-        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
-        copyFromRequestDTO.setModuleType( "IP" );
-        copyFromRequestDTO.setrStatus( "A" );
-
-        for ( InspectionCriteriaDTO inspectionCriteriaDTO : responseDTO.getSpecificCriteriaDTOList() ) {
-            if ( inspectionCriteriaDTO.getAttachmentGrpTemplate() > 0 ) {
-
-                copyFromRequestDTO.setBusinessUnit( inspectionCriteriaDTO.getOriginatingBusinessUnit() );
-                copyFromRequestDTO.setAttachmentGrp( inspectionCriteriaDTO.getAttachmentGrpTemplate() );
-
-                attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
-                attachmentCopyRequestDTO.setCopyFromAttachmentDTO( copyFromRequestDTO );
-
-                BeanUtils.copyProperties( copyToRequestDTO, copyFromRequestDTO );
-                copyToRequestDTO.setBusinessUnit( responseDTO.getBusinessUnit() );
-                attachmentCopyRequestDTO.setCopyToAttachmentDTO( copyToRequestDTO );
-
-                long resultAttachmentGrp
-                        = attachmentsService.copyDMTemplatesToModule(
-                        attachmentCopyRequestDTO,
-                        responseDTO.getMasterBusinessUnit(),
-                        responseDTO.getLoginId() );
-
-                if ( resultAttachmentGrp > 0 ) {
-                    inspectionCriteriaDTO.setResultAttachmentGrp( resultAttachmentGrp );
-                }
-            }
-        }
     }
 
     private List<InspectionCriteriaDTO> filterSpecificCriteria ( List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType, String businessUnit, String partNumber, String operationCode ) throws Exception, Throwable {
@@ -3885,7 +3893,8 @@ public class InspectionService {
                     }
                 }
                 inspectionDAO.saveIpResult( ipResult );
-                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
+                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+                insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getResultAttachmentGrp(), "Result Remarks");
                 copyProperties(ipResult, inspectionSaveCritDTO);
                 inspectionSaveCritDTO.setPk(ipResult.getIpResultPk());
 
@@ -4472,6 +4481,8 @@ public class InspectionService {
         } else {
             ipResult.setInstAttachmentGrp(0L);
         }
+        ipResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(crit.getAttachmentGrpTemplate(),
+                "IP", "IP", ipResult.getOriginatingBusinessUnit(), ipResult.getBusinessUnit()));
 
         if (!kCriterion.equals(BigDecimal.ZERO)) {
             ipResult.setkCriterion(kCriterion);
@@ -4483,7 +4494,8 @@ public class InspectionService {
 
         inspectionDAO.saveIpResult( session, ipResult );
 
-        insertRecordOnDmWhere(ipRec, ipResult.getCritCode(), ipResult.getInstAttachmentGrp());
+        insertRecordOnDmWhere(ipRec, ipResult.getCritCode(), ipResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+        insertRecordOnDmWhere(ipRec, ipResult.getCritCode(), ipResult.getResultAttachmentGrp(), "Result Remarks");
 
         List<String> serials = new ArrayList();
         if ( "T".equalsIgnoreCase( ipType.getRequireSerialMeasurements() ) && ( req.getSerialNumbers().size() == 1
@@ -4504,8 +4516,10 @@ public class InspectionService {
         dto.setfCriterion(ipResult.getfCriterion());
         dto.setkCriterion(ipResult.getkCriterion());
         dto.setMeasurementRequired("T".equals(crit.getMeasurementReq()));
-
         dto.setSampleSize(sampleSize);
+        dto.setBusinessUnit(ipResult.getBusinessUnit());
+        dto.setAttachmentGrp(ipResult.getInstAttachmentGrp());
+        dto.setResultAttachmentGrp(ipResult.getResultAttachmentGrp());
 
         List<InspectionSaveCritDTO> list = generateRequiredMeasurementRows( dto, serials, ipRec.getIpsn() );
         response.setIpCrit( list );
@@ -7454,7 +7468,7 @@ public class InspectionService {
                     availableQty = availableQty.subtract(exRec.getLotQty());
                 }
             }
-            if (open && req.getIpRec().getLotQty().compareTo(availableQty) < 0 && req.getIpRec().getReinspect().equals("F")) {
+            if (open && availableQty.compareTo( req.getIpRec().getLotQty()) < 0 && req.getIpRec().getReinspect().equals("F")) {
                 warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
             }
         } else {
@@ -8770,7 +8784,7 @@ public class InspectionService {
     }
 
 
-    private void insertRecordOnDmWhere(IpRecord ipRecord, String critCode, long currAttGrp) throws SQLException {
+    private void insertRecordOnDmWhere(IpRecord ipRecord, String critCode, long currAttGrp, String attachBarName) throws SQLException {
 
         DmWhereUsedRequestDTO dmWhereUsedRequestDTO = new DmWhereUsedRequestDTO();
         List<DmWhereUsedDTO> dmWhereUsedDTOList = new ArrayList<>();
@@ -8779,7 +8793,7 @@ public class InspectionService {
         dmWhereUsedDTO.setBusinessUnit(ipRecord.getBusinessUnit());
         dmWhereUsedDTO.setAttachmentGrp(currAttGrp);
         dmWhereUsedDTO.setPrevAttachGrp(0L);
-        dmWhereUsedDTO.setAttachBarName("Inserted Criteria Instructions");
+        dmWhereUsedDTO.setAttachBarName(attachBarName);
         dmWhereUsedDTO.setSeqSuppNum(String.valueOf(ipRecord.getIpsn()));
         dmWhereUsedDTO.setPartAssetNum(ipRecord.getPartNumber());
         dmWhereUsedDTO.setCritTaskSerial(critCode);

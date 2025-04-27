@@ -129,6 +129,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     standardClosureGridData: GStandardClosure[];
     standardClosureGridConfig: TipGridConfig<GStandardClosure>;
     standardClosureModalValue: string;
+	standardClsAttachTemplate: number;
     loginIdGridData: GApprGroupsToLoginRel[];
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     continueWithoutSaving: boolean;
@@ -1657,6 +1658,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
         this.standardClosureAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+		this.standardClsAttachTemplate = selectedRowData.attachmentGrpTemplate;
     }
 
     appendStandardClosure(): void {
@@ -1672,8 +1674,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     actuallyAppendStandardClosure(appendOrReplace: string): void {
-        if (this.standardClosureAttachSettings.attachmentGrp != 0) {
-            var copyAttachmentsDTO: AttachmentCopyRequestDTO = {
+        if (this.standardClosureAttachSettings.attachmentGrp || this.standardClsAttachTemplate) {
+            let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
             };
@@ -1682,6 +1684,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardClosureAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardClosureAttachSettings.attachmentGrp;
+			copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrpTemplate = this.standardClsAttachTemplate;
 
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.clsAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
@@ -1819,7 +1822,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             return false;
                         }
                     }
-                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
                     if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
@@ -1828,6 +1830,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {

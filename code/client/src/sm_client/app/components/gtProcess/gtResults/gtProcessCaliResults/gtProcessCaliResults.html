@@ -87,7 +87,6 @@
 </div>
 
 <tip-linked-nc-creation-prompt [lang]='vari[0]' *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)='createLinkedNcCallback($event)'></tip-linked-nc-creation-prompt>
-<!-- <tip-memo-text-find-form [lang]='vari[0]' [moduleType]="'AM'" pagescope='vm'></tip-memo-text-find-form> --> <!-- TODO: no usage found -->
 <tip-standard-text-find-form [lang]='vari[0]' [businessUnit]="userData.businessUnit" [module]="'appliesToGtResult'" *ngIf="standardTextFindFormComponent.componentLoaded" (onOkClicked)="standardTextFindFormGridClickOK($event)"></tip-standard-text-find-form>
 <tip-asset-number-find-form [lang]='vari[0]' *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <tip-location-find-form [lang]='vari[0]' *ngIf="locationFindFormCompnent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>

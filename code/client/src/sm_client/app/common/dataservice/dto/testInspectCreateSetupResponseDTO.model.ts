@@ -24,4 +24,5 @@ export interface TestInspectCreateSetupResponseDTO extends BaseDTO {
     snSpecialInstructionText?: string;
     snSpecialInstructionHtmlText?: string;
     skillsToEmpList?: GSkillsToEmp[];
+    resultAttachmentGrp?: number;
 }

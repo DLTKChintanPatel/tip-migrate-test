@@ -336,7 +336,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             canShowProprietary:  false,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            useDmTemplate:       true,
+            excludeDocRev:       true
         };
         this.auditTextAttachSettings = {
             isViewOnly:          true,
@@ -1329,7 +1331,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     getCustomDataCalcGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
-        gridConfig.columns = this.specificCriteriaFormViewService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columns = this.specificCriteriaFormViewService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {}, this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.filterRow = {
