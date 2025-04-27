@@ -25,7 +25,6 @@ import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskTy
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { TimeoutManagerService } from "src/sm_client/app/common/TimeoutManagerService/timeout-manager.service";
 
 interface RskClosureApqRecord extends ExtendedRskRecord {
     closureComment?: string,
@@ -59,8 +58,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
     constructor(public rskClosureService: RskClosureService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
-        riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, timeoutManagerService: TimeoutManagerService) {
-        super("rskClosure", domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
+        riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("rskClosure", domain, tipSharedService, notificationService, riskManagementService);
     }
 
     ngOnInit(): void {

@@ -19,7 +19,7 @@ import $log from 'hlog';
 import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
-import { TimeoutManagerService } from "src/sm_client/app/common/TimeoutManagerService/timeout-manager.service";
+
 
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
@@ -54,8 +54,8 @@ export class RskListComponent extends RiskManagementCommonController implements 
     rskListGridData: any;
     passedQuery: any;
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskListService: RskListService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService, timeoutManagerService: TimeoutManagerService) {
-        super('rskList', domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
+        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
+        super('rskList', domain, tipSharedService, notificationService, riskManagementService);
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {
             "showDetail": {

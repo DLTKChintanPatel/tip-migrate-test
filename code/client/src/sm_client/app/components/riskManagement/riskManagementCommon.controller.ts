@@ -37,10 +37,9 @@ import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLock
 import { RskCustomDataGetResponseDTO } from "../../common/dataservice/dto/rskCustomDataGetResponseDTO.model";
 import { RskCustomData } from "../../common/dataservice/domain/rskCustomData.model";
 import { prepareSingularMessage } from "../../utils/tipUtils";
-import { AbstractComponent } from "../abstract-component";
-import { TimeoutManagerService } from "../../common/TimeoutManagerService/timeout-manager.service";
+import { CleanupComponent } from "../cleanup-component";
 
-export class RiskManagementCommonController extends AbstractComponent {
+export class RiskManagementCommonController extends CleanupComponent {
     rsksn: number;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
@@ -67,9 +66,8 @@ export class RiskManagementCommonController extends AbstractComponent {
     isRecordLockProcessing: boolean = false;
     
     constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService, 
-        public timeoutManagerService:TimeoutManagerService) {
-        super(name, tipSharedService, domain, timeoutManagerService);
+        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
+        super(name, tipSharedService, domain);
         this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

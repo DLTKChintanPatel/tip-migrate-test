@@ -5,6 +5,7 @@ import { TipHelpModalService } from 'src/sm_client/app/components/common/modalHe
 import { StateInfoService } from '../common/stateInfoService/stateInfoService.service';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 import { AppDomain } from '../app.domain';
+import { TimeoutManagerService } from "src/sm_client/app/common/TimeoutManagerService/timeout-manager.service";
 
 @Injectable({
   providedIn: 'root'
@@ -29,6 +30,7 @@ export class TipSharedService {
       public tipHelpModalService: TipHelpModalService,
       public stateInfoService: StateInfoService,
       public messageDialogBoxService: MessageDialogBoxService,
-      public appDomain: AppDomain) {
+      public appDomain: AppDomain, 
+      public timeoutManagerService: TimeoutManagerService) {
     }
 }

@@ -1,6 +1,5 @@
-import { Directive, OnDestroy, OnInit } from '@angular/core';
+import { Directive, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { TimeoutManagerService } from '../common/TimeoutManagerService/timeout-manager.service';
 import BaseComponentController from './baseComponent.controller';
 import { TipSharedService } from "../sharedTools/tipSharedService.service";
 import { v4 as uuidv4 } from 'uuid'; // Add uuid dependency if needed
@@ -13,11 +12,11 @@ import { v4 as uuidv4 } from 'uuid'; // Add uuid dependency if needed
  * automatic resource cleanup.
  */
 @Directive()
-export abstract class AbstractComponent extends BaseComponentController implements OnInit {
+export abstract class CleanupComponent extends BaseComponentController implements OnInit {
   private componentId: string;
   protected httpSubscriptions: Subscription[] = [];
   
-  constructor(public name: string, public tipSharedService: TipSharedService, domain: DomainInterface|null, protected timeoutManager?: TimeoutManagerService) {
+  constructor(public name: string, public tipSharedService: TipSharedService, domain: DomainInterface|null) {
     super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     // Generate unique component ID for timeout tracking
     this.componentId = uuidv4();
@@ -34,8 +33,8 @@ export abstract class AbstractComponent extends BaseComponentController implemen
    * @returns Timeout ID that can be used to manually clear the timeout
    */
   protected setTimeout(callback: Function, delay: number): number {
-    if (this.timeoutManager) {
-      return this.timeoutManager.setTimeout(callback, delay, this.componentId);
+    if (this.tipSharedService.timeoutManagerService) {
+      return this.tipSharedService.timeoutManagerService.setTimeout(callback, delay, this.componentId);
     } else {
       // Fallback to native setTimeout if service not available
       const timeoutRef = setTimeout(() => callback(), delay);
@@ -48,8 +47,8 @@ export abstract class AbstractComponent extends BaseComponentController implemen
    * @param timeoutId ID of the timeout to clear
    */
   protected clearTimeout(timeoutId: number): void {
-    if (this.timeoutManager) {
-      this.timeoutManager.clearTimeout(timeoutId);
+    if (this.tipSharedService.timeoutManagerService) {
+      this.tipSharedService.timeoutManagerService.clearTimeout(timeoutId);
     } else {
       // Fallback to native clearTimeout
       clearTimeout(timeoutId);
@@ -91,8 +90,8 @@ export abstract class AbstractComponent extends BaseComponentController implemen
     
     console.log("Clean up timeouts via the timeout manager service");
     // Clean up timeouts via the timeout manager service
-    if (this.timeoutManager) {
-      this.timeoutManager.clearComponentTimeouts(this.componentId);
+    if (this.tipSharedService.timeoutManagerService) {
+      this.tipSharedService.timeoutManagerService.clearComponentTimeouts(this.componentId);
     }
   }
 }

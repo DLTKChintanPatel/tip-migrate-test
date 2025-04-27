@@ -38,7 +38,7 @@ import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
-import { TimeoutManagerService } from "src/sm_client/app/common/TimeoutManagerService/timeout-manager.service";
+
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -120,8 +120,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskIdentificationService: RskIdentificationService1,
-        public notificationService: NotificationService, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain, timeoutManagerService: TimeoutManagerService) {
-        super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService, timeoutManagerService);
+        public notificationService: NotificationService, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
+        super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }

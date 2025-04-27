@@ -30,7 +30,6 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskType.domain';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { TimeoutManagerService } from 'src/sm_client/app/common/TimeoutManagerService/timeout-manager.service';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -71,8 +70,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
     constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
-        riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, timeoutManagerService: TimeoutManagerService) {
-        super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
+        riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService);
     }
 
     ngOnInit(): void {

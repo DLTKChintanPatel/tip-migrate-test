@@ -36,7 +36,6 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { TimeoutManagerService } from 'src/sm_client/app/common/TimeoutManagerService/timeout-manager.service';
 
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
@@ -97,8 +96,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     @ViewChild('taskDescHtmlEditor') taskDescHtmlEditor: DxHtmlEditorComponent;
 
     constructor(public rskTaskPlanService: RskTaskPlanService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService, timeoutManagerService:TimeoutManagerService) {
-        super("rskTaskPlan", domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
+        tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super("rskTaskPlan", domain, tipSharedService, notificationService, riskManagementService);
     }
 
     ngOnInit(): void {

@@ -32,7 +32,6 @@ import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskR
 import { RskSubscriptionComponent } from "./rskSubscription/rsk-subscription.component";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { getCustomerName, populateCustomerName } from "../../utils/customerUtils";
-import { TimeoutManagerService } from "../../common/TimeoutManagerService/timeout-manager.service";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -92,8 +91,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         this.rskSubscriptionComponent.componentSetter(element);
     }
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService, timeoutManagerService:TimeoutManagerService) {
-            super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
+        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
+            super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
         }

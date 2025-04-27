@@ -21,7 +21,6 @@ import { RskActionHistoryListRequestDTO } from 'src/sm_client/app/common/dataser
 import { FindFormDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
 import lodash from 'lodash';
-import { TimeoutManagerService } from "src/sm_client/app/common/TimeoutManagerService/timeout-manager.service";
 
 @Component({
     selector: 'rsk-action-history',
@@ -45,8 +44,8 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
     }
 
     constructor(public rskActionHistoryService: RskActionHistoryService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService, timeoutManagerService: TimeoutManagerService) {
-        super('rskActionHistory', domain, tipSharedService, notificationService, riskManagementService, timeoutManagerService);
+        tipSharedService: TipSharedService, notificationService: NotificationService) {
+        super('rskActionHistory', domain, tipSharedService, notificationService, riskManagementService);
     }
 
     ngOnInit(): void {
