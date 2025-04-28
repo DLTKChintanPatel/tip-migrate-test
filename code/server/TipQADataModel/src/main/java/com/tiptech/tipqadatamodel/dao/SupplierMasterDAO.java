@@ -294,6 +294,7 @@ public class SupplierMasterDAO extends BaseDAO{
         }
         sql.append(", G_VENDOR.CALIBRATION_SUPPLIER \n"); //73
         sql.append(", G_VENDOR.SUPPRESS_ESCALATION_EMAIL \n"); //74
+        sql.append(", G_VENDOR.HOST_LAST_IMPORT_DATE \n"); //75"
 
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -501,6 +502,8 @@ public class SupplierMasterDAO extends BaseDAO{
 
             supplier.setSuppressEscalationEmail((String) item[startIndexForAdditionalFields]);
             startIndexForAdditionalFields = startIndexForAdditionalFields + 1;
+
+            supplier.setHostLastImportDate((Date) item[startIndexForAdditionalFields++]);
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
