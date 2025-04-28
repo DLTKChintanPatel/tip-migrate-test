@@ -7,16 +7,16 @@
             <label>{{vari[0].STANDARD_TOOL_NUMBER}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button id='gtMasterStandardToolNumberRelationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]=" relationDataEdited == true || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='gtMasterStandardToolNumberRelationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]=" relationDataEdited || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button id='gtMasterStandardToolNumberRelationButton2' class="btn" title="New" [disabled]="relationDataEdited == true || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+            <button id='gtMasterStandardToolNumberRelationButton2' class="btn" title="New" [disabled]="relationDataEdited || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
                 (click)="addStandardToolNum()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button id='gtMasterStandardToolNumberRelationButton3' class="btn" title="Delete" [disabled]=" relationDataEdited == true || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum"
+            <button id='gtMasterStandardToolNumberRelationButton3' class="btn" title="Delete" [disabled]=" relationDataEdited || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum"
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteStandardToolNumData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button id='gtMasterStandardToolNumberRelationButton4' class="btn" title="Save" [disabled]=" tabViewOnly || relationDataEdited == false || disSaveCancleBtn()" 
+            <button id='gtMasterStandardToolNumberRelationButton4' class="btn" title="Save" [disabled]=" tabViewOnly || !relationDataEdited || disSaveCancleBtn()" 
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="saveStandardToolNum()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button id='gtMasterStandardToolNumberRelationButton5' class="btn" title="Cancel" [disabled]=" tabViewOnly || relationDataEdited == false || disSaveCancleBtn()"
+            <button id='gtMasterStandardToolNumberRelationButton5' class="btn" title="Cancel" [disabled]=" tabViewOnly || !relationDataEdited || disSaveCancleBtn()"
                 [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>
