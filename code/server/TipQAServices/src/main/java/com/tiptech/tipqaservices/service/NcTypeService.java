@@ -666,7 +666,7 @@ public class NcTypeService {
         NcTypDisCdRel result = ncTypeDAO.getNcTypeToDispCodeRecord(element.getNcType(), element.getBusinessUnit(), element.getDisCode());
         if(result != null){
             isRelationExist = true;
-            response.setMessage("RELATION_EXIST");
+            response.setMessage("DUPLICATE_NC_RELATION_EXISTS");
         }
         return isRelationExist;
     }
