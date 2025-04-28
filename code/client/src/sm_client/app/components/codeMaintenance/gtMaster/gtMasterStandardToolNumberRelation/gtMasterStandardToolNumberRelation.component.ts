@@ -128,12 +128,6 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.gridStandardListConfig = this.getListGridConfigs();
     }
 
-    disSaveCancleBtn() {
-        if (!this.relationDataEdited) {
-            return true;
-        }
-    }
-
     dataModified() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.relationDataEdited = true;
@@ -636,5 +630,13 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             this.gridCanEdit = !this.tabViewOnly;
             this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
+    }
+
+    isSaveAndCancelButtonDisabled(): boolean {
+        return this.relationDataEdited || this.tabViewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsStandardToolNum;
+    }
+
+    isAddAndDeleteButtonDisabled(): boolean {
+        return this.tabViewOnly || !this.relationDataEdited || !this.relationDataEdited;
     }
 }
