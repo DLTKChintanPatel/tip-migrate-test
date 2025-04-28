@@ -476,7 +476,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "enabled": true
         };
         this.gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         this.gridConfig.editing = {
             "mode": 'cell',
