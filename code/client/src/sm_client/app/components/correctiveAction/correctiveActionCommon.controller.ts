@@ -166,7 +166,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         // this is a placeholder, this child class should implement this
     }
 
-    setCurrentRecord(record?: CAListResultDTO) {
+    setCurrentRecord(record?: CAListResultDTO, processingToNextState?: boolean): Promise<boolean> {
         this.domain.setHeaderInfo( record );
         if (record != this.domain.getSelectedListRow()) {
             if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
@@ -176,15 +176,19 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.domain.setSelectedListRow(record);
         this.domain.setCaRecord({});
         this.domain.setCaType({});
-        this.getCaData(record)
-            .then(data => {
+        return new Promise((resolve, reject) => {
+            this.getCaData(record).then(data => {
                 if (data?.caResults && (!data.message || data.messageType === 'INFO')) {
                     this.updateDomainData(data);
                     this.domain.clearPreviousStateData();
-                    this.domain.dispatchEvent('CA_RECORD_CHANGED');
+                    if(!processingToNextState) {
+                        this.domain.dispatchEvent('CA_RECORD_CHANGED');
+                    }
                     this.setCaTypeAllowEdit();
+                    resolve(true);
                 }
             });
+        });
     }
 
     getCaData(record?: CAListResultDTO) {

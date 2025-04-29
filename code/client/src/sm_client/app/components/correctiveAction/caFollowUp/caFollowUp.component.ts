@@ -1000,12 +1000,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.domain.setSelectedListRow( this.caData.caResults );
                 this.domain.setHeaderInfo( this.caData.caResults );
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                if (this.getMenuAccessMatch('CAtsClosure336') == 'N') {
-                    this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
-                } else {
-                    this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caclosure', {} );
-                }
+                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
+                    if(response) {
+                        if (this.getMenuAccessMatch('CAtsClosure336') == 'N') {
+                            this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                        } else {
+                            this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caclosure', {} );
+                        }
+                    }
+                });
             }
         } );
     }
