@@ -33,8 +33,6 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { CaStdLines } from "src/sm_client/app/common/dataservice/domain/caStdLines.model";
-import { CaStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/caStdLinesRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { TIP_POPUP_IDS } from '../../common/enums-angular';
@@ -79,7 +77,6 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	caRecordOrig: ExtendedCaRecord;
 	standardTextModalValue: string;
     standardTextAttachTemplate: number;
-	changeDetectorRef: ChangeDetectorRef;
 	continueWithoutSaving: boolean;
 	prevFollowUpAttachGrp: number;
     comingfromProcess: boolean = false;
@@ -105,8 +102,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService,
-		private caFollowUpService: CaFollowUpService) {
+		public correctiveActionService: CorrectiveActionService, private caFollowUpService: CaFollowUpService, 
+        private changeDetectorRef: ChangeDetectorRef) {
 		super('caFollowUp', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.caData = this.domain.getCaData();
