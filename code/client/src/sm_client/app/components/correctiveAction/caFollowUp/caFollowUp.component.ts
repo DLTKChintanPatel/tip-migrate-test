@@ -1510,7 +1510,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
 	}
 
-	async setResetVerified () {
+    setResetVerified = async () => {
         if ( this.caRecord.caFlwOk == 'F' || (this.caRecord.caFlwOk == 'T' && await this.isTaskPlansCompleted()) ) {
             let today = new Date();
             this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwDate = today : this.caRecord.caFlwDate = null;
