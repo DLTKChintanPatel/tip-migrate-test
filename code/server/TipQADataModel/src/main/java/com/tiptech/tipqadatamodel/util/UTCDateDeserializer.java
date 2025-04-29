@@ -13,6 +13,8 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 @Component(value = "UTCDateDeserializer")
 public class UTCDateDeserializer extends JsonDeserializer<Date> {
     @Autowired
@@ -22,21 +24,29 @@ public class UTCDateDeserializer extends JsonDeserializer<Date> {
     private DateUtils dateUtils;
 
     @Override
-    public Date deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
-        Date date = null;
-        if(jsonParser.getText() != null && jsonParser.getText().length() > 0) {
+    public Date deserialize(JsonParser jsonParser, DeserializationContext context) throws IOException {
+        String text = jsonParser.getText();
+        if (isNullorEmpty(text)) {
+            return null;
+        }
+
+        String[] patterns = {
+            "MM/dd/yyyy hh:mm:ss a",
+            "MM/dd/yyyy HH:mm:ss",
+            "MM/dd/yyyy"
+        };
+
+        for (String pattern : patterns) {
             try {
-                date = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").parse(jsonParser.getText());
-                date = ((timeZoneInfo == null || timeZoneInfo.getTimeZone() == null) ? date : dateUtils.convertTimeZone(date, timeZoneInfo.getTimeZone(), "UTC"));
-            } catch (Exception ex) {
-                try {
-                    date = new SimpleDateFormat("MM/dd/yyyy").parse(jsonParser.getText());
-                    date = ((timeZoneInfo == null || timeZoneInfo.getTimeZone() == null) ? date : dateUtils.convertTimeZone(date, timeZoneInfo.getTimeZone(), "UTC"));
-                } catch (Exception nextedException) {
-                    throw new JsonParseException("Could not parse date", jsonParser.getCurrentLocation(), nextedException);
-                }
+                Date parsedDate = new SimpleDateFormat(pattern).parse(text);
+                return (timeZoneInfo == null || timeZoneInfo.getTimeZone() == null)
+                    ? parsedDate
+                    : dateUtils.convertTimeZone(parsedDate, timeZoneInfo.getTimeZone(), "UTC");
+            } catch (Exception ignored) {
+                // Try next pattern
             }
         }
-        return date;
+
+        throw new JsonParseException(jsonParser, "Could not parse date: " + text);
     }
 }

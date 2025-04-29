@@ -2840,7 +2840,9 @@ export enum MESSAGE_DIALOG_BOX {
   OKCANCEL = "OkCancel",
   WIPE = "Wipe",
   KEEP = "Keep",
-  WIPEKEEPCANCEL = "WipeKeepCancel"
+  WIPEKEEPCANCEL = "WipeKeepCancel",
+  OKCONTINUE = "OkContinue",
+  CONTINUE = "Continue"
 }
 
 export enum CODE_MAINTENANCE_TABS {

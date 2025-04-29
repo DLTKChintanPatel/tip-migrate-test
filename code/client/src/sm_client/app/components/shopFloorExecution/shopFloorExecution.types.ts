@@ -34,6 +34,7 @@ import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/
 import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types"
 import { TCMAllocationStatusDTO } from "../../common/dataservice/dto/tcmAllocationStatusDTO.model";
 import { TestInspectCreateSetupResponseDTO } from "../../common/dataservice/dto/testInspectCreateSetupResponseDTO.model";
+import { TcmInventory } from "../../common/dataservice/domain/tcmInventory.model";
 
 export type SfeListInfo<T> = {
     "queryType"?: TipSfeQueryBuilderModuleType,
@@ -310,4 +311,12 @@ export type ProductIdentReportType = {
     barcodeLabelOption?: string;
     pdfType?: string;
     optionDisabled?: boolean;
+}
+
+type TcmInventoryDateTypeKeys = 'dateContainerOpened' | 'shelfLifeWipExpirationDate';
+export interface TcmInventoryDTO extends Omit<TcmInventory, TcmInventoryDateTypeKeys> {
+    dateContainerOpened?: string | Date;
+    shelfLifeWipExpirationDate?: string | Date;
+    handlingLifeExpirationDate?: string | Date;
+    validationFailMessage?: string;
 }

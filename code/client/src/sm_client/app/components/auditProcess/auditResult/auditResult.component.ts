@@ -340,7 +340,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.offlineStatus(this.params);
                 this.loadCriteria(this.params);
             } else {
-                this.loadUILayoutResult(this.params.auditTypeCode, this.params.typeRev);
+                let amTypeRev = this.params.auditTypeRev ?? this.params.typeRev;
+                this.loadUILayoutResult(this.params.auditTypeCode, amTypeRev);
             }
         }
         if (this.isFromAmUIConfig) {
@@ -972,13 +973,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     loadUILayoutResult(auditType: string, revision: number) {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
+        let amTypeBusinessUnit = this.domain.getAmType() ? this.domain.getAmType().businessUnit : null;
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   'auditResult',
                 "typeCode":     auditType,
                 "typeRev":      revision,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": amTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
@@ -3291,8 +3293,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.lookUpUIElementById.get("resultText").isReadOnly = false;
         this.resultAttachSettings.isViewOnly = false;
         this.setGridConfigForCriteriaGrid();
-        this.loadCustomElements();
-       
     }
 
     openPopup(popUpType: string): void{
