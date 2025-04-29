@@ -1653,14 +1653,17 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.domain.setSelectedListRow( this.caData.caResults );
                 this.domain.setHeaderInfo( this.caData.caResults );
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
-                    this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
-                } else {
-					let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
-					params.autoDisplayPopup82 = isautoDisplayPopup82;
-                    this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cacausecorrectiveaction', params );
-                }
+				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
+					if(response) {
+						if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
+							this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
+						} else {
+							let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
+							params.autoDisplayPopup82 = isautoDisplayPopup82;
+							this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cacausecorrectiveaction', params );
+						}
+					}
+				});
             }
         } );
     }
