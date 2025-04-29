@@ -469,7 +469,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             },
             {
                 "id":                      "dateEffectivenessDue",
-                "elementType":             "input",
+                "elementType":             "date",
                 "displayLabelID":          "DATE_EFFECTIVENESS_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -762,7 +762,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		}
 		this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
 		if (this.caRecord && this.caLineItem) {
-			this.caRecord.dateEffectivenessDue = this.caRecord.dateEffectivenessDue ? dateToFrmtDate(this.caRecord.dateEffectivenessDue) : null;
 			this.resetMemoTextFlags();
 			setTimeout(() => {
 				this.loadMemoTextForLetter();
