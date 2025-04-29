@@ -847,7 +847,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         };
                         super.loadUILayout(layOutParams).then(result => {
                             let validateOwnerAuthor = this.validateOwnerAuthorBasedOnValueAndAdminDrawer(result, params);
-                            if (data.message && data.message != "AUTO_PROCESS") {
+                            if (data.message && data.message != "AUTO_PROCESS" && data.message != "OWNER_AUTHOR") {
                                 if (data.validationFailed){
                                     this.handleValidationErrors(data.message, data.validationFailed, validateOwnerAuthor);
                                     this.domain.dmData.attachedDocuments = this.attachedDocuments;
@@ -893,6 +893,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
     }
 
+    //The same validation exists on the server side. If this method is updated, it must also be updated on the server side.
     validateOwnerAuthorBasedOnValueAndAdminDrawer(result: any, dmRequest: DmDocumentManagementRequestDTO): string[] {
         let validateOwnerAuthor: string[] = [];
         if (result && lodash.isString(result.layoutObject)) {

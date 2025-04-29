@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
+import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -69,6 +70,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSecToDmType;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTaskPlan;
+import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -203,6 +205,7 @@ import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -218,6 +221,11 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -379,6 +387,9 @@ public class DMDocumentService {
     
     @Autowired
     private ProjectDAO projectDAO;
+
+    @Autowired
+    private UiLayoutDAO uiLayoutDAO;
 
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
@@ -1263,6 +1274,13 @@ public class DMDocumentService {
             response.setMessage("DUPLICATE_DM_DOCUMENT");
             return response;
         }
+
+        if(!validateOwnerAuthorBasedOnValueAndAdminDrawer(req)) {
+            response.setMessage("OWNER_AUTHOR");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
+            return response;
+        }
           
         DmDocument saveDocument = new DmDocument();
         if (req.getDmDocumentPk() == 0) {
@@ -1385,6 +1403,50 @@ public class DMDocumentService {
         return response;
     }
         
+    //The same validation exists on the client side. If this method is updated, it must also be updated on the client side.
+    private boolean validateOwnerAuthorBasedOnValueAndAdminDrawer(DmDocumentManagementRequestDTO req) {
+        try {
+            GUiLayout temp = uiLayoutDAO.loadUILayout(userInfo.getLoginId(), "dmParentDocument", req.getDmTypeCode(), 1, userInfo.getBusinessUnit());
+            String layoutObject = null;
+            if(temp != null){
+                Clob layoutClobObject = temp.getLayout();
+                layoutObject = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
+            }
+            if (layoutObject != null) {
+                JsonObject uiLayoutObj = new JsonParser().parse(layoutObject).getAsJsonObject();
+                if (uiLayoutObj != null && uiLayoutObj.has("adminDrawerView")) {
+                    JsonArray adminDrawerView = uiLayoutObj.getAsJsonArray("adminDrawerView");
+                    boolean isAuthorInAdminDrawer = false;
+                    boolean isOwnerInAdminDrawer = false;
+                    for (JsonElement element : adminDrawerView) {
+                        JsonObject elementObj = element.getAsJsonObject();
+                        if (elementObj.has("id")) {
+                            String id = elementObj.get("id").getAsString();
+                            if ("docAuthor".equals(id)) {
+                                isAuthorInAdminDrawer = true;
+                            } else if ("owner".equals(id)) {
+                                isOwnerInAdminDrawer = true;
+                            }
+                        }
+                    }
+                    if ((!isAuthorInAdminDrawer && StringHelper.isNullorEmpty(req.getDocAuthor())) ||
+                            (!isOwnerInAdminDrawer && StringHelper.isNullorEmpty(req.getOwner()))) {
+                        return false;
+                    }
+                    return true;
+                }
+            }
+            return validateBasicOwnerAuthor(req);
+        } catch (Exception e) {
+            return validateBasicOwnerAuthor(req);
+        }
+    }
+
+    private boolean validateBasicOwnerAuthor(DmDocumentManagementRequestDTO dmRequest) {
+        return !StringHelper.isNullorEmpty(dmRequest.getDocAuthor()) &&
+                !StringHelper.isNullorEmpty(dmRequest.getOwner());
+    }
+
     public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(
             DmDocumentCheckInOutRequestDTO req) throws Exception, Throwable {
         DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
