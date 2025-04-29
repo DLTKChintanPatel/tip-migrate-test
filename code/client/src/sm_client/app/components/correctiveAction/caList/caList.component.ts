@@ -307,7 +307,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow(false);
                     this.setCurrentRecord(lastSelectedRow);
-                    self.setCaTypeAllowEdit();
                 }
 
                 if (self.mapSource) {
