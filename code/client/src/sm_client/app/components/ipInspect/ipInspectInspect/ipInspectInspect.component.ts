@@ -2006,12 +2006,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                                 this.inspectionData.specificCriteriaDTOList[j].kQualityIndex = result.ipCrit[i].kQualityIndex;
                                                 this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
                                                 this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
+                                                this.inspectionData.specificCriteriaDTOList[j].stddev = result.ipCrit[i].stddev;
+                                                this.inspectionData.specificCriteriaDTOList[j].mean = result.ipCrit[i].mean;
                                             }
                                         } else {
                                             if (this.inspectionData.specificCriteriaDTOList[j].riResultPk == result.ipCrit[i].riResultPk) {
                                                 this.inspectionData.specificCriteriaDTOList[j].kQualityIndex = result.ipCrit[i].kQualityIndex;
                                                 this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
                                                 this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
+                                                this.inspectionData.specificCriteriaDTOList[j].stddev = result.ipCrit[i].stddev;
+                                                this.inspectionData.specificCriteriaDTOList[j].mean = result.ipCrit[i].mean;
                                             }
                                         }
                                     }
