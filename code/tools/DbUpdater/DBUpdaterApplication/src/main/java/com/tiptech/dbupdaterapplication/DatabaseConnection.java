@@ -220,8 +220,13 @@ public class DatabaseConnection {
                         } else {
                             getOmittedFileName = "m200327b";
                         }
+                        // checking if previous migration script is executed or not
                         if (isFileAlreadyExecuted(getOmittedFileName, connectionSettings)) {
-                            if (!isSrAttachmentMigrated(connectionSettings, migrateSrAttachmentUtil)) {
+                            /*
+                            // checking if the previous migration script successfully migrate attachments to SR_CRIT table
+                            // if sr_crit table has pre-existing records, that's mean that the migration script executed but not migrate attachments to SR_CRIT table
+                            */
+                            if (!isAttachmentExistsInSrCritBeforeMigration(connectionSettings, migrateSrAttachmentUtil)) {
                                 transferAttachmentsAfterMigration(connectionSettings, migrateSrAttachmentUtil);
                             }
                         } else {
@@ -770,9 +775,9 @@ public class DatabaseConnection {
         return connectionUrl;
     }
 
-    public static boolean isSrAttachmentMigrated(ConnectionSettings connectionSettings, MigrateSrAttachmentUtil migrateSrAttachmentUtil) throws Exception {
+    public static boolean isAttachmentExistsInSrCritBeforeMigration(ConnectionSettings connectionSettings, MigrateSrAttachmentUtil migrateSrAttachmentUtil) throws Exception {
         try {
-            boolean isMigrated = migrateSrAttachmentUtil.isSrAttachmentMigrated(connectionSettings);
+            boolean isMigrated = migrateSrAttachmentUtil.isAttachmentExistsInSrCritBeforeMigration(connectionSettings);
             return isMigrated;
         } catch (Exception e) {
             throw e;
