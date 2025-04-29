@@ -169,7 +169,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             this.refreshData();
         }
 
-        if (this.domain.gridList[this.domain.currentCaRecordIndex] && this.domain.gridList[this.domain.currentCaRecordIndex].casn > 0) {
+        if (!listNullOrEmpty(this.domain.gridList) && this.domain.gridList[this.domain.currentCaRecordIndex] && this.domain.gridList[this.domain.currentCaRecordIndex].casn > 0) {
             //Check the lock status
             this.checkRecordLockStatus(this.domain.gridList[this.domain.currentCaRecordIndex].casn);
         }
