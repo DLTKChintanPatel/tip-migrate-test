@@ -43,7 +43,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
 
   okClicked(): void {
     this.modalRef.hide();
-
+    this.url = this.trimQuotesFromBothEndsForWindows(this.url);
     if (this.forFileUrl) {
       this.linkFileChecks();
     } else {
@@ -133,14 +133,13 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
     }
   }
 
-  trimQuotesFromBothEnds(str: string): void {
-    const firstChar = str.charAt(0);
-    const lastChar = str.charAt(str.length - 1);
-
-    if ((firstChar === '"' || firstChar === "'") && firstChar === lastChar) {
-      str = str.slice(1, -1);
+  trimQuotesFromBothEndsForWindows(str: string): string {
+    // Remove leading/trailing double quotes for windows environment
+    const platform = navigator.userAgent.toLowerCase();
+    if (platform.includes('win')) {
+      str = str.replace(/^["]+|["]+$/g, '');
     }
-    this.url = str;
+    return str;
   }
 
 }
