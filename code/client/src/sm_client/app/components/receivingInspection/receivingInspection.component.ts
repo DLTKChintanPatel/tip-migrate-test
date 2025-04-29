@@ -843,7 +843,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         params_.skipUsingSourceInspection = this.skipUsingSourceInspection;
         params_.skipUsingCertifiedSupPart = this.skipUsingCertifiedSupPart;
         params_.sourceInspectionUsed = this.sourceInspectionUsed;
-        $log.info("doSkipLot params: ", params_);
+        console.log("doSkipLot params: ", params_);
         this.domain.skipLotParamsCashed = params_;
         this.receivingInspectionService.skipRiInspect(params_).subscribe(result => {
             $log.info("skipRiInspect result: ", result);
