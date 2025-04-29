@@ -28,6 +28,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOutResponseDTOType } from './checkOutTransaction.domain';
 import { CheckOutTransactionService } from './checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from './checkOutTransactionCommon.controller';
+import { isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'check-out-transaction',
@@ -310,24 +311,16 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 "businessUnit": this.userData.businessUnit,
                 "statusList":   this.domain.statusList
             };
-            let transactionPromise: Observable<FindFormAssetNumberResponseDTO> = this.validateAssetNumberWithStatus(params);
-
-            if (transactionPromise) {
-                transactionPromise.subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else if (lodash.size(data.gtMasterList) > 0) {
-                        this.domain.transactionTreeData = data.gtMasterList ? data.gtMasterList[0] : [];
-                        this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
-                        this.setCheckOutCommentsAccessByScreen(true);
-                    }
-                });
-            }
+            this.checkOutTransactionService.validateAssetNumberWithStatus(params).subscribe(data => {
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                    this.showWarningMessage(data.message);
+                } else if (lodash.size(data.gtMasterList) > 0) {
+                    this.domain.transactionTreeData = data.gtMasterList ?? [];
+                    this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
+                    this.setCheckOutCommentsAccessByScreen(true);
+                }
+            });
         }
-    }
-
-    validateAssetNumberWithStatus(params: FindFormAssetNumberRequestDTO): Observable<FindFormAssetNumberResponseDTO> {
-        return this.checkOutTransactionService.validateAssetNumberWithStatus(params);
     }
 
     checkOutTransactionData(warningAccepted: string[] = [], contDespiteFails: boolean = false, assetValidationAccepted: boolean = false): void {
