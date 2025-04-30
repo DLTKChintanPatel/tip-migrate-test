@@ -822,8 +822,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                 //alert('Admin as approver');
                                 let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
 								this.showMarkAsApprovedMessage(markAsApprovalMsg);
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
-                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                     window.localStorage.setItem('ncType', this.ncType.typeCode);
                                     window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -841,10 +840,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     super.unlockNc(this.ncRecord.ncsn);
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
-                                } else {
-                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                                    this.showNcApprovalsWarning();
-                                }
                             } else {
                                 showModal('#changeApprovalModel');
                             }
@@ -1016,8 +1011,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                             if (data.isValid == true) {
                                 let markAsRejectMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
 								this.showMarkAsRejectMessage(markAsRejectMsg);
-                            } else if (window.localStorage.getItem('ssoapproverlogin') == "true") {
-                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                     window.localStorage.setItem('ncType', this.ncType.typeCode);
                                     window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -1034,10 +1028,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
-                                } else {
-                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                                    this.showNcApprovalsWarning();
-                                }
                             } else {
                                 showModal('#changeRejectModel');
                             }
@@ -1182,9 +1172,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
-                    }
-                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
-                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;

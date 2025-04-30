@@ -13,6 +13,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190711a';
   res := update_begin_step(filename, '7.10.10');
@@ -58,8 +60,12 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_SERIAL_NUM_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER STG_SERIAL_NUM_TRG BEFORE INSERT ON STG_SERIAL_NUM FOR EACH ROW WHEN ((NEW.SERIAL_NUM_ID IS NULL) OR (NEW.SERIAL_NUM_ID = 0)) BEGIN :NEW.SERIAL_NUM_ID := STG_SERIAL_NUM_SEQ.NEXTVAL; END;';
+	  BEGIN
+		Execute Immediate
+		'CREATE OR REPLACE TRIGGER STG_SERIAL_NUM_TRG BEFORE INSERT ON STG_SERIAL_NUM FOR EACH ROW WHEN ((NEW.SERIAL_NUM_ID IS NULL) OR (NEW.SERIAL_NUM_ID = 0)) BEGIN :NEW.SERIAL_NUM_ID := STG_SERIAL_NUM_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+		WHEN editionable_error THEN NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

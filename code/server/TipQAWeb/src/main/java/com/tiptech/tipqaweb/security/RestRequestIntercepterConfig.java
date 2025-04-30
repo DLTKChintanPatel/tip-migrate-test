@@ -6,33 +6,25 @@
  */
 package com.tiptech.tipqaweb.security;
 
+
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
 import org.springframework.web.servlet.config.annotation.ContentNegotiationConfigurer;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  *
  * @author Dhaivat
  */
-@Configuration(value = "RestRequestIntercepterConfig")  
+@Configuration(value = "RestRequestIntercepterConfig")
 @EnableWebMvc
 public class RestRequestIntercepterConfig implements WebMvcConfigurer  {
     /*public void addInterceptors(InterceptorRegistry registry) {
-        
+
     }*/
      /* Time, in seconds, to have the browser cache static resources (one month). */
     private static final int BROWSER_CACHE_CONTROL = 2629746;
-
-    @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry
-                .addResourceHandler("/views/**")
-                .addResourceLocations("/views/")
-                .setCachePeriod(BROWSER_CACHE_CONTROL);
-  }
 
     @Override
     public void configureContentNegotiation(ContentNegotiationConfigurer configurer) {
@@ -41,4 +33,5 @@ public class RestRequestIntercepterConfig implements WebMvcConfigurer  {
         // Hence, manually setting default content type as JSON
         configurer.defaultContentType(MediaType.APPLICATION_JSON);
     }
+    
 }

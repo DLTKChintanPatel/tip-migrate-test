@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o210520g';
   res := update_begin_step(filename, '10.0.0.16');
@@ -71,6 +73,8 @@ BEGIN
 	EXCEPTION
 	  WHEN object_exists THEN
 		NULL;
+	  WHEN editionable_error THEN
+        NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------
