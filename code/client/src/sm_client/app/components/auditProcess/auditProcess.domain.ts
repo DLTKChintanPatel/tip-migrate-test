@@ -100,17 +100,12 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
 
     constructor() {
         super();
-        this.clearAndInitiate();
-        this.locationCodes = [];
-        this.fracasIdentifierList = [];
-        this.factoryCodes = [];
+        this.clear();
         this.defaultContacts = [];
         this.currentAuditRecordIndex = 0;
         this.lockedSn = 0;
-        this.amPwadmin = null;
         this.query = {};
         this.caRequired = false;
-        this.auditCriteriaAndDetails = null;
         this.recordChanged = false;
     }
     
@@ -124,10 +119,6 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
 
     clear() {
         this.amPwadmin = {};
-        this.clearAndInitiate();
-    }
-
-    clearAndInitiate(clearAddCol: boolean = true) {
         this.auditResults = [];
         this.currentGridResults = [];
         this.auditListGridState = "";
@@ -141,9 +132,10 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
         this.amRecord = {};
-        if(clearAddCol) {
-            this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
-        }
+        this.locationCodes = [];
+        this.fracasIdentifierList = [];
+        this.factoryCodes = [];
+        this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
         this.initGridStateInfo();
     }
 

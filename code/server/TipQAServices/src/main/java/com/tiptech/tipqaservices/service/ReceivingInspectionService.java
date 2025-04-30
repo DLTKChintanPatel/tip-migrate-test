@@ -158,7 +158,6 @@ import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverAutomationStatus;
-import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
@@ -200,7 +199,6 @@ import com.tiptech.tipqadatamodel.dto.as9102form3DTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaMultiReqToolListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaReqToolDTO;
-import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -251,7 +249,6 @@ import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
-import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -311,7 +308,6 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -374,7 +370,6 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.removeTrailingBrTagsFromText;
 import static com.tiptech.tipqadatamodel.util.StringHelper.stringToSQLString;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Map.Entry.comparingByValue;
 import static java.util.Objects.isNull;
 import static java.util.stream.Collectors.toMap;
@@ -2236,11 +2231,11 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
-        response.setMessage(validateInitialization(session, riSetup, riRecord, req, itemMaster, false));
+        response.setMessage(validateInitialization(session, riSetup, riRecord, req, itemMaster));
         return response;
     }
 
-    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
+    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         List<String> warningsAccepted = req.getUserAcceptedWarnings();
@@ -2315,7 +2310,7 @@ public class ReceivingInspectionService {
             String usePoLine = ("O".equals(riRecord.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi())) ? "F" : "T";
             resultPair = validationService.validatePO(
                     session, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum(), businessUnit,
-                    usePoLine, validationType, isFromInterface);
+                    usePoLine, validationType, false);
             addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
         }
 
@@ -4249,36 +4244,6 @@ public class ReceivingInspectionService {
             response.setRiCritList(riCritList);
         }
         return response;
-    }
-
-    public List<ReceivingInspectionDTO> getReceivingInspectionRecords(ReceivingInspectionRequestDTO dto) throws Exception {
-        if(isNull(dto) || isNull(dto.getActivateSupplierBySiteCode())) {
-            throw new IllegalArgumentException(objToString(dto, ReceivingInspectionRequestDTO.class));
-        }
-        String businessUnit = null;
-        String supplier = null;
-        String supplierSite = null;
-        businessUnit = dto.getBusinessUnit();
-        supplier = dto.getRestrictSupplier();
-        supplierSite = dto.getRestrictSupplierSite();
-        RecordStatus recordStatus = dto.getRecordStatus();
-        Boolean activateSupplierBySiteCode = dto.getActivateSupplierBySiteCode().equals("T");
-
-        List<RiRecord> receivingInspection = receivingDAO.getReceivingInspections(
-                supplier,
-                businessUnit,
-                activateSupplierBySiteCode,
-                supplierSite,
-                recordStatus);
-        List<ReceivingInspectionDTO> receivingInspectionDTOList = new ArrayList(receivingInspection.size());
-        for(RiRecord rirecord : receivingInspection) {
-            if(!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) { // Leaving this in here because this code appears to not be used
-                ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();
-                copyProperties(rirecord, receivingInspectionDTO);
-                receivingInspectionDTOList.add(receivingInspectionDTO);
-            }
-        }
-        return receivingInspectionDTOList;
     }
 
     private String getLocalMemoText(String businessUnit, Long notesMtsn) {
@@ -7878,7 +7843,6 @@ public class ReceivingInspectionService {
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "RI" );
         gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
-        gHostTrans.setOperationCode( riRecord.getCurrentOperation() );
         gHostTrans.setReceiptLine(null);
 //        gHostTrans.setStepOrderSub( riRecord.getStepOrderSub() );
         gHostTrans.setOpControlInspection( "F" );
@@ -8641,7 +8605,6 @@ public class ReceivingInspectionService {
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "RI" );
         gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
-        gHostTrans.setOperationCode( riRecord.getCurrentOperation() );
         gHostTrans.setLineNumber(riRecord.getLineNumber());
         gHostTrans.setReceiptLine(null);
 //        gHostTrans.setStepOrderSub( riRecord.getStepOrderSub() );

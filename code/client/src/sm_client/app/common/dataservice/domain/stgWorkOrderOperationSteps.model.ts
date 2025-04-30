@@ -14,6 +14,7 @@ export interface StgWorkOrderOperationSteps extends StgBase {
     priorityOverrideType?: string;
     skillLevel?: string;
     launchExternalType?: string;
+    operationRemarksClob?: string;
     operationRemarks?: string;
     altOperation?: string;
     operationDesc?: string;

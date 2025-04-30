@@ -50,6 +50,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -150,13 +151,17 @@ public class SchedulerService {
     public boolean allowRecordHourlyCountScheduler() {
         LOGGER.debug("allowRecordHourlyCountScheduler: Start");
         List<String> businessUnitList = licenseDao.getBusinessUnitListForHourlyCount();
-        LOGGER.debug("allowRecordHourlyCountScheduler: BU List: " + businessUnitList.toString());
-        // BU list is sorted in descending order by latest ping time
-        List<String> listContainingLatestLoggedInUserBusinessUnit = Arrays.asList(businessUnitList.get(0));
-        LOGGER.debug("allowRecordHourlyCountScheduler: Latest logged in user BU List: "
-                             + listContainingLatestLoggedInUserBusinessUnit.toString());
+        if(!isListNullOrEmpty(businessUnitList)) {
+            LOGGER.debug("allowRecordHourlyCountScheduler: BU List: " + businessUnitList.toString());
+            // BU list is sorted in descending order by latest ping time
+            List<String> listContainingLatestLoggedInUserBusinessUnit = Arrays.asList(businessUnitList.get(0));
+            LOGGER.debug("allowRecordHourlyCountScheduler: Latest logged in user BU List: "
+                    + listContainingLatestLoggedInUserBusinessUnit.toString());
 //        using listContainingLatestLoggedInUserBusinessUnit so that the top server name is for a recently logged in user.
-        return utilService.canRunScheduler(listContainingLatestLoggedInUserBusinessUnit);
+            return utilService.canRunScheduler(listContainingLatestLoggedInUserBusinessUnit);
+        }
+
+        return false;
     }
 
     //    @PostConstruct
