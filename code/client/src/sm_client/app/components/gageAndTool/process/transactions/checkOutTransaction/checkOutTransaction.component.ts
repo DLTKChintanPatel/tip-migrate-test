@@ -315,7 +315,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
                 if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
                     this.showWarningMessage(data.message);
                 } else if (lodash.size(data.gtMasterList) > 0) {
-                    this.domain.transactionTreeData = data.gtMasterList ?? [];
+                    this.domain.transactionTreeData = data.gtMasterList ? data.gtMasterList[0] : [];
                     this.domain.dispatchEvent('GT_TRANSACTION_DATA_FETCHED');
                     this.setCheckOutCommentsAccessByScreen(true);
                 }

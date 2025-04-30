@@ -215,10 +215,14 @@ export class CaIdentificationService {
                 "dataField": 'ismaster',
                 "dataType":  'boolean',
                 "caption":   lang["IS_MASTER"],
-                "allowEditing": false,
+                "allowEditing": true,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.ismaster == "T" || data.ismaster == true) ? true : false;
                     return cellvalue;
+                },
+                "setCellValue":  function (rowData, value, currentRowData) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             }
         ];

@@ -1722,7 +1722,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         e.editorOptions.disabled = false;
                     }
                     if ( e.dataField == 'ismaster' ) {
-                        e.editorOptions.disable = true;
+						if(this.caRecord.modLinkFrom) {
+							e.editorOptions.disabled = true;
+						} else {
+							e.editorOptions.disabled = false;
+						}
+                        
 						// e.editorOptions.onValueChanged = function ( args ) {
                         //     e.setValue(args.value);
                         //     this.caLinkedDocumentModified = true;

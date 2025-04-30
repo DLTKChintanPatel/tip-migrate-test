@@ -611,24 +611,13 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && aFactory.equals(aRecord.getFactoryCode()) && "A".equals(aRecord.getRStatus()));
 
             if(resultPair.isSuccessful) {
-                switch(moduleName) {
-                    case CA:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToCa());
-                        break;
-                    case IP:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToIp());
-                        break;
-                    case NC:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToNc());
-                        break;
-                    case RI:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToRi());
-                        break;
-                    case DM:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToDm());
-                        break;
-                    default:
-                        break;
+                switch (moduleName) {
+                    case CA -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToCa());
+                    case IP -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToIp());
+                    case NC -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToNc());
+                    case RI -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToRi());
+                    case DM -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToDm());
+                    case AM -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToAm());
                 }
             }
             if(!resultPair.isSuccessful) {
