@@ -4,6 +4,8 @@ import com.tiptech.dbupdaterapplication.ConnectionSettings;
 import com.tiptech.dbupdaterapplication.Log;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorHist;
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.GVendorSurveyHist;
 import com.tiptech.tipqadatamodel.domain.SrAttachments;
 import com.tiptech.tipqadatamodel.domain.SrCritAttach;
 import com.tiptech.tipqadatamodel.domain.SrGrpToAttach;
@@ -50,7 +52,13 @@ public class MigrateSrAttachmentUtil {
     private HashMap<ZNextKey, ZNextId> zNextIdHashMap = new HashMap<>();
     private Map<Long, byte[]> attachmentBytesMap = new HashMap<>();
 
-    public boolean isSrAttachmentMigrated (ConnectionSettings connectionSettings) throws Exception{
+    private Map<Pair<Long, String>, GVendorSurvey> gSurveyMap = new HashMap<>();
+    private Map<Long, GVendorSurvey> gSurveyPkMap = new HashMap<>();
+    private Map<Pair<Long, String>, List<GVendorSurveyHist>> gSurveyHistMap = new HashMap<>();
+    private List<GVendorSurvey> gSurveyUpdateList = new ArrayList<>();
+    private List<GVendorSurveyHist> gSurveyHistUpdateList = new ArrayList<>();
+
+    public boolean isAttachmentExistsInSrCritBeforeMigration (ConnectionSettings connectionSettings) throws Exception{
         try {
             sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
             session = sessionFactory.openSession();
@@ -254,6 +262,34 @@ public class MigrateSrAttachmentUtil {
                         addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), state.getLastAtRev());
                         addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), state.getLastAtRev());
                     }
+                } else if (gSurveyHistMap.containsKey(pair)) {
+                    GVendorSurveyHist gSurveyHist = gSurveyHistMap.get(pair).get(0);
+                    long gSurveyPk = gSurveyHist.getGVendorSurveyPk();
+                    GVendorSurvey gSurvey = gSurveyPkMap.get(gSurveyPk);
+                    if (gSurvey.getAttachmentGrp() == srAttachment.getAttachmentGrp()) {
+                        if (!srGrpToAttachMap.containsKey(pair)) {
+                            state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                            state.setNextGroup(getZNextIdAndAddToHashMap("SR_GRP_TO_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT_GRP"));
+                            addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), 0l);
+                            addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), 0l);
+                            state.setLastAtRev(0l);
+
+                            addCorrespondingGVendorSurveyRecordForUpdate(srAttachment, state.getNextGroup());
+                            //if srGrpToAttach has data that means it updated after migration so just merge the attachments
+                        } else if (srGrpToAttachMap.containsKey(pair)) {
+                            state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                            state.setNextGroup(gSurvey.getAttachmentGrp());
+                            state.setLastAtRev(srGrpToAttachMap.get(pair));
+                            addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), state.getLastAtRev());
+                            addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), state.getLastAtRev());
+                        }
+                    } else if (gSurvey.getAttachmentGrp() > 0){
+                        state.setNextAtSn(getZNextIdAndAddToHashMap("SR_CRIT_ATTACH", srAttachment.getBusinessUnit(), "ATTACHMENT"));
+                        state.setNextGroup(gSurvey.getAttachmentGrp());
+                        state.setLastAtRev(srGrpToAttachMap.getOrDefault(pair, 0l));
+                        addSrGrpToAttachToUpdateList(state.getNextGroup(), state.getNextAtSn(), srAttachment.getBusinessUnit(), state.getLastAtRev());
+                        addSrCritAttachToUpdateList(srAttachment, state.getNextAtSn(), state.getLastAtRev());
+                    }
                 }
             }
             state.setOldBusinessUnit(srAttachment.getBusinessUnit());
@@ -310,8 +346,6 @@ public class MigrateSrAttachmentUtil {
             }
             offset += batchSize;
             migrateSRAttachments(connectionSettings, attachments, state, (isTableEmpty && isTablesExistsInZNext));
-            isTableEmpty = false;
-            isTablesExistsInZNext = false;
             //clear ZNext map
             zNextIdHashMap.clear();
             // Clear processed data to Free Memory
@@ -357,6 +391,7 @@ public class MigrateSrAttachmentUtil {
                 if (state.getLastGroup() != srAttachment.getAttachmentGrp() || !state.getOldBusinessUnit().equals(srAttachment.getBusinessUnit())) {
                     addCorrespondingGVendorRecordForUpdate(srAttachment, state.getNextGroup());
                     addCorrespondingPnCertRecordForUpdate(srAttachment, state.getNextGroup());
+                    addCorrespondingGVendorSurveyRecordForUpdate(srAttachment, state.getNextGroup());
                 }
 
                 state.setOldBusinessUnit(srAttachment.getBusinessUnit());
@@ -373,7 +408,13 @@ public class MigrateSrAttachmentUtil {
 
     private void addToZNextIdHashMap(String businessUnit, String tableName, String filedName, long nextId) {
         ZNextKey zNextKey = new ZNextKey(businessUnit, tableName, filedName);
-        ZNextId zNextId = new ZNextId( 0, tableName, filedName, nextId, businessUnit );
+        ZNextId zNextId = zNextIdHashMap.getOrDefault(zNextKey, null);
+        if ( zNextId == null ) {
+            zNextId = new ZNextId( 0, tableName, filedName, nextId, businessUnit );
+        } else {
+            zNextId.setNextId( nextId );
+        }
+
         zNextIdHashMap.put(zNextKey, zNextId);
     }
 
@@ -474,6 +515,25 @@ public class MigrateSrAttachmentUtil {
                     session.clear();
                 }
             }
+
+            // Batch process GVendorSurvey updates
+            for (GVendorSurvey survey : gSurveyUpdateList) {
+                updateGVendorSurveyRecord(survey);
+                if (++count % batchSize == 0) {
+                    session.flush();
+                    session.clear();
+                }
+            }
+
+            // Batch process GVendorSurveyHist updates
+            count = 0;
+            for (GVendorSurveyHist surveyHist : gSurveyHistUpdateList) {
+                updateGVendorSurveyHistRecord(surveyHist);
+                if (++count % batchSize == 0) {
+                    session.flush();
+                    session.clear();
+                }
+            }
             tx.commit();
         } catch (Exception e) {
             throw e;
@@ -495,6 +555,22 @@ public class MigrateSrAttachmentUtil {
             for (GVendorHist gVendorHist: gVendorHistList) {
                 gVendorHist.setAttachmentGrp(nextGroup);
                 gVendorHistUpdateList.add(gVendorHist);
+            }
+        }
+    }
+
+    private void addCorrespondingGVendorSurveyRecordForUpdate(SrAttachments srAttachment, long nextGroup){
+        Pair<Long, String> pair = new Pair<>(srAttachment.getAttachmentGrp(), srAttachment.getBusinessUnit());
+        if (gSurveyMap.containsKey(pair)) {
+            GVendorSurvey survey = gSurveyMap.get(pair);
+            survey.setAttachmentGrp(nextGroup);
+            gSurveyUpdateList.add(survey);
+        }
+        if (gSurveyHistMap.containsKey(pair)) {
+            List<GVendorSurveyHist> surveyHistList = gSurveyHistMap.getOrDefault(pair, new ArrayList<>());
+            for (GVendorSurveyHist surveyHist: surveyHistList) {
+                surveyHist.setAttachmentGrp(nextGroup);
+                gSurveyHistUpdateList.add(surveyHist);
             }
         }
     }
@@ -666,6 +742,14 @@ public class MigrateSrAttachmentUtil {
             sql = selectQueryForSrPnCertAuditExt();
             createSrPnCertAndAuditExtMap(connectionSettings, sql.toString());
         }
+
+        //sql for G_VENDOR_SURVEY
+        sql = selectQueryForGVendorSurvey();
+        createGVendorsSurveyMap(connectionSettings, sql.toString());
+
+        //sql for G_VENDOR_SURVEY_HIST
+        sql = selectQueryForGVendorSurveyHist();
+        createGVendorSurveyHistMap(connectionSettings, sql.toString());
     }
 
     private <T> List<T> queryList(ConnectionSettings connectionSettings, String sql, Class<T> domain) throws Exception {
@@ -716,6 +800,16 @@ public class MigrateSrAttachmentUtil {
             case "SrGrpToAttach":
                 for (Object[] item : queryResponse) {
                     response.add(new SrGrpToAttach(item));
+                }
+                break;
+            case "GVendorSurvey":
+                for (Object[] item : queryResponse) {
+                    response.add(new GVendorSurvey(item));
+                }
+                break;
+            case "GVendorSurveyHist":
+                for (Object[] item : queryResponse) {
+                    response.add(new GVendorSurveyHist(item));
                 }
                 break;
             default:
@@ -771,6 +865,25 @@ public class MigrateSrAttachmentUtil {
         }
     }
 
+    private void createGVendorsSurveyMap(ConnectionSettings connectionSettings, String sql) throws Exception {
+        List<GVendorSurvey> gVendorSurveyList = queryList(connectionSettings, sql, GVendorSurvey.class);
+        for(GVendorSurvey survey: gVendorSurveyList){
+            Pair<Long, String> pair = new Pair<>(survey.getAttachmentGrp(), survey.getBusinessUnit());
+            gSurveyMap.put(pair, survey);
+            gSurveyPkMap.put(survey.getGVendorSurveyPk(), survey);
+        }
+    }
+
+    private void createGVendorSurveyHistMap(ConnectionSettings connectionSettings, String sql) throws Exception {
+        List<GVendorSurveyHist> gVendorSurveyHistList = queryList(connectionSettings, sql, GVendorSurveyHist.class);
+        for(GVendorSurveyHist surveyHist: gVendorSurveyHistList){
+            Pair<Long, String> pair = new Pair<>(surveyHist.getAttachmentGrp(), surveyHist.getBusinessUnit());
+            List<GVendorSurveyHist> surveyHistList = gSurveyHistMap.getOrDefault(pair, new ArrayList<>());
+            surveyHistList.add(surveyHist);
+            gSurveyHistMap.put(pair, surveyHistList);
+        }
+    }
+
     private StringBuilder selectQueryForGVendor() {
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT G_VENDOR_PK, V_NUMBER, V_NAME, V_STATUS, V_LAST_REC, V_BUSS_CODE, V_LABOR_TYPE, V_QUALITY_RATE, V_DELIVER_RATE, V_PRICE_RATE, \n");
@@ -793,7 +906,7 @@ public class MigrateSrAttachmentUtil {
         sql.append(" ISSUING_AGENCY_CODE, ENTERPRISE_IDENTIFIER, FROM_HOST, HOST_MRP_TYPE, HOST_ORGANIZATION, HOST_LAST_IMPORT_DATE, DATE_LAST_LOGIN, \n");
         sql.append(" TOOL_MFG_ONLY, SUBTIER_TYPE, RI_ACTIVITY, PO_ACTIVITY, NC_ACTIVITY \n");
         sql.append(" FROM G_VENDOR_HIST \n");
-        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        sql.append(" WHERE ATTACHMENT_GRP > 0 ORDER BY G_VENDOR_HIST_PK \n");
         return sql;
     }
 
@@ -811,7 +924,7 @@ public class MigrateSrAttachmentUtil {
         sql.append(" SELECT SR_PN_CERT_AUDIT_PK, SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, \n");
         sql.append(" PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER, HOST_ORGANIZATION \n");
         sql.append(" FROM SR_PN_CERT_AUDIT \n");
-        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 \n");
+        sql.append(" WHERE PN_CERT_ATTACHMENT_GRP > 0 ORDER BY SR_PN_CERT_AUDIT_PK \n");
         return sql;
     }
 
@@ -821,6 +934,27 @@ public class MigrateSrAttachmentUtil {
         sql.append(" FROM SR_PN_CERT_AUDIT_EXT \n");
         return sql;
     }
+
+    private StringBuilder selectQueryForGVendorSurvey() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SUPPLIER, SITE_CODE, BUSINESS_UNIT, SURVEY_LAST, SURVEY_NEXT, SURVEY_TYPE, SURVEY_REQ, SURVEY_BY, \n");
+        sql.append(" S_FOLLOW_DUE, S_FOLLOW_DONE, APP_CLASS, CERTIFICATION_FLAG, AMSN, PCNT_MAX_WEIGHTED, PCNT_PASSED, \n");
+        sql.append(" SURVEY_MTSN, ATTACHMENT_GRP, SKIP_LOT_USE_SUPPLIER, G_VENDOR_SURVEY_PK \n");
+        sql.append(" FROM G_VENDOR_SURVEY \n");
+        sql.append(" WHERE ATTACHMENT_GRP > 0 \n");
+        return sql;
+    }
+
+    private StringBuilder selectQueryForGVendorSurveyHist() {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SUPPLIER, SITE_CODE, BUSINESS_UNIT, SURVEY_LAST, SURVEY_NEXT, SURVEY_TYPE, SURVEY_REQ, SURVEY_BY, \n");
+        sql.append(" S_FOLLOW_DUE, S_FOLLOW_DONE, APP_CLASS, CERTIFICATION_FLAG, AMSN, PCNT_MAX_WEIGHTED, PCNT_PASSED, SURVEY_MTSN, \n");
+        sql.append(" ATTACHMENT_GRP, SKIP_LOT_USE_SUPPLIER, R_STATUS, SUPPLIER_REVISION, G_VENDOR_SURVEY_PK, G_VENDOR_SURVEY_HIST_PK \n");
+        sql.append(" FROM G_VENDOR_SURVEY_HIST \n");
+        sql.append(" WHERE ATTACHMENT_GRP > 0 ORDER BY G_VENDOR_SURVEY_HIST_PK \n");
+        return sql;
+    }
+
 
     private void updateGVendorRecord(GVendor gVendor) throws Exception {
         StringBuilder sql = new StringBuilder();
@@ -852,10 +986,28 @@ public class MigrateSrAttachmentUtil {
 
     private void updateSrPnCertAuditRecord(SrPnCertAudit srPnCertAudit) throws Exception {
         StringBuilder sql = new StringBuilder();
-        sql.append("UPDATE SR_PN_CERT_AUDIT SET ATTACHMENT_GRP = :pnCertAttachmentGrp WHERE SR_PN_CERT_AUDIT_PK = :srPnCertAuditPk");
+        sql.append("UPDATE SR_PN_CERT_AUDIT SET PN_CERT_ATTACHMENT_GRP = :pnCertAttachmentGrp WHERE SR_PN_CERT_AUDIT_PK = :srPnCertAuditPk");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("pnCertAttachmentGrp", srPnCertAudit.getPnCertAttachmentGrp());
         query.setParameter("srPnCertAuditPk", srPnCertAudit.getSrPnCertAuditPk());
+        query.executeUpdate();
+    }
+
+    private void updateGVendorSurveyRecord(GVendorSurvey survey) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE G_VENDOR_SURVEY SET ATTACHMENT_GRP = :attachmentGrp WHERE G_VENDOR_SURVEY_PK = :gVendorSurveyPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("attachmentGrp", survey.getAttachmentGrp());
+        query.setParameter("gVendorSurveyPk", survey.getGVendorSurveyPk());
+        query.executeUpdate();
+    }
+
+    private void updateGVendorSurveyHistRecord(GVendorSurveyHist surveyHist) throws Exception {
+        StringBuilder sql = new StringBuilder();
+        sql.append("UPDATE G_VENDOR_SURVEY_HIST SET ATTACHMENT_GRP = :attachmentGrp WHERE G_VENDOR_SURVEY_HIST_PK = :gVendorSurveyHistPk");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("attachmentGrp", surveyHist.getAttachmentGrp());
+        query.setParameter("gVendorSurveyHistPk", surveyHist.getGVendorSurveyHistPk());
         query.executeUpdate();
     }
 
@@ -864,8 +1016,10 @@ public class MigrateSrAttachmentUtil {
         srGrpToAttachUpdateList.clear();
         srCritAttachUpdateList.clear();
         gVendorUpdateList.clear();
-        gVendorHistUpdateList .clear();
+        gVendorHistUpdateList.clear();
         srPnCertUpdateList.clear();
         srPnCertAuditUpdateList.clear();
+        gSurveyUpdateList.clear();
+        gSurveyHistUpdateList.clear();
     }
 }
