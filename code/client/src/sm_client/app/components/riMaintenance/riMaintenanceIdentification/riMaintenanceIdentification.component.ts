@@ -946,7 +946,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             },
             {
                 "id":                      "lineNumber",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "PO_LINE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoLineFld == 'T',
