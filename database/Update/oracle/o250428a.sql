@@ -13,7 +13,7 @@ DECLARE
   res NUMBER;
 BEGIN
   filename := 'o250428a';
-  res := update_BEGIN_step(filename, '10.19.2');
+  res := update_begin_step(filename, '10.19.2');
   IF res = 1 then
     BEGIN
       dbms_output.put_line(concat('skipped ', filename));
@@ -37,7 +37,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
-	  update_END_step(filename);
+	  update_end_step(filename);
 	  commit;
 	  
     END;
