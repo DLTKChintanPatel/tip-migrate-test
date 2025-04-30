@@ -18,6 +18,8 @@ public class ViewDpmResultsResponse extends GDpmResults {
     private String proprietary;
     private String countryCode;
 
+    // Even though this constructor does not show any usage, it is actually being used with hibernate nativequery.
+    // See class usage to all usages.
     public ViewDpmResultsResponse(BigDecimal dpmSn, String partNumber, String operationCode, Date calcDate, BigDecimal opportunityQty, BigDecimal defectQty, BigDecimal dpm1, BigDecimal dpm3, String appliesTo, String bu, BigDecimal GDpmResultsPk, String partGroup, String proprietary, String countryCode) {
         this.dpmSn = dpmSn.longValue();
         this.partNumber = partNumber;
