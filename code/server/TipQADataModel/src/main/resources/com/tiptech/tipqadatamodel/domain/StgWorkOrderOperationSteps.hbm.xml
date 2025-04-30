@@ -58,7 +58,7 @@
         <property name="launchExternalType" type="string">
             <column name="LAUNCH_EXTERNAL_TYPE" length="1" not-null="true" default="'N'"/>
         </property>
-        <property name="operationRemarks" type="clob">
+        <property name="operationRemarksClob" type="clob">
             <column name="OPERATION_REMARKS"/>
         </property>
         <property name="altOperation" type="string">

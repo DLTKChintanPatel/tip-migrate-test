@@ -54,13 +54,6 @@ export interface TcmInventory extends DomainBase {
     stockRoomLocation?: string;
     initialContainerQty?: number;
     parentInventoryItemNumber?: string;
-    partDesc?: string;
-    supplierName?: string;
-    locationCode?: string;
-    receiverQuantity?: number;
-    itemMasterUom?: string;
-    purchasingUom?: string;
-    risn?: number;
     remainingContainerQty?: number;
     reasonForAdjustment?: string;
     storageLifeExpirationDate?: string;
@@ -68,4 +61,15 @@ export interface TcmInventory extends DomainBase {
     storageLifeDays?: number;
     handlingLifeMinutes?: number;
     handlingLifeWarningMinutes?: number;
+    
+    // non db fields
+    partDesc?: string;
+    supplierName?: string;
+    locationCode?: string;
+    receiverQuantity?: number;
+    itemMasterUom?: string;
+    purchasingUom?: string;
+    risn?: number;
+    inventoryStatusInactive?: string;
+    inventoryStatusType?: string;
 }

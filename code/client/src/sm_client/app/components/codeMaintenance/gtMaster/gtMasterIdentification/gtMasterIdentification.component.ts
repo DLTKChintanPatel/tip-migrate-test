@@ -1494,7 +1494,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               20,
+                "maxlength":               40,
                 "helpdoc_key":             "MANUFACTURER_SERIAL_NUM"
             },
             {

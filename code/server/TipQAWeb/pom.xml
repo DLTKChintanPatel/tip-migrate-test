@@ -43,7 +43,7 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.19.0</buildNumber>
+        <buildNumber>10.19.2</buildNumber>
         <TipqaDBCompatibleVersion>7.10.14</TipqaDBCompatibleVersion>
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>8.0.1.Final</hibernate-validator-version>

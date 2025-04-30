@@ -350,9 +350,9 @@ public class GVendorDAO extends BaseDAO{
 
                         if (!StringHelper.isNullorEmpty(req.getSupplierName())) {
                             if (req.getSupplierName().contains("%")){
-                                query.append(" AND (UPPER (G_VENDOR.V_NAME) like :supplierName) \n");
+                                query.append(" AND (UPPER (G_VENDOR.V_NAME) like UPPER(:supplierName)) \n");
                             } else {
-                                query.append(" AND (UPPER (G_VENDOR.V_NAME) = :supplierName) \n");
+                                query.append(" AND (UPPER (G_VENDOR.V_NAME) = UPPER(:supplierName)) \n");
                             }
                         }
 
@@ -605,9 +605,9 @@ public class GVendorDAO extends BaseDAO{
 
                         if (!StringHelper.isNullorEmpty(req.getSupplierName())) {
                             if (req.getSupplierName().contains("%")){
-                                query.append(" AND (UPPER (G_VENDOR.V_NAME) like :supplierName) \n");
+                                query.append(" AND (UPPER (G_VENDOR.V_NAME) like UPPER(:supplierName)) \n");
                             } else {
-                                query.append(" AND (UPPER (G_VENDOR.V_NAME) = :supplierName) \n");
+                                query.append(" AND (UPPER (G_VENDOR.V_NAME) = UPPER(:supplierName)) \n");
                             }
                         }
 

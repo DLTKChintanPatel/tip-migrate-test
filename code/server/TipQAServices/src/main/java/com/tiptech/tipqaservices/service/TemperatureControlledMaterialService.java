@@ -270,56 +270,52 @@ public class TemperatureControlledMaterialService {
 
                 TCMInventoryStatus invStatus = temperatureControlledMaterialDAO.getInventoryStatus(record.getInventoryStatus(), withParentBuList);
                 if (invStatus == null) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
                             "THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID"));
                     continue;
                 }
                 if (pwadmin == null) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
                             PropertyUtil.getString("MODULE_SETUP_MISSING").replace("%s", "TCM")));
                     continue;
                 }
                 if (!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
                             "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT"));
                     continue;
                 }
                 if ("T".equals(invStatus.getPreventCheckOut())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && isNullorEmpty(record.getPreReleaseNumber())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if (!"IN".equals(invStatus.getStatus())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if(!"WorkOrder".equals(req.getTransactionType()) && isNull(record.getShelfLifeExpirationDate()) && isNullorEmpty(record.getPreReleaseNumber())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
                             "THE_INVENTORY_ITEM_NUMBER_CANNOT_BE_TRANSACTED_WITH_NO_SHELF_LIFE_EXPIRATION_DATE_WITH_A_PRE_RELEASE_NUMBER_ENTERED_AUTHORIZING_THE_USE"));
                     continue;
                 }
@@ -332,14 +328,16 @@ public class TemperatureControlledMaterialService {
                             && "WorkOrder".equals(req.getTransactionType())))) {
 
                 if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES")
+                                    .replace("%1%", String.valueOf(inventoryRecord.getRemainingRoomMinutes()))
+                                    .replace("%2%", String.valueOf(inventoryRecord.getRoomLifeWarningMinutes()))));
                     continue;
                 } else {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                            null, null, inventoryRecord.getRemainingRoomMinutes(), inventoryRecord.getRoomLifeWarningMinutes(),
-                            record, "THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_WARN"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
+                            PropertyUtil.getString("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES")
+                                    .replace("%1%", String.valueOf(inventoryRecord.getRemainingRoomMinutes()))
+                                    .replace("%2%", String.valueOf(inventoryRecord.getRoomLifeWarningMinutes()))));
                     valid = false;
                 }
             }
@@ -359,59 +357,49 @@ public class TemperatureControlledMaterialService {
             compareDate.set(Calendar.SECOND, 0);
             compareDate.set(Calendar.MILLISECOND, 0);
             compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-            if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
+            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+            if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) < 0) {
                 if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
                     if(!valid) {
                         modifyPreviousWarnings(invalidInventoryList, false);
                     }
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO( false, record,
+                            PropertyUtil.getString("SHELF_LIFE_WIP_EXPIRED")
+                                    .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                     continue;
                 } else {
                     if(!valid) {
                         modifyPreviousWarnings(invalidInventoryList, true);
                     }
                     valid = false;
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
+                        PropertyUtil.getString("SHELF_LIFE_WIP_EXPIRED")
+                                .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                 }
             }
-            if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) == -1) {
-                if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
-                    if(!valid) {
-                        modifyPreviousWarnings(invalidInventoryList, false);
-                    }
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED"));
-                    continue;
-                } else {
-                    if(!valid) {
-                        modifyPreviousWarnings(invalidInventoryList, true);
-                    }
-                    valid = false;
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION"));
+            if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) < 0
+                && tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
+                if (!valid) {
+                    modifyPreviousWarnings(invalidInventoryList, false);
                 }
-            }
-            if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) != -1 && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
-                if(!valid) {
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED")
+                                .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
+                continue;
+            } else if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) < 0) {
+                if (!valid) {
                     modifyPreviousWarnings(invalidInventoryList, true);
                 }
                 valid = false;
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                        null, null, null, null, record,
-                        "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN"));
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION")
+                                .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
             }
             if (inventoryRecord.getLifeLimitExpDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getLifeLimitExpDate())) {
                 if(!valid) {
                     modifyPreviousWarnings(invalidInventoryList, false);
                 }
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                        null, null, null, null, record,
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
                         "ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE"));
                 continue;
             }
@@ -421,8 +409,11 @@ public class TemperatureControlledMaterialService {
                 tcmInventoryPartDataDTO.setBusinessUnit(req.getBusinessUnit());
                 TCMInventoryPartResponseDTO additionalPartData = tcmInventoryMasterService.getAdditionalPartData(tcmInventoryPartDataDTO);
                 if (inventoryRecord.getRemainingHandlingLifeMinutes() != null && inventoryRecord.getRemainingHandlingLifeMinutes() < additionalPartData.getHandlingLifeWarningMinutes()) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                            null, null, null, null, record,
+                    if (!valid) {
+                        modifyPreviousWarnings(invalidInventoryList, true);
+                    }
+                    valid = false;
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
                             PropertyUtil.getString("THE_REMAINING_HANDLING_LIFE_MINUTES_LESS_THAN_THE_HANDLING_LIFE_WARNING_MINUTES")
                                     .replace("%1%", String.valueOf(inventoryRecord.getRemainingHandlingLifeMinutes()))
                                     .replace("%2%", String.valueOf(additionalPartData.getHandlingLifeWarningMinutes()))));
@@ -430,9 +421,11 @@ public class TemperatureControlledMaterialService {
             }
             if (!"WorkOrder".equals(req.getTransactionType()) && !isNull(inventoryRecord.getStorageLifeExpirationDate())
                     && dateUtils.getTruncateDBDate().after(inventoryRecord.getStorageLifeExpirationDate())) {
-                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                        null, null, null, null, record,
+                if (!valid) {
+                    modifyPreviousWarnings(invalidInventoryList, true);
+                }
+                valid = false;
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO( true, record,
                         PropertyUtil.getString("THE_STORAGE_LIFE_EXPIRATION_DATE_HAS_EXPIRED")
                                 .replace("%1%", df.format(inventoryRecord.getStorageLifeExpirationDate()))));
             }
@@ -458,7 +451,6 @@ public class TemperatureControlledMaterialService {
         List<IMInventoryTransactionRecordDTO> records = req.getInventoryList();
         List<String> completedInventoryRecords = new ArrayList<>();
         List<Long> transactionSnList = new ArrayList<>();
-        List<MaterialExpirSupOverride> materialExpirSupOverrides = req.getMaterialExpirSupOverrides();
         List<String> invalidInventoryItems = new ArrayList<>();
         Date now = isNull(req.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : req.getTransactionDate();
         for (IMInventoryTransactionRecordDTO record : records) {
@@ -587,24 +579,6 @@ public class TemperatureControlledMaterialService {
 
                     temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
                     completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber() + (isNullorEmpty(inventoryRecord.getPartNumber()) ? "": inventoryRecord.getPartNumber()) );
-
-                    TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(null, inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
-                    if (materialExpirSupOverrides != null) {
-                        MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getInventoryItemNumber().equals(inventoryHistRecord.getInventoryItemNumber())
-                                && item.getModLinkPk() == null
-                                && item.getModLinkRev() == null)
-                                .findFirst()
-                                .orElse(null);
-                        if (expirSupOverride != null) {
-                            if (!isNullorEmpty(expirSupOverride.getComments())) {
-                                long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), 0L);
-                                expirSupOverride.setOverrideMtsn(mtsn);
-                            }
-                            expirSupOverride.setModLinkPk(transactionRecord.getTcmTransactionPk());
-                            expirSupOverride.setBusinessUnit(transactionRecord.getBusinessUnit());
-                            expirSupOverride.setDateApproved(transactionRecord.getDateRevised());
-                        }
-                    }
                 } else {
                     invalidInventoryItems.add(record.getInventoryItemNumber());
                 }
@@ -637,9 +611,6 @@ public class TemperatureControlledMaterialService {
             tcmInventoryDAO.saveOrUpdateObjects(materialAllocationRecords);
         }
 
-        if (materialExpirSupOverrides != null) {
-            tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
-        }
         TcmTransactionSnListResponseDTO response = new TcmTransactionSnListResponseDTO(transactionSnList);
         response.setInvalidInventoryItems(invalidInventoryItems);
         return response;
@@ -730,50 +701,47 @@ public class TemperatureControlledMaterialService {
                 record.setTcmTransaction(transactionOutRecord);
 
                 if (invStatus == null) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
                             "THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID"));
                     continue;
                 }
                 if (!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
                             "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT"));
                     continue;
                 }
                 if ("T".equals(invStatus.getPreventCheckIn())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && isNullorEmpty(record.getPreReleaseNumber())) {
-                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED"));
+                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                             PropertyUtil.getString("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED")
+                                     .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if (!"OUT".equals(invStatus.getStatus())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(invStatus.getTitle(), false,
-                            null, null, null, null, record,
-                            "STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT")
+                                    .replace("%1%", invStatus.getTitle())));
                     continue;
                 }
                 if(!"WorkOrder".equals(req.getTransactionType()) && isNull(record.getShelfLifeExpirationDate()) && isNullorEmpty(record.getPreReleaseNumber())) {
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO( false, record,
                             "THE_INVENTORY_ITEM_NUMBER_CANNOT_BE_TRANSACTED_WITH_NO_SHELF_LIFE_EXPIRATION_DATE_WITH_A_PRE_RELEASE_NUMBER_ENTERED_AUTHORIZING_THE_USE"));
                     continue;
                 }
@@ -782,61 +750,53 @@ public class TemperatureControlledMaterialService {
             if (record.getRemainingCoolerMinutes() != null && record.getCoolerLifeWarningMinutes() != null
                     && record.getRemainingCoolerMinutes().compareTo(record.getCoolerLifeWarningMinutes()) < 0) {
                 valid = false;
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                        record.getRemainingCoolerMinutes(), record.getCoolerLifeWarningMinutes(), null, null,
-                        record, "THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN"));
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
+                        PropertyUtil.getString("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES")
+                                .replace("%1%", String.valueOf(record.getRemainingCoolerMinutes()))
+                                .replace("%2%", String.valueOf(record.getCoolerLifeWarningMinutes()))));
             }
             Calendar currentDate = Calendar.getInstance();
             currentDate.setTime(dateUtils.getCurrentUTCDate());
             Calendar compareDate = Calendar.getInstance();
             compareDate.setTime(dateUtils.getCurrentUTCDate());
             compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
-            if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
+            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+            if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) < 0) {
                 if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
                     if(!valid) {
                         modifyPreviousWarnings(invalidInventoryList, false);
                     }
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                        PropertyUtil.getString("SHELF_LIFE_WIP_EXPIRED")
+                                .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                     continue;
                 } else {
                     if(!valid) {
                         modifyPreviousWarnings(invalidInventoryList, true);
                     }
                     valid = false;
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED"));
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
+                        PropertyUtil.getString("SHELF_LIFE_WIP_EXPIRED")
+                                .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                 }
             }
-            if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) == -1) {
-                if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
-                    if(!valid) {
-                        modifyPreviousWarnings(invalidInventoryList, false);
-                    }
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, false,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_RECORD_HAS_EXPIRED_MATERIAL_AND_CANNOT_BE_TRANSACTED"));
-                    continue;
-                } else {
-                    if(!valid) {
-                        modifyPreviousWarnings(invalidInventoryList, true);
-                    }
-                    valid = false;
-                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                            null, null, null, null, record,
-                            "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED"));
+            if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) < 0
+                && tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
+                if(!valid) {
+                    modifyPreviousWarnings(invalidInventoryList, false);
                 }
-            }
-            if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) != -1 && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED")
+                                .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
+                continue;
+            } else if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) < 0) {
                 if(!valid) {
                     modifyPreviousWarnings(invalidInventoryList, true);
                 }
                 valid = false;
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(null, true,
-                        null, null, null, null, record,
-                        "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_IS_NEAR_EXPIRATION_WARN"));
+                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION")
+                                .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
             }
             if (valid) {
                 validInventoryList.add(record);
@@ -1747,20 +1707,6 @@ public class TemperatureControlledMaterialService {
         return response;
     }
 
-    public String getActualMessage(GetInventoryRecordForTransactionOutResponseDTO data) {
-        String message = data.getMessage();
-        if ("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
-            message = message.replace("1", "(" + data.getRemainingRoomMinutes() + ")");
-            message = message.replace("2", "(" + data.getRoomLifeWarningMinutes() + ")");
-        } else if ("THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES_WARN".equals(data.getMessage())) {
-            message = message.replace("1", "(" + data.getRemainingCoolerMinutes() + ")");
-            message = message.replace("2", "(" + data.getCoolerLifeWarningMinutes() + ")");
-        } else {
-            message = message.replace("1", "(" + data.getErrorValue() + ")");
-        }
-        return message;
-    }
-
     public TcmTransactionSnListResponseDTO getInvalidTransactionInMessage(SaveTcmTransactionInRecordRequestDTO req) throws Exception {
         TcmTransactionSnListResponseDTO response = new TcmTransactionSnListResponseDTO();
         GetInventoryRecordListForTransactionResponseDTO isTransactionInValid = isTransactionInValid(req);
@@ -1795,9 +1741,8 @@ public class TemperatureControlledMaterialService {
         String message = null;
         if (!ListUtils.isListNullOrEmpty(data.getInvalidInventoryList())) {
             message = "";
-            for (GetInventoryRecordForTransactionOutResponseDTO inventoryRecordForTransactionOutResponseDTO: data.getInvalidInventoryList()) {
-                String actualMessage = getActualMessage(inventoryRecordForTransactionOutResponseDTO);
-                message = message.concat(actualMessage);
+            for (GetInventoryRecordForTransactionOutResponseDTO inventoryRecord: data.getInvalidInventoryList()) {
+                message = message.concat(inventoryRecord.getMessage());
                 message = message.concat("\n");
             }
         }

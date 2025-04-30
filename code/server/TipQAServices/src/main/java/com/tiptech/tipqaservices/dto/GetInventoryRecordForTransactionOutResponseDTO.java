@@ -11,7 +11,6 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     private List<IMInventoryTransactionRecordDTO> inventoryList;
     private List<Long> transactionSnList;
     private List<Long> transactionPkList;
-    private String errorValue;
     private boolean takeConfirmation;
     private String inventoryStatus;
     private String allocationStatus;
@@ -19,11 +18,6 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     private String locationCode;
     private String toolNum;
     private String containerTransacCB;
-    private List<MaterialExpirSupOverride> materialExpirSupOverrides;
-    private Long remainingCoolerMinutes;
-    private Long coolerLifeWarningMinutes;
-    private Long remainingRoomMinutes;
-    private Long roomLifeWarningMinutes;
     private String loginId;
     private String transactionType;
     
@@ -34,13 +28,8 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     public GetInventoryRecordForTransactionOutResponseDTO() {
     }
 
-    public GetInventoryRecordForTransactionOutResponseDTO(String errorValue, boolean takeConfirmation, Long remainingCoolerMinutes, Long coolerLifeWarningMinutes, Long remainingRoomMinutes, Long roomLifeWarningMinutes, IMInventoryTransactionRecordDTO inventoryRecord, String message) {
-        this.errorValue = errorValue;
+    public GetInventoryRecordForTransactionOutResponseDTO(boolean takeConfirmation, IMInventoryTransactionRecordDTO inventoryRecord, String message) {
         this.takeConfirmation = takeConfirmation;
-        this.remainingCoolerMinutes = remainingCoolerMinutes;
-        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
-        this.remainingRoomMinutes = remainingRoomMinutes;
-        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
         this.inventoryRecord = inventoryRecord;
         this.setMessage(message);
     }
@@ -51,14 +40,6 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
 
     public void setInventoryList(List<IMInventoryTransactionRecordDTO> inventoryList) {
         this.inventoryList = inventoryList;
-    }
-
-    public String getErrorValue() {
-        return errorValue;
-    }
-
-    public void setErrorValue(String errorValue) {
-        this.errorValue = errorValue;
     }
 
     public boolean isTakeConfirmation() {
@@ -123,46 +104,6 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
 
     public void setContainerTransacCB(String containerTransacCB) {
         this.containerTransacCB = containerTransacCB;
-    }
-
-    public List<MaterialExpirSupOverride> getMaterialExpirSupOverrides() {
-        return materialExpirSupOverrides;
-    }
-
-    public void setMaterialExpirSupOverrides(List<MaterialExpirSupOverride> materialExpirSupOverrides) {
-        this.materialExpirSupOverrides = materialExpirSupOverrides;
-    }
-
-    public Long getRemainingCoolerMinutes() {
-        return remainingCoolerMinutes;
-    }
-
-    public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
-        this.remainingCoolerMinutes = remainingCoolerMinutes;
-    }
-
-    public Long getCoolerLifeWarningMinutes() {
-        return coolerLifeWarningMinutes;
-    }
-
-    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
-        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
-    }
-
-    public Long getRemainingRoomMinutes() {
-        return remainingRoomMinutes;
-    }
-
-    public void setRemainingRoomMinutes(Long remainingRoomMinutes) {
-        this.remainingRoomMinutes = remainingRoomMinutes;
-    }
-
-    public Long getRoomLifeWarningMinutes() {
-        return roomLifeWarningMinutes;
-    }
-
-    public void setRoomLifeWarningMinutes(Long roomLifeWarningMinutes) {
-        this.roomLifeWarningMinutes = roomLifeWarningMinutes;
     }
 
     public List<Long> getTransactionPkList() {

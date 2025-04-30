@@ -422,7 +422,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (lodash.size(data.transactionList) == 0) {
-                    this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING').replace('%1%', this.domain.header.toolNum));
+                    this.showWarningMessage(this.getVariMessage('ENTER_VALID_ASSET_NUMBER_FOR_TRANSACTION_BEFORE_CONTINUING').replace('%1%', this.domain.header.toolNum));
                 } else {
                     this.domain.transactionTreeData = data.transactionList ?? [];
                     this.domain.transactionTreeData.forEach(row => this.loadStockRoomLocation(row));
