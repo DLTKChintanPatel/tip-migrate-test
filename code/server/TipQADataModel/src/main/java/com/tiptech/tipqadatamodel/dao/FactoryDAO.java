@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GLocationFactoryRel;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -69,19 +68,6 @@ public class FactoryDAO extends BaseDAO {
             }
         }
         return querySingle(GFactoryCode.class, conditions);
-    }
-    
-    @Transactional
-    public List<GFactoryCode> getFactoryCodesBasedOnModule(List<String> businessUnits, String module) {
-        List<QueryCondition> conditions = new ArrayList<>();
-
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-
-        if(!StringHelper.isNullorEmpty(module)){
-            conditions.add(new QueryCondition(ConditionType.EQ, StringHelper.formatAppliesTo(module), "T"));
-        }
-        return queryList(GFactoryCode.class, conditions);
     }
     
     @Transactional
