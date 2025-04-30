@@ -356,7 +356,7 @@ public class InterfaceD365ViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
     }
     
-    public StgWorkOrderOperationSteps populateOperationStepsFromJSON(JsonNode hostWoOperations, AgentInfoDTO agentInfo) {
+    public StgWorkOrderOperationSteps populateOperationStepsFromJSON(JsonNode hostWoOperations, AgentInfoDTO agentInfo) throws Exception {
         StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
         stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
         stgWorkOrderOperationSteps.setOperationCode(extractText(hostWoOperations, "OperationId", ""));

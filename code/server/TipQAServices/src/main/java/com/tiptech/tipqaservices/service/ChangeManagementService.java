@@ -1382,7 +1382,6 @@ public class ChangeManagementService {
         for (CmTaskPlanDTO taskPlanFromReq : cmTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
             boolean canSave = false;
-            boolean taskComplete = false;
             boolean isAssignToUpdated = false;
             boolean taskCanBeCompleted = false;
             CmTaskPlan taskPlanToSave = new CmTaskPlan();
@@ -1428,10 +1427,9 @@ public class ChangeManagementService {
                 isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
             }
 
-            taskComplete = "T".equals(taskPlanFromReq.getTaskComplete());
-
             // Send email when previous task is completed
-            if (priorTaskCompleted && "T".equals(cmType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+            if (priorTaskCompleted && "T".equals(cmType.getSendTaskEmailPrior())
+                    && !isNullorEmpty(taskPlanToSave.getAssignTo()) && !"T".equals(taskPlanToSave.getTaskComplete())) {
                 notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
             }
 
@@ -1457,8 +1455,8 @@ public class ChangeManagementService {
                 sendEmailOnAssignToChange(taskPlanToSave, cmRecord, cmType, isAssignToUpdated);
             }
 
-            priorTaskCompleted = taskComplete;
-            priorTaskPlan = priorTaskCompleted ? taskPlanToSave : new CmTaskPlan();
+            priorTaskCompleted = "T".equals(taskPlanFromReq.getTaskCompleting());
+            priorTaskPlan = taskPlanToSave;
             responseTaskPlanList.add(taskPlanToSave);
         }
 

@@ -2214,7 +2214,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return stgWorkOrderRouteHeader;
     }
 
-    private StgWorkOrderOperationSteps populateOperationStepsFromJSON(JsonNode hostWoOperations, AgentInfoDTO agentInfo) {
+    private StgWorkOrderOperationSteps populateOperationStepsFromJSON(JsonNode hostWoOperations, AgentInfoDTO agentInfo) throws Exception {
         StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
         stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
         stgWorkOrderOperationSteps.setStepOrder(hostWoOperations.get("Vornr").asLong());

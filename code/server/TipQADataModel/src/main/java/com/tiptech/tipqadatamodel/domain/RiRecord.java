@@ -5,8 +5,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -47,8 +45,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      @JsonSerialize(using=UTCDateSerializer.class)
      @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateCompleted;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dueDate;
      private String drawingRev;
      private String lotNumber;
@@ -141,8 +139,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private String salesOrderNumber;
      private String salesOrderLineNumber;
      private String hostMrpType;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date hostLastImportDate;
      private String customerNumber;
      private String purchasingUom;
@@ -155,12 +153,12 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private String mfgCageCode;
      private String usedIn1916Samp;
      private String traceFromHost;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateSourceInspDue;
      private String approvedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateApproved;
     private String riApproved;
     private String locationAccept;
