@@ -32,6 +32,7 @@ import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gt
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { map } from 'rxjs/operators';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'gt-process-list',
@@ -138,7 +139,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.domain.gtProcessDataGrid = this.gtProcessDataGrid;
         this.gtProcessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid.getGridInstance());
         this.gtProcessGridConfig = this.getGridConfig(this);
-        this.checkRecordLockStatusForRefreshingList(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex].gtsn);
+        if(!isNullOrUndefined(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex])) {
+            this.checkRecordLockStatusForRefreshingList(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex].gtsn);
+        }
     }
 
     initialization(): void {
