@@ -580,11 +580,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (this.domain.getAuditList().length > 0 && !this.isReocredReadOnly()) {
-            if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
-                canView = true;
-            }
-            if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S") {
+        if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly()) {
+            if ((this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") 
+                || (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S")) {
                 canView = true;
             }
         }

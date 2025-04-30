@@ -217,10 +217,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                             if ( rowIndex > -1 ) {
                                 this.domain.ncTypeGridResults[rowIndex] = data.ncType;
                             }
-                        } else {
-                            this.domain.ncTypeListGridData.push( data.ncType );
-                            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
                         }
+                        //Commenting code for issue- 2361649 When adding a new NC Type in a CBU, the record displays as duplicated on the grid.
+                        // else {
+                        //     this.domain.ncTypeListGridData.push( data.ncType );
+                        //     this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+                        // }
                         this.updateNcTypeGridData(params.newNcType);
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;

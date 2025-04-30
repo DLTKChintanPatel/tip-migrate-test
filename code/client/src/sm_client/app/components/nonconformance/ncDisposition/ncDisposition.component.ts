@@ -918,7 +918,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
 
     enableDisableTaskPlanButton(): void {
-        if (!super.objectIsEmpty(this.ncLineItem) && this.ncLineItem.detailTaskPlanReq == 'T') {
+        if (!super.objectIsEmpty(this.ncLineItem) && this.ncLineItem.detailTaskPlanReq == 'T' && !(this.ncType.applyTaskPlanToEntireNc == 'T' && this.ncLineItem.letterAndLine !== "A1")) {
             this.taskPlanEnable = true;
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
@@ -936,6 +936,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
                     });
             } else {
+                if(this.ncType.applyTaskPlanToEntireNc == 'T' && this.ncLineItem.letterAndLine !== "A1") {
+                    this.ncLineItem.detailTaskPlanReq = "F";
+                }
                 this.taskPlanEnable = false;
                 this.dataModified();
             }
@@ -1377,7 +1380,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.getAllocatedBasedOnLetter();
                 this.getChildNc();
             } else {
-                this.ncLineItem = { "childNc": {} };
+                this.ncLineItem = {};
                 this.currentLetterScope.highestLine = '';
                 this.currentLetterScope.lineNumber = 0;
             }
@@ -1518,7 +1521,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
             let validate = "O";
             validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : (this.isFromNcUIConfig ? "O" : "D");
-            this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
+            this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') || (this.ncType.applyTaskPlanToEntireNc == 'T' && this.ncLineItem.letterAndLine !== "A1")? "T" : "F", validate, "F");
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
@@ -3137,7 +3140,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "dispDescription":            '',
                 "ncInvestigation":            '',
                 "customerReportable":         this.domain.ncType.dfltCustomerReportableVal,
-                "childNc":                    {},
             };
         this.addedNewLine = true;
         this.getAllocatedBasedOnLetter().then(() => {
@@ -5037,11 +5039,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;
                             this.domain.previousState = null;
+                            this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                         }
-                    }
-                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
-                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
-                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
                     if (this.ncRecord) {

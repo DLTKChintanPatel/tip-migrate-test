@@ -127,7 +127,7 @@
                         className="row tipitem margin-betn-divs"
                         [(list)]="childView"
                         [options]="sortableOptionsChildView"
-                        *ngIf="isFromNcUIConfig || (childView && childView.length > 0)">
+                        *ngIf="isFromNcUIConfig || (childView && childView.length > 0) && !isNullOrUndefined(ncLineItem.childNc)">
                         <div *ngFor="let element of childView"
                         class="tip-ui-sortable-item"
                         [ngClass]="{

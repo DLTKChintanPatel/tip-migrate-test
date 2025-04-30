@@ -74,7 +74,6 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     saveChanges() {
        
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
-            let Promises = [];
             if (this.domain.isIdentificationTabEdited || this.domain.isDateDetailTabEdited || this.domain.isTraceableCodesTabEdited) {
                 let params =lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 if (params.deliveryDateDetail) {
@@ -129,18 +128,17 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 delete params.trace;
                 this.domain.suffixFocusId = '';
                 this.saveFunction = this.saveChanges;
-                params.riRecord.dateRec = params.riRecord.dateRec ? dateToFrmtDate(new Date(params.riRecord.dateRec)) : null;
-                params.riRecord.dateInsp = params.riRecord.dateInsp ? dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp)) : null;
-                params.riRecord.dateCompleted = params.riRecord.dateCompleted ? dateToFrmtDate(new Date(params.riRecord.dateCompleted)) : null;
-                params.riRecord.dueDate = params.riRecord.dueDate ? dateToFrmtDate(new Date(params.riRecord.dueDate)) : null;
-                params.riRecord.srcDateInserted = params.riRecord.srcDateInserted ? dateToFrmtDate(new Date(params.riRecord.srcDateInserted)) : null;
-                params.riRecord.dateSourceInspDue = params.riRecord.srdateSourceInspDueDateInserted ? dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue)) : null;
-                params.riRecord.dateCreated = params.riRecord.dateCreated ? dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated)) : null;
-                params.calculatedShelfLifeExpirationDate = params.calculatedShelfLifeExpirationDate ? dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate)) : null;
+                params.riRecord.dateRec = dateToFrmtDateDetailed(params.riRecord.dateRec);
+                params.riRecord.dateInsp = dateToFrmtDateDetailed(params.riRecord.dateInsp);
+                params.riRecord.dateCompleted = dateToFrmtDateDetailed(params.riRecord.dateCompleted);
+                params.riRecord.dueDate = dateToFrmtDateDetailed(params.riRecord.dueDate);
+                params.riRecord.srcDateInserted = dateToFrmtDateDetailed(params.riRecord.srcDateInserted);
+                params.riRecord.dateSourceInspDue = dateToFrmtDateDetailed(params.riRecord.dateSourceInspDue);
+                params.riRecord.dateCreated = dateToFrmtDateDetailed(params.riRecord.dateCreated);
+                params.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailed(params.calculatedShelfLifeExpirationDate);
                 params.fromRiMaint = true;
-                let promise;
                 if (params.riRecord.risn) {
-                    promise = this.riMaintenanceService.updateRiIdentificationRecord(params).subscribe(data => {
+                    this.riMaintenanceService.updateRiIdentificationRecord(params).subscribe(data => {
                         if (data.message) {
                             this.handleSaveError(data);
                         } else {
@@ -152,7 +150,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 } else {
                     params.riRecord.dateRec = !params.riRecord.dateRec ? dateToFrmtDate(new Date()) : params.riRecord.dateRec;
                     params.riRecord.dueDate = !params.riRecord.dueDate ? dateToFrmtDate(new Date()) : params.riRecord.dueDate;
-                    promise = this.riMaintenanceService.createRiIdentificationRecord(params).subscribe(data => {
+                    this.riMaintenanceService.createRiIdentificationRecord(params).subscribe(data => {
                         if (data.message) {
                             this.handleSaveError(data);
                         } else {
@@ -167,7 +165,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 }
             }
         });
-        }
+    }
     
     getSiteCode(supplier) {
         if (this.userData.restrictSupplier) {
@@ -368,7 +366,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         this.initializeRiRecord();
     }
 
-    initializeRiRecord() {
+    initializeRiRecord(selectionChanged: boolean = false) {
         this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || (this.objectIsEmpty(this.domain.riIdentRec) && this.objectIsEmpty(this.domain.riIdentRec.riRecord)));
         this.domain.recordNew = false;
         let params:any = {};
@@ -390,7 +388,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         }
                         customerNamePromise.then((customerName) => {
                             data.riRecord.customerName = !isNullOrUndefined(customerName) ? customerName : null;
-                            this.initializeRiRecordWithData(data);
+                            this.initializeRiRecordWithData(data, selectionChanged);
                             resolve([]);
                         });
                     }
@@ -399,7 +397,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
     }
 
-    initializeRiRecordWithData(data) {
+    initializeRiRecordWithData(data, selectionChanged: boolean = false) {
         if (this.domain.riMaintenanceListData) {
             let index = this.domain.riMaintenanceListData.findIndex(element => element.risn === data.riRecord.risn);
             if (index >= 0) {
@@ -450,8 +448,11 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
         this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
         this.loadRiComment();
-        this.domain.dispatchEvent('RI_MAINTENANCE_RECORD_CHANGED');
+        if(!selectionChanged){
+            this.domain.dispatchEvent('RI_MAINTENANCE_RECORD_CHANGED');
+        }
     }
+
     loadRiComment() {
         let memoTextReqDto = {
             "moduleType":   "RI",
