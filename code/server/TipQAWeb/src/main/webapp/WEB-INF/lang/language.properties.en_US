@@ -12288,6 +12288,7 @@ ENTER_VALID_ASSET_NUMBER_FOR_TRANSACTION_BEFORE_CONTINUING=The Asset Number Ente
 PRINT_CURRENT_RECORD=Print Current Record
 PRINT_SELECTED_NONCONFORMANCES=Print selected Nonconformance(s)
 ONLY_PRINT_SELECTED_LINES_ON_REPORT=Only Print Selected Letter/Lines on Report
+PLEASE_ENTER_VALID_ASSET_NUMBER_FOR_THIS_ASSET_TYPE_STOCK_ROOM_COMBINATION=Please enter a valid Asset Number for this Asset Type / Stock Room combination
 NON_SERIALIZED_WARN_MSG_PREVENT=The Traceability Method being used requires %1% for the lot quantity.
 NON_SERIALIZED_WARN_MSG_SOFT=The Traceability Method being used requires %1% for the lot quantity. \n Do you wish to continue?
 LOT_HEAT_DATE = Lot Code/ Date Code/ Heat Code
