@@ -446,9 +446,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         let list = this.fmeTaskPlanRecordsForCaList.map(row => this.convertRowIntoLetter(row));
         let copiedRecord = lodash.cloneDeep(this.fmeRecord);
         copiedRecord.fmeTaskPlanGridData = this.fmeTaskPlanGridData;
-        // Get selected records from the CA grid
         const selectedFmeTaskPlanForCa = this.fmeTaskPlanRecordsForCaGridComponent.getGridInstance().getSelectedRowsData();
-        // Assign records to copiedRecord based on selection availability
         copiedRecord.fmeTaskPlanRecordsForCaList = selectedFmeTaskPlanForCa.length > 0 
                                                     ? selectedFmeTaskPlanForCa 
                                                     : this.fmeTaskPlanGridComponent.getGridInstance().getSelectedRowsData();
