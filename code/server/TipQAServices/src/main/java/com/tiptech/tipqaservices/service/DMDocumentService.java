@@ -390,7 +390,6 @@ public class DMDocumentService {
 
     @Autowired
     private UiLayoutDAO uiLayoutDAO;
-
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
