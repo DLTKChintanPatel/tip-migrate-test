@@ -183,11 +183,17 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     if(!this.domain.allowPreviousModule){
                         this.domain.clearPreviousStateData();
                     }
+                    /* 
+                    * If the record is being processed no need to fire "CA_RECORD_CANGED" event as the
+                    * logic of this event will be handled regularly when the next state component loads.
+                    */
                     if(!processingToNextState) {
                         this.domain.dispatchEvent('CA_RECORD_CHANGED');
                     }
                     this.setCaTypeAllowEdit();
                     resolve(true);
+                } else {
+                    resolve(false);
                 }
             });
         });
