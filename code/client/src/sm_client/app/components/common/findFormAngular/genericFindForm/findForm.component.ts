@@ -135,8 +135,8 @@ export class FindFormComponent implements AfterViewInit {
 				const hasGridSingleResult = !isNullOrUndefined(gridData) && gridData.length === 1;
 				if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult)) {
 					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+					this.selectFirstRow = false;
 				}
-				this.selectFirstRow = false;
 			});
 
 			dataGrid.getGridInstance().option("onRowClick", (e) => {
