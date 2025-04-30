@@ -2815,4 +2815,34 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.saveData();
         }
     }
+
+    allowPrevious() {
+		if (this.currentLetterScope.currentNumber > 0) {
+			return true;
+		}
+		return false;
+	}
+
+    allowNext() {
+		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+			return true;
+		}
+		return false;
+	}
+
+    allowFirst() {
+		if (this.currentLetterScope.currentNumber > 0) {
+			return true;
+		}
+		return false;
+	}
+
+    allowLast() {
+		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+			return true;
+		}
+		return false;
+	}
+
+
 }

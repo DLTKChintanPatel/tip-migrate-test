@@ -1673,6 +1673,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<CalineDDTO> calineDListResponse = new ArrayList<>();
         List<CalineDDTO> calineDList = req.getCaLineDList();
         List<CalineD> calineDListFromDb = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+
         if (!isNull(calineDListFromDb)) {
             calineDListFromDb.forEach((calineDFromDb) -> {
                 boolean found = false;
@@ -1683,8 +1684,12 @@ public class CorrectiveActionService extends BaseDAO {
                     try {
                         correctiveActionDAO.deleteCaLetter(calineDFromDb);
                         CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(calineDFromDb.getCasn(),calineDFromDb.getBusinessUnit(),calineDFromDb.getCaLetter());
+                        CalineCaCo calineCaCo = correctiveActionDAO.getCalineCaCoByLetterA(calineDFromDb.getCasn(), calineDFromDb.getBusinessUnit(), calineDFromDb.getCaLetter());
                         if(!isNull(calineCls)){
                             correctiveActionDAO.deleteClsLetter(calineCls);
+                        }
+                        if(!isNull(calineCaCo)){
+                            correctiveActionDAO.deleteCaCoLetter(calineCaCo);
                         }
                         
                     } catch (Exception ex) {
