@@ -156,9 +156,7 @@ public class GtProcessDAO extends BaseDAO {
 
         sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :busUnit \n" );
         sql.append( "AND GT_MASTER.R_STATUS = :rStatus \n" );
-        if(!StringHelper.isNullorEmpty(req.getStatus()) && "W".equals(req.getStatus()) && req.getScheduledAssetsOnly()) {
-            sql.append("AND GT_MASTER.CAL_DUE_DATE IS NOT NULL \n");
-        } else if(req.getScheduledAssetsOnly()) {
+        if(req.getScheduledAssetsOnly()) {
             if ("C".equals(inspType)) {
                 sql.append("AND GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL \n");
             } else {

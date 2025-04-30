@@ -1214,7 +1214,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "currentOperation",
                 "ngChangeEvent":  this.valChanged.bind(this),
-                "helpdoc_key":       "CURRENT_OPERATION"
+                "helpdoc_key":       "CURRENT_OPERATION",
+                "maxlength":               20
             },
             {
                 "id":                "currentOperDesc",
@@ -1493,7 +1494,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "ngClickEvent":   this.openOperationFind.bind(this),
                 "ngBlurEvent":    this.getOperationCodeData.bind(this),
                 "ngChangeEvent":  this.operationCodeChanged.bind(this),
-                "helpdoc_key":       "OPERATION_CODE"
+                "helpdoc_key":       "OPERATION_CODE",
+                "maxlength":               15,
             },
             {
                 "id":                "stepOrder",

@@ -179,7 +179,7 @@
                 </div>
             </div>
             <!-- Revision Section -->
-            <div class="row margin-btn-rows form-inline panel panel-default text-center" style="height: 40px;padding-top:4px">
+            <div class="row margin-btn-rows form-inline panel panel-default text-center" style="height: 100%;padding-top:4px">
                 <div class="col-sm-12">
                     <button class="btn btn-md btn-sm btn-primary" (click)="clearPartial()" [disabled]="inspectionViewOnly">{{vari[0].CLEAR_PARTIAL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" (click)="clearAll()" [disabled]="inspectionViewOnly">{{vari[0].CLEAR_ALL}}</button>
@@ -218,31 +218,27 @@
                 </div>
             </div>
             <!-- Defect Header -->
-            <div class="row margin-btn-rows form-horizontal" style="height: 40px;">
-                <div class="row margin-btn-rows form-horizontal" style="height: 40px;padding:10px">
+            <div class="row margin-btn-rows" style="height: 100%;">
+                <div class="row margin-btn-rows" style="height: 100%;padding:10px">
                     <div class="form-group">
-                        <label for="defQty" class="control-label col-sm-2 text-right">{{vari[0].DEFECTQTY}}</label>
-                        <div class="col-sm-1 form-group">
-                            <input type="text" validate-number [disabled]="dataObject.isPass || isMultiple || inspectionViewOnly" class="form-control input-sm" id="defQty" [(ngModel)]="dataObject.defectQty">
+                        <div class="col-md-3">
+                            <label for="defQty" class="control-label col-sm-2 text-right" style="width: 64%; padding-top: 7px;">{{vari[0].DEFECTQTY}}</label>
+                            <input type="text" style="width: 30%;" validate-number [disabled]="dataObject.isPass || isMultiple || inspectionViewOnly" class="form-control input-sm" id="defQty" [(ngModel)]="dataObject.defectQty">
                         </div>
-                        <label for="defCode" class="control-label col-sm-2 text-right">{{vari[0].DEFECT_CODE}}</label>
-                        <div class="col-sm-2">
-                            <select class="form-control input-sm" id="defCode" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
+                        <div class="col-md-4" style="padding-left: 0px; padding-right: 37px; margin-right: -40px;">
+                            <label for="defCode" class="control-label col-sm-2 text-right" style="width: 50%; padding-left: 8px; padding-top: 7px;">{{vari[0].DEFECT_CODE}}</label>
+                            <select class="form-control input-sm" id="defCode" style="width: 49%;" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
                                 [disabled]="(recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail)) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
                                 <option *ngFor="let option of dataObject.defectCodeList"
                                 [ngValue]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                             </select>
+      
                         </div>
-                        <div class="col-sm-3 form-group">
-                            <input id="sfeTestInspectCreate20" type="text" class="form-control input-sm" readonly [(ngModel)]="dataObject.defectCodeDesc" name="none" autocomplete="off">
+                        <div class="col-md-3"> 
+                            <input id="sfeTestInspectCreate20" style="padding-right: 9px;" type="text" class="form-control input-sm" readonly [(ngModel)]="dataObject.defectCodeDesc" name="none" autocomplete="off">      
                         </div>
-                        <div class="col-sm-2">
-                            <div class="col-sm-3" style="width: 23px">
-                                <label>&nbsp;</label>
-                            </div>
-                            <div class="col-sm-9">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="!isTraceableAndSerialNumberAssigned() || disabledNCCreate || inspectionViewOnly" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
-                            </div>
+                        <div class="col-md-2" style="padding-left: 20px;">
+                            <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="!isTraceableAndSerialNumberAssigned() || disabledNCCreate || inspectionViewOnly" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
                         </div>
                     </div>
                 </div>

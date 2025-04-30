@@ -20,6 +20,7 @@ export class MessageDialogBox implements OnInit {
     showCancel: boolean;
     showWipe: boolean;
     showKeep: boolean;
+    showOkToContinue: boolean;
     ok: (response: any) => void;
     cancel: (response: any) => void;
     modalHeader: string;
@@ -42,6 +43,7 @@ export class MessageDialogBox implements OnInit {
         this.showOk = false;
         this.showWipe = false;
         this.showKeep = false;
+        this.showOkToContinue = false;
         switch (this.modalMode) {
             case MESSAGE_DIALOG_BOX.OK:
                 this.showOk = true;
@@ -63,6 +65,10 @@ export class MessageDialogBox implements OnInit {
                 this.showWipe = true;
                 this.showKeep = true;
                 this.showCancel = true;
+                break;
+            case MESSAGE_DIALOG_BOX.OKCONTINUE:
+                this.showOk = true;
+                this.showOkToContinue = true;
                 break;
         }
 
