@@ -380,6 +380,8 @@ public class DMDocumentService {
     @Autowired
     private ProjectDAO projectDAO;
 
+    @Autowired
+    private UiLayoutService uiLayoutService;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -1384,7 +1386,7 @@ public class DMDocumentService {
         response.setDmDocumentToKeywordList(keyword);               
         return response;
     }
-        
+
     public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(
             DmDocumentCheckInOutRequestDTO req) throws Exception, Throwable {
         DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
@@ -1669,6 +1671,16 @@ public class DMDocumentService {
          ValidationType validation = ValidationType.Off;
 
          String validMessage = new String();
+
+         String layoutString = uiLayoutService.getUILayoutString(userInfo.getLoginId(), "dmParentDocument", req.getDmTypeCode(), 1, userInfo.getBusinessUnit());
+
+         if(!validationService.validateFieldBasedOnValueAndAdminDrawer("owner", req.getOwner(), layoutString)) {
+             fails.add(new ValidationResponse("owner", ValidationType.Validation.getText(), null));
+         }
+
+         if(!validationService.validateFieldBasedOnValueAndAdminDrawer("docAuthor", req.getDocAuthor(), layoutString)) {
+             fails.add(new ValidationResponse("docAuthor", ValidationType.Validation.getText(), null));
+         }
 
          validation = ValidationType.fromString(dmType.getProjectValidate());
          resultPair = validationService.validateProject(req.getProject(), req.getBusinessUnit(), validation, "F", null);
