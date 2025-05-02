@@ -736,9 +736,11 @@ public class InspectionService {
             }
             if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
+                BigDecimal avarage = commonCodeMaintService.calculateAverage(measureValues);
                 for(InspectionCriteriaDTO record: separateList){
                     if(!isNull(record.getMeasure())) {
                         record.setStddev(standardDeviation);
+                        record.setMean(avarage);
                         calculateFvalueAndKQualityIndexForIp(record, sumMeasures, measureValues.size());
                     }
                 }
