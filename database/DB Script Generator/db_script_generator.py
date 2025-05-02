@@ -284,7 +284,7 @@ def generate_filename(db_type, letter):
     suffix = letter
     
     # Get directory path
-    base_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     
     if db_type.lower() == 'oracle':
         script_dir = os.path.join(base_dir,'Update', 'oracle')
