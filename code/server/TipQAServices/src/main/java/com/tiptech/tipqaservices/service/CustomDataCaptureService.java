@@ -1609,11 +1609,10 @@ public class CustomDataCaptureService {
     }
 
     public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
-        GUiElements oldUiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
-        GUiElements uiElement = oldUiElement;
+        GUiElements uiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
-            uiElement.setRevision(oldUiElement.getRevision()+1);
+            uiElement.setRevision(uiElement.getRevision()+1);
             uiElement.setDateModified(request.getDateModified());
             uiElement.setWhoModified(request.getWhoModified());
         }
