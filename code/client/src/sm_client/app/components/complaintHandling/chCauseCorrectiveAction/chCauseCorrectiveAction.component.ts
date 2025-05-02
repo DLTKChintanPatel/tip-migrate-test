@@ -1129,12 +1129,13 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let chType = self.chTypeObject.chType;
             let typeRev = self.chTypeObject.typeRev;
+            let businessUnit = this.chTypeObject.businessUnit;
             let params: LoadLayoutRequestDTO = {
                 "loginId":      self.userData.loginId,
                 "screenName":   self.name,
                 "typeCode":     chType,
                 "typeRev":      typeRev,
-                "businessUnit": self.userData.businessUnit
+                "businessUnit": businessUnit
             };
             super.loadUILayout( params ).then( result => {
                 if ( result && lodash.isString( result.layoutObject ) ) {
