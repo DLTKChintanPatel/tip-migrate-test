@@ -1613,7 +1613,6 @@ public class CustomDataCaptureService {
         GUiElements uiElement = oldUiElement;
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
-            uiElement = oldUiElement;
             uiElement.setRevision(oldUiElement.getRevision()+1);
             uiElement.setDateModified(request.getDateModified());
             uiElement.setWhoModified(request.getWhoModified());
