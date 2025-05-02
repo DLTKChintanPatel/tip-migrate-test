@@ -1610,18 +1610,13 @@ public class CustomDataCaptureService {
 
     public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
         GUiElements oldUiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
-        GUiElements uiElement = null;
+        GUiElements uiElement = oldUiElement;
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
-            uiElement = new GUiElements();
-            this.initializeCustomElement(uiElement, request);
-            uiElement.setElementId(oldUiElement.getElementId());
-            uiElement.setRStatus(oldUiElement.getRStatus());
-            uiElement.setRevision(oldUiElement.getRevision()+1);
-        } else {
-            //Only for SPC
             uiElement = oldUiElement;
-//            this.initializeCustomElement(uiElement, request);
+            uiElement.setRevision(oldUiElement.getRevision()+1);
+            uiElement.setDateModified(request.getDateModified());
+            uiElement.setWhoModified(request.getWhoModified());
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         // custom Logic for timeLapse
