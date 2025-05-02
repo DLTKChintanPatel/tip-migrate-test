@@ -165,4 +165,18 @@ public class UiLayoutService {
         }
         return hiddenElementList;
     }
+
+    public String getUILayoutString(String loginId, String screenName, String typeCode, long typeRev, String businessUnit) {
+         try {
+             GUiLayout temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, typeRev, businessUnit);
+             String layoutString = null;
+             if(temp != null ){
+                 Clob layoutClobObject = temp.getLayout();
+                 layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
+             }
+             return layoutString;
+         } catch (Exception e) {
+             return null;
+         }
+    }
 }
