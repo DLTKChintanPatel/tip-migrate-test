@@ -190,7 +190,7 @@
 
                      <!-- <li class="nav-item" *ngIf="userData.moduleId == enums.MODULE_NAME.SFE"> -->
                     <!-- Master Data is Global -->
-                    <li class="nav-item side_Menu" *ngIf="!userData.restrictSupplier && hasModuleAccess('MD')">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('MD')">
                         <a (click)="megaMenu('MASTER_DATA', 'images/icons/favorites.png')" id="masterDataMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Master Data">
@@ -223,7 +223,7 @@
 
 
 
-                    <li class="nav-item side_Menu" *ngIf="(!userData.restrictSupplier && hasModuleAccess('AC') && userData.licenseInfo.ac)">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AC')">
                         <a (click)="megaMenu('AC', 'images/icons/access_control.png')" id="acMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
@@ -233,7 +233,7 @@
                     </li>
 
                     <!-- TODO: Need to remove true condition from ng-if after APQ module completion -->
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('APQ') && userData.licenseInfo.apq && isAPQEnabled)">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('APQ')">
                         <a (click)="megaMenu('APQ', 'images/icons/adv_product_quality.png')" id="apqMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/adv_product_quality.png" title="Adv. Product Quality">
@@ -242,9 +242,8 @@
                         </a>
                     </li>
 
-                    <li class="nav-item side_Menu"
-                        *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('AM') && userData.licenseInfo.am && isAMEnabled">
-                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AM')">
+                    <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
                         <!-- <a uiSref="app.auditprocess.auditlist"> -->
                             <span class="left-menu-icon">
@@ -253,7 +252,7 @@
                             <span class="title">{{vari?.[0]?.AM}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('CM') && userData.licenseInfo.cm && isCMEnabled)">
+                    <li class="nav-item side_Menu" *ngIf="(moduleAccessMap?.get('CM'))">
                         <a (click)="megaMenu('CM', 'images/icons/change_management.png')" id="cmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/change_management.png" title="Change Management">
@@ -261,8 +260,7 @@
                             <span class="title">{{vari?.[0]?.CHANGE_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item side_Menu"
-                        *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('CA') && userData.licenseInfo.ca && isCAEnabled">
+                    <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('CA')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
                         <!-- <a uiSref="app.correctiveaction.calist"> -->
@@ -272,7 +270,7 @@
                             <span class="title">{{vari?.[0]?.CA}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('CH') && userData.licenseInfo.ch && isCHEnabled">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('CH')">
                         <a (click)="megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">
@@ -280,7 +278,7 @@
                             <span class="title">{{vari?.[0]?.COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('DM') && userData.licenseInfo.dm && isDMEnabled">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('DM')">
                         <a (click)="megaMenu('DM', 'images/icons/document_management.png')" id="dmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
@@ -288,7 +286,7 @@
                             <span class="title">{{vari?.[0]?.DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('FME') && userData.licenseInfo.fme && isFMEEnabled">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('FME')">
                         <a (click)="megaMenu('FME', 'images/icons/failure_mode_effects.png')" id="fmeMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/failure_mode_effects.png" title="Failure Mode & Effects">
@@ -304,7 +302,7 @@
                             <span class="title">{{vari?.[0]?.GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('IP') && userData.licenseInfo.ip && isIPEnabled">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('IP')">
                         <a (click)="megaMenu('IP', 'images/icons/ip_inspection.png')" id="ipMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
@@ -312,7 +310,7 @@
                             <span class="title">{{vari?.[0]?.IN_PROCESS_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('NC') && userData.licenseInfo.nc && isNCEnabled" id="ncMenu">
+                    <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('NC')" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('NC', 'images/icons/nonconformance.png')" id="ncMenuLink">
                         <!-- <a uiSref="app.nonconformance.nclist"> -->
@@ -322,7 +320,7 @@
                             <span class="title">{{vari?.[0]?.NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu"  [ngClass]="{'ng-hide': !userData.restrictSupplier}" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RI') && userData.licenseInfo.ri && isRIEnabled">
+                    <li class="nav-item side_Menu" *ngIf="userData.restrictSupplier && moduleAccessMap?.get('RI')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png', 'siMenuLink')" id="siMenuLink">
                         <!-- <a uiSref="app.sourceinspection.sourcelist"> -->
@@ -332,7 +330,7 @@
                             <span class="title">{{vari?.[0]?.SI}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu"  [ngClass]="{'ng-hide': userData.restrictSupplier}" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RI') && userData.licenseInfo.ri &&  isRIEnabled">
+                    <li class="nav-item side_Menu" *ngIf="!userData.restrictSupplier && moduleAccessMap?.get('RI')">
                         <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png','riMenuLink')" id="riMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="{{vari?.[0]?.RECEIVING_INSPECTION}}">
@@ -340,7 +338,7 @@
                             <span class="title">{{vari?.[0]?.RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RSK') && userData.licenseInfo.rsk &&  isRSKEnabled">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('RSK')">
                         <a (click)="megaMenu('RSK', 'images/icons/Risk_Management.png','rskMenuLink')" id="rskMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/Risk_Management.png" title="{{vari?.[0]?.RISK_MANAGEMENT}}">
@@ -348,7 +346,7 @@
                             <span class="title">{{vari?.[0]?.RISK_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('SN') && userData.licenseInfo.sn && isSNEnabled">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SN')">
                         <a (click)="megaMenu('SN', 'images/icons/serialized_inspection.png')" id="snMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
@@ -356,7 +354,7 @@
                             <span class="title">{{vari?.[0]?.SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('SPC') && userData.licenseInfo.spc && isSPCEnabled">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SPC')">
                         <a (click)="megaMenu('SPC', 'images/icons/statistical_process_control.png')" id="spcMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
@@ -365,7 +363,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('SM') && userData.licenseInfo.sm">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SM')">
                         <a (click)="megaMenu('SM', 'images/icons/supplier_management.png')" id="smMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
@@ -373,8 +371,7 @@
                             <span class="title">{{vari?.[0]?.SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu"
-                        *ngIf="hasModuleAccess('TCM') && userData && userData.licenseInfo.tcm && isTCMEnabled && userData.businessUnitObj && userData.businessUnitObj.buIsMasterBu != 'T'">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TCM')">
                         <a (click)="megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
@@ -382,7 +379,7 @@
                             <span class="title">{{vari?.[0]?.TEMPERATURE_CONTROLLED_MATERIAL}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('TM') && userData.licenseInfo.tm && isTMEnabled">
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TM')">
                         <a (click)="megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
