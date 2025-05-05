@@ -33,6 +33,7 @@ public class GtMasterUsage  extends DomainBase {
      private String contract;
      private String programCode;
      private Long stepOrderSub;
+     private Long snAssetCustomDataPk;
 
     public GtMasterUsage() {
     }
@@ -226,9 +227,13 @@ public class GtMasterUsage  extends DomainBase {
         this.stepOrderSub = stepOrderSub;
     }
 
+    public Long getSnAssetCustomDataPk() {
+        return snAssetCustomDataPk;
+    }
 
-
-
+    public void setSnAssetCustomDataPk(Long snAssetCustomDataPk) {
+        this.snAssetCustomDataPk = snAssetCustomDataPk;
+    }
 }
 
 
