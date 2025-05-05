@@ -50,7 +50,6 @@ import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -91,7 +90,6 @@ import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
@@ -168,7 +166,6 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.CheckOutByEmpScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToCustScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToSupScreenInfoObj;
@@ -364,12 +361,6 @@ public class GageAndToolService {
 
     @Autowired
     private ProjectAccess projectAccess;
-
-//    @Autowired
-//    private GtLocationDAO gtLocationDAO;
-//
-//    @Autowired
-//    private GLocationCodeDAO gLocationCodeDAO;
 
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
@@ -3010,9 +3001,21 @@ public class GageAndToolService {
         return assetToStockRoomLocationList;
     }
 
+    public boolean gtRecordExistInStockRoomGtType(String bu, String stockRoom, String gtType, String assetNumber) {
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(assetNumber, bu, gtType, stockRoom);
+        return !isNull(gtMaster);
+    }
+
     public GetTransactionInFromSupplierListResponseDTO getTransactionInFromSupplierList(GetTransactionInFromSupplierListRequestDTO request) {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInFromSupplierListResponseDTO response = new GetTransactionInFromSupplierListResponseDTO();
+        if(!this.gtRecordExistInStockRoomGtType(request.getBusinessUnit(), request.getStockRoom(), request.getGtype(), request.getToolNumList().get(0))) {
+            //* UI always sends 1 Tool Number
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            response.setMessage("PLEASE_ENTER_VALID_ASSET_NUMBER_FOR_THIS_ASSET_TYPE_STOCK_ROOM_COMBINATION");
+            return response;
+        }
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GtTransactionInFromSupplierDTO> transactionList = gtMasterDAO.getTransactionInFromSupplierList(
                 request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
                 request.getGtype(), request.getStockRoom());
@@ -3029,8 +3032,15 @@ public class GageAndToolService {
     }
 
     public GetTransactionInByEmployeeListResponseDTO getTransactionInByEmployeeList(GetTransactionInByEmployeeListRequestDTO request){
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInByEmployeeListResponseDTO response = new GetTransactionInByEmployeeListResponseDTO();
+        if(!this.gtRecordExistInStockRoomGtType(request.getBusinessUnit(), request.getStockRoom(), request.getGtype(), request.getToolNumList().get(0))) {
+            //* UI always sends 1 Tool Number
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            response.setMessage("PLEASE_ENTER_VALID_ASSET_NUMBER_FOR_THIS_ASSET_TYPE_STOCK_ROOM_COMBINATION");
+            return response;
+        }
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GtTransactionInByEmployeeRequestDTO> transactionList = gtMasterDAO.getTransactionInByEmployeeList(
                 request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
                 request.getGtype(), request.getStockRoom());
@@ -3047,8 +3057,15 @@ public class GageAndToolService {
     }
 
     public GetTransactionInFromCustomerListResponseDTO getTransactionInFromCustomerList(GetTransactionInFromCustomerListRequestDTO request){
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInFromCustomerListResponseDTO response = new GetTransactionInFromCustomerListResponseDTO();
+        if(!this.gtRecordExistInStockRoomGtType(request.getBusinessUnit(), request.getStockRoom(), request.getGtype(), request.getToolNumList().get(0))) {
+            //* UI always sends 1 Tool Number
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            response.setMessage("PLEASE_ENTER_VALID_ASSET_NUMBER_FOR_THIS_ASSET_TYPE_STOCK_ROOM_COMBINATION");
+            return response;
+        }
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GtTransactionInFromCustomerDTO> transactionList = gtMasterDAO.getTransactionInFromCustomerList(
                 request.getToolNumList(), request.getBusinessUnit(), businessUnitList,
                 request.getGtype(), request.getStockRoom(), userInfo.getRestrictCustomer());
@@ -3074,8 +3091,15 @@ public class GageAndToolService {
     }
 
     public GetTransactionInFromTransferListResponseDTO getTransactionInFromTransferList(GetTransactionInFromTransferListRequestDTO request) {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInFromTransferListResponseDTO response = new GetTransactionInFromTransferListResponseDTO();
+        if(!this.gtRecordExistInStockRoomGtType(request.getBusinessUnit(), request.getStockRoom(), request.getGtype(), request.getToolNumList().get(0))) {
+            //* UI always sends 1 Tool Number
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            response.setMessage("PLEASE_ENTER_VALID_ASSET_NUMBER_FOR_THIS_ASSET_TYPE_STOCK_ROOM_COMBINATION");
+            return response;
+        }
+
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GtTransactionInFromTransferDTO> transactionList = gtMasterDAO.getTransactionInFromTransferList(
                 request.getToolNumList(), request.getGtype(), request.getStockRoom(),
                 request.getBusinessUnit(), businessUnitList);
