@@ -183,8 +183,6 @@ import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
@@ -199,8 +197,6 @@ import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
-import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
@@ -519,18 +515,6 @@ public class AuditService {
             procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
             response.setAmAuditToProcTabDTO(procCodeTabDataList);
         }
-
-        LocationCodeRequestDTO locationCodeRequestDTO = new LocationCodeRequestDTO();
-        locationCodeRequestDTO.setAppliesToAm("T");
-        locationCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
-        LocationCodeResponseListDTO locationResponseDTO = locationServiceService.getLocationCodesBasedOnModule(locationCodeRequestDTO);
-        response.setLocationCodesList(locationResponseDTO.getLocationCodesStringList());
-
-        FactoryCodeListRequestDTO fdactoryCodeRequestDTO = new FactoryCodeListRequestDTO();
-        fdactoryCodeRequestDTO.setAppliesToAm("T");
-        fdactoryCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
-        FactoryCodeListResponseDTO factoryResponseDTO = factoryService.getFactoryCodesBasedOnModule(fdactoryCodeRequestDTO);
-        response.setFactoryCodesList(factoryResponseDTO.getFactoryCodesStringList());
 
         BaseRequestDTO baseRequestDTO = new BaseRequestDTO();
         baseRequestDTO.setrStatus("A");

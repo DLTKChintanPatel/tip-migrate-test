@@ -4116,9 +4116,11 @@ public class ReceivingInspectionService {
 
             if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
+                BigDecimal avarage = commonCodeMaintService.calculateAverage(measureValues);
                 for(RICriteriaRecordDTO record: separateList){
                     if(!isNull(record.getMeasure())){
                         record.setStandardDeviation(standardDeviation);
+                        record.setMean(avarage);
                         calculateFvalueAndKQualityIndexForRI(record, sumMeasures, measureValues.size());
                     }
                 }
