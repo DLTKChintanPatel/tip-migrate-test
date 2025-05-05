@@ -18,7 +18,6 @@ import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransa
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
-import DevExpress from 'devextreme';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import lodash from 'lodash';
@@ -47,13 +46,11 @@ import { TipUidFormComponent } from '../../../common/uidForm/tipUidForm.componen
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { SpcPastResultsDetailsComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.component';
 
 @Component({
     selector: 'traceable-result',

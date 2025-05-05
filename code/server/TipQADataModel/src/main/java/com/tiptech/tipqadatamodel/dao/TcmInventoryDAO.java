@@ -2450,7 +2450,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("  FROM SN_UPPER_LEVEL  \n");
         sql.append("  WHERE SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN  \n");
         sql.append("  AND SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT))  \n");
-        sql.append("AND (IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder)  \n");
+        sql.append("AND SN_LOWER_LEVEL.ISSUED_QUANTITY > 0\n");
+        sql.append("AND IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder  \n");
         sql.append("AND TCM_INV_STAT.STATUS IS NOT NULL  \n");
         sql.append("AND TCM_INV_STAT.STATUS <> 'OUT'  \n");
 

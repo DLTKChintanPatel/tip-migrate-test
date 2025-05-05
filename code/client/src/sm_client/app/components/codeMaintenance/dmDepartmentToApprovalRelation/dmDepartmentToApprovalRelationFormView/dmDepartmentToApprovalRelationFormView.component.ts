@@ -135,7 +135,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.editing = {
