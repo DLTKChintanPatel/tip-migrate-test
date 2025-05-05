@@ -48,9 +48,9 @@
                     <label class="pull-right" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 has-feedback">
-                    <input id='riFai1' type="text" list="partNumberMRUList" maxlength="50" class="form-control uppercase" [(ngModel)]="domain.currentRecord.partNumber" [disabled]="!domain.isNewRecord" name="none"
-                    autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:0')" >
-                    <!-- <datalist id="partNumberMRUList" [disabled]="!domain.isNewRecord"> -->
+                    <input id='riFai1' type="text" list="partNumberMRUList" maxlength="50" class="form-control uppercase" 
+                        [(ngModel)]="domain.currentRecord.partNumber" [disabled]="!domain.isNewRecord" (blur)="getPartDetail()"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:0')" >
                     <datalist id="partNumberMRUList">
                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -58,7 +58,6 @@
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
-                    <!-- <span [disabled]="!domain.currentRecord"  -->
                     <span  
                         (click)="showInfoDrilldownFrom(domain.currentRecord.partNumber, vari[0].PART_NUMBER, enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)"
                         [hidden]="domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -72,8 +71,9 @@
                     <label class="pull-right" attr.title="{{vari[0].PART_REVISION}}">{{vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-md-5 has-feedback">
-                    <input id='riFai2' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.partRevision" [disabled]="!domain.isNewRecord" name="none"
-                    autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:1')" >
+                    <input id='riFai2' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.partRevision"
+                        [disabled]="!domain.isNewRecord || domain.riSetup?.ignorePartRev == 'T'"
+                        (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:1')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
