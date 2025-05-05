@@ -7,6 +7,10 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
@@ -611,24 +615,13 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && aFactory.equals(aRecord.getFactoryCode()) && "A".equals(aRecord.getRStatus()));
 
             if(resultPair.isSuccessful) {
-                switch(moduleName) {
-                    case CA:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToCa());
-                        break;
-                    case IP:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToIp());
-                        break;
-                    case NC:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToNc());
-                        break;
-                    case RI:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToRi());
-                        break;
-                    case DM:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToDm());
-                        break;
-                    default:
-                        break;
+                switch (moduleName) {
+                    case CA -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToCa());
+                    case IP -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToIp());
+                    case NC -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToNc());
+                    case RI -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToRi());
+                    case DM -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToDm());
+                    case AM -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToAm());
                 }
             }
             if(!resultPair.isSuccessful) {
@@ -3853,5 +3846,29 @@ public class ValidationService {
                     inputVal.compareTo(maximumValue) <= 0);
         }
         return isValidValue;
+    }
+
+    public boolean validateFieldBasedOnValueAndAdminDrawer(String fieldName, String fieldValue, String layoutString) {
+        if (layoutString != null) {
+            JsonObject uiLayoutObj = new JsonParser().parse(layoutString).getAsJsonObject();
+            if (uiLayoutObj != null && uiLayoutObj.has("adminDrawerView")) {
+                JsonArray adminDrawerView = uiLayoutObj.getAsJsonArray("adminDrawerView");
+                boolean isFieldInAdminDrawer = false;
+                for (JsonElement element : adminDrawerView) {
+                    JsonObject elementObj = element.getAsJsonObject();
+                    if (elementObj.has("id")) {
+                        String id = elementObj.get("id").getAsString();
+                        if (fieldName.equals(id)) {
+                            isFieldInAdminDrawer = true;
+                        }
+                    }
+                }
+                if (!isFieldInAdminDrawer && StringHelper.isNullorEmpty(fieldValue)) {
+                    return false;
+                }
+                return true;
+            }
+        }
+        return !StringHelper.isNullorEmpty(fieldValue);
     }
 }

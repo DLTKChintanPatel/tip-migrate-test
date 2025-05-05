@@ -838,48 +838,35 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
                     this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
                         $log.info("saveOrUpdateDmDocument response: ", data);
-                        let layOutParams: LoadLayoutRequestDTO = {
-                            "loginId":      this.userData.loginId,
-                            "screenName":   "dmParentDocument",
-                            "typeCode":     this.createDm.dmTypeCode,
-                            "typeRev":      1,
-                            "businessUnit": this.userData.businessUnit
-                        };
-                        super.loadUILayout(layOutParams).then(result => {
-                            let validateOwnerAuthor = this.validateOwnerAuthorBasedOnValueAndAdminDrawer(result, params);
-                            if (data.message && data.message != "AUTO_PROCESS") {
-                                if (data.validationFailed){
-                                    this.handleValidationErrors(data.message, data.validationFailed, validateOwnerAuthor);
-                                    this.domain.dmData.attachedDocuments = this.attachedDocuments;
-                                } else {
-                                    this.showWarningMessage(data.message);
-                                }
-                            } else if (validateOwnerAuthor.length != 0) {
-                                this.handleValidationErrors('{}', true, validateOwnerAuthor);
+                        if (data.message && data.message != "AUTO_PROCESS") {
+                            if (data.validationFailed){
+                                this.handleValidationErrors(data.message, data.validationFailed);
                                 this.domain.dmData.attachedDocuments = this.attachedDocuments;
-                            } else if (data.dmDocument) {
-                                if (!this.domain.dmData.dmRecord.dmsn) {
-                                    this.domain.dmResults.push(data.dmDocument);
-                                    this.domain.getCurrentGridResults().push(data.dmDocument);
-                                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-                                    this.domain.selectedListRow = data.dmDocument;
-                                }
-                                this.domain.dmData.dmRecord = data.dmDocument;
-                                this.domain.dmData.keyword = data.dmDocumentToKeywordList ;
-                                this.domain.createNewDisable = false;
-                                this.domain.deleteDisable = false;
-                                this.domain.saveDataDisable = true;
-                                this.domain.makeDmCopy();
-                                if (data.message && data.message === "AUTO_PROCESS") {
-                                    this.processDm();
-                                }
-                            }
-                            if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
-                                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                             } else {
-                                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                                this.showWarningMessage(data.message);
                             }
-                        });
+                        } else if (data.dmDocument) {
+                            if (!this.domain.dmData.dmRecord.dmsn) {
+                                this.domain.dmResults.push(data.dmDocument);
+                                this.domain.getCurrentGridResults().push(data.dmDocument);
+                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
+                                this.domain.selectedListRow = data.dmDocument;
+                            }
+                            this.domain.dmData.dmRecord = data.dmDocument;
+                            this.domain.dmData.keyword = data.dmDocumentToKeywordList ;
+                            this.domain.createNewDisable = false;
+                            this.domain.deleteDisable = false;
+                            this.domain.saveDataDisable = true;
+                            this.domain.makeDmCopy();
+                            if (data.message && data.message === "AUTO_PROCESS") {
+                                this.processDm();
+                            }
+                        }
+                        if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
+                            this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                        } else {
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                        }
                     });
                 }
             });
@@ -891,31 +878,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
             }
         }
-    }
-
-    validateOwnerAuthorBasedOnValueAndAdminDrawer(result: any, dmRequest: DmDocumentManagementRequestDTO): string[] {
-        let validateOwnerAuthor: string[] = [];
-        if (result && lodash.isString(result.layoutObject)) {
-            let uiLayoutObj = JSON.parse(result.layoutObject);
-            if (uiLayoutObj && uiLayoutObj.adminDrawerView) {
-                let isAuthoreInAdminDrawer = uiLayoutObj.adminDrawerView.find(element => element.id == 'docAuthor');
-                let isOwnerInAdminDrawer = uiLayoutObj.adminDrawerView.find(element => element.id == 'owner');
-                if (isAuthoreInAdminDrawer === undefined && isNullOrEmpty(dmRequest.docAuthor)) {
-                    validateOwnerAuthor.push("Author");
-                }
-                if (isOwnerInAdminDrawer === undefined && isNullOrEmpty(dmRequest.owner)) {
-                    validateOwnerAuthor.push("Owner");
-                }
-            }
-        }else{
-            if (isNullOrEmpty(dmRequest.docAuthor)) {
-                validateOwnerAuthor.push("Author");
-            }
-            if (isNullOrEmpty(dmRequest.owner)) {
-                validateOwnerAuthor.push("Owner");
-            }
-        }
-        return validateOwnerAuthor;
     }
 
     getDmAttachGridConfig(): TipGridConfig<AttachmentUploadDTO> {

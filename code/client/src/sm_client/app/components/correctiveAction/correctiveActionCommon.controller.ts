@@ -180,7 +180,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             .then(data => {
                 if (data?.caResults && (!data.message || data.messageType === 'INFO')) {
                     this.updateDomainData(data);
-                    this.domain.clearPreviousStateData();
+                    if(!this.domain.allowPreviousModule){
+                        this.domain.clearPreviousStateData();
+                    }
                     this.domain.dispatchEvent('CA_RECORD_CHANGED');
                     this.setCaTypeAllowEdit();
                 }
@@ -1328,10 +1330,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     getNumberFromLetter(letter?: any): number {
-        if ( letter.length > 1 ) {
+        if ( letter?.length > 1 ) {
             return ( letter.charCodeAt( 0 ) - 64 ) * 26 + letter.charCodeAt( 1 ) - 65;
         } else {
-            return letter.charCodeAt( 0 ) - 65;
+            return letter?.charCodeAt( 0 ) - 65;
         }
     }
 

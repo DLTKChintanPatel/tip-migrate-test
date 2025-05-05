@@ -247,10 +247,7 @@ import com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.util.CSVField;
-import com.tiptech.tipqaservices.util.DebugUtility;
-import com.tiptech.tipqaservices.util.NextDateInRange;
-import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.*;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateFormatUtils;
@@ -484,6 +481,9 @@ public class GageAndToolService {
 
     @Autowired
     private DMDocumentService dmDocumentService;
+
+    @Autowired
+    private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -1263,6 +1263,21 @@ public class GageAndToolService {
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtType gtType = gtTypeDao.getGtType(req.getGtype(), req.getBusinessUnit(), buList);
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+         if (req.isIsNew()) {
+              String duplicateMessage = codeMaintenanceUtilService.isDuplicateCodeFound(
+                    GtMaster.class,
+                    "toolNum",
+                    req.getToolNum(),
+                    req.getBusinessUnit(),
+                    req.isIsNew(),
+                    req.isIsReactivating()
+            );
+         if (duplicateMessage != null) {
+                response.setMessage("A duplicate active/inactive record already exists in your business unit.  Please re-enter.");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
 
         if(!req.getToolNum().equals(getDefaultToolNumber(gtType)) && gtMaster != null && req.isIsNew()) {

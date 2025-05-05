@@ -631,7 +631,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
-            item.dateTransact = dateToFrmtDate(item.dateTransact);
+            item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
 
@@ -843,7 +843,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         params_.skipUsingSourceInspection = this.skipUsingSourceInspection;
         params_.skipUsingCertifiedSupPart = this.skipUsingCertifiedSupPart;
         params_.sourceInspectionUsed = this.sourceInspectionUsed;
-        $log.info("doSkipLot params: ", params_);
+        console.log("doSkipLot params: ", params_);
         this.domain.skipLotParamsCashed = params_;
         this.receivingInspectionService.skipRiInspect(params_).subscribe(result => {
             $log.info("skipRiInspect result: ", result);
@@ -1567,7 +1567,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     getEditorConfigHeaderNotes() {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -1576,12 +1575,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.poLineHeaderTextHtmlEditorComponent, editorConfig);
-    }
-
-    getCurrentDate() {
-        let currentDate: any = new Date();
-        currentDate = dateToFrmtDateDetailed(currentDate);
-        return currentDate;
     }
 
     hideRiInitiationModal() {

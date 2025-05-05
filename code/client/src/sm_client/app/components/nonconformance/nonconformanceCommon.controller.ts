@@ -267,23 +267,25 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getPwAdmin(): Promise<boolean> {
-        if (this.objectIsEmpty(this.domain.getPwAdmin())) {
-            let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
-            };
-
-            return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
-                .then(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.setPwAdmin(data.ncPwAdmin);
-                        this.getCAPwAdmin();
-                    }
-                    return true;
-                });
+        if (!objectIsEmpty(this.domain.getPwAdmin())) {
+            return Promise.resolve(true);
         }
+        let params: pwAdminRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
+            .then(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.setPwAdmin(data.ncPwAdmin);
+                    this.getCAPwAdmin();
+                }
+                return true;
+            });
+        
     }
 
     getCAPwAdmin(): void {

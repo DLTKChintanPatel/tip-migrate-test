@@ -602,8 +602,12 @@ public class ReceivingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
-        if(activateSupplierBySite) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        if (activateSupplierBySite) {
+            if (siteCode == null) {
+                conditions.add(new QueryCondition(ConditionType.NULL, "siteCode", null));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+            }
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "inspOrigin", "S"));
