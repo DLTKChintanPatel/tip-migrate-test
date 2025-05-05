@@ -1034,12 +1034,13 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             let chType = this.chTypeObject.chType;
             let typeRev = this.chTypeObject.typeRev;
+            let businessUnit = this.chTypeObject.businessUnit;
             let params = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.name,
                 "typeCode":     chType,
                 "typeRev":      typeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": businessUnit
             };
             super.loadUILayout( params ).then( result => {
                 if ( result && lodash.isString( result.layoutObject ) ) {
