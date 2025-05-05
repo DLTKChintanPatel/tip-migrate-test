@@ -566,12 +566,12 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         };
 
         gridConfig.onEditorPreparing = (evt) => {
-            if(evt.parentType==="dataRow" && evt.dataField === "accessType") {
+            if(evt.parentType === "dataRow" && evt.dataField === "accessType") {
 				setTimeout(() => {
 					evt.editorOptions.onFocusOut = () => {
 						evt.component.saveEditData();
 					}
-				}, 50) 
+				}, 50);
             }
         }
 
