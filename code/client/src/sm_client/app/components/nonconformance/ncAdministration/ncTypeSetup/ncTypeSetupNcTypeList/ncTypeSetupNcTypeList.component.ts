@@ -137,7 +137,6 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.scrolling.mode = "infinite";
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
