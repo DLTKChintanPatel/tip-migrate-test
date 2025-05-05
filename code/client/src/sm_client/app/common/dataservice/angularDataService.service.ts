@@ -10004,10 +10004,6 @@ export class AngularDataService {
         return this.doPut<AmTypeUpdateSaveResponseDTO>('audit/updateSaveAmTypeRecord', params);
     }
 
-    getFactoryCodeList(params: FactoryCodeListRequestDTO) {
-        return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesBasedOnModule', params);
-    }
-
     queryAuditList(params: QueryRequestDTO) {
         return this.doPut<AuditListResponseDTO>('audit/queryAuditList', params);
     }
