@@ -4191,14 +4191,16 @@ public class ManufacturingPlanService {
                 List<GOperation> operationList =  operationDAO.getOperationListForMfg(request.getPlanNumber(), request.getPlanRevision(), Collections.singletonList(request.getBusinessUnit()));
                 for(GRouteOperationStepsDetailsDTO routeOperationStepsDetailsDTO : routeOpStepData){
                     GOperation operation = getOperation(operationList, routeOperationStepsDetailsDTO.getOperationCode(), request.getPlanNumber(), request.getPlanRevision());
-                    
-                    List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOS =
-                            getShopDataByOperation(operation.getOperationCode(),
-                                    operation.getGOperationPk(),
-                                    operation.getRevision(),
-                                    operation.getBusinessUnit());
 
-                    routeOperationStepsDetailsDTO.setDataSegmentTypeReportDTOList(dataSegmentTypeReportDTOS);
+                    if(!isNull(operation)) {
+                        List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOS =
+                                getShopDataByOperation(operation.getOperationCode(),
+                                        operation.getGOperationPk(),
+                                        operation.getRevision(),
+                                        operation.getBusinessUnit());
+
+                        routeOperationStepsDetailsDTO.setDataSegmentTypeReportDTOList(dataSegmentTypeReportDTOS);
+                    }
 
                 }
             }
@@ -4233,24 +4235,13 @@ public class ManufacturingPlanService {
         LoadLayoutResponseDTO layout = uiLayoutService.loadUILayout(layoutRequest);
         String layoutObject = !isNull(layout) ? layout.getLayoutObject() : "";
 
-        CustomElementDTO timeLapseElement = workOrderSerive.elementInCustomElementList(customElementList.getElements(), "timeLapseEvent");
 
+        List<DataSegmentTypeReportDTO> dataSegmentTypesList = getShopDataSegmentsForReport(customElementList, operationPk, layoutObject);
 
-        TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList = null;
-        if (!isNull(timeLapseElement)) {
-            TimeLapseOperationDataRequestDTO timeLapseDataRequest = new TimeLapseOperationDataRequestDTO(operationPk,
-                    timeLapseElement.getGUiElementsPk(), null, operationRevision,
-                    null, "shopData", businessUnit);
-            timeLapseDataList = shopFloorService.getTimeLapseOperationDataForAllBatches(timeLapseDataRequest, false);
-        }
-
-        List<DataSegmentTypeReportDTO> dataSegmentTypesList = getShopDataSegmentsForReport(customElementList, timeLapseDataList,
-                operationPk, layoutObject);
         return dataSegmentTypesList;
     }
 
     private List<DataSegmentTypeReportDTO> getShopDataSegmentsForReport(CustomElementGetResponseDTO customElementList,
-                                                                        TimeLapseOperationDataForAllBatchesResponseDTO timeLapseDataList,
                                                                         long operationPkForTimeLapse, String layoutObj){
         List<DataSegmentTypeReportDTO> dataSegmentTypesList = new ArrayList<>();
         if (!isNull(customElementList.getElements()) && !customElementList.getElements().isEmpty() && !isNullorEmpty(layoutObj)) {
@@ -4264,13 +4255,8 @@ public class ManufacturingPlanService {
                         CustomElementDTO customElement = customElementList.getElements().stream()
                                 .filter(elem -> elem.getElementId() == uiElement.get("id").asLong()).findFirst().orElse(null);
                         if (!isNull(customElement) && !"P".equals(customElement.getDataCaptureLevel())) {
-                            SnCustomData customData = null;
-                            TimeLapseOperationDataResponseDTO timeLapseOperationData = null;
-                            if ("timeLapseEvent".equals(customElement.getElementType()) && !isNull(timeLapseDataList)
-                                    && !isNull(timeLapseDataList.getTimeLapseOperationDataList()) && !timeLapseDataList.getTimeLapseOperationDataList().isEmpty()) {
-                            }
                             dataSegmentTypesList.add(reportService.getFormattedCustomDataForReport(customElement, operationPkForTimeLapse,
-                                    "shopData", customData, null, null, timeLapseOperationData, null));
+                                    "shopData", null, null, null, null, null));
                         }
 
                     }
@@ -4574,11 +4560,19 @@ public class ManufacturingPlanService {
     }
 
     private void sortSpecificInstruction(List<SnSpecInstructionsReportDTO> specificInstructionList){
+        if (specificInstructionList == null || specificInstructionList.contains(null)) {
+            return;
+        }
+
         Collections.sort(specificInstructionList, (specIns1, specIns2) -> {
             int comparison;
-            comparison = Math.toIntExact(specIns1.getStepOrder() - specIns2.getStepOrder());
+            Long stepOrder1 = (specIns1 != null && specIns1.getStepOrder() != null) ? specIns1.getStepOrder() : 0L;
+            Long stepOrder2 = (specIns2 != null && specIns2.getStepOrder() != null) ? specIns2.getStepOrder() : 0L;
+            Long subStepOrder1 = (specIns1 != null && specIns1.getStepOrderSub() != null) ? specIns1.getStepOrderSub() : 0L;
+            Long subStepOrder2 = (specIns2 != null && specIns2.getStepOrderSub() != null) ? specIns2.getStepOrderSub() : 0L;
+            comparison = Math.toIntExact(stepOrder1 - stepOrder2);
             if (comparison == 0) {
-                comparison = Math.toIntExact(specIns1.getStepOrderSub() - specIns2.getStepOrderSub());
+                comparison = Math.toIntExact(subStepOrder1 - subStepOrder2);
             }
             return comparison;
         });
@@ -4642,7 +4636,7 @@ public class ManufacturingPlanService {
 
 
     private String getSpecificInstructionMapKey (SnSpecInstructions snSpecInstructions) {
-        return snSpecInstructions.getStepOrder() +
+        return !isNull(snSpecInstructions) ? snSpecInstructions.getStepOrder() +
                 ":" + snSpecInstructions.getStepOrderSub() +
                 ":"+ snSpecInstructions.getOperationCode() +
                 ":" + snSpecInstructions.getRouteCode() +
@@ -4655,7 +4649,8 @@ public class ManufacturingPlanService {
                 ":" + snSpecInstructions.getPartNumber() +
                 ":" + snSpecInstructions.getWorkOrder() +
                 ":" + snSpecInstructions.getPartRevision() +
-                ":" + snSpecInstructions.getAlternate();
+                ":" + snSpecInstructions.getAlternate()
+                : null;
     }
 
 
