@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.ImCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
@@ -91,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -302,6 +305,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
+
+    @Autowired
+    private ToolDAO toolDAO;
 
     public class AttributeClass {
 
@@ -2065,6 +2071,7 @@ public class CustomDataCaptureService {
                     && elementData.getRecordAssetData() != null && elementData.getRecordAssetData().size() > 0) {
                 List<SnAssetCustomData> assetDataToSave = new ArrayList<>();
                 Date now = dateUtils.getCurrentUTCDate();
+                List<Pair<Long, SnAssetCustomData>> oldSnAssetCustomDataPkNewAssetCustomDataList = new ArrayList<>();
                 for(SnAssetCustomDataSaveDTO assetSaveDto: elementData.getRecordAssetData()) {
                     SnAssetCustomData assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkAndGroupNo(snCustomData.getSnCustomDataPk(), assetSaveDto.getGroupNo());
                     if(assetCustomData == null) {
@@ -2076,11 +2083,32 @@ public class CustomDataCaptureService {
                     assetCustomData.setDateModified(now);
                     assetCustomData.setWhoModified(userInfo.getLoginId());
                     assetDataToSave.add(assetCustomData);
+                    if (snCustomDataOld != null) {
+                        SnAssetCustomData oldAssetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkAndGroupNo(snCustomDataOld.getSnCustomDataPk(), assetSaveDto.getGroupNo());
+                        if (oldAssetCustomData != null) {
+                            oldSnAssetCustomDataPkNewAssetCustomDataList.add(new Pair<>(oldAssetCustomData.getSnAssetCustomDataPk(), assetCustomData));
+                        }
+                    }
                 }
                 shopFloorDAO.saveOrUpdateObjects(assetDataToSave);
+                updateOrDeleteGTAssetUsageRecordIfAssetChanged(oldSnAssetCustomDataPkNewAssetCustomDataList);
             }
         }
         return success;
+    }
+
+    public void updateOrDeleteGTAssetUsageRecordIfAssetChanged(List<Pair<Long, SnAssetCustomData>> oldSnAssetCustomDataPkNewAssetCustomDataPairList) throws Exception {
+        List<GtMasterUsage> gtMasterUsageList = new ArrayList<>();
+        // get asset
+        for (Pair<Long, SnAssetCustomData> pair: oldSnAssetCustomDataPkNewAssetCustomDataPairList) {
+            GtMasterUsage gtMasterUsage = toolDAO.gtMasterUsageForDataSegment(pair.getLeft());
+            // Update snAssetCustomDataPk
+            if (gtMasterUsage != null) {
+                gtMasterUsage.setSnAssetCustomDataPk(pair.getRight().getSnAssetCustomDataPk());
+                gtMasterUsageList.add(gtMasterUsage);
+            }
+        }
+        shopFloorDAO.saveOrUpdateObjects(gtMasterUsageList);
     }
 
     public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws Exception {

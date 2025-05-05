@@ -133,7 +133,9 @@ public class ToolUsageService {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
-        writeNewToolUsageRecord(req, session);
+        if (!req.getSkipAddingNewToolUsage()) {
+            writeNewToolUsageRecord(req, session);
+        }
         return this.updateGtMasterAfterSavingTool(updateType, req, session);
     }
 
@@ -288,5 +290,111 @@ public class ToolUsageService {
         } else {
             toolDAO.saveGtPM(gtPM);
         }
+    }
+
+    public GtMaster updateGtMasterAfterDeletingTool(ToolUpdateType updateType, RecordToolUsageRequestDTO req, Session session) throws Exception {
+        List<String> businessUnits = session != null ?
+                businessUnitService.getBusinessUnitList(req.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+
+        GtMaster gtMaster = session != null ?
+                toolDAO.getGtMaster(session, req.getToolNum(), req.getBusinessUnit(), null, null)
+                : toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
+
+        GtPreventMaintenance gtPM = session != null ?
+                toolDAO.getGtPM(session, req.getToolNum(), req.getBusinessUnit())
+                :toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
+
+        GtType gtType = null;
+        if(!isNull(gtMaster)){
+            gtType = session != null ?
+                    gtTypeDao.getGtType(session, gtMaster.getGtype(), gtMaster.getBusinessUnit(), businessUnits)
+                    : gtTypeDao.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), businessUnits);
+        }
+        String calculateToolUsage = "";
+        if(!isNull(gtType)){
+            calculateToolUsage = gtType.getCalculateToolUsage();
+        }
+        if(((updateType == ToolUpdateType.Inspection) && ("I".equalsIgnoreCase(calculateToolUsage) || "B".equalsIgnoreCase(calculateToolUsage))) ||
+                ((updateType == ToolUpdateType.Tool) && ("T".equalsIgnoreCase(calculateToolUsage) || "B".equalsIgnoreCase(calculateToolUsage)))  ||
+                (updateType == ToolUpdateType.CalibrationInfo) || (updateType == ToolUpdateType.PMInfo)){
+            if(!isNull(gtMaster) && !req.getPMInfo()){
+                updateGTMasterUponReversingOperationStep(gtMaster, req, session);
+            }
+            if(!isNull(gtPM)){
+                updateGtPMUponReversingOperationStep(gtPM, req, session);
+            }
+        }
+        return gtMaster;
+    }
+
+    private void updateGtPMUponReversingOperationStep(GtPreventMaintenance gtPM, RecordToolUsageRequestDTO req, Session session) throws Exception {
+        if (isNull(gtPM)) {
+            throw new IllegalArgumentException(objToString(gtPM, GtPreventMaintenance.class));
+        }
+        if (isNull(req) || isNull(req.getPMInfo())) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
+        if("Uses".equalsIgnoreCase(gtPM.getPmType())) {
+            long totalNumUses = gtPM.getPmTotalNumUses() != null ? gtPM.getPmTotalNumUses() - 1L : 0L;
+            gtPM.setPmTotalNumUses(totalNumUses);
+            long calUses = gtPM.getPmCalUses() != null ? gtPM.getPmCalUses() - 1L : 0L;
+            gtPM.setPmCalUses(calUses);
+            long frequency = gtPM.getPmFrequency() != null ? gtPM.getPmFrequency() : 0L;
+            if(gtPM.getPmCalUses() < frequency){
+                if (gtPM.getPmDueDate() != null) {
+                    gtPM.setEscPmDate(null);
+                    gtPM.setEscPmLoginid(null);
+                }
+                gtPM.setPmDueDate(null);
+            }
+        }
+        gtPM.setDateModified(currentDBDate);
+        if(!isNullorEmpty(req.getWhoModified())) {
+            gtPM.setWhoModified(req.getWhoModified());
+        }
+        if(session != null) {
+            toolDAO.saveOrUpdate(session, gtPM);
+        } else {
+            toolDAO.saveGtPM(gtPM);
+        }
+    }
+
+    private void updateGTMasterUponReversingOperationStep(GtMaster gtMaster, RecordToolUsageRequestDTO req, Session session) throws Exception {
+        if (isNull(gtMaster)) {
+            throw new IllegalArgumentException(objToString(gtMaster, GtMaster.class));
+        }
+        if (isNull(req) || isNull(req.getGtCalibrationInfo()) || isNull(req.getRequiresRevUpdate())) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
+        if(req.getRequiresRevUpdate()) {
+            long rev = gtMaster.getToolNumRev() != null ? gtMaster.getToolNumRev() : 0L;
+            gtMaster.setToolNumRev(rev + 1L);
+        }
+        if("Uses".equalsIgnoreCase(gtMaster.getFrequencyType())) {
+            long calUses = gtMaster.getCalUses() != null ? gtMaster.getCalUses() - 1L : 0L;
+            gtMaster.setCalUses(calUses);
+            long totalNumUses = gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() - 1L : 0L;
+            gtMaster.setTotalNumUses(totalNumUses);
+            if (gtMaster.getCalUses() != null && gtMaster.getFrequency() != null && gtMaster.getCalUses() < gtMaster.getFrequency()) {
+                if (gtMaster.getCalDueDate() != null) {
+                    gtMaster.setEscCalibDate(null);
+                    gtMaster.setEscCalibLoginid(null);
+                }
+                gtMaster.setCalDueDate(null);
+            }
+        }
+        gtMaster.setDateModified(currentDBDate);
+        if(!isNullorEmpty(req.getWhoModified())) {
+            gtMaster.setWhoModified(req.getWhoModified());
+        }
+        if(session != null) {
+            toolDAO.saveGtMaster(session, gtMaster);
+        } else {
+            toolDAO.saveGtMaster(gtMaster);
+        }
+        req.setIsMasterUpdated(Boolean.TRUE);
     }
 }

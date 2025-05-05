@@ -36,6 +36,7 @@ public class RecordToolUsageRequestDTO {
     private Boolean requiresRevUpdate;
     private ASSET_TRANSACTION_TYPE transactionType;
     private String requestingEmployee;
+    private Boolean skipAddingNewToolUsage;
 
     public RecordToolUsageRequestDTO() {
         this.requiresRevUpdate = true;
@@ -289,6 +290,14 @@ public class RecordToolUsageRequestDTO {
 
     public void setRequestingEmployee(String requestingEmployee) {
         this.requestingEmployee = requestingEmployee;
+    }
+
+    public Boolean getSkipAddingNewToolUsage() {
+        return skipAddingNewToolUsage;
+    }
+
+    public void setSkipAddingNewToolUsage(Boolean skipAddingNewToolUsage) {
+        this.skipAddingNewToolUsage = skipAddingNewToolUsage;
     }
 
     @Override
