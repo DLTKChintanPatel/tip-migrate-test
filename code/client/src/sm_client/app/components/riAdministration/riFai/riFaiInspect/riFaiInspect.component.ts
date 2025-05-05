@@ -33,7 +33,6 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES;
     userCanEdit: boolean;
     userViewOnly: boolean;
-    turnOffPartRev: boolean;
     turnOffComplete: boolean;
     opCodeRequired: boolean;
     faiScopeAttachSettings: any;
@@ -65,7 +64,6 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             this.userCanEdit = this.domain.getUserCanEdit();
         }
         this.userViewOnly = !this.userCanEdit;
-        this.turnOffPartRev = this.domain.riSetup.ignorePartRev == 'T' ? true : false;
         this.turnOffComplete = this.domain.riPwAdmin.allowCheckFaiRecComplete != 'T' ? true : false;
         this.opCodeRequired = this.domain.opCodeRequired;
         this.setSelections();
@@ -154,9 +152,6 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     newRecord(): void {
         this.domain.setCurrentRecordToNew();
         this.setSelections();
-        if (this.domain.riSetup) {
-            this.domain.currentRecord.partRevision = this.domain.riSetup.substPartRev;
-        }
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         this.initAttachmentBars();
         this.domain.setCurrentModified();

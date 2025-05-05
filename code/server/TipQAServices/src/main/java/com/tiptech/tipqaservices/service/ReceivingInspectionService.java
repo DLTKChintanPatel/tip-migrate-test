@@ -4755,7 +4755,7 @@ public class ReceivingInspectionService {
         if(riSetup.getSpecGrpOrd() == null) {
             riSetup.setSpecGrpOrd(Long.valueOf(1));
         }
-        if(isNullorEmpty(riSetup.getSubstPartRev())) {
+        if (isNullorEmpty(riSetup.getSubstPartRev()) && "T".equals(riSetup.getIgnorePartRev())) {
             riSetup.setSubstPartRev("N/A");
         }
         if(StringUtils.isEmpty(riSetup.getSupplierValidate())) {
@@ -9877,103 +9877,6 @@ public class ReceivingInspectionService {
         }
         return buList;
     }
-
-//    public boolean preCheckForReceiverAutomation(RiRecord riRecord, GBusinessUnit gBusinessUnit, List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > logs) {
-//        List<String> businessUnitList = this.getBusinessUnitList(gBusinessUnit);
-//        GWarehouse warehouse = this.getWareHouse(riRecord.getWarehouse(), businessUnitList);
-//
-//        boolean isWarehousePopulated = (riRecord.getWarehouse() != null);
-//        boolean isWareHouseAutoProcess = "T".equals(gBusinessUnit.getAutoProcessRiWarehouse());
-//        boolean wareHouseEnabled = isWareHouseAutoProcess && isWarehousePopulated;
-//        if(wareHouseEnabled) {
-//            boolean warehouseExist = (warehouse != null);
-//            if (!warehouseExist) {
-//                return false;
-//            }
-//
-//            boolean buAndWareHouseParametersEnabled = checkBusinessUnitAndWareHouseParamsForAutomation(gBusinessUnit, warehouse);
-//            if (!buAndWareHouseParametersEnabled) {
-//                return false;
-//            }
-//        }
-//
-//        RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
-//        if(riSetup == null) {
-//            logs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "RI Setup Parameters could not be found, please contact your system Admin"));
-//            return false;
-//        }
-//
-//        RiRecord receiverRecord = riRecordDAO.getRiRecordByReceiver(riRecord.getReceiverNum(), gBusinessUnit.getBusinessUnit(), "A");
-//        if(receiverRecord == null) {
-//            logs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Could not Automate "+ riRecord.getReceiverNum() + " as it does not exist"));
-//            return false;
-//        }
-//
-//        boolean inspectionRequired = "T".equals(riRecord.getInspRequired());
-//        if(!inspectionRequired) {
-//            return false;
-//        }
-//
-//        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), gBusinessUnit.getBusinessUnit());
-//        boolean isFirstArticle = this.faiCheckForReceiverAutomation(riRecord, itemMaster, riSetup, gBusinessUnit);
-//        if(isFirstArticle) {
-//            return false;
-//        }
-//
-//        boolean isTraceble = checkTraceabilityForAutomation(itemMaster, gBusinessUnit);
-//        if(!isTraceble) {
-//            return true;
-//        }
-//        if(!"T".equals(riRecord.getIsSerialized()) && !"T".equals(riRecord.getIsLotControlled())) {
-//            return false;
-//        }
-//        BigDecimal traceableQty = calculateReceiverTraceableElements(riRecord);
-//        return traceableQty.equals(riRecord.getLotQty());
-//    }
-//
-//    private boolean checkBusinessUnitAndWareHouseParamsForAutomation(GBusinessUnit businessUnit, GWarehouse warehouse) {
-//        boolean autoComplete = "T".equals(warehouse.getAutoCompleteReceiver()) && "T".equals(businessUnit.getAutoProcessRiWarehouse());
-//
-//        boolean autoProcessRi = "T".equals(businessUnit.getAutoProcessRiCertClose()) ||
-//                "T".equals(businessUnit.getAutoProcessRiSkipClose()) ||
-//                "T".equals(businessUnit.getAutoProcessRiSrcClose());
-//        boolean riReqBaan = "T".equals(warehouse.getReqBaanAutomation());
-//        boolean autoProcess = riReqBaan && autoProcessRi;
-//        return autoComplete || autoProcess;
-//    }
-//
-//    private GWarehouse getWareHouse(String warehouse, List<String> businessUnitList) {
-//        List<GWarehouse> gWarehouse = warehouseDAO.getWarehouse(warehouse, businessUnitList);
-//        if (gWarehouse == null || gWarehouse.isEmpty()) {
-//            return null;
-//        }
-//        return gWarehouse.get(0);
-//    }
-//
-//    public boolean faiCheckForReceiverAutomation(RiRecord riRecord,GItemMaster itemMaster, RiSetup riSetup, GBusinessUnit gBusinessUnit) {
-//
-//        boolean cotsParameterEnabled = itemMaster != null && "T".equals(itemMaster.getCotsItem()) && "T".equals(riSetup.getDeactivateFaiForCots());
-//        boolean firstArticleActivated = "T".equals(riSetup.getActivateFirstArticle());
-//        if(!cotsParameterEnabled || !firstArticleActivated) {
-//            return false;
-//        }
-//
-//        RiFirstArticle riFirstArticle = riFirstArticleDAO.getRiFirstArticle(riRecord.getRisn(), gBusinessUnit.getBusinessUnit());
-//        if(riFirstArticle == null || "T".equals(riFirstArticle.getForceFiOnNextR()) || "T".equals(riFirstArticle.getFaiComplete())) {
-//            return true;
-//        }
-//
-//        if(riSetup.getNewFaiMonthsNoReceipts() == null || riSetup.getNewFaiMonthsNoReceipts() <= 0) {
-//            return false;
-//        }
-//
-//        Date now = dateUtils.getCurrentUTCDate();
-//        Date rangeDate = DateUtils.addOrSubtractMonths(now, -riSetup.getNewFaiMonthsNoReceipts().intValue());
-//        boolean hasRecordsInRange = receivingDAO.hasRecordsInRange(riRecord.getBusinessUnit(), riRecord.getPartNumber(), riRecord.getPartRevision(),
-//                riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getManufacturer(), rangeDate);
-//        return hasRecordsInRange;
-//    }
-
 
     private boolean isReceiverTracebilityMeetItemMasterTracebility(RiRecord riRecord) {
         GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
