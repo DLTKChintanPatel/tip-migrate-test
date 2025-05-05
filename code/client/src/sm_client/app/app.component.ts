@@ -1659,7 +1659,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    hasModuleAccess(moduleName) {
+    hasModuleAccess(moduleName: string): boolean {
         if (this.vari) {
             let availableMenuItems = [];
             switch (moduleName) {
