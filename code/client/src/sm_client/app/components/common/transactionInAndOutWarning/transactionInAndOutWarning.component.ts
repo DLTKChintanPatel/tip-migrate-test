@@ -1,9 +1,11 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { InventoryRecordForTransactionOutResponse } from '../../temperatureControlledMaterial/tcmTransactionIn/tcmTransactionIn.component';
+import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'tip-transaction-in-and-out-warning',
@@ -11,12 +13,12 @@ import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 })
 export class TransactionInAndOutWarningComponent implements OnInit, AfterViewInit{
     @Input() lang: any;
-    @Output() onOkClicked = new EventEmitter<TransactionInAndOutWarningEvent>();
+    @Output() onOkClicked = new EventEmitter<InventoryRecordForTransactionOutResponse[]>();
     transactionInAndOutWarningListGridContainer: string;
     vari: any;
     allowContinue: boolean;
-    transactionInAndOutWarningListGridData: any[];
-    transactionInAndOutWarningListGridConfig: TipGridConfig<any>;
+    transactionInAndOutWarningListGridData: InventoryRecordForTransactionOutResponse[];
+    transactionInAndOutWarningListGridConfig: TipGridConfig<InventoryRecordForTransactionOutResponse>;
 
     constructor(private tipSharedService: TipSharedService) {}
     
@@ -56,8 +58,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
                 e.cancel = true;
             }
             //check all rows for allowing continue. Ok button will be disabled if not all rows are marked continue
-            let uncheckedrows = this.transactionInAndOutWarningListGridData.filter(row => row.continue == false);
-            uncheckedrows.length > 0 ? this.allowContinue = false : this.allowContinue = true;
+            this.allowContinue = this.transactionInAndOutWarningListGridData.every(row => row.continue);
         };
         return gridConfig;
     }
@@ -94,41 +95,37 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     }
 
     okClicked() {
-        let allowedRecordList = [];
-        let recordsToOverride = [];
+        let allowedRecordList: InventoryRecordForTransactionOutResponse[] = [];
         let isCurrentInventoryAllowed = true;
-        let override = false;
-        let transactionInAndOutWarningEvent: TransactionInAndOutWarningEvent = {};
         this.transactionInAndOutWarningListGridData.forEach(row => {
             isCurrentInventoryAllowed = (row.continue && isCurrentInventoryAllowed);
-            override = (row.isMaterialExpired || override);
             if (!row.dependsOnNextWarning) {
-                if (isCurrentInventoryAllowed && override) {
-                    recordsToOverride.push(row.inventoryRecord);
-                } else if (isCurrentInventoryAllowed) {
+                if (isCurrentInventoryAllowed) {
                     allowedRecordList.push(row.inventoryRecord);
                 }
                 isCurrentInventoryAllowed = true;
-                override = false;
             }
         });
-        transactionInAndOutWarningEvent = {
-            "allowedRecordList": allowedRecordList,
-            "recordsToOverride": recordsToOverride
-        }
-        this.onOkClicked.emit(transactionInAndOutWarningEvent);
+        this.onOkClicked.emit(allowedRecordList);
     }
 
-    openTransactionInAndOutWarningModal(invalidInventoryList) {
-        this.transactionInAndOutWarningListGridData = invalidInventoryList 
-            ? invalidInventoryList : [];
+    openTransactionInAndOutWarningModal(invalidInventoryList: InventoryRecordForTransactionOutResponse[]) {
+        this.transactionInAndOutWarningListGridData = this.prepareRecords(invalidInventoryList);
         this.allowContinue = false;
         showModal('#transactionInAndOutWarningId');
         this.initialize();
     }
+    
+    prepareRecords(invalidInventoryList: InventoryRecordForTransactionOutResponse[]): InventoryRecordForTransactionOutResponse[] {
+        return invalidInventoryList?.map(data => {
+            data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
+            data.partNumber = data.inventoryRecord.partNumber;
+            data.continue = false;
+            data.message = getVariMessage(this.vari, data.message);
+            if (data.takeConfirmation) {
+                data.message += ' ' + getVariMessage(this.vari, 'DO_YOU_WISH_TO_CONTINUE');
+            }
+            return data;
+        });
+    }
 }
-
-export type TransactionInAndOutWarningEvent = {
-    allowedRecordList?: any[],
-    recordsToOverride?: any[]
-};

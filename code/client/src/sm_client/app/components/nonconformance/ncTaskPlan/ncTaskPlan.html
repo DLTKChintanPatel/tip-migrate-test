@@ -82,7 +82,7 @@
 
 <ng-template #taskSequenceEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-number-box 
+        <dx-number-box [step]="0"
             [value]="options.value" min="-9999999999" max="9999999999"
             (onValueChanged)="taskSequenceChanged($event, options)">
         </dx-number-box>

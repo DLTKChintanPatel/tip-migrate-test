@@ -46,11 +46,11 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class = "col-sm-12 col-md-2">
-                        <button id='RIInitiationButton1' type="button" class="btn btn-md btn-sm btn-primary" [disabled]="isSourceInspAndNotSerialize()"
+                        <button id='RIInitiationButton1' type="button" class="btn btn-md btn-sm btn-primary" [disabled]="disableAddSerialsBtn()"
                             (click)="openAddOrRemoveSerialModal()">{{vari[0].ADD_SERIALS}}</button>
                     </div>
                     <div class = "col-sm-12 col-md-2">
-                        <button id='RIInitiationButton2' type="button" class="btn btn-md btn-sm btn-primary" [disabled]="!canAddOrRemoveTraceability()"
+                        <button id='RIInitiationButton2' type="button" class="btn btn-md btn-sm btn-primary" [disabled]="disableTraceabilityBtn()"
                             (click)="openRITraceabilityModal()">{{vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-12 col-md-3">

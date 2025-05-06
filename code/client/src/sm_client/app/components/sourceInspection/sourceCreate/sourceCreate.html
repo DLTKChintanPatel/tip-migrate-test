@@ -82,7 +82,7 @@
                                     <label>{{vari[0].RELEASE_NUM}}</label><!-- <span *ngIf="!siPoLineLock" class="required">*</span>-->
                                 </div>
                                 <div class="col-sm-8">
-                                    <input id='sourceCreate4' type="text" validate-number [(ngModel)]="releaseNum" (focus)="helpModalListener(vari[0].RELEASE_NUMBER, 'Release_Number')" (blur)="poNumberBlur()" class="form-control uppercase" [disabled]="siPoLineLock">
+                                    <input id='sourceCreate4' type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="0" [(ngModel)]="releaseNum" (focus)="helpModalListener(vari[0].RELEASE_NUMBER, 'Release_Number')" (blur)="poNumberBlur()" class="form-control uppercase" [disabled]="siPoLineLock">
                                     <br/>
                                 </div>
                             </div>
@@ -91,7 +91,7 @@
                                     <label>{{vari[0].PO_LINE_NUMBER}}</label><span *ngIf="reqPoLineSI" class="required">*</span>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input id='sourceCreate5' type="text" [(ngModel)]="poLineNumber" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_LINE_NUMBER')" (blur)="poNumberBlur()" class="form-control uppercase" [disabled]="siPoLineLock" name="none" autocomplete="off">
+                                    <input id='sourceCreate5' type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="0" [(ngModel)]="poLineNumber" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_LINE_NUMBER')" (blur)="poNumberBlur()" class="form-control uppercase" [disabled]="siPoLineLock" name="none" autocomplete="off">
                                     <div *ngIf="invalidPOLine" class="alert alert-danger">
                                         <strong>{{vari[0].ENTER_VALID_POLINE}}</strong>
                                     </div>
@@ -169,12 +169,12 @@
                             <div class="col-sm-12">
                                 <div class="col-sm-6">
                                     <label>{{vari[0].SERIALIZED_SOURCE_INSP}}</label>
-                                    <input id='sourceCreate10' type="checkbox" [(ngModel)]="siPartTraceBySerialNumber" [disabled]="disPartTraceBySerialNumber" (ngModelChange)="updatePartTraceBySerialNum()"
+                                    <input id='sourceCreate10' type="checkbox" [(ngModel)]="siPartTraceBySerialNumber" [disabled]="disPartTraceBySerialNumber" (ngModelChange)="validatePartTraceBySerialNum()"
                                         tipTrueFalseValue trueValue="T" falseValue="F" class="sqm-checkbox">
                                 </div>
                                 <div class="col-sm-6">
                                     <label>{{vari[0].TRACEABLE_SOURCE_INSP}}</label>
-                                    <input id='sourceCreate11' type="checkbox" [(ngModel)]="isLotControlled" (ngModelChange)="updatePartTraceBySerialNum()"
+                                    <input id='sourceCreate11' type="checkbox" [(ngModel)]="isLotControlled" (ngModelChange)="validatePartTraceByLot()"
                                         tipTrueFalseValue trueValue="T" falseValue="F" class="sqm-checkbox">
                                     <br/><br/>
                                 </div>

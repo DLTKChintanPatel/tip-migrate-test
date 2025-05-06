@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
 import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -84,11 +85,11 @@ public class LoggedInUsersService {
         return response;
     }
 
-    public LoggedInUsersResponseDTO getModuleLicenseUsageData() throws Throwable {
+    public LoggedInUsersResponseDTO getModuleLicenseUsageData(BaseRequestDTO request) throws Throwable {
         LoggedInUsersResponseDTO response = new LoggedInUsersResponseDTO();
         Date date = utilDAO.getCurrentUTCDate();
         date = DateUtils.truncate(date);
-        String bu = "!!!"; // For select data from all business unit we are using '!!!'
+        String bu = request.getBusinessUnit(); // For select data from all business unit we are using '!!!'
         LoggedInUsersCountDTO tipQaCnt = new LoggedInUsersCountDTO();
         LoggedInUsersCountDTO tipSfeCnt = new LoggedInUsersCountDTO();
         LoggedInUsersCountDTO readOnlyCnt = new LoggedInUsersCountDTO();

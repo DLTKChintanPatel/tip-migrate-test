@@ -1827,7 +1827,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "screenName":   this.name,
                 "typeCode":     this.chTypeObject.chType,
                 "typeRev":      this.chTypeObject.typeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.chTypeObject.businessUnit
             };
             super.loadUILayout( params ).then( result =>{
                 if ( result && lodash.isString( result.layoutObject ) ) {

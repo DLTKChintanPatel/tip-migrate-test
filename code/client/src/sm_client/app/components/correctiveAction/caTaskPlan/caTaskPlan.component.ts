@@ -1383,7 +1383,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 // this.domain.setCaReturnState(null);
-                this.domain.clearPreviousStateData();
+				if(!this.domain.allowPreviousModule){
+					this.domain.clearPreviousStateData();
+				}
                 break;
             case "tip:download":
                 if ( this.capaAttachSettings.viewingDoc || this.followUpAttachSettings.viewingDoc ) {
