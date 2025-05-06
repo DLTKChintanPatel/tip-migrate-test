@@ -943,12 +943,12 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<RICriteriaRecordDTO> getRiCriteriaRecords(List<String> buList, Long risn, boolean useHistory, String inspOrigin) {
+    public List<RICriteriaRecordDTO> getRiCriteriaRecords(List<String> buList, Long risn, String inspOrigin) {
         Session session = sessionFactory.getCurrentSession();
-        return getRiCriteriaRecords(session, buList, risn, useHistory, inspOrigin);
+        return getRiCriteriaRecords(session, buList, risn, inspOrigin);
     }
 
-    public List<RICriteriaRecordDTO> getRiCriteriaRecords(Session session, List<String> buList, Long risn, boolean useHistory, String inspOrigin) {
+    public List<RICriteriaRecordDTO> getRiCriteriaRecords(Session session, List<String> buList, Long risn, String inspOrigin) {
         String resultTable;
         String snField;
         String pkField;
@@ -963,10 +963,7 @@ public class ReceivingDAO extends BaseDAO {
         }
         StringBuilder sql = new StringBuilder(2560);
         List<RICriteriaRecordDTO> response = new ArrayList<>();
-        String riCommCritTable = "RI_COMM_CRIT";
-//        if(useHistory) {
-            riCommCritTable = "RI_COMM_CRIT_HIST";
-//        }
+        String riCommCritTable = "RI_COMM_CRIT_HIST";
 
         sql.append(String.format("SELECT DISTINCT RES.%s, \n", pkField));          // 0
         sql.append("  RES.AQL,  \n");
@@ -1337,21 +1334,9 @@ public class ReceivingDAO extends BaseDAO {
         return response;
     }
 
-    @Transactional
-    public List<InspectionPlanDTO> getInspectionPlanForDefaultCriteria(List<String> businessUnits, String parentBU,
-            String ignorePartRev, InspectionPlanRequestDTO request) {
-        Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForDefaultCriteria(session, businessUnits, parentBU, ignorePartRev, request);
-    }
-
-    public List<InspectionPlanDTO> getInspectionPlanForDefaultCriteria(Session session, List<String> businessUnits, String parentBU,
-            String ignorePartRev, InspectionPlanRequestDTO request) {
+    public List<InspectionPlanDTO> getInspectionPlanForDefaultCriteria(Session session, List<String> businessUnits, String parentBU) {
 
         List<InspectionPlanDTO> response = new ArrayList<>();
-
-//        if(!isNullorEmpty(request.getPartNumber())
-//                && !isNullorEmpty(request.getSupplier())
-//                && !isNullorEmpty(request.getPoNumber())) {
 
             StringBuilder sql = new StringBuilder(512);
             //CRIT_TYPE = 'S' - Specific
@@ -1388,87 +1373,11 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(" AND (RIC.R_STATUS = 'A') \n");
             sql.append(" AND (RIC.CRIT_CODE = 'DFLT') \n");
 
-//            if(!isNullorEmpty(request.getPartNumber())) {
-//                sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
-//                sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
-//            }
-//
-//            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
-//                sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
-//                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
-//            }
-//
-//            if(!isNullorEmpty(request.getSupplier())) {
-//                sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
-//                sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
-//            }
-//
-//            if(!isNullorEmpty(request.getSiteCode())) {
-//                sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
-//                sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
-//            }
-//
-//            if(!isNullorEmpty(request.getPoNumber())) {
-//                sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
-//                sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
-//            }
-//
-//            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
-//                sql.append(" AND ((RIC.PO_LINE = :poLine) ");
-//                sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
-//            }
-//
-//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
-//                sql.append(" AND (RIC.MANUFACTURER = :mfg OR RIC.MANUFACTURER IS NULL) \n");
-//            }
-//
-//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
-//                sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
-//            }
-
-//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
-//                sql.append(" AND (RIC.COMM_REF_NUM = :customer OR RIC.COMM_REF_NUM IS NULL) \n");
-//            }
-//
-//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
-//                sql.append(" AND (RIC.PART_GROUP = :customer OR RIC.PART_GROUP IS NULL) \n");
-//            }
-
             sql.append("ORDER BY DISPLAY_ORDER");
 
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
             query.setParameter("parentBU", parentBU);
-//            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
-//                query.setParameter("partRevision", request.getPartRev());
-//            }
-//            if(!isNullorEmpty(request.getSupplier())) {
-//                query.setParameter("supplier", request.getSupplier());
-//            }
-//            if(!isNullorEmpty(request.getSiteCode())) {
-//                query.setParameter("siteCode", request.getSiteCode());
-//            }
-//            if(!isNullorEmpty(request.getPoNumber())) {
-//                query.setParameter("poNumber", request.getPoNumber());
-//            }
-//            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
-//                query.setParameter("poLine", request.getPoLine());
-//            }
-//            if(!isNullorEmpty(request.getPartNumber())) {
-//                query.setParameter("partNumber", request.getPartNumber());
-//            }
-//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
-//                query.setParameter("mfg", request.getManufacturer());
-//            }
-//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
-//                query.setParameter("customer", request.getCustomer());
-//            }
-//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
-//                query.setParameter("commRefNum", request.getCommodity());
-//            }
-//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
-//                query.setParameter("partGroup", request.getPartGroup());
-//            }
 
             List<Object[]> qryResponse = query.list();
 
@@ -1628,12 +1537,11 @@ public class ReceivingDAO extends BaseDAO {
             sql.append("    AND ( (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) ) \n");
         }
         sql.append("    AND ( (RI_MASTER.MANUFACTURER = RI_RECORD.MANUFACTURER) \n");
-        sql.append("      OR (RI_MASTER.MANUFACTURER = '").append(defVal).append("')) \n");
+        sql.append("      OR (RI_RECORD.MANUFACTURER IS NULL AND RI_MASTER.MANUFACTURER = '").append(defVal).append("')) \n");
         sql.append("    AND ( (RI_MASTER.SUPPLIER = RI_RECORD.SUPPLIER)\n");
         sql.append("      OR ( (RI_RECORD.SUPPLIER IS NULL) AND (RI_MASTER.SUPPLIER = '").append(defVal).append("'))) \n");
         sql.append("    AND (   (RI_MASTER.SITE_CODE = RI_RECORD.SITE_CODE) \n");
         sql.append("      OR ( (RI_RECORD.SITE_CODE IS NULL) AND (RI_MASTER.SITE_CODE = '").append(defVal).append("'))) \n");
-//        sql.append("    AND ( RI_MASTER.R_STATUS = 'A' ) \n");
         sql.append("    AND ( RI_MASTER.USE_AS_SKIP_LOT = 'T' ) \n");
         sql.append("LEFT JOIN RI_SKIP_LOT_TMPL ON (RI_SKIP_LOT_TMPL.PART_GROUP = RI_RECORD.PART_GROUP) \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
