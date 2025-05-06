@@ -383,7 +383,7 @@ public class TemperatureControlledMaterialService {
                     modifyPreviousWarnings(invalidInventoryList, false);
                 }
                 invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
-                        PropertyUtil.getString("SHELF_LIFE_EXPIRED")
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_CANNOT_CHECK_OUT")
                                 .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
                 continue;
             } else if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) < 0) {
@@ -786,7 +786,7 @@ public class TemperatureControlledMaterialService {
                     modifyPreviousWarnings(invalidInventoryList, false);
                 }
                 invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
-                        PropertyUtil.getString("SHELF_LIFE_EXPIRED")
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_CANNOT_CHECK_IN")
                                 .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
                 continue;
             } else if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) < 0) {
