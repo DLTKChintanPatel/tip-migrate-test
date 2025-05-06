@@ -145,6 +145,8 @@ public class GtProcessDAO extends BaseDAO {
         sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE.BUSINESS_UNIT) \n");
         if("C".equals(inspType)) {  
             sql.append( "AND (1 = 2) \n"); //Don't worry about join if it's calibration
+        } else if(!"W".equals(inspStatus) ) {
+            sql.append( "AND (GT_CAL_RECORD.GTSN = GT_PREVENT_MAINTENANCE.GTSN) \n");
         }
         sql.append("LEFT JOIN G_VENDOR ON (GT_CAL_RECORD.V_NUMBER = G_VENDOR.V_NUMBER) ");
         sql.append("AND (G_VENDOR.BUSINESS_UNIT IN ( :buList )) \n");
@@ -158,7 +160,11 @@ public class GtProcessDAO extends BaseDAO {
         sql.append( "AND GT_MASTER.R_STATUS = :rStatus \n" );
         if(req.getScheduledAssetsOnly()) {
             if ("C".equals(inspType)) {
-                sql.append("AND GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL \n");
+                if(!StringHelper.isNullorEmpty(req.getStatus()) && "W".equals(req.getStatus())) {
+                    sql.append("AND GT_MASTER.CAL_DUE_DATE IS NOT NULL \n");
+                } else {
+                    sql.append("AND GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL \n");
+                }
             } else {
                 sql.append("AND GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL \n");
             }
