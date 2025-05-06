@@ -50,7 +50,7 @@ public class ItemMasterController {
                 "RIfrmRiRecord70", "RSKfrmRskProcess1114","RSKfrmRskType1124", "SFEfrmGSerialAssignments822",
                 "SNfrmGSerialAssignments5", "SNfrmSnTransHist214", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5", "SNfrmSnBOM5",
                 "SPCfrmSpcPastResults302", "TCMfrmMaterialAllocation998", "TCMfrmInventoryMaster998","SNfrmSnConfiguration5",
-                "SNfrmSnSetup482", "SNfrmSnConfiguration5", "RIfrmRiMaster70", "RIfrmRICriteria70"};
+                "SNfrmSnSetup482", "SNfrmSnConfiguration5", "RIfrmRiMaster70", "RIfrmRICriteria70", "RIfrmRiFirstArticle70"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

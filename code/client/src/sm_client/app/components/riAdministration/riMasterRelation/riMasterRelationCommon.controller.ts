@@ -10,15 +10,17 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { isNullOrEmpty } from './../../../utils/objectUtils';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
+import { RiMasterRelationService } from './riMasterRelation.service';
 
 export class RiMasterRelationCommonController extends BaseComponentController {
-    riMasterRelationService: any;
+    riMasterRelationService: RiMasterRelationService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: RiMasterRelationDomain;
     dateTypes: string[];
 
-    constructor(name: string, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, riMasterRelationService: any) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+    constructor(name: string, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, 
+        riMasterRelationService: RiMasterRelationService) {
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riMasterRelationDomain, tipSharedService);
         this.riMasterRelationService = riMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;
@@ -82,7 +84,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
             "riMaster":                 recordCopy,
             "businessUnit":             this.userData.businessUnit,
             "isCreating":               this.domain.isNewRecord(),
-            "isUpdating":               recordCopy.riMasterPk > 0 ? true : false,
+            "isUpdating":               recordCopy.riMasterPk > 0,
             "isDeleting":               false,
             "isReactivating":           false,
             "manufacturerDisabled":     this.domain.manufacturerDisabled,
@@ -97,8 +99,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
             .subscribe(data => {
                 $log.info('saveUpdateRiMasterRelation: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.convertDataForUI(data.riMaster);
                     this.domain.currentSelectedRecord = data.riMaster;
@@ -111,7 +112,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
     }
 
     filterBy(record: RiMasterQueryResultRecordDTO, item: RiMasterQueryResultRecordDTO) {
-        return item.riMasterPk == record.riMasterPk && record.businessUnit == record.businessUnit;
+        return item.riMasterPk == record.riMasterPk;
     }
 
     changeRecordTo(record: RiMasterQueryResultRecordDTO) {
@@ -152,12 +153,12 @@ export class RiMasterRelationCommonController extends BaseComponentController {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if ((this.domain.isNewRecord() && transitionInfo.goingToState != transitionInfo.leavingState && !(transitionInfo.goingToState.includes("rimasterrelationformview")))
-                    || (!this.domain.isNewRecord() && (this.domain.recordEdited || this.domain.relationDataEdited) && transitionInfo.goingToState != transitionInfo.leavingState )) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if ((this.domain.isNewRecord() && transitionInfo.goingToState != this.domain.newRecordNavigationState)
+                    || (!this.domain.isNewRecord() && (this.domain.recordEdited || this.domain.relationDataEdited) 
+                        && transitionInfo.goingToState != transitionInfo.leavingState)) {
+                    this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
