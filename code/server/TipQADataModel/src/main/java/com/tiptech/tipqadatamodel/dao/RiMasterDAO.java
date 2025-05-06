@@ -708,13 +708,11 @@ public class RiMasterDAO extends BaseDAO {
         }
         sql.append(" (SUPPLIER is null)  or  (SUPPLIER = '')) AND ");
 
-        if(!isNullorEmpty(partRevision)){
-            sql.append(" ((PART_REVISION = :partRevision) or ");
+        if (!isNullorEmpty(partRevision)) {
+            sql.append(" PART_REVISION = :partRevision AND ");
+        } else {
+            sql.append(" (PART_REVISION IS NULL  OR  PART_REVISION = '') AND ");
         }
-        else{
-            sql.append(" ( ");
-        }
-        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND ");
         
         if(!isNullorEmpty(partFamily)){
             sql.append(" ((PART_FAMILY = :partFamily) or ");
