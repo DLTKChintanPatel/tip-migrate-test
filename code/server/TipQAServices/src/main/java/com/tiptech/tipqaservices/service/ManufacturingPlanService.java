@@ -4560,7 +4560,7 @@ public class ManufacturingPlanService {
     }
 
     private void sortSpecificInstruction(List<SnSpecInstructionsReportDTO> specificInstructionList){
-        if (specificInstructionList == null || specificInstructionList.contains(null)) {
+        if (specificInstructionList == null) {
             return;
         }
 
