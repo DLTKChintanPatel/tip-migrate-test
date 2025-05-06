@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import $log from 'hlog';
@@ -15,11 +15,8 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { isNullOrEmpty, isNullOrUndefined } from "../../../utils/objectUtils";
 import { listNullOrEmpty } from "../../../utils/listUtils";
@@ -60,7 +57,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	lookUp: {};
 	caRecordOrig: ExtendedCaRecord;
 	standardTextModalValue: string;
-	changeDetectorRef: ChangeDetectorRef;
 	continueWithoutSaving: boolean;
 	caLineItemOrig: CaLineItem;
 	caData: CaData;
@@ -469,7 +465,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             },
             {
                 "id":                      "dateEffectivenessDue",
-                "elementType":             "input",
+                "elementType":             "date",
                 "displayLabelID":          "DATE_EFFECTIVENESS_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -762,7 +758,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		}
 		this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
 		if (this.caRecord && this.caLineItem) {
-			this.caRecord.dateEffectivenessDue = this.caRecord.dateEffectivenessDue ? dateToFrmtDate(this.caRecord.dateEffectivenessDue) : null;
 			this.resetMemoTextFlags();
 			setTimeout(() => {
 				this.loadMemoTextForLetter();
