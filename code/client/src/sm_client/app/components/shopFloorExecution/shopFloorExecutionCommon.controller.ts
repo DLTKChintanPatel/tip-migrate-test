@@ -292,7 +292,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     labelHeader: string;
     isNcWorkFlowResolved: boolean;
     isFromPartialBatchComplete: boolean;
-
+    hasNonOutMaterial: boolean;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -4450,6 +4450,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.lowerLevelTransactionTypeList = [];
+                this.lowerLevelTransactionType = null;
                 this.suppressHostDeAllocation = "F";
                 this.reasonCodeList = [];
                 if (result.allocationStatusRecords) {
@@ -4462,7 +4463,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     prepareLowerLevelTransactionTypeList(allocationStatusRecords: TCMAllocationStatusDTO[]): void {
         let lowerLevelTransactionTypeList = [];
         allocationStatusRecords.forEach(element => {
-            if (this.isInactiveInventoryItemNumber && element.transactionType != 'N') {
+            if (this.isAllowedNegativeAllocationOnly() && element.transactionType != 'N') {
                 return;
             }
             lowerLevelTransactionTypeList.push(element);
@@ -4474,6 +4475,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
         lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
         this.lowerLevelTransactionTypeList = lowerLevelTransactionTypeList;
+    }
+
+    isAllowedNegativeAllocationOnly(): boolean {
+        return this.isInactiveInventoryItemNumber || this.hasNonOutMaterial;
     }
 
     transactionTypeDropDownChange(): void {

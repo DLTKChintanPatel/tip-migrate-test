@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
@@ -182,8 +183,6 @@ import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
@@ -198,8 +197,6 @@ import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
-import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
@@ -519,18 +516,6 @@ public class AuditService {
             response.setAmAuditToProcTabDTO(procCodeTabDataList);
         }
 
-        LocationCodeRequestDTO locationCodeRequestDTO = new LocationCodeRequestDTO();
-        locationCodeRequestDTO.setAppliesToAm("T");
-        locationCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
-        LocationCodeResponseListDTO locationResponseDTO = locationServiceService.getLocationCodesBasedOnModule(locationCodeRequestDTO);
-        response.setLocationCodesList(locationResponseDTO.getLocationCodesStringList());
-
-        FactoryCodeListRequestDTO fdactoryCodeRequestDTO = new FactoryCodeListRequestDTO();
-        fdactoryCodeRequestDTO.setAppliesToAm("T");
-        fdactoryCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
-        FactoryCodeListResponseDTO factoryResponseDTO = factoryService.getFactoryCodesBasedOnModule(fdactoryCodeRequestDTO);
-        response.setFactoryCodesList(factoryResponseDTO.getFactoryCodesStringList());
-
         BaseRequestDTO baseRequestDTO = new BaseRequestDTO();
         baseRequestDTO.setrStatus("A");
         baseRequestDTO.setBusinessUnit(req.getBusinessUnit());
@@ -678,30 +663,6 @@ public class AuditService {
         screensForUILayout.add("auditResult");
         List<String> hiddenElementList = uiLayoutService.getAdminDrawerViewElementsId(amType.getAuditTypeCode(), amType.getTypeRev(), businessUnit, screensForUILayout, "adminDrawerView");
 
-        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSupplierValidate());
-        resultPair = validationService.validateSupplier(amRecord.getSupplier(), businessUnit, validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("SUPPLIER", validation.getText(), null));
-        }
-
-        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSiteCodeValidate());
-        resultPair = validationService.validateSupplierSite(amRecord.getSiteCode(), businessUnit, validation, amRecord.getSupplier());
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("SITE_CODE", validation.getText(), null));
-        }
-
-        validation = ValidationType.fromString(hiddenElementList.contains("siteCode")? "O" : amType.getLocationValidate());
-        resultPair = validationService.validateLocation(amRecord.getLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.AM, "F", amRecord.getProject());
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("LOCATION_CODE", validation.getText(), null));
-        }
-
-        validation = ValidationType.fromString(hiddenElementList.contains("factoryCode")? "O" : amType.getFactoryValidate());
-        resultPair = validationService.validateFactory(amRecord.getFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.AM);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("FACTORY_CODE", validation.getText(), null));
-        }
-
         validation = ValidationType.fromString(hiddenElementList.contains("programCode")? "O" : amType.getProgramValidate());
         resultPair = validationService.validateProgram(amRecord.getProgramCode(), businessUnit, validation, "F", "", "F", amRecord.getProject());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
@@ -712,12 +673,6 @@ public class AuditService {
         resultPair = validationService.validateCustomer(amRecord.getCustomerNumber(), businessUnits, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("CUSTOMER", validation.getText(), amRecord.getProgramCode()));
-        }
-
-        validation = ValidationType.fromString(hiddenElementList.contains("project")? "O" : amType.getProjectValidate());
-        resultPair = validationService.validateProject(amRecord.getProject(), businessUnit, validation, "F", amRecord.getProgramCode());
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.add(new ValidationResponse("PROJECT", validation.getText(), amRecord.getProgramCode()));
         }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -3141,58 +3096,159 @@ public class AuditService {
         return response;
     }
 
-    public CreateOrUpdateAuditRequestDTO auditInitiate(AuditInitiateRequestDTO request) throws SQLException, Exception{
+    public CreateOrUpdateAuditRequestDTO auditInitiate(AuditInitiateRequestDTO request) throws Exception {
         CreateOrUpdateAuditRequestDTO response = new CreateOrUpdateAuditRequestDTO();
-        List<AmResult> amResultCriteriaList = new ArrayList<>();
-        List<AmCommCrit> pgrpToCommonCritList = new ArrayList();
-        List<AmCommCrit> commodityToCommonCritList = new ArrayList();
-        List<AmCommCrit> processToCommonCritList = new ArrayList();
-
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnits);
 
+        String validationResponse = validateInitiation(request, amType);
+        if (!isNullorEmpty(validationResponse)) {
+            response.setMessage(validationResponse);
+            return response;
+        }
+
+        List<AmResult> amResultCriteriaList = getCriteriaList(request, amType, businessUnits);
+        if (amResultCriteriaList.isEmpty()) {
+            response.setMessage("NO_CRITERIA_EXIST");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return response;
+        }
+
+        if (request.isIsPreview()) {
+            List<CriteriaDetailsResponseDTO> criteriaList = generateResponseForPreview(amResultCriteriaList, businessUnits);
+            response.setCriteriaDetailsResponseListDTO(criteriaList);
+            return response;
+        }
+
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+        for (AmResult amResult: amResultCriteriaList) {
+            amResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(amResult.getAttachmentGrpTemplate(),
+                    "AM", "AM", amResult.getOrigBusinessUnit(), amResult.getBusinessUnit()));
+            auditDAO.updateAmResult(amResult, true);
+            insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
+            insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getResultAttachmentGrp(), "Results");
+        }
+        AmRecord oldAmRecord = new AmRecord();
+        BeanUtils.copyProperties(amRecord, oldAmRecord);
+        Date now = dateUtils.getCurrentUTCDate();
+        amRecord.setAuditStatus("S");
+        amRecord.setStartedBy(userInfo.getLoginId());
+        amRecord.setWhoModified(userInfo.getLoginId());
+        amRecord.setDateModified( now );
+        amRecord.setDateStarted( now );
+        amRecord.setRevision(amRecord.getRevision() + 1);
+        if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
+            setAmRecordEscalationFields(amRecord, amType);
+        }
+        if (!isNullorEmpty(request.getFactoryCode())) {
+            amRecord.setFactoryCode(request.getFactoryCode());
+        }
+        if (!isNullorEmpty(request.getProject())) {
+            amRecord.setProject(request.getProject());
+        }
+        if (!isNullorEmpty(request.getLocationCode())) {
+            amRecord.setLocation(request.getLocationCode());
+        }
+        if (!isNullorEmpty(request.getSupplier())) {
+            amRecord.setSupplier(request.getSupplier());
+        }
+        if (!isNullorEmpty(request.getSiteCode())) {
+            amRecord.setSiteCode(request.getSiteCode());
+        }
+        auditDAO.updateAmRecord(amRecord, false);
+        response.setAmRecord(amRecord);
+
+        return response;
+    }
+
+    private String validateInitiation(AuditInitiateRequestDTO request, AmType amType) throws JsonProcessingException {
+        List<ValidationResponse> fails = new ArrayList<>();
+
+        ValidationType validation = ValidationType.fromString(amType.getSupplierValidate());
+        ResultAndMessage resultPair = validationService.validateSupplier(request.getSupplier(), request.getBusinessUnit(),
+                validation);
+        if (addThisFailure(resultPair, validation, request.isUserAcceptedAllWarnings())) {
+            fails.add(new ValidationResponse("SUPPLIER", validation.getText()));
+        }
+
+        validation = ValidationType.fromString(amType.getSiteCodeValidate());
+        resultPair = validationService.validateSupplierSite(request.getSiteCode(), request.getBusinessUnit(), validation,
+                request.getSupplier());
+        if (addThisFailure(resultPair, validation, request.isUserAcceptedAllWarnings())) {
+            fails.add(new ValidationResponse("SITE_CODE", validation.getText()));
+        }
+
+        validation = ValidationType.fromString(amType.getLocationValidate());
+        resultPair = validationService.validateLocation(request.getLocationCode(), request.getBusinessUnit(), validation,
+                EnumTypes.MODULE_NAME.AM, "F", null);
+        if (addThisFailure(resultPair, validation, request.isUserAcceptedAllWarnings())) {
+            fails.add(new ValidationResponse("LOCATION_CODE", validation.getText()));
+        }
+
+        if (!request.isIsPreview()) {
+            validation = ValidationType.fromString(amType.getFactoryValidate());
+            resultPair = validationService.validateFactory(request.getFactoryCode(), request.getBusinessUnit(), validation,
+                    EnumTypes.MODULE_NAME.AM);
+            if (addThisFailure(resultPair, validation, request.isUserAcceptedAllWarnings())) {
+                fails.add(new ValidationResponse("FACTORY_CODE", validation.getText()));
+            }
+
+            validation = ValidationType.fromString(amType.getProjectValidate());
+            resultPair = validationService.validateProject(request.getProject(), request.getBusinessUnit(), validation,
+                    "F", null);
+            if (addThisFailure(resultPair, validation, request.isUserAcceptedAllWarnings())) {
+                fails.add(new ValidationResponse("PROJECT", validation.getText()));
+            }
+        }
+
+        String tempMessage = "";
+        if (!fails.isEmpty()) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private List<AmResult> getCriteriaList(AuditInitiateRequestDTO request, AmType amType, List<String> businessUnits) throws Exception {
+        List<AmCommCrit> pgrpToCommonCritList = new ArrayList<>();
+        List<AmCommCrit> commodityToCommonCritList = new ArrayList<>();
+        List<AmCommCrit> processToCommonCritList = new ArrayList<>();
+
         String critType = "S";
         String criteriaAssociationType = "specific";
-        List<AmAuditToPartNumTabDTO> partNumTabDataList;
-        List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(request.getAmsn(), request.getBusinessUnit());
-        partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
-        List<String> partNumberList = new ArrayList<>();
-        for(AmAuditToPartNumTabDTO record: partNumTabDataList){
-            partNumberList.add(record.getPartNumber());
-        }
-        List<AmAuditToProcTabDTO> procsNumTabDataList;
-        List<Object[]> tempProcsNumTabDataList = auditDAO.getAmAuditToProcTab(request.getAmsn(), request.getBusinessUnit());
-        procsNumTabDataList = loadDataIntoProcCodeTabDTO(tempProcsNumTabDataList);
-        List<String> processCodeList = new ArrayList<>();
-        for(AmAuditToProcTabDTO record: procsNumTabDataList){
-            processCodeList.add(record.getProcessCode());
-        }
-        if(request.getSiteCode().equals("N/A")){
+        List<Object[]> tempPartNumTabDataList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), request.getBusinessUnit());
+        List<AmAuditToPartNumTabDTO> partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
+        List<String> partNumberList = partNumTabDataList.stream().map(AmAuditToPartNumTabDTO::getPartNumber).toList();
+        List<Object[]> tempProcCodeTabDataList = auditDAO.getAmAuditToProcTab(request.getAmsn(), request.getBusinessUnit());
+        List<AmAuditToProcTabDTO> procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
+        List<String> processCodeList = procCodeTabDataList.stream().map(AmAuditToProcTabDTO::getProcessCode).toList();
+        if (request.getSiteCode().equals("N/A")) {
             request.setSiteCode("");
         }
-        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(businessUnits, request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList, processCodeList);
-        amResultCriteriaList.addAll(transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType, request, amType, criteriaAssociationType));
+        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(businessUnits, request.getSupplier(),
+                request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList, processCodeList);
+        List<AmResult> amResultCriteriaList = transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType,
+                request, amType, criteriaAssociationType);
 
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
         List<AmAuditToPgrpTabDTO> pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
-        for(AmAuditToPgrpTabDTO pgrpTabData: pgrpTabDataList){
-             List<AmCommCrit> tempList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), businessUnits);
-            for(AmCommCrit amCommCrit: tempList){
+        for (AmAuditToPgrpTabDTO pgrpTabData: pgrpTabDataList) {
+            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), businessUnits);
+            for (AmCommCrit amCommCrit: tempList) {
                 amCommCrit.setPartGroup(pgrpTabData.getPartGroup());
             }
-             pgrpToCommonCritList.addAll(tempList);
+            pgrpToCommonCritList.addAll(tempList);
         }
 
         critType = "G";
         criteriaAssociationType = "partGroupCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(pgrpToCommonCritList, critType, request,amType, criteriaAssociationType));
 
-        List<AmAuditToCommCodeTabDTO> commodityTabDataList = null;
-        List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
-        commodityTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
-        for(AmAuditToCommCodeTabDTO commCodeTabData: commodityTabDataList){
+       List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
+        List<AmAuditToCommCodeTabDTO> commodityTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
+        for (AmAuditToCommCodeTabDTO commCodeTabData: commodityTabDataList) {
             List<AmCommCrit> tempList = criteriaDAO.getCriteriaByCommodityForAudit(commCodeTabData.getCommRefNum(), businessUnits);
-            for(AmCommCrit amCommCrit: tempList){
+            for (AmCommCrit amCommCrit: tempList) {
                 amCommCrit.setCommRefNum(commCodeTabData.getCommRefNum());
             }
             commodityToCommonCritList.addAll(tempList);
@@ -3202,12 +3258,9 @@ public class AuditService {
         criteriaAssociationType = "commodityCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(commodityToCommonCritList, critType, request, amType, criteriaAssociationType));
 
-        List<AmAuditToProcTabDTO> procCodeTabDataList = null;
-        List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(request.getAmsn(), request.getBusinessUnit());
-        procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
-        for(AmAuditToProcTabDTO procCodeTabData: procCodeTabDataList){
+        for (AmAuditToProcTabDTO procCodeTabData: procCodeTabDataList) {
             List<AmCommCrit> tempList = criteriaDAO.getCriteriaByProcessForAudit(procCodeTabData.getProcessCode(), businessUnits);
-            for(AmCommCrit amCommCrit: tempList){
+            for (AmCommCrit amCommCrit: tempList) {
                 amCommCrit.setProcessCode(procCodeTabData.getProcessCode());
             }
             processToCommonCritList.addAll(tempList);
@@ -3217,73 +3270,24 @@ public class AuditService {
         criteriaAssociationType = "processCodeCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(processToCommonCritList, critType, request, amType, criteriaAssociationType));
 
-//        List<AmAuditToCrit> auditTypeToCritDataList =  auditDAO.getAmAuditToCritTab(request.getBusinessUnit(), request.getAuditType());
-//        for(AmAuditToCrit auditTypeToCritData: auditTypeToCritDataList){
         List<AmCommCrit> auditTypeToCommonCritList = criteriaDAO.getCriteriaByAuditTypeForAudit(request.getAuditType(), businessUnits);
-//        }
 
         critType = "A";
         criteriaAssociationType = "auditTypeCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(auditTypeToCommonCritList, critType, request, amType, criteriaAssociationType));
+
         AmResultCriteriaDTO amResultCriteria = new AmResultCriteriaDTO();
         amResultCriteria.setCommodityToCommonCritList(commodityToCommonCritList);
         amResultCriteria.setPgrpToCommonCritList(pgrpToCommonCritList);
         amResultCriteria.setProcessToCommonCritList(processToCommonCritList);
         amResultCriteria.setAuditTypeToCommonCritList(auditTypeToCommonCritList);
-        if ((amResultCriteriaList.isEmpty())) {
-            response.setMessage("NO_CRITERIA_EXIST");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        }
-        else{
-            amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
-            updateAmResultCriteria(amResultCriteriaList, amResultCriteria);  //Populate Process Code, Commodity Code, Part Group and Update Criteria Type
-            if(!request.isIsPreview()){
-                AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
-                for(AmResult amResult: amResultCriteriaList){
-                    amResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(amResult.getAttachmentGrpTemplate(),
-                            "AM", "AM", amResult.getOrigBusinessUnit(), amResult.getBusinessUnit()));
-                    auditDAO.updateAmResult(amResult, true);
-                    insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
-                    insertRecordOnDmWhere(amRecord, amResult.getCritCode(), amResult.getResultAttachmentGrp(), "Results");
-                }
-                AmRecord oldAmRecord = new AmRecord();
-                BeanUtils.copyProperties(amRecord, oldAmRecord);
-                Date now = dateUtils.getCurrentUTCDate();
-                amRecord.setAuditStatus("S");
-                amRecord.setStartedBy(userInfo.getLoginId());
-                amRecord.setWhoModified(userInfo.getLoginId());
-                amRecord.setDateModified( now );
-                amRecord.setDateStarted( now );
-                amRecord.setRevision(amRecord.getRevision() + 1);
-                if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
-                    setAmRecordEscalationFields(amRecord, amType);
-                }
-                if(!isNullorEmpty(request.getFactoryCode())){
-                    amRecord.setFactoryCode(request.getFactoryCode());
-                }
-                if(!isNullorEmpty(request.getProject())){
-                    amRecord.setProject(request.getProject());
-                }
-                if(!isNullorEmpty(request.getLocationCode())){
-                    amRecord.setLocation(request.getLocationCode());
-                }
-                if(!isNullorEmpty(request.getSupplier())){
-                    amRecord.setSupplier(request.getSupplier());
-                }
-                if(!isNullorEmpty(request.getSiteCode())){
-                    amRecord.setSiteCode(request.getSiteCode());
-                }
-                auditDAO.updateAmRecord(amRecord, false);
-                response.setAmRecord(amRecord);
-            }
-            else{
-                List<CriteriaDetailsResponseDTO> criteriaList = generateResponseForPreview(amResultCriteriaList, businessUnits);
-                response.setCriteriaDetailsResponseListDTO(criteriaList);
-            }
-        }
+        updateAmResultCriteria(amResultCriteriaList, amResultCriteria);  // Populate Process Code, Commodity Code, Part Group and Update Criteria Type
 
-        return response;
+        amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
+
+        return amResultCriteriaList;
     }
+
     private void updateAmResultCriteria( List<AmResult> amResultCriteriaList, AmResultCriteriaDTO amResultCriteria){
         for(AmResult amResult: amResultCriteriaList){
             int count = 0;
@@ -3448,62 +3452,6 @@ public class AuditService {
            response.add(amResult);
        }
         return response;
-    }
-
-    public long copyDMTemplatesToAm(
-            AttachmentCopyRequestDTO request,
-            String masterBusinessUnit,
-            String loginID) throws Exception {
-        if (isNull(request)){
-            throw new IllegalArgumentException(DebugUtility.objToString(request, AttachmentCopyRequestDTO.class));
-        }
-        long attachGrp = 0L; //Long.MIN_VALUE;
-        try {
-            AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
-            AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
-            PropertyHelper.copyProperties(attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames(attachmentTo));
-            /**
-             * Moving the existing DM template attachments to a new attachment
-             * group in DM_GRP_TO_ATTACH table
-             */
-
-            AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
-            List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
-            DMAttachmentRequestDTO dto = null;
-            for (AttachmentResponseDTO attachmentFrom : attachmentsFrom) {
-
-                dto = new DMAttachmentRequestDTO();
-                PropertyHelper.copyProperties(attachmentFrom, dto, PropertyHelper.getNullPropertyNames(attachmentFrom));
-                dto.setModuleType(fromCopy.getModuleType());
-                dto.setrStatus(fromCopy.getrStatus());
-                dto.setMasterBusinessUnit(masterBusinessUnit);
-                dto.setLoginId(loginID);
-                //dto.setDm(attachmentFrom.getDmsn());
-                AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment(dto);
-                PropertyHelper.copyProperties(dto, updateRequest, PropertyHelper.getNullPropertyNames(dto));
-                updateRequest.setAttachment(attachment.getAttachment());
-                updateRequest.setUpdateKind(UpdateKind.Insert);
-                updateRequest.setModuleType(attachmentTo.getModuleType());
-
-                updateRequest.setAttachmentGrp(0);
-                updateRequest.setStoreDoc("F");
-                updateRequest.setDmsn(0L);
-                updateRequest.setStoreFile("T");
-                updateRequest.setProprietary("F");
-                updateRequest.setDmsnBusinessUnit("");
-                updateRequest.setDocRev("");
-                updateRequest.setDocViewed("F");
-
-                AttachmentResponseDTO newInserted = attachmentsDAO.updateAttachment(updateRequest, attachGrp);
-                attachGrp = newInserted.getAttachmentGrp();  //First call to updateAttachment will get the new group and we will reuse that group for the next dm template.
-            }
-        } catch (Exception ex) {
-            logger.error("Error occured while copying DM Templates to IP", ex);
-            ex.printStackTrace();
-            throw ex;
-        }
-
-        return attachGrp;
     }
 
     private Long getCriteriaGroupOrder(AmType amType, String criteriaAssociationType){

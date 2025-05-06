@@ -749,7 +749,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         gridConfig.columns = this.receivingInspectionCriteriaService.getReceivingInspectionCriteriaColumns( this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain.RICriteriaListData, this.inspectionData, this.canEditCriteriaGridAndResults, this);
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
-            "mode":            "infinite",
+            "mode":            "standard",
             "showScrollbar":   "always",
             "useNative":       false,
             "scrollByContent": true,
@@ -2681,6 +2681,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             row.fValue = element.fValue;
                             row.critIs100PctRequired = element.critIs100PctRequired;
                             row.standardDeviation = element.standardDeviation;
+                            row.mean = element.mean;
                         }
                     } else if (row.riResultPk == element.riResultPk) {
                             row.resultMtsn = element.resultMtsn;
@@ -2688,7 +2689,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             row.kQualityIndex = element.kQualityIndex;
                             row.fValue = element.fValue;
                             row.critIs100PctRequired = element.critIs100PctRequired;
-                            row.standardDeviation = element
+                            row.standardDeviation = element.standardDeviation;
+                            row.mean = element.mean;
                         }  
                 }
             }

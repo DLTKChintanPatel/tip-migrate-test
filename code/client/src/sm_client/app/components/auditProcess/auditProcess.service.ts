@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { distinctUntilChanged, map } from "rxjs/operators";
+import { map } from "rxjs/operators";
 import { AmCustomDataGetRequestDTO } from "../../common/dataservice/dto/amCustomDataGetRequestDTO.model";
 import { AmCustomDataSaveRequestDTO } from "../../common/dataservice/dto/amCustomDataSaveRequestDTO.model";
 import { AmDeleteScheduledAuditRequestDTO } from "../../common/dataservice/dto/amDeleteScheduledAuditRequestDTO.model";
@@ -15,10 +15,8 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { SaveAuditRequestDTO } from "../../common/dataservice/dto/saveAuditRequestDTO.model";
-import { LocationCodeRequestDTO } from "../../common/dataservice/dto/locationCodeRequestDTO.model";
-import { FactoryCodeListRequestDTO } from "../../common/dataservice/dto/factoryCodeListRequestDTO.model";
 import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
-import { Observable, Subject } from "rxjs";
+import { Observable } from "rxjs";
 import { HttpResponse } from "@angular/common/http";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
@@ -96,18 +94,6 @@ export class AuditProcessService {
 
     recordLockStatus(params: RecordLockingRequestDTO) {
         return this.angularDataService.recordLockStatus(params).pipe(
-            map(res => res.body)
-        );
-    }
-
-    getLocationCodeList(params: LocationCodeRequestDTO) {
-        return this.angularDataService.getLocationCodeList(params).pipe(
-            map(res => res.body)
-        );
-    }
-
-    getFactoryCodeList(params: FactoryCodeListRequestDTO) {
-        return this.angularDataService.getFactoryCodeList(params).pipe(
             map(res => res.body)
         );
     }
