@@ -133,7 +133,7 @@ public class ToolUsageService {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
-        if (!req.getSkipAddingNewToolUsage()) {
+        if (!req.isSkipAddingNewToolUsage()) {
             writeNewToolUsageRecord(req, session);
         }
         return this.updateGtMasterAfterSavingTool(updateType, req, session);
@@ -211,6 +211,7 @@ public class ToolUsageService {
         gtMasterUsage.setDeptNumber(req.getDeptNumber());
         gtMasterUsage.setContract(req.getContract());
         gtMasterUsage.setProgramCode(req.getProgramCode());
+        gtMasterUsage.setSnAssetCustomDataPk(req.getSnAssetCustomDataPk());
         if (session != null) {
             toolDAO.saveGtMasterUsage(session, gtMasterUsage);
         } else {
