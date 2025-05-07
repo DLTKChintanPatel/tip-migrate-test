@@ -22,6 +22,8 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { NcTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeListResponseDTO.model';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'nc-type-setup-nc-type-list',
 	templateUrl: './ncTypeSetupNcTypeList.html'
@@ -105,12 +107,22 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                             return obj.appliesToNc == 'T';
                         }).map(x => x.typeCode);
                         this.domain.childNcTypeNameList.unshift(""); 
-                        this.domain.ncType = this.ncTypeListGridData[0];
+                        if (!listNullOrEmpty(this.ncTypeListGridData)) {
+							this.domain.ncType = this.ncTypeListGridData[0];						
+							this.changeSelectedRow();
+						} else {
+							this.domain.ncType = {};
+						}
                         this.domain.originalNcType = lodash.cloneDeep(this.domain.ncType);
                         this.domain.createMapSource();
                     }
                 } );
         } else {
+			if (!isObjectNullOrEmpty(this.domain.ncType)) {
+				setTimeout(() => {
+					this.changeSelectedRow();
+				}, 200);
+			}
             this.ncTypeListGridData = this.domain.ncTypeListGridData;
             this.domain.createMapSource();
         }
@@ -125,7 +137,6 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.scrolling.mode = "infinite";
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
