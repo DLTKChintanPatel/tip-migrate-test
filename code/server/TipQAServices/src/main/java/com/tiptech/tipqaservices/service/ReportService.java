@@ -1226,21 +1226,7 @@ public class ReportService {
                                                                         String reportFrom, Long modulePk, Long stepSn) {
         SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
         List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList = new ArrayList<>();
-        SnCustomData customData = null;
-        if (stepSn != null && stepSn > 0) {
-            List<SnCustomData> customDataList = customElementDAO.getSnCustomElementsData(
-                    stepSn,
-                    0L,
-                    List.of(element.getElementId()),
-                    element.getBusinessUnit(),
-                    element.getScreenName(),
-                    null
-            );
-
-            if (customDataList != null && !customDataList.isEmpty()) {
-                customData = customDataList.get(0);
-            }
-        }
+        SnCustomData customData = getCustomData(stepSn, element.getElementId(), element.getBusinessUnit(), element.getScreenName());
         dataSegmentTypeReportDTOList.add(getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse,
                 reportFrom, customData, null, null, null, modulePk));
         specInstructEditorDTO.setDataSegmentTypesDTO(dataSegmentTypeReportDTOList);
@@ -1780,5 +1766,22 @@ public class ReportService {
         MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
         String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
         return utilService.removeImageTagFromHtml(text);
+    }
+
+    private SnCustomData getCustomData(Long stepSn, long elementId, String businessUnit, String screenName) {
+        if (stepSn == null || stepSn <= 0) {
+            return null;
+        }
+
+        List<SnCustomData> customDataList = customElementDAO.getSnCustomElementsData(
+                stepSn,
+                0L,
+                List.of(elementId),
+                businessUnit,
+                screenName,
+                null
+        );
+
+        return (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
     }
 }
