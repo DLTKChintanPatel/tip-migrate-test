@@ -322,6 +322,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import jakarta.servlet.ServletContext;
+import org.stringtemplate.v4.ST;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -4458,7 +4460,7 @@ public class ShopFloorService {
                                     dateUtils.getCurrentUTCDate(), null, request.getBatchNumber(), session);
                         }
 
-                        updateToolUsageForAssetNumber(request, session);
+                        updateToolUsageForAssetNumber(request, List.of(request.getBatchNumber()), session);
                         SfeBatchRecords batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(session, request.getBatchNumber(),
                                 minStepSn,
                                 request.getCurrentWoOperationStep().getBusinessUnit());
@@ -4486,6 +4488,7 @@ public class ShopFloorService {
                                 businessUnitList);
                         if (currentOpBatchRecords != null && currentOpBatchRecords.size() > 0) {
                             currentOpBatchRecords = currentOpBatchRecords.stream().filter(record -> "O".equals(record.getStatus())).collect(Collectors.toList());
+                            List<String> listOfOpBatch = currentOpBatchRecords.stream().map(SfeBatchRecords::getBatchNumber) .collect(Collectors.toList());;
                             logger.error("TCS-2246: nonserialized wo, Batch records update starts here on operation completion all, it will complete all open batches");
                             logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
                                     + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub());
@@ -4518,7 +4521,7 @@ public class ShopFloorService {
                                     logger.error("TCS-2246: Batch " + batchRecord.getBatchNumber() + " completed on operation completion all");
                                 }
                             }
-                            updateToolUsageForAssetNumber(request, session);
+                            updateToolUsageForAssetNumber(request, listOfOpBatch, session);
                             logger.error("TCS-2246 All batch completed on operation complete all");
                         }
                     } else {
@@ -7185,8 +7188,11 @@ public class ShopFloorService {
         return undefinedAssetCustomDataList;
     }
 
-    public void updateToolUsageForAssetNumber(WoOperationStepCompletionQtyUpdateRequestDTO request, Session session) throws Exception {
+    public void updateToolUsageForAssetNumber(WoOperationStepCompletionQtyUpdateRequestDTO request, List<String> batchList, Session session) throws Exception {
         for (SnCustomData elementData : request.getCustomElementsData()) {
+            if (!batchList.contains(elementData.getBatchNumber())) {
+                continue;
+            }
             GUiElements element = customElementDao.getGUiElementOfSpecificRevision(session, elementData.getElementId(), elementData.getRevision());
             if (element != null && "recordAsset".equals(element.getElementType())) {
                 List<SnAssetCustomData> assetCustomData = new ArrayList<>();
@@ -7201,7 +7207,7 @@ public class ShopFloorService {
                     //assetCustomData = assetCustomData.stream().filter(record -> record.getAssetValue() != null).collect(Collectors.toList());
                     if(assetCustomData.size() > 0) {
                         for(SnAssetCustomData custData : assetCustomData) {
-                            GtMasterUsage gtMasterUsage = toolDAO.gtMasterUsageForDataSegment(custData.getSnAssetCustomDataPk());
+                            GtMasterUsage gtMasterUsage = toolDAO.gtMasterUsageForDataSegment(custData.getSnAssetCustomDataPk(), session);
                             RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
                             req.setBusinessUnit(elementData.getBusinessUnit());
                             req.setLoginid(userInfo.getLoginId());
@@ -7213,15 +7219,16 @@ public class ShopFloorService {
                             req.setModuleSn(request.getCurrentWoOperationStep().getStepSn());
                             req.setModule("SFE");
                             if (gtMasterUsage != null ) {
-                                if (custData.getAssetValue() != gtMasterUsage.getToolNum()) {
+                                if (!gtMasterUsage.getToolNum().equals(custData.getAssetValue())) {
                                     req.setToolNum(gtMasterUsage.getToolNum());
-                                    toolDAO.deleteGtMasterUsage(custData.getSnAssetCustomDataPk());
+                                    toolDAO.deleteGtMasterUsage(custData.getSnAssetCustomDataPk(), session);
                                     toolUsageService.updateGtMasterAfterDeletingTool(ToolUpdateType.Tool, req, session);
                                 } else {
                                     req.setSkipAddingNewToolUsage(true);
                                 }
                             }
                             req.setToolNum(custData.getAssetValue());
+                            req.setSnAssetCustomDataPk(custData.getSnAssetCustomDataPk());
                             updateToolUsageSN(req, session);
                         }
                     }
