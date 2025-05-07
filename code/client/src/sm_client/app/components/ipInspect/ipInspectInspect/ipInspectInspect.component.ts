@@ -342,7 +342,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.domain.setSelectedCriteriaRecord.bind(this.domain),
             this.domain.setSelectedRowIndex.bind(this.domain)
         );
-        this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
     }
 
@@ -360,7 +359,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.ipFaiDetailGridData = [];
         this.ipType = this.inspectionData.ipTypeObj;
         this.setMeasurementFailed(this.domain.ipInspectInspectionGridData);
-
+        this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
         if (this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
