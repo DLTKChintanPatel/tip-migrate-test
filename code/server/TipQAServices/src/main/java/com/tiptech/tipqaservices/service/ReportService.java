@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -179,6 +180,8 @@ public class ReportService {
 
     @Autowired
     private UtilService utilService;
+    @Autowired
+    private StgSnConfigDAO stgSnConfigDAO;
 
     /**
      * Convert only one report to pdf stream
@@ -1188,8 +1191,15 @@ public class ReportService {
     }
 
     public List<SpecificInstructionEditorDTO> prepareTextImageAndCustomDataOfSpecificInstForReport(List<MemoTextForReportDTO> memoTextForReportDTOList,
+                                                                                                   CustomElementGetResponseDTO customElementResponse,
+                                                                                                   long operationPkForOperationTimeLapse, String reportFrom, Long modulePk) {
+        return prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList, customElementResponse,
+                                                                    operationPkForOperationTimeLapse, reportFrom, modulePk, 0L);
+    }
+
+    public List<SpecificInstructionEditorDTO> prepareTextImageAndCustomDataOfSpecificInstForReport(List<MemoTextForReportDTO> memoTextForReportDTOList,
                                                                                                CustomElementGetResponseDTO customElementResponse,
-                                                                                               long operationPkForOperationTimeLapse, String reportFrom, Long modulePk) {
+                                                                                               long operationPkForOperationTimeLapse, String reportFrom, Long modulePk, Long stepSn) {
         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = new ArrayList<>();
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
@@ -1205,7 +1215,7 @@ public class ReportService {
                         .findFirst().orElse(null);
                 if (element != null) {
                     specInstructEditorDTO = getPreparedSpecInstDTOForReport(element, operationPkForOperationTimeLapse,
-                            reportFrom, modulePk);
+                            reportFrom, modulePk, stepSn);
                 }
             }
             if (!StringHelper.isNullorEmpty(specInstructEditorDTO.getText()) || !StringHelper.isNullorEmpty(specInstructEditorDTO.getHtmlTable()) || specInstructEditorDTO.getImage() != null || specInstructEditorDTO.getDataSegmentTypesDTO() != null) {
@@ -1216,11 +1226,26 @@ public class ReportService {
     }
 
     public SpecificInstructionEditorDTO getPreparedSpecInstDTOForReport(CustomElementDTO element, long operationPkForOperationTimeLapse,
-                                                                        String reportFrom, Long modulePk) {
+                                                                        String reportFrom, Long modulePk, Long stepSn) {
         SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
         List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList = new ArrayList<>();
+        SnCustomData customData = null;
+        if (stepSn != null && stepSn > 0) {
+            List<SnCustomData> customDataList = customElementDAO.getSnCustomElementsData(
+                    stepSn,
+                    0L,
+                    List.of(element.getElementId()),
+                    element.getBusinessUnit(),
+                    element.getScreenName(),
+                    null
+            );
+
+            if (customDataList != null && !customDataList.isEmpty()) {
+                customData = customDataList.get(0);
+            }
+        }
         dataSegmentTypeReportDTOList.add(getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse,
-                reportFrom, null, null, null, null, modulePk));
+                reportFrom, customData, null, null, null, modulePk));
         specInstructEditorDTO.setDataSegmentTypesDTO(dataSegmentTypeReportDTOList);
         return specInstructEditorDTO;
     }
