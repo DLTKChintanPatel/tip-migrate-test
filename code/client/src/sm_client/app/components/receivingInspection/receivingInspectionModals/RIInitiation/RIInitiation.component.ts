@@ -149,6 +149,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
+        
+        // Create basic validation params
         let params: RICriteriaRequestDTO = {
             "serialList":               serialList,
             "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
@@ -156,16 +158,35 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
             "validateRiIdentification": validateRiIdentification
         };
+        
+        // Add additional validation parameters based on whether it's identification save or initiation
         params = {
             ...params,
             ...this.inspectParamsForValidation(validateRiIdentification ? this.domain.modifiedRiIdentRec.riRecord 
                                 : this.inspectionParams, validateRiIdentification)};
+        
+        // Call the API to validate
         this.riInitiationService.validateInitialization(params).subscribe(data => {
             this.domain.isInitiationStarted = true;
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
                 this.valueChanged();
-                this.handleValidationErrors(data.message, false, true);
+                
+                // Only handle validation errors if we're validating the identification tab
+                // This skips displaying field validation errors during the initiation modal
+                if (validateRiIdentification) {
+                    this.handleValidationErrors(data.message, false, true);
+                } else {
+                    // For Set Inspection Parameters, only handle traceability validation errors
+                    if (data.message.includes("Serial") || data.message.includes("Traceability") || 
+                        data.message.includes("Lot Code") || data.message.includes("Date Code") || 
+                        data.message.includes("Heat Code")) {
+                        this.handleValidationErrors(data.message, false, true);
+                    } else {
+                        // If not a traceability error, proceed anyway
+                        this.loadCriteriaBeforeInitiation();
+                    }
+                }
             } else if (this.domain.isInitiationCompleting) {
                 this.performNextStep = this.saveInitializationData;
                 this.saveInitializationData();
@@ -186,6 +207,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             }
         });
         this.domain.integrationPromptShown = false;
+        
+        // Set the record to non-edited state BEFORE saving to prevent valueChanged from setting it back to true
+        this.domain.recordIsEdited = false;
+        
         this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
             if (res.yes) {
                 this.reinspectRecord();
@@ -194,8 +219,21 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.domain.initiationRecordsSavedLocally = false;
             this.okOrCancelClickedInInitiationModal = true;
             this.domain.modifiedRiIdentRec.riRecord.inspRequired = this.domain.requireRiInspection === "T" ? "T" : "F";
+            
+            // Update record status to "S" (Started) from "W" (Waiting)
+            if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "W") {
+                this.domain.modifiedRiIdentRec.riRecord.inspStatus = "S";
+                
+                // Keep fields editable after successful save
+                this.domain.isScreenReadOnly = false;
+                
+                // For all types, there should be no pending changes
+                this.domain.recordIsEdited = false;
+            }
+            
             this.updateRiRecordLocally(res.transactList, hasSerialNumber);
             this.saveRiRecord().then(() => {
+                // This will trigger navigation to criteria tab through parent component
                 this.okfunction.emit();
             });
         });
@@ -1002,7 +1040,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): RICriteriaRequestDTO {
+        // Field validation parameters for Initialization Modal (only include minimal validations)
         let riInitiateModalValidatedFields: RICriteriaRequestDTO = {
+            "supplier":             riRecord.supplier,
+            "siteCode":             riRecord.siteCode,
+            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+            // Removed all other field validations from the initialization modal
+        }
+
+        // Field validation parameters for Identification Tab (include all validations)
+        let identificationTabValidatedFields: RICriteriaRequestDTO = {
             "supplier":             riRecord.supplier,
             "siteCode":             riRecord.siteCode,
             "manufacturer":         riRecord.manufacturer,
@@ -1012,10 +1059,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "wdsProject":           riRecord.wdsProject,
             "poNumber":             this.domain.modifiedRiIdentRec.riRecord.poNumber,
             "partRevision":         riRecord.partRevision,
-            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
-        }
-
-        let identificationTabValidatedFields: RICriteriaRequestDTO = {
+            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
             "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
             "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
@@ -1023,9 +1067,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partgroup,
         }
 
-        return isValidatingIdentificationTab ? 
-                {...riInitiateModalValidatedFields, ...identificationTabValidatedFields} 
-                : riInitiateModalValidatedFields;
+        // Only perform full field validation on the Identification tab save
+        return isValidatingIdentificationTab ? identificationTabValidatedFields : riInitiateModalValidatedFields;
     }
 
     

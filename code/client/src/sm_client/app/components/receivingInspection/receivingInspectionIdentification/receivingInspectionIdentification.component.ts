@@ -165,8 +165,14 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
-                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
+        // Normal behavior for all records
+        this.isFieldsReadOnly = this.domain.isScreenReadOnly || 
+                               objectIsEmpty(this.domain.currentSelectedRI) || 
+                               (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || 
+                               !this.editAccessBasedOnModuleSetup || 
+                               this.domain.readOnlyRiRecord ||
+                               (this.domain.currentSelectedRI && this.getInspStatus() == 'C' && 
+                                this.domain.riPwAdmin.editClosedInsp == 'F');
         
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         
@@ -273,6 +279,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         GridHelper.updateGridColumns(this.deliveryDateDetailGrid, 
             this.receivingInspectionIdentificationService.getListGridColumns(this.vari[0]));
     }
+    
 
     initializeRiIdentificationFields() {
         this.setIsFieldReadOnly();
@@ -301,8 +308,15 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIsFieldReadOnly() {
-        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || this.domain.readOnlyRiRecord ||
-                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F'));
+        // Normal behavior for all records
+        const inspStatus = this.getInspStatus(); // Get status once to avoid type issues
+        
+        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || 
+                               this.domain.isScreenReadOnly || 
+                               objectIsEmpty(this.domain.currentSelectedRI) || 
+                               (inspStatus == 'W' && !this.domain.isInitiationStarted) || 
+                               this.domain.readOnlyRiRecord ||
+                               (inspStatus == 'C' && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     formatDate(riRecord) {
