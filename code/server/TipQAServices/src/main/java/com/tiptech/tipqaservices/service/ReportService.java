@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.dao.StgSnConfigDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -180,8 +179,6 @@ public class ReportService {
 
     @Autowired
     private UtilService utilService;
-    @Autowired
-    private StgSnConfigDAO stgSnConfigDAO;
 
     /**
      * Convert only one report to pdf stream
