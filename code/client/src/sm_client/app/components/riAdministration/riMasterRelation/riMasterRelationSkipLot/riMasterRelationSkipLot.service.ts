@@ -8,7 +8,7 @@ import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common
 @Injectable({
     providedIn: 'root',
 })
-export class RiMasterRelationFormViewService {
+export class RiMasterRelationSkipLotService {
     angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService) {
