@@ -2548,20 +2548,17 @@ public class ReceivingInspectionCodeMaintenanceService {
         return riRecords;
     }
 
-    public RiSampleLevelSaveUpdateRequestDTO buildRiMasterSampleLevelDTO(RiRecord riRecord, RiSetup riSetup, String businessUnit, boolean isCreating, List<RiSampLevel> sampleRelations){
+    public RiSampleLevelSaveUpdateRequestDTO buildRiMasterSampleLevelDTO(RiRecord riRecord, RiSetup riSetup, String businessUnit){
         RiSampleLevelSaveUpdateRequestDTO response = new RiSampleLevelSaveUpdateRequestDTO();
-
         response.setBusinessUnit(businessUnit);
-        response.setIsCreatingRiMaster(isCreating);
-        response.setRiMaster(getRiMasterDefultBasedOnRiSetup(riSetup, riRecord.getPartNumber(), riRecord.getSupplier(),
-                riRecord.getSiteCode(), riRecord.getManufacturer(), riRecord.getPartFamily(), businessUnit,
-                riRecord.getPartRevision()));
-        response.setRiSampleLevelList(sampleRelations);
+        response.setIsCreatingRiMaster(true);
+        response.setRiMaster(getRiMasterDefaultBasedOnRiSetup(riSetup, riRecord.getPartNumber(), riRecord.getSupplier(),
+                riRecord.getSiteCode(), riRecord.getManufacturer(), riRecord.getPartFamily(), businessUnit));
         return response;
     }
 
-    public RiMaster getRiMasterDefultBasedOnRiSetup(RiSetup riSetup, String partNumber, String supplier, String siteCode,
-                                                    String manufacturer, String partFamily, String businessUnit, String partRevision){
+    public RiMaster getRiMasterDefaultBasedOnRiSetup(RiSetup riSetup, String partNumber, String supplier, String siteCode,
+                                                    String manufacturer, String partFamily, String businessUnit){
         RiMaster riMaster = new RiMaster();
         if("S".equals(riSetup.getAutoSampKeyRel())){
             riMaster.setPartNumber(partNumber);
@@ -2590,7 +2587,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             riMaster.setSiteCode(userInfo.getDefaultSiteCode());
         }
 
-        riMaster.setPartRevision(partRevision);
+        riMaster.setPartRevision(riSetup.getSubstPartRev());
         riMaster.setUseAsFirstRcpt("F");
         riMaster.setUseAsSkipLot("T");
         riMaster.setForceFOnNextR("F");

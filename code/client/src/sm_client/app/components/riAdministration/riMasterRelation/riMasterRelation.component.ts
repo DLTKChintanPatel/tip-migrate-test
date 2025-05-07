@@ -63,7 +63,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
         this.getRiSetup();
         
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.enableDisableHeaderFieldsAndNavigate();
+            this.executeNewRecordAction();
         });
     }
 
@@ -105,7 +105,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
         }
     }
 
-    enableDisableHeaderFieldsAndNavigate() {
+    executeNewRecordAction(): void {
         if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationskiplot")) {
             this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationskiplot";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.skipLotKeyRel);
@@ -115,6 +115,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
         } else {
             this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationsampling";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
+            this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
         }
         this.uiRouter.stateService.go(this.domain.newRecordNavigationState, {},  { "reload": this.domain.newRecordNavigationState });
     }
@@ -215,7 +216,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     getPartRevision(partRevision: string): string {
         return this.domain.riSetup.ignorePartRev == "T" 
             || !partRevision?.trim()
-            || this.domain.newRecordNavigationState =="app.rimasterrelation.rimasterrelationsampling"
+            || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
             ? this.domain.riSetup.substPartRev
             : partRevision;
     }
