@@ -593,13 +593,23 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     RIInitiationClickOK(e?:any) {
+        // Make sure read-only state is correctly set after any changes
+        if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "S") {
+            // Keep fields editable after successful save
+            this.domain.isScreenReadOnly = false;
+            this.domain.recordIsEdited = false;
+        }
+        
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 this.selectSI().then(() => {
                     this.processAfterSelectingSI();
                 });
             } else {
-                this.doInitiation();
+                // Add delay to ensure all prompts are handled before navigation
+                setTimeout(() => {
+                    this.doInitiation();
+                }, 300);
             }
         });
     }
@@ -683,7 +693,16 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 }
             } else {
                 this.hideRiInitiationModal();
+                
+                // For any inspection with status "S", keep fields editable
+                if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "S") {
+                    this.domain.isScreenReadOnly = false;  // Make fields editable 
+                    this.domain.recordIsEdited = false;   
+                }
+                
+                // Open history modal
                 this.openRiNcHistoryModal();
+                
                 this.domain.initiationCriteria = true;
                 let promise;
                 if (this.autoFillWithSelectedSI && this.selectedSIRecord) {
@@ -708,11 +727,14 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     //     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
                     // } else {
                     if(this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "S") {
+                        // For Source Inspection records, only dispatch edit event if record status isn't "S"
+                        // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                         if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
-                            this.domain.setIdentificationToEditMode = true;
+                            this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
                             this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification'); 
                         }
-                        else {
+                        else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
+                            // Only put into edit mode if it's not status "S"
                             this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                         }
                     } else {
