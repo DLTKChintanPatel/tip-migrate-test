@@ -1366,24 +1366,22 @@ public class ManufacturingPlanService {
 
         long newRouteRev = routeCode.getRouteRev() + 1;
 
+        // Optimization 1: Create a map of histPk to operation for quick lookup
         Map<Long, GOperation> operationByHistPkMap = getOperationByHistPkMap(addsteps);
 
-        // Optimization 1: Create a map of histPk to operation for quick lookup
-        removeCommonOperation(addsteps, operationByHistPkMap);
+        // Optimization 2: Remove invalid steps and validate operations
+        removeInvalidSteps(addsteps, operationByHistPkMap);
 
-        // Optimization 2: Create a map for quick lookup of steps to delete
+        // Optimization 3: Create a map for quick lookup of steps to delete
         List<GRouteOperationSteps> toDeleteSteps = getToDeleteSteps(steps, addsteps);
 
-        GManufacturingPlan addPlan = null;
         GManufacturingPlan mfgPlan = manufacturingPlanDAO.getManufacturingPlan(routeCode.getPlanNumber(), routeCode.getPlanRevision(), businessUnitList, null);
 
         // 'delete' existing step/substep data
         Date now = dateUtils.getCurrentUTCDate();
-
-        //Batch process instructions and operations for deletion
         deleteSnSpecInstructionAndOperationCode(toDeleteSteps, mfgPlan, now, businessUnitList);
 
-        // Optimization 3: Create a set of PKs for O(1) lookups
+        // Optimization 4: Save new steps efficiently
         saveNewStep(steps, toDeleteSteps, newRouteRev);
 
         List<GOperation> oldOperationList = new ArrayList<>();
@@ -1393,23 +1391,23 @@ public class ManufacturingPlanService {
         Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap = new HashMap<>();
 
         Map<String, String> toDeleteStepsMap = getToDeleteStepsMap(toDeleteSteps);
-
         List<String> nonMatchingStepKeysFromHost = getNonMatchingStepKeysFromHost(req);
 
         Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
         Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
         List<Long> previousSpecInstPkList = new ArrayList<>();
 
-        // Optimization 4: Create a map for quick lookup of initial steps
+        // Optimization 5: Create a map for quick lookup of initial steps
         Map<Long, GRouteOperationSteps> initStepsMap = getInitStepsMap(req);
+
+        // Optimization 6: Get Add Plan effectively
+        GManufacturingPlan addPlan = getAddPlan(addsteps, businessUnitList);
+
+        // Optimization 7: Fetch operations for quick lookup
+        Map<String, GOperation> operationCodeMap = getOperationCodeMap(addsteps, req, businessUnitList);
 
         //copy new step/substep
         for (GRouteOperationSteps addstep : addsteps) {
-
-            if (addPlan == null) {
-                addPlan = manufacturingPlanDAO.getManufacturingPlan(addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList, null);
-            }
-
             GOperation origOperation = operationByHistPkMap.get(addstep.getGOperationHistPk());
             if(origOperation == null) {
                 continue;
@@ -1422,7 +1420,7 @@ public class ManufacturingPlanService {
             long stepOrder = 0;
             long stepOrderSub = 0;
 
-            // Optimization 4: Use the map for quick lookup instead of iterating
+            // Use the map for quick lookup instead of iterating
             GRouteOperationSteps initAddstep = initStepsMap.get(addstep.getGRouteOperationStepsPk());
             if (initAddstep != null) {
                 stepOrder = initAddstep.getStepOrder();
@@ -1444,19 +1442,16 @@ public class ManufacturingPlanService {
                 operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
             }
 
-            // Optimization 5: Create a map of specInstSn to instruction for faster lookup
+            // Optimization 8: Use a map for faster lookup instead of stream filtering each time
             Map<Long, SnSpecInstructions> specInstSnToInstructionMap = getSpecInstSnToInstructionMap(instructionList);
-
-            // Process all entries in one pass
             updatePrevSpecInstPkToUpdatedSpecInstSn(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPkList, specInstSnToInstructionMap);
 
-            // Optimization 6: operation lookup and creation
-            GOperation newop = getNewOp(req, businessUnitList, origOperation, addstep, reqc);
+            // Optimization 9: Efficient operation lookup and creation
+            GOperation newop = getNewOp(req, businessUnitList, origOperation, addstep, reqc, operationCodeMap);
             newOperationList.add(newop);
 
             // Create and configure new step
             GRouteOperationSteps newstep = getNewStep(routeCode, addstep, newRouteRev, toDeleteStepsMap, nonMatchingStepKeysFromHost, req, origOperation, newop);
-
             gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
         }
 
@@ -1482,7 +1477,7 @@ public class ManufacturingPlanService {
     }
 
     private Map<Long, GOperation> getOperationByHistPkMap(List<GRouteOperationSteps> addsteps) {
-        //Batch fetch operations by history PKs
+        // Batch fetch operations by history PKs
         Set<Long> histPkSet = addsteps.stream()
                 .map(GRouteOperationSteps::getGOperationHistPk)
                 .collect(Collectors.toSet());
@@ -1498,12 +1493,11 @@ public class ManufacturingPlanService {
         return operationByHistPkMap;
     }
 
-    private void removeCommonOperation(List<GRouteOperationSteps> addsteps, Map<Long, GOperation> operationByHistPkMap) {
-        // remove any 'common operation', cannot add those via copy
+    private void removeInvalidSteps(List<GRouteOperationSteps> addsteps, Map<Long, GOperation> operationByHistPkMap) {
+        // remove any invalid steps, cannot add those via copy
         Iterator<GRouteOperationSteps> iter = addsteps.iterator();
         while (iter.hasNext()) {
             GRouteOperationSteps addstep = iter.next();
-            // Optimization 1: Map of histPk to operation for quick lookup
             GOperation addOperationRecord = operationByHistPkMap.get(addstep.getGOperationHistPk());
             //twj - 2251 -jmw copy and step regardless of the operation Method
             if (addOperationRecord == null) {
@@ -1517,7 +1511,7 @@ public class ManufacturingPlanService {
     }
 
     private List<GRouteOperationSteps> getToDeleteSteps(List<GRouteOperationSteps> steps, List<GRouteOperationSteps> addsteps) {
-        // Optimization 2: Create a map for quick lookup of steps to delete
+        // Create a map for quick lookup of steps to delete
         Map<String, GRouteOperationSteps> stepsToDeleteMap = new HashMap<>();
         for (GRouteOperationSteps step : steps) {
             String key = step.getStepOrder() + "_" + step.getStepOrderSub();
@@ -1559,6 +1553,39 @@ public class ManufacturingPlanService {
                 operationDAO.saveOrUpdateOperationCode(opRec, false);
             }
         }
+    }
+
+    private GManufacturingPlan getAddPlan(List<GRouteOperationSteps> addsteps, List<String> businessUnitList) {
+        GManufacturingPlan addPlan = null;
+        if (!addsteps.isEmpty()) {
+            for (GRouteOperationSteps step : addsteps) {
+                if (step != null && step.getPlanNumber() != null && step.getPlanRevision() != null) {
+                    addPlan = manufacturingPlanDAO.getManufacturingPlan(step.getPlanNumber(), step.getPlanRevision(), businessUnitList, null);
+                    if (addPlan != null) {
+                        break;
+                    }
+                }
+            }
+        }
+        return addPlan;
+    }
+
+    private Map<String, GOperation> getOperationCodeMap(List<GRouteOperationSteps> addsteps, MfgPlanApplyRoutingStepsRequestDTO req, List<String> businessUnitList) {
+        Set<String> operationCodesForBatchLookup = new HashSet<>();
+        for (GRouteOperationSteps step : addsteps) {
+            if (step != null && step.getOperationCode() != null) {
+                operationCodesForBatchLookup.add(step.getOperationCode());
+            }
+        }
+
+        Map<String, GOperation> operationCodeMap = new HashMap<>();
+        for (String opCode : operationCodesForBatchLookup) {
+            GOperation op = operationDAO.getOperation(opCode, req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+            if (op != null) {
+                operationCodeMap.put(opCode, op);
+            }
+        }
+        return operationCodeMap;
     }
 
     private void saveNewStep(List<GRouteOperationSteps> steps, List<GRouteOperationSteps> toDeleteSteps, long newRouteRev) {
@@ -1638,7 +1665,7 @@ public class ManufacturingPlanService {
             Long newSn = entry.getValue();
             previousSpecInstPkList.add(oldPk);
 
-            //Optimization 5: Use the map for faster lookup instead of stream filtering each time
+            //Use the map for faster lookup instead of stream filtering each time
             SnSpecInstructions instruction = specInstSnToInstructionMap.get(newSn);
             if (instruction != null) {
                 prevSpecInstPkToUpdatedSpecInstSn.put(oldPk, instruction.getSnSpecInstructionsPk());
@@ -1650,11 +1677,12 @@ public class ManufacturingPlanService {
         }
     }
 
-    private GOperation getNewOp(MfgPlanApplyRoutingStepsRequestDTO req, List<String> businessUnitList, GOperation origOperation, GRouteOperationSteps addstep, CloneOperationCodeRequestDTO reqc) throws Exception {
+    private GOperation getNewOp(MfgPlanApplyRoutingStepsRequestDTO req, List<String> businessUnitList, GOperation origOperation,
+                                GRouteOperationSteps addstep, CloneOperationCodeRequestDTO reqc, Map<String, GOperation> operationCodeMap) throws Exception {
         GOperation newop = null;
         boolean isCommonOperation = "T".equals(origOperation.getCommonOperation());
         if (!isCommonOperation) {
-            GOperation existingOpCodeRecord = operationDAO.getOperation(addstep.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+            GOperation existingOpCodeRecord = operationCodeMap.get(addstep.getOperationCode());
             if (existingOpCodeRecord == null || "I".equals(existingOpCodeRecord.getRStatus())) {
                 newop = operationCodeService.cloneOperationCode(reqc);
             } else {
