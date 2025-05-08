@@ -133,9 +133,7 @@ public class ToolUsageService {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
-        if (!req.isSkipAddingNewToolUsage()) {
-            writeNewToolUsageRecord(req, session);
-        }
+        writeNewToolUsageRecord(req, session);
         return this.updateGtMasterAfterSavingTool(updateType, req, session);
     }
 
@@ -267,19 +265,21 @@ public class ToolUsageService {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
         Date currentDBDate = dateUtils.getCurrentUTCDate();
-        if(req.getPMInfo()){
-            gtPM.setPmDueDate(null);
-            gtPM.setPmCalUses(0L);
-        } else {
-            long totalNumUses = gtPM.getPmTotalNumUses() != null ? gtPM.getPmTotalNumUses() : 0L;
-            gtPM.setPmTotalNumUses(totalNumUses + 1L);
-            long calUses = gtPM.getPmCalUses() != null ? gtPM.getPmCalUses() : 0L;
-            gtPM.setPmCalUses(calUses + 1L);
-            long frequency = gtPM.getPmFrequency() != null ? gtPM.getPmFrequency() : 0L;              
-            if(gtPM.getPmCalUses() >= frequency){
-                gtPM.setPmDueDate(currentDBDate);
+        if("Uses".equalsIgnoreCase(gtPM.getPmType())) {
+            if (req.getPMInfo()) {
+                gtPM.setPmDueDate(null);
+                gtPM.setPmCalUses(0L);
             } else {
-                gtPM.setPmDueDate(gtPM.getNextPmDate());
+                long totalNumUses = gtPM.getPmTotalNumUses() != null ? gtPM.getPmTotalNumUses() : 0L;
+                gtPM.setPmTotalNumUses(totalNumUses + 1L);
+                long calUses = gtPM.getPmCalUses() != null ? gtPM.getPmCalUses() : 0L;
+                gtPM.setPmCalUses(calUses + 1L);
+                long frequency = gtPM.getPmFrequency() != null ? gtPM.getPmFrequency() : 0L;
+                if (gtPM.getPmCalUses() >= frequency) {
+                    gtPM.setPmDueDate(currentDBDate);
+                } else {
+                    gtPM.setPmDueDate(gtPM.getNextPmDate());
+                }
             }
         }
         gtPM.setDateModified(currentDBDate);

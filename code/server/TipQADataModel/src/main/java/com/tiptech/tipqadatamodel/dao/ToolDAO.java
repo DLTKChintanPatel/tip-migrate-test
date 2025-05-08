@@ -460,34 +460,14 @@ public class ToolDAO extends BaseDAO {
         return stockRoomLoctions;     
     }
 
-    public GtMasterUsage gtMasterUsageForDataSegment(Long snAssetCustomDataPk) {
+    public GtMasterUsage gtMasterUsageForDataSegment(Long snAssetCustomDataPk) throws Exception {
         return gtMasterUsageForDataSegment(snAssetCustomDataPk, sessionFactory.getCurrentSession());
     }
-    public GtMasterUsage gtMasterUsageForDataSegment(Long snAssetCustomDataPk, Session session) {
-//        StringBuilder sql = new StringBuilder(1024);
-//        // find gtMasterUsage joining with SN_ASSET_CUSTOM_DATA on snAssetCustomDataPk
-//        sql.append("SELECT GT_MASTER_USAGE.* ");
-//        sql.append("FROM GT_MASTER_USAGE ");
-//        sql.append("WHERE GT_MASTER_USAGE.SN_ASSET_CUSTOM_DATA_PK = :snAssetCustomDataPk ");
-//        Session session = sessionFactory.getCurrentSession();
-//        NativeQuery<GtMasterUsage> query = session.createNativeQuery(sql.toString(), GtMasterUsage.class);
-//        query.setParameter("snAssetCustomDataPk", snAssetCustomDataPk);
-        //Session session = sessionFactory.openSession();
+    public GtMasterUsage gtMasterUsageForDataSegment(Long snAssetCustomDataPk, Session session) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "snAssetCustomDataPk", snAssetCustomDataPk));
         List<GtMasterUsage> gtMasterUsageList = queryList(GtMasterUsage.class, conditions, session);
-        //session.close();
         return gtMasterUsageList.isEmpty()? null : gtMasterUsageList.get(0);
-    }
-
-    // delete record from gtMasterUsage based on snAssetCustomDataPk
-    public void deleteGtMasterUsage(Long snAssetCustomDataPk, Session session) {
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("DELETE FROM GT_MASTER_USAGE ");
-        sql.append("WHERE SN_ASSET_CUSTOM_DATA_PK = :snAssetCustomDataPk ");
-        NativeQuery<GtMasterUsage> query = session.createNativeQuery(sql.toString(), GtMasterUsage.class);
-        query.setParameter("snAssetCustomDataPk", snAssetCustomDataPk);
-        query.executeUpdate();
     }
 
 }
