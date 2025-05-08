@@ -202,7 +202,10 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'CHECKED_OUT_BY', 'displayValue': 'Checked Out By' },
                 { 'displayKey': 'CHECKED_OUT_BY.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Checked Out By Details' },
                 { 'displayKey': 'CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
-                { 'displayKey': 'LOCATION_CODE', 'displayValue': 'Location Code' }
+                { 'displayKey': 'PART_NUMBER', 'displayValue': 'Part Number' },
+                { 'displayKey': 'MODEL_NUMBER', 'displayValue': 'Model Number' },
+                { 'displayKey': 'MANUFACTURER_SERIAL_NUMBER', 'displayValue': 'Manufacturer Serial Number' }
+
             ];
         }
 
