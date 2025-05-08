@@ -3029,6 +3029,8 @@ public class ReceivingInspectionService {
         if (riMaster != null) {
             String currentLevel = getCurrentLevel(planCode, null, riSetup);
             riSampLevel = getNewRiSampLevel(riMaster.getRiMasterPk(), busUnit, planCode, currentLevel);
+            riSampLevel.setPartRevision(riSetup.getSubstPartRev());
+            riSampLevelList.add(riSampLevel);
         }
 
         return riSampLevel;
