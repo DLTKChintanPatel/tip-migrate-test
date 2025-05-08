@@ -2172,7 +2172,6 @@ public class CustomDataCaptureService {
                         List<SnAssetCustomData> oldAssetCustomDataList = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(session, snCustomDataOld.getSnCustomDataPk());
                         if(oldAssetCustomDataList != null && oldAssetCustomDataList.size() > 0) {
                             List<SnAssetCustomData> newSnAssetCustomList = new ArrayList<>();
-                            //List<Pair<Long, SnAssetCustomData>> oldSnAssetCustomDataPkNewAssetCustomDataList = new ArrayList<>();
                             for(SnAssetCustomData assetCustomData : oldAssetCustomDataList) {
                                 SnAssetCustomData newAssetCustomData = new SnAssetCustomData();
                                 PropertyHelper.copyProperties(assetCustomData, newAssetCustomData);
@@ -2181,16 +2180,13 @@ public class CustomDataCaptureService {
                                 newAssetCustomData.setWhoModified(userInfo.getLoginId());
                                 newAssetCustomData.setDateModified(now);
                                 newSnAssetCustomList.add(newAssetCustomData);
-                                //oldSnAssetCustomDataPkNewAssetCustomDataList.add(new Pair<>(assetCustomData.getSnAssetCustomDataPk(), newAssetCustomData));
                             }
                             if(session != null) {
                                 shopFloorDAO.saveOrUpdateObjects(session, newSnAssetCustomList);
                             } else {
                                 shopFloorDAO.saveOrUpdateObjects(newSnAssetCustomList);
                             }
-                            //updateGTAssetUsageRecordIfAssetChanged(oldSnAssetCustomDataPkNewAssetCustomDataList);
                         }
-
                     }
                 }
             }
