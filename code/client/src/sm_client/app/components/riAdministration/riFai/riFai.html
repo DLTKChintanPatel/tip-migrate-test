@@ -72,7 +72,7 @@
                 </div>
                 <div class="col-md-5 has-feedback">
                     <input id='riFai2' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.currentRecord.partRevision"
-                        [disabled]="!domain.isNewRecord || domain.riSetup?.ignorePartRev == 'T'"
+                        [disabled]="!domain.isNewRecord || domain.riSetup?.ignorePartRev == 'T'" capitalize="true"
                         (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:1')" >
                 </div>
             </div>
