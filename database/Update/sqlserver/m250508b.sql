@@ -2,8 +2,8 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: Enosis
-   date: 05/05/2024
-   versions: 10.19
+   date: 05/08/2025
+   version: 10.19
    issue:2368724
    desc: Add column SN_ASSET_CUSTOM_DATA_PK to GT_MASTER_USAGE table.       
 */
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm250505a'
+select @filename = 'm250508b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
 if @res = 1
