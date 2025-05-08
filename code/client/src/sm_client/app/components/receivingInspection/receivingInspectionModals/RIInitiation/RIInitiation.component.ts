@@ -566,7 +566,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "elementType":    "input",
                 "displayLabelID": "PART_REVISION",
                 "isVisible":      true,
-                "isReadOnly":     this.isFieldsReadOnly || this.domain.riSetup.allowModPartRev == 'F',
+                "isReadOnly":     this.isFieldsReadOnly || this.domain.riSetup.ignorePartRev == "T" || this.domain.riSetup.allowModPartRev == 'F',
                 "isRequired":     false,
                 "drawRedBorder":  this.domain.drawRedBorderRiIdent['partRevision'],
                 "dataSource":     this.inspectionParams,
