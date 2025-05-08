@@ -590,9 +590,9 @@ public class TemperatureControlledMaterialService {
                     materialAllocation.setTransactionSn(transactionSnValue);
                 }
 
-                if (transactionInRecord != null && inventoryRecord.getCoolerLifeMinutes() != null
-                        && materialAllocation.getRemainingCoolerMinutes() != null
-                        && transactionInRecord.getStorageType().equals("COOLER")) {
+                if (inventoryRecord != null && inventoryRecord.getCoolerLifeMinutes() != null
+                        && transactionInRecord != null && materialAllocation.getRemainingCoolerMinutes() != null
+                        && "COOLER".equals( transactionInRecord.getStorageType())) {
                     Date outDate = now;
                     Date inDate = transactionInRecord.getInDate();
                     long diffInMillies = 0;
@@ -1044,7 +1044,7 @@ public class TemperatureControlledMaterialService {
                         materialAllocationRecord.setTransactionSn(transactionSnUpdatedValue);
                     }
                     if (!isNullorEmpty(req.getStorageType())) {
-                        if (inventoryRecord.getCoolerLifeMinutes() != null
+                        if (inventoryRecord != null && inventoryRecord.getCoolerLifeMinutes() != null
                                 && materialAllocationRecord.getRemainingCoolerMinutes() != null
                                 && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
 
