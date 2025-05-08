@@ -194,7 +194,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     constructor ( public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain,ipInspectService: IpInspectService,
                   public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public sanitizer: DomSanitizer ) {
         super( 'ipInspectInspect', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService );
-        this.domain = ipinspectdomain;
     }
 
     ngOnInit(): void {
@@ -230,18 +229,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         this.focusId = "";
         this.isCriteriaChangesValidated = true;
-
-
-        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn &&
-            this.domain.ipSelectRow && (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk)) {
-            this.inspectionData = this.domain.inspectDetails;
-            this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
-            this.critRequiredTools = lodash.cloneDeep(this.domain.inspectDetails.critRequiredTools);
-            this.domain.setFlagChange( false );
-            this.activate();
-        } else {
-            this.getData();
-        }
 
         this.subscribeToEventQueueService(this.domain, "IP_RECORD_SAVE", (event) => {
             let rows = [];
@@ -299,6 +286,19 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.domain.selectedRowIndex = -1;
             this.getData();
         });
+
+
+        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn &&
+            this.domain.ipSelectRow && (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk)) {
+            this.inspectionData = this.domain.inspectDetails;
+            this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
+            this.critRequiredTools = lodash.cloneDeep(this.domain.inspectDetails.critRequiredTools);
+            this.domain.setFlagChange( false );
+            this.activate();
+        } else {
+            this.getData();
+        }
+
 
         this.retrievalMethods = [
             {
