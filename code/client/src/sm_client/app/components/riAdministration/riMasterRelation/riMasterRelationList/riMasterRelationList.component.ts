@@ -14,6 +14,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { RiMasterMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterMassUpdateRequestDTO.model';
 import { RiMaster } from 'src/sm_client/app/common/dataservice/domain/riMaster.model';
 import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
+import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
 	selector: 'ri-master-relation-list',
@@ -29,8 +30,9 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
     massUpdateParams: RiMaster;
     riMasterRelationList: RiMaster[];
 
-    constructor(private riMasterRelationListService: RiMasterRelationListService, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService) {
-        super("riMasterRelationList", riMasterRelationDomain, tipSharedService, riMasterRelationListService);
+    constructor(private riMasterRelationListService: RiMasterRelationListService, riMasterRelationDomain: RiMasterRelationDomain,
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
+        super("riMasterRelationList", riMasterRelationDomain, tipSharedService, riMasterRelationService);
 
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_MASTER_RELATION_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_MASTER_RELATION_LIST_GENERIC_NAME;

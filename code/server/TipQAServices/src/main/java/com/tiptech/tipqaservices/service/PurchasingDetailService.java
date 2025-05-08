@@ -370,25 +370,22 @@ public class PurchasingDetailService {
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         
         RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
-        
         inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForSpecificCriteria(businessUnits, 
-                riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), request, userInfo.getRestrictCustomer()));
+                riSetup.getIgnorePartRev(), riSetup.getSubstPartRev(), request, userInfo.getRestrictCustomer()));
         
         if (!StringHelper.isNullorEmpty(request.getCommodity())) { 
-            inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForCommodityToCommonCriteria(businessUnits, 
-                    riSetup.getReqCritApproval(), request));
+            inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForCommodityToCommonCriteria(businessUnits, request));
         }
 
         if (!StringHelper.isNullorEmpty(request.getPartGroup())) { 
-            inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForPartGroupToCommonCriteria(businessUnits, 
-                    riSetup.getReqCritApproval(), request));
+            inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForPartGroupToCommonCriteria(businessUnits, request));
         }
         
         List<String> clauseCodes = purchasingDetailDao.getClauseCodesWithHeader(businessUnits, request.getPoNumber(), request.getPoLine(), null);
         
         clauseCodes.stream().filter((clauseCode) -> (!StringHelper.isNullorEmpty(clauseCode))).forEachOrdered((clauseCode) -> {
             inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForClauseToCommonCriteria(businessUnits,
-                    riSetup.getReqCritApproval(), request, clauseCode));
+                    request, clauseCode));
         });
 
         response.setInspectionPlans(inspectionPlans);

@@ -15,13 +15,14 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../comm
 import { PartFamilyFindFormComponent, PartFamilyFindFormEvent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'ri-master-relation',
@@ -60,6 +61,10 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
         this.domain.onBusinessUnitUpdated(this.userData);
         this.getPwAdmin();
         this.getRiSetup();
+        
+        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+            this.executeNewRecordAction();
+        });
     }
 
     ngOnDestroy(): void {
@@ -67,7 +72,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     }
 
     getPwAdmin() {
-        if (this.objectIsEmpty(this.domain.riPwAdmin)) {
+        if (objectIsEmpty(this.domain.riPwAdmin)) {
             let params: pwAdminRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
@@ -86,19 +91,43 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     }
 
     getRiSetup () {
-        if ( !this.domain.riSetup ||  !this.domain.riSetup.risetupSn ) {
+        if (!this.domain.riSetup?.risetupSn) {
             let params: BusinessUnitOnlyRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
             this.riMasterRelationService.getRiSetup( params ).subscribe( data => {
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message) {
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.riSetup = data.riSetup;
                 }
             } );
         }
+    }
+
+    executeNewRecordAction(): void {
+        if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationskiplot")) {
+            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationskiplot";
+            this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.skipLotKeyRel);
+        } else if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationfirstreceipt")) {
+            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationfirstreceipt";
+            this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.firstRcptKeyRel);
+        } else {
+            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationsampling";
+            this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
+            this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
+        }
+        this.uiRouter.stateService.go(this.domain.newRecordNavigationState, {},  { "reload": this.domain.newRecordNavigationState });
+    }
+
+    enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string): void {
+        this.domain.partNumberDisabled = ["O", "F"].includes(parameter);
+        this.domain.supplierSiteCodeDisabled = ["M", "O"].includes(parameter);
+        this.domain.partFamilyDisabled = ["S", "M", "B", "O"].includes(parameter);
+        this.domain.manufacturerDisabled = ["S", "F"].includes(parameter);
+        this.domain.partRevisionDisabled = this.domain.partNumberDisabled
+            || this.domain.riSetup?.ignorePartRev == 'T'
+            || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling";
     }
 
     reactivateSelectedRecord() {
@@ -144,47 +173,52 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     }
 
     validateSupplierAndGetSiteCodes(checkSupplier = false) {
-        if (this.domain.record && this.domain.record.supplier && !this.domain.supplierSiteCodeDisabled) {
+        if (this.domain.record?.supplier && !this.domain.supplierSiteCodeDisabled) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.domain.record.supplier
             };
             this.riMasterRelationService.getSupplierName(params).subscribe(data => {
                 if (checkSupplier && data.message == "Invalid Supplier") {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_VALID_SUPPLIER;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox('PLEASE_ENTER_VALID_SUPPLIER', this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (checkSupplier && data.message && data.message != "Supplier Name") {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.siteCodeArray = data.siteCodeList ? data.siteCodeList : [];
+                    this.siteCodeArray = data.siteCodeList ?? [];
                     this.siteCodeArray.sort();
                 }
             });
         }
     }
 
-    findPartInformation () {
-        if (!isNullOrEmpty(this.domain.record.partNumber)) {
-            let params: ItemMasterRequestDTO = {
-                "partNumber":   this.domain.record.partNumber,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.riMasterRelationService.getPartNumberInfo( params ).subscribe( data =>{
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.itemMaster && data.itemMaster.partRevision) {
-                        this.domain.record.partRevision = data.itemMaster.partRevision;
-                    } else {
-                        this.domain.record.partRevision = "";
-                    }
-                }
-            } );
-        } else {
-            this.domain.record.partRevision = "";
+    findPartInformation(): void {
+        if (!this.domain.record.partNumber) {
+            this.domain.record.partRevision = null;
+            return;
         }
+        if (this.domain.riSetup.ignorePartRev == "T" 
+            || this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationsampling")) {
+            this.domain.record.partRevision = this.domain.riSetup.substPartRev;
+            return;
+        }
+        const params: ItemMasterRequestDTO = {
+            "partNumber":   this.domain.record.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.riMasterRelationService.getPartNumberInfo(params).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+            this.domain.record.partRevision = this.getPartRevision(data.itemMaster?.partRevision);
+        });
+    }
+
+    getPartRevision(partRevision: string): string {
+        return this.domain.riSetup.ignorePartRev == "T" 
+            || !partRevision?.trim()
+            || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
+            ? this.domain.riSetup.substPartRev
+            : partRevision;
     }
 
     openPartNumberFindForm() {
@@ -194,11 +228,9 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     }
 
     partNumberFindFormOkClick(rows: PartNumberFindFormEvent) {
-        if (rows && rows[0].partNumber) {
-            this.domain.record.partNumber = rows[0].partNumber;
-            this.domain.record.partCriticalityCode = rows[0].partCriticalityCode;
-            this.domain.record.partRevision = rows[0].partRevision;
-        }
+        this.domain.record.partNumber = rows[0].partNumber;
+        this.domain.record.partCriticalityCode = rows[0].partCriticalityCode;
+        this.domain.record.partRevision = this.getPartRevision(rows[0].partRevision);
     }
 
     openPartFamilyFindForm() {

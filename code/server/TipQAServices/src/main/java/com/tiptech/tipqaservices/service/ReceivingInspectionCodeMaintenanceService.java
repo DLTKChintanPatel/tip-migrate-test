@@ -707,7 +707,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                     return request;
                 }
             }
-            this.initializeOrUpdateRiCrit(request, riCriteria, riSetup);
             if(riCriteriaPk != 0){
                 riCriteria.setRiCriteriaPk(riCriteriaPk);
             }
@@ -1557,13 +1556,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             if ( request.isIsCreating() ) {
                 if( !request.isManufacturerDisabled() && !riMaster.getManufacturer().equals(riSetup.getDfltKeyRelVal())){
                     if(isNullorEmpty(riMaster.getManufacturer())){
-                        request.setMessage("INVALID_MANUFACTURER");
+                        request.setMessage("ENTER_VALID_MANUFACTURER");
                         return request;
                     }
                     else{
                         GManufacturer gManufacturer =  gManufacturerDAO.getManufacturer(riMaster.getManufacturer(), businessUnitList);
                         if(isNull(gManufacturer)){
-                            request.setMessage("INVALID_MANUFACTURER");
+                            request.setMessage("ENTER_VALID_MANUFACTURER");
                             return request;
                         }
                     }
@@ -1571,7 +1570,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 if( !request.isPartFamilyDisabled() && !riMaster.getPartFamily().equals(riSetup.getDfltKeyRelVal())){
                     List<String> pfList =  itemDAO.getPartFamilies(businessUnitList);
                     if(isNullorEmpty(riMaster.getPartFamily()) || isNull(pfList) || pfList.size() == 0 || !pfList.contains(riMaster.getPartFamily())){
-                        request.setMessage("INVALID_PART_FAMILY");
+                        request.setMessage("ENTER_VALID_PART_FAMILY");
                         return request;
                     }
                 }
@@ -1707,9 +1706,6 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             if (isNullorEmpty(riMaster.getPartFamily())) {
                 riMaster.setPartFamily(dfltKeyValue);
-            }
-            if (isNullorEmpty(riMaster.getPartRevision())) {
-                riMaster.setPartRevision(dfltKeyValue);
             }
         }
     }
@@ -2399,9 +2395,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
                 riCriteria.setPartNumber(qifPartInfo.getPartNumber());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())  && "F".equals(riSetup.getIgnorePartRev())) {
-                riCriteria.setPartRevision(qifPartInfo.getPartRevision());
-            }
+            riCriteria.setPartRevision(partRevision);
 
             riCriteria.setBusinessUnit(request.getBusinessUnit());
 
@@ -2554,20 +2548,17 @@ public class ReceivingInspectionCodeMaintenanceService {
         return riRecords;
     }
 
-    public RiSampleLevelSaveUpdateRequestDTO buildRiMasterSampleLevelDTO(RiRecord riRecord, RiSetup riSetup, String businessUnit, boolean isCreating, List<RiSampLevel> sampleRelations){
+    public RiSampleLevelSaveUpdateRequestDTO buildRiMasterSampleLevelDTO(RiRecord riRecord, RiSetup riSetup, String businessUnit){
         RiSampleLevelSaveUpdateRequestDTO response = new RiSampleLevelSaveUpdateRequestDTO();
-
         response.setBusinessUnit(businessUnit);
-        response.setIsCreatingRiMaster(isCreating);
-        response.setRiMaster(getRiMasterDefultBasedOnRiSetup(riSetup, riRecord.getPartNumber(), riRecord.getSupplier(),
-                riRecord.getSiteCode(), riRecord.getManufacturer(), riRecord.getPartFamily(), businessUnit,
-                riRecord.getPartRevision()));
-        response.setRiSampleLevelList(sampleRelations);
+        response.setIsCreatingRiMaster(true);
+        response.setRiMaster(getRiMasterDefaultBasedOnRiSetup(riSetup, riRecord.getPartNumber(), riRecord.getSupplier(),
+                riRecord.getSiteCode(), riRecord.getManufacturer(), riRecord.getPartFamily(), businessUnit));
         return response;
     }
 
-    public RiMaster getRiMasterDefultBasedOnRiSetup(RiSetup riSetup, String partNumber, String supplier, String siteCode,
-                                                    String manufacturer, String partFamily, String businessUnit, String partRevision){
+    public RiMaster getRiMasterDefaultBasedOnRiSetup(RiSetup riSetup, String partNumber, String supplier, String siteCode,
+                                                    String manufacturer, String partFamily, String businessUnit){
         RiMaster riMaster = new RiMaster();
         if("S".equals(riSetup.getAutoSampKeyRel())){
             riMaster.setPartNumber(partNumber);
@@ -2596,7 +2587,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             riMaster.setSiteCode(userInfo.getDefaultSiteCode());
         }
 
-        riMaster.setPartRevision(partRevision);
+        riMaster.setPartRevision(riSetup.getSubstPartRev());
         riMaster.setUseAsFirstRcpt("F");
         riMaster.setUseAsSkipLot("T");
         riMaster.setForceFOnNextR("F");
