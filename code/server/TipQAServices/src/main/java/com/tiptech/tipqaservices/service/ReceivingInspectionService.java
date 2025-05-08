@@ -787,59 +787,13 @@ public class ReceivingInspectionService {
 
     }
 
-    private String getCurrentLevel(Session session, String planCode, String busUnit, RiMaster riMaster, RiSetup riSetup) throws Throwable {
+    private String getCurrentLevel(String planCode, RiSampLevel sl, RiSetup riSetup) {
         String currentLevel = null;
-        switch(planCode) {
-            case "%":
-                return null;
-            case "F":
-                return null;
-            case "AUTO":
-                if(riMaster != null) {
-                    RiSampLevel sl = null;
-                    if(session != null) {
-                        sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, busUnit);
-                    } else {
-                        sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
-                    }
-                    currentLevel = (sl == null ? null : sl.getCurrLevel());
-                }
-                if(currentLevel == null) {
-                    currentLevel = riSetup.getRiInitAutoLevel();
-                }
-                break;
-            case "Z14":
-                if(riMaster != null) {
-                    RiSampLevel sl = null;
-                    if(session != null) {
-                        sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, busUnit);
-                    } else {
-                        sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
-                    }
-                    currentLevel = (sl == null ? null : sl.getCurrLevel());
-                }
-                if(currentLevel == null) {
-                    currentLevel = riSetup.getZ14InitSampLvl();
-                }
-                break;
-            case "1916":
-                if(riMaster != null) {
-                    RiSampLevel sl = null;
-                    if(session != null) {
-                        sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, busUnit);
-                    } else {
-                        sl = receivingDAO.getRiSampLevel(riMaster.getRiMasterPk(), planCode, busUnit);
-                    }
-                    currentLevel = (sl == null ? null : sl.getCurrLevel());
-                }
-                if(currentLevel == null) {
-                    currentLevel = "1916N";
-                }
-                break;
-            default:
-                break;
+        switch (planCode) {
+            case "AUTO" -> currentLevel = sl == null ? riSetup.getRiInitAutoLevel() : sl.getCurrLevel();
+            case "Z14" -> currentLevel = sl == null ? riSetup.getZ14InitSampLvl() : sl.getCurrLevel();
+            case "1916" -> currentLevel = sl == null ? "1916N" : sl.getCurrLevel();
         }
-
         return currentLevel;
     }
 
@@ -1769,13 +1723,12 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    private void setMasterKeyDefault(RiSetup riSetup, MasterKeySelectIF dto) {
-        dto.setPartNumber(riSetup.getDfltKeyRelVal());
-        dto.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"");
-        dto.setSupplier(riSetup.getDfltKeyRelVal());
-        dto.setSiteCode(riSetup.getDfltKeyRelVal());
-        dto.setManufacturer(riSetup.getDfltKeyRelVal());
-        dto.setPartFamily(riSetup.getDfltKeyRelVal());
+    private void setMasterKeyDefault(String dfltKeyRelVal, MasterKeySelectIF dto) {
+        dto.setPartNumber(dfltKeyRelVal);
+        dto.setSupplier(dfltKeyRelVal);
+        dto.setSiteCode(dfltKeyRelVal);
+        dto.setManufacturer(dfltKeyRelVal);
+        dto.setPartFamily(dfltKeyRelVal);
     }
 
     public MemoResponseDTO getMemoText ( InspectionMemoRequestDTO inspectionMemoRequestDTO ) {
@@ -1810,50 +1763,57 @@ public class ReceivingInspectionService {
         return memoResponseDTO;
     }
 
-    private void setMasterKeyRequest(RiRecord riRecord, String keyRel, String ignorePartRev, String busUnit, String useSiteCode, MasterKeySelectIF dto) {
+    private void setMasterKeyRequest(RiRecord riRecord, String use, RiSetup riSetup, String busUnit, String useSiteCode, MasterKeySelectIF dto) {
         dto.setBusinessUnit(busUnit);
+        String keyRel = null;
+        switch (use) {
+            case "A" -> keyRel = riSetup.getAutoSampKeyRel();
+            case "F" -> keyRel = riSetup.getFirstRcptKeyRel();
+            case "S" -> keyRel = riSetup.getSkipLotKeyRel();
+            default -> throw new IllegalArgumentException("Invalid use value: " + use);
+        }
 
-        switch(keyRel) {
-            case "S":
+        switch (keyRel) {
+            case "S" -> {
                 dto.setPartNumber(riRecord.getPartNumber());
-                if(!"T".equals(ignorePartRev)) {
+                if (!"T".equals(riSetup.getIgnorePartRev())) {
                     dto.setPartRevision(riRecord.getPartRevision());
                 }
                 dto.setSupplier(riRecord.getSupplier());
-                if("T".equals(useSiteCode)) {
+                if ("T".equals(useSiteCode)) {
                     dto.setSiteCode(riRecord.getSiteCode());
                 }
-                break;
-            case "M":
+            }
+            case "M" -> {
                 dto.setPartNumber(riRecord.getPartNumber());
-                if(!"T".equals(ignorePartRev)) {
+                if (!"T".equals(riSetup.getIgnorePartRev())) {
                     dto.setPartRevision(riRecord.getPartRevision());
                 }
                 dto.setManufacturer(riRecord.getManufacturer());
-                break;
-            case "B":
+            }
+            case "B" -> {
                 dto.setPartNumber(riRecord.getPartNumber());
-                if(!"T".equals(ignorePartRev)) {
+                if (!"T".equals(riSetup.getIgnorePartRev())) {
                     dto.setPartRevision(riRecord.getPartRevision());
                 }
                 dto.setSupplier(riRecord.getSupplier());
-                if("T".equals(useSiteCode)) {
+                if ("T".equals(useSiteCode)) {
                     dto.setSiteCode(riRecord.getSiteCode());
                 }
                 dto.setManufacturer(riRecord.getManufacturer());
-                break;
-            case "O":
-                dto.setManufacturer(riRecord.getManufacturer());
-                break;
-            case "F":
+            }
+            case "O" -> dto.setManufacturer(riRecord.getManufacturer());
+            case "F" -> {
                 dto.setPartFamily(riRecord.getPartFamily());
                 dto.setSupplier(riRecord.getSupplier());
-                if("T".equals(useSiteCode)) {
+                if ("T".equals(useSiteCode)) {
                     dto.setSiteCode(riRecord.getSiteCode());
                 }
-                break;
-            default:
-                break;
+            }
+            default -> throw new IllegalArgumentException("Invalid keyRel value: " + keyRel);
+        }
+        if ("T".equals(riSetup.getIgnorePartRev()) || "A".equals(use)) {
+            dto.setPartRevision(riSetup.getSubstPartRev());
         }
     }
 
@@ -1930,24 +1890,8 @@ public class ReceivingInspectionService {
                     template = riSkipLotTmplDAO.getRiSkipLotTmpl(session, businessUnit, newRiRecord.getPartGroup());
             }
 
-            String keyRel = null;
-            switch(use) {
-                case "A":
-                    keyRel = riSetup.getAutoSampKeyRel();
-                    break;
-                case "F":
-                    keyRel = riSetup.getFirstRcptKeyRel();
-                    break;
-                case "S":
-                    keyRel = riSetup.getSkipLotKeyRel();
-                    break;
-                default:
-                    break;
-            }
-
-            RIMasterRequestDTO rimastRequest = new RIMasterRequestDTO();
-            setMasterKeyDefault(riSetup, rimastRequest);
-            setMasterKeyRequest(newRiRecord, keyRel, riSetup.getIgnorePartRev(), busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), rimastRequest);
+            RIMasterRequestDTO rimastRequest = getRiMasterRequestDTO(newRiRecord, riSetup, busUnit,
+                    gBusinessUnit.getActivateSupplierBySiteCode(), use);
 
             riMaster = new RiMaster();
             riMaster.setAllowSkipLotTmpl("T");
@@ -1983,28 +1927,16 @@ public class ReceivingInspectionService {
     }
 
     public RiMaster getRiMaster(Session session, RiRecord riRecord, RiSetup riSetup, String busUnit, String activateBySiteCode, String use) {
-        String keyRel = null;
-        switch(use) {
-            case "A":
-                keyRel = riSetup.getAutoSampKeyRel();
-                break;
-            case "F":
-                keyRel = riSetup.getFirstRcptKeyRel();
-                break;
-            case "S":
-                keyRel = riSetup.getSkipLotKeyRel();
-                break;
-            default:
-                break;
-        }
+        RIMasterRequestDTO rimastRequest = getRiMasterRequestDTO(riRecord, riSetup, busUnit, activateBySiteCode, use);
+        return riMasterDAO.getRiMaster(session, rimastRequest);
+    }
 
-        RIMasterRequestDTO rimastRequest = new RIMasterRequestDTO();
-        setMasterKeyDefault(riSetup, rimastRequest);
-        setMasterKeyRequest(riRecord, keyRel, riSetup.getIgnorePartRev(), busUnit, activateBySiteCode, rimastRequest);
-
-        RiMaster riMaster = riMasterDAO.getRiMaster(session, rimastRequest);
-
-        return riMaster;
+    private RIMasterRequestDTO getRiMasterRequestDTO(RiRecord riRecord, RiSetup riSetup, String busUnit,
+                                                     String activateBySiteCode, String use) {
+        RIMasterRequestDTO riMasterRequest = new RIMasterRequestDTO();
+        setMasterKeyDefault(riSetup.getDfltKeyRelVal(), riMasterRequest);
+        setMasterKeyRequest(riRecord, use, riSetup, busUnit, activateBySiteCode, riMasterRequest);
+        return riMasterRequest;
     }
 
     private void applySkipLotTemplateUpdatesIntoRiMaster(Session session, RiMaster riMaster, String partGroup, String businessUnit, boolean isFromInterface) throws Exception {
@@ -2477,9 +2409,9 @@ public class ReceivingInspectionService {
     }
 
     private void addCriteriaRows(Session session, boolean doSave, ReceiverResult receiverResult, List<RiNumResult> numList,
-                                 RiRecord riRecord, RiSetup riSetup, RiMaster riMaster, long ordCnt, InspectionPlanDTO dto,
+                                 RiRecord riRecord, RiSetup riSetup, RiSampLevel riSampLevel, long ordCnt, InspectionPlanDTO dto,
                                  List<RiTransact> transactList, List<String> buList, boolean fromInitiation, boolean isFromInterface) throws Throwable {
-        setReceiverResulProperties(session, doSave, receiverResult, riRecord, riSetup, riMaster, ordCnt, dto, fromInitiation);
+        setReceiverResulProperties(session, doSave, receiverResult, riRecord, riSetup, riSampLevel, ordCnt, dto, fromInitiation);
         if(doSave) {
             if (!"H".equals(receiverResult.getCritType())) { //Do not save hidden criteria
                 riResultDAO.saveReceiverResult(session, receiverResult, riRecord.getInspOrigin(), riRecord.getRisn());
@@ -2494,7 +2426,7 @@ public class ReceivingInspectionService {
     }
 
     void setReceiverResulProperties(Session session, boolean doSave, ReceiverResult receiverResult, RiRecord riRecord, RiSetup riSetup,
-                                    RiMaster riMaster, long ordCnt, InspectionPlanDTO dto, boolean fromInitiation) throws Throwable {
+                                    RiSampLevel riSampLevel, long ordCnt, InspectionPlanDTO dto, boolean fromInitiation) throws Throwable {
         copyProperties(dto, receiverResult);
         String businessUnit = riRecord.getBusinessUnit();
         receiverResult.setCritRev(!isNull(dto.getCritRev()) ? dto.getCritRev() : 0L);
@@ -2532,19 +2464,12 @@ public class ReceivingInspectionService {
         receiverResult.setPlanCode(planCode);
         boolean discontinueSampling = false;
 
-        String currentLevel = this.getCurrentLevel(session, planCode, businessUnit, riMaster, riSetup);
-
-        if(!isNull(riMaster)) {
-            RiSampLevel sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, businessUnit);
-            if(sl == null && isValidPlanCode(planCode)){
-                sl = getNewCreatedRiSampLevel(riMaster.getRiMasterPk(), riMaster.getBusinessUnit(), planCode, currentLevel);
-            }
-            discontinueSampling = fromInitiation
-                    && sl != null
-                    && "T".equals(sl.getDiscontinue())
-                    && ("Z14".equals(planCode)
-                    || "1916".equals(planCode));
-        }
+        String currentLevel = this.getCurrentLevel(planCode, riSampLevel, riSetup);
+        discontinueSampling = fromInitiation
+                && riSampLevel != null
+                && "T".equals(riSampLevel.getDiscontinue())
+                && ("Z14".equals(planCode)
+                || "1916".equals(planCode));
 
         if(discontinueSampling) {
             currentLevel = "%";
@@ -2703,42 +2628,8 @@ public class ReceivingInspectionService {
 
         List<RICriteriaRecordDTO> recList = new ArrayList<>();
         List<RiTransact> transactList = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), businessUnit);
-        // convert to RICriteriaRecordDTO
+        saveRiReceiverClauses(req, riRecord, buList, session);
         if(req.isInitialize() || req.isPreview()) {
-            Set<String> clauses = new HashSet<>();
-            List<PoLineClauseCodeRelationDTO> poClauses = null;
-            List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
-            if (StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
-                poClauses = receivingDAO.getPoLineClauseCodesForRiInitiation(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
-            }
-            if (StringUtils.isNotEmpty(riRecord.getPartGroup())) {
-                pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);
-            }
-
-            // Clauses
-            if (req.isInitialize()) {
-                if (poClauses != null) {
-                    for (PoLineClauseCodeRelationDTO poDto : poClauses) {
-                        if (clauses.contains(poDto.getClauseCode())) {
-                            continue;
-                        }
-                        copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
-                        clauses.add(poDto.getClauseCode());
-                    }
-                }
-                if (pgrpClauses != null) {
-                    for (PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
-                        if (clauses.contains(pgDto.getClauseCode())) {
-                            continue;
-                        }
-                        copyClause(session, riRecord.getRisn(), businessUnit, pgDto.getClauseCode(), pgDto.getClauseMtsn(), pgDto.getOrigBusinessUnit(), pgDto.getAttachmentGrp());
-                        clauses.add(pgDto.getClauseCode());
-                    }
-                }
-            }
-            /**
-             *
-             */
             List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord, "T".equals(req.getFaiIncomplete()), isFromInterface);
             response = checkIfInspectionPlanDTOisEmptyOrNot(res, riSetup, gBusinessUnit, businessUnit, session, buList);
             if(!isNullorEmpty(response.getMessage())) {
@@ -2752,21 +2643,15 @@ public class ReceivingInspectionService {
                 busUnit = gBusinessUnit.getBusinessUnit();
             }
 
-            RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "A");
-            if(riMaster == null){
-                String riMasterBU = "T".equals(gBusinessUnit.getControlInspectionsAtMbu()) ?
-                        businessUnitService.getValidParentBu(gBusinessUnit) : businessUnit;
-                RiSampleLevelSaveUpdateRequestDTO riMasterCreateRequest = riCodeMaintenanceService.buildRiMasterSampleLevelDTO(riRecord, riSetup, riMasterBU, true, null);
-                RiSampleLevelSaveUpdateRequestDTO riMasterCreateResponse = riCodeMaintenanceService.saveUpdateRiSampleLevel(riMasterCreateRequest);
-                riMaster = riMasterCreateResponse.getRiMaster();
-            }
+            List<RiSampLevel> riSampLevelList = getRiSampLevelList(session, riRecord, riSetup, gBusinessUnit, busUnit);
 
-            //
             long ordCnt = 0;
 
             //filter
             this.filterSpecificCriteria(res, riRecord.getLotQty());
             for(InspectionPlanDTO dto : res) {
+                RiSampLevel riSampLevel = findOrCreateSamplingLevelForPlan(riRecord, riSetup, riSampLevelList,
+                        gBusinessUnit, dto.getPlanCode(), busUnit);
                 ReceiverResult receiverResult;
                 if ("S".equals(riRecord.getInspOrigin())) {
                     receiverResult = new RiSrcResult();
@@ -2778,7 +2663,7 @@ public class ReceivingInspectionService {
 
                 ordCnt += 10;
                 logger.debug(" aaCriteriaRows start--------------");
-                addCriteriaRows(session, req.isInitialize(), receiverResult, numList, riRecord, riSetup, riMaster,
+                addCriteriaRows(session, req.isInitialize(), receiverResult, numList, riRecord, riSetup, riSampLevel,
                         ordCnt, dto, transactList, buList, req.isInitialize(), isFromInterface);
                 logger.debug(" aaCriteriaRows end--------------");
                 if(!"H".equals(receiverResult.getCritType())) {
@@ -2866,7 +2751,7 @@ public class ReceivingInspectionService {
         if (!req.isPreview() && !req.isInitialize()) {
             return;
         }
-        if(req.isPreview()) {
+        if (req.isPreview()) {
             riRecord.setReceiverNum(req.getReceiverNum());
             riRecord.setPartNumber(req.getPartNumber());
             riRecord.setCommRefNum(req.getCommRefNum());
@@ -3042,6 +2927,130 @@ public class ReceivingInspectionService {
             return response;
         }
         return response;
+    }
+
+    private void saveRiReceiverClauses(RICriteriaRequestDTO req, RiRecord riRecord, List<String> buList, Session session) throws Exception {
+        if (!req.isInitialize()) {
+            return;
+        }
+        Set<String> clauses = new HashSet<>();
+        List<PoLineClauseCodeRelationDTO> poClauses = null;
+        List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
+        if (StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
+            poClauses = receivingDAO.getPoLineClauseCodesForRiInitiation(session, buList, riRecord.getPoNumber(),
+                    riRecord.getLineNumber(), riRecord.getReleaseNum());
+        }
+        if (StringUtils.isNotEmpty(riRecord.getPartGroup())) {
+            pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);
+        }
+
+        if (poClauses != null) {
+            for (PoLineClauseCodeRelationDTO poDto : poClauses) {
+                if (clauses.contains(poDto.getClauseCode())) {
+                    continue;
+                }
+                copyClause(session, riRecord.getRisn(), req.getBusinessUnit(), poDto.getClauseCode(), poDto.getClauseMtsn(),
+                        poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
+                clauses.add(poDto.getClauseCode());
+            }
+        }
+        if (pgrpClauses != null) {
+            for (PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
+                if (clauses.contains(pgDto.getClauseCode())) {
+                    continue;
+                }
+                copyClause(session, riRecord.getRisn(), req.getBusinessUnit(), pgDto.getClauseCode(), pgDto.getClauseMtsn(),
+                        pgDto.getOrigBusinessUnit(), pgDto.getAttachmentGrp());
+                clauses.add(pgDto.getClauseCode());
+            }
+        }
+    }
+
+    private List<RiSampLevel> getRiSampLevelList(Session session, RiRecord riRecord, RiSetup riSetup,
+                                                 GBusinessUnit gBusinessUnit, String busUnit) {
+        RIMasterRequestDTO req = getRiMasterRequestDTO(riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "A");
+        return riMasterDAO.getRiSampLevelList(session, req);
+    }
+
+    /**
+     * Finds an existing sampling level for a given plan code or creates a new one if none exists.
+     * The method follows a specific hierarchy to find the appropriate sampling level:
+     * 1. First tries to find a sampling level with the substitute part revision from riSetup
+     * 2. Then tries to find a sampling level matching the part revision from riRecord
+     * 3. Then looks for a sampling level with null or empty part revision
+     * 4. If none of the above match, returns the first sampling level in the filtered list
+     * 5. If no sampling levels exist for the plan code, creates a new one
+     *
+     * @param riRecord The receiving inspection record
+     * @param riSetup The receiving inspection setup configuration
+     * @param riSampLevelList List of existing sampling levels to search through
+     * @param gBusinessUnit The business unit configuration
+     * @param planCode The plan code to find or create a sampling level for
+     * @param busUnit The business unit identifier
+     * @return A RiSampLevel object matching the criteria or a newly created one, null if plan code is invalid
+     * @throws Exception If an error occurs during the creation of a new sampling level
+     */
+    private RiSampLevel findOrCreateSamplingLevelForPlan(RiRecord riRecord, RiSetup riSetup, List<RiSampLevel> riSampLevelList,
+                                                         GBusinessUnit gBusinessUnit, String planCode, String busUnit) throws Exception {
+        if (!isValidPlanCodeForSampling(planCode)) {
+            return null;
+        }
+
+        List<RiSampLevel> filteredList = riSampLevelList.stream().filter(level -> level.getPlanCode().equals(planCode)).toList();
+        RiSampLevel riSampLevel = filteredList.stream().filter(level -> level.getPartRevision().equals(riSetup.getSubstPartRev()))
+                .findFirst().orElse(null);
+        if (riSampLevel != null) {
+            return riSampLevel;
+        }
+
+        riSampLevel = filteredList.stream().filter(level -> level.getPartRevision().equals(riRecord.getPartRevision()))
+                .findFirst().orElse(null);
+        if (riSampLevel != null) {
+            return riSampLevel;
+        }
+
+        riSampLevel = filteredList.stream().filter(level -> isNullorEmpty(level.getPartRevision()))
+                .findFirst().orElse(null);
+        if (riSampLevel != null) {
+            return riSampLevel;
+        }
+
+        if (!filteredList.isEmpty()) {
+            return filteredList.get(0);
+        }
+
+        RiMaster riMaster = getRiMaster(riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "A");
+        if (riMaster == null) {
+            RiSampleLevelSaveUpdateRequestDTO riMasterCreateRequest = riCodeMaintenanceService.buildRiMasterSampleLevelDTO(riRecord, riSetup, busUnit);
+            RiSampleLevelSaveUpdateRequestDTO riMasterCreateResponse = riCodeMaintenanceService.saveUpdateRiSampleLevel(riMasterCreateRequest);
+            riMaster = riMasterCreateResponse.getRiMaster();
+        }
+
+        if (riMaster != null) {
+            String currentLevel = getCurrentLevel(planCode, null, riSetup);
+            riSampLevel = getNewRiSampLevel(riMaster.getRiMasterPk(), busUnit, planCode, currentLevel);
+            riSampLevel.setPartRevision(riSetup.getSubstPartRev());
+            riSampLevelList.add(riSampLevel);
+        }
+
+        return riSampLevel;
+    }
+
+    public boolean isValidPlanCodeForSampling(String planCode) {
+        return "AUTO".equals(planCode) || "Z14".equals(planCode) || "1916".equals(planCode);
+    }
+
+    public RiSampLevel getNewRiSampLevel(long riMasterPk, String businessUnit, String planCode, String currentLevel) throws Exception {
+        RiSampLevel riSampLevel = new RiSampLevel();
+        riSampLevel.setBusinessUnit(businessUnit);
+        riSampLevel.setPlanCode(planCode);
+        riSampLevel.setrStatus("A");
+        riSampLevel.setCurrLevel(currentLevel);
+        riSampLevel.setUseAsSamp("T");
+        riSampLevel.setDiscontinue("F");
+        riMasterDAO.saveUpdateRiSmapleLevel(List.of(riSampLevel), riMasterPk);
+        riSampLevel = receivingDAO.getRiSampLevel(riMasterPk, planCode, businessUnit);
+        return riSampLevel;
     }
 
     private void populateRiNumResultForRiRecordsWithStartedState(Session session, RiRecord riRecord, String businessUnit, List<InspectionPlanDTO> res, List<RiTransact> transactList, boolean isFromInterface, boolean shouldPopulateAdditionalCrit) throws Throwable {
@@ -6016,7 +6025,10 @@ public class ReceivingInspectionService {
         } else {
             busUnit = gBusinessUnit.getBusinessUnit();
         }
-        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+
+        List<RiSampLevel> riSampLevelList = getRiSampLevelList(session, riRecord, riSetup, gBusinessUnit, busUnit);
+        RiSampLevel riSampLevel = findOrCreateSamplingLevelForPlan(riRecord, riSetup, riSampLevelList, gBusinessUnit,
+                dto.getPlanCode(), busUnit);
 
         List<RICriteriaRecordDTO> recList = new ArrayList<>();
 
@@ -6054,8 +6066,8 @@ public class ReceivingInspectionService {
 
         List<RiNumResult> numList = new ArrayList<>();
 
-        boolean doSave = true;
-        addCriteriaRows(session, doSave, receiverResult, numList, riRecord, riSetup, riMaster, ordCnt, dto, transactList, buList, false, false);
+        addCriteriaRows(session, true, receiverResult, numList, riRecord, riSetup, riSampLevel, ordCnt, dto,
+                transactList, buList, false, false);
 
         for(RiNumResult numRes : numList) {
             RICriteriaRecordDTO critRec = new RICriteriaRecordDTO();
@@ -9784,26 +9796,6 @@ public class ReceivingInspectionService {
         return traceabilityInformation;
     }
 
-    public RiSampLevel getNewCreatedRiSampLevel(long riMasterPk, String businessUnit, String planCode, String currentLevel) throws Exception {
-        List<RiSampLevel> sampleRelations = new ArrayList<>();
-        RiSampLevel newSampRelation = new RiSampLevel();
-        newSampRelation.setBusinessUnit(businessUnit);
-        newSampRelation.setPlanCode(planCode);
-        newSampRelation.setrStatus("A");
-        newSampRelation.setCurrLevel(currentLevel);
-        newSampRelation.setUseAsSamp("T");
-        newSampRelation.setDiscontinue("F");
-
-        sampleRelations.add(newSampRelation);
-        riMasterDAO.saveUpdateRiSmapleLevel(sampleRelations, riMasterPk);
-        newSampRelation = receivingDAO.getRiSampLevel(riMasterPk, planCode, businessUnit);
-        return newSampRelation;
-    }
-
-    public boolean isValidPlanCode(String planCode){
-        return "AUTO".equals(planCode) || "Z14".equals(planCode) || "1916".equals(planCode);
-    }
-
     public void processDestroyedQTYForReceiver(BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu, String hostOrderNumber) throws Exception {
         if("Accept".equalsIgnoreCase(bu.getMrpDispositionCode())){
             saveGHostTables(riRecordQtyDestroyed, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
@@ -9867,80 +9859,6 @@ public class ReceivingInspectionService {
         return true;
     }
 
-//    private BigDecimal calculateReceiverTraceableElements(RiRecord riRecord) {
-//        BigDecimal result = BigDecimal.ZERO;
-//        if(riRecord.getQtyAccepted() != null) {
-//            result = result.add(riRecord.getQtyAccepted());
-//        }
-//        if(riRecord.getQtyRejected() != null) {
-//            result = result.add(riRecord.getQtyRejected());
-//        }
-//        if(riRecord.getQtyDestroyed() != null) {
-//            result = result.add(riRecord.getQtyDestroyed());
-//        }
-//        if(riRecord.getQtyMrb() != null) {
-//            result = result.add(riRecord.getQtyMrb());
-//        }
-//        if(riRecord.getQtyScrap() != null) {
-//            result = result.add(riRecord.getQtyScrap());
-//        }
-//        return result;
-//    }
-//
-//    private boolean checkWarehouseForReceiverAutomation(RiRecord riRecord, GBusinessUnit businessUnit) {
-//        return !isNull(riRecord.getWarehouse()) &&  "T".equals(businessUnit.getAutoProcessRiWarehouse());
-//
-//    }
-
-//    private boolean checkSupplierOrPartCertificationForReceiverAutomation(RiRecord riRecord, RiSetup riSetup, GBusinessUnit gBusinessUnit) {
-//        boolean partCertificationStatus = false;
-//        if(riSetup == null) {
-//            return false;
-//        }
-//        GHostVendorPncert gHostVendorPncert = supplierPartCertificationsDAO.getGHostVendorPnCert(riRecord.getSupplier(),
-//                riRecord.getSupplierPartNumber(), riRecord.getBusinessUnit(),riRecord.getSiteCode(), riRecord.getHostOrganization());
-//        boolean supplierCertificationStatus = !isNull(gHostVendorPncert) && "T".equals(gHostVendorPncert.getCertificationFlag());
-//
-//        List<SrPnCert> partCertifications = supplierPartCertificationsDAO.getPartCertifications(riRecord.getSupplier(),
-//                riRecord.getSiteCode(), riRecord.getBusinessUnit(), true);
-//
-//        for(SrPnCert srPnCert : partCertifications) {
-//            partCertificationStatus = partCertificationStatus || "F".equals(srPnCert.getCertificationFlag());
-//        }
-//
-//        boolean siteCodeEnabled = "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
-//        if(siteCodeEnabled && riRecord.getSiteCode() == null) {
-//            return false;
-//        }
-//        boolean shouldValidateSupplierPart = "T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF());
-//        if (shouldValidateSupplierPart) {
-//            if(!supplierCertificationStatus) {
-//                return false;
-//            }
-//            return partCertificationStatus;
-//        }
-//        if("S".equals(riSetup.getUseSupOrPnCert())) {
-//            return supplierCertificationStatus;
-//        }
-//        if("P".equals(riSetup.getUseSupOrPnCert())) {
-//            return partCertificationStatus;
-//        }
-//        if("B".equals(riSetup.getUseSupOrPnCert())) {
-//            return supplierCertificationStatus && partCertificationStatus;
-//        }
-//        return false;
-//    }
-
-//
-//    private boolean checkSourceInspectionForAutomation(RiRecord riRecord) {
-//        List<RiRecord> sourceInspectionRecords = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(),
-//                riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
-//        if(sourceInspectionRecords == null || sourceInspectionRecords.isEmpty()) {
-//            return false;
-//        }
-//        return true;
-//    }
-//
     public boolean validateReceiverForAutomation(RiRecord riRecord, RiSetup riSetup, GBusinessUnit businessUnit) {
         List<String> businessUnitList = getBusinessUnitList(businessUnit);
         if("T".equals(riSetup.getManPartNumValidate())) {
