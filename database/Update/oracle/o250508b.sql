@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: Enosis
    date: 05/08/2025
-   version: 10.19
+   version: 10.19.2
    issue:2368724
    desc: Add column SN_ASSET_CUSTOM_DATA_PK to GT_MASTER_USAGE table.       
 */
@@ -18,7 +18,7 @@ DECLARE
 
 BEGIN
 	filename := 'o250508b';
-	res := update_begin_step(filename, '10.19');
+	res := update_begin_step(filename, '10.19.2');
 	IF res = 1 then
 		BEGIN
 			dbms_output.put_line(concat('skipped ', filename));
