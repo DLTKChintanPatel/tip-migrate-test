@@ -88,7 +88,7 @@
             <label class="ng-binding">{{vari[0].INVENTORY_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
-            <select id='tcmTransactionOutDropdown1' class="form-control required-field" (ngModelChange)="inventoryStatusChanged()"
+            <select id='tcmTransactionOutDropdown1' class="form-control required-field"
                 [(ngModel)]="currentRecord.inventoryStatus"
                 (ngModelChange)="inventoryStatusChanged()"
                 [disabled]="screenReadOnly === true"

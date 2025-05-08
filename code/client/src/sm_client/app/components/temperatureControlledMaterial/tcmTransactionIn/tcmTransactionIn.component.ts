@@ -996,10 +996,10 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             this.currentRecord.toolNum = row.toolNum;
             this.currentRecord.storageType = row.storageType;
         } else {
-            this.currentRecord.toolNum = null;
-            this.currentRecord.storageType = null;
+            this.currentRecord.toolNum = '';
+            this.currentRecord.storageType = '';
         }
-        this.currentRecord.stockRoomLocation = null;
+        this.currentRecord.stockRoomLocation = '';
         this.filterStockRoomLocationDropDownList(row);
     }
 
