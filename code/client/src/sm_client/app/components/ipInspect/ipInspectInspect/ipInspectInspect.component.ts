@@ -126,6 +126,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     customDataCalcGridConfig:TipGridConfig<any>;
     ipFaiDetailGridConfig: TipGridConfig<IpFirstReceipt>;
     isCriteriaChangesValidated: boolean;
+    gridConfigInitialized: boolean = false;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set InfoDrilDownFindFormInit(e: TipInfoDrilldownComponent) {
@@ -193,6 +194,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     constructor ( public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain,ipInspectService: IpInspectService,
                   public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public sanitizer: DomSanitizer ) {
         super( 'ipInspectInspect', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService );
+        this.domain = ipinspectdomain;
     }
 
     ngOnInit(): void {
@@ -343,6 +345,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.domain.setSelectedRowIndex.bind(this.domain)
         );
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        if(!this.gridConfigInitialized && this?.ipType && this?.inspectionData?.ipRec && this?.domain?.inspectDetails?.ipPwadmin){
+            this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
+            this.gridConfigInitialized = true;
+        }
     }
 
     activate () {
@@ -359,7 +365,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.ipFaiDetailGridData = [];
         this.ipType = this.inspectionData.ipTypeObj;
         this.setMeasurementFailed(this.domain.ipInspectInspectionGridData);
-        this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
+        if(!this.gridConfigInitialized){
+            this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
+            this.gridConfigInitialized = true;
+        }
         if (this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
