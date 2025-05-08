@@ -1941,21 +1941,6 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     public RiSampLevel getRiSampLevel(Session session, Long masterPk, String planCode, String busUnit) {
-
-//        CriteriaBuilder builder = session.getCriteriaBuilder();
-//        CriteriaQuery<RiSampLevel> criteria = builder.createQuery(RiSampLevel.class);
-//        Root<RiSampLevel> root = criteria.from(RiSampLevel.class);
-//        criteria.select(root).where(
-//                builder.equal(root.get("businessUnit"), busUnit),
-//                builder.equal(root.get("planCode"), planCode),
-//                builder.equal(root.get("riMasterPk"), masterPk)
-//        );
-//        RiSampLevel response = null;
-//        try {
-//            response = session.createQuery(criteria).getSingleResult();
-//        } catch (NoResultException e) {
-//            response = null;
-//        }
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit, "riSampLevelId"));
