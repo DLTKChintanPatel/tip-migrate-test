@@ -2492,4 +2492,11 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameterList("cmEngChngReqRelPkList", cmEngChngReqRelPkList);
         return query.list();
     }
+
+    // get record from GUiElements using gUiElementsPk
+    public GUiElements getGUiElementsByElementPk(long gUiElementsPk, Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GUiElementsPk", gUiElementsPk));
+        return querySingle(session, GUiElements.class, conditions);
+    }
 }
