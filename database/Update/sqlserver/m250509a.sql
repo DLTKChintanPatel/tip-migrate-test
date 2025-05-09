@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
     mods by: Enosis
-       date: 04/10/2025
+       date: 05/09/2025
    versions: 10.19.2
       issue: 2362178
        desc: Add "Host Last Import Date" in SM > Supplier Management Query Builder Dropdown and Quick Find Dropdown
  */
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm250410a'
+select @filename = 'm250509a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.2';
 if @res = 1

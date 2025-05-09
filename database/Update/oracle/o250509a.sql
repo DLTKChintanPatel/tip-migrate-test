@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
     mods by: Enosis
-       date: 04/10/2025
+       date: 05/09/2025
    versions: 10.19.2
       issue: 2362178
        desc: Add "Host Last Import Date" in SM > Supplier Management Query Builder Dropdown and Quick Find Dropdown
@@ -12,7 +12,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o250410a';
+  filename := 'o250509a';
   res := update_BEGIN_step(filename, '10.19.2');
   IF res = 1 then
     BEGIN
