@@ -1693,18 +1693,18 @@ public class QueryService {
     }
 
     private void checkAndAddSkipUtcConversionKeys(String colName, QueryOptionsDTO dto, String temp, String temp2) {
-        if (dto == null) {
+        if (isNull(dto)) {
             return;
         }
 
         String[] colValues = colName.split("[.]");
         if (colValues.length == 2 && HOST_LAST_IMPORT_DATE.equals(colValues[1])) {
-            if (temp != null && !temp.isEmpty()) {
+            if (!isNull(temp) && !temp.isEmpty()) {
                 String keyName = temp.startsWith(":") ? temp.substring(1) : temp;
                 dto.addSkipUtcConversionKey(keyName);
             }
 
-            if (temp2 != null && !temp2.isEmpty()) {
+            if (!isNull(temp2) && !temp2.isEmpty()) {
                 String keyName = temp2.startsWith(":") ? temp2.substring(1) : temp2;
                 dto.addSkipUtcConversionKey(keyName);
             }
