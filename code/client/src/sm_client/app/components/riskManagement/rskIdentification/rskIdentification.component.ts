@@ -154,8 +154,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.saveData(false);
         });
 
-        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
-            this.subscribeForRecordLockNotification();
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {          
             this.initializeRskIdentificationFields();
         });
 
@@ -220,6 +219,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.rskSupplier.isReadOnly", false));
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.subscribeForRecordLockNotification();
         });
     }
 
@@ -536,7 +536,6 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 if(data && data.rskData) {
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
-                this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 if (this.dmWhereUsedDataChanged) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
