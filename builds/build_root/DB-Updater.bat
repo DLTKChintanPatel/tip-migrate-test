@@ -1,2 +1,2 @@
 cd /d "%~dp0"
-start "" java -jar DB-Updater.jar
+start javaw -jar DB-Updater.jar
