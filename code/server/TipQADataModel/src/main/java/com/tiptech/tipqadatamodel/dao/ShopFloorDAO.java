@@ -4511,4 +4511,12 @@ public class ShopFloorDAO extends BaseDAO {
         }
         return queryList(SFEToolUsage.class, conditions);
     }
+
+    public void deleteOldSnAssetCustomDataBySnCustomDataOldPkAndGroupNo (long snCustomDataPk, long groupNo) {
+        // Delete old SN_ASSET_CUSTOM_DATA records
+        StringBuilder sql = new StringBuilder();
+        sql.append("DELETE FROM SN_ASSET_CUSTOM_DATA WHERE SN_CUSTOM_DATA_PK = :snCustomDataPk AND GROUP_NO = :groupNo");
+        Session session = sessionFactory.getCurrentSession();
+        session.createNativeQuery(sql.toString()).setParameter("snCustomDataPk", snCustomDataPk).setParameter("groupNo", groupNo).executeUpdate();
+    }
 }
