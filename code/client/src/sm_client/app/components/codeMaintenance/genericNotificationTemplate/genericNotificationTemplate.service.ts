@@ -296,6 +296,77 @@ export class GenericNotificationTemplateService {
             ];
         }
 
+        if (moduleType == 'FME') {
+            return [
+                { 'displayKey': 'FME Number', 'displayValue': 'FME Number' },
+                { 'displayKey': 'FME Type', 'displayValue': 'FME Type' },
+                { 'displayKey': 'FME Status', 'displayValue': 'FME Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Who Modified', 'displayValue': 'Who Modified' },
+                { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
+                { 'displayKey': 'FME Who Resp', 'displayValue': 'FME Who Resp' },
+                { 'displayKey': 'FME Who Resp Details', 'displayValue': 'FME Who Resp Details' },
+                { 'displayKey': 'Task Item', 'displayValue': 'Task Item' },
+                { 'displayKey': 'Task Functions', 'displayValue': 'Task Functions' },
+                { 'displayKey': 'Task Requirements', 'displayValue': 'Task Requirements' },
+                { 'displayKey': 'Task Failure Mode', 'displayValue': 'Task Failure Mode' },
+                { 'displayKey': 'Task Effects', 'displayValue': 'Task Effects' },
+                { 'displayKey': 'Task Severity', 'displayValue': 'Task Severity' },
+                { 'displayKey': 'Task Class', 'displayValue': 'Task Class' },
+                { 'displayKey': 'Task Causes', 'displayValue': 'Task Causes' },
+                { 'displayKey': 'Task Prevention Control', 'displayValue': 'Task Prevention Control' },
+                { 'displayKey': 'Task Occurrence', 'displayValue': 'Task Occurrence' },
+                { 'displayKey': 'Task Detection Control', 'displayValue': 'Task Detection Control' },
+                { 'displayKey': 'Task Detection', 'displayValue': 'Task Detection' },
+                { 'displayKey': 'Task CA Required', 'displayValue': 'Task CA Required' },
+                { 'displayKey': 'Task CA Number', 'displayValue': 'Task CA Number' },
+                { 'displayKey': 'Task CA Status', 'displayValue': 'Task CA Status' },
+                { 'displayKey': 'Task RPN', 'displayValue': 'Task RPN' },
+                { 'displayKey': 'Task Action', 'displayValue': 'Task Action' },
+                { 'displayKey': 'Task Assigned To', 'displayValue': 'Task Assigned To' },
+                { 'displayKey': 'Task Assigned To Details', 'displayValue': 'Task Assigned To Details' },
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' },
+                { 'displayKey': 'Task Date Extended', 'displayValue': 'Task Date Extended' },
+                { 'displayKey': 'Task Re-Evaluation Severity', 'displayValue': 'Task Re-Evaluation Severity' },
+                { 'displayKey': 'Task Re-Evaluation Occurrence', 'displayValue': 'Task Re-Evaluation Occurrence' },
+                { 'displayKey': 'Task Re-Evaluation Detection', 'displayValue': 'Task Re-Evaluation Detection' },
+                { 'displayKey': 'Task Next Escalation Due Date', 'displayValue': 'Task Next Escalation Due Date' },
+                { 'displayKey': 'Task Last Escalation ID', 'displayValue': 'Task Last Escalation ID' },
+                { 'displayKey': 'Task Date Completed', 'displayValue': 'Task Date Completed' },
+                { 'displayKey': 'Task Completed By', 'displayValue': 'Task Completed By' },
+                { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
+                { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
+            ];
+        }
+
+        if (moduleType == 'RSK') {
+            return [
+                { 'displayKey': 'RSK Number', 'displayValue': 'RSK Number' },
+                { 'displayKey': 'RSK Status', 'displayValue': 'RSK Status' },
+                { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
+                { 'displayKey': 'Assign To', 'displayValue': 'Assign To' },
+                { 'displayKey': 'Assign To Details', 'displayValue': 'Assign To Details' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Revised By', 'displayValue': 'Revised By' },
+                { 'displayKey': 'Revised By Details', 'displayValue': 'Revised By Detail' },
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'RSK Summary', 'displayValue': 'RSK Summary' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task_Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'RSK Date Due', 'displayValue': 'RSK Date Due' },
+                { 'displayKey': 'Task Date Due', 'displayValue': 'Task Date Due' }
+            ];
+        }
+
         return [];
     }
    
