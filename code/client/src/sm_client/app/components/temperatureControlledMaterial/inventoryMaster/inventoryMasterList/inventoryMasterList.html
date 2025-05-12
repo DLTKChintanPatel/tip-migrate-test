@@ -199,6 +199,7 @@
 											name="shelfLifeCalcDateType" 
 											[(ngModel)]="shelfLifeCalcDateType" 
 											[value]="option.displayKey || option"
+											(ngModelChange)="handleMassUpdateShelfLifeCalcDateTypeChange()" />
 										{{option.displayValue || option}}
                                     </div>
                                 </div>
