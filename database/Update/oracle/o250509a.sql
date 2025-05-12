@@ -29,16 +29,22 @@ BEGIN
         BEGIN
             INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) 
             VALUES (1437, 'HOST_LAST_IMPORT_DATE', 'SUPPLIER_INFO_GROUP', 'date', 'G_VENDOR.HOST_LAST_IMPORT_DATE', 'F');
+        EXCEPTION
+            WHEN DUP_VAL_ON_INDEX THEN NULL;
         END;
         
         BEGIN
             INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) 
             VALUES ('SM', 1437, 140, 'SUPPLIER_INFO_GROUP', 'date', null, null);
+        EXCEPTION
+            WHEN DUP_VAL_ON_INDEX THEN NULL;
         END;
         
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, MRU_NAME, MODAL_NAME)
             VALUES ('SM', 1437, 14, null, null);
+        EXCEPTION
+            WHEN DUP_VAL_ON_INDEX THEN NULL;
         END;
 	
 		-- ----------------------------------------------------------------------
