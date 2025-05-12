@@ -147,7 +147,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    TCM_INVENTORY.STORAGE_LIFE_EXPIRATION_DATE, \n");
         sql.append("    TCM_INVENTORY.HANDLING_LIFE_MINUTES, \n");
         sql.append("    TCM_INVENTORY.HANDLING_LIFE_WARNING_MINUTES, \n");
-        sql.append("    TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES \n");
+        sql.append("    TCM_INVENTORY.REMAINING_HANDLING_LIFE_MINUTES, \n");
+        sql.append("    RI_RECORD.DATE_REC \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -344,6 +345,7 @@ public class TcmInventoryDAO extends BaseDAO{
             inventory.setHandlingLifeMinutes(item[72] != null ? ((BigDecimal) item[72]).longValue() : 0L);
             inventory.setHandlingLifeWarningMinutes(item[73] != null ? ((BigDecimal) item[73]).longValue() : 0L);
             inventory.setRemainingHandlingLifeMinutes(item[74] != null ? ((BigDecimal) item[74]).longValue() : 0L);
+            inventory.setDateOfReceiver((item[75] != null) ? (Date)item[75] : null);
             results.add(inventory);
         }
 

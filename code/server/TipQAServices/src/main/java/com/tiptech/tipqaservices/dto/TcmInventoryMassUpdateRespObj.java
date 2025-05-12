@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -45,6 +46,11 @@ public class TcmInventoryMassUpdateRespObj {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date storageLifeExpirationDate;
     private Long remainingHandlingLifeMinutes;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date dateOfInvManRecShi;
+    private String shelfLifeCalcDateType;
+
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -172,5 +178,21 @@ public class TcmInventoryMassUpdateRespObj {
 
     public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
         this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public Date getDateOfInvManRecShi() {
+        return dateOfInvManRecShi;
+    }
+
+    public void setDateOfInvManRecShi(Date dateOfInvManRecShi) {
+        this.dateOfInvManRecShi = dateOfInvManRecShi;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
     }
 }

@@ -117,6 +117,7 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private Long handlingLifeMinutes;
     private Long handlingLifeWarningMinutes;
     private Long remainingHandlingLifeMinutes;
+    private Date dateOfReceiver;
 
     public TCMInventoryRecordDTO() {
     }
@@ -773,5 +774,13 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setRemainingHandlingLifeMinutes(Long remainingHandlingLifeMinutes) {
         this.remainingHandlingLifeMinutes = remainingHandlingLifeMinutes;
+    }
+
+    public Date getDateOfReceiver() {
+        return dateOfReceiver;
+    }
+
+    public void setDateOfReceiver(Date dateRec) {
+        this.dateOfReceiver = dateRec;
     }
 }
