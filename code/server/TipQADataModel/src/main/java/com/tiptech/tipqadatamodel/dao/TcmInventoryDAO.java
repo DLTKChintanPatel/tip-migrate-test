@@ -98,8 +98,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	TCM_INVENTORY.PART_PLANNER, \n");
         sql.append("    TCM_INVENTORY.INSPECTED_BY, \n");
         sql.append("    TCM_INVENTORY.RECEIVER_NUMBER, \n");
-        sql.append("    RI_PO_LINE_ITEM.SUPPLIER, \n");
-        sql.append("    RI_PO_LINE_ITEM.SITE_CODE, \n");
+        sql.append("    RI_RECORD.SUPPLIER, \n");
+        sql.append("    RI_RECORD.SITE_CODE, \n");
         sql.append("    TCM_INVENTORY.PO_RELEASE_NUM, \n");
         sql.append("    TCM_INVENTORY.PO_LINE, \n");
         sql.append("    G_ITEM_MASTER.SHELF_LIFE, \n");
