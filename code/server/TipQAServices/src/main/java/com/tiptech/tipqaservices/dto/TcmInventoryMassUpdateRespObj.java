@@ -46,8 +46,8 @@ public class TcmInventoryMassUpdateRespObj {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date storageLifeExpirationDate;
     private Long remainingHandlingLifeMinutes;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfInvManRecShi;
     private String shelfLifeCalcDateType;
 

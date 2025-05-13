@@ -117,6 +117,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     private Long handlingLifeMinutes;
     private Long handlingLifeWarningMinutes;
     private Long remainingHandlingLifeMinutes;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfReceiver;
 
     public TCMInventoryRecordDTO() {
