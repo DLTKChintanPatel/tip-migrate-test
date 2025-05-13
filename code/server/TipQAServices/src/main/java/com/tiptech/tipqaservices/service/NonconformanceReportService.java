@@ -3028,7 +3028,7 @@ public class NonconformanceReportService {
 
         JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("labelData", ncLabelDataSource);
 
         long start = System.currentTimeMillis();
