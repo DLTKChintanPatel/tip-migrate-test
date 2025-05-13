@@ -3194,6 +3194,9 @@ public class InspectionDAO extends BaseDAO {
 
         List<SelectDTO> selects = qOptions.getSelects();
 
+        //test purpose - delete it after testing
+        loadOptions = new HashMap<>();
+
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
@@ -3223,7 +3226,7 @@ public class InspectionDAO extends BaseDAO {
         CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
         sql.append(countryCodesByLoginIdCte.getQueryString() + ",");
         CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "IP_RECORD", "PART_NUMBER", false, businessUnitsCte.getCteName());
-        sql.append(countryCodesByLoginIdCte.getQueryString() + ",");
+        sql.append(itemMasterCte.getQueryString() + ",");
         CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
         sql.append(securityGroupCte.getQueryString() + ",");
         CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
@@ -3266,6 +3269,7 @@ public class InspectionDAO extends BaseDAO {
 
 
         query.setParameter("busUnit", buList.get(0));
+        query.setParameter("businessUnit", buList.get(0));
         query.setParameterList("buList", buList);
 
         Map<String, List> vars = qOptions.getLists();
