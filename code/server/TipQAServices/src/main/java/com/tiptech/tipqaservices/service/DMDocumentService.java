@@ -2955,15 +2955,15 @@ public class DMDocumentService {
         return response;
     }
     
-    public DmDocumentListResultDTO queryDmDocList(QueryRequestDTO req) throws Exception {
+    public DmDocumentListResultDTO queryDmDocListPagination(QueryRequestDTO req) throws Exception {
         DmDocumentListResultDTO response = new DmDocumentListResultDTO();
 
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
+//        int max = (int)setup.getMaxRecordCount();
+//        int maxplus = 0;
+//        if(max > 0) {
+//            maxplus = max + 1;
+//        }
         
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
@@ -2995,14 +2995,29 @@ public class DMDocumentService {
         }
         
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        Map<Long, List<DmDocumentResultDTO>> tlistMap = dmDocumentDAO.getDmDocumentListForPagination(buList, dmTypesToView, qOptions,
+                req.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getBusinessUnit(), req.getIsFromDashboard(),
+                req.getLoadOptions(), req.getExportingData());
         
-        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
-                maxplus, req.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getBusinessUnit(), req.getIsFromDashboard());
-        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
+//        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
+//                maxplus, req.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getBusinessUnit(), req.getIsFromDashboard());
+//        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+//        }
         // Get set of those which are ONLY view
+
+        List<DmDocumentResultDTO> tlist = new ArrayList<>();
+        Long totalCount = 0L;
+        if (!tlistMap.isEmpty()) {
+            Map.Entry<Long, List<DmDocumentResultDTO>> entry = tlistMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            tlist = entry.getValue();
+        }
+        response.setTotalCount(totalCount);
+
         Set<String> dmTypesAvailableToViewOnly = new HashSet<>();
         dmTypesAvailableToViewOnly.addAll(dmTypesToView);
         dmTypesAvailableToViewOnly.removeAll(dmTypesToEdit);
@@ -3031,10 +3046,10 @@ public class DMDocumentService {
             }
         }
 
-        while (max > 0 && resultList.size() > max) {
-            resultList.remove(max);
-        }
-        
+//        while (max > 0 && resultList.size() > max) {
+//            resultList.remove(max);
+//        }
+//
         response.setResultList(resultList);
         
         return response;

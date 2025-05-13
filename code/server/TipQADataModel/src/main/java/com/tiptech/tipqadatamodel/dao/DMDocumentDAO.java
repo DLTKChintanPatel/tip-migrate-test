@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
@@ -46,7 +47,9 @@ import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.enums.DmDocumentColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -74,10 +77,12 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -94,6 +99,9 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 public class DMDocumentDAO extends BaseDAO {
 
      final static Logger logger = LogManager.getLogger(DMDocumentDAO.class);
+
+    private static final String COMMA_DELIMITER = ",";
+    private static final String NEW_LINE_SEPARATOR = "\n";
      
     @Autowired
     private AgingDAO agingDAO;
@@ -114,6 +122,9 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private CustomerDAO customerDAO;
+
+    @Autowired
+    private PaginationUtilDAO paginationUtilDAO;
 
 
     public String majorRev(String docRev) {
@@ -3537,5 +3548,468 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
 
         query.executeUpdate();
+    }
+
+    public Map<Long, List<DmDocumentResultDTO>> getDmDocumentListForPagination(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions,
+                                                                               Map<String, Set<String>> supplierSiteCodeMap, String loginid,
+                                                                               boolean isSupplierRestricted, boolean siteCodeActivated, String businessUnit, boolean fromDashboard, Map<String, String> loadOptions, Boolean exportingData) {
+        List<SelectDTO> selects = qOptions.getSelects();
+        Map<Long, List<DmDocumentResultDTO>> resultMap = new HashMap<>();
+        List<DmDocumentResultDTO> resultList = new ArrayList<>();
+
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        String sortSelector = "";
+        String sortOrder = "";
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
+// TODO
+//        if (selects != null && selects.size() > 0) {
+//            paginationUtilDAO.updateEnumWithCustomFields(selects);
+//        }
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        Map<String, Map<String,String>> columnMapping = DmDocumentColumns.toMap();
+        if (loadOptions.containsKey("filter")) {
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        }
+
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+
+        CteQueryResponseDTO initialDmDocListCte = getBaseDmDocQuery("InitialDmDocListCte", lockString,  buList,  dmTypes, qOptions,
+                supplierSiteCodeMap,  loginid,
+         isSupplierRestricted, siteCodeActivated,  businessUnit, fromDashboard,  loadOptions,  exportingData);
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("WITH " + NEW_LINE_SEPARATOR);
+//        sql.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+//        sql.append(businessUnitsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+//        sql.append(itemMasterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+//        sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+//        sql.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+//        sql.append(securityGroupCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sql.append(initialDmDocListCte.getQueryString() +  NEW_LINE_SEPARATOR);
+
+//        sql.append(exportUnrestrictedNcListCte.getQueryString() + NEW_LINE_SEPARATOR);
+
+
+        final String queryAlias = "PR";
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, initialDmDocListCte.getCteName(), queryAlias));
+
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY " + queryAlias + ".DMSN" + " DESC");
+        } else {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                sortSelector = sortOptions.get(i).getLeft();
+                sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = DmDocumentColumns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0));
+                sql.append("\n");
+            }
+        }
+
+        if (exportingData == null || !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+
+        logger.debug(sql.toString());
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+//        if(limit > 0L) {
+//            query.setMaxResults(limit);
+//        }
+
+        query.setParameterList("dmTypes", dmTypes);
+        query.setParameterList("buList", buList);
+        if (exportingData == null || !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if (takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+        if(Boolean.TRUE.equals(fromDashboard)){
+            query.setParameter("businessUnit", businessUnit);
+        }
+
+        Map<String, List> vars = qOptions.getLists();
+        for ( String key : vars.keySet() ) {
+            query.setParameterList(key, vars.get(key));
+        }
+
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        List<DmDocumentResultDTO> response = new ArrayList<>();
+
+        List<Object[]> queryResponse = query.list();
+        for(Object[] item : queryResponse) {
+            DmDocumentResultDTO dto = new DmDocumentResultDTO();
+            int i = 0;
+            dto.setAllowViewFromPortal((String)item[i]);
+            i++;
+            dto.setAlwEditPeriodicReviewC((String)item[i]);
+            i++;
+            dto.setAlwReleaseSecdOnly((String)item[i]);
+            i++;
+            dto.setApprovalMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setAttachGrpAppr(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+            i++;
+            dto.setAttachGrpEval(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+            i++;
+            dto.setAttachGrpRel(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+            i++;
+            dto.setBusinessUnit((String)item[i]);
+            i++;
+            dto.setCheckedinBy((String)item[i]);
+            i++;
+            dto.setCheckedoutBy((String)item[i]);
+            i++;
+            dto.setContract((String)item[i]);
+            i++;
+            dto.setDateCheckedin(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateCheckedout(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateCreate(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateCreateSecondary(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateFileModifiedPrimary(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateFileModifiedSecondary(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateModified(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateModifiedSecondary(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateReleased(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDateVerified(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDeptNumber((String)item[i]);
+            i++;
+            dto.setDetailTaskPlanReq((String)item[i]);
+            i++;
+            dto.setDmrsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+            i++;
+            dto.setDmrsnSecondary(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+            i++;
+            dto.setDmsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+            i++;
+            dto.setDmCategory((String)item[i]);
+            i++;
+            dto.setDmDocumentPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+            i++;
+            dto.setDmReferenceDoc((String)item[i]);
+            i++;
+            dto.setDmStatus((String)item[i]);
+            i++;
+            dto.setDmTypeCode((String)item[i]);
+            i++;
+            dto.setDocumentIdentifier((String)item[i]);
+            i++;
+            dto.setDocumentRevision((String)item[i]);
+            i++;
+            dto.setDocAuthor((String)item[i]);
+            i++;
+            dto.setDocLinkActive((String)item[i]);
+            i++;
+            dto.setDocLinkFrom((String)item[i]);
+            i++;
+            dto.setDocLinkSn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setDocPath((String)item[i]);
+            i++;
+            dto.setDocPathSecondary((String)item[i]);
+            i++;
+            dto.setDocRev((String)item[i]);
+            i++;
+            dto.setDocReviewDate(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setDocSuperseded((String)item[i]);
+            i++;
+            dto.setDocTitle((String)item[i]);
+            i++;
+            dto.setEscsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setEvalMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setFactoryCode((String)item[i]);
+            i++;
+            dto.setFilename((String)item[i]);
+            i++;
+            dto.setFilenameSecondary((String)item[i]);
+            i++;
+            dto.setFracasIdentifier((String)item[i]);
+            i++;
+            dto.setIsApprovalAttachmentRevised((String)item[i]);
+            i++;
+            dto.setIsApprovalTextRevised((String)item[i]);
+            i++;
+            dto.setIsFillInTemplate((String)item[i]);
+            i++;
+            dto.setIsVerified((String)item[i]);
+            i++;
+            dto.setLastEscLoginid((String)item[i]);
+            i++;
+            dto.setLocation((String)item[i]);
+            i++;
+            dto.setNcsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setNextEscDate(item[i] != null ? (Date)item[i] : null);
+            i++;
+            dto.setOwner((String)item[i]);
+            i++;
+            dto.setParentDocument((String)item[i]);
+            i++;
+            dto.setPoLine(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setPoNumber((String)item[i]);
+            i++;
+            dto.setPriorityRating((String)item[i]);
+            i++;
+            dto.setProductGroup((String)item[i]);
+            i++;
+            dto.setProductSubgroup((String)item[i]);
+            i++;
+            dto.setProgramCode((String)item[i]);
+            i++;
+            dto.setProject((String)item[i]);
+            i++;
+            dto.setReleaseNum(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setRelMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setRevision(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+            i++;
+            dto.setRevSupersedesPreRev((String)item[i]);
+            i++;
+            dto.setStatusChkoutinundo((String)item[i]);
+            i++;
+            dto.setStatusSecondary((String)item[i]);
+            i++;
+            dto.setTaskPlanReadyToExecute((String)item[i]);
+            i++;
+            dto.setVerifiedBy((String)item[i]);
+            i++;
+            dto.setWhoModified((String)item[i]);
+            i++;
+            dto.setWhoModifiedSecondary((String)item[i]);
+            i++;
+            dto.setWhoResp((String)item[i]);
+            // from dm_child_docs
+//            i++;
+//            dto.setOwnedByParent((String)item[i]);
+//            i++;
+//            dto.setParentDmsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+//            i++;
+//            dto.setParentDocRev((String)item[i]);
+            // from dm_released
+            i++;
+            dto.setDocumentStoredAs((String)item[i]);
+            // from dm_document
+            i++;
+            dto.setCheckedoutDocPath((String)item[i]);
+            i++;
+            dto.setCmRecordPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
+            i++;
+            dto.setProjectDesc((String) item[i]);
+
+
+            // additional fields?
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if (!selects.isEmpty()) {
+                int z = 80;
+                for ( SelectDTO s : selects ) {
+                    z++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[z], dto.getBusinessUnit()));
+                    addFields.add(data);
+                }
+            }
+            dto.setAdditionalFields(addFields);
+            totalCount = ((Number) item[++i]).longValue();
+
+            response.add(dto);
+        }
+
+        resultMap.put(totalCount, response);
+        return resultMap;
+    }
+
+    public CteQueryResponseDTO getBaseDmDocQuery(String cteName, String lockString, List<String> buList, List<String> dmTypesToView, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap,
+                                                 String loginid, boolean isSupplierRestricted, boolean siteCodeActivated,
+                                                 String businessUnit, boolean fromDashboard, Map<String, String> loadOptions, Boolean exportingData) {
+        List<SelectDTO> selects = qOptions.getSelects();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" " + cteName + " AS (\n");
+        getSelectQueryForDmDoc(sql);
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        sql.append("FROM DM_DOCUMENT " + lockString + "  \n");
+        //Removing Child Document Join Till we have detailed view
+//        sql.append("LEFT JOIN DM_CHILD_DOCS ON DM_CHILD_DOCS.CHILD_DMSN = DM_DOCUMENT.DMSN  \n");
+//        sql.append("             AND DM_CHILD_DOCS.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+//        sql.append("             AND DM_CHILD_DOCS.OWNED_BY_PARENT = 'T' \n");
+        sql.append("LEFT JOIN DM_RELEASED " + lockString + "  ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN  \n");
+        sql.append("             AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+        sql.append("             AND DM_RELEASED.DOC_REV = DM_DOCUMENT.DOC_REV \n");
+        if(supplierSiteCodeMap != null && !supplierSiteCodeMap.isEmpty()) {
+            sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL  " + lockString + "  ON RESTRICT_VEND_REL.DMSN = DM_DOCUMENT.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+        }
+        sql.append("LEFT JOIN G_PROJECT  " + lockString + "  ON DM_DOCUMENT.PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
+
+        for ( String join : qOptions.getJoins() ) {
+            sql.append(join);
+            sql.append("\n");
+        }
+
+        sql.append("WHERE DM_DOCUMENT.DM_TYPE_CODE IN ( :dmTypes ) \n");
+        if(Boolean.TRUE.equals(fromDashboard)){
+            sql.append("AND DM_DOCUMENT.BUSINESS_UNIT = :businessUnit\n");
+        }
+        else{
+            sql.append("AND DM_DOCUMENT.BUSINESS_UNIT IN (:buList) \n");
+        }
+
+        for ( String crit : qOptions.getCriteria() ) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+
+        if(isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("DM_DOCUMENT", "WHO_RESP",  siteCodeActivated, loginid, businessUnit));
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("DM_DOCUMENT", "G_TASK_PLAN", "SN",
+                    "ASSIGN_TO", "VERIFIED_BY", "T", siteCodeActivated, loginid, businessUnit, "DMSN"));
+            sql.append(" )\n");
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", siteCodeActivated));
+        }
+        sql.append(" ORDER BY DM_DOCUMENT.DMSN \n");
+        sql.append(")");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public void getSelectQueryForDmDoc(StringBuilder sql) {
+        sql.append("SELECT DISTINCT ");
+        sql.append("DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL, \n");  // 0
+        sql.append("DM_DOCUMENT.ALW_EDIT_PERIODIC_REVIEW_C, \n");
+        sql.append("DM_DOCUMENT.ALW_RELEASE_SECD_ONLY, \n");
+        sql.append("DM_DOCUMENT.APPROVAL_MTSN, \n");
+        sql.append("DM_DOCUMENT.ATTACH_GRP_APPR, \n");
+        sql.append("DM_DOCUMENT.ATTACH_GRP_EVAL, \n");  // 5
+        sql.append("DM_DOCUMENT.ATTACH_GRP_REL, \n");
+        sql.append("DM_DOCUMENT.BUSINESS_UNIT, \n");
+        sql.append("DM_DOCUMENT.CHECKEDIN_BY, \n");
+        sql.append("DM_DOCUMENT.CHECKEDOUT_BY, \n");
+        sql.append("DM_DOCUMENT.CONTRACT, \n");  // 10
+        sql.append("DM_DOCUMENT.DATE_CHECKEDIN, \n");
+        sql.append("DM_DOCUMENT.DATE_CHECKEDOUT, \n");
+        sql.append("DM_DOCUMENT.DATE_CREATE, \n");
+        sql.append("DM_DOCUMENT.DATE_CREATE_SECONDARY, \n");
+        sql.append("DM_DOCUMENT.DATE_FILE_MODIFIED_PRIMARY, \n");  // 15
+        sql.append("DM_DOCUMENT.DATE_FILE_MODIFIED_SECONDARY, \n");
+        sql.append("DM_DOCUMENT.DATE_MODIFIED, \n");
+        sql.append("DM_DOCUMENT.DATE_MODIFIED_SECONDARY, \n");
+        sql.append("DM_DOCUMENT.DATE_RELEASED, \n");
+        sql.append("DM_DOCUMENT.DATE_VERIFIED, \n");  // 20
+        sql.append("DM_DOCUMENT.DEPT_NUMBER, \n");
+        sql.append("DM_DOCUMENT.DETAIL_TASK_PLAN_REQ, \n");
+        sql.append("DM_DOCUMENT.DMRSN, \n");
+        sql.append("DM_DOCUMENT.DMRSN_SECONDARY, \n");
+        sql.append("DM_DOCUMENT.DMSN, \n");  // 25
+        sql.append("DM_DOCUMENT.DM_CATEGORY, \n");
+        sql.append("DM_DOCUMENT.DM_DOCUMENT_PK, \n");
+        sql.append("DM_DOCUMENT.DM_REFERENCE_DOC, \n");
+        sql.append("DM_DOCUMENT.DM_STATUS, \n");
+        sql.append("DM_DOCUMENT.DM_TYPE_CODE, \n");  // 30
+        sql.append("DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n");
+        sql.append("DM_DOCUMENT.DOCUMENT_REVISION, \n");
+        sql.append("DM_DOCUMENT.DOC_AUTHOR, \n");
+        sql.append("DM_DOCUMENT.DOC_LINK_ACTIVE, \n");
+        sql.append("DM_DOCUMENT.DOC_LINK_FROM, \n");  // 35
+        sql.append("DM_DOCUMENT.DOC_LINK_SN, \n");
+        sql.append("DM_DOCUMENT.DOC_PATH, \n");
+        sql.append("DM_DOCUMENT.DOC_PATH_SECONDARY, \n");
+        sql.append("DM_DOCUMENT.DOC_REV, \n");
+        sql.append("DM_DOCUMENT.DOC_REVIEW_DATE, \n");  // 40
+        sql.append("DM_DOCUMENT.DOC_SUPERSEDED, \n");
+        sql.append("DM_DOCUMENT.DOC_TITLE, \n");
+        sql.append("DM_DOCUMENT.ESCSN, \n");
+        sql.append("DM_DOCUMENT.EVAL_MTSN, \n");
+        sql.append("DM_DOCUMENT.FACTORY_CODE, \n");  // 45
+        sql.append("DM_DOCUMENT.FILENAME, \n");
+        sql.append("DM_DOCUMENT.FILENAME_SECONDARY, \n");
+        sql.append("DM_DOCUMENT.FRACAS_IDENTIFIER, \n");
+        sql.append("DM_DOCUMENT.IS_APPROVAL_ATTACHMENT_REVISED, \n");
+        sql.append("DM_DOCUMENT.IS_APPROVAL_TEXT_REVISED, \n");  // 50
+        sql.append("DM_DOCUMENT.IS_FILL_IN_TEMPLATE, \n");
+        sql.append("DM_DOCUMENT.IS_VERIFIED, \n");
+        sql.append("DM_DOCUMENT.LAST_ESC_LOGINID, \n");
+        sql.append("DM_DOCUMENT.LOCATION, \n");
+        sql.append("DM_DOCUMENT.NCSN, \n");                       // 55
+        sql.append("DM_DOCUMENT.NEXT_ESC_DATE, \n");
+        sql.append("DM_DOCUMENT.OWNER, \n");
+        sql.append("DM_DOCUMENT.PARENT_DOCUMENT, \n");
+        sql.append("DM_DOCUMENT.PO_LINE, \n");
+        sql.append("DM_DOCUMENT.PO_NUMBER, \n");            // 60
+        sql.append("DM_DOCUMENT.PRIORITY_RATING, \n");
+        sql.append("DM_DOCUMENT.PRODUCT_GROUP, \n");
+        sql.append("DM_DOCUMENT.PRODUCT_SUBGROUP, \n");
+        sql.append("DM_DOCUMENT.PROGRAM_CODE, \n");
+        sql.append("DM_DOCUMENT.PROJECT, \n");             // 65
+        sql.append("DM_DOCUMENT.RELEASE_NUM, \n");
+        sql.append("DM_DOCUMENT.REL_MTSN, \n");
+        sql.append("DM_DOCUMENT.REVISION, \n");
+        sql.append("DM_DOCUMENT.REV_SUPERSEDES_PRE_REV, \n");
+        sql.append("DM_DOCUMENT.STATUS_CHKOUTINUNDO, \n");          // 70
+        sql.append("DM_DOCUMENT.STATUS_SECONDARY, \n");
+        sql.append("DM_DOCUMENT.TASK_PLAN_READY_TO_EXECUTE, \n");
+        sql.append("DM_DOCUMENT.VERIFIED_BY, \n");
+        sql.append("DM_DOCUMENT.WHO_MODIFIED, \n");
+        sql.append("DM_DOCUMENT.WHO_MODIFIED_SECONDARY, \n");       // 75
+        sql.append("DM_DOCUMENT.WHO_RESP, \n");
+
+//        sql.append("DM_CHILD_DOCS.OWNED_BY_PARENT, \n");
+//        sql.append("DM_CHILD_DOCS.DMSN PARENT_DMSN, \n");
+//        sql.append("DM_CHILD_DOCS.DOC_REV PARENT_DOC_REV, \n");   // 79
+
+        sql.append("DM_RELEASED.DOCUMENT_STORED_AS, \n");   // 80
+
+        sql.append("DM_DOCUMENT.CHECKEDOUT_DOC_PATH, "); // 81
+        sql.append("DM_DOCUMENT.CM_RECORD_PK, "); //82
+        sql.append("G_PROJECT.PROJECT_DESC"); //79
+
     }
 }
