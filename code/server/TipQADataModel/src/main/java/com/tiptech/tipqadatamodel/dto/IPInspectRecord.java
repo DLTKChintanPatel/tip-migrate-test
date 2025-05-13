@@ -117,6 +117,8 @@ public class IPInspectRecord {
     private Long auditCommentsMtsn;
     private String projectDesc;
 
+    private Long totalCount;
+
     public IPInspectRecord () {
     }
 
@@ -766,5 +768,13 @@ public class IPInspectRecord {
 
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 }
