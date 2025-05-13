@@ -3195,7 +3195,9 @@ public class InspectionDAO extends BaseDAO {
         List<SelectDTO> selects = qOptions.getSelects();
 
         //test purpose - delete it after testing
-        loadOptions = new HashMap<>();
+        if(loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
 
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
