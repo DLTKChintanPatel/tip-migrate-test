@@ -1125,16 +1125,6 @@ public class ReceivingInspectionCodeMaintenanceService {
             resultPair.setMessage( "PARTTYPE_REQUIRED" );
             addThisFailure(fails, resultPair, validationType, "PART_TYPE", warningsAccepted);
         }
-        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
-            RiSetup riSetup = riCriteriaDAO.getRiSetup( rec.getBusinessUnit() );
-            // PARTREV_REQUIRED
-            if ( !"T".equals( riSetup.getIgnorePartRev() ) ) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful( false );
-                resultPair.setMessage( "PARTREV_REQUIRED" );
-                addThisFailure(fails, resultPair, validationType, "PART_REVISION", warningsAccepted);
-            }
-        }
 
         String tempMessage = "";
         if ( fails.size() > 0 ) {

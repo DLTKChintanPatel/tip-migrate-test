@@ -308,10 +308,6 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             this.warningMessage = this.vari[0].PARTNUM_REQUIRED;
             this.focusId = "partNumber";
         }
-        if ( this.domain.riSetup.ignorePartRev != 'T' && !this.domain.currentRecord.partRevision ) {
-            this.warningMessage = this.vari[0].PARTREV_REQUIRED;
-            this.focusId = "partRevision";
-        }
         if ( !this.domain.currentRecord.faiType ) {
             this.warningMessage = this.vari[0].FAITYPE_REQUIRED;
             this.focusId = "faiType";
