@@ -1281,12 +1281,6 @@ public class ReceivingInspectionService {
         RIListResponseDTO response = new RIListResponseDTO();
         String skippable = req.getSkippable();
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
 
         RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());//BAD
 
@@ -1398,10 +1392,7 @@ public class ReceivingInspectionService {
         }
 
         List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
-        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
+
         // clear duplicates
         List<ReceivingInspectionRecordDTO> deDupList = new LinkedList<>();
         Map<Pair<Long, Long>, Integer> pkSnSet = new HashMap<>();
@@ -1429,10 +1420,7 @@ public class ReceivingInspectionService {
 
         List<ReceivingInspectionRecordDTO> resultList = exportLicenseSvc.filterExportUnrestricted(explist);
 
-        while (max > 0 && resultList.size() > max) {
-            resultList.remove(max);
-        }
-        response.setRiRecords(resultList);
+
 
         return response;
     }
