@@ -12300,3 +12300,4 @@ THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_M
 SHELF_LIFE_WIP_EXPIRED = The Inventory Item Number Shelf Life WIP Expiration Date (%1%) has expired.
 THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES = The Remaining Cooler Minutes (%1%) is less than the Cooler Life Warning Minutes (%2%).
 CLAUSE_CODE = Clause Code
+SUBST_PART_REV_REQUIRED = Please enter a Substitute Part Revision before continuing
