@@ -52,6 +52,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     pivotGridConfig: TipPivotGridConfig = {};
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
+    selectionUpdated: boolean = false;
+    isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService) {
@@ -60,6 +62,9 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.gridStateInfo.listQueryInitiated  = false;
+        this.selectionUpdated = false;
+		this.domain.isPivotGridUpdated = false;
         this.dmListGridContainer = 'dmListGridContainer';
         this.dmListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME;
         this.qyeryButton = false;
@@ -101,11 +106,15 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         if(this.domain.isRecordRefreshing) {
             this.refreshData();
         }
-
+        this.isGridContentReadyExecuted = false;
         super.recordLockCheck();
     }
 
     ngOnDestroy(): void {
+        if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+		}
+
         super.onDestroy();
     }
 
@@ -125,9 +134,16 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.updatePivotDataSource();
         
         this.gridDataSource.refreshMapSource();
-        //if redirected from a ca-link
+        this.loadListGridBasedOnPreviousActions();
+    }
+
+    loadListGridBasedOnPreviousActions(): void {
         let url = new URL(window.location.href);
-        if (url && url.searchParams && url.searchParams.get("dmsn")) {
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
+            let params = { queryType: "DM", conditions: '{}' };
+            this.loadDmListGrid(params);
+        } else if (url && url.searchParams && url.searchParams.get("dmsn")) {
             let dmNumber = url.searchParams.get("dmsn");
             if (dmNumber) {
                 let conditions = {
@@ -328,6 +344,9 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     }
     
     queryDm($event: QueryParamsType): void {
+        this.domain.gridStateInfo.listQueryInitiated = true;
+		this.domain.isPivotGridUpdated = false;		
+		this.domain.initGridStateInfo();
         this.loadDmListGrid($event.params, $event.querySource);
     }
     
