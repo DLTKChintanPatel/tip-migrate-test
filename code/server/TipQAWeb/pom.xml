@@ -48,7 +48,7 @@
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>8.0.1.Final</hibernate-validator-version>
         <jackson-version>2.15.2</jackson-version>
-        <costpointViewVersion>1.9</costpointViewVersion>
+        <costpointViewVersion>2.0</costpointViewVersion>
         <oracleViewVersion>1.4</oracleViewVersion>
     </properties>
     <dependencyManagement>
