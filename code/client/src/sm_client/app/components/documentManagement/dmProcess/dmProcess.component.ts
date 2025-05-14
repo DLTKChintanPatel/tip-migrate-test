@@ -1812,4 +1812,22 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 );
             });
     }
+
+    hidden(): boolean {
+       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.documentmanagement.dmprocess.dmlist';
+	}
+
+    navigateNcRecord(data): void {
+        this.selectNcGridRow(data)
+    }
+
+    selectNcGridRow(data): void {
+        if (data.index > -1) {
+            this.unlockDm();
+            this.domain.currentDmRecordIndex = data.index;
+            this.domain.selectedListRow = null;
+            this.listGridSelect(this.domain.getListGridHeaderPageResults()[data.index]);
+        }
+    }
+
 }
