@@ -121,7 +121,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.setIsStatusViewOnly(false);
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.ncRecordChangedEvent();
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
@@ -1254,7 +1254,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         }
                     }
                     let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
-                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold())) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
                 }
@@ -1296,7 +1296,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
-        if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
             this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse)); 
@@ -1324,7 +1324,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             setTimeout(() => this.enableDisableFields(), 0);
         }
         if (this.ncRecord) {
-            if (this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA') {
+            if (this.readOnlyForSupplierRestrictedUser) {
+                this.domain.setProcessEnabled(false);
+            } else if (this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA') {
                 this.domain.setProcessEnabled(true);
             } else if (this.ncPwAdmin.allowProcWca != 'T' && this.ncRecord.ncStatus == 'WCA') {
                 this.domain.setProcessEnabled(false);
@@ -1591,7 +1593,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     cancleDisable(): boolean {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' ;
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V'
+            || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' || this.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 

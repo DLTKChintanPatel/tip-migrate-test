@@ -239,6 +239,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     zoomElement: TipQaUiElement;
 	ncLineItemOrig: NcLineItem;
     combinedArrayOfAllSection: TipQaUiElement[][];    
+    readOnlyForSupplierRestrictedUser: boolean;
    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -2446,5 +2447,28 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     updateUiElementDataSource(): void {
         uiLayoutUtils.bindDataSourceToAllUiElements(this.combinedArrayOfAllSection, this);
+    }
+
+    setReadOnlyFlagForSupplierRestrictedUser(): Promise<void> {
+        this.readOnlyForSupplierRestrictedUser = false;
+        return new Promise((resolve, reject) => {
+            if (this.userData.restrictSupplier) {
+                this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                    this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                    if (!isValid) {
+                        this.readOnlyForSupplierRestrictedUser = true;
+                    }
+                    resolve();
+                });
+            } else {
+                resolve();
+            }
+        });
+    }
+
+    ncRecordChangedEvent(): void {
+        this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 }
