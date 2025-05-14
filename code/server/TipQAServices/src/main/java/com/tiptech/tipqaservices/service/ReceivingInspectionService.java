@@ -1391,34 +1391,60 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
+        //List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
+        Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = receivingDAO.queryIpListPagination(
+                buList,
+                qOptions,
+                riSetup.getDfltKeyRelVal(),
+                riSetup.getSubstPartRev(),
+                userInfo.getRestrictCustomer(),
+                req.getrStatus(),
+                req.getLoadOptions(),
+                req.getExportingData(),
+                userInfo.getLoginId()
 
+        );
         // clear duplicates
-        List<ReceivingInspectionRecordDTO> deDupList = new LinkedList<>();
-        Map<Pair<Long, Long>, Integer> pkSnSet = new HashMap<>();
-        int idx = 0;
-        for(ReceivingInspectionRecordDTO item : tlist) {
-            Long riTransactSn = 0L;
-            if (item.getAdditionalFields().size() >= 7 && "RI_TRANSACT_SN".equals(item.getAdditionalFields().get(6).getName()) && item.getAdditionalFields().get(6).getCustomValue() != null) {
-                riTransactSn = Long.parseLong(item.getAdditionalFields().get(6).getCustomValue().toString());
-            }
-            Pair<Long, Long> riTransactSnSet = new Pair<>(item.getRiRecordPk(), riTransactSn);
-            if (!pkSnSet.containsKey(riTransactSnSet) ) {
-                pkSnSet.put(riTransactSnSet, idx++);
-                deDupList.add(item);
-            }
+        // todo: need to add the filtering CTE
+//        List<ReceivingInspectionRecordDTO> deDupList = new LinkedList<>();
+//        Map<Pair<Long, Long>, Integer> pkSnSet = new HashMap<>();
+//        int idx = 0;
+//        for(ReceivingInspectionRecordDTO item : tlist) {
+//            Long riTransactSn = 0L;
+//            if (item.getAdditionalFields().size() >= 7 && "RI_TRANSACT_SN".equals(item.getAdditionalFields().get(6).getName()) && item.getAdditionalFields().get(6).getCustomValue() != null) {
+//                riTransactSn = Long.parseLong(item.getAdditionalFields().get(6).getCustomValue().toString());
+//            }
+//            Pair<Long, Long> riTransactSnSet = new Pair<>(item.getRiRecordPk(), riTransactSn);
+//            if (!pkSnSet.containsKey(riTransactSnSet) ) {
+//                pkSnSet.put(riTransactSnSet, idx++);
+//                deDupList.add(item);
+//            }
+//        }
+//
+//        List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
+//
+//        for(ReceivingInspectionRecordDTO rec : deDupList) {
+//            if(skippable != null && !skippable.equals(rec.getSkippable())) {
+//                continue;
+//            }
+//            explist.add(new ExportItemDTO<>(rec.getPartNumber(), rec.getProprietary(), rec.getCountryCode(), rec));
+//        }
+
+       // List<ReceivingInspectionRecordDTO> resultList = exportLicenseSvc.filterExportUnrestricted(explist);
+
+        List<ReceivingInspectionRecordDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<ReceivingInspectionRecordDTO>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
         }
 
-        List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
-
-        for(ReceivingInspectionRecordDTO rec : deDupList) {
-            if(skippable != null && !skippable.equals(rec.getSkippable())) {
-                continue;
-            }
-            explist.add(new ExportItemDTO<>(rec.getPartNumber(), rec.getProprietary(), rec.getCountryCode(), rec));
+        response.setRiRecords(resultList);
+        if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
         }
-
-        List<ReceivingInspectionRecordDTO> resultList = exportLicenseSvc.filterExportUnrestricted(explist);
 
 
 
