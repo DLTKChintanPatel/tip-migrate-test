@@ -3832,11 +3832,15 @@ public class NotificationTemplateService {
 
     private String populateFieldsForGT(String text, GtMaster record, GtPreventMaintenance pmRecord, String customerNumber, boolean forSubject) {
 
-        text = text.replace(generateKeyForFields(forSubject, "ASSET_NUMBER"), record.getToolNum());
+        text = text.replace(generateKeyForFields(forSubject, "ASSET_NUMBER"),
+                                record.getToolNum() + " " + (isNull(record.getToolNumDesc()) ? "" : record.getToolNumDesc()));
         text = text.replace(generateKeyForFields(forSubject, "GT_TYPE"), record.getGtype());
         text = text.replace(generateKeyForFields(forSubject, "STOCK_ROOM"), record.getStockRoom());
-        text = text.replace(generateKeyForFields(forSubject, "CALIBRATION_DUE_DATE"),
-                sanitizeString(getDateString(record.getCalDueDate())));
+        text = text.replace(generateKeyForFields(forSubject, "MODEL_NUMBER"), record.getModelNum() == null ? "N/A" : record.getModelNum());
+        text = text.replace(generateKeyForFields(forSubject, "PART_NUMBER"), record.getPartNumber() == null ? "N/A" : record.getPartNumber());
+        text = text.replace(generateKeyForFields(forSubject, "MANUFACTURER_SERIAL_NUMBER"),
+                                    record.getManufacturerSn() == null ? "N/A" : record.getManufacturerSn());
+        text = text.replace(generateKeyForFields(forSubject, "CALIBRATION_DUE_DATE"), sanitizeString(getDateString(record.getCalDueDate())));
         text = text.replace(generateKeyForFields(forSubject, "TRANSACTION_DUE_DATE"),
                 sanitizeString(getDateString(record.getDueDate())));
         if (pmRecord != null) {
