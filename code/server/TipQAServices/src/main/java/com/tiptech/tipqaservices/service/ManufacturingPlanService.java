@@ -160,6 +160,7 @@ import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import jakarta.transaction.Transactional;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -1351,6 +1352,7 @@ public class ManufacturingPlanService {
 //        return response;
 //    }
 
+    @Transactional
     public RoutingUpdateResponseDTO copyPlanRouteSteps(MfgPlanApplyRoutingStepsRequestDTO req) throws Throwable {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
 
@@ -1406,6 +1408,8 @@ public class ManufacturingPlanService {
         // Optimization 7: Fetch operations for quick lookup
         Map<String, GOperation> operationCodeMap = getOperationCodeMap(addsteps, req, businessUnitList);
 
+        List<GRouteOperationSteps> newStepsList = new ArrayList<>();
+
         //copy new step/substep
         for (GRouteOperationSteps addstep : addsteps) {
             GOperation origOperation = operationByHistPkMap.get(addstep.getGOperationHistPk());
@@ -1439,12 +1443,11 @@ public class ManufacturingPlanService {
             }
 
             if (!instructionList.isEmpty()) {
-                operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
+                operationDAO.saveObjectListOfOperationWithCaptureInCurrentTransaction(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
             }
 
             // Optimization 8: Use a map for faster lookup instead of stream filtering each time
-            Map<Long, SnSpecInstructions> specInstSnToInstructionMap = getSpecInstSnToInstructionMap(instructionList);
-            updatePrevSpecInstPkToUpdatedSpecInstSn(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPkList, specInstSnToInstructionMap);
+            updatePrevSpecInstPkToUpdatedSpecInstSn(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPkList, instructionList);
 
             // Optimization 9: Efficient operation lookup and creation
             GOperation newop = getNewOp(req, businessUnitList, origOperation, addstep, reqc, operationCodeMap);
@@ -1452,8 +1455,11 @@ public class ManufacturingPlanService {
 
             // Create and configure new step
             GRouteOperationSteps newstep = getNewStep(routeCode, addstep, newRouteRev, toDeleteStepsMap, nonMatchingStepKeysFromHost, req, origOperation, newop);
-            gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
+            newStepsList.add(newstep);
         }
+
+        // Optimization 11: Batch save
+        gRouteOperationStepsDAO.saveOrUpdateGRouteOperationStepsList(newStepsList, true);
 
         GRouteCode newRouteCode = getNewRouteCode(routeCode, now, newRouteRev);
 
@@ -1494,6 +1500,9 @@ public class ManufacturingPlanService {
     }
 
     private void removeInvalidSteps(List<GRouteOperationSteps> addsteps, Map<Long, GOperation> operationByHistPkMap) {
+        // Track step order and sub-step order combinations we've already seen
+        Map<String, Boolean> stepOrderMap = new HashMap<>();
+
         // remove any invalid steps, cannot add those via copy
         Iterator<GRouteOperationSteps> iter = addsteps.iterator();
         while (iter.hasNext()) {
@@ -1502,6 +1511,16 @@ public class ManufacturingPlanService {
             //twj - 2251 -jmw copy and step regardless of the operation Method
             if (addOperationRecord == null) {
                 iter.remove();
+            }
+
+            // Check for duplicate step order and sub-step order
+            String stepKey = addstep.getStepOrder() + "_" + addstep.getStepOrderSub();
+            if (stepOrderMap.containsKey(stepKey)) {
+                // This is a duplicate, remove it
+                iter.remove();
+            } else {
+                // First occurrence, mark it as seen
+                stepOrderMap.put(stepKey, true);
             }
         }
 
@@ -1578,13 +1597,21 @@ public class ManufacturingPlanService {
             }
         }
 
+        //Optimization 10: Use the batch query method to fetch operations
+        List<GOperation> operations = operationDAO.getOperationList(
+                new ArrayList<>(operationCodesForBatchLookup),
+                req.getPlanNumber(),
+                req.getPlanRevision(),
+                businessUnitList
+        );
+
         Map<String, GOperation> operationCodeMap = new HashMap<>();
-        for (String opCode : operationCodesForBatchLookup) {
-            GOperation op = operationDAO.getOperation(opCode, req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+        for (GOperation op : operations) {
             if (op != null) {
-                operationCodeMap.put(opCode, op);
+                operationCodeMap.put(op.getOperationCode(), op);
             }
         }
+
         return operationCodeMap;
     }
 
@@ -1601,7 +1628,7 @@ public class ManufacturingPlanService {
                 copyProperties(step, newstep);
                 newstep.setGRouteOperationStepsPk(0);
                 newstep.setRouteRev(newRouteRev);
-                gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
+                gRouteOperationStepsDAO.saveOrUpdateGRouteOperationStepsInCurrentTransaction(newstep, true);
             }
         }
     }
@@ -1659,7 +1686,9 @@ public class ManufacturingPlanService {
         return specInstSnToInstructionMap;
     }
 
-    private void updatePrevSpecInstPkToUpdatedSpecInstSn(Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn, List<Long> previousSpecInstPkList, Map<Long, SnSpecInstructions> specInstSnToInstructionMap) {
+    private void updatePrevSpecInstPkToUpdatedSpecInstSn(Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn, List<Long> previousSpecInstPkList, List<SnSpecInstructions> instructionList) {
+        Map<Long, SnSpecInstructions> specInstSnToInstructionMap = getSpecInstSnToInstructionMap(instructionList);
+
         for (Map.Entry<Long, Long> entry : prevSpecInstPkToUpdatedSpecInstSn.entrySet()) {
             Long oldPk = entry.getKey();
             Long newSn = entry.getValue();
@@ -1667,13 +1696,8 @@ public class ManufacturingPlanService {
 
             //Use the map for faster lookup instead of stream filtering each time
             SnSpecInstructions instruction = specInstSnToInstructionMap.get(newSn);
-            if (instruction != null) {
-                prevSpecInstPkToUpdatedSpecInstSn.put(oldPk, instruction.getSnSpecInstructionsPk());
-            } else {
-                // Fallback to default if not found in map
-                prevSpecInstPkToUpdatedSpecInstSn.put(oldPk,
-                        new SnSpecInstructions().getSnSpecInstructionsPk());
-            }
+            Long newPk = (instruction != null) ? instruction.getSnSpecInstructionsPk() : 0L;
+            prevSpecInstPkToUpdatedSpecInstSn.put(oldPk, newPk);
         }
     }
 
@@ -1751,7 +1775,7 @@ public class ManufacturingPlanService {
         routeCode.setRStatus("I");
         routeCode.setWhoModified(userInfo.getLoginId());
         routeCode.setDateModified(now);
-        gRouteCodeDAO.saveOrUpdateRouteCode(routeCode, false);
+        gRouteCodeDAO.saveOrUpdateRouteCodeInCurrentTransaction(routeCode, false);
         GRouteCode newRouteCode = new GRouteCode();
         copyProperties(routeCode, newRouteCode);
         newRouteCode.setGRouteCodePk(0);
@@ -1759,7 +1783,7 @@ public class ManufacturingPlanService {
         newRouteCode.setRouteRev(newRouteRev);
         newRouteCode.setWhoModified(userInfo.getLoginId());
         newRouteCode.setDateModified(now);
-        gRouteCodeDAO.saveOrUpdateRouteCode(newRouteCode, true);
+        gRouteCodeDAO.saveOrUpdateRouteCodeInCurrentTransaction(newRouteCode, true);
         return newRouteCode;
     }
     
