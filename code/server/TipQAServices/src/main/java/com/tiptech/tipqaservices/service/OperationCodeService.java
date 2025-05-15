@@ -539,7 +539,7 @@ public class OperationCodeService {
                 existingOpCodeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                 existingOpCodeRecord.setWhoModified(userInfo.getLoginId());
                 existingOpCodeRecord.setRevision(existingOpCodeRecord.getRevision() + 1);
-                operationDAO.saveOrUpdateOperationCode(existingOpCodeRecord, false, null, null);
+                operationDAO.saveOrUpdateOperationCodeInCurrentTransaction(existingOpCodeRecord, false, null, null);
             }
             newOperationRecord = existingOpCodeRecord;
         } else {
@@ -560,7 +560,7 @@ public class OperationCodeService {
                 newOperationRecord.setPlanNumber(req.getNewPlanNumber());
                 newOperationRecord.setPlanRevision(req.getNewPlanRevision());
                 newOperationRecord.setPlanApprovalStatus(req.getNewPlanApprovalStatus());
-                operationDAO.saveOrUpdateOperationCode(newOperationRecord, true, null, null);
+                operationDAO.saveOrUpdateOperationCodeInCurrentTransaction(newOperationRecord, true, null, null);
 
                 SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
                 operationRelationDataRequest.setOperationRecord(newOperationRecord);
@@ -578,7 +578,9 @@ public class OperationCodeService {
                             null,
                             null,
                             businessUnitList);
-                    for (SnSpecInstructions instruction : oldInstructions) {
+                    for (SnSpecInstructions oldInstruction : oldInstructions) {
+                        SnSpecInstructions instruction = new SnSpecInstructions();
+                        BeanUtils.copyProperties(oldInstruction, instruction);
                         instruction.setSpecInstSn(0);
                         instruction.setSnSpecInstructionsPk(0);
                         instruction.setSpecInstRev(1);
@@ -617,28 +619,40 @@ public class OperationCodeService {
                 // skill relation
                 OperationSkillRelationListResponseDTO skillLevelRelation = operationDAO.getOperationSkillRelationList(req.getOldOperationCode(),req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);
                 if(!isNull(skillLevelRelation) && !skillLevelRelation.getOpSkillRelationList().isEmpty()){
-                    for(OperationSkillRelationDTO record : skillLevelRelation.getOpSkillRelationList()){
-                        record.getgOperationToSkill().setBusinessUnit(userInfo.getBusinessUnit());
-                        record.getgOperationToSkill().setGOperationToSkillPk(0);
-                        record.getgOperationToSkill().setOperationCode(newOperationRecord.getOperationCode());
-                        record.getgOperationToSkill().setPlanNumber(newOperationRecord.getPlanNumber());
-                        record.getgOperationToSkill().setPlanRevision(newOperationRecord.getPlanRevision());
+                    List<OperationSkillRelationDTO> newSkillRelationList = new ArrayList<>();
+                    for(OperationSkillRelationDTO originalRecord : skillLevelRelation.getOpSkillRelationList()){
+                        OperationSkillRelationDTO record = new OperationSkillRelationDTO();
+                        GOperationToSkill newSkill = new GOperationToSkill();
+                        BeanUtils.copyProperties(originalRecord.getgOperationToSkill(), newSkill);
+                        newSkill.setBusinessUnit(userInfo.getBusinessUnit());
+                        newSkill.setGOperationToSkillPk(0);
+                        newSkill.setOperationCode(newOperationRecord.getOperationCode());
+                        newSkill.setPlanNumber(newOperationRecord.getPlanNumber());
+                        newSkill.setPlanRevision(newOperationRecord.getPlanRevision());
+                        record.setgOperationToSkill(newSkill);
+                        newSkillRelationList.add(record);
                     }
-                    operationRelationDataRequest.setOpeartionCodeToSkillLevelList(skillLevelRelation.getOpSkillRelationList());
+                    operationRelationDataRequest.setOpeartionCodeToSkillLevelList(newSkillRelationList);
                     saveOpCodeToSkillLevelRel(operationRelationDataRequest, businessUnitList);
                 }
 
                 // defect relation
                 OperationDefectRelationListResponseDTO defectCodeRelation = operationDAO.getOperationDefectRelationList(req.getOldOperationCode(),req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);
                 if(!isNull(defectCodeRelation) && !defectCodeRelation.getDefectRelationList().isEmpty()){
-                    for(OperationDefectRelationDTO record : defectCodeRelation.getDefectRelationList()){
-                        record.getgOperationDefect().setBusinessUnit(userInfo.getBusinessUnit());
-                        record.getgOperationDefect().setGOperationToSnDefectPk(0);
-                        record.getgOperationDefect().setOperationCode(newOperationRecord.getOperationCode());
-                        record.getgOperationDefect().setPlanNumber(newOperationRecord.getPlanNumber());
-                        record.getgOperationDefect().setPlanRevision(newOperationRecord.getPlanRevision());
+                    List<OperationDefectRelationDTO> newDefectRelationList = new ArrayList<>();
+                    for(OperationDefectRelationDTO originalRecord : defectCodeRelation.getDefectRelationList()){
+                        OperationDefectRelationDTO record = new OperationDefectRelationDTO();
+                        GOperationToSnDefect newDefect = new GOperationToSnDefect();
+                        BeanUtils.copyProperties(originalRecord.getgOperationDefect(), newDefect);
+                        newDefect.setBusinessUnit(userInfo.getBusinessUnit());
+                        newDefect.setGOperationToSnDefectPk(0);
+                        newDefect.setOperationCode(newOperationRecord.getOperationCode());
+                        newDefect.setPlanNumber(newOperationRecord.getPlanNumber());
+                        newDefect.setPlanRevision(newOperationRecord.getPlanRevision());
+                        record.setgOperationDefect(newDefect);
+                        newDefectRelationList.add(record);
                     }
-                    operationRelationDataRequest.setOperationCodeToDefectCodeList(defectCodeRelation.getDefectRelationList());
+                    operationRelationDataRequest.setOperationCodeToDefectCodeList(newDefectRelationList);
                     saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
                 }
             }

@@ -2933,26 +2933,29 @@ public class CustomDataCaptureService {
                         .collect(Collectors.toList());
                 if(timeLapseElements.size() > 0) {
                     for(CustomElementDTO element : timeLapseElements) {
-                        List<OperationTimeLapseData> timeLapseData = customElementDao.getOperationTimeLapseList(oldOperationRecord.getGOperationPk(),
+                        List<OperationTimeLapseData> originalTimeLapseData = customElementDao.getOperationTimeLapseList(oldOperationRecord.getGOperationPk(),
                                 element.getGUiElementsPk(), oldOperationRecord.getRevision());
-                        for (int j = 0; j < timeLapseData.size(); j++) {
-                            OperationTimeLapseData item = timeLapseData.get(j);
-                            item.setOperationTimeLapseDataPk(0);
-                            item.setgOperationPk(newOperationRecord.getGOperationPk());
+                        List<OperationTimeLapseData> copiedTimeLapseData = new ArrayList<>();
+                        for (int j = 0; j < originalTimeLapseData.size(); j++) {
+                            OperationTimeLapseData originalItem = originalTimeLapseData.get(j);
+                            OperationTimeLapseData newItem = new OperationTimeLapseData();
+                            BeanUtils.copyProperties(originalItem, newItem);
+                            newItem.setOperationTimeLapseDataPk(0);
+                            newItem.setgOperationPk(newOperationRecord.getGOperationPk());
                             if(j == 0) { // DateTime Row
                                 for(int k=0; k<oldOperationList.size(); k++) {
-                                    if(oldOperationList.get(k).getGOperationPk() == item.getOperationCodeCollectionPk()){
-                                        item.setOperationCodeCollectionPk(newOperationList.get(k).getGOperationPk());
+                                    if(oldOperationList.get(k).getGOperationPk() == originalItem.getOperationCodeCollectionPk()){
+                                        newItem.setOperationCodeCollectionPk(newOperationList.get(k).getGOperationPk());
                                         break;
                                     }
                                 }
                             }
                             else {
-                                item.setOperationCodeCollectionPk(newOperationRecord.getGOperationPk());
+                                newItem.setOperationCodeCollectionPk(newOperationRecord.getGOperationPk());
                             }
+                            copiedTimeLapseData.add(newItem);
                         }
-
-                        timeLapseDataToSave.addAll(timeLapseData);
+                        timeLapseDataToSave.addAll(copiedTimeLapseData);
                     }
                 }
             }
