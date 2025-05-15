@@ -6,6 +6,7 @@ import { defaultState } from './default.state';
 import { Default } from './default.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
+import { CountryCodeFindFormModule } from '../../../../components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module';
 
 
 @NgModule({
@@ -14,6 +15,7 @@ import { CommonModule } from '@angular/common';
 		TipTrimSpaceModule,
     CommonModule,
     TipAttributeDirectivesModule,
+    CountryCodeFindFormModule,
     UIRouterModule.forChild({
       states: [
         defaultState

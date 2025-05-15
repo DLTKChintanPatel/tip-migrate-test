@@ -155,9 +155,15 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-2">
                         <label>{{vari[0].COUNTRY_OF_ORIGIN}}</label>
-                        <input id='default7' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control" maxlength="3"
-                            [(ngModel)]="domain.currentSelectedRevision.country" (ngModelChange)="valueChanged()"  name="none" autocomplete="off" capitalize="true"
-                            (focus)="helpModalListener(vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:14')"/>
+                        <div class="has-feedback">
+                            <input id='default7' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control" maxlength="3"
+                                [(ngModel)]="domain.currentSelectedRevision.country" (ngModelChange)="valueChanged()"  name="none" autocomplete="off" capitalize="true"
+                                (focus)="helpModalListener(vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:14')"/>
+                            <span (click)="openCountryCodeFindForm('origin')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                class="form-control-feedback" [style.display]="isFieldDisabled() || isFieldReadOnly() ? 'none' : ''">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <br>
@@ -171,9 +177,15 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-2">
                         <label>{{vari[0].COUNTRY_OF_MELT}}</label>
-                        <input id='default9' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control" maxlength="3"
-                            [(ngModel)]="domain.currentSelectedRevision.countryOfMelt" (ngModelChange)="valueChanged()"  name="none" autocomplete="off" capitalize="true"
-                            (focus)="helpModalListener(vari[0].COUNTRY_OF_MELT, 'Country_of_Melt', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:16')" />
+                        <div class="has-feedback">
+                            <input id='default9' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control" maxlength="3"
+                                [(ngModel)]="domain.currentSelectedRevision.countryOfMelt" (ngModelChange)="valueChanged()"  name="none" autocomplete="off" capitalize="true"
+                                (focus)="helpModalListener(vari[0].COUNTRY_OF_MELT, 'Country_of_Melt', '3f14dc77d0832f3d653e5d0c8e768337f6724174710d95f522160a3bedc0a5ec:16')" />
+                            <span (click)="openCountryCodeFindForm('melt')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                class="form-control-feedback" [style.display]="isFieldDisabled() || isFieldReadOnly() ? 'none' : ''">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <br>
@@ -259,3 +271,6 @@
         </div>
     </div>
 </div>
+
+<!-- Add Country Code Find Form -->
+<tip-country-code-find-form [lang]="vari[0]" (onOkClicked)="countryCodeGridClickOK($event)"></tip-country-code-find-form>

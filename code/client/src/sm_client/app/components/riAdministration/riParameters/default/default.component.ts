@@ -13,6 +13,7 @@ import lodash from 'lodash';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { RiParametersService } from '../riParameters.service';
+import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 
 @Component({
     selector: 'ri-parameters-default',
@@ -32,6 +33,9 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
     riDfltInspLevelOptions: { label: string; level: string; }[];
     aqlArrayList: {order: number, aql: number}[];
     asAqlArrayList: {order: number, aql: number}[];
+    findFormLoaded: { countryCode: boolean } = { countryCode: false };
+    countryFieldType: string;
+    @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
 
     constructor(defaultService: DefaultService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
@@ -204,5 +208,31 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
         } else {
             this.asAqlArrayList = [];
         }
+    }
+
+    /**
+     * Opens the country code find form
+     * @param type - The type of country field ('origin' or 'melt')
+     */
+    openCountryCodeFindForm(type: string) {
+        this.countryFieldType = type;
+        this.countryCodeFindFormComponent.showFindForm();
+    }
+
+    /**
+     * Handle the selection from the country code lookup
+     * @param event - The selected country code
+     */
+    countryCodeGridClickOK(event: any) {
+        if (event && event.length > 0) {
+            const selectedCountry = event[0];
+            if (this.countryFieldType === 'origin') {
+                this.domain.currentSelectedRevision.country = selectedCountry.countryCode;
+            } else if (this.countryFieldType === 'melt') {
+                this.domain.currentSelectedRevision.countryOfMelt = selectedCountry.countryCode;
+            }
+            this.valueChanged();
+        }
+        this.findFormLoaded.countryCode = false;
     }
 }
