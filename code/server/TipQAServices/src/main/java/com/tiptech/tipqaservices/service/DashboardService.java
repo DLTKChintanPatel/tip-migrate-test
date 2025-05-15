@@ -1783,15 +1783,15 @@ public class DashboardService {
             }
         }
 
-        result.removeIf(r ->
-                acIdsBums.stream()
-                        .anyMatch(a ->
-                                a.getBusinessUnit().equals(r.getBusinessUnit()) &&
-                                        a.getLoginid().equals(r.getLoginid()) &&
-                                        "F".equals(a.getAllowBuAccess())
-                        ) &&
-                        r.hasAnyNonZeroCount() == false
-        );
+//        result.removeIf(r ->
+//                acIdsBums.stream()
+//                        .anyMatch(a ->
+//                                a.getBusinessUnit().equals(r.getBusinessUnit()) &&
+//                                        a.getLoginid().equals(r.getLoginid()) &&
+//                                        "F".equals(a.getAllowBuAccess())
+//                        ) &&
+//                        r.hasAnyNonZeroCount() == false
+//        );
 
 
 
