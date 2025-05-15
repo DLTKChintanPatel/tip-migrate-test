@@ -308,6 +308,12 @@ export class SupplierQueryService {
                 "dataField":           'commodityCode',
                 "dataType":            'string',
                 "caption":             lang['COMMODITY_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "dataType":  'date',
+                "caption":   lang['HOST_LAST_IMPORT_DATE']
             }
         ];
         return columns;

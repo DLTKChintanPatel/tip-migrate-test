@@ -1747,10 +1747,13 @@ public class AccessControlDAO extends BaseDAO {
     public List<String> getSupervisedLogins(Session session, String loginId) {
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT LOGINID \n");
-        sql.append(" FROM AC_IDS_BUM").append(getNolockString()).append("\n");
-        sql.append(" WHERE (SUPERVISOR = :loginid) ");
-        sql.append(" AND (ALLOW_BU_ACCESS = 'T') ");
+        sql.append(" SELECT bum.LOGINID \n");
+        sql.append(" FROM AC_IDS_BUM bum").append(getNolockString()).append("\n");
+        sql.append(" JOIN AC_IDS ids").append(getNolockString()).append("\n");
+        sql.append(" ON bum.LOGINID = ids.LOGINID\n");
+        sql.append(" WHERE (bum.SUPERVISOR = :loginid) ");
+        sql.append(" AND (bum.ALLOW_BU_ACCESS = 'T') ");
+        sql.append(" AND (ids.R_STATUS = 'A') ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
 
