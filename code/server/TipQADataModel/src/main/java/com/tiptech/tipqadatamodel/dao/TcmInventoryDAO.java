@@ -67,6 +67,21 @@ public class TcmInventoryDAO extends BaseDAO{
     @Autowired
     private DateUtils dateUtils;
 
+    private String getSupplierSiteCodeQuery() {
+        StringBuilder query = new StringBuilder();
+
+        query.append("   CASE\n")
+            .append("      WHEN TCM_INVENTORY.RECEIVER_NUMBER IS NOT NULL THEN RI_RECORD.SUPPLIER\n")
+            .append("      ELSE RI_PO_LINE_ITEM.SUPPLIER\n")
+            .append("   END AS SUPPLIER, \n")
+            .append("   CASE\n")
+            .append("      WHEN TCM_INVENTORY.RECEIVER_NUMBER IS NOT NULL THEN RI_RECORD.SITE_CODE\n")
+            .append("      ELSE RI_PO_LINE_ITEM.SITE_CODE\n")
+            .append("   END AS SITE_CODE, \n");
+
+        return query.toString();
+    }
+
     @Transactional
     public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus,
                                                              String containerOpened, int limit, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) throws Exception {
@@ -98,8 +113,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	TCM_INVENTORY.PART_PLANNER, \n");
         sql.append("    TCM_INVENTORY.INSPECTED_BY, \n");
         sql.append("    TCM_INVENTORY.RECEIVER_NUMBER, \n");
-        sql.append("    RI_RECORD.SUPPLIER, \n");
-        sql.append("    RI_RECORD.SITE_CODE, \n");
+        sql.append(getSupplierSiteCodeQuery());
         sql.append("    TCM_INVENTORY.PO_RELEASE_NUM, \n");
         sql.append("    TCM_INVENTORY.PO_LINE, \n");
         sql.append("    G_ITEM_MASTER.SHELF_LIFE, \n");
