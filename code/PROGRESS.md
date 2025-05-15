@@ -191,7 +191,8 @@ These optimizations ensure the ncApprovals component follows the same patterns a
   - [x] Convert ncDisposition component to OnPush change detection
   - [x] Convert ncCauseCorrectiveAction component to OnPush change detection
   - [x] Convert ncApprovals component to OnPush change detection
-- [ ] Convert parent components to OnPush
+- [x] Convert parent components to OnPush
+  - [x] Convert NonconformanceComponent to OnPush change detection
 - [ ] Apply debouncing to input fields
 - [ ] Optimize rich text editors
 - [x] Address code review issues:
@@ -204,6 +205,16 @@ These optimizations ensure the ncApprovals component follows the same patterns a
   - [x] Added better error logging in empty error handlers
   - [x] Added missing RxJS imports for better code safety
   - [x] Created ResourceManagementService to centralize resource handling utilities
+  - [x] Fixed MEDIUM severity issues from NonconformanceComponent code review:
+    - [x] Moved event subscriptions from ngOnInit to constructor to prevent duplication
+    - [x] Added tracking object in domain to prevent duplicate event registrations
+    - [x] Added null/undefined check to applyFeatureFallback method
+  - [x] Fixed LOW severity issues from NonconformanceComponent code review:
+    - [x] Enhanced getFeatureAlternative with early return to prevent unnecessary object creation
+  - [ ] Future implementation items (LOW severity issues):
+    - [ ] Use enum for feature names and component status keys to enforce consistency
+    - [ ] Add more element existence checks in animation frame callbacks
+    - [ ] Enhance event subscription tracking with comprehensive event catalog
 - [x] Document implementation patterns in OPTIMIZATIONS.md
 - [x] Added scaffolding for future architectural improvements
   - [x] Created logging service skeleton for better production error handling

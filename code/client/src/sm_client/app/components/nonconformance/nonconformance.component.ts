@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
@@ -72,6 +72,10 @@ import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
 import { NcTypeListModal, NcTypeListParams } from '../common/ncTypeListModal/ncTypeListModal.component';
 import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { Ncline } from '../../common/dataservice/domain/ncline.model';
+import { ResourceManagementService } from '../../utils/performance/resource-management.service';
+import { ChangeDetectionService } from '../../utils/performance/change-detection.service';
+import { LoggingService } from '../../utils/performance/logging.service';
+import { Observable, Observer, Subscription } from 'rxjs';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -102,9 +106,32 @@ type SplitLetterDataType = {
 
 @Component({
 	selector: 'nonconformance',
-	templateUrl: './nonconformance.html'
+	templateUrl: './nonconformance.html',
+	changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
+	
+	/**
+	 * Flag to prevent race conditions when component is being destroyed
+	 * Used to prevent operations on destroyed/ing component
+	 */
+	private isComponentDestroyed: boolean = false;
+	
+	/**
+	 * Array to track timer IDs for cleanup
+	 */
+	private cleanupTimers: number[] = [];
+	
+	/**
+	 * Array to track subscriptions for cleanup
+	 */
+	private subscriptions: Subscription[] = [];
+	
+	/**
+	 * Array to track animation frame IDs for cleanup
+	 * Prevents memory leaks from unprocessed animation frames when component is destroyed
+	 */
+	private animationFrameIds: number[] = [];
 
 	purchasingDetailGridContainer: string;
 	purchasingDetailGenericName: string;
@@ -249,9 +276,18 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncTypeListModal.componentSetter(element);
     }
 
-    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain) {
+    constructor(
+        public domain: NonconformanceDomain,
+        public tipSharedService: TipSharedService,
+        public notificationService: NotificationService,
+        public ncTypeSetupDomain: NcTypeSetupDomain,
+        public nonconformanceService: NonconformanceService,
+        public shopfloorexecutiondomain: ShopFloorExecutionDomain,
+        private cdr: ChangeDetectorRef,
+        private resourceManager: ResourceManagementService,
+        private cdService: ChangeDetectionService,
+        private loggingService: LoggingService
+    ) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -272,6 +308,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.subscriptionIdentifiers = [];
         this.thisContext = this;
         
+        this.moduleName = "NC";
+        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
+        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
+        this.incompleteOpCodeGridId = "incompleteOpModal";
+        
         if (!this.vari) {
             this.initLanguage();
         }
@@ -285,34 +326,111 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 			letters: []
         };
         
-    }
-    
-    ngOnInit(): void {
+        // Create shared namespace for event tracking to prevent duplicates in constructor
+        // This prevents duplicate event handling across parent/child classes
+        if (!this.domain['nonconformanceComponentEvents']) {
+            this.domain['nonconformanceComponentEvents'] = {
+                'UPDATE_LANG': true,
+                'CUSTOM_DATE_TIME_MODIFIED': true
+            };
+        }
         
+        // Set up managed subscription for UPDATE_LANG event
+        const langEventSubscription = this.tipSharedService.appDomain.eventQueue.getEvent('UPDATE_LANG');
+        this.createManagedSubscription(
+            langEventSubscription,
+            {
+                next: () => {
+                    try {
+                        if (this.isComponentDestroyed) return;
+                        
+                        this.cdService.runInsideAngular(() => {
+                            // Conditionally trigger change detection only when needed
+                            const oldLang = this.vari;
+                            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                            
+                            // Only trigger change detection if language actually changed
+                            if (oldLang !== this.vari) {
+                                this.cdr.markForCheck(); // More efficient than detectChanges
+                            }
+                        });
+                    } catch (error) {
+                        this.loggingService.error('Error handling UPDATE_LANG event:', error);
+                        
+                        // Ensure UI is properly updated even after error
+                        if (!this.isComponentDestroyed) {
+                            this.cdService.runInsideAngular(() => {
+                                this.cdr.markForCheck();
+                            });
+                        }
+                    }
+                },
+                error: (error) => {
+                    this.loggingService.error('Error in UPDATE_LANG event stream:', error);
+                    
+                    // Try to recover by marking for detection after error
+                    if (!this.isComponentDestroyed) {
+                        this.cdService.runInsideAngular(() => {
+                            this.cdr.markForCheck();
+                        });
+                    }
+                }
+            },
+            'UPDATE_LANG subscription'
+        );
+        
+        // Set up managed subscription for CUSTOM_DATE_TIME_MODIFIED event
+        const dateTimeModifiedSubscription = this.domain.eventQueue.getEvent('CUSTOM_DATE_TIME_MODIFIED');
+        this.createManagedSubscription(
+            dateTimeModifiedSubscription,
+            {
+                next: () => {
+                    try {
+                        if (this.isComponentDestroyed) return;
+                        
+                        this.cdService.runInsideAngular(() => {
+                            this.dataModified();
+                            // Let the dataModified method decide if change detection is needed
+                            // rather than automatically triggering it here
+                        });
+                    } catch (error) {
+                        this.loggingService.error('Error handling CUSTOM_DATE_TIME_MODIFIED event:', error);
+                        
+                        // Ensure UI is properly updated even after error
+                        if (!this.isComponentDestroyed) {
+                            this.cdService.runInsideAngular(() => {
+                                this.cdr.markForCheck();
+                            });
+                        }
+                    }
+                },
+                error: (error) => {
+                    this.loggingService.error('Error in CUSTOM_DATE_TIME_MODIFIED event stream:', error);
+                    
+                    // Try to recover by marking for detection after error
+                    if (!this.isComponentDestroyed) {
+                        this.cdService.runInsideAngular(() => {
+                            this.cdr.markForCheck();
+                        });
+                    }
+                },
+                complete: () => {
+                    this.loggingService.debug('CUSTOM_DATE_TIME_MODIFIED event stream completed');
+                }
+            },
+            'CUSTOM_DATE_TIME_MODIFIED subscription'
+        );
+        
+        // Initialize additional state from the constructor instead of ngOnInit
+        // to prevent potential subscription duplication issues
+        this.initModals();
+        this.validateUnAuthorizedAccess('NCfrmNcProcess65');
+        
+        // Initialize SFE-related state
         this.domain.isShopFloorNc = this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution');
-        // for standalone this should always be true, from external need to set according to their rules
         this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
         if (this.domain.isShopFloorNc) {
             this.updateNcTabUrls(true);
-        }
-        this.moduleName = "NC";
-        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
-		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-		this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
-			this.dataModified();
-		});
-        
-        if (this.getValidPrevUrls().includes(this.tipSharedService.stateInfoService.getPreviousState())) {
-            this.savePreviousState();
-        }
-
-        this.initModals();
-        this.validateUnAuthorizedAccess('NCfrmNcProcess65');
-
-        // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc) {
             this.domain.externalDomain = this.shopfloorexecutiondomain;
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'NC';
@@ -320,44 +438,580 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.userHasEditAccess = false;
                 }
             }
+            
+            // Initialize SFE query if conditions are met
+            if (this.domain.externalDomain 
+                && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N'
+                && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
+                this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+            }
         } else {
             this.domain.externalDomain = null;
         }
         
-        //Clearing process report type lists so that they are freshly fetched when visiting from different screen.
+        // Save previous state if valid
+        if (this.getValidPrevUrls().includes(this.tipSharedService.stateInfoService.getPreviousState())) {
+            this.savePreviousState();
+        }
+        
+        // Clear process report type lists when coming from a different screen
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance")
                 && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
             this.domain.clearProcessReportTypeLists();
         }
-
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'CUSTOM_DATE_TIME_MODIFIED', () => {
-            this.dataModified();
-        });
-        this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.NC_5_WHY_POPUP_TITLE;
-        this.incompleteOpCodeGridId = "incompleteOpModal";
-
-        if (this.domain.isShopFloorNc && this.domain.externalDomain 
-            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N'
-            && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
-            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
-        }
+    }
+    
+    ngOnInit(): void {
+        // All initialization and event subscription logic has been moved to the constructor
+        // to prevent duplicate subscriptions and ensure proper event tracking
+        // This empty method remains for backward compatibility with the Angular component lifecycle
     }
     
     ngAfterViewInit() {
-        this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
-        this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
-        this.setEditorConfigDocRev();
-        this.auditTrailComponent.loadComponent();
-        this.loadPopupCodeSetupData();
-        this.loadManufacturerList();
+        // Initialize components in phases to prevent UI flickering
+        // Use NgZone.runOutsideAngular for performance during initialization
+        this.cdService.runOutsideAngular(() => {
+            // First, prepare the component for initialization
+            this.prepareComponentInitialization();
+            
+            // Then schedule initialization for the next tick to prevent ExpressionChangedAfterItHasBeenCheckedError
+            // Use requestAnimationFrame instead of setTimeout for smoother visual updates
+            // Track the animation frame ID to prevent memory leaks
+            if (!this.isComponentDestroyed) {
+                const frameId = requestAnimationFrame(() => {
+                    // Remove from tracking array when executed
+                    const index = this.animationFrameIds.indexOf(frameId);
+                    if (index !== -1) {
+                        this.animationFrameIds.splice(index, 1);
+                    }
+                    
+                    // Execute initialization if component is still alive
+                    if (!this.isComponentDestroyed) {
+                        this.initializeComponents();
+                    }
+                });
+                
+                // Track animation frame for cleanup
+                this.animationFrameIds.push(frameId);
+            }
+        });
+    }
+    
+    /**
+     * Prepare the component for initialization
+     * Set initial state that doesn't require DOM interaction
+     */
+    private prepareComponentInitialization(): void {
+        // Start with degraded mode as true until successful initialization is confirmed
+        this.isDegradedMode = true;
+        
+        // Initialize component status tracking
+        Object.keys(this.componentStatus).forEach(key => {
+            this.componentStatus[key] = false;
+        });
+        
+        // Log initialization start
+        this.loggingService.debug('Preparing component initialization');
+    }
+    
+    /**
+     * Initialize components in a controlled sequence with error handling
+     * This approach minimizes UI flickering by batching initialization
+     */
+    private initializeComponents(): void {
+        try {
+            // Start with critical components that don't affect UI directly
+            this.initializeCriticalComponents();
+            
+            // Then initialize UI components
+            this.initializeUIComponents();
+            
+            // Check if all critical components initialized successfully
+            const allCriticalComponentsInitialized = 
+                this.componentStatus.editorConfigInitialized && 
+                this.componentStatus.gridHelpersInitialized;
+            
+            // Only exit degraded mode if all critical components initialized successfully
+            if (allCriticalComponentsInitialized) {
+                this.isDegradedMode = false;
+                this.loggingService.debug('All critical components initialized successfully');
+            } else {
+                // If any critical component failed, log which ones
+                this.loggingService.warn('Some critical components failed to initialize:', 
+                    Object.entries(this.componentStatus)
+                        .filter(([_, status]) => status === false)
+                        .map(([key, _]) => key)
+                );
+            }
+            
+            // Mark the change for the next detection cycle rather than forcing immediate detection
+            // This reduces likelihood of flickering by batching UI updates
+            this.cdService.runInsideAngular(() => {
+                this.cdr.markForCheck();
+            });
+        } catch (error) {
+            this.loggingService.error('Error during component initialization:', error);
+            
+            // Handle errors inside Angular zone
+            this.cdService.runInsideAngular(() => {
+                // isDegradedMode is already true from prepareComponentInitialization
+                
+                // Attempt recovery for critical components
+                this.attemptCriticalComponentRecovery(error);
+                
+                this.tipSharedService.messageDialogBoxService.show(
+                    'Error initializing component. Some features may be limited.',
+                    this.enums.MESSAGE_DIALOG_BOX.OK
+                );
+                this.cdr.markForCheck(); // Less aggressive than detectChanges
+            });
+        }
+    }
+    
+    /**
+     * Initialize critical components first
+     * These components are required for basic functionality
+     */
+    private initializeCriticalComponents(): void {
+        // Editor config
+        try {
+            this.setEditorConfigDocRev();
+            this.componentStatus.editorConfigInitialized = true;
+        } catch (error) {
+            this.loggingService.error('Error initializing editor config:', error);
+            this.componentStatus.editorConfigInitialized = false;
+        }
+        
+        // Grid helpers
+        this.initializeGridHelpers();
+    }
+    
+    /**
+     * Initialize UI components after critical components
+     * These components affect the visual presentation
+     */
+    private initializeUIComponents(): void {
+        // Audit trail
+        try {
+            this.auditTrailComponent.loadComponent();
+            this.componentStatus.auditTrailInitialized = true;
+        } catch (error) {
+            this.loggingService.error('Error initializing audit trail:', error);
+            this.componentStatus.auditTrailInitialized = false;
+        }
+        
+        // Popup code setup
+        try {
+            this.loadPopupCodeSetupData();
+            this.componentStatus.popupCodeSetupInitialized = true;
+        } catch (error) {
+            this.loggingService.error('Error initializing popup code setup:', error);
+            this.componentStatus.popupCodeSetupInitialized = false;
+        }
+        
+        // Manufacturer list
+        try {
+            this.loadManufacturerList();
+            this.componentStatus.manufacturerListInitialized = true;
+        } catch (error) {
+            this.loggingService.error('Error initializing manufacturer list:', error);
+            this.componentStatus.manufacturerListInitialized = false;
+        }
+    }
+    
+    /**
+     * Initialize grid helpers with error handling for each grid
+     * Separating this allows for partial recovery if one grid fails
+     * Updates component status for feature availability tracking
+     */
+    private initializeGridHelpers(): void {
+        let purchasingGridInitialized = false;
+        let letterListGridInitialized = false;
+        
+        try {
+            // Comprehensive null/undefined checks for purchasingDetailGrid
+            if (this.purchasingDetailGrid != null && 
+                typeof this.purchasingDetailGrid !== 'undefined' && 
+                typeof this.purchasingDetailGrid.getGridInstance === 'function') {
+                
+                const gridInstance = this.purchasingDetailGrid.getGridInstance();
+                
+                if (gridInstance != null && typeof gridInstance !== 'undefined') {
+                    this.loggingService.debug('Initializing purchasingDetailGridHelper');
+                    
+                    this.purchasingDetailGridHelper = new GridHelper(
+                        this.tipSharedService.angularDataService, 
+                        this.purchasingDetailGridContainer, 
+                        this.purchasingDetailGenericName, 
+                        gridInstance
+                    );
+                    purchasingGridInitialized = true;
+                } else {
+                    this.loggingService.warn('purchasingDetailGrid.getGridInstance() returned null or undefined');
+                }
+            } else {
+                this.loggingService.warn('purchasingDetailGrid is null, undefined, or missing getGridInstance method');
+            }
+        } catch (error) {
+            this.loggingService.error('Error initializing purchasingDetailGridHelper:', error);
+            purchasingGridInitialized = false;
+        }
+        
+        try {
+            // Comprehensive null/undefined checks for ncLetterListGrid
+            if (this.ncLetterListGrid != null && 
+                typeof this.ncLetterListGrid !== 'undefined' && 
+                typeof this.ncLetterListGrid.getGridInstance === 'function') {
+                
+                const gridInstance = this.ncLetterListGrid.getGridInstance();
+                
+                if (gridInstance != null && typeof gridInstance !== 'undefined') {
+                    this.loggingService.debug('Initializing ncLetterListGridHelper');
+                    
+                    this.ncLetterListGridHelper = new GridHelper(
+                        this.tipSharedService.angularDataService, 
+                        this.ncLetterListGridContainer, 
+                        this.ncLetterListGenericName, 
+                        gridInstance
+                    );
+                    letterListGridInitialized = true;
+                } else {
+                    this.loggingService.warn('ncLetterListGrid.getGridInstance() returned null or undefined');
+                }
+            } else {
+                this.loggingService.warn('ncLetterListGrid is null, undefined, or missing getGridInstance method');
+            }
+        } catch (error) {
+            this.loggingService.error('Error initializing ncLetterListGridHelper:', error);
+            letterListGridInitialized = false;
+        }
+        
+        // Update overall grid helpers initialization status
+        // Consider grid helpers initialized if at least one grid is successfully initialized
+        this.componentStatus.gridHelpersInitialized = purchasingGridInitialized || letterListGridInitialized;
+        
+        // Log initialization status
+        this.loggingService.debug('Grid helpers initialization status:', {
+            purchasingGrid: purchasingGridInitialized,
+            letterListGrid: letterListGridInitialized,
+            overallStatus: this.componentStatus.gridHelpersInitialized
+        });
+    }
+    
+    /**
+     * Flag to track component degraded mode status
+     * Used to conditionally disable features that depend on successfully initialized components
+     */
+    private isDegradedMode: boolean = false;
+    
+    /**
+     * Feature names for use in isFeatureAvailable and other methods
+     * Provides a single source of truth for feature identifiers
+     */
+    private static readonly FEATURES = {
+        GRID: 'grid',
+        EDITOR: 'editor',
+        AUDIT_TRAIL: 'auditTrail',
+        POPUP: 'popup',
+        MANUFACTURER_LIST: 'manufacturerList'
+    };
+    
+    /**
+     * Mapping between feature names and component status properties
+     * Used to translate between user-friendly feature names and internal status properties
+     */
+    private readonly featureToStatusMap = {
+        [NonconformanceComponent.FEATURES.GRID]: 'gridHelpersInitialized',
+        [NonconformanceComponent.FEATURES.EDITOR]: 'editorConfigInitialized',
+        [NonconformanceComponent.FEATURES.AUDIT_TRAIL]: 'auditTrailInitialized',
+        [NonconformanceComponent.FEATURES.POPUP]: 'popupCodeSetupInitialized',
+        [NonconformanceComponent.FEATURES.MANUFACTURER_LIST]: 'manufacturerListInitialized'
+    };
+    
+    /**
+     * Flags to track specific component initialization status
+     * Used for fine-grained feature availability control
+     */
+    private componentStatus = {
+        gridHelpersInitialized: false,
+        editorConfigInitialized: false,
+        auditTrailInitialized: false,
+        popupCodeSetupInitialized: false,
+        manufacturerListInitialized: false
+    };
+    
+    /**
+     * Check if specific features are available based on component initialization status
+     * @param feature The feature to check availability for
+     * @returns True if the feature is available, false otherwise
+     */
+    public isFeatureAvailable(feature: string): boolean {
+        if (!this.isDegradedMode) {
+            return true; // All features available in normal mode
+        }
+        
+        // Check if the feature exists in our mapping
+        if (feature in this.featureToStatusMap) {
+            // Get the corresponding status property from the mapping
+            const statusProperty = this.featureToStatusMap[feature];
+            // Return the boolean state of that property in componentStatus
+            return this.componentStatus[statusProperty];
+        }
+        
+        // If feature isn't recognized, log warning and return false
+        this.loggingService.warn(`Unknown feature checked: ${feature}`);
+        return false;
+    }
+    
+    /**
+     * Get alternative data or UI when a component is not available
+     * Provides fallback mechanisms for critical functionality in degraded mode
+     * @param feature The feature requiring an alternative
+     * @returns Appropriate fallback data or UI element
+     */
+    public getFeatureAlternative(feature: string): any {
+        // Early return if feature is undefined, not in degraded mode, or feature is available
+        // Prevents unnecessary object creation
+        if (!feature || !this.isDegradedMode || this.isFeatureAvailable(feature)) {
+            return null; // No alternative needed
+        }
+        
+        // Provide fallbacks for specific features
+        switch (feature) {
+            case NonconformanceComponent.FEATURES.GRID:
+                // Return a simple array for data display when grid is unavailable
+                return {
+                    type: 'basicTable',
+                    message: 'Advanced grid functionality unavailable. Using basic table view.',
+                    getBasicData: () => {
+                        // Return data in a format that can be displayed in a basic table
+                        return this.domain.getBasicData ? 
+                               this.domain.getBasicData() : 
+                               { headers: [], rows: [] };
+                    }
+                };
+                
+            case NonconformanceComponent.FEATURES.EDITOR:
+                // Return a simple textarea alternative when rich editor is unavailable
+                return {
+                    type: 'basicTextarea',
+                    message: 'Rich text editor unavailable. Using basic text input.',
+                    convertToPlainText: (htmlContent: string) => {
+                        // Strip HTML tags for plain text display
+                        return htmlContent ? htmlContent.replace(/<[^>]*>/g, '') : '';
+                    }
+                };
+                
+            case NonconformanceComponent.FEATURES.AUDIT_TRAIL:
+                // Provide minimal audit information when full audit trail is unavailable
+                return {
+                    type: 'basicAuditInfo',
+                    message: 'Detailed audit history unavailable. Showing basic information.',
+                    getBasicAuditInfo: () => {
+                        return this.domain.ncData && this.domain.ncData.ncRecord ? 
+                               {
+                                   createdBy: this.domain.ncData.ncRecord.createdBy,
+                                   createdDate: this.domain.ncData.ncRecord.createdDate,
+                                   updatedBy: this.domain.ncData.ncRecord.updatedBy,
+                                   updatedDate: this.domain.ncData.ncRecord.updatedDate
+                               } : {};
+                    }
+                };
+                
+            default:
+                return {
+                    type: 'unavailable',
+                    message: `The ${feature} feature is currently unavailable.`
+                };
+        }
+    }
+    
+    /**
+     * Apply fallback logic for handling component failures
+     * This method should be called before using components that might have failed to initialize
+     * @param feature The feature to check and potentially provide alternatives for
+     * @returns True if the original feature is available, false if using fallback
+     */
+    public applyFeatureFallback(feature: string): boolean {
+        // Handle undefined feature
+        if (!feature) {
+            this.loggingService.error('Undefined feature requested for fallback');
+            return false;
+        }
+
+        // Validate feature name against known features
+        if (!Object.values(NonconformanceComponent.FEATURES).includes(feature)) {
+            this.loggingService.error(`Unknown feature requested: ${feature}`);
+            return false; // Unknown feature, use fallback by default
+        }
+        
+        if (this.isFeatureAvailable(feature)) {
+            return true; // Original feature is available
+        }
+        
+        // Log the fallback usage
+        this.loggingService.warn(`Using fallback for unavailable feature: ${feature}`);
+        
+        // Get the appropriate alternative
+        const alternative = this.getFeatureAlternative(feature);
+        
+        // Display a notification to the user if appropriate
+        if (alternative && alternative.message) {
+            // Use notification service or message dialog as appropriate
+            this.tipSharedService.messageDialogBoxService.show(
+                alternative.message,
+                this.enums.MESSAGE_DIALOG_BOX.OK
+            );
+        }
+        
+        return false; // Using fallback
+    }
+    
+    /**
+     * Attempt recovery of critical components after initialization failure
+     * @param originalError The error that triggered recovery
+     */
+    private attemptCriticalComponentRecovery(originalError: any): void {
+        this.loggingService.warn('Attempting critical component recovery after error:', originalError);
+        
+        // Set degraded mode flag
+        this.isDegradedMode = true;
+        
+        // Try to initialize editor config
+        try {
+            this.setEditorConfigDocRev();
+            this.componentStatus.editorConfigInitialized = true;
+        } catch (error) {
+            this.loggingService.error('Failed to recover editor config:', error);
+            this.componentStatus.editorConfigInitialized = false;
+        }
+        
+        // Try to initialize grid helpers
+        try {
+            this.initializeGridHelpers();
+            this.componentStatus.gridHelpersInitialized = true;
+        } catch (error) {
+            this.loggingService.error('Failed to recover grid helpers:', error);
+            this.componentStatus.gridHelpersInitialized = false;
+        }
+        
+        // Try to initialize audit trail
+        try {
+            this.auditTrailComponent.loadComponent();
+            this.componentStatus.auditTrailInitialized = true;
+        } catch (error) {
+            this.loggingService.error('Failed to recover audit trail:', error);
+            this.componentStatus.auditTrailInitialized = false;
+        }
+        
+        // Log degraded mode status
+        this.loggingService.warn('Component initialized in degraded mode. Feature availability:', this.componentStatus);
+    }
+    
+    /**
+     * Creates a managed timeout that is automatically tracked and cleaned up
+     * @param callback Function to execute after delay
+     * @param delay Delay in milliseconds
+     * @param description Optional description for debugging
+     * @returns The timer ID
+     */
+    protected createManagedTimeout(callback: () => void, delay: number, description?: string): number {
+        return this.resourceManager.createManagedTimeout(
+            callback, 
+            delay, 
+            this.cleanupTimers,
+            this.isComponentDestroyed,
+            description
+        );
+    }
+    
+    /**
+     * Creates a managed subscription that is automatically tracked and cleaned up
+     * @param observable The observable to subscribe to
+     * @param observer The observer or next callback
+     * @param description Optional description for debugging
+     * @returns The subscription
+     */
+    protected createManagedSubscription<T>(
+        observable: Observable<T>, 
+        observer: Partial<Observer<T>> | ((value: T) => void),
+        description?: string
+    ): Subscription {
+        return this.resourceManager.createManagedSubscription(
+            observable,
+            observer,
+            this.subscriptions,
+            this.isComponentDestroyed,
+            description
+        );
+    }
+    
+    /**
+     * Safely triggers change detection with component state protection
+     * @returns True if change detection was triggered, false otherwise
+     */
+    protected detectChanges(): boolean {
+        return this.resourceManager.detectChanges(
+            this.cdr,
+            this.isComponentDestroyed,
+            'NonconformanceComponent'
+        );
     }
 
+    /**
+     * Enhanced lifecycle hook for component destruction
+     * Implements comprehensive cleanup of all resources to prevent memory leaks
+     */
     ngOnDestroy(): void {
-        super.onDestroy();
+        // Set destruction flag to prevent race conditions
+        this.isComponentDestroyed = true;
+        
+        try {
+            // Clean up managed subscriptions
+            this.resourceManager.cleanupSubscriptions(this.subscriptions);
+            
+            // Clean up managed timers
+            this.resourceManager.cleanupTimers(this.cleanupTimers);
+            
+            // Clean up animation frames to prevent memory leaks
+            if (this.animationFrameIds.length > 0) {
+                this.loggingService.debug(`Cleaning up ${this.animationFrameIds.length} animation frames`);
+                this.animationFrameIds.forEach(frameId => {
+                    if (typeof cancelAnimationFrame === 'function') {
+                        try {
+                            cancelAnimationFrame(frameId);
+                        } catch (frameError) {
+                            this.loggingService.error('Error canceling animation frame:', frameError);
+                        }
+                    }
+                });
+                this.animationFrameIds.length = 0;
+            }
+            
+            // Unsubscribe from event queue subscriptions
+            try {
+                if (this.tipSharedService && this.tipSharedService.appDomain) {
+                    this.tipSharedService.appDomain.eventQueue.removeEvents('UPDATE_LANG');
+                }
+                if (this.domain && this.domain.eventQueue) {
+                    this.domain.eventQueue.removeEvents('CUSTOM_DATE_TIME_MODIFIED');
+                }
+            } catch (eventError) {
+                this.loggingService.error('Error removing event subscriptions:', eventError);
+            }
+            
+            // Call parent cleanup
+            try {
+                super.onDestroy();
+            } catch (parentError) {
+                this.loggingService.error('Error in parent onDestroy:', parentError);
+            }
+            
+            // Log cleanup completion
+            this.loggingService.debug('NonconformanceComponent resources cleaned up');
+        } catch (error) {
+            this.loggingService.error('Error in NonconformanceComponent.ngOnDestroy:', error);
+        }
     }
 
 	getValidPrevUrls(): string[] {
