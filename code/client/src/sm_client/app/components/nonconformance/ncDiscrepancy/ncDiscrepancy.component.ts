@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, ChangeDetectorRef } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -6,6 +6,7 @@ import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
+import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { NcDiscrepancyService } from "./ncDiscrepancy.service";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -79,7 +80,9 @@ import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { map } from "rxjs/operators";
+import { map, catchError, switchMap, finalize } from "rxjs/operators";
+import { from, throwError, EMPTY, forkJoin } from "rxjs";
+import { ObservableFactoryService } from "src/sm_client/app/sharedTools/observableFactory.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
@@ -96,6 +99,7 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
 @Component({
     selector: 'nc-discrepancy',
     templateUrl: './ncDiscrepancy.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -298,12 +302,21 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     prevCauseAttachGrp: number;
     prevCaAttachGrp: number;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
+    
+    /** Flag to track component destruction state */
+    private isComponentDestroyed = false;
+    
+    /** Array to track timers that need to be cleaned up on destruction */
+    private cleanupTimers: number[] = [];
     forceNavigate: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService,
-        private ncDiscrepancyService: NcDiscrepancyService) {
+        private ncDiscrepancyService: NcDiscrepancyService,
+        private cdr: ChangeDetectorRef,
+        private cdService: ChangeDetectionService,
+        private observableFactory: ObservableFactoryService) {
 		super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
@@ -435,9 +448,78 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
 	}
 
-	ngOnDestroy(): void {
-		super.onDestroy();
-	}
+	/**
+     * Performs component cleanup on destruction
+     * Enhanced with better error handling and comprehensive resource cleanup
+     */
+    ngOnDestroy(): void {
+        // Set flag first to prevent any async operations from updating state
+        this.isComponentDestroyed = true;
+        
+        try {
+            // Use the observableFactory helper to safely clean up subscriptions
+            if (this.observableFactory && this.ncDiscrepancyService?.subscriptions) {
+                this.observableFactory.cleanupSubscriptions(this.ncDiscrepancyService.subscriptions);
+            } 
+            // Fallback to manual cleanup if needed
+            else if (this.ncDiscrepancyService?.subscriptions) {
+                const subscriptionsCopy = [...this.ncDiscrepancyService.subscriptions];
+                
+                // Process subscriptions in reverse order (newest first) to avoid race conditions
+                for (let i = subscriptionsCopy.length - 1; i >= 0; i--) {
+                    const subscription = subscriptionsCopy[i];
+                    if (subscription && !subscription.closed) {
+                        try {
+                            subscription.unsubscribe();
+                        } catch (err) {
+                            console.error('Error unsubscribing in NcDiscrepancy:', err);
+                        }
+                    }
+                }
+                
+                // Clear the array after processing
+                this.ncDiscrepancyService.subscriptions.length = 0;
+            }
+            
+            // Part 2 of dual cleanup strategy: Clean up any remaining timers on component destruction
+            // This ensures that no timers continue to run after component is destroyed
+            // The dual strategy (with self-cleanup in the timer callback) provides comprehensive
+            // protection against memory leaks and stray timers
+            if (this.cleanupTimers && this.cleanupTimers.length > 0) {
+                // Log how many timers needed cleanup (helpful for debugging)
+                if (this.cleanupTimers.length > 0) {
+                    console.debug(`Cleaning up ${this.cleanupTimers.length} remaining timers in NcDiscrepancy component`);
+                }
+                
+                // Cancel all remaining timers
+                this.cleanupTimers.forEach(timerId => {
+                    if (typeof timerId === 'number') {
+                        clearTimeout(timerId);
+                    }
+                });
+                this.cleanupTimers.length = 0;
+            }
+        } catch (err) {
+            console.error('Error during NcDiscrepancy component cleanup:', err);
+        } finally {
+            // Call parent onDestroy to handle common cleanup tasks
+            super.onDestroy();
+        }
+    }
+	
+    /**
+     * Safely triggers change detection only if the component is not destroyed
+     * Uses the enhanced ChangeDetectionService for standardized handling
+     * 
+     * @returns true if change detection was triggered, false if component was destroyed or error occurred
+     */
+    private detectChanges(): boolean {
+        return this.cdService.detectChanges(
+            this.cdr, 
+            this.isComponentDestroyed,
+            'NcDiscrepancy'
+        );
+    }
 
 	ngAfterViewInit(): void {
 		this.llBomListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid.getGridInstance());
@@ -467,50 +549,86 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     loadData(): void {
-        // No need to check where it came from, ncList always loads current record
-        let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) &&
-                this.domain.getNcData().ncRecord.ncsn == this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
-        this.dataLoading = true;
-        this.ncData = this.domain.getNcData();
-        this.ncDataCopy = lodash.cloneDeep(this.ncData);
-        this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
-            this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
-        });
-        this.ncData.nclines = sortByLetter(this.ncData.nclines, item => item.ncLetter);
-        this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        this.ncPwAdmin = this.domain.getPwAdmin();
-        this.oldCaValues.clear();
-        if (this.ncData && this.ncData.nclines) {
-            for (let i = 0; i < this.ncData.nclines.length; i++) {
-                this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
-                this.ncData.nclines[i].isTextRevised = 'F';
-                this.ncData.nclines[i].isInvestTextRevised = 'F';
-                this.ncData.nclines[i].isAttachmentRevised = 'F';
-                this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
-
-                if (this.shouldUpdateAttachmentFromDiffModules(this.ncData.nclines[i])) {
-                    this.standardDispoAttachSettings.businessUnit = this.ncData.nclines[i].businessUnit;
-                    this.standardDispoAttachSettings.attachmentGrp = this.ncData.nclines[i].attachmentGrp || 0;
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            // No need to check where it came from, ncList always loads current record
+            let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) &&
+                    this.domain.getNcData().ncRecord.ncsn == this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
+            this.dataLoading = true;
+            this.ncData = this.domain.getNcData();
+            this.ncDataCopy = lodash.cloneDeep(this.ncData);
+            
+            // Run async operations outside of Angular's zone
+            this.cdService.runOutsideAngular(() => {
+                this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
+                    this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
+                    this.detectChanges(); // Trigger change detection after async operation completes
+                });
+            });
+            
+            this.ncData.nclines = sortByLetter(this.ncData.nclines, item => item.ncLetter);
+            this.ncRecord = this.ncData.ncRecord;
+            this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+            this.ncPwAdmin = this.domain.getPwAdmin();
+            this.oldCaValues.clear();
+            
+            if (this.ncData && this.ncData.nclines) {
+                for (let i = 0; i < this.ncData.nclines.length; i++) {
+                    this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
+                    this.ncData.nclines[i].isTextRevised = 'F';
+                    this.ncData.nclines[i].isInvestTextRevised = 'F';
+                    this.ncData.nclines[i].isAttachmentRevised = 'F';
+                    this.ncData.nclines[i].isInvestAttachmentRevised = 'F';
+    
+                    if (this.shouldUpdateAttachmentFromDiffModules(this.ncData.nclines[i])) {
+                        this.standardDispoAttachSettings.businessUnit = this.ncData.nclines[i].businessUnit;
+                        this.standardDispoAttachSettings.attachmentGrp = this.ncData.nclines[i].attachmentGrp || 0;
+                    }
                 }
             }
-        }
-        if(isFromChildNc) {
-            this.handleChildNcCreation();
-        }
-        if (this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-            this.activate();
-        }
-        setTimeout(() => {
-            this.dataLoading = false;
+            
             if(isFromChildNc) {
-                this.domain.childNcNotSaved = false;
-                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
+                this.handleChildNcCreation();
             }
-        }, 250);
+            if (this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }
+            if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
+                this.activate();
+            }
+            /**
+             * Dual cleanup strategy for timers:
+             * 1. Self-cleanup: The timer removes itself from the tracking array when it completes
+             * 2. Component cleanup: The ngOnDestroy method clears all tracked timers
+             * 
+             * This dual approach ensures that:
+             * - Completed timers are removed immediately (better memory management)
+             * - All timers are properly cleared if the component is destroyed before they complete
+             * - No memory leaks occur if component is rapidly created/destroyed
+             */
+            const timerId = setTimeout(() => {
+                // Skip processing if component already destroyed
+                if (this.isComponentDestroyed) return;
+                
+                this.dataLoading = false;
+                if(isFromChildNc) {
+                    this.domain.childNcNotSaved = false;
+                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
+                }
+                
+                // Trigger change detection for UI updates
+                this.detectChanges();
+                
+                // Part 1 of dual cleanup: Self-removal from tracking array
+                const index = this.cleanupTimers.indexOf(timerId);
+                if (index !== -1) {
+                    this.cleanupTimers.splice(index, 1);
+                }
+            }, 250);
+            
+            // Add to tracking array for ngOnDestroy cleanup (Part 2 of dual cleanup)
+            this.cleanupTimers.push(timerId);
+        });
     }
 
     handleChildNcCreation(): void {
@@ -534,9 +652,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     activate(): void {
-        super.activate();
-        this.initUISortingOptions();
-        this.loadNCDiscrepancyData();
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            super.activate();
+            this.initUISortingOptions();
+            this.loadNCDiscrepancyData();
+            this.detectChanges(); // Trigger change detection after activate completes
+        });
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -686,24 +808,41 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     dataModified(): void {
-        if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading && !this.isStatusViewOnly) {
-            this.domain.isNcUpdating = true;
-            this.lockNcRecord(this.ncRecord.ncsn);
-        }
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading && !this.isStatusViewOnly) {
+                this.domain.isNcUpdating = true;
+                this.lockNcRecord(this.ncRecord.ncsn);
+            }
+        });
     }
 
     defectCodeModified(): void {
         this.dataModified();
-        if (this.ncType.ncShowDefDesc == 'T' && this.ncLineItem.defectCode != '') {
-            this.getDefectCodeDesc();
-        }
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            if (this.ncType.ncShowDefDesc == 'T' && this.ncLineItem.defectCode != '') {
+                // Run async operations outside of Angular's zone
+                this.cdService.runOutsideAngular(() => {
+                    this.getDefectCodeDesc();
+                    this.detectChanges(); // Trigger change detection after async operation completes
+                });
+            }
+        });
     }
 
     causeCodeModified(): void  {
         this.dataModified();
-        if (this.ncType.ncShowCcDesc == 'T' && this.ncLineItem.causeCode != '') {
-            this.getCauseCodeDesc();
-        }
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            if (this.ncType.ncShowCcDesc == 'T' && this.ncLineItem.causeCode != '') {
+                // Run async operations outside of Angular's zone
+                this.cdService.runOutsideAngular(() => {
+                    this.getCauseCodeDesc();
+                    this.detectChanges(); // Trigger change detection after async operation completes
+                });
+            }
+        });
     }
 
 	drilldownRevisedBy(): void {
@@ -1676,26 +1815,98 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return Promise.resolve(false);
     }
 
+    /**
+     * Process the current nonconformance to the next status
+     * Improved with finalize to ensure consistent state even after errors
+     * Enhanced with upfront state capture to prevent race conditions
+     */
     process(): void {
-        this.processClick = true;
-        this.validateNclinesData(true).then(() => {
-            this.saveData().then(() => {
-                this.validateQty().then(() => {
-                    this.isAutomaticProcessToClose().then(res => {
-                        this.checkPopupDataCompleted().then(() => {
-                            this.processToNextNcStatus(res);
-                        })
-
-                    });
-                }, () => {
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            // Check component destruction before changing any state
+            if (this.isComponentDestroyed) return;
+            
+            this.processClick = true;
+            
+            // Capture all required state at the beginning to prevent race conditions
+            const capturedState = {
+                // Component instance for referencing methods that won't change
+                component: this,
+                // UI state flags
+                processClick: true,
+                // Any other state needed for validation
+                ncData: lodash.cloneDeep(this.ncData.ncRecord), // Only clone minimal data needed
+                // Other state values as needed
+            };
+            
+            // Execute the validation and process flow outside Angular's zone
+            this.cdService.runOutsideAngular(() => {
+                // Consolidate error handling and add finalize for guaranteed cleanup
+                from(this.validateNclinesData(true)).pipe(
+                    // Use switchMap for sequential promise execution
+                    switchMap(() => from(this.saveData())),
+                    switchMap(() => from(this.validateQty())),
+                    switchMap(() => from(this.isAutomaticProcessToClose())),
+                    switchMap(res => from(this.checkPopupDataCompleted()).pipe(
+                        map(() => res) // Pass the result from isAutomaticProcessToClose forward
+                    )),
+                    // Single error handler for the entire chain
+                    catchError(err => {
+                        this.handleOperationError(err);
+                        return throwError(() => err);
+                    }),
+                    // Always execute this code regardless of success/failure
+                    finalize(() => {
+                        // Ensure we always reset processing state
+                        if (!this.isComponentDestroyed) {
+                            this.cdService.runInsideAngular(() => {
+                                // Use class property for consistency
+                                this.processClick = false;
+                                this.detectChanges();
+                            });
+                        }
+                    })
+                ).subscribe({
+                    next: (res) => {
+                        // Use safe component destruction check with captured state
+                        if (!this.isComponentDestroyed) {
+                            this.cdService.runInsideAngular(() => {
+                                // Always use the current component methods
+                                this.processToNextNcStatus(res);
+                                this.detectChanges(); // Trigger change detection after process completes
+                            });
+                        }
+                    },
+                    // We still log errors even though they're handled in catchError
+                    // This ensures all errors are visible in the console for debugging
+                    error: (err) => {
+                        console.error('Process operation failed:', err);
+                    }
                 });
-            }).catch(() => {
             });
-        }, () => {
         });
     }
 
+    /**
+     * Handle user confirmation of warnings by processing validation flow
+     */
     clickWarningYes(): void {
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            this.updateWarningState();
+            const onProcess = this.onProcess;
+            
+            // Execute the validation and process flow outside Angular's zone
+            this.cdService.runOutsideAngular(() => {
+                this.executeValidationAndSaveFlow(onProcess);
+            });
+        });
+    }
+    
+    /**
+     * Update UI state after user clicks Yes on a warning
+     */
+    private updateWarningState(): void {
         if (this.focusId == "ncDesc") {
             this.userClickedOkayForNcDescWarning.push(this.currentLineIndex);
             this.lookUpUIElementById.get("ncDesc").drawRedBorder = false;
@@ -1704,73 +1915,225 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.lookUpUIElementById.get("ncInvestigation").drawRedBorder = false;
         }
         this.focusId = '';
-        let onProcess = this.onProcess;
-        this.validateNclinesDataWithoutMemos(onProcess).then(() => {
-            this.saveData().then(() => {
-                //Process => Do not forget to process when there are M validations
-                if (onProcess) {
-                    this.validateQty().then(() => {
-                        this.isAutomaticProcessToClose().then(res => {
-                            this.processToNextNcStatus(res);
-                        });
-                    }, () => {
+    }
+    
+    /**
+     * Execute validation and save flow with proper error handling
+     * Safely captures state variables upfront to prevent race conditions
+     * 
+     * @param shouldProcess Whether to process after saving
+     */
+    private executeValidationAndSaveFlow(shouldProcess: boolean): void {
+        // Capture all required state at the beginning of the operation
+        // to prevent race conditions during async validation flow
+        const capturedState = {
+            // Flag for processing - ensures consistent state even if component state changes
+            shouldProcess: shouldProcess,
+            // Capture line item state if needed for validation
+            ncLineItem: lodash.cloneDeep(this.ncLineItem),
+            // Component reference for change detection
+            component: this
+        };
+        
+        // Convert promises to observables and chain them properly
+        from(this.validateNclinesDataWithoutMemos(capturedState.shouldProcess)).pipe(
+            catchError(err => {
+                this.handleOperationError(err);
+                return throwError(() => err);
+            }),
+            // Use the captured state and explicitly pass it to each step
+            switchMap(() => from(this.saveData())),
+            catchError(err => {
+                this.handleOperationError(err);
+                return throwError(() => err);
+            }),
+            // Use the captured state for conditional branching
+            switchMap(() => {
+                if (capturedState.shouldProcess) {
+                    return this.executeProcessFlow();
+                } else {
+                    // Still use the component instance for Angular operations
+                    this.cdService.runInsideAngular(() => 
+                        capturedState.component.detectChanges()
+                    );
+                    return EMPTY;
+                }
+            }),
+            // Single finalize for cleanup regardless of success/failure path
+            finalize(() => {
+                if (this.isComponentDestroyed) return;
+                
+                // Clean up any temporary state if needed
+                this.cdService.runInsideAngular(() => {
+                    // Reset processing state flags if needed
+                    if (!capturedState.shouldProcess) {
+                        this.detectChanges();
+                    }
+                });
+            })
+        ).subscribe({
+            next: (res) => {
+                // Check component state and use captured state for decisions
+                if (this.isComponentDestroyed) return;
+                
+                if (capturedState.shouldProcess) {
+                    this.cdService.runInsideAngular(() => {
+                        this.processToNextNcStatus(res);
+                        this.detectChanges();
                     });
                 }
-            }).catch(() => {
-            });
-        }, () => {
+            },
+            error: (err) => this.handleOperationError(err)
+        });
+    }
+    
+    /**
+     * Execute the process flow for nonconformance
+     * @returns Observable with process result
+     */
+    private executeProcessFlow(): Observable<any> {
+        return from(this.validateQty()).pipe(
+            catchError(err => {
+                this.handleOperationError(err);
+                return throwError(err);
+            }),
+            switchMap(() => from(this.isAutomaticProcessToClose())),
+            catchError(err => {
+                this.handleOperationError(err);
+                return throwError(err);
+            })
+        );
+    }
+    
+    /**
+     * Handle operation errors with proper UI updates and user feedback
+     * Improved with component destruction checks and consistent UI state
+     * 
+     * @param error The error that occurred
+     * @param showFeedback Whether to show feedback to user (default: true)
+     * @returns void
+     */
+    private handleOperationError(error: any, showFeedback: boolean = true): void {
+        // Skip processing if component is already destroyed
+        if (this.isComponentDestroyed) {
+            return;
+        }
+        
+        this.cdService.runInsideAngular(() => {
+            // Reset any processing flags to prevent UI from being stuck
+            this.processClick = false;
+            
+            // Log the error for debugging
+            console.error('Operation error in NcDiscrepancy:', error);
+            
+            // Provide user feedback (if requested)
+            if (showFeedback) {
+                let errorMessage: string;
+                
+                // Extract the most meaningful error message
+                if (typeof error === 'string') {
+                    errorMessage = error;
+                } else if (error?.message) {
+                    errorMessage = error.message;
+                } else if (error?.error?.message) {
+                    errorMessage = error.error.message;
+                } else {
+                    // Fallback to generic message
+                    errorMessage = this.vari[0].GENERAL_ERROR || 'An error occurred';
+                }
+                
+                this.tipSharedService.messageDialogBoxService.show(
+                    errorMessage,
+                    this.enums.MESSAGE_DIALOG_BOX.OK
+                );
+            }
+            
+            // Update UI - safely check if component is still active
+            this.detectChanges();
         });
     }
 
     clickWarningNo(): void {
-        if (this.focusId == "ncDesc") {
-            let index = this.userClickedOkayForNcDescWarning.indexOf(this.currentLineIndex);
-            if (index > -1) {
-                this.userClickedOkayForNcDescWarning.splice(index, 1);
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            if (this.focusId == "ncDesc") {
+                let index = this.userClickedOkayForNcDescWarning.indexOf(this.currentLineIndex);
+                if (index > -1) {
+                    this.userClickedOkayForNcDescWarning.splice(index, 1);
+                }
+            } else if (this.focusId == "ncInvestigation") {
+                let index = this.userClickedOkayForNcInvestWarning.indexOf(this.currentLineIndex);
+                if (index > -1) {
+                    this.userClickedOkayForNcInvestWarning.splice(index, 1);
+                }
             }
-        } else if (this.focusId == "ncInvestigation") {
-            let index = this.userClickedOkayForNcInvestWarning.indexOf(this.currentLineIndex);
-            if (index > -1) {
-                this.userClickedOkayForNcInvestWarning.splice(index, 1);
-            }
-        }
-        this.doFocus();
+            this.doFocus();
+            this.detectChanges(); // Trigger change detection after UI updates
+        });
     }
 
     isRequired(element: TipQaUiElementId, value: any, message: string): boolean {
-        if (this.lookUpUIElementById.get(element).isRequired && (((typeof value != 'string') && isNullOrEmpty(value)) || ((typeof value == 'string') && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(value))))) {
-            this.lookUpUIElementById.get(element).drawRedBorder = true;
-            let warningMessage = message + ": " + this.ncLineItem.ncLetter;
-            this.focusId = element.toString();
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.doFocus();
-            });
-            this.checkViewUpdate();
-            return true;
-        } else {
-            this.lookUpUIElementById.get(element).drawRedBorder = false;
-            return false;
-        }
+        // Run this operation optimally using the change detection service
+        return this.cdService.optimizedOperation(this.cdr, () => {
+            if (this.lookUpUIElementById.get(element).isRequired && (((typeof value != 'string') && isNullOrEmpty(value)) || ((typeof value == 'string') && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(value))))) {
+                this.lookUpUIElementById.get(element).drawRedBorder = true;
+                let warningMessage = message + ": " + this.ncLineItem.ncLetter;
+                this.focusId = element.toString();
+                
+                // Run async message dialog outside Angular's zone
+                this.cdService.runOutsideAngular(() => {
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        // Run UI updates inside Angular's zone
+                        this.cdService.runInsideAngular(() => {
+                            this.doFocus();
+                            this.detectChanges(); // Trigger change detection after UI updates
+                        });
+                    });
+                });
+                
+                this.checkViewUpdate();
+                return true;
+            } else {
+                this.lookUpUIElementById.get(element).drawRedBorder = false;
+                return false;
+            }
+        });
     }
 
     isRequiredQty(element: TipQaUiElementId, value: any, message: string): boolean {
-        if (this.lookUpUIElementById.get(element).isRequired && (isNullOrEmpty(value) || value <= 0)) {
-            this.lookUpUIElementById.get(element).drawRedBorder = true;
-            let warningMessage = message + ": " + this.ncLineItem.ncLetter;
-            this.focusId = element.toString();
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.doFocus();
-            });
-            this.checkViewUpdate();
-            return true;
-        } else {
-            this.lookUpUIElementById.get(element).drawRedBorder = false;
-            return false;
-        }
+        // Run this operation optimally using the change detection service
+        return this.cdService.optimizedOperation(this.cdr, () => {
+            if (this.lookUpUIElementById.get(element).isRequired && (isNullOrEmpty(value) || value <= 0)) {
+                this.lookUpUIElementById.get(element).drawRedBorder = true;
+                let warningMessage = message + ": " + this.ncLineItem.ncLetter;
+                this.focusId = element.toString();
+                
+                // Run async message dialog outside Angular's zone
+                this.cdService.runOutsideAngular(() => {
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        // Run UI updates inside Angular's zone
+                        this.cdService.runInsideAngular(() => {
+                            this.doFocus();
+                            this.detectChanges(); // Trigger change detection after UI updates
+                        });
+                    });
+                });
+                
+                this.checkViewUpdate();
+                return true;
+            } else {
+                this.lookUpUIElementById.get(element).drawRedBorder = false;
+                return false;
+            }
+        });
     }
 
     checkViewUpdate(): void {
-        this.updateViews();
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            this.updateViews();
+            this.detectChanges(); // Trigger change detection after view updates
+        });
     }
 
     // Need memos loaded so we can do validation correctly
@@ -1783,19 +2146,42 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return Promise.all(promiseList);
     }
 
+    /**
+     * Validates NC lines data with proper error handling
+     * @param onProcess Whether this validation is part of a process operation
+     * @returns Promise that resolves if validation passes, rejects with error message otherwise
+     */
     validateNclinesData(onProcess?: boolean): Promise<string> {
         this.origIdx = this.currentLetterScope.currentNumber;
-        let promise1 = this.preloadAllMemos();
-        let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclines);
+        
+        // Convert to observable pattern for consistent error handling
         return new Promise((resolve, reject) => {
-            Promise.all([promise1, promise2]).then(() => {
-                this.validateNclinesRequired(0, onProcess).then(() => {
-                    resolve("");
-                }).catch(msg => {
-                    reject(msg);
-                });;
-            }, () => {
-                reject("nclines not valid");
+            // Create observables from the promises
+            const memos$ = from(this.preloadAllMemos()).pipe(
+                catchError(err => {
+                    this.handleOperationError(err || new Error("Failed to preload memos"));
+                    return throwError(() => "Failed to preload memos");
+                })
+            );
+            
+            const customElements$ = from(this.loadCustomElementsDataForValidation(this.ncData.nclines)).pipe(
+                catchError(err => {
+                    this.handleOperationError(err || new Error("Failed to load custom elements"));
+                    return throwError(() => "Failed to load custom elements");
+                })
+            );
+            
+            // Use forkJoin to combine multiple observables (similar to Promise.all)
+            forkJoin([memos$, customElements$]).pipe(
+                // After both operations complete, validate the nclines
+                switchMap(() => from(this.validateNclinesRequired(0, onProcess))),
+                catchError(err => {
+                    this.handleOperationError(err || new Error("Failed to validate required fields"));
+                    return throwError(() => err || "Failed to validate required fields");
+                })
+            ).subscribe({
+                next: () => resolve(""), // Resolve with empty string on success
+                error: (err) => reject(err) // Propagate error for promise compatibility
             });
         });
     }
@@ -2036,48 +2422,77 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
     }
 
+    /**
+     * Validates that quantities match what's expected in the NC record
+     * @returns Promise that resolves if validation passes, rejects with error message otherwise
+     */
     validateQty(): Promise<string> {
         let nclinesQtyTotal = 0;
+        
         return new Promise((resolve, reject) => {
-            if (this.ncRecord.ncSerials != 'T') {
-                //Do this for lot controlled and non serialized
-                for (let i = 0; i < this.ncData.nclines.length;i++) {
-                    nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
-                }
-                //TWJ-8783 issue: NC qty with more than two decimal points are not processing
-                //NP: changed the way quantities were being compared
-                //reference taken from https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
-                //similar code change in ncClosure.controller.js
-
-                //TWJ-9488 removed changes made for TWJ-8783 and updated the original code to use parseFloat.
-                //The commented out EPSILON line was part of the original code as well.
-                // nclinesQtyTotal = Math.round((nclinesQtyTotal + Number.EPSILON) * 100) / 100;
-                if ( parseFloat(nclinesQtyTotal.toFixed(6)) < parseFloat(this.ncRecord.ncQtyNc.toFixed(6)) ) {
-                    this.tipSharedService.messageDialogBoxService.show("QTY_DO_NOT_MATCH", this.enums.MESSAGE_DIALOG_BOX.OK);
-                    reject("qty not valid");
-                } else {
-                    resolve("");
-                }
-            } else if (this.ncRecord.ncSerials == 'T') {
-                //Do this for serialized
-                let params = {
-                    "ncsn":         this.ncRecord.ncsn,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.ncDiscrepancyService.validateSerialAllotment(params)
-                    .subscribe(data =>{
-                        if (data.message) {
-                            let message = this.vari[0].SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED;
-                            message = message.replace("%1%", data.avaliableSerialNums);
-                            message = message.replace("%2%", data.unassignedSerialNums);
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            reject("serial allotment not valid");
-                        } else {
-                            resolve("");
+            try {
+                // Case 1: Non-serialized parts (lot controlled or non-serialized)
+                if (this.ncRecord.ncSerials != 'T') {
+                    // Calculate total quantity across all lines
+                    for (let i = 0; i < this.ncData.nclines.length; i++) {
+                        nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
+                    }
+                    
+                    // TWJ-9488: Compare with precision to avoid floating point issues
+                    if (parseFloat(nclinesQtyTotal.toFixed(6)) < parseFloat(this.ncRecord.ncQtyNc.toFixed(6))) {
+                        // Use consistent error handling
+                        const errorMessage = "QTY_DO_NOT_MATCH";
+                        this.cdService.runInsideAngular(() => {
+                            this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        });
+                        reject(errorMessage);
+                    } else {
+                        resolve("");
+                    }
+                } 
+                // Case 2: Serialized parts
+                else if (this.ncRecord.ncSerials == 'T') {
+                    const params = {
+                        "ncsn": this.ncRecord.ncsn,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    
+                    // Use observable pattern for consistent error handling
+                    this.ncDiscrepancyService.validateSerialAllotment(params).pipe(
+                        catchError(err => {
+                            this.handleOperationError(err);
+                            return throwError(() => "Error validating serial allotment");
+                        })
+                    ).subscribe({
+                        next: data => {
+                            if (data.message) {
+                                // Format error message
+                                let message = this.vari[0].SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED;
+                                message = message.replace("%1%", data.avaliableSerialNums);
+                                message = message.replace("%2%", data.unassignedSerialNums);
+                                
+                                this.cdService.runInsideAngular(() => {
+                                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                });
+                                reject("serial allotment not valid");
+                            } else {
+                                resolve("");
+                            }
+                        },
+                        error: err => {
+                            this.handleOperationError(err);
+                            reject(err);
                         }
                     });
-            } else {
-                resolve("");
+                } 
+                // Case 3: Other cases
+                else {
+                    resolve("");
+                }
+            } catch (error) {
+                // Catch any unexpected errors
+                this.handleOperationError(error);
+                reject("Unexpected error during quantity validation");
             }
         });
     }

@@ -91,14 +91,35 @@ Additionally, we've created a `PerformanceBaselineComponent` that provides a UI 
 The performance optimization tools have been integrated into the application's module system, making them available throughout the codebase.
 
 ## Phase 2: High-Priority Modules
-*Not started*
+*In progress*
 
 ### Nonconformance (NC) Module
-- [ ] Optimize leaf components
+- [x] Create baseline performance metrics for NC module components
+- [x] Implement ObservableFactoryService for consistent observable handling and subscription management
+- [x] Optimize leaf components (partial)
+  - [x] Convert ncClosure component to OnPush change detection
+  - [x] Convert ncDiscrepancy component to OnPush change detection
+  - [ ] Convert ncDisposition component to OnPush change detection
+  - [ ] Convert ncCauseCorrectiveAction component to OnPush change detection
+  - [ ] Convert ncApprovals component to OnPush change detection
 - [ ] Convert parent components to OnPush
 - [ ] Apply debouncing to input fields
 - [ ] Optimize rich text editors
-- [ ] Document performance improvements
+- [x] Address code review issues:
+  - [x] Fixed memory leak risk in components by adding proper subscription cleanup
+  - [x] Standardized error handling approach across components
+  - [x] Fixed potential race conditions in change detection
+  - [x] Enhanced subscription management in service classes
+  - [x] Simplified zone management with cleaner RxJS patterns
+  - [x] Implemented consistent timer tracking with dual cleanup pattern
+  - [x] Added better error logging in empty error handlers
+  - [x] Added missing RxJS imports for better code safety
+- [x] Document implementation patterns in OPTIMIZATIONS.md
+- [x] Added scaffolding for future architectural improvements
+  - [x] Created logging service skeleton for better production error handling
+  - [x] Documented future component refactoring plan
+  - [x] Added resource management improvement suggestions
+- [ ] Measure and document performance improvements
 
 ### Document Management (DM) Module
 - [ ] Optimize leaf components

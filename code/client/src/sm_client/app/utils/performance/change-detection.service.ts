@@ -26,15 +26,24 @@ export class ChangeDetectionService {
 
   /**
    * Run code inside Angular's change detection zone
-   * and optionally trigger change detection afterwards
+   * and optionally trigger application-wide change detection afterwards
+   * 
+   * When to use triggerChangeDetection:
+   * - Set to true: When changes affect multiple components across the app
+   * - Set to false (default): When changes only affect the current component
+   *   and you'll use detectChanges() explicitly
+   * 
    * @param callback Function to run inside Angular
-   * @param triggerChangeDetection Whether to trigger application-wide change detection (default: false)
+   * @param triggerChangeDetection Whether to trigger application-wide change detection via appRef.tick() (default: false)
+   *                               When false, you should call detectChanges() explicitly if needed
    */
   runInsideAngular(callback: () => void, triggerChangeDetection: boolean = false): void {
     this.ngZone.run(() => {
       callback();
       
       // Only trigger change detection if explicitly requested
+      // This will run appRef.tick() which performs full app change detection
+      // In most cases, component-level change detection with detectChanges() is preferred
       if (triggerChangeDetection) {
         this.appRef.tick();
       }
@@ -43,12 +52,29 @@ export class ChangeDetectionService {
 
   /**
    * Manually trigger change detection for a component
-   * Useful for OnPush components after data updates
+   * Enhanced with component destruction check and error handling
+   * 
    * @param cdr ChangeDetectorRef from component
+   * @param isDestroyed Optional flag indicating if component is destroyed
+   * @param componentName Optional name for error logging context
+   * @returns true if change detection was triggered, false otherwise
    */
-  detectChanges(cdr: ChangeDetectorRef): void {
-    if (cdr) {
+  detectChanges(
+    cdr: ChangeDetectorRef, 
+    isDestroyed: boolean = false,
+    componentName: string = 'unknown'
+  ): boolean {
+    // Skip if component is destroyed or no ChangeDetectorRef provided
+    if (isDestroyed || !cdr) {
+      return false;
+    }
+    
+    try {
       cdr.detectChanges();
+      return true;
+    } catch (error) {
+      console.error(`Error during change detection in ${componentName}:`, error);
+      return false;
     }
   }
 
