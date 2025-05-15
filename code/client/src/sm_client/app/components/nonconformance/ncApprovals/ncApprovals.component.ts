@@ -258,7 +258,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
             this.setIsStatusViewOnly(true);
         }
-        if (this.readOnlyForSupplierRestrictedUser) {
+        if (this.domain.readOnlyForSupplierRestrictedUser) {
             this.setIsStatusViewOnly(true);
         }
     }

@@ -1254,7 +1254,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         }
                     }
                     let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
-                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold())) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold())) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
                 }
@@ -1296,7 +1296,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
-        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser) {
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
             this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse)); 
@@ -1324,7 +1324,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             setTimeout(() => this.enableDisableFields(), 0);
         }
         if (this.ncRecord) {
-            if (this.readOnlyForSupplierRestrictedUser) {
+            if (this.domain.readOnlyForSupplierRestrictedUser) {
                 this.domain.setProcessEnabled(false);
             } else if (this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA') {
                 this.domain.setProcessEnabled(true);
@@ -1594,7 +1594,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     cancleDisable(): boolean {
         let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V'
-            || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' || this.readOnlyForSupplierRestrictedUser;
+            || this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'V' || this.domain.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 

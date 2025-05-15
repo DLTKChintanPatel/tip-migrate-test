@@ -239,7 +239,6 @@ export class NonconformanceCommonController extends BaseComponentController {
     zoomElement: TipQaUiElement;
 	ncLineItemOrig: NcLineItem;
     combinedArrayOfAllSection: TipQaUiElement[][];    
-    readOnlyForSupplierRestrictedUser: boolean;
    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -2450,13 +2449,13 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     setReadOnlyFlagForSupplierRestrictedUser(): Promise<void> {
-        this.readOnlyForSupplierRestrictedUser = false;
+        this.domain.readOnlyForSupplierRestrictedUser = false;
         return new Promise((resolve, reject) => {
             if (this.domain.ncData.ncRecord && this.userData.restrictSupplier) {
                 this.isValidUserForSupplierSite(this.domain.ncData.ncRecord.ncSupplier, this.domain.ncData.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
                     this.domain.ncData.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
                     if (!isValid) {
-                        this.readOnlyForSupplierRestrictedUser = true;
+                        this.domain.readOnlyForSupplierRestrictedUser = true;
                     }
                     resolve();
                 });
