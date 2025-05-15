@@ -1,10 +1,11 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, NgZone } from '@angular/core';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import NonconformanceDomain from '../nonconformance.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NcListService } from './ncList.service';
 import NonconformanceService from '../nonconformance.service';
+import { ChangeDetectorRef } from '@angular/core';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 import { TipGridConfigPreparationParams, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -39,12 +40,15 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { ValidationStateMachineService, ValidationController, ValidationState } from 'src/sm_client/app/utils/performance/validation';
 
 @Component({
     templateUrl: './ncList.html',
     selector: 'nc-list'
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Button disabled state for checkout functionality
+    private checkOutBtnDisabled: boolean = true;
     passedQuery: any;
     filter: any = null;
     sortOptions: any = null;
@@ -118,7 +122,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public shopfloorexecutiondomain: ShopFloorExecutionDomain,
-        public nonconformanceService: NonconformanceService, public ncListService: NcListService) {
+        public nonconformanceService: NonconformanceService, public ncListService: NcListService,
+        // ChangeDetectorRef used for explicit change detection with OnPush strategy
+        // No need for cleanup as it's a framework service
+        private cdr: ChangeDetectorRef,
+        // NgZone used to optimize change detection by batching updates
+        private ngZone: NgZone,
+        // Validation service for input state management
+        private validationService: ValidationStateMachineService) {
 		super('ncList', domain, tipSharedService, notificationService, nonconformanceService);    
 
         this.ncListGridContainer = 'ncListGridContainer';
@@ -170,6 +181,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
         super.onInit();
         this.currentScope = this;
         this.pwAdminLoaded = objectIsEmpty(this.domain.getPwAdmin()) ? this.getPwAdmin() : Promise.resolve(true);
+        
+        // Initialize validation controller for login ID input
+        this.loginValidationController = this.validationService.createValidationController<string>({
+            onBlurValidation: (value) => this.doVerifyLogin(),
+            onLightweightValidation: (value) => this.performLightweightValidation(value),
+            debounceTime: 300,
+            safetyMargin: 50
+        });
 		const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
 		this.domain.previousState = fromState;
 
@@ -213,10 +232,100 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.isGridContentReadyExecuted = false;
     }
 
+    /**
+     * Track pending change detection to batch multiple updates
+     * Reduces number of change detection cycles when multiple inputs are updated
+     */
+    private pendingDetectChanges = false;
+    private detectChangesTimeoutId: number | null = null;
+    
+    /**
+     * Request change detection in a batched manner
+     * Multiple calls within the same JavaScript event loop will be batched
+     * Uses a more robust approach with double-checking isDestroyed to prevent memory leaks
+     */
+    private batchDetectChanges(): void {
+        // If component is destroyed, don't schedule change detection
+        if (this.isDestroyed) {
+            return;
+        }
+        
+        // Mark that we have a pending change detection
+        this.pendingDetectChanges = true;
+        
+        // If we already have a scheduled update, no need to schedule another
+        if (this.detectChangesTimeoutId !== null) {
+            return;
+        }
+        
+        // Capture current destroyed state for safety checking in closure
+        const componentWasDestroyed = this.isDestroyed;
+
+        // Run outside of Angular's zone to prevent triggering change detection immediately
+        this.ngZone.runOutsideAngular(() => {
+            // Verify component hasn't been destroyed after zone exit
+            if (componentWasDestroyed || this.isDestroyed) {
+                return;
+            }
+
+            // Schedule a microtask to batch multiple change detection requests
+            try {
+                this.detectChangesTimeoutId = window.setTimeout(() => {
+                    // Double-check destroyed state before executing timeout callback
+                    if (this.isDestroyed) {
+                        // Clean up the timeout id
+                        this.detectChangesTimeoutId = null;
+                        return;
+                    }
+
+                    // Run inside Angular's zone to perform change detection
+                    this.ngZone.run(() => {
+                        // Final check before update
+                        if (this.pendingDetectChanges && !this.isDestroyed) {
+                            try {
+                                this.cdr.markForCheck();
+                            } catch (error) {
+                                console.error('[ncList] Error during change detection:', error);
+                            }
+                            this.pendingDetectChanges = false;
+                        }
+                        this.detectChangesTimeoutId = null;
+                    });
+                }, 0);
+            } catch (error) {
+                // Handle any errors during timeout creation
+                console.error('[ncList] Error scheduling change detection:', error);
+                this.detectChangesTimeoutId = null;
+            }
+        });
+    }
+    
     ngOnDestroy(): void {
 		if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
 		}
+        
+        // Set destroyed flag to prevent further operations
+        this.isDestroyed = true;
+        
+        // Clear pending change detection timeout
+        if (this.detectChangesTimeoutId !== null) {
+            try {
+                clearTimeout(this.detectChangesTimeoutId);
+            } catch (error) {
+                console.error('[ncList] Error clearing timeout:', error);
+            }
+            this.detectChangesTimeoutId = null;
+        }
+        
+        // Explicitly destroy the validation controller to ensure proper cleanup
+        if (this.loginValidationController) {
+            try {
+                this.loginValidationController.destroy();
+            } catch (error) {
+                console.error('[ncList] Error destroying validation controller:', error);
+            }
+        }
 
         super.onDestroy();
     }
@@ -901,13 +1010,94 @@ export class NcListComponent extends NonconformanceCommonController implements O
         showModal('#physicalAccountabilityConfirmation');
     }
 
+    // Validation controller for login input validation
+    private loginValidationController: ValidationController<string>;
+    
+    // Flag to track component destruction
+    private isDestroyed = false;
+    
+    /**
+     * Verify login when input field loses focus
+     * This is the entry point from the blur event
+     */
     verifyLogin(): void {
+        this.loginValidationController.handleBlur(this.physAcctObj.loginId || '');
+    }
+    
+    /**
+     * Actual login verification logic
+     * Called from performLoginValidation when needed
+     * @private
+     */
+    private doVerifyLogin(): void {
         if (this.physAcctObj.loginId != "" && this.physAcctObj.loginId != undefined && this.physAcctObj.loginId != this.userData.loginId) {
             hideModal('#physicalAccountabilityConfirmation');
             showModal('#changeApprovalModel');
         } else {
             hideModal('#physicalAccountabilityConfirmation');
         }
+    }
+    
+    /**
+     * Handle debounced login ID input
+     * Reduces typing lag by only processing after user stops typing
+     * @param value The debounced input value
+     */
+    onLoginIdChanged(value: string): void {
+        // Run outside Angular zone to prevent unnecessary change detection
+        this.ngZone.runOutsideAngular(() => {
+            // Update model with the debounced value
+            this.physAcctObj.loginId = value;
+            
+            // Handle input via validation controller
+            this.loginValidationController.handleInput(value);
+            
+            // Schedule batched change detection
+            this.batchDetectChanges();
+        });
+    }
+    
+    /**
+     * Performs lightweight validation during typing
+     * For immediate feedback without heavy processing
+     * @private
+     * @param value The current input value to validate
+     */
+    private performLightweightValidation(value: string): void {
+        // Basic validation - just check for emptiness or invalid format
+        // This is a lightweight check during typing
+        if (!value || value.trim() === '') {
+            // Clear related fields if login ID is empty
+            if (this.physAcctObj) {
+                this.physAcctObj.firstName = '';
+                this.physAcctObj.lastName = '';
+            }
+            
+            // Safely update button state
+            this.checkOutBtnDisabled = true;
+        } else if (this.physAcctObj && value && value.trim().length > 0) {
+            // Enable the button if we have valid input
+            // But don't do a full server validation yet
+            this.checkOutBtnDisabled = false;
+        }
+        
+        // Add visual indicators or messages for validation state
+        // but avoid heavy server calls or modal dialogs during typing
+    }
+    
+    /**
+     * Handle debounced password input
+     * Reduces typing lag by only processing after user stops typing
+     */
+    onPasswordChanged(value: string): void {
+        // Run outside Angular zone to prevent unnecessary change detection
+        this.ngZone.runOutsideAngular(() => {
+            // Update model with the debounced value
+            this.approvalPassword = value;
+            
+            // Schedule batched change detection
+            this.batchDetectChanges();
+        });
     }
 
     changeApproval(): void {

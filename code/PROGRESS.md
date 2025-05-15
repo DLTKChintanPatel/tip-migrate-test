@@ -193,7 +193,33 @@ These optimizations ensure the ncApprovals component follows the same patterns a
   - [x] Convert ncApprovals component to OnPush change detection
 - [x] Convert parent components to OnPush
   - [x] Convert NonconformanceComponent to OnPush change detection
-- [ ] Apply debouncing to input fields
+- [x] Apply debouncing to input fields
+  - [x] Created DebouncedInputDirective for text input fields
+  - [x] Added PerformanceModule import to NC module components 
+  - [x] Implemented input debouncing in ncList component
+  - [x] Added handlers for debounced input events
+  - [x] Enhanced directive based on code review feedback:
+    - [x] Added change detection triggering for OnPush components
+    - [x] Made distinctUntilChanged operator configurable
+    - [x] Fixed issue with dual data flow paths by using one-way binding
+    - [x] Improved handling of blur event with explicit validation pattern
+    - [x] Optimized pipe creation using OnChanges
+    - [x] Added component documentation for dependency management consistency
+    - [x] Improved implementation pattern documentation in OPTIMIZATIONS.md
+    - [x] Fixed race condition between debounced event and blur handling
+    - [x] Added input validation for debounceTime parameter
+    - [x] Implemented lightweight validation during typing for better user feedback
+    - [x] Added proper timeout tracking and cleanup
+    - [x] Fixed additional code review issues:
+      - [x] Added initialization for checkOutBtnDisabled property
+      - [x] Added null checks for property access in validation methods
+      - [x] Implemented operator caching to reduce object creation
+      - [x] Replaced hard-coded timeout with dynamic calculation
+    - [x] Implemented further robust enhancements:
+      - [x] Added LRU cache eviction strategy to prevent memory leaks
+      - [x] Enhanced error handling with comprehensive try/catch blocks
+      - [x] Added validation in ngOnInit for initial values consistency
+      - [x] Improved error recovery for input event processing
 - [ ] Optimize rich text editors
 - [x] Address code review issues:
   - [x] Fixed memory leak risk in components by adding proper subscription cleanup

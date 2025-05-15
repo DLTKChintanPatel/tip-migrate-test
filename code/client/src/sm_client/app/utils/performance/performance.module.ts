@@ -10,6 +10,9 @@ import { DataOptimizationService } from './data-optimization.service';
 import { OptimizedEditorService } from './optimized-editor.service';
 import { PerformanceConfigService } from './environment';
 
+// Import validation module
+import { ValidationModule } from './validation';
+
 // Import directives
 import { KeystrokeMeasureDirective } from './keystroke-measure.directive';
 import { DebouncedInputDirective } from './debounced-input.directive';
