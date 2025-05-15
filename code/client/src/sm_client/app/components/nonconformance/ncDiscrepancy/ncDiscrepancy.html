@@ -16,7 +16,7 @@
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='ncDiscrepancyButton5' class="btn btn-default" [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit 
-                    || readOnlyForSupplierRestrictedUser || !domain.userHasEditAccess || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
+                    || domain.readOnlyForSupplierRestrictedUser || !domain.userHasEditAccess || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
                     (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
