@@ -192,6 +192,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             let ncTypeRevision = this.domain.ncData.ncTypeRev;
             this.changeSelectedRow(true);
             this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
+            this.setReadOnlyFlagForSupplierRestrictedUser();
         });
 
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
@@ -429,6 +430,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             if(this.isGridContentReadyExecuted) {
                 superOnSelectionChanged(e);
 			    this.onSelectionChangedProcess(e);
+                this.setReadOnlyFlagForSupplierRestrictedUser();
             }
 		}
 
