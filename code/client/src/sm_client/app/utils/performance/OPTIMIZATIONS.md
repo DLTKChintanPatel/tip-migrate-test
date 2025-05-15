@@ -2,7 +2,7 @@
 
 This document outlines the performance optimization strategies implemented in the TIP application, particularly focused on the Nonconformance (NC) module components.
 
-## Security Enhancements and Memory Leak Fixes (May 2024 Update)
+## Security Enhancements and Memory Leak Fixes (May 2025 Update)
 
 Several critical improvements have been made to address memory leaks, race conditions, and error handling issues:
 
@@ -302,7 +302,7 @@ Different types of methods require different optimization approaches:
 
 The following components have been optimized with OnPush change detection and enhanced error handling:
 
-### 1. ObservableFactoryService (Enhanced May 2024)
+### 1. ObservableFactoryService (Enhanced May 2025)
 
 Location: `/src/sm_client/app/sharedTools/observableFactory.service.ts`
 
@@ -316,7 +316,7 @@ Key enhancements:
 - Added createServiceMethod utility to simplify service methods with standard body extraction pattern
 - Improved code maintainability with reusable patterns
 
-### 2. ChangeDetectionService (Enhanced May 2024)
+### 2. ChangeDetectionService (Enhanced May 2025)
 
 Location: `/src/sm_client/app/utils/performance/change-detection.service.ts`
 
@@ -337,7 +337,7 @@ Key optimized methods:
 - `dataModified()`
 - UI event handlers
 
-### 4. NcDiscrepancy Component (Enhanced May 2024)
+### 4. NcDiscrepancy Component (Enhanced May 2025)
 
 Location: `/src/sm_client/app/components/nonconformance/ncDiscrepancy/ncDiscrepancy.component.ts`
 
@@ -356,7 +356,7 @@ Key optimized methods:
 - `handleOperationError()` - Enhanced with better error information
 - `ngOnDestroy()` - Comprehensive resource cleanup
 
-### 5. NcDisposition Component (Enhanced May 2024)
+### 5. NcDisposition Component (Enhanced May 2025)
 
 Location: `/src/sm_client/app/components/nonconformance/ncDisposition/ncDisposition.component.ts`
 
@@ -384,6 +384,35 @@ Implementation details:
 - Timer and subscription management follow the dual cleanup pattern (self-cleanup + ngOnDestroy cleanup)
 - Improved code maintainability by removing duplicate implementations
 - Service includes a cleanup method called by components during destruction
+
+### 6. NcCauseCorrectiveAction Component (Enhanced May 2024)
+
+Location: `/src/sm_client/app/components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component.ts`
+
+Key enhancements:
+- Implemented OnPush change detection strategy
+- Added helper methods for managed resource tracking and cleanup
+- Enhanced key methods with zone optimization patterns
+- Added robust error handling to critical async operations
+- Implemented component destruction checks to prevent race conditions
+- Added state capture pattern for asynchronous operations
+- Improved UI feedback during error conditions
+- Fixed potential memory leaks in recurring operations
+
+Key optimized methods:
+- `saveData()` - Completely refactored with proper zone management, error handling, and state capture
+- `setActiveRecord()` - Enhanced with component state checks and error handling
+- `process()` - Optimized with zone management and proper error feedback
+- Various event handlers - Updated to use managed subscriptions
+
+Implementation details:
+- Service methods use the observableFactory pattern consistently
+- All async operations check component state before and after completion
+- Optimized zone usage with runOutsideAngular for heavy operations
+- UI updates properly run inside Angular zone with change detection
+- Use of createManagedTimeout to replace unsafe setTimeout calls
+- Comprehensive error handling with user feedback
+- Proper resource cleanup in ngOnDestroy
 
 ## Architecture Decisions
 
@@ -442,8 +471,8 @@ These optimizations provide several benefits:
 
 The following components are scheduled for OnPush optimization with the enhanced patterns:
 
-1. ✅ NcDisposition Component (Completed May 2024)
-2. NcCauseCorrectiveAction Component
+1. ✅ NcDisposition Component (Completed May 2025)
+2. ✅ NcCauseCorrectiveAction Component (Completed May 2025)
 3. NcApprovals Component
 4. Nonconformance Component (parent)
 

@@ -1,9 +1,11 @@
 
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { Observable, Observer, Subscription } from "rxjs";
 import lodash from "lodash";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -44,8 +46,17 @@ import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/ti
 @Component({
     selector: 'nc-cause-corrective-action',
     templateUrl: './ncCauseCorrectiveAction.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcCauseCorrectiveActionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    /** Flag to track component destruction state */
+    private isComponentDestroyed: boolean = false;
+    
+    /** Array to track active timers for proper cleanup */
+    private cleanupTimers: number[] = [];
+    
+    /** Array to track active subscriptions for proper cleanup */
+    private subscriptions: Subscription[] = [];
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
@@ -90,10 +101,16 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     stateParams: StateParams;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
+	constructor(
+        public domain: NonconformanceDomain, 
+        public tipSharedService: TipSharedService,
+        public notificationService: NotificationService, 
+        public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService,
-        private ncCaCoService: NcCauseCorrectiveActionService) {
+        private ncCaCoService: NcCauseCorrectiveActionService,
+        private cdr: ChangeDetectorRef,
+        private cdService: ChangeDetectionService
+    ) {
 		super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.siState = this.domain.getSiStateData();
@@ -162,7 +179,144 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         });
 	}
 	
+	/**
+     * Creates a managed timeout that is automatically tracked and cleaned up when component is destroyed
+     * @param callback Function to execute after delay
+     * @param delay Delay in milliseconds
+     * @param description Optional description for debugging
+     * @returns The timer ID, automatically tracked for cleanup
+     */
+    private createManagedTimeout(callback: () => void, delay: number, description?: string): number {
+        // Skip if component is already destroyed
+        if (this.isComponentDestroyed) return 0;
+        
+        const timerId = setTimeout(() => {
+            // Check component state before executing callback
+            if (this.isComponentDestroyed) return;
+            
+            // Execute the callback
+            callback();
+            
+            // Self-cleanup from tracking array when timer completes
+            const index = this.cleanupTimers.indexOf(timerId);
+            if (index !== -1) {
+                this.cleanupTimers.splice(index, 1);
+            }
+        }, delay);
+        
+        // Add to tracking array for cleanup during component destruction
+        this.cleanupTimers.push(timerId);
+        
+        if (description) {
+            console.debug(`Created managed timeout [${timerId}]: ${description}`);
+        }
+        
+        return timerId;
+    }
+    
+    /**
+     * Creates a managed subscription that is automatically tracked and cleaned up when component is destroyed
+     * @param observable The observable to subscribe to
+     * @param observer The observer object with next, error, and complete handlers
+     * @param description Optional description for debugging
+     * @returns The subscription, automatically tracked for cleanup
+     */
+    private createManagedSubscription<T>(
+        observable: Observable<T>, 
+        observer: Partial<Observer<T>>, 
+        description?: string
+    ): Subscription {
+        // Skip if component is already destroyed
+        if (this.isComponentDestroyed) {
+            console.debug('Component already destroyed, skipping subscription');
+            return new Subscription(); // Return a dummy subscription
+        }
+        
+        // Create enhanced observer with safety checks
+        const safeObserver: Partial<Observer<T>> = {
+            next: (value: T) => {
+                // Skip if component is destroyed
+                if (this.isComponentDestroyed) return;
+                
+                // Call original next handler if provided
+                if (observer.next) {
+                    observer.next(value);
+                }
+            },
+            error: (error: any) => {
+                // Always log the error, even if component is destroyed
+                console.error(`Error in subscription${description ? ' [' + description + ']' : ''}:`, error);
+                
+                // Call original error handler if provided
+                if (observer.error && !this.isComponentDestroyed) {
+                    observer.error(error);
+                }
+            },
+            complete: () => {
+                // Call original complete handler if provided
+                if (observer.complete && !this.isComponentDestroyed) {
+                    observer.complete();
+                }
+            }
+        };
+        
+        // Create and track the subscription
+        const subscription = observable.subscribe(safeObserver);
+        this.subscriptions.push(subscription);
+        
+        if (description) {
+            console.debug(`Created managed subscription: ${description}`);
+        }
+        
+        return subscription;
+    }
+    
+    /**
+     * Safely triggers change detection only if the component is not destroyed
+     * @returns true if change detection was triggered, false if component was destroyed
+     */
+    private detectChanges(): boolean {
+        if (!this.isComponentDestroyed) {
+            try {
+                this.cdr.detectChanges();
+                return true;
+            } catch (err) {
+                console.error('Error triggering change detection:', err);
+                return false;
+            }
+        }
+        return false;
+    }
+
 	ngOnDestroy(): void {
+		// Mark component as destroyed FIRST to prevent race conditions
+        this.isComponentDestroyed = true;
+        
+        // Clean up any pending timers
+        if (this.cleanupTimers.length > 0) {
+            console.debug(`Cleaning up ${this.cleanupTimers.length} timers on component destruction`);
+            this.cleanupTimers.forEach(timerId => {
+                clearTimeout(timerId);
+            });
+            this.cleanupTimers = [];
+        }
+        
+        // Clean up any subscriptions
+        if (this.subscriptions.length > 0) {
+            console.debug(`Cleaning up ${this.subscriptions.length} subscriptions on component destruction`);
+            this.subscriptions.forEach(subscription => {
+                if (subscription && !subscription.closed) {
+                    subscription.unsubscribe();
+                }
+            });
+            this.subscriptions = [];
+        }
+        
+        // Clean up service subscriptions
+        if (this.ncCaCoService && typeof this.ncCaCoService.cleanup === 'function') {
+            this.ncCaCoService.cleanup();
+        }
+        
 		super.onDestroy();
 	}
 	
@@ -181,27 +335,64 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
     }
 
+    /**
+     * Loads component data with optimization for change detection
+     */
     loadData(): void {
-        // No need to check where it came from, ncList always loads current record
-        this.dataLoading = true;
-        this.ncData = this.domain.getNcData();
-        this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        this.ncPwAdmin = this.domain.getPwAdmin();
-        if (this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
-
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-            this.activate();
-        } else {
-            if (this.domain.isNcUpdating || this.domain.isNcCreating) {
-				this.tipSharedService.messageDialogBoxService.show(this.vari[0].SAVE_IDENTIFICATION_FIRST, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // Optimized operation with proper change detection
+        this.cdService.optimizedOperation(this.cdr, () => {
+            // Skip if component is already destroyed
+            if (this.isComponentDestroyed) return;
+            
+            // Set loading state
+            this.dataLoading = true;
+            this.detectChanges();
+            
+            try {
+                // Run data retrieval operations
+                this.ncData = this.domain.getNcData();
+                this.ncRecord = this.ncData.ncRecord;
+                this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                this.ncPwAdmin = this.domain.getPwAdmin();
+                
+                // Get supplier contacts if needed
+                if (this.userData.restrictSupplier) {
+                    this.getDefaultContacts();
+                }
+                
+                // Process record or show message
+                if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
+                    this.activate();
+                } else {
+                    if (this.domain.isNcUpdating || this.domain.isNcCreating) {
+                        this.tipSharedService.messageDialogBoxService.show(
+                            this.vari[0].SAVE_IDENTIFICATION_FIRST, 
+                            this.enums.MESSAGE_DIALOG_BOX.OK
+                        );
+                    }
+                }
+                
+                // Use managed timeout for resetting loading state
+                this.createManagedTimeout(() => {
+                    // Skip if component destroyed
+                    if (this.isComponentDestroyed) return;
+                    
+                    this.dataLoading = false;
+                    this.detectChanges();
+                }, 250, 'Reset dataLoading flag');
+                
+            } catch (error) {
+                console.error('Error in loadData:', error);
+                
+                // Ensure loading state is reset even in case of error
+                this.createManagedTimeout(() => {
+                    if (!this.isComponentDestroyed) {
+                        this.dataLoading = false;
+                        this.detectChanges();
+                    }
+                }, 250, 'Reset dataLoading flag (error recovery)');
             }
-        }
-        setTimeout(() => {
-            this.dataLoading = false;
-        }, 250);
+        });
     }
 
     activate (): void {
@@ -573,62 +764,192 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id'])
     }
 
+    /**
+     * Saves data for the NC Cause Corrective Action
+     * Implements optimized async pattern with error handling and zone management
+     * 
+     * @param cleanup Whether to perform cleanup after saving
+     * @param shouldCheckAutoDisplay Whether to check for auto display popup after saving
+     * @returns Promise that resolves when save is complete
+     */
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
-		let ncLineList = lodash.cloneDeep(this.ncDomainData.nclinesCaCo);
-		for (let i = 0; i < ncLineList.length; i++) {
-			if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
-				ncLineList[i].isLetterUpdating = "T";
-			}
-		}
-		let params: NclineCListDTO = {
-			"ncLineCList":  ncLineList,
-			"ncsn":         this.ncRecord.ncsn,
-			"businessUnit": this.userData.businessUnit,
-			"loginId":      this.userData.loginId
-		};
-
-		this.domain.clearMemoText();
-
-		if (cleanup) {
-			super.saveAndCleanup(params, cleanup);
-			return Promise.resolve();
-		} else {
-			return firstValueFrom(this.ncCaCoService.saveCaCoForNc(params))
-				.then(data => {
-					let message = data.message;
-					if (message) {
-						if (message.indexOf("exception") >= 0) {
-							this.warningMessage = message;
-						} else {
-							this.warningMessage = this.vari[0][message];
-						}
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-					} else {
-                        this.updateDmWhereUsedList();
-						let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineCList);
-						return this.saveCustomElementsData(this.ncLineItem.ncLetter, null, null, docRevision).then(() => {
-							this.ncDomainData.nclinesCaCo = data.ncLineCList;
-							this.domain.lineItemUpdated = true;
-							super.ncDataWasSaved();
-							this.dataLoading = true;
-							this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
-                            this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
-							this.checkModifyNclineC();
-							this.updateViews();
-							this.resetMemoTextFlags();
-							if (!this.processClick) {
-								this.checkFromState();
-							}
-                            if (shouldCheckAutoDisplay) {
-                                this.checkAutoDisplayPopup();
+        // If component is already destroyed, don't proceed
+        if (this.isComponentDestroyed) {
+            return Promise.resolve();
+        }
+        
+        // Run outside Angular to prevent unnecessary change detection
+        return new Promise<void>((resolve, reject) => {
+            this.cdService.runOutsideAngular(() => {
+                try {
+                    // Clone data to avoid mutation issues
+                    let ncLineList = lodash.cloneDeep(this.ncDomainData.nclinesCaCo);
+                    
+                    // Mark items that are being updated
+                    for (let i = 0; i < ncLineList.length; i++) {
+                        if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
+                            ncLineList[i].isLetterUpdating = "T";
+                        }
+                    }
+                    
+                    // Prepare request parameters
+                    let params: NclineCListDTO = {
+                        "ncLineCList":  ncLineList,
+                        "ncsn":         this.ncRecord.ncsn,
+                        "businessUnit": this.userData.businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
+                    
+                    // Clear memo text
+                    this.domain.clearMemoText();
+                    
+                    // Handle cleanup case
+                    if (cleanup) {
+                        // Check for component destruction before proceeding
+                        if (!this.isComponentDestroyed) {
+                            super.saveAndCleanup(params, cleanup);
+                        }
+                        resolve();
+                        return;
+                    }
+                    
+                    // Save data using managed observable
+                    this.createManagedSubscription(
+                        this.ncCaCoService.saveCaCoForNc(params),
+                        {
+                            next: (data) => {
+                                // Component might have been destroyed during the async operation
+                                if (this.isComponentDestroyed) {
+                                    resolve();
+                                    return;
+                                }
+                                
+                                try {
+                                    // Check for error message in response
+                                    let message = data.message;
+                                    if (message) {
+                                        // Run inside Angular for UI updates
+                                        this.cdService.runInsideAngular(() => {
+                                            if (this.isComponentDestroyed) return;
+                                            
+                                            if (message.indexOf("exception") >= 0) {
+                                                this.warningMessage = message;
+                                            } else {
+                                                this.warningMessage = this.vari[0][message];
+                                            }
+                                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                            
+                                            // Ensure UI is updated after showing message
+                                            this.detectChanges();
+                                            resolve();
+                                        });
+                                    } else {
+                                        // Update DM where used list
+                                        this.updateDmWhereUsedList();
+                                        
+                                        // Get document revision
+                                        let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineCList);
+                                        
+                                        // Save custom elements data
+                                        this.saveCustomElementsData(this.ncLineItem.ncLetter, null, null, docRevision).then(() => {
+                                            // Check for component destruction again after nested async operation
+                                            if (this.isComponentDestroyed) {
+                                                resolve();
+                                                return;
+                                            }
+                                            
+                                            // Run inside Angular for UI updates
+                                            this.cdService.runInsideAngular(() => {
+                                                if (this.isComponentDestroyed) {
+                                                    resolve();
+                                                    return;
+                                                }
+                                                
+                                                try {
+                                                    // Update domain data and UI
+                                                    this.ncDomainData.nclinesCaCo = data.ncLineCList;
+                                                    this.domain.lineItemUpdated = true;
+                                                    super.ncDataWasSaved();
+                                                    this.dataLoading = true;
+                                                    this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+                                                    this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                                                    this.checkModifyNclineC();
+                                                    this.updateViews();
+                                                    this.resetMemoTextFlags();
+                                                    
+                                                    if (!this.processClick) {
+                                                        this.checkFromState();
+                                                    }
+                                                    
+                                                    // Check for auto display popup if requested
+                                                    if (shouldCheckAutoDisplay) {
+                                                        this.checkAutoDisplayPopup();
+                                                    }
+                                                    
+                                                    // Use managed timeout instead of setTimeout
+                                                    this.createManagedTimeout(() => {
+                                                        this.dataLoading = false;
+                                                        this.detectChanges();
+                                                    }, 250, 'reset dataLoading flag');
+                                                    
+                                                    // Ensure UI is updated
+                                                    this.detectChanges();
+                                                    resolve();
+                                                } catch (innerError) {
+                                                    console.error('Error updating UI after saving CaCo data:', innerError);
+                                                    this.dataLoading = false;
+                                                    this.detectChanges();
+                                                    reject(innerError);
+                                                }
+                                            });
+                                        }).catch(elemError => {
+                                            // Handle errors in saveCustomElementsData
+                                            console.error('Error saving custom elements data:', elemError);
+                                            this.cdService.runInsideAngular(() => {
+                                                if (!this.isComponentDestroyed) {
+                                                    this.dataLoading = false;
+                                                    this.detectChanges();
+                                                }
+                                                reject(elemError);
+                                            });
+                                        });
+                                    }
+                                } catch (error) {
+                                    console.error('Error processing saveCaCoForNc response:', error);
+                                    this.cdService.runInsideAngular(() => {
+                                        if (!this.isComponentDestroyed) {
+                                            this.dataLoading = false;
+                                            this.detectChanges();
+                                        }
+                                        reject(error);
+                                    });
+                                }
+                            },
+                            error: (error) => {
+                                console.error('Error in saving CaCo data:', error);
+                                this.cdService.runInsideAngular(() => {
+                                    if (!this.isComponentDestroyed) {
+                                        this.dataLoading = false;
+                                        this.detectChanges();
+                                    }
+                                    reject(error);
+                                });
                             }
-							setTimeout(() => {
-								this.dataLoading = false;
-							}, 250);
-						});
-					}
-				});
-		}
+                        },
+                        'saveCaCoForNc subscription'
+                    );
+                } catch (error) {
+                    console.error('Error preparing save data:', error);
+                    this.cdService.runInsideAngular(() => {
+                        if (!this.isComponentDestroyed) {
+                            this.dataLoading = false;
+                            this.detectChanges();
+                        }
+                        reject(error);
+                    });
+                }
+            });
+        });
     }
 
     checkAutoDisplayPopup(): void {
@@ -643,28 +964,90 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
     }
 
-    setActiveRecord(index: number): void{
+    /**
+     * Sets the active record based on the provided index
+     * Implements optimized pattern with proper error handling and component destruction checks
+     * 
+     * @param index The index of the record to set as active
+     */
+    setActiveRecord(index: number): void {
+        // If component is already destroyed, don't proceed
+        if (this.isComponentDestroyed) {
+            return;
+        }
+        
         // No need to hit the server if we can't edit the data
         if (this.isStatusViewOnly) {
-            this.currentLetterScope.currentNumber = index;
-            this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
-            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
-            this.domain.currentSelectedLine = -1;
-            this.loadCustomElementsData(this.ncLineItem.ncLetter);
-            this.checkModifyNclineC();
-            this.updateViews();
-            this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
-        } else {
-            this.saveData().then(() => {
-                this.currentLetterScope.currentNumber = index;
-                this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
-                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
-                this.domain.currentSelectedLine = -1;
-                this.loadCustomElementsData(this.ncLineItem.ncLetter);
-                this.checkModifyNclineC();
-                this.updateViews();
-                this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+            // Run inside Angular zone for UI updates
+            this.cdService.runInsideAngular(() => {
+                if (this.isComponentDestroyed) return;
+                
+                try {
+                    this.currentLetterScope.currentNumber = index;
+                    this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+                    this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                    this.domain.currentSelectedLine = -1;
+                    this.loadCustomElementsData(this.ncLineItem.ncLetter);
+                    this.checkModifyNclineC();
+                    this.updateViews();
+                    this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                    this.detectChanges();
+                } catch (error) {
+                    console.error('Error setting active record in view-only mode:', error);
+                }
             });
+        } else {
+            // Capture current component state for race condition prevention
+            const isDestroyed = this.isComponentDestroyed;
+            
+            // Save data before switching records
+            this.saveData()
+                .then(() => {
+                    // Check if component was destroyed during async operation
+                    if (isDestroyed || this.isComponentDestroyed) {
+                        return;
+                    }
+                    
+                    // Run inside Angular zone for UI updates
+                    this.cdService.runInsideAngular(() => {
+                        if (this.isComponentDestroyed) return;
+                        
+                        try {
+                            this.currentLetterScope.currentNumber = index;
+                            this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+                            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                            this.domain.currentSelectedLine = -1;
+                            this.loadCustomElementsData(this.ncLineItem.ncLetter);
+                            this.checkModifyNclineC();
+                            this.updateViews();
+                            this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                            this.detectChanges();
+                        } catch (error) {
+                            console.error('Error setting active record after save:', error);
+                        }
+                    });
+                })
+                .catch(error => {
+                    // Handle any save errors
+                    console.error('Error during save in setActiveRecord:', error);
+                    
+                    // Check if component was destroyed during async operation
+                    if (isDestroyed || this.isComponentDestroyed) {
+                        return;
+                    }
+                    
+                    // Still try to update UI with error state
+                    this.cdService.runInsideAngular(() => {
+                        if (!this.isComponentDestroyed) {
+                            this.warningMessage = 'Error saving data. Please try again.';
+                            this.tipSharedService.messageDialogBoxService.show(
+                                this.warningMessage, 
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                            this.detectChanges();
+                        }
+                    });
+                });
         }
     }
 
@@ -886,15 +1269,81 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         return this.isStatusViewOnly;
     }
 
+    /**
+     * Processes the current record to the next status
+     * Implements optimized pattern with proper error handling and component destruction checks
+     */
     process(): void {
+        // If component is already destroyed, don't proceed
+        if (this.isComponentDestroyed) {
+            return;
+        }
+        
         this.processClick = true;
-        this.saveData().then(() => {
-            let promise1 = this.loadCustomElementsDataForValidation(this.ncDomainData.nclinesCaCo);
-            Promise.all([ promise1 ]).then(() => {
-                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData.nclinesCaCo, null, this.ncType.typeCaPopup) && this.validateNcLinesCaCo()) {
-                    this.processToNextNcStatus();
-                }
-            });
+        
+        // Capture current component state for race condition prevention
+        const isDestroyed = this.isComponentDestroyed;
+        
+        // Run inside Angular for UI updates
+        this.cdService.runInsideAngular(() => {
+            if (this.isComponentDestroyed) return;
+            
+            this.saveData()
+                .then(() => {
+                    // Check if component was destroyed during async operation
+                    if (isDestroyed || this.isComponentDestroyed) {
+                        return;
+                    }
+                    
+                    // Load custom elements data for validation
+                    return this.loadCustomElementsDataForValidation(this.ncDomainData.nclinesCaCo)
+                        .then(() => {
+                            // Check again for component destruction
+                            if (isDestroyed || this.isComponentDestroyed) {
+                                return;
+                            }
+                            
+                            try {
+                                // Process to next status if all validations pass
+                                if (this.isPopupComplete(this.ncType.frcCmpltCaPop, this.ncDomainData.nclinesCaCo, null, this.ncType.typeCaPopup) && 
+                                    this.validateNcLinesCaCo()) {
+                                    this.processToNextNcStatus();
+                                }
+                                
+                                this.detectChanges();
+                            } catch (error) {
+                                console.error('Error during NC validation or processing:', error);
+                                if (!this.isComponentDestroyed) {
+                                    this.warningMessage = 'Error processing record. Please try again.';
+                                    this.tipSharedService.messageDialogBoxService.show(
+                                        this.warningMessage, 
+                                        this.enums.MESSAGE_DIALOG_BOX.OK
+                                    );
+                                    this.detectChanges();
+                                }
+                            }
+                        });
+                })
+                .catch(error => {
+                    console.error('Error saving data during process:', error);
+                    
+                    // Check if component was destroyed during async operation
+                    if (isDestroyed || this.isComponentDestroyed) {
+                        return;
+                    }
+                    
+                    // Show error message to user
+                    this.cdService.runInsideAngular(() => {
+                        if (!this.isComponentDestroyed) {
+                            this.warningMessage = 'Error saving data during process. Please try again.';
+                            this.tipSharedService.messageDialogBoxService.show(
+                                this.warningMessage, 
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                            this.detectChanges();
+                        }
+                    });
+                });
         });
     }
 
@@ -1399,28 +1848,70 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         super.navigateToPage('nctaskplan', params);
     }
 
+    /**
+     * Retrieves default supplier contacts with optimized subscription management
+     */
     getDefaultContacts(): void {
-        if (this.ncRecord && this.ncRecord.ncSupplier) {
-            let params: SupplierDefaultContactRequestDTO = {
+        // Skip if component is destroyed or no record/supplier available
+        if (this.isComponentDestroyed || !this.ncRecord || !this.ncRecord.ncSupplier) {
+            return;
+        }
+        
+        // Run this operation outside Angular's zone for better performance
+        this.cdService.runOutsideAngular(() => {
+            // Create request parameters
+            const params: SupplierDefaultContactRequestDTO = {
                 "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
+                "siteCode":     this.isNullOrEmpty(this.ncRecord.siteCode) ? 
+                    this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
-            this.ncCaCoService.getSupplierDefaultContacts(params).subscribe(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.defaultContacts = [];
-                    if (data.contactList.length > 0) {
-                        this.domain.defaultContacts[0] = data.contactList[0];
-                        if (data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.contactList[1];
-                        }
+            
+            // Use managed subscription with proper error handling
+            this.createManagedSubscription(
+                this.ncCaCoService.getSupplierDefaultContacts(params),
+                {
+                    next: (data) => {
+                        // Skip if component destroyed
+                        if (this.isComponentDestroyed) return;
+                        
+                        // Return to Angular's zone for UI updates
+                        this.cdService.runInsideAngular(() => {
+                            if (data.message) {
+                                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                                this.tipSharedService.messageDialogBoxService.show(
+                                    this.warningMessage, 
+                                    this.enums.MESSAGE_DIALOG_BOX.OK
+                                );
+                            } else {
+                                this.domain.defaultContacts = [];
+                                if (data.contactList && data.contactList.length > 0) {
+                                    this.domain.defaultContacts[0] = data.contactList[0];
+                                    if (data.contactList[1]) {
+                                        this.domain.defaultContacts[1] = data.contactList[1];
+                                    }
+                                }
+                            }
+                            this.detectChanges();
+                        });
+                    },
+                    error: (error) => {
+                        console.error('Error retrieving supplier default contacts:', error);
+                        
+                        // Return to Angular's zone to show error message
+                        this.cdService.runInsideAngular(() => {
+                            this.tipSharedService.messageDialogBoxService.show(
+                                this.vari[0].GENERIC_ERROR_MESSAGE || 'An error occurred while retrieving supplier contacts',
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                            this.detectChanges();
+                        });
                     }
-                }
-            });
-        }
+                },
+                'getSupplierDefaultContacts'
+            );
+        });
+    }
     }
 
     getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
