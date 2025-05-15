@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Observable, Subscription, throwError, of, EMPTY } from "rxjs";
-import { catchError, first, switchMap, tap, timeout, finalize } from "rxjs/operators";
+import { catchError, first, switchMap, tap, timeout, finalize, map } from "rxjs/operators";
 
 /**
  * Factory service for creating managed observables with consistent error handling,
@@ -199,6 +199,59 @@ export class ObservableFactoryService {
      * @param subscriptionTracker Array of subscriptions to clean up
      * @param clearArray Whether to clear the array after unsubscribing (default: true)
      */
+    /**
+     * Creates a standard error handler for service methods that can be reused.
+     * This reduces code duplication in service classes.
+     * 
+     * @param methodName The name of the method for error context
+     * @returns A catchError operator function that can be used in a pipe
+     */
+    createErrorHandler(methodName: string) {
+        return catchError(error => {
+            console.error(`Error in ${methodName}:`, error);
+            return throwError(error);
+        });
+    }
+    
+    /**
+     * Creates a managed observable from an Angular API service method with standardized processing.
+     * This utility method is designed specifically for API service methods that follow the Angular
+     * HTTP pattern of returning an HTTP response with the actual data in the 'body' property.
+     * 
+     * Use this in service methods to reduce repetitive code:
+     * ```
+     * getSomeData(request: RequestDTO) {
+     *   return this.observableFactory.createServiceMethod(
+     *     this.angularDataService.getSomeData(request),
+     *     'getSomeData',
+     *     this.subscriptions
+     *   );
+     * }
+     * ```
+     * 
+     * @param source The source HTTP observable (typically from angularDataService)
+     * @param methodName The method name for error context
+     * @param subscriptionTracker Array to track the subscription
+     * @param timeoutMs Optional timeout in milliseconds
+     * @returns Observable with the extracted body data and standardized error handling
+     */
+    createServiceMethod<T, R>(
+        source: Observable<{body: T}>, 
+        methodName: string,
+        subscriptionTracker: Subscription[],
+        timeoutMs: number = this.DEFAULT_TIMEOUT
+    ): Observable<T> {
+        return this.createManagedObservable(
+            source.pipe(
+                map(result => result.body),
+                this.createErrorHandler(methodName)
+            ),
+            methodName,
+            subscriptionTracker,
+            timeoutMs
+        );
+    }
+    
     cleanupSubscriptions(subscriptionTracker: Subscription[], clearArray: boolean = true): void {
         if (!subscriptionTracker || !Array.isArray(subscriptionTracker)) {
             return;

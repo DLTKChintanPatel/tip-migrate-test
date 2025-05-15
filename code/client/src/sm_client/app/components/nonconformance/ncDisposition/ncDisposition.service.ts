@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { map } from "rxjs/operators";
+import { map, catchError, finalize, tap } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
@@ -32,97 +32,281 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 import { NcLetterAndLineRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncLetterAndLineRequestDTO.model";
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
-import { Observable } from "rxjs";
+import { Observable, Subscription, from, EMPTY, throwError } from "rxjs";
 import { NcTaskPlanListDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanListDTO.model";
+import { ObservableFactoryService } from "src/sm_client/app/sharedTools/observableFactory.service";
 
 @Injectable({
     providedIn: "root"
 })
 export class NcDispositionService {
-    constructor(private angularDataService: AngularDataService) {
-    }
+    private subscriptions: Subscription[] = [];
+    
+    constructor(
+        private angularDataService: AngularDataService,
+        private observableFactory: ObservableFactoryService
+    ) {}
 
     getMemoText(request: MemoRequestDTO) {
-        return this.angularDataService.getMemo(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getMemo(request).pipe(map(result => result.body)),
+            'getMemoText',
+            this.subscriptions
+        );
     }
 
     saveNcDisposition(request: NclineDListDTO) {
-        return this.angularDataService.saveNcDisposition(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.saveNcDisposition(request).pipe(map(result => result.body)),
+            'saveNcDisposition',
+            this.subscriptions
+        );
     }
 
     reassignNc(request: ReassignNcRequestDTO) {
-        return this.angularDataService.reassignNc(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.reassignNc(request).pipe(map(result => result.body)),
+            'reassignNc',
+            this.subscriptions
+        );
     }
 
     getAllocatedBasedOnLetter(request: NcSerialCreateDTO) {
-        return this.angularDataService.getAllocatedBasedOnLetterForDisp(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getAllocatedBasedOnLetterForDisp(request).pipe(map(result => result.body)),
+            'getAllocatedBasedOnLetter',
+            this.subscriptions
+        );
     }
 
     performSplitTraceability(request: UpdateTraceSplitRequestDTO) {
-        return this.angularDataService.performSplitTraceability(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.performSplitTraceability(request).pipe(map(result => result.body)),
+            'performSplitTraceability',
+            this.subscriptions
+        );
     }
 
     saveNcSerialDispPerLetterPerTracebility(request: NcSerialDispListDTO) {
-        return this.angularDataService.saveNcSerialDispPerLetterPerTracebility(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.saveNcSerialDispPerLetterPerTracebility(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in saveNcSerialDispPerLetterPerTracebility:', error);
+                    return throwError(error);
+                })
+            ),
+            'saveNcSerialDispPerLetterPerTracebility',
+            this.subscriptions
+        );
     }
 
     deleteNcSerialDisp(request: NcSerialDispListDTO) {
-        return this.angularDataService.deleteNcSerialDisp(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.deleteNcSerialDisp(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in deleteNcSerialDisp:', error);
+                    return throwError(error);
+                })
+            ),
+            'deleteNcSerialDisp',
+            this.subscriptions
+        );
     }
 
     getTaskPlanTemplate(request: NcBaseDTO) {
-        return this.angularDataService.getNcTaskPlanTemplate(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getNcTaskPlanTemplate(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getTaskPlanTemplate:', error);
+                    return throwError(error);
+                })
+            ),
+            'getTaskPlanTemplate',
+            this.subscriptions
+        );
     }
     getNcTypeTaskPlanTemplates(request: NCTypeTaskPLanTemplateRequestDTO) {
-        return this.angularDataService.getNcTypeTaskPlanTemplates(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getNcTypeTaskPlanTemplates(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getNcTypeTaskPlanTemplates:', error);
+                    return throwError(error);
+                })
+            ),
+            'getNcTypeTaskPlanTemplates',
+            this.subscriptions
+        );
     }
 
     processToNextNcStatus(request: NcProcessToNextStatusRequestDTO) {
-        return this.angularDataService.processToNextNcStatus(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.processToNextNcStatus(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in processToNextNcStatus:', error);
+                    return throwError(error);
+                })
+            ),
+            'processToNextNcStatus',
+            this.subscriptions
+        );
     }
 
     getNcValidateDispositionCodes(request: NonconformanceGetRequestDTO) {
-        return this.angularDataService.getNcValidateDispositionCodes(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getNcValidateDispositionCodes(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getNcValidateDispositionCodes:', error);
+                    return throwError(error);
+                })
+            ),
+            'getNcValidateDispositionCodes',
+            this.subscriptions
+        );
     }
 
     getApprovalData(request: ApprovalGroupRequestDTO) {
-        return this.angularDataService.getApprovalData(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getApprovalData(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getApprovalData:', error);
+                    return throwError(error);
+                })
+            ),
+            'getApprovalData',
+            this.subscriptions
+        );
     }
 
     getNextStatusAssignTo(request: NcProcessToNextStatusRequestDTO) {
-        return this.angularDataService.getNextStatusAssignTo(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getNextStatusAssignTo(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getNextStatusAssignTo:', error);
+                    return throwError(error);
+                })
+            ),
+            'getNextStatusAssignTo',
+            this.subscriptions
+        );
     }
 
     getNcMutipleReceivers(params: SaveMultipleReceiverForNcRequestDTO) {
-        return this.angularDataService.getNcMutipleReceivers(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getNcMutipleReceivers(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getNcMutipleReceivers:', error);
+                    return throwError(error);
+                })
+            ),
+            'getNcMutipleReceivers',
+            this.subscriptions
+        );
     }
 
     checkModifyNclineD(request: NcLetterAndLineRequestDTO) {
-        return this.angularDataService.checkModifyNclineD(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.checkModifyNclineD(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in checkModifyNclineD:', error);
+                    return throwError(error);
+                })
+            ),
+            'checkModifyNclineD',
+            this.subscriptions
+        );
     }
 
     getNcClsLetter(request: NcClsLetterRequestDTO) {
-        return this.angularDataService.getNcClsLetter(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getNcClsLetter(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getNcClsLetter:', error);
+                    return throwError(error);
+                })
+            ),
+            'getNcClsLetter',
+            this.subscriptions
+        );
     }
 
     getStandardDispositionList(params: StandardDispositionListRequestDTO) {
-        return this.angularDataService.getStandardDispositionList(params);
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getStandardDispositionList(params).pipe(
+                catchError(error => {
+                    console.error('Error in getStandardDispositionList:', error);
+                    return throwError(error);
+                })
+            ),
+            'getStandardDispositionList',
+            this.subscriptions
+        );
     }
 
     getAssociatedWorkOrders(params: NcBaseDTO) {
-        return this.angularDataService.getAssociatedWorkOrders(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getAssociatedWorkOrders(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getAssociatedWorkOrders:', error);
+                    return throwError(error);
+                })
+            ),
+            'getAssociatedWorkOrders',
+            this.subscriptions
+        );
     }
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
-        return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getSupplierDefaultContacts(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getSupplierDefaultContacts:', error);
+                    return throwError(error);
+                })
+            ),
+            'getSupplierDefaultContacts',
+            this.subscriptions
+        );
     }
 
     getConfirmationChildNcSaving(params: NclineDListDTO) {
-        return this.angularDataService.getConfirmationChildNcSaving(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getConfirmationChildNcSaving(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getConfirmationChildNcSaving:', error);
+                    return throwError(error);
+                })
+            ),
+            'getConfirmationChildNcSaving',
+            this.subscriptions
+        );
     }
 
     validatePartNum(params: ValidatePartNumberRequestDTO) {
-        return this.angularDataService.validatePartNum(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.validatePartNum(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in validatePartNum:', error);
+                    return throwError(error);
+                })
+            ),
+            'validatePartNum',
+            this.subscriptions
+        );
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -349,84 +533,270 @@ export class NcDispositionService {
     }
 
     getSavedCustomElementDataForNc(request: NcCustomDataGetRequestDTO) {
-        return this.angularDataService.getSavedCustomElementDataForNc(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getSavedCustomElementDataForNc(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getSavedCustomElementDataForNc:', error);
+                    return throwError(error);
+                })
+            ),
+            'getSavedCustomElementDataForNc',
+            this.subscriptions
+        );
     }
 
     saveCustomElementDataForNc(request: NcCustomDataSaveRequestDTO) {
-        return this.angularDataService.saveCustomElementDataForNc(request).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.saveCustomElementDataForNc(request).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in saveCustomElementDataForNc:', error);
+                    return throwError(error);
+                })
+            ),
+            'saveCustomElementDataForNc',
+            this.subscriptions
+        );
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-        return this.angularDataService.getAllCustomElements(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getAllCustomElements(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getAllCustomElements:', error);
+                    return throwError(error);
+                })
+            ),
+            'getAllCustomElements',
+            this.subscriptions
+        );
     }
 
     updateRecordsToElementsRelation(params: EnableCustomDataCaptureRequestDTO) {
-        return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.updateRecordsToElementsRelation(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in updateRecordsToElementsRelation:', error);
+                    return throwError(error);
+                })
+            ),
+            'updateRecordsToElementsRelation',
+            this.subscriptions
+        );
     }
 
     nonconformanceGetNcType(params: NcTypeRequestDTO) {
-        return this.angularDataService.nonconformanceGetNcType(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.nonconformanceGetNcType(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in nonconformanceGetNcType:', error);
+                    return throwError(error);
+                })
+            ),
+            'nonconformanceGetNcType',
+            this.subscriptions
+        );
     }
 
     getTraceableBOMDrilldown(params: TcBOMDrilldownRequestDTO) {
-        return this.angularDataService.getTraceableBOMDrilldown(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getTraceableBOMDrilldown(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getTraceableBOMDrilldown:', error);
+                    return throwError(error);
+                })
+            ),
+            'getTraceableBOMDrilldown',
+            this.subscriptions
+        );
     }
 
     getItemMaster(params: ItemMasterRequestDTO) {
-        return this.angularDataService.getItemMaster(params).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getItemMaster(params).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getItemMaster:', error);
+                    return throwError(error);
+                })
+            ),
+            'getItemMaster',
+            this.subscriptions
+        );
     }
 
     // BEGIN FROM DISPOSITION MANAGER
     getDefectCodes(data: SimpleCodeRequestDTO) {
-        return this.angularDataService.nonconformanceDefectCodes(data).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.nonconformanceDefectCodes(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getDefectCodes:', error);
+                    return throwError(error);
+                })
+            ),
+            'getDefectCodes',
+            this.subscriptions
+        );
     }
 
     getDispositionCodes(data: SimpleCodeRequestDTO) {
-        return this.angularDataService.nonconformanceDispositionCodes(data).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.nonconformanceDispositionCodes(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getDispositionCodes:', error);
+                    return throwError(error);
+                })
+            ),
+            'getDispositionCodes',
+            this.subscriptions
+        );
     }
 
     getDispositionManagerData(data: NonconformanceGetRequestDTO) {
-        return this.angularDataService.getDispositionManagerData(data).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getDispositionManagerData(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getDispositionManagerData:', error);
+                    return throwError(error);
+                })
+            ),
+            'getDispositionManagerData',
+            this.subscriptions
+        );
     }
 
     getMemoAudit(data: MemoRequestDTO) {
-        return this.angularDataService.getMemoAudit(data).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getMemoAudit(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getMemoAudit:', error);
+                    return throwError(error);
+                })
+            ),
+            'getMemoAudit',
+            this.subscriptions
+        );
     }
 
     getDispositionManagerAuditData(data: NonconformanceGetRequestDTO) {
-        return this.angularDataService.getDispositionManagerAuditData(data).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getDispositionManagerAuditData(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getDispositionManagerAuditData:', error);
+                    return throwError(error);
+                })
+            ),
+            'getDispositionManagerAuditData',
+            this.subscriptions
+        );
     }
 
     getNcTraceableHistory(data: NcTraceableHistoryRequestDTO) {
-        return this.angularDataService.getNcTraceableHistory(data).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getNcTraceableHistory(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getNcTraceableHistory:', error);
+                    return throwError(error);
+                })
+            ),
+            'getNcTraceableHistory',
+            this.subscriptions
+        );
     }
 
     getStandardDispData(useNcFactoryRelationship: boolean, factoryCode: string) {
-        return this.angularDataService.getStandardDispData(useNcFactoryRelationship, factoryCode).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.getStandardDispData(useNcFactoryRelationship, factoryCode).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in getStandardDispData:', error);
+                    return throwError(error);
+                })
+            ),
+            'getStandardDispData',
+            this.subscriptions
+        );
     }
 
     insertDispositionManagerData(data: NcDispositionManagerSaveRequestDto) {
-        return this.angularDataService.insertDispositionManagerData(data).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.insertDispositionManagerData(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in insertDispositionManagerData:', error);
+                    return throwError(error);
+                })
+            ),
+            'insertDispositionManagerData',
+            this.subscriptions
+        );
     }
 
     saveDispositionManager(data: DispositionManagerRequestDTO, cleanup: boolean = false) {
-        return this.angularDataService.saveDispositionManagerData(data, cleanup).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.saveDispositionManagerData(data, cleanup).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in saveDispositionManager:', error);
+                    return throwError(error);
+                })
+            ),
+            'saveDispositionManager',
+            this.subscriptions
+        );
     }
 
     saveExistingNonConformance(data: NonconformanceDTO, cleanup: boolean = false) {
-        if (cleanup) {
-            return this.angularDataService.nonconformanceUpdate(data, cleanup).pipe(map(result => result.body));
-        } else {
-            return this.angularDataService.nonconformanceUpdate(data, cleanup).pipe(map(result => result.body));
-        }
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.nonconformanceUpdate(data, cleanup).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in saveExistingNonConformance:', error);
+                    return throwError(error);
+                })
+            ),
+            'saveExistingNonConformance',
+            this.subscriptions
+        );
     }
 
     insertDisposition(data: NcDispositionManagerSaveRequestDto) {
-        return this.angularDataService.insertDisposition(data).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.insertDisposition(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in insertDisposition:', error);
+                    return throwError(error);
+                })
+            ),
+            'insertDisposition',
+            this.subscriptions
+        );
     }
 
     updateDispositionLine(data: NcDispositionManagerSaveRequestDto) {
-        return this.angularDataService.updateDispositionLine(data).pipe(map(result => result.body))
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.updateDispositionLine(data).pipe(
+                map(result => result.body),
+                catchError(error => {
+                    console.error('Error in updateDispositionLine:', error);
+                    return throwError(error);
+                })
+            ),
+            'updateDispositionLine',
+            this.subscriptions
+        );
     }
 
     getNcDispositionManagerColumns (lang: Map<string, string>): TipGridColumn[] {
@@ -600,6 +970,25 @@ export class NcDispositionService {
     }
 
     saveNcTaskPlans(request: NcTaskPlanUpdateDTO, hideLoadPanel: boolean = false): Observable<NcTaskPlanListDTO> {
-        return this.angularDataService.saveNcTaskPlans(request, hideLoadPanel).pipe(map(result => result.body));
+        return this.observableFactory.createManagedObservable(
+            this.angularDataService.saveNcTaskPlans(request, hideLoadPanel).pipe(map(result => result.body)),
+            'saveNcTaskPlans',
+            this.subscriptions
+        );
+    }
+    
+    /**
+     * Cleans up all active subscriptions when the service is destroyed
+     */
+    cleanup(): void {
+        if (this.subscriptions.length > 0) {
+            console.debug(`Cleaning up ${this.subscriptions.length} subscriptions in NcDispositionService`);
+            this.subscriptions.forEach(sub => {
+                if (sub && !sub.closed) {
+                    sub.unsubscribe();
+                }
+            });
+            this.subscriptions = [];
+        }
     }
 }

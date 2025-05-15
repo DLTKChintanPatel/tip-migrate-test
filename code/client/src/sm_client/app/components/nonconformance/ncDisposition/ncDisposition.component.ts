@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, NgZone, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -33,6 +33,8 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { from } from "rxjs";
+import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -104,8 +106,125 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
 @Component({
     selector: 'nc-disposition',
     templateUrl: './ncDisposition.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    /** Array to track active timers for proper cleanup */
+    private cleanupTimers: number[] = [];
+
+/** Array to track active subscriptions for proper cleanup */
+private subscriptions: Subscription[] = [];
+
+/**
+ * Creates a managed timeout that is automatically tracked and cleaned up when component is destroyed
+ * @param callback Function to execute after delay
+ * @param delay Delay in milliseconds
+ * @param description Optional description for debugging
+ * @returns The timer ID, automatically tracked for cleanup
+ */
+private createManagedTimeout(callback: () => void, delay: number, description?: string): number {
+    // Skip if component is already destroyed
+    if (this.isComponentDestroyed) return 0;
+    
+    const timerId = setTimeout(() => {
+        // Check component state before executing callback
+        if (this.isComponentDestroyed) return;
+        
+        // Execute the callback
+        callback();
+        
+        // Self-cleanup from tracking array when timer completes
+        const index = this.cleanupTimers.indexOf(timerId);
+        if (index !== -1) {
+            this.cleanupTimers.splice(index, 1);
+        }
+    }, delay);
+    
+    // Add to tracking array for cleanup during component destruction
+    this.cleanupTimers.push(timerId);
+    
+    if (description) {
+        console.debug(`Created managed timeout [${timerId}]: ${description}`);
+    }
+    
+    return timerId;
+}
+
+/**
+ * Creates a managed subscription that is automatically tracked and cleaned up when component is destroyed
+ * @param observable The observable to subscribe to
+ * @param observer The observer object with next, error, and complete handlers
+ * @param description Optional description for debugging
+ * @returns The subscription, automatically tracked for cleanup
+ */
+private createManagedSubscription<T>(observable: Observable<T>, 
+                                    observer: Partial<Observer<T>>, 
+                                    description?: string): Subscription {
+    // Skip if component is already destroyed
+    if (this.isComponentDestroyed) {
+        console.debug('Component already destroyed, skipping subscription');
+        return new Subscription(); // Return a dummy subscription
+    }
+    
+    // Create enhanced observer with safety checks
+    const safeObserver: Partial<Observer<T>> = {
+        next: (value: T) => {
+            // Skip if component is destroyed
+            if (this.isComponentDestroyed) return;
+            
+            // Call original next handler if provided
+            if (observer.next) {
+                observer.next(value);
+            }
+        },
+        error: (error: any) => {
+            // Always log the error, even if component is destroyed
+            console.error(`Error in subscription${description ? ' [' + description + ']' : ''}:`, error);
+            
+            // Call original error handler if provided
+            if (observer.error && !this.isComponentDestroyed) {
+                observer.error(error);
+            }
+        },
+        complete: () => {
+            // Call original complete handler if provided
+            if (observer.complete && !this.isComponentDestroyed) {
+                observer.complete();
+            }
+        }
+    };
+    
+    // Create and track the subscription
+    const subscription = observable.subscribe(safeObserver);
+    this.subscriptions.push(subscription);
+    
+    if (description) {
+        console.debug(`Created managed subscription: ${description}`);
+    }
+    
+    return subscription;
+}
+    
+    /**
+ * Safely triggers change detection only if the component is not destroyed
+ * @returns true if change detection was triggered, false if component was destroyed
+ */
+private detectChanges(): boolean {
+    if (!this.isComponentDestroyed) {
+        try {
+            this.cdr.detectChanges();
+            return true;
+        } catch (err) {
+            console.error('Error triggering change detection:', err);
+            return false;
+        }
+    }
+    return false;
+}
+
+    // Removed duplicate implementation of createManagedTimeout
+    
+    // Removed duplicate implementation of createManagedSubscription
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -345,10 +464,15 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     isNcNewLineAdded: boolean; 
     processChildNcPending: boolean = false;
     
+	// Flag to track component destruction for safe cleanup
+	private isComponentDestroyed: boolean = false;
+
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService, 
-        private ncDispositionService: NcDispositionService) {
+        private ncDispositionService: NcDispositionService,
+        private cdr: ChangeDetectorRef,
+        private cdService: ChangeDetectionService) {
 		super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -471,7 +595,62 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         });
 	}
 
+	/**
+     * Safely triggers change detection only if the component is not destroyed
+     * @returns true if change detection was triggered, false if component was destroyed
+     */
+    // Removed duplicate implementation of detectChanges()
+
 	ngOnDestroy(): void {
+		// Mark component as destroyed FIRST to prevent race conditions
+		this.isComponentDestroyed = true;
+		
+		// Clean up any pending timers
+        if (this.cleanupTimers.length > 0) {
+            console.debug(`Cleaning up ${this.cleanupTimers.length} timers on component destruction`);
+            this.cleanupTimers.forEach(timerId => {
+                clearTimeout(timerId);
+            });
+            this.cleanupTimers = [];
+        }
+        
+        // Clean up component's managed subscriptions
+        if (this.subscriptions.length > 0) {
+            console.debug(`Cleaning up ${this.subscriptions.length} subscriptions on component destruction`);
+            this.subscriptions.forEach(subscription => {
+                if (subscription && !subscription.closed) {
+                    try {
+                        subscription.unsubscribe();
+                    } catch (err) {
+                        console.error('Error unsubscribing:', err);
+                    }
+                }
+            });
+            this.subscriptions = [];
+        }
+        
+        // Clean up service subscriptions using the new cleanup method
+        if (this.ncDispositionService && typeof this.ncDispositionService.cleanup === 'function') {
+            this.ncDispositionService.cleanup();
+        }
+        // Fallback for old service subscriptions for backward compatibility
+        else if (this.ncDispositionService && this.ncDispositionService.subscriptions) {
+			const subscriptionsCopy = [...this.ncDispositionService.subscriptions];
+			
+			// Process subscriptions in reverse order (newest first) to avoid race conditions
+			for (let i = subscriptionsCopy.length - 1; i >= 0; i--) {
+				const subscription = subscriptionsCopy[i];
+				if (subscription && !subscription.closed) {
+					try {
+						subscription.unsubscribe();
+					} catch (err) {
+						console.error('Error unsubscribing:', err);
+					}
+				}
+			}
+		}
+		
+		// Call parent onDestroy to handle common cleanup tasks
 		super.onDestroy();
 	}
 
@@ -593,11 +772,31 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
                     }
                 });
-                setTimeout(() => {
-                    this.setEditorConfigForNcDesc();
-                    this.setEditorConfigForActionNeededMemo();
-                    this.setEditorConfigForActionTakenMemo();
-                }, 0);
+                // Using the change detection service for optimized zone handling
+                this.cdService.runOutsideAngular(() => {
+                    /**
+                     * Using dual cleanup pattern for timers:
+                     * 1. Self-removal from tracking array when complete
+                     * 2. Component destruction cleanup via ngOnDestroy
+                     */
+                    const timerId = setTimeout(() => {
+                        // Skip processing if component already destroyed
+                        if (this.isComponentDestroyed) return;
+                        
+                        this.setEditorConfigForNcDesc();
+                        this.setEditorConfigForActionNeededMemo();
+                        this.setEditorConfigForActionTakenMemo();
+                        
+                        // Part 1 of dual cleanup: Self-removal from tracking array
+                        const index = this.cleanupTimers.indexOf(timerId);
+                        if (index !== -1) {
+                            this.cleanupTimers.splice(index, 1);
+                        }
+                    }, 0);
+                    
+                    // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
+                    this.cleanupTimers.push(timerId);
+                });
             } else {
                 this.dispositionManagerIsIncomplete = false;
             }
@@ -615,16 +814,38 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ncsn":         this.ncRecord.ncsn,
                 "businessUnit": this.ncRecord.businessUnit
             };
-            this.ncDispositionService.getNcMutipleReceivers(multipleReceiversParams).subscribe(data => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (!listNullOrEmpty(data.ncMutipleReceiversList)) {
-                        this.isMutipleReceiverAttachedWithNC = true;
-                    } else {
-                        this.isMutipleReceiverAttachedWithNC = false;
-                    }
-                }
+            // Execute this operation outside Angular's zone for better performance
+            this.cdService.runOutsideAngular(() => {
+                this.createManagedSubscription(
+                    this.ncDispositionService.getNcMutipleReceivers(multipleReceiversParams),
+                    {
+                        next: (data) => {
+                            // Skip if component is destroyed
+                            if (this.isComponentDestroyed) return;
+                            
+                            // Return to Angular's zone to update UI
+                            this.cdService.runInsideAngular(() => {
+                                if (data.message) {
+                                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    this.isMutipleReceiverAttachedWithNC = !listNullOrEmpty(data.ncMutipleReceiversList);
+                                    this.detectChanges(); // Trigger change detection for UI updates
+                                }
+                            });
+                        },
+                        error: (err) => {
+                            console.error('Error getting multiple receivers:', err);
+                            // Return to Angular's zone to show error message
+                            this.cdService.runInsideAngular(() => {
+                                this.tipSharedService.messageDialogBoxService.show(
+                                    'Error retrieving multiple receivers. Please try again.',
+                                    this.enums.MESSAGE_DIALOG_BOX.OK
+                                );
+                            });
+                        }
+                    },
+                    'Get multiple receivers for NC'
+                );
             });
 
             let associatedWorkOrdersParams = {
@@ -656,13 +877,33 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "dataSource": this,
             "bindValue":  "standardDispoModalValue"
         };
-        setTimeout(() => {
-            if(isFromChildNc) {
-                this.domain.childNcNotSaved = false;
-                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
-            }
-            this.dataLoading = false;
-        }, 250);
+        // Using the change detection service for optimized zone handling
+        this.cdService.runOutsideAngular(() => {
+            const timerId = setTimeout(() => {
+                // Skip processing if component already destroyed
+                if (this.isComponentDestroyed) return;
+                
+                // Process child NC data and update loading state
+                if(isFromChildNc) {
+                    this.domain.childNcNotSaved = false;
+                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
+                }
+                
+                this.cdService.runInsideAngular(() => {
+                    this.dataLoading = false;
+                    this.detectChanges(); // Trigger change detection
+                });
+                
+                // Part 1 of dual cleanup: Self-removal from tracking array
+                const index = this.cleanupTimers.indexOf(timerId);
+                if (index !== -1) {
+                    this.cleanupTimers.splice(index, 1);
+                }
+            }, 250);
+            
+            // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
+            this.cleanupTimers.push(timerId);
+        });
     }
 
     activate(): void {
@@ -950,9 +1191,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.domain.isNcUpdating = true;
             this.lockNcRecord(this.ncRecord.ncsn);
         }
-        setTimeout(() => {
+        this.createManagedTimeout(() => {
             this.navigateBtnClick = false;
-        }, 200);
+            this.detectChanges();
+        }, 200, 'Reset navigateBtnClick flag');
     }
 
     changeDisposition() {
@@ -1601,32 +1843,165 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         super.navigateToPage('nctaskplan', params);
     }
 
+    /**
+     * Process the current nonconformance to the next status
+     * Using cdService for optimized change detection and proper zone handling
+     * Implementing state capture pattern to prevent race conditions
+     */
     process(): void {
-        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, this.ncType.typeDisPopup == TIP_POPUP_IDS.NC_DISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null, this.ncType.typeDisPopup)) {
-            return;
-        }
-        if (!this.useDispositionManager) {
-            this.processClick = true;
-            this.validateNclinesData(true).then(result => {
-                this.saveData().then(() => {
-                    if (this.validateQty()) {
-                        this.processToNextNcStatus();
-                    }
-                }).catch(() => {
-                });
-            });
-        } else {
-            if (this.domain.isNcUpdating || this.originalActionNeededMemo !== this.actionNeededMemo || this.originalActionTakenMemo !== this.actionTakenMemo) {
-                this.saveDispositionManager(this.dispositionManagerAuditGrid.getGridInstance().getSelectedRowsData()[0]).then(data => {
-                    this.processToNextNcStatus();
-                });
-            } else {
-                let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
-                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
-                    this.processToNextNcStatus();
-                });
+        // Run this operation optimally using the change detection service
+        this.cdService.optimizedOperation(this.cdr, () => {
+            // Validate popup completion before proceeding
+            if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, 
+                this.ncType.typeDisPopup == TIP_POPUP_IDS.NC_DISP_POPUP_7 ? 
+                this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null, 
+                this.ncType.typeDisPopup)) {
+                return;
             }
-        }
+            
+            // Skip if component is already destroyed
+            if (this.isComponentDestroyed) return;
+            
+            // Set processing state
+            this.processClick = true;
+            
+            // Capture all required state at the beginning to prevent race conditions
+            const capturedState = {
+                // Component instance for referencing methods that won't change
+                component: this,
+                // UI state flags
+                processClick: true,
+                // Any other state needed for validation
+                ncLineItem: lodash.cloneDeep(this.ncLineItem),
+                useDispositionManager: this.useDispositionManager,
+                isNcUpdating: this.domain.isNcUpdating,
+                originalActionNeededMemo: this.originalActionNeededMemo,
+                actionNeededMemo: this.actionNeededMemo,
+                originalActionTakenMemo: this.originalActionTakenMemo,
+                actionTakenMemo: this.actionTakenMemo
+            };
+            
+            // Execute the validation and process flow outside Angular's zone
+            this.cdService.runOutsideAngular(() => {
+                // Use different process flows based on disposition manager setting
+                if (!capturedState.useDispositionManager) {
+                    // Use from() to convert promises to observables for better flow control
+                    from(this.validateNclinesData(true)).pipe(
+                        // Use switchMap for sequential promise execution
+                        switchMap(() => from(this.saveData())),
+                        // Handle any errors in the entire flow
+                        catchError(error => {
+                            this.handleOperationError(error);
+                            return EMPTY;
+                        }),
+                        // Always execute this code regardless of success/failure
+                        finalize(() => {
+                            // Ensure we always reset processing state
+                            if (!this.isComponentDestroyed) {
+                                this.cdService.runInsideAngular(() => {
+                                    // Use class property for consistency
+                                    this.processClick = false;
+                                    this.detectChanges();
+                                });
+                            }
+                        })
+                    ).subscribe({
+                        next: () => {
+                            // Skip if component is destroyed
+                            if (this.isComponentDestroyed) return;
+                            
+                            this.cdService.runInsideAngular(() => {
+                                if (this.validateQty()) {
+                                    this.processToNextNcStatus();
+                                }
+                                this.detectChanges();
+                            });
+                        },
+                        error: (err) => {
+                            // Already handled in catchError, but log for debugging
+                            console.error('Process operation failed:', err);
+                        }
+                    });
+                } else {
+                    // Handle disposition manager flow
+                    if (capturedState.isNcUpdating || 
+                        capturedState.originalActionNeededMemo !== capturedState.actionNeededMemo || 
+                        capturedState.originalActionTakenMemo !== capturedState.actionTakenMemo) {
+                        
+                        // Using observables for better control flow
+                        from(this.saveDispositionManager(
+                            this.dispositionManagerAuditGrid.getGridInstance().getSelectedRowsData()[0]
+                        )).pipe(
+                            catchError(error => {
+                                this.handleOperationError(error);
+                                return EMPTY;
+                            }),
+                            finalize(() => {
+                                // Ensure we always reset processing state
+                                if (!this.isComponentDestroyed) {
+                                    this.cdService.runInsideAngular(() => {
+                                        this.processClick = false;
+                                        this.detectChanges();
+                                    });
+                                }
+                            })
+                        ).subscribe({
+                            next: () => {
+                                // Skip if component is destroyed
+                                if (this.isComponentDestroyed) return;
+                                
+                                this.cdService.runInsideAngular(() => {
+                                    this.processToNextNcStatus();
+                                    this.detectChanges();
+                                });
+                            },
+                            error: (err) => {
+                                // Already handled in catchError, but log for debugging
+                                console.error('Process operation failed:', err);
+                            }
+                        });
+                    } else {
+                        const docRevision = this.getDocRevision(capturedState.ncLineItem, this.ncData.nclinesD);
+                        
+                        // Using observables for better control flow
+                        from(this.saveCustomElementsData(
+                            capturedState.ncLineItem.ncLetter, 
+                            capturedState.ncLineItem.lineNumber, 
+                            null, 
+                            docRevision
+                        )).pipe(
+                            catchError(error => {
+                                this.handleOperationError(error);
+                                return EMPTY;
+                            }),
+                            finalize(() => {
+                                // Ensure we always reset processing state
+                                if (!this.isComponentDestroyed) {
+                                    this.cdService.runInsideAngular(() => {
+                                        this.processClick = false;
+                                        this.detectChanges();
+                                    });
+                                }
+                            })
+                        ).subscribe({
+                            next: () => {
+                                // Skip if component is destroyed
+                                if (this.isComponentDestroyed) return;
+                                
+                                this.cdService.runInsideAngular(() => {
+                                    this.processToNextNcStatus();
+                                    this.detectChanges();
+                                });
+                            },
+                            error: (err) => {
+                                // Already handled in catchError, but log for debugging
+                                console.error('Process operation failed:', err);
+                            }
+                        });
+                    }
+                }
+            });
+        });
     }
 
     clickWarningYes(): void {
@@ -4811,9 +5186,27 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.saveData(false, false);
             }
             this.updateViews();
-            setTimeout(() => {
-                this.dataLoading = false;
-            }, 250);
+            // Using the change detection service for optimized zone handling
+            this.cdService.runOutsideAngular(() => {
+                const timerId = setTimeout(() => {
+                    // Skip processing if component already destroyed
+                    if (this.isComponentDestroyed) return;
+                    
+                    this.cdService.runInsideAngular(() => {
+                        this.dataLoading = false;
+                        this.detectChanges(); // Trigger change detection
+                    });
+                    
+                    // Part 1 of dual cleanup: Self-removal from tracking array
+                    const index = this.cleanupTimers.indexOf(timerId);
+                    if (index !== -1) {
+                        this.cleanupTimers.splice(index, 1);
+                    }
+                }, 250);
+                
+                // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
+                this.cleanupTimers.push(timerId);
+            });
         }
     }
 
@@ -5318,13 +5711,27 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             "businessUnit": data.nclineCls.businessUnit
                         };
                         if (params1.mtsn != null && params1.mtsn != 0) {
-                            this.ncDispositionService.getMemoText(params1).subscribe(data1 => {
-                                if (data1.message) {
-                                    this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    this.closureCommentsModel = data1.text;
-                                }
-                            });
+                            this.createManagedSubscription(
+                                this.ncDispositionService.getMemoText(params1),
+                                {
+                                    next: (data1) => {
+                                        // Skip if component is destroyed
+                                        if (this.isComponentDestroyed) return;
+                                        
+                                        if (data1.message) {
+                                            this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        } else {
+                                            this.closureCommentsModel = data1.text;
+                                            this.detectChanges(); // Ensure UI updates
+                                        }
+                                    },
+                                    error: (err) => {
+                                        console.error('Error fetching memo text:', err);
+                                        this.tipSharedService.messageDialogBoxService.show('Error loading memo text. Please try again.', this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    }
+                                },
+                                'Get closure comments memo'
+                            );
                         }
                     }
                 }
