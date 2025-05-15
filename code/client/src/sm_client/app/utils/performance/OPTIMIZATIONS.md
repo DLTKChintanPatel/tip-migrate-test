@@ -385,7 +385,7 @@ Implementation details:
 - Improved code maintainability by removing duplicate implementations
 - Service includes a cleanup method called by components during destruction
 
-### 6. NcCauseCorrectiveAction Component (Enhanced May 2024)
+### 6. NcCauseCorrectiveAction Component (Enhanced May 2025)
 
 Location: `/src/sm_client/app/components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component.ts`
 
@@ -413,6 +413,62 @@ Implementation details:
 - Use of createManagedTimeout to replace unsafe setTimeout calls
 - Comprehensive error handling with user feedback
 - Proper resource cleanup in ngOnDestroy
+
+### 7. NcApprovals Component (Enhanced May 2025)
+
+Location: `/src/sm_client/app/components/nonconformance/ncApprovals/ncApprovals.component.ts`
+
+Key enhancements:
+- Implemented OnPush change detection strategy
+- Using shared ResourceManagementService for resource management
+- Enhanced service with ObservableFactoryService integration
+- Added robust error handling with user feedback
+- Implemented component state protection with isComponentDestroyed flag
+- Used shared versions of createManagedTimeout and createManagedSubscription utilities
+- Optimized key methods with zone management
+- Enhanced ngOnDestroy with comprehensive cleanup
+
+Key optimized methods:
+- `loadData()` - Optimized with zone management and component state protection
+- `loadNCApprovalsGrid()` - Enhanced with proper error handling
+- `process()` - Refactored with race condition prevention and error handling
+- `detectChanges()` - Using shared service for safe UI updates
+
+Implementation details:
+- All service methods updated to use observableFactory.createServiceMethod
+- Added proper JSDoc comments for better code documentation
+- Added subscription tracking in both component and service
+- Added service cleanup method called during component destruction
+- Implemented zone optimization with runOutsideAngular/runInsideAngular
+- Added state capture pattern for preventing race conditions
+- Enhanced error handling with consistent user feedback
+- Added comprehensive cleanup in ngOnDestroy
+- Removed duplicated utility methods in favor of shared ResourceManagementService
+
+### 8. ResourceManagementService (Added May 2025)
+
+Location: `/src/sm_client/app/utils/performance/resource-management.service.ts`
+
+Key features:
+- Centralized management of component resources
+- Standardized utility methods for timer and subscription management
+- Prevention of code duplication across components
+- Enhanced cleanup and resource tracking
+- Thread-safe and race-condition-proof operations
+
+Key methods:
+- `createManagedTimeout()` - Safely creates and tracks timeouts with auto cleanup
+- `createManagedSubscription()` - Safely creates and tracks RxJS subscriptions
+- `detectChanges()` - Safely triggers change detection with component state checking
+- `cleanupSubscriptions()` - Comprehensively cleans up subscription arrays
+- `cleanupTimers()` - Safely removes all tracked timers
+
+Implementation details:
+- Uses LoggingService for environment-appropriate logging
+- Implements component state checking to prevent race conditions
+- Uses proper error handling with try/catch blocks
+- Provides atomic operations for thread-safe resource tracking
+- Ensures comprehensive cleanup of all managed resources
 
 ## Architecture Decisions
 
@@ -473,14 +529,14 @@ The following components are scheduled for OnPush optimization with the enhanced
 
 1. ✅ NcDisposition Component (Completed May 2025)
 2. ✅ NcCauseCorrectiveAction Component (Completed May 2025)
-3. NcApprovals Component
+3. ✅ NcApprovals Component (Completed May 2025)
 4. Nonconformance Component (parent)
 
 Additional performance optimizations will include:
 - Input debouncing for critical form fields
 - Rich text editor optimizations
 - Performance measurement and documentation
-- Standardized timer management across components
+- ✅ Standardized timer and subscription management via ResourceManagementService
 - Application of these patterns to additional modules
 
 ### Future Architectural Improvements

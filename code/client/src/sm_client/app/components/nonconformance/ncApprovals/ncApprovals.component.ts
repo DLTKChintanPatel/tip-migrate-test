@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -28,6 +28,10 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcSortApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSortApprovalRequestDTO.model";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
+import { Observable, Observer, Subscription } from "rxjs";
+import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
+import { ResourceManagementService } from "src/sm_client/app/utils/performance/resource-management.service";
+import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
@@ -38,8 +42,17 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
     selector: 'nc-approvals',
     templateUrl: './ncApprovals.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {   
+export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    /** Flag to track component destruction state */
+    private isComponentDestroyed: boolean = false;
+    
+    /** Array to track timers for cleanup */
+    private cleanupTimers: number[] = [];
+    
+    /** Array to track subscriptions for cleanup */
+    private subscriptions: Subscription[] = [];   
 
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
 	@ViewChild('ncApprovalsGrid') ncApprovalsGrid: GridComponent;
@@ -84,16 +97,23 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	thisContext: any;
     splittedWarningMsgs: string[];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
+	constructor(
+        public domain: NonconformanceDomain, 
+        public tipSharedService: TipSharedService,
         public notificationService: NotificationService, 
         public nonconformanceService: NonconformanceService,
-        private ncApprovalsService: NcApprovalsService) {
-			super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
-		
-			this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-			this.ncData = {};
-			this.ncRecord = {};
-			this.thisContext = this;
+        private ncApprovalsService: NcApprovalsService,
+        private cdr: ChangeDetectorRef,
+        private cdService: ChangeDetectionService,
+        private loggingService: LoggingService,
+        private resourceManagement: ResourceManagementService
+    ) {
+        super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
+        
+        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        this.ncData = {};
+        this.ncRecord = {};
+        this.thisContext = this;
 	}
 
 	ngOnInit(): void {
@@ -132,69 +152,337 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
 	}
 
+    /**
+     * Creates a managed timeout that is automatically tracked and cleaned up when component is destroyed
+     * @param callback Function to execute after delay
+     * @param delay Delay in milliseconds
+     * @param description Optional description for debugging
+     * @returns The timer ID, automatically tracked for cleanup
+     */
+    private createManagedTimeout(callback: () => void, delay: number, description?: string): number {
+        return this.resourceManagement.createManagedTimeout(
+            callback,
+            delay,
+            this.cleanupTimers,
+            this.isComponentDestroyed,
+            description
+        );
+    }
+    
+    /**
+     * Creates a managed subscription that is automatically tracked and cleaned up when component is destroyed
+     * @param observable The observable to subscribe to
+     * @param observer The observer or next callback
+     * @param description Optional description for debugging
+     * @returns The subscription, automatically tracked for cleanup
+     */
+    private createManagedSubscription<T>(
+        observable: Observable<T>, 
+        observer: Partial<Observer<T>> | ((value: T) => void), 
+        description?: string
+    ): Subscription {
+        return this.resourceManagement.createManagedSubscription(
+            observable,
+            observer,
+            this.subscriptions,
+            this.isComponentDestroyed,
+            description
+        );
+    }
+    
+    /**
+     * Manually trigger change detection
+     * Includes safety checks for component destruction state
+     * @returns True if change detection was triggered, false otherwise
+     */
+    private detectChanges(): boolean {
+        return this.resourceManagement.detectChanges(
+            this.cdr, 
+            this.isComponentDestroyed,
+            'NcApprovalsComponent'
+        );
+    }
+
 	ngOnDestroy(): void {
-		super.onDestroy();
-		config({
-			forceIsoDateParsing: true,
-		})
+	    // Set flag first to prevent race conditions
+	    this.isComponentDestroyed = true;
+	    
+	    try {
+    	    // Clean up all managed resources using the resource management service
+            this.resourceManagement.cleanupSubscriptions(this.subscriptions);
+            this.resourceManagement.cleanupTimers(this.cleanupTimers);
+            
+            // Restore default config
+            config({
+                forceIsoDateParsing: true,
+            });
+            
+            // Clean up service subscriptions
+            this.ncApprovalsService.cleanup();
+        } catch (err) {
+            this.loggingService.error('Error during component cleanup:', err);
+        } finally {
+            // Always call parent onDestroy
+            super.onDestroy();
+        }
 	}
 
-	ngAfterViewInit(): void {
-		this.setEditorConfig();
-		this.loadData();
-		if (this.vari) {
-			this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
-		} else {
-			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-				this.vari = this.tipSharedService.angularDataService.returnLanguage();
-				this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
-			});
-		}
-	}
-
-    loadData(): void {
-        // No need to check where it came from, ncList always loads current record
-        this.ncData = this.domain.getNcData();
-        this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        this.ncPwAdmin = this.domain.getPwAdmin();
-
-        if (this.userData.restrictSupplier) {
-            this.getDefaultContacts();
+	/**
+     * Lifecycle hook called after the view is initialized
+     * Implements proper error handling and component state checking
+     */
+    ngAfterViewInit(): void {
+        // Skip if component is already destroyed
+        if (this.isComponentDestroyed) {
+            return;
         }
-
-        if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
-            this.setIsStatusViewOnly(false);
-        }
-
-		if (this.ncRecord) {
-			this.checkRecordLockStatus(this.ncRecord.ncsn).then(data => {
-				if (!this.objectIsEmpty(data)) {
-					if (data.message) {
-						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-					} else if (data.isLocked && this.domain.lockedByOther) {
-						this.setIsStatusViewOnly(false);
-						if (data.lockedBy != this.userData.loginId) {
-                            this.isStatusViewOnly = true;
-							let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-							this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						}
-					} else {
-						if (this.notificationService) {
-							this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
-						}
-					}
-				}
-			});
-		}
-
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true) {
-            this.activate();
-        } else {
-            if (this.domain.isNcUpdating || this.domain.isNcCreating) {
-				this.showNcApprovalsWarning(this.vari[0].SAVE_IDENTIFICATION_FIRST);
+        
+        try {
+            // Set up the editor configuration
+            this.setEditorConfig();
+            
+            // Load component data
+            this.loadData();
+            
+            // Configure grid based on language availability
+            if (this.vari) {
+                this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
+            } else {
+                // Use managed subscription for language ready event
+                this.createManagedSubscription(
+                    this.tipSharedService.observeEvent(this.tipSharedService.appDomain, 'LANGUAGE_READY'),
+                    () => {
+                        if (this.isComponentDestroyed) return;
+                        
+                        this.cdService.runInsideAngular(() => {
+                            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                            this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
+                            this.detectChanges();
+                        });
+                    },
+                    'languageReadySubscription'
+                );
             }
+        } catch (error) {
+            this.loggingService.error('Error in ngAfterViewInit:', error);
+            
+            // Handle error inside Angular zone
+            this.cdService.runInsideAngular(() => {
+                if (this.isComponentDestroyed) return;
+                
+                // Show error message to user
+                this.warningMessage = 'Error initializing component. Please try again.';
+                this.tipSharedService.messageDialogBoxService.show(
+                    this.warningMessage, 
+                    this.enums.MESSAGE_DIALOG_BOX.OK
+                );
+                
+                // Update UI after error handling
+                this.detectChanges();
+            });
         }
+	}
+
+    /**
+     * Loads data for the component with zone optimization and error handling
+     * Implements pattern for race condition prevention with component state checking
+     */
+    /**
+     * Loads data for the component with zone optimization and error handling
+     * Implements pattern for race condition prevention with component state checking
+     * Optimized to minimize zone transitions and change detection cycles
+     */
+    loadData(): void {
+        // If component is already destroyed, don't proceed
+        if (this.isComponentDestroyed) {
+            return;
+        }
+        
+        // Execute data loading outside Angular's zone for performance
+        this.cdService.runOutsideAngular(() => {
+            try {
+                // Load initial data
+                this.ncData = this.domain.getNcData();
+                this.ncRecord = this.ncData.ncRecord;
+                this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                this.ncPwAdmin = this.domain.getPwAdmin();
+                
+                // Queue for UI operations that will be performed in a single zone entry
+                const uiActions = [];
+                let shouldLoadApprovals = true;
+                let shouldActivate = false;
+                
+                // Check supplier restriction (still in outside zone)
+                if (!this.isComponentDestroyed && this.userData.restrictSupplier) {
+                    this.getDefaultContacts();
+                }
+                
+                // Check edit permissions (still in outside zone)
+                if (!this.isComponentDestroyed && 
+                    (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly())) {
+                    this.setIsStatusViewOnly(false);
+                }
+                
+                // Determine whether to activate based on NC record state (decide now, execute later)
+                if ((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true) {
+                    shouldActivate = true;
+                } else if (this.domain.isNcUpdating || this.domain.isNcCreating) {
+                    uiActions.push(() => {
+                        this.showNcApprovalsWarning(this.vari[0].SAVE_IDENTIFICATION_FIRST);
+                    });
+                }
+                
+                // Perform lock check (still outside Angular zone)
+                let lockPromise = Promise.resolve(null);
+                
+                if (!this.isComponentDestroyed && this.ncRecord) {
+                    // Capture component state for race condition prevention
+                    const componentState = {
+                        isDestroyed: this.isComponentDestroyed
+                    };
+                    
+                    lockPromise = this.checkRecordLockStatus(this.ncRecord.ncsn)
+                        .then(data => {
+                            // Skip if component was destroyed during async operation
+                            if (componentState.isDestroyed) {
+                                return;
+                            }
+                            
+                            // Process lock check result (still outside Angular zone)
+                            if (!this.objectIsEmpty(data)) {
+                                if (data.message) {
+                                    // Queue UI action for later execution
+                                    uiActions.push(() => {
+                                        this.tipSharedService.messageDialogBoxService.show(
+                                            data.message, 
+                                            this.enums.MESSAGE_DIALOG_BOX.OK
+                                        );
+                                    });
+                                } else if (data.isLocked && this.domain.lockedByOther) {
+                                    this.setIsStatusViewOnly(false);
+                                    if (data.lockedBy != this.userData.loginId) {
+                                        this.isStatusViewOnly = true;
+                                        const warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                        uiActions.push(() => {
+                                            this.tipSharedService.messageDialogBoxService.show(
+                                                warningMessage, 
+                                                this.enums.MESSAGE_DIALOG_BOX.OK
+                                            );
+                                        });
+                                    }
+                                } else {
+                                    if (this.notificationService) {
+                                        this.manageSubscription(
+                                            "NC" + this.ncRecord.ncsn + this.userData.businessUnit, 
+                                            this, 
+                                            this.domain.topicSubscribers, 
+                                            this.notificationService
+                                        );
+                                    }
+                                }
+                            }
+                        })
+                        .catch(error => {
+                            // Skip if component was destroyed during async operation
+                            if (componentState.isDestroyed) {
+                                return;
+                            }
+                            
+                            this.loggingService.error('Error checking record lock status:', error);
+                            
+                            // Queue error handling UI action for later execution
+                            uiActions.push(() => {
+                                this.warningMessage = 'Error checking record lock status. Please try again.';
+                                this.tipSharedService.messageDialogBoxService.show(
+                                    this.warningMessage, 
+                                    this.enums.MESSAGE_DIALOG_BOX.OK
+                                );
+                            });
+                        });
+                }
+                
+                // When all async operations complete, process UI updates in a SINGLE zone entry
+                lockPromise
+                    .then(() => {
+                        // Skip if component was destroyed
+                        if (this.isComponentDestroyed) return;
+                        
+                        // Process all UI updates in a single Angular zone entry
+                        this.cdService.runInsideAngular(() => {
+                            if (this.isComponentDestroyed) return;
+                            
+                            try {
+                                // Execute all queued UI actions
+                                for (const action of uiActions) {
+                                    action();
+                                }
+                                
+                                // Load approvals if needed
+                                if (shouldLoadApprovals && !this.isComponentDestroyed) {
+                                    this.loadNCApprovalsGrid();
+                                }
+                                
+                                // Activate the component if needed
+                                if (shouldActivate && !this.isComponentDestroyed) {
+                                    this.activate();
+                                }
+                                
+                                // Trigger change detection ONCE at the end
+                                this.detectChanges();
+                            } catch (error) {
+                                this.loggingService.error('Error finalizing data loading:', error);
+                                
+                                // Show error message to user
+                                this.warningMessage = 'Error processing component data. Please try again.';
+                                this.tipSharedService.messageDialogBoxService.show(
+                                    this.warningMessage, 
+                                    this.enums.MESSAGE_DIALOG_BOX.OK
+                                );
+                                
+                                // Update UI after error handling
+                                this.detectChanges();
+                            }
+                        });
+                    })
+                    .catch(error => {
+                        // Final error handler
+                        if (this.isComponentDestroyed) return;
+                        
+                        this.loggingService.error('Unhandled error in loadData:', error);
+                        
+                        // Handle error inside Angular zone
+                        this.cdService.runInsideAngular(() => {
+                            if (this.isComponentDestroyed) return;
+                            
+                            this.warningMessage = 'An unexpected error occurred. Please try again.';
+                            this.tipSharedService.messageDialogBoxService.show(
+                                this.warningMessage, 
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                            
+                            // Update UI after error handling
+                            this.detectChanges();
+                        });
+                    });
+            } catch (error) {
+                // Handle synchronous errors
+                this.loggingService.error('Error in loadData:', error);
+                
+                // Handle error inside Angular zone
+                this.cdService.runInsideAngular(() => {
+                    if (this.isComponentDestroyed) return;
+                    
+                    this.warningMessage = 'Error loading data. Please try again.';
+                    this.tipSharedService.messageDialogBoxService.show(
+                        this.warningMessage, 
+                        this.enums.MESSAGE_DIALOG_BOX.OK
+                    );
+                    
+                    // Update UI after error handling
+                    this.detectChanges();
+                });
+            }
+        });
     }
 
     activate(): void {
@@ -353,21 +641,109 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         }
     }
 
+    /**
+     * Loads approval data with optimized subscription handling and error management
+     * Implements zone optimization and component state checking
+     */
     loadNCApprovalsGrid(): void {
-        let param: NcApprovalsListRequestDTO = {
-            "ncsn":         this.ncData.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-        };
-        this.ncApprovalsService.getNCApprovalsData(param)
-            .subscribe(data => {
-                if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncApprovalsGridData = data.approvalsResponseDTO;
-                    this.getCurrentRevision(this.ncApprovalsGridData);
-                    this.changeSelection(this.ncApprovalsGridData);
-                }
-            });
+        // If component is already destroyed, don't proceed
+        if (this.isComponentDestroyed) {
+            return;
+        }
+        
+        // Run outside Angular to prevent unnecessary change detection during data loading
+        this.cdService.runOutsideAngular(() => {
+            try {
+                // Prepare request parameters
+                let param: NcApprovalsListRequestDTO = {
+                    "ncsn":         this.ncData.ncRecord.ncsn,
+                    "businessUnit": this.userData.businessUnit,
+                };
+                
+                // Use managed subscription pattern for better resource tracking
+                this.createManagedSubscription(
+                    this.ncApprovalsService.getNCApprovalsData(param),
+                    {
+                        next: (data) => {
+                            // Skip if component was destroyed during async operation
+                            if (this.isComponentDestroyed) {
+                                return;
+                            }
+                            
+                            // Process inside Angular zone for UI updates
+                            this.cdService.runInsideAngular(() => {
+                                if (this.isComponentDestroyed) return;
+                                
+                                try {
+                                    if (data.message) {
+                                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    } else {
+                                        // Update grid data
+                                        this.ncApprovalsGridData = data.approvalsResponseDTO;
+                                        this.getCurrentRevision(this.ncApprovalsGridData);
+                                        this.changeSelection(this.ncApprovalsGridData);
+                                    }
+                                    
+                                    // Update UI
+                                    this.detectChanges();
+                                } catch (error) {
+                                    this.loggingService.error('Error processing approvals data:', error);
+                                    
+                                    // Show error to user
+                                    this.warningMessage = 'Error loading approvals data. Please try again.';
+                                    this.tipSharedService.messageDialogBoxService.show(
+                                        this.warningMessage, 
+                                        this.enums.MESSAGE_DIALOG_BOX.OK
+                                    );
+                                    this.detectChanges();
+                                }
+                            });
+                        },
+                        error: (error) => {
+                            // Skip if component was destroyed during async operation
+                            if (this.isComponentDestroyed) {
+                                return;
+                            }
+                            
+                            this.loggingService.error('Error loading approvals data:', error);
+                            
+                            // Process error inside Angular zone for UI updates
+                            this.cdService.runInsideAngular(() => {
+                                if (this.isComponentDestroyed) return;
+                                
+                                // Show error to user
+                                this.warningMessage = 'Error loading approvals data. Please try again.';
+                                this.tipSharedService.messageDialogBoxService.show(
+                                    this.warningMessage, 
+                                    this.enums.MESSAGE_DIALOG_BOX.OK
+                                );
+                                
+                                // Update UI
+                                this.detectChanges();
+                            });
+                        }
+                    },
+                    'loadNCApprovalsGrid subscription'
+                );
+            } catch (error) {
+                this.loggingService.error('Error in loadNCApprovalsGrid:', error);
+                
+                // Handle error inside Angular zone
+                this.cdService.runInsideAngular(() => {
+                    if (this.isComponentDestroyed) return;
+                    
+                    // Show error message to user
+                    this.warningMessage = 'Error preparing approvals data request. Please try again.';
+                    this.tipSharedService.messageDialogBoxService.show(
+                        this.warningMessage, 
+                        this.enums.MESSAGE_DIALOG_BOX.OK
+                    );
+                    
+                    // Update UI after error handling
+                    this.detectChanges();
+                });
+            }
+        });
     }
 
     changeSelection(ncApprovalsGridData: NcAppr[]): void {
@@ -457,29 +833,81 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
+    /**
+     * Processes the NC to next status with component state protection
+     * Implements zone optimization and error handling
+     * 
+     * @param canAutoProcess Whether process can proceed automatically
+     * @param processButtonPressed Whether process was triggered by user button press
+     */
     process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
-        if (canAutoProcess) {
-            let approvedList = [];
-            for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
-                if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
-                    approvedList.push(this.ncApprovalsGridData[i].datetimeAppr);
-                }
-            }
-            let count = 0;
-            for (let j = 0; j < approvedList.length; j++) {
-                if (approvedList[j] == null) {
-                    count = count + 1;
-                }
-            }
-            if (count == 0) {
-                this.processToNextNcStatus();
-            } else {
-                if (processButtonPressed) {
-                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            }
+        // If component is already destroyed, don't proceed
+        if (this.isComponentDestroyed) {
+            return;
         }
+        
+        // Run outside Angular to prevent unnecessary change detection during processing
+        this.cdService.runOutsideAngular(() => {
+            try {
+                if (canAutoProcess) {
+                    // Collect approval data for validation
+                    let approvedList = [];
+                    for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
+                        if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
+                            approvedList.push(this.ncApprovalsGridData[i].datetimeAppr);
+                        }
+                    }
+                    
+                    // Count unapproved items
+                    let count = 0;
+                    for (let j = 0; j < approvedList.length; j++) {
+                        if (approvedList[j] == null) {
+                            count = count + 1;
+                        }
+                    }
+                    
+                    // Process to next status if all items are approved
+                    if (count == 0) {
+                        // Run inside Angular for processing
+                        this.cdService.runInsideAngular(() => {
+                            if (this.isComponentDestroyed) return;
+                            this.processToNextNcStatus();
+                        });
+                    } else if (processButtonPressed) {
+                        // Show warning if button was pressed but not all items are approved
+                        this.cdService.runInsideAngular(() => {
+                            if (this.isComponentDestroyed) return;
+                            
+                            this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                            this.tipSharedService.messageDialogBoxService.show(
+                                this.warningMessage, 
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                            
+                            // Update UI
+                            this.detectChanges();
+                        });
+                    }
+                }
+            } catch (error) {
+                this.loggingService.error('Error in process method:', error);
+                
+                // Handle error inside Angular zone
+                this.cdService.runInsideAngular(() => {
+                    if (this.isComponentDestroyed) return;
+                    
+                    // Show error message to user
+                    this.warningMessage = 'Error during process. Please try again.';
+                    this.tipSharedService.messageDialogBoxService.show(
+                        this.warningMessage, 
+                        this.enums.MESSAGE_DIALOG_BOX.OK
+                    );
+                    
+                    // Update UI after error handling
+                    this.detectChanges();
+                });
+            }
+        });
     }
 
     processToNextNcStatus(): void {
@@ -1156,6 +1584,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        // Clean up service subscriptions
+        this.ncApprovalsService.cleanup();
+        
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
