@@ -121,3 +121,21 @@ export function compareDateWithoutTime(dateObj1, dateObj2) {
 export function calculateTimeDifferenceInSeconds(startTime: Date, endTime: Date): number{
     return (endTime.getTime()-startTime.getTime())/1000;
 }
+
+export function formatDateWithCurrentTime(dateObj) {
+    if (dateObj) {
+        let inputDate = moment(getNewDate(dateObj)); // Parses your input date
+        let now = moment(); // Current date and time
+
+        // Set the time of the input date to current time
+        inputDate.set({
+            hour: now.hour(),
+            minute: now.minute(),
+            second: now.second(),
+            //millisecond: now.millisecond()
+        });
+
+        return dateToFrmtDateDetailed(inputDate);
+    }
+    return null;
+}
