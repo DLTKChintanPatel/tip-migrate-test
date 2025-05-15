@@ -639,9 +639,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     enableDisableFields(): void {
         this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
-        this.lookUpUIElementById.get("physicalQty").isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser);
+        this.lookUpUIElementById.get("physicalQty").isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser);
         if (this.ncRecord) {
-            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.readOnlyForSupplierRestrictedUser) {
+            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.domain.readOnlyForSupplierRestrictedUser) {
                 this.domain.setProcessEnabled(true);
             } else {
                 this.domain.setProcessEnabled(false);
@@ -1240,7 +1240,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     if (this.ncRecord && this.ncRecord.ncStatus) {
                         if (!this.domain.userHasEditAccess || !this.screenPerm ||
                                 !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
-                                this.ncData.recordAlreadyLocked == true || this.readOnlyForSupplierRestrictedUser) {
+                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser) {
                             this.setScreenViewOnly();
                         }
                     } else {

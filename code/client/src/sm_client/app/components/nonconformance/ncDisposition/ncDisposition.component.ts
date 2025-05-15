@@ -513,7 +513,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     updateProcessEnabled(): void {
         this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess
                 && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit
-                && !this.readOnlyForSupplierRestrictedUser);
+                && !this.domain.readOnlyForSupplierRestrictedUser);
     }
 
     updateNcLineItem(): void {
@@ -1449,7 +1449,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
-        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.readOnlyForSupplierRestrictedUser) {
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
             this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
@@ -3657,7 +3657,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             }
             let canEditThisStatus = (this.screenPerm && this.canEditWithoutReverse);
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold())) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly(canEditThisStatus);
             } else {
                 this.setIsStatusViewOnly(false);
@@ -5361,7 +5361,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     cancelDisable(): boolean {
         let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V'
-            || this.readOnlyForSupplierRestrictedUser;
+            || this.domain.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 

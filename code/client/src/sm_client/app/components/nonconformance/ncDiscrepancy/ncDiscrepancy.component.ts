@@ -1417,7 +1417,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (readOnlyValue == 'T' || (this.ncRecord && ((this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
                 || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
                 || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))
-                || this.readOnlyForSupplierRestrictedUser) {
+                || this.domain.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
             if(this.lookUpUIElementById.get(element).attachmentSettings){
                 this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = true;
@@ -1559,7 +1559,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             setTimeout(() => this.enableDisableFields());
         }
         if (this.ncRecord) {
-            if(this.readOnlyForSupplierRestrictedUser) {
+            if(this.domain.readOnlyForSupplierRestrictedUser) {
                 this.domain.setProcessEnabled(false);
             } else if (this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd) {
                 this.domain.setProcessEnabled(true);
@@ -2589,7 +2589,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     canDeleteLetter(): boolean {
-        return this.canEditThisStatus && this.currentLetterScope.currentNumber > -1 && !this.readOnlyForSupplierRestrictedUser;
+        return this.canEditThisStatus && this.currentLetterScope.currentNumber > -1 && !this.domain.readOnlyForSupplierRestrictedUser;
     }
 
     handleDefaultDiscrepancyDesc(discrepancyDesc: string): void {
@@ -3129,7 +3129,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
                     }
                     let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
-                    let isScreenViewOnly = !this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold());
+                    let isScreenViewOnly = !this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold());
                     if (isScreenViewOnly) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }
