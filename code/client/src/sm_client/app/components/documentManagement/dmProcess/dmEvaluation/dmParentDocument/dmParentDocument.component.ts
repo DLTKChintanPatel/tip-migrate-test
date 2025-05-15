@@ -806,6 +806,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                             if (data.message && data.message != "AUTO_PROCESS") {
                                 this.handleValidationErrors(data.message, false, [], true);
                             } else if (data.dmDocument) {
+                                if (this.domain.dmCreating) {
+                                    this.domain.isGridUninitializedAfterRecordCreation = true;
+                                }
                                 this.updateDmWhereUsedList(data.dmDocument);
                                 if (!this.domain.dmData.dmRecord.dmsn) {
                                     this.domain.dmResults.push(data.dmDocument);
