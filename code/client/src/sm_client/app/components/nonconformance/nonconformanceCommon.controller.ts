@@ -2452,9 +2452,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     setReadOnlyFlagForSupplierRestrictedUser(): Promise<void> {
         this.readOnlyForSupplierRestrictedUser = false;
         return new Promise((resolve, reject) => {
-            if (this.userData.restrictSupplier) {
-                this.isValidUserForSupplierSite(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
-                    this.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+            if (this.domain.ncData.ncRecord && this.userData.restrictSupplier) {
+                this.isValidUserForSupplierSite(this.domain.ncData.ncRecord.ncSupplier, this.domain.ncData.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                    this.domain.ncData.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
                     if (!isValid) {
                         this.readOnlyForSupplierRestrictedUser = true;
                     }
