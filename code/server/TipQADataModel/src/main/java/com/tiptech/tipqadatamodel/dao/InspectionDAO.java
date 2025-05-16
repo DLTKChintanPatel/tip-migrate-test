@@ -1129,7 +1129,8 @@ public class InspectionDAO extends BaseDAO {
             }
         }
         newRec.setAdditionalFields(addFields);
-        if (!isNull(item[++i])) {
+        i++;
+        if (i < item.length && !isNull(item[i])) {
             newRec.setTotalCount(((Number) item[i]).longValue());
         }
 
@@ -3182,7 +3183,8 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public Map<Long, List<IPInspectRecord>> queryIpListPagination(List<String> buList, QueryOptionsDTO qOptions, String rStatus,
-                                                                  Map<String, String> loadOptions, Boolean exportingData, String loginId) {
+                                                                  Map<String, String> loadOptions, Boolean exportingData,
+                                                                  String loginId) {
         Session session = sessionFactory.getCurrentSession();
         Map<Long, List<IPInspectRecord>> resultMap = new HashMap<>();
         Long skipRows = 0L;

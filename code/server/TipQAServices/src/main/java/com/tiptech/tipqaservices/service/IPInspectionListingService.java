@@ -403,6 +403,13 @@ public class IPInspectionListingService {
             sb.append(insp);
             qOptions.getCriteria().add(sb.toString());
         }
+
+        if(req.getSubStepOrder()!= null) {
+            StringBuilder sb = new StringBuilder(256);
+            sb.append(" AND ");
+            sb.append("( IP_RECORD.STEP_ORDER_SUB = " + req.getSubStepOrder() + " )");
+            qOptions.getCriteria().add(sb.toString());
+        }
         
         Map<Long, List<IPInspectRecord>> resultMap = inspectionDAO.queryIpListPagination(buList, qOptions, req.getrStatus(), req.getLoadOptions(), req.getExportingData(), userInfo.getLoginId());
 
