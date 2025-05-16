@@ -308,6 +308,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     
     /** Array to track timers that need to be cleaned up on destruction */
     private cleanupTimers: number[] = [];
+    
+    /** Subscription sink for managing all component subscriptions */
+    private subsink = new SubSink();
     forceNavigate: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -448,16 +451,33 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
 	}
 
-	/**
+    /**
      * Performs component cleanup on destruction
      * Enhanced with better error handling and comprehensive resource cleanup
+     * Uses SubSink for unified subscription management
      */
     ngOnDestroy(): void {
         // Set flag first to prevent any async operations from updating state
         this.isComponentDestroyed = true;
         
         try {
-            // Use the observableFactory helper to safely clean up subscriptions
+            // TODO: [REFACTOR] There is duplicate subscription cleanup here.
+            // Currently, we have two mechanisms for subscription management:
+            // 1. SubSink (this.subsink) - Used for component-level subscriptions
+            // 2. Service-level subscriptions (this.ncDiscrepancyService.subscriptions)
+            //
+            // In the future, this should be unified to use only SubSink for consistent 
+            // subscription management across the application. The entire codebase should
+            // be refactored to use SubSink consistently.
+            //
+            // For now, we maintain both cleanup approaches to ensure backward compatibility.
+            
+            // Clean up component-level subscriptions using SubSink
+            if (this.subsink) {
+                this.subsink.unsubscribe();
+            }
+            
+            // Use the observableFactory helper to safely clean up service-level subscriptions
             if (this.observableFactory && this.ncDiscrepancyService?.subscriptions) {
                 this.observableFactory.cleanupSubscriptions(this.ncDiscrepancyService.subscriptions);
             } 
@@ -4815,13 +4835,23 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         editorConfig.readOnly = true;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
+            let quillInstance = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstance);
         };
         setHtmlConfigToComponent(this.standardDispCommentsComponent, editorConfig);
     }
 
+    /**
+     * Opens the Why Cause and Corrective Action (WCA) comments modal dialog
+     * Retrieves data for cause and corrective action from the service
+     * Uses the SubSink pattern for proper subscription management
+     */
     openWcaComments(): void {
+        // Clean up any existing subscriptions before creating new ones
+        this.subsink.unsubscribe();
+        this.subsink = new SubSink();
+        
+        // Reset model values and attachment settings
         this.caCommentsModel = "";
         this.causeAttachmentSettings.attachmentGrp = 0;
         this.caAttachmentSettings.attachmentGrp = 0;
@@ -4829,54 +4859,75 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.prevCaAttachGrp = 0;
         showModal('#wcaCommentModel');
 
-        let params: NcCaCoLetterRequestDTO = {
+        const params: NcCaCoLetterRequestDTO = {
             "businessUnit": this.ncLineItem.businessUnit,
             "ncsn":         this.ncLineItem.ncsn,
             "ncLetter":     this.ncLineItem.ncLetter,
         };
-        this.ncDiscrepancyService.getNcCaCoLetter(params)
-            .subscribe(data => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data && data.nclineC) {
+        
+        // Add subscription to sink for managed cleanup
+        this.subsink.add(
+            this.ncDiscrepancyService.getNcCaCoLetter(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.cdr.markForCheck(); // Trigger change detection after error
+                    } else if (data && data.nclineC) {
+                        // Update attachment group settings
                         this.causeAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCause;
                         this.caAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCa;
                         this.prevCauseAttachGrp = data.nclineC.attachGrpCause;
                         this.prevCaAttachGrp = data.nclineC.attachGrpCa;
-                        let params1: MemoRequestDTO = {
-                            "moduleType":   "NC",
-                            "rStatus":      "A",
-                            "mtsn":         data.nclineC.causeMtsn,
-                            "businessUnit": data.nclineC.businessUnit
-                        };
-                        if (params1.mtsn != null && params1.mtsn != 0) {
-                            this.ncDiscrepancyService.getMemoText(params1).subscribe(data1 => {
-                                if (data1.message) {
-                                    this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    this.causeCommentsModel = data1.text;
-                                }
-                            });
+                        this.cdr.markForCheck(); // Trigger change detection after updating settings
+                        
+                        // Get cause comments if available
+                        if (data.nclineC.causeMtsn != null && data.nclineC.causeMtsn != 0) {
+                            const params1: MemoRequestDTO = {
+                                "moduleType":   "NC",
+                                "rStatus":      "A",
+                                "mtsn":         data.nclineC.causeMtsn,
+                                "businessUnit": data.nclineC.businessUnit
+                            };
+                            
+                            // Add nested subscription to sink for managed cleanup
+                            this.subsink.add(
+                                this.ncDiscrepancyService.getMemoText(params1).subscribe(data1 => {
+                                    if (data1.message) {
+                                        this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        this.cdr.markForCheck(); // Trigger change detection after error
+                                    } else {
+                                        this.causeCommentsModel = data1.text;
+                                        this.cdr.markForCheck(); // Trigger change detection after updating model
+                                    }
+                                })
+                            );
                         }
-                        let params2: MemoRequestDTO = {
-                            "moduleType":   "NC",
-                            "rStatus":      "A",
-                            "mtsn":         data.nclineC.correctMtsn,
-                            "businessUnit": data.nclineC.businessUnit
-                        };
-                        if (params2.mtsn != null && params2.mtsn != 0) {
-                            this.ncDiscrepancyService.getMemoText(params2).subscribe(data1 => {
-                                if (data1.message) {
-                                    this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    this.caCommentsModel = data1.text;
-                                }
-                            });
+                        
+                        // Get corrective action comments if available
+                        if (data.nclineC.correctMtsn != null && data.nclineC.correctMtsn != 0) {
+                            const params2: MemoRequestDTO = {
+                                "moduleType":   "NC",
+                                "rStatus":      "A",
+                                "mtsn":         data.nclineC.correctMtsn,
+                                "businessUnit": data.nclineC.businessUnit
+                            };
+                            
+                            // Add nested subscription to sink for managed cleanup
+                            this.subsink.add(
+                                this.ncDiscrepancyService.getMemoText(params2).subscribe(data1 => {
+                                    if (data1.message) {
+                                        this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        this.cdr.markForCheck(); // Trigger change detection after error
+                                    } else {
+                                        this.caCommentsModel = data1.text;
+                                        this.cdr.markForCheck(); // Trigger change detection after updating model
+                                    }
+                                })
+                            );
                         }
                     }
-                }
-            });
+                })
+        );
     }
 
     saveWcaComments(): void {
@@ -4893,12 +4944,22 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncLineItem.wcaCommentsEdited = false;
     }
 
+    /**
+     * Save cause attachment group ID
+     * @param attach The ID of the attachment group to save
+     */
     saveCauseAttachment(attach: number): void {
         this.causeAttachmentSettings.attachmentGrp = attach;
+        this.cdr.markForCheck(); // Trigger change detection after updating attachment group
     }
 
+    /**
+     * Save corrective action attachment group ID
+     * @param attach The ID of the attachment group to save
+     */
     saveCaAttachment(attach: number): void {
         this.caAttachmentSettings.attachmentGrp = attach;
+        this.cdr.markForCheck(); // Trigger change detection after updating attachment group
     }
 
     setEditorConfigCa(): void {
@@ -4907,8 +4968,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         editorConfig.readOnly = false;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
+            let quillInstance = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstance);
         };
         setHtmlConfigToComponent(this.caCommentsComponent, editorConfig);
     }
@@ -4919,8 +4980,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         editorConfig.readOnly = false;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
+            let quillInstance = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstance);
         };
         setHtmlConfigToComponent(this.causeCommentsComponent, editorConfig);
     }
@@ -5836,8 +5897,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         editorConfig.readOnly = true;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
+            let quillInstance = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstance);
         };
         setHtmlConfigToComponent(this.templateSelectCommentsComponent, editorConfig);
     }

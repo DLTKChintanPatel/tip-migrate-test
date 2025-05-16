@@ -85,8 +85,8 @@ function argument: quillInstance
 This function converts font of pasted html to Open Sans.
 Basically, it overrides the font attribute of pasted html.
 */
-export function removeFontOnPasteFromHtml(quillInstane: any){
-    quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
+export function removeFontOnPasteFromHtml(quillInstance: any){
+    quillInstance.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
         delta.ops = delta.ops.map(op => {
             let updated_op = lodash.cloneDeep(op);
             if (updated_op.attributes !== undefined && updated_op.attributes !== null) {

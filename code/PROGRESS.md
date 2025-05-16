@@ -250,6 +250,17 @@ These optimizations ensure the ncApprovals component follows the same patterns a
   - [ ] Identify other components with similar form validation patterns
   - [ ] Refactor additional components to use ValidationStateMachineService
   - [ ] Consider retrofitting previous components to use ResourceManagementService
+  - [ ] Standardize subscription management across the codebase:
+    - [ ] Audit all components for duplicate subscription management approaches
+    - [ ] Eliminate dual subscription management patterns (e.g., SubSink and service-level subscriptions)
+    - [ ] Standardize on SubSink as the single subscription management approach
+    - [ ] Refactor service classes to integrate with SubSink pattern
+    - [ ] Add comprehensive component testing for subscription leaks
+  - [ ] Enhance HTML editor configuration:
+    - [ ] Replace mock implementations with actual backend integration
+    - [ ] Standardize Quill.js usage across all components
+    - [ ] Fix variable naming inconsistencies (e.g., "quillInstane" vs. "quillInstance")
+    - [ ] Refactor complex methods into smaller, focused functions
 - [ ] Measure and document performance improvements
 
 ### Document Management (DM) Module
