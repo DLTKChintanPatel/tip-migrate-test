@@ -3,11 +3,11 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='rskApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || rskPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button id='rskApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly || rskPwadmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button id='rskApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button id='rskApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button id='rskApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="isStatusViewOnly" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
+                <button id='rskApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="domain.rskData.isRskViewOnly || isStatusViewOnly || rskPwadmin.alwApprGroupAdd =='F'" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button id='rskApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="domain.rskData.isRskViewOnly || isStatusViewOnly || rskPwadmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='rskApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="domain.rskData.isRskViewOnly || isStatusViewOnly" (click)="markAsApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='rskApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="domain.rskData.isRskViewOnly || isStatusViewOnly" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='rskApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="domain.rskData.isRskViewOnly || isStatusViewOnly" (click)="addCommentsAndAttach()">{{vari[0].COMMENTS}}</button>
             </div>
         </div>
         <br/>

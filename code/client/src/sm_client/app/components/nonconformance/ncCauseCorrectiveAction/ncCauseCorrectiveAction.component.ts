@@ -160,6 +160,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
         });
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly(true);
+        });
 	}
 	
 	ngOnDestroy(): void {

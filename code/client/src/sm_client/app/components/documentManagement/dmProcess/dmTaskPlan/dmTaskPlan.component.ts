@@ -316,7 +316,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
+            const keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
             }
@@ -326,8 +326,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys[0] && !this.isRowFocusedAfterWarning) {
-                if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" || this.isRowUpdated) {
-                    this.saveTaskPlans(true);
+                if (this.isRowUpdated) {
+                    e.component.saveEditData().then(() => this.saveTaskPlans(true));
                 }
             }
 

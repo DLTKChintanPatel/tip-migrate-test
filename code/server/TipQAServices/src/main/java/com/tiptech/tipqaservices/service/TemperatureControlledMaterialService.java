@@ -383,7 +383,7 @@ public class TemperatureControlledMaterialService {
                     modifyPreviousWarnings(invalidInventoryList, false);
                 }
                 invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
-                        PropertyUtil.getString("SHELF_LIFE_EXPIRED")
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_CANNOT_CHECK_OUT")
                                 .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
                 continue;
             } else if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) < 0) {
@@ -590,9 +590,9 @@ public class TemperatureControlledMaterialService {
                     materialAllocation.setTransactionSn(transactionSnValue);
                 }
 
-                if (transactionInRecord != null && inventoryRecord.getCoolerLifeMinutes() != null
-                        && materialAllocation.getRemainingCoolerMinutes() != null
-                        && transactionInRecord.getStorageType().equals("COOLER")) {
+                if (inventoryRecord != null && inventoryRecord.getCoolerLifeMinutes() != null
+                        && transactionInRecord != null && materialAllocation.getRemainingCoolerMinutes() != null
+                        && "COOLER".equals( transactionInRecord.getStorageType())) {
                     Date outDate = now;
                     Date inDate = transactionInRecord.getInDate();
                     long diffInMillies = 0;
@@ -786,7 +786,7 @@ public class TemperatureControlledMaterialService {
                     modifyPreviousWarnings(invalidInventoryList, false);
                 }
                 invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
-                        PropertyUtil.getString("SHELF_LIFE_EXPIRED")
+                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_CANNOT_CHECK_IN")
                                 .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
                 continue;
             } else if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) < 0) {
@@ -1044,7 +1044,7 @@ public class TemperatureControlledMaterialService {
                         materialAllocationRecord.setTransactionSn(transactionSnUpdatedValue);
                     }
                     if (!isNullorEmpty(req.getStorageType())) {
-                        if (inventoryRecord.getCoolerLifeMinutes() != null
+                        if (inventoryRecord != null && inventoryRecord.getCoolerLifeMinutes() != null
                                 && materialAllocationRecord.getRemainingCoolerMinutes() != null
                                 && req.getStorageType().equals(storageTypeToUpdateMaterialAllocation)) {
 

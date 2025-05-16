@@ -4,6 +4,9 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { RiFaiTransactRequestDTO } from "src/sm_client/app/common/dataservice/dto/riFaiTransactRequestDTO.model";
 import { RiFaiSaveUpdateDTO } from "src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { Observable } from "rxjs";
+import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { ItemMasterResponseDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model";
 
 
 @Injectable({
@@ -24,5 +27,8 @@ export class RiFaiService {
     getSupplierName ( params: SupplierNameRequestDTO ) {
         return this.angularDataService.getSupplierName( params ).pipe(map(result => result.body));
     }
-
+    
+    getItemMaster(params: ItemMasterRequestDTO): Observable<ItemMasterResponseDTO> {
+        return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
+    }
 }

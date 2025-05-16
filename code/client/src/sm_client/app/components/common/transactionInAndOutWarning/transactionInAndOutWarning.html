@@ -16,10 +16,12 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='transactionInAndOutWarningButton1' type="button" class="btn btn-primary" data-dismiss="modal" [disabled]="!allowContinue" title="{{ vari[0].OK }}" (click)="okClicked()">
+                <button id='transactionInAndOutWarningButton1' type="button" class="btn btn-primary" data-dismiss="modal"
+                    [disabled]="!allowContinue" title="{{ vari[0].OK }}" (click)="okClicked()">
                     <div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div>
                 </button>
-                <button id='transactionInAndOutWarningButton2' type="button" class="btn btn-primary" data-dismiss="modal" title="{{ vari[0].CANCEL }}">
+                <button id='transactionInAndOutWarningButton2' type="button" class="btn btn-primary" data-dismiss="modal"
+                    title="{{ vari[0].CANCEL }}" (click)="cancelClicked()">
                     <div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div>
                 </button>
             </div>
