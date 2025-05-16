@@ -382,8 +382,9 @@ export async function loadEditorFeatureModules(
             onLoadingStateChange({...loadingState});
         }
         
-        // Helper function to update loading state
-        function updateLoadingState() {
+        // Create updateLoadingState as a variable holding a function expression
+        // This avoids the function declaration in a block issue
+        const updateLoadingState = function() {
             const totalModules = loadingState.loadedFeatures.length + 
                                 loadingState.failedFeatures.length + 
                                 (modulesToLoad.length - (loadingState.loadedFeatures.length + loadingState.failedFeatures.length));
@@ -401,9 +402,6 @@ export async function loadEditorFeatureModules(
                 onLoadingStateChange({...loadingState});
             }
         };
-        
-        // Define function first, then use it later
-        // This avoids the function declaration in block issue
                 
         // Wait for all modules to load
         if (modulePromises.length > 0) {
