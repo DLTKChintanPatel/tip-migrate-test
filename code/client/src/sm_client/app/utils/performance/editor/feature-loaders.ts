@@ -2,7 +2,12 @@
  * Module containing feature loaders for optimized editor
  * These loaders implement lazy loading of advanced editor features
  */
-import $log from 'hlog';
+// Simple logger implementation instead of external dependency
+const $log = {
+    debug: console.debug,
+    warn: console.warn,
+    error: console.error
+};
 
 // Loading state interface for UI integration
 export interface FeatureLoadingState {
@@ -395,8 +400,11 @@ export async function loadEditorFeatureModules(
             if (onLoadingStateChange) {
                 onLoadingStateChange({...loadingState});
             }
-        }
+        };
         
+        // Define function first, then use it later
+        // This avoids the function declaration in block issue
+                
         // Wait for all modules to load
         if (modulePromises.length > 0) {
             try {
