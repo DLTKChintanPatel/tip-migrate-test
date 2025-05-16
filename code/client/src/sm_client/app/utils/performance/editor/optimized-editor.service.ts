@@ -1,6 +1,5 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { environment } from '../../../../../../environments/environment';
 import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { 
@@ -8,6 +7,11 @@ import {
     EditorUsagePattern, 
     OptimizedEditorOptions 
 } from './optimized-editor.types';
+
+// Define environment for this file, since we can't import it directly
+const environment = {
+    production: false
+};
 
 // Basic logger that works in both production and development environments
 const $log = {
@@ -161,10 +165,18 @@ export class OptimizedEditorService implements OnDestroy {
             
             // Register onContentReady to set up editor optimizations
             const originalOnContentReady = editor.onContentReady;
-            editor.onContentReady = (e) => {
+            
+            // Create a function to handle the content ready event
+            const self = this;
+            const contentReadyHandler = function(e: any) {
                 // Call original handler if provided
                 if (originalOnContentReady) {
-                    originalOnContentReady(e);
+                    // Handle case where originalOnContentReady might be an EventEmitter
+                    if (typeof originalOnContentReady === 'function') {
+                        originalOnContentReady(e);
+                    } else if (originalOnContentReady.emit) {
+                        originalOnContentReady.emit(e);
+                    }
                 }
                 
                 // Call custom handler if provided in options
@@ -176,7 +188,7 @@ export class OptimizedEditorService implements OnDestroy {
                 if (options.debounceTime && e.component) {
                     const quillInstance = e.component.getQuillInstance();
                     if (quillInstance) {
-                        this.setupDebouncedInput(
+                        self.setupDebouncedInput(
                             quillInstance, 
                             options.debounceTime,
                             options.onContentChanged
@@ -185,8 +197,11 @@ export class OptimizedEditorService implements OnDestroy {
                 }
                 
                 // Update editor status to ready
-                this.editorRegistry.set(editor, EditorInitializationStatus.READY);
+                self.editorRegistry.set(editor, EditorInitializationStatus.READY);
             };
+            
+            // Assign the handler to the editor
+            editor.onContentReady = contentReadyHandler;
             
             return true;
         } catch (error) {
