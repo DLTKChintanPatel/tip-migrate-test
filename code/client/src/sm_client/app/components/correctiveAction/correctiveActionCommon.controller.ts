@@ -964,7 +964,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     disableIconsForViewOnlyUsers(allElements: TipQaUiElement[][]) {
-        if (this.isFromCaUIConfig && this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
+        if (this.isFromCaUIConfig && this.userData.menuAccessMap.CAfrmCaType416.accessType != "E") {
             allElements.forEach(elements => {
                 uiLayoutUtils.disableValidationIcons(elements);
             });

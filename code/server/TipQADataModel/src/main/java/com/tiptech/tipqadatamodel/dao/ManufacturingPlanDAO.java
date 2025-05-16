@@ -781,13 +781,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
-        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        WHERE A.BUSINESS_UNIT =  :businessUnit ");
         sql.append("        AND EXT.SPEC_INST_REV = 1");
         sql.append("        AND A.SPEC_INST_SN = :specInstSn");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
-        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", snSpecInstructions.getBusinessUnit());
         query.setParameter("specInstSn", snSpecInstructions.getSpecInstSn());
 
         SnSpecInstructions specInstructions = (SnSpecInstructions) query.uniqueResult();
