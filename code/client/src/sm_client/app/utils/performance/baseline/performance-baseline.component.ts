@@ -4,6 +4,13 @@ import { PerformanceConfigService } from '../environment';
 import { ChangeDetectionService } from '../change-detection.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
+/**
+ * Resource cleanup interface for consistent tracking
+ */
+interface ResourceCleanup {
+  onDestroy: () => void;
+}
+
 @Component({
   selector: 'performance-baseline',
   templateUrl: './performance-baseline.component.html',
@@ -136,10 +143,10 @@ export class PerformanceBaselineComponent implements OnInit, OnDestroy {
     if (this.pendingStateUpdates.size === 0) return;
     
     // Apply all pending updates
-    for (const [key, value] of this.pendingStateUpdates.entries()) {
+    this.pendingStateUpdates.forEach((value, key) => {
       // Update class property
       (this as any)[key] = value;
-    }
+    });
     
     // Clear pending updates
     this.pendingStateUpdates.clear();
@@ -301,39 +308,39 @@ export class PerformanceBaselineComponent implements OnInit, OnDestroy {
   /**
    * Run all tests sequentially
    */
-  private async runAllTests(): void {
+  private runAllTests(): void {
     if (this.configService.getCurrentConfig().enableConsoleLogging) {
       console.log(`Running all tests for ${this.selectedModule} module`);
     }
     
     // Run test operations outside Angular's change detection
-    this.cdService.runOutsideAngular(async () => {
+    this.cdService.runOutsideAngular(() => {
       try {
         if (this.isComponentDestroyed) return;
         
         // Run keystroke tests
-        await this.runKeystrokeTestsAsync();
-        
-        // Wait between test types
-        if (!this.isComponentDestroyed) {
-          await this.delay(1000);
-        }
-        
-        // Run render tests
-        if (!this.isComponentDestroyed) {
-          await this.runRenderTestsAsync();
-        }
-        
-        // Collect results
-        if (!this.isComponentDestroyed) {
-          this.collectTestResults();
-        }
-        
-        // Update UI state
-        if (!this.isComponentDestroyed) {
-          this.runningTest = false;
-          this.scheduleDetectChanges();
-        }
+        this.runKeystrokeTestsAsync().then(() => {
+          // Wait between test types
+          if (!this.isComponentDestroyed) {
+            this.delay(1000).then(() => {
+              // Run render tests
+              if (!this.isComponentDestroyed) {
+                this.runRenderTestsAsync().then(() => {
+                  // Collect results
+                  if (!this.isComponentDestroyed) {
+                    this.collectTestResults();
+                  }
+                  
+                  // Update UI state
+                  if (!this.isComponentDestroyed) {
+                    this.runningTest = false;
+                    this.scheduleDetectChanges();
+                  }
+                });
+              }
+            });
+          }
+        });
       } catch (err) {
         // Handle errors to prevent unhandled promise rejections
         if (this.configService.getCurrentConfig().enableConsoleLogging) {
@@ -590,19 +597,9 @@ export class PerformanceBaselineComponent implements OnInit, OnDestroy {
     );
   }
   
-  /**
-   * Measure actual component render time using real components
-   */
-  /**
-   * Resource cleanup interface for consistent tracking
-   */
-  private readonly ResourceCleanup = {
+  private readonly resourceCleanupObj = {
     // Just a type declaration
   } as const;
-  
-  interface ResourceCleanup {
-    onDestroy: () => void;
-  }
   
   /**
    * Register a resource cleanup handler
@@ -717,7 +714,11 @@ export class PerformanceBaselineComponent implements OnInit, OnDestroy {
       
       // Process keystroke metrics
       if (this.testMode === 'keystroke' || this.testMode === 'all') {
-        const keystrokeMetrics = this.performanceService.getKeystrokeResponseMetrics().getValue();
+        // Subscribe to get the metrics
+        let keystrokeMetrics: any[] = [];
+        this.performanceService.getKeystrokeResponseMetrics().subscribe(metrics => {
+          keystrokeMetrics = metrics;
+        });
         
         // Group by component/input
         const metricsByInput: Record<string, {times: number[], count: number}> = {};
@@ -747,7 +748,11 @@ export class PerformanceBaselineComponent implements OnInit, OnDestroy {
       
       // Process render metrics
       if (this.testMode === 'render' || this.testMode === 'all') {
-        const renderMetrics = this.performanceService.getComponentRenderMetrics().getValue();
+        // Subscribe to get the metrics
+        let renderMetrics: any[] = [];
+        this.performanceService.getComponentRenderMetrics().subscribe(metrics => {
+          renderMetrics = metrics;
+        });
         
         // Group by component
         const metricsByComponent: Record<string, {times: number[], count: number}> = {};

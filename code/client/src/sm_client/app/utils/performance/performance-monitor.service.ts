@@ -52,16 +52,22 @@ export class PerformanceMonitorService implements OnDestroy {
       const staleThreshold = 10000; // 10 seconds
       
       // Check for and cancel stale animation frames
-      for (const [id, data] of this.animationFrameRegistry.entries()) {
+      const staleFrameIds: number[] = [];
+      this.animationFrameRegistry.forEach((data, id) => {
         if (now - data.timestamp > staleThreshold) {
           try {
             cancelAnimationFrame(id);
           } catch (err) {
             // Ignore errors for stale frames
           }
-          this.animationFrameRegistry.delete(id);
+          staleFrameIds.push(id);
         }
-      }
+      });
+      
+      // Remove stale frames from registry
+      staleFrameIds.forEach(id => {
+        this.animationFrameRegistry.delete(id);
+      });
     }, 30000); // Run every 30 seconds
   }
   
