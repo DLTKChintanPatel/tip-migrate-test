@@ -32,6 +32,8 @@ export interface OptimizedEditorOptions {
     toolbar?: Properties['toolbar'];
     /** Time in ms to debounce content changes (default: 300) */
     debounceTime?: number;
+    /** Callback function to handle debounced content changes */
+    onContentChanged?: (content: string) => void;
 }
 
 /**
