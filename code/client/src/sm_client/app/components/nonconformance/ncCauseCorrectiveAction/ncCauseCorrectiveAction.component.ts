@@ -101,8 +101,34 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     ncLineItemOrig: any;
     ncType: any;
     goingToStateWithoutSaving: string;
+    isFromNcUIConfig: boolean;
     
-    // Missing method references
+    // Missing method implementations from template
+    allowNavPreviousLine(): boolean { return false; }
+    allowNavNextLine(): boolean { return false; }
+    clickFirst(): void {}
+    clickPrevious(): void {}
+    clickNext(): void {}
+    clickLast(): void {}
+    clickCancel(): void {}
+    cancleDisable(): boolean { return false; }
+    hasDependency: boolean = false;
+    openPopup(typeCaPopup: any): void {}
+    generalView: any[] = [];
+    
+    // Grid related properties and methods
+    loginIdGridData: any[] = [];
+    
+    // Add this property for the template binding
+    get loginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
+        return this.getLoginIdGridConfig();
+    }
+    
+    // Modal related methods
+    loginIdModalClickCancel(): void {}
+    loginIdModalClickOk(): void {}
+    
+    // Other required methods
     getAttachmentSettings(): any { return {}; }
     getNcDescription(letter: string): string { return ''; }
     getNcDescriptionAttachmentGrp(letter: string): number { return 0; }

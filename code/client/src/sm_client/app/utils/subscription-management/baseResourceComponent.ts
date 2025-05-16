@@ -15,6 +15,10 @@ import { LoggingService } from '../performance/logging.service';
  * - Component destruction state tracking for race condition prevention
  * - Destruction subject for RxJS takeUntil pattern
  */
+@Component({
+  template: '',
+  selector: 'base-resource-component'
+})
 export abstract class BaseResourceComponent implements OnInit, OnDestroy, ResourceAwareComponent {
   /**
    * Flag to track component destruction state
