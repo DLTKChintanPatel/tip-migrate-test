@@ -252,21 +252,67 @@ These optimizations ensure the ncApprovals component follows the same patterns a
   - [x] Created logging service skeleton for better production error handling
   - [x] Documented future component refactoring plan
   - [x] Added resource management improvement suggestions
-- [ ] Future work:
-  - [ ] Identify other components with similar form validation patterns
+
+## Phase 2A: Architectural Improvements (Before Proceeding to Additional Modules)
+
+Based on the optimizations implemented in Phase 1 and the NC module in Phase 2, we've identified critical architectural improvements that should be implemented before proceeding with other modules. These foundational changes will ensure consistency across the codebase and avoid the need for extensive refactoring later.
+
+### Priority 1: Subscription Management Standardization
+- [ ] Implement standard subscription management approach:
+  - [ ] Audit NC module components for dual subscription management (SubSink and direct subscriptions)
+  - [ ] Implement consistent SubSink pattern in all NC components 
+  - [ ] Eliminate all direct subscription management in favor of SubSink
+  - [ ] Create reusable BaseComponent with built-in SubSink functionality
+  - [ ] Add automated tests to verify proper subscription cleanup
+
+### Priority 2: Editor Service Implementation
+- [ ] Replace mock implementations with production-ready code:
+  - [ ] Create EditorTemplateService with proper backend integration 
+  - [ ] Implement EditorTemplate interface and data models
+  - [ ] Integrate with existing template storage backend
+  - [ ] Add proper error handling and retry mechanisms
+  - [ ] Create service-level tests for template loading
+  - [ ] Update OptimizedEditorService to use the real service
+  - [ ] Review and remove all mock implementation warnings
+
+### Priority 3: Centralized Logging Service Implementation
+- [ ] Implement production-ready logging service:
+  - [ ] Convert the basic logger prototype to a full-fledged service
+  - [ ] Implement log levels (DEBUG, INFO, WARN, ERROR)
+  - [ ] Add log category support for filtering logs by module/component
+  - [ ] Implement production-safe logging with size limits and rollover
+  - [ ] Create log persistence strategy for post-error analysis
+  - [ ] Add integration with error monitoring services (optional)
+  - [ ] Create utility methods for common logging patterns
+  - [ ] Add context-aware logging (user, component, session)
+  - [ ] Document usage patterns in LOGGING.md
+
+### Priority 4: Rich Text Editor Standardization
+- [ ] Standardize Quill.js usage throughout the application:
+  - [ ] Create shared configuration patterns for all editor instances
+  - [ ] Standardize event handling across components
+  - [ ] Implement consistent content sanitization
+  - [ ] Create reusable component wrappers for common editor patterns
+  - [ ] Fix variable naming inconsistencies (e.g., "quillInstane" vs. "quillInstance")
+  - [ ] Refactor complex methods into smaller, focused functions
+
+### Priority 5: Form Validation Standardization
+- [ ] Standardize validation approaches across components:
+  - [ ] Identify components with similar form validation patterns
   - [ ] Refactor additional components to use ValidationStateMachineService
+  - [ ] Create reusable validation patterns for common validation scenarios
+  - [ ] Document standard validation patterns
+
+### Priority 6: ResourceManagementService Adoption
+- [ ] Expand resource management capabilities:
   - [ ] Consider retrofitting previous components to use ResourceManagementService
-  - [ ] Standardize subscription management across the codebase:
-    - [ ] Audit all components for duplicate subscription management approaches
-    - [ ] Eliminate dual subscription management patterns (e.g., SubSink and service-level subscriptions)
-    - [ ] Standardize on SubSink as the single subscription management approach
-    - [ ] Refactor service classes to integrate with SubSink pattern
-    - [ ] Add comprehensive component testing for subscription leaks
-  - [ ] Enhance HTML editor configuration:
-    - [ ] Replace mock implementations with actual backend integration
-    - [ ] Standardize Quill.js usage across all components
-    - [ ] Fix variable naming inconsistencies (e.g., "quillInstane" vs. "quillInstance")
-    - [ ] Refactor complex methods into smaller, focused functions
+  - [ ] Expand ResourceManagementService to handle common resource types
+  - [ ] Implement comprehensive resource tracking and cleanup
+  - [ ] Add automatic resource discovery and registration
+  - [ ] Create testing utilities for resource leak detection
+
+## Phase 2 Completed Items
+
 - [x] Measure and document performance improvements
   - [x] Created performance test scripts for NC module
   - [x] Collected baseline metrics before optimization (average 172.45ms keystroke, 284.67ms render)
