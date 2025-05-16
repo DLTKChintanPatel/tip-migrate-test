@@ -44,7 +44,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
     partHoldChecks: any[];
-    firstLoad: boolean;
     ipInspectListgridCanEdit: boolean;
     partOnHold: boolean;
     selectedPartNumber: any;
@@ -100,7 +99,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.domain.preventIPInspectionCreation = false;
         this.domain.preventIPInspectionCompletion = false;
         this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION, this.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION ];
-        this.firstLoad = true;
         this.ipInspectListgridCanEdit = false;
         this.partOnHold = false;
         this.selectedPartNumber = null;
@@ -319,7 +317,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             "gridHelper": this.ipInspectListGridHelper,
             "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
             "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
-            "isMultiSelect": this.domain.ipPwadmin.alwProcessRptPrint == 'T'
+            "isMultiSelect": true
         } as TipGridConfigPreparationParams;
     }
 
@@ -343,17 +341,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         };
 
 
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
-
         gridConfig.height = 510;
-
-        // gridConfig.scrolling.mode = 'virtual';
-        // gridConfig.scrolling.columnRenderingMode = 'standard';
-        // gridConfig.scrolling.rowRenderingMode = 'virtual';
-        // gridConfig.scrolling.preloadEnabled = true;
-        // gridConfig.scrolling.renderAsync = true;
 
         const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
@@ -364,16 +352,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            // this.domain.ipInspectListGridDataSource.initializeSelectionOnContentReady(e.component, {
-            //     forceSelection: true,
-            //     changeRecordSelection: this.changeSelectedRow.bind(this)
-            // });
-            // this.domain.ipInspectListGridDataSource.applyFilterAndSortingChanges(e.component, {
-            //     changeRecordSelection: this.changeSelectedRow.bind(this)
-            // });
             this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
-            //this.domain.ipInspectListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
         };
           
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
@@ -383,21 +363,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 this.domain.allSelectedListRows = e.selectedRowsData;
             }
         };
-
-        // const superonRowClick = gridConfig.onRowClick;
-        // gridConfig.onRowClick = ( e ) => {
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
-        //         superonRowClick(e);
-        //         this.domain.ipSelectRow = e.data;
-        //         this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
-        //             return item.ipsn == this.domain.ipSelectRow.ipsn;
-        //         });
-        //         this.changeSelectedRow();
-        //         if (gridDoubleClick(e)) {
-        //             this.navigateToTab();
-        //         }
-        //     }
-        // };
 
         gridConfig.toolbar = this.ipInspectListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
@@ -441,28 +406,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 this.domain.initGridStateInfo();
                 this.domain.lastQuery = params;
                 this.loadIPListGrid(this.domain.lastQuery, undefined, true);
-                // let params = {
-                //     "workOrder":    this.domain.step.workOrder,
-                //     "operation":    this.domain.step.operationCode,
-                //     "stepOrder":    this.domain.step.stepOrder,
-                //     "stepOrderSub": this.domain.step.stepOrderSub
-                // };
-                // this.ipListService.getIpInspectionListing( params ).subscribe( data => {
-                //     if ( data.message ) {
-                //         // error message
-                //         this.warningMessage = this.getVariMessage(data.message);
-                //         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                //     } else {
-                //         this.domain.ipInspectListGridData = data.records;
-                //         this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
-                //         this.domain.ipInspectListGridDataSource.refreshMapSource();
-                //         this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
-                //         this.resetCurrentSelectedRecordAndIndex();
-                //         if ( this.domain.ipInspectListGridData.length > 0 ) {
-                //             this.domain.currentIpRecordIndex = 0;
-                //         }
-                //     }
-                // } );
             }
         } else if (this.domain.lastQuery) {
             this.loadIPListGrid(this.domain.lastQuery);
