@@ -9,7 +9,7 @@ import { GtCalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { GtProcCalibPmResultsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
 import { StandardToolUsedObj } from "src/sm_client/app/common/dataservice/dto/standardToolUsedObj.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, formatDateWithCurrentTime, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -207,10 +207,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     covertDateFieldsForDB(currentCalibRec: any): void {
         if (!lodash.isEmpty(currentCalibRec)) {
-            currentCalibRec.completeDate = dateToFrmtDate(currentCalibRec.completeDate);
+            currentCalibRec.completeDate = formatDateWithCurrentTime(currentCalibRec.completeDate);
             currentCalibRec.calDueDate = dateToFrmtDate(currentCalibRec.calDueDate);
             currentCalibRec.nextCalDate = dateToFrmtDate(currentCalibRec.nextCalDate);
-            currentCalibRec.startDate = dateToFrmtDate(currentCalibRec.startDate);
+            currentCalibRec.startDate = formatDateWithCurrentTime(currentCalibRec.startDate);
         }
     }
 
