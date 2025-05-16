@@ -80,7 +80,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     disablePhysicalAccountability: boolean;
     ncRowData: NcSQMListDTO;
     physAcctStatus: string;
-    physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
+    physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean; firstName?: string; lastName?: string};
     isDetailView: boolean;
     approvalPassword: string;
     paramsForRecLock: MassRecordLockRequestDTO;

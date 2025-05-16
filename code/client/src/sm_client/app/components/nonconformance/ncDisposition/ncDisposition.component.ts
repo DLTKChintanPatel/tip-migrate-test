@@ -33,8 +33,10 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { from } from "rxjs";
+import { from, EMPTY, Observable, Observer, Subscription } from "rxjs";
+import { switchMap, catchError, finalize } from "rxjs/operators";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
+import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -114,6 +116,19 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
 /** Array to track active subscriptions for proper cleanup */
 private subscriptions: Subscription[] = [];
+
+/**
+ * Handles operation errors with consistent error handling
+ * @param error The error that occurred
+ */
+private handleOperationError(error: any): void {
+    this.cdService.runInsideAngular(() => {
+        this.loggingService.error('Operation error:', error);
+        const errorMessage = error?.message || this.vari[0].UNEXPECTED_ERROR;
+        this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.detectChanges();
+    });
+}
 
 /**
  * Creates a managed timeout that is automatically tracked and cleaned up when component is destroyed
@@ -472,7 +487,8 @@ private detectChanges(): boolean {
         public nonconformanceService: NonconformanceService, 
         private ncDispositionService: NcDispositionService,
         private cdr: ChangeDetectorRef,
-        private cdService: ChangeDetectionService) {
+        private cdService: ChangeDetectionService,
+        private loggingService: LoggingService) {
 		super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -633,22 +649,6 @@ private detectChanges(): boolean {
         if (this.ncDispositionService && typeof this.ncDispositionService.cleanup === 'function') {
             this.ncDispositionService.cleanup();
         }
-        // Fallback for old service subscriptions for backward compatibility
-        else if (this.ncDispositionService && this.ncDispositionService.subscriptions) {
-			const subscriptionsCopy = [...this.ncDispositionService.subscriptions];
-			
-			// Process subscriptions in reverse order (newest first) to avoid race conditions
-			for (let i = subscriptionsCopy.length - 1; i >= 0; i--) {
-				const subscription = subscriptionsCopy[i];
-				if (subscription && !subscription.closed) {
-					try {
-						subscription.unsubscribe();
-					} catch (err) {
-						console.error('Error unsubscribing:', err);
-					}
-				}
-			}
-		}
 		
 		// Call parent onDestroy to handle common cleanup tasks
 		super.onDestroy();

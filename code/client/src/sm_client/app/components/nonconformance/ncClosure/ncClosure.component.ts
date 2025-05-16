@@ -28,8 +28,10 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { Observable, from, EMPTY } from "rxjs";
+import { Observable, from, EMPTY, Subscription } from "rxjs";
 import { switchMap, catchError, finalize } from "rxjs/operators";
+import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
+import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { NclineCls } from "src/sm_client/app/common/dataservice/domain/nclineCls.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -49,7 +51,6 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { TIP_POPUP_IDS } from "../../common/enums-angular";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 import { TipSfeClockComponent } from "../../common/tipSfeClockAngular/tipSfeClock.component";
-import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 
 
 interface NcSerialClosure extends NcSerialMaster {
@@ -63,6 +64,18 @@ interface NcSerialClosure extends NcSerialMaster {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    /**
+     * Handles operation errors with consistent error handling
+     * @param error The error that occurred
+     */
+    private handleOperationError(error: any): void {
+        this.cdService.runInsideAngular(() => {
+            this.loggingService.error('Operation error:', error);
+            const errorMessage = error?.message || this.vari[0].UNEXPECTED_ERROR;
+            this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.detectChanges();
+        });
+    }
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -155,7 +168,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         public nonconformanceService: NonconformanceService,
         private ncClosureService: NcClosureService,
         private cdr: ChangeDetectorRef,
-        private cdService: ChangeDetectionService) {
+        private cdService: ChangeDetectionService,
+        private loggingService: LoggingService) {
 		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.ncLineItem = {};

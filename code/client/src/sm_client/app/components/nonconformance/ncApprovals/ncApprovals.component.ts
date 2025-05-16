@@ -250,7 +250,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             } else {
                 // Use managed subscription for language ready event
                 this.createManagedSubscription(
-                    this.tipSharedService.observeEvent(this.tipSharedService.appDomain, 'LANGUAGE_READY'),
+                    this.tipSharedService.appDomain.on('LANGUAGE_READY'),
                     () => {
                         if (this.isComponentDestroyed) return;
                         
