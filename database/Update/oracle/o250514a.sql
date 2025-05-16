@@ -13,6 +13,8 @@ DECLARE
     res                NUMBER;
     column_not_exists  EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+	already_null EXCEPTION;
+	PRAGMA EXCEPTION_INIT(already_null, -1451);
 BEGIN
     filename := 'o250514a';
     res := update_begin_step(filename, '10.19.1');
@@ -33,22 +35,22 @@ BEGIN
             BEGIN
                 EXECUTE IMMEDIATE 'ALTER TABLE RI_MASTER MODIFY PART_REVISION NULL';
             EXCEPTION
-                WHEN column_not_exists THEN
-                    NULL;
+                WHEN column_not_exists THEN NULL;
+				WHEN already_null THEN NULL;
             END;
 
             BEGIN
                 EXECUTE IMMEDIATE 'ALTER TABLE RI_SKIP_LOT_HIST MODIFY PART_REVISION NULL';
             EXCEPTION
-                WHEN column_not_exists THEN
-                    NULL;
+                WHEN column_not_exists THEN NULL;
+				WHEN already_null THEN NULL;
             END;
 
             BEGIN
                 EXECUTE IMMEDIATE 'ALTER TABLE RI_FIRST_RCPT_HIST MODIFY PART_REVISION NULL';
             EXCEPTION
-                WHEN column_not_exists THEN
-                    NULL;
+                WHEN column_not_exists THEN NULL;
+				WHEN already_null THEN NULL;
             END;
 
             -- ----------------------------------------------------------------------
