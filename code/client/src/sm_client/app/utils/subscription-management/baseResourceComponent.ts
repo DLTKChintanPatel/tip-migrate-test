@@ -1,5 +1,5 @@
-import { Component, OnDestroy, OnInit, ChangeDetectorRef, Observer } from '@angular/core';
-import { Observable, Subscription, Subject } from 'rxjs';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Observable, Subscription, Subject, Observer } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SubSink } from './subsink';
 import { ResourceAwareComponent } from './resource-aware.interface';
@@ -46,12 +46,13 @@ export abstract class BaseResourceComponent implements OnInit, OnDestroy, Resour
   /**
    * Provides a default no-op logger when no logging service is injected
    */
-  private get logger(): LoggingService {
+  private get logger(): any {
     return this.loggingService || {
       error: () => {},
       warn: () => {},
       info: () => {},
-      debug: () => {}
+      debug: () => {},
+      trace: () => {}
     };
   }
 
