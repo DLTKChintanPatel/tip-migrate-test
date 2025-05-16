@@ -105,7 +105,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     // Missing method references
     getAttachmentSettings(): any { return {}; }
     getNcDescription(letter: string): string { return ''; }
-    getNcDescriptionAttachmentGrp(letter: string): string { return ''; }
+    getNcDescriptionAttachmentGrp(letter: string): number { return 0; }
     saveData(param?: boolean): void {}
     checkBeforeGoingToTestInspection(state: string): boolean { return true; }
     doesPwAdminAllowEditWithoutRevese(status: string): boolean { return false; }

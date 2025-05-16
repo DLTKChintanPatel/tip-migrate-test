@@ -170,13 +170,21 @@ export class OptimizedEditorService implements OnDestroy {
             const self = this;
             const contentReadyHandler = function(e: any) {
                 // Call original handler if provided
-                if (originalOnContentReady) {
-                    // Handle case where originalOnContentReady might be an EventEmitter
-                    if (typeof originalOnContentReady === 'function') {
-                        originalOnContentReady(e);
-                    } else if (originalOnContentReady.emit) {
-                        originalOnContentReady.emit(e);
+                try {
+                    if (originalOnContentReady) {
+                        // Try to handle different types safely
+                        if (typeof originalOnContentReady === 'function') {
+                            (originalOnContentReady as any)(e);
+                        } else {
+                            // For EventEmitter or other objects
+                            const emitter = originalOnContentReady as any;
+                            if (emitter && typeof emitter.emit === 'function') {
+                                emitter.emit(e);
+                            }
+                        }
                     }
+                } catch (err) {
+                    $log.error('Error calling original content ready handler:', err);
                 }
                 
                 // Call custom handler if provided in options
@@ -200,8 +208,8 @@ export class OptimizedEditorService implements OnDestroy {
                 self.editorRegistry.set(editor, EditorInitializationStatus.READY);
             };
             
-            // Assign the handler to the editor
-            editor.onContentReady = contentReadyHandler;
+            // Assign the handler to the editor - using type assertion to handle special types
+            (editor as any).onContentReady = contentReadyHandler;
             
             return true;
         } catch (error) {
