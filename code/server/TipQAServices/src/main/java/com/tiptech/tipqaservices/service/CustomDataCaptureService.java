@@ -786,7 +786,9 @@ public class CustomDataCaptureService {
 
                     if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
                         for (int i = 0; i < specData.getRecordAssetGroupsGrid().size(); i++) {
-                            GUiAssetSpecData gUiAssetSpecData = specData.getRecordAssetGroupsGrid().get(i);
+                            GUiAssetSpecData oldGUiAssetSpecData = specData.getRecordAssetGroupsGrid().get(i);
+                            GUiAssetSpecData gUiAssetSpecData = new GUiAssetSpecData();
+                            BeanUtils.copyProperties(oldGUiAssetSpecData, gUiAssetSpecData);
                             gUiAssetSpecData.setGUiCustomRecordsPk(customRecordToSave.getGUiCustomRecordsPk());
                             gUiAssetSpecData.setWhoModified(userInfo.getLoginId());
                             gUiAssetSpecData.setDateModified(currentDate);
