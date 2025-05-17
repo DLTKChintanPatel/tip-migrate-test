@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, ChangeDetectorRef } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, ChangeDetectorRef, SecurityContext } from "@angular/core";
+import { DomSanitizer } from "@angular/platform-browser";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -32,6 +33,8 @@ import { Observable, from, EMPTY, Subscription } from "rxjs";
 import { switchMap, catchError, finalize } from "rxjs/operators";
 import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
+import { OptimizedEditorService } from "src/sm_client/app/utils/performance/editor/optimized-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/performance/editor/optimized-editor.types";
 import { NclineCls } from "src/sm_client/app/common/dataservice/domain/nclineCls.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -64,6 +67,21 @@ interface NcSerialClosure extends NcSerialMaster {
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    /** Array to track active timers for proper cleanup */
+    private cleanupTimers: number[] = [];
+    
+    // Model property for editor content
+    private standardClosureCommentsModel: string = '';
+    
+    // Using standardized SubSink from BaseComponentController
+    // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
+    
+    /**
+     * Configurable debounce time for editors in milliseconds
+     * Used to improve performance by reducing the frequency of updates
+     */
+    private readonly editorDebounceTime = 300;
+    
     /**
      * Handles operation errors with consistent error handling
      * @param error The error that occurred
@@ -157,9 +175,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     splittedWarningMsgs: string[];
     ClockOffCompletingSFEOP: boolean;
     
-    /** Array to track active timers for proper cleanup */
-    private cleanupTimers: number[] = [];
-    
     // Using standardized SubSink from BaseComponentController
     // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
 
@@ -169,7 +184,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         private ncClosureService: NcClosureService,
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
-        private loggingService: LoggingService) {
+        private loggingService: LoggingService,
+        private optimizedEditorService: OptimizedEditorService,
+        private sanitizer: DomSanitizer) {
 		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.ncLineItem = {};
@@ -2096,14 +2113,63 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
+    /**
+     * Configures an editable HTML editor with optimized performance
+     * @param editorComponent The HTML editor component to configure
+     * @param propertyName The name of the model property to update
+     * @param height The height of the editor (default: 250px)
+     */
+    private configureEditableEditor(
+        editorComponent: DxHtmlEditorComponent,
+        propertyName: string,
+        height: number = 250
+    ): void {
+        if (!editorComponent) {
+            this.loggingService.warn(`Editor component for ${propertyName} is not available`);
+            return;
+        }
+        
+        this.optimizedEditorService.configureEditor(editorComponent, {
+            usagePattern: EditorUsagePattern.COMMENTS,
+            height: height,
+            debounceTime: this.editorDebounceTime,
+            onContentReady: () => {
+                // Check if component is still alive before updating UI
+                if (this.componentDestroyed) return;
+                
+                // Mark for change detection only when content is ready
+                this.cdr.markForCheck();
+            },
+            onContentChanged: (content) => {
+                // Only update if content is valid and component is still alive
+                if (this.componentDestroyed) return;
+                
+                if (content !== null && content !== undefined) {
+                    // Sanitize HTML content to prevent XSS attacks
+                    const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                    
+                    // Validate property exists before assignment
+                    if (propertyName in this) {
+                        this[propertyName] = sanitizedContent;
+                    } else {
+                        this.loggingService.warn(`Property ${propertyName} does not exist on component`);
+                    }
+                    
+                    // Check again if component is still alive before calling dataModified
+                    if (!this.componentDestroyed) {
+                        this.dataModified();
+                    }
+                }
+            }
+        });
+    }
+    
     setEditorConfigForStandardCls(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.standardClosureComments, editorConfig);
+        // Configure standard closure comments with optimized editor
+        this.configureEditableEditor(
+            this.standardClosureComments,
+            'standardClosureCommentsModel'
+        );
     }
 
     clickWarningYesDynamic(): void {
