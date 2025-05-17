@@ -1,4 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, NgZone, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, NgZone, QueryList, ViewChild, ViewChildren, SecurityContext } from "@angular/core";
+import { DomSanitizer } from "@angular/platform-browser";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -11,6 +12,8 @@ import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/gr
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import { OptimizedEditorService } from "src/sm_client/app/utils/performance/editor/optimized-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/performance/editor/optimized-editor.types";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/defectCodeResponseDTO.model";
@@ -240,6 +243,64 @@ private detectChanges(): boolean {
     // Removed duplicate implementation of createManagedTimeout
     
     // Removed duplicate implementation of createManagedSubscription
+    
+    /**
+     * Configurable debounce time for editors in milliseconds
+     * Used to improve performance by reducing the frequency of updates
+     */
+    private readonly editorDebounceTime = 300;
+
+    /**
+     * Configures an editable HTML editor component with comments-style settings
+     * @param editorComponent The HTML editor component to configure
+     * @param propertyName Optional property name to update when content changes
+     * @param height Optional height for the editor (defaults to 250px)
+     */
+    private configureEditableCommentsEditor(
+        editorComponent: DxHtmlEditorComponent, 
+        propertyName?: string,
+        height: number = 250
+    ): void {
+        this.optimizedEditorService.configureEditor(editorComponent, {
+            usagePattern: EditorUsagePattern.COMMENTS,
+            height: height,
+            debounceTime: this.editorDebounceTime,
+            onContentReady: () => {
+                // Mark for change detection only when content is ready
+                this.cdr.markForCheck();
+            },
+            onContentChanged: (content) => {
+                // Only update if content is valid and component is still alive
+                if (this.componentDestroyed) return;
+                
+                if (content !== null && content !== undefined && propertyName) {
+                    // Sanitize HTML content to prevent XSS attacks
+                    const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                    this[propertyName] = sanitizedContent;
+                    this.dataModified();
+                }
+            }
+        });
+    }
+
+    /**
+     * Configures a read-only HTML editor component with standard settings
+     * @param editorComponent The HTML editor component to configure
+     * @param height Optional height for the editor (defaults to 250px)
+     */
+    private configureReadOnlyEditor(
+        editorComponent: DxHtmlEditorComponent,
+        height: number = 250
+    ): void {
+        this.optimizedEditorService.configureEditor(editorComponent, {
+            usagePattern: EditorUsagePattern.READ_ONLY,
+            height: height,
+            onContentReady: () => {
+                // Mark for change detection only when content is ready
+                this.cdr.markForCheck();
+            }
+        });
+    }
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -487,7 +548,9 @@ private detectChanges(): boolean {
         private ncDispositionService: NcDispositionService,
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
-        private loggingService: LoggingService) {
+        private loggingService: LoggingService,
+        private optimizedEditorService: OptimizedEditorService,
+        private sanitizer: DomSanitizer) {
 		super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -2570,15 +2633,10 @@ private detectChanges(): boolean {
     }
 
     setEditorConfigForTemplateSelect(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
+        // Configure the task template comments editor as read-only
+        if (this.ncTaskTemplateComments) {
+            this.configureReadOnlyEditor(this.ncTaskTemplateComments);
+        }
     }
 
     loadNcTaskTemplateCodeMemoText(rows: NcTaskPlanTemplateLower[]): void {
@@ -5570,102 +5628,127 @@ private detectChanges(): boolean {
     }
 
     setEditorConfigForStandardDisp(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.standardDispoComments, editorConfig);
+        // Configure standard disposition comments as read-only
+        if (this.standardDispoComments) {
+            this.configureReadOnlyEditor(this.standardDispoComments);
+        }
     }
 
     setEditorConfigForNcDesc(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
+        // Configure NC description comments with optimized editor
+        if (this.ncDescriptionComments) {
+            this.optimizedEditorService.configureEditor(this.ncDescriptionComments, {
+                usagePattern: EditorUsagePattern.COMMENTS,
+                height: 250,
+                debounceTime: this.editorDebounceTime,
+                readOnly: this.ncDescriptionMemoIsReadOnly,
+                onContentReady: () => {
+                    this.cdr.markForCheck();
+                },
+                onContentChanged: (content) => {
+                    // Only update if content is valid and component is still alive
+                    if (this.componentDestroyed) return;
+                    
+                    // Mark NC as updating when content changes
                     this.domain.isNcUpdating = true;
+                    
+                    if (content !== null && content !== undefined) {
+                        // Sanitize HTML content to prevent XSS attacks
+                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                        if (sanitizedContent) {
+                            this.ncDescription = sanitizedContent;
+                            this.dataModified();
+                        }
+                    }
                 }
             });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        editorConfig.readOnly = this.ncDescriptionMemoIsReadOnly;
-        setHtmlConfigToComponent(this.ncDescriptionComments, editorConfig);
+        }
     }
 
     setEditorConfigForActionNeededMemo(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
+        // Configure action needed memo with optimized editor
+        if (this.actionNeededComments) {
+            this.optimizedEditorService.configureEditor(this.actionNeededComments, {
+                usagePattern: EditorUsagePattern.COMMENTS,
+                height: 250,
+                debounceTime: this.editorDebounceTime,
+                readOnly: this.actionNeededMemoIsReadOnly,
+                onContentReady: () => {
+                    this.cdr.markForCheck();
+                },
+                onContentChanged: (content) => {
+                    // Only update if content is valid and component is still alive
+                    if (this.componentDestroyed) return;
+                    
+                    // Mark NC as updating when content changes
                     this.domain.isNcUpdating = true;
+                    
+                    if (content !== null && content !== undefined) {
+                        // Sanitize HTML content to prevent XSS attacks
+                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                        if (sanitizedContent) {
+                            this.actionNeededMemo = sanitizedContent;
+                            this.dataModified();
+                        }
+                    }
                 }
             });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        editorConfig.readOnly = this.actionNeededMemoIsReadOnly;
-        setHtmlConfigToComponent(this.actionNeededComments, editorConfig);
+        }
     }
 
     setEditorConfigForActionTakenMemo(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
+        // Configure action taken memo with optimized editor
+        if (this.actionTakenComments) {
+            this.optimizedEditorService.configureEditor(this.actionTakenComments, {
+                usagePattern: EditorUsagePattern.COMMENTS,
+                height: 250,
+                debounceTime: this.editorDebounceTime,
+                readOnly: this.actionTakenMemoIsReadOnly,
+                onContentReady: () => {
+                    this.cdr.markForCheck();
+                },
+                onContentChanged: (content) => {
+                    // Only update if content is valid and component is still alive
+                    if (this.componentDestroyed) return;
+                    
+                    // Mark NC as updating when content changes
                     this.domain.isNcUpdating = true;
+                    
+                    if (content !== null && content !== undefined) {
+                        // Sanitize HTML content to prevent XSS attacks
+                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                        if (sanitizedContent) {
+                            this.actionTakenMemo = sanitizedContent;
+                            this.dataModified();
+                        }
+                    }
                 }
             });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        editorConfig.readOnly = this.actionTakenMemoIsReadOnly;
-        setHtmlConfigToComponent(this.actionTakenComments, editorConfig);
+        }
     }
 
     setEditorConfigForAddLetterNcDescription(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.addLetterNcDescriptionComments, editorConfig);
+        // Configure add letter NC description with editable editor
+        if (this.addLetterNcDescriptionComments) {
+            this.configureEditableCommentsEditor(
+                this.addLetterNcDescriptionComments,
+                'addLetterNcDescriptionCommentsModel'
+            );
+        }
     }
 
     setEditorConfigForActionNeededMemoAudit(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.actionNeededAuditComments, editorConfig);
+        // Configure action needed audit comments as read-only
+        if (this.actionNeededAuditComments) {
+            this.configureReadOnlyEditor(this.actionNeededAuditComments);
+        }
     }
 
     setEditorConfigForActionTakenMemoAudit(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.actionTakenAuditComments, editorConfig);
+        // Configure action taken audit comments as read-only
+        if (this.actionTakenAuditComments) {
+            this.configureReadOnlyEditor(this.actionTakenAuditComments);
+        }
     }
 
     openClosureComments(): void {
@@ -5740,15 +5823,11 @@ private detectChanges(): boolean {
     }
 
     setEditorConfig(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 450;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.closureComments, editorConfig);
+        // Configure the closure comments editor as an editable editor
+        // Uses increased height of 450px for better user experience
+        if (this.closureComments) {
+            this.configureEditableCommentsEditor(this.closureComments, 'closureCommentsModel', 450);
+        }
     }
 
     cancelDisable(): boolean {
