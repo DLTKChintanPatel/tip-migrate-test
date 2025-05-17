@@ -1,14 +1,14 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { Observable, of } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 import { 
     EditorInitializationStatus, 
     EditorUsagePattern, 
     OptimizedEditorOptions 
 } from './optimized-editor.types';
+import { EditorTemplateService } from './editor-template.service';
 
-// Define environment for this file, since we can't import it directly
+// Check for production mode - in a real app, import from environment.ts
 const environment = {
     production: false
 };
@@ -48,75 +48,18 @@ const $log = {
 })
 export class OptimizedEditorService implements OnDestroy {
     /**
-     * @deprecated since version 1.0.0
-     * @removed in version 2.0.0
+     * Get template data for editor content
      * 
-     * !!! MOCK IMPLEMENTATION - NOT FOR PRODUCTION USE !!!
+     * This is a convenience method that delegates to the EditorTemplateService.
+     * For more advanced template operations, use EditorTemplateService directly.
      * 
-     * ⚠️ WARNING: This method will throw an error if used in a production environment.
-     * It exists SOLELY for demonstrating subscription handling patterns in EXAMPLE code.
-     * 
-     * Implementations should use EditorTemplateService instead, which properly
-     * integrates with backend services. See MIGRATION.md for instructions.
-     * 
-     * @example
-     * // DON'T use this method in production:
-     * // optimizedEditorService.getTemplateData("123") // WILL THROW ERROR!
-     * 
-     * // DO use the proper service instead:
-     * // editorTemplateService.getTemplateData("123")
-     * 
-     * @throws Error when used in production environment
-     * @param templateId The ID of the template to load (not actually used)
-     * @returns A mock Observable that returns dummy data in development only
+     * @param templateId The ID of the template to load
+     * @param skipCache Optional flag to bypass cache and fetch from API
+     * @returns Observable that emits the template data
      */
-    getTemplateData(templateId: string): Observable<any> {
-        // Throw an error in production to prevent accidental usage
-        if (environment.production) {
-            throw new Error(
-                'CRITICAL ERROR: getTemplateData is a mock method and cannot be used in production.\n' +
-                'Use EditorTemplateService.getTemplateData() instead.\n' +
-                'See MIGRATION.md for migration instructions.'
-            );
-        }
-        
-        // Log a very visible warning even in development
-        $log.warn(
-            '⚠️⚠️⚠️ DEVELOPMENT WARNING ⚠️⚠️⚠️\n' +
-            'getTemplateData is a mock method for EXAMPLES ONLY.\n' + 
-            'In production, use EditorTemplateService.getTemplateData() instead.\n' +
-            'This method will be removed in version 2.0.0'
-        );
-        
-        // Return mock data with delay in development environment only
-        return of({ 
-            id: templateId, 
-            name: 'EXAMPLE TEMPLATE (NOT FOR PRODUCTION)', 
-            content: '<p>This is mock content from a non-production method</p>'
-        }).pipe(
-            delay(100) // Simulate network delay
-        );
+    getTemplateData(templateId: string, skipCache: boolean = false): Observable<any> {
+        return this.editorTemplateService.getTemplateData(templateId, skipCache);
     }
-    
-    /**
-     * NOTE FOR IMPLEMENTERS:
-     * 
-     * A real implementation of template loading should be created in a dedicated service:
-     * 
-     * @example
-     * // In editor-template.service.ts:
-     * 
-     * @Injectable({
-     *   providedIn: 'root'
-     * })
-     * export class EditorTemplateService {
-     *   constructor(private http: HttpClient) {}
-     *   
-     *   getTemplateData(templateId: string): Observable<EditorTemplate> {
-     *     return this.http.get<EditorTemplate>(`/api/templates/${templateId}`);
-     *   }
-     * }
-     */
     /** Map to track editor initialization status */
     private editorRegistry = new Map<DxHtmlEditorComponent, EditorInitializationStatus>();
     
@@ -134,9 +77,7 @@ export class OptimizedEditorService implements OnDestroy {
         options?: boolean | AddEventListenerOptions
     }>>();
 
-    // Note: NgZone is not currently used in the simplified implementation
-    // It's kept for future zoneless implementation of event handling if needed
-    constructor() {}
+    constructor(private editorTemplateService: EditorTemplateService) {}
 
     /**
      * Configure an editor instance with optimized settings based on usage pattern
