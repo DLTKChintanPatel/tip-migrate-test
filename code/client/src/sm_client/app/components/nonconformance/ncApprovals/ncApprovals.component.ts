@@ -45,14 +45,11 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    /** Flag to track component destruction state */
-    private isComponentDestroyed: boolean = false;
-    
     /** Array to track timers for cleanup */
     private cleanupTimers: number[] = [];
     
-    /** Array to track subscriptions for cleanup */
-    private subscriptions: Subscription[] = [];   
+    // Using standardized SubSink from BaseComponentController
+    // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
 
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
 	@ViewChild('ncApprovalsGrid') ncApprovalsGrid: GridComponent;
@@ -164,13 +161,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             callback,
             delay,
             this.cleanupTimers,
-            this.isComponentDestroyed,
+            this.componentDestroyed, // Using standardized flag from BaseComponentController
             description
         );
     }
     
     /**
      * Creates a managed subscription that is automatically tracked and cleaned up when component is destroyed
+     * Uses standardized SubSink from BaseComponentController
      * @param observable The observable to subscribe to
      * @param observer The observer or next callback
      * @param description Optional description for debugging
@@ -181,13 +179,18 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         observer: Partial<Observer<T>> | ((value: T) => void), 
         description?: string
     ): Subscription {
-        return this.resourceManagement.createManagedSubscription(
-            observable,
-            observer,
-            this.subscriptions,
-            this.isComponentDestroyed,
-            description
-        );
+        let subscription: Subscription;
+        
+        if (typeof observer === 'function') {
+            subscription = observable.subscribe(observer);
+        } else {
+            subscription = observable.subscribe(observer);
+        }
+        
+        // Add to standardized SubSink for cleanup
+        this.subSink.add(subscription);
+        
+        return subscription;
     }
     
     /**
@@ -196,20 +199,16 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
      * @returns True if change detection was triggered, false otherwise
      */
     private detectChanges(): boolean {
-        return this.resourceManagement.detectChanges(
-            this.cdr, 
-            this.isComponentDestroyed,
+        return this.cdService.detectChanges(
+            this.cdr,
+            this.componentDestroyed, 
             'NcApprovalsComponent'
         );
     }
 
 	ngOnDestroy(): void {
-	    // Set flag first to prevent race conditions
-	    this.isComponentDestroyed = true;
-	    
 	    try {
-    	    // Clean up all managed resources using the resource management service
-            this.resourceManagement.cleanupSubscriptions(this.subscriptions);
+    	    // Clean up timers using the resource management service
             this.resourceManagement.cleanupTimers(this.cleanupTimers);
             
             // Restore default config
@@ -222,7 +221,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         } catch (err) {
             this.loggingService.error('Error during component cleanup:', err);
         } finally {
-            // Always call parent onDestroy
+            // Always call parent onDestroy which handles SubSink cleanup and sets componentDestroyed flag
             super.onDestroy();
         }
 	}
@@ -233,7 +232,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
      */
     ngAfterViewInit(): void {
         // Skip if component is already destroyed
-        if (this.isComponentDestroyed) {
+        if (this.componentDestroyed) {
             return;
         }
         
@@ -252,7 +251,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 this.createManagedSubscription(
                     this.tipSharedService.appDomain.on('LANGUAGE_READY'),
                     () => {
-                        if (this.isComponentDestroyed) return;
+                        if (this.componentDestroyed) return;
                         
                         this.cdService.runInsideAngular(() => {
                             this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -268,7 +267,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             
             // Handle error inside Angular zone
             this.cdService.runInsideAngular(() => {
-                if (this.isComponentDestroyed) return;
+                if (this.componentDestroyed) return;
                 
                 // Show error message to user
                 this.warningMessage = 'Error initializing component. Please try again.';
@@ -294,7 +293,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
      */
     loadData(): void {
         // If component is already destroyed, don't proceed
-        if (this.isComponentDestroyed) {
+        if (this.componentDestroyed) {
             return;
         }
         
@@ -313,12 +312,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 let shouldActivate = false;
                 
                 // Check supplier restriction (still in outside zone)
-                if (!this.isComponentDestroyed && this.userData.restrictSupplier) {
+                if (!this.componentDestroyed && this.userData.restrictSupplier) {
                     this.getDefaultContacts();
                 }
                 
                 // Check edit permissions (still in outside zone)
-                if (!this.isComponentDestroyed && 
+                if (!this.componentDestroyed && 
                     (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly())) {
                     this.setIsStatusViewOnly(false);
                 }
@@ -335,10 +334,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 // Perform lock check (still outside Angular zone)
                 let lockPromise = Promise.resolve(null);
                 
-                if (!this.isComponentDestroyed && this.ncRecord) {
+                if (!this.componentDestroyed && this.ncRecord) {
                     // Capture component state for race condition prevention
                     const componentState = {
-                        isDestroyed: this.isComponentDestroyed
+                        isDestroyed: this.componentDestroyed
                     };
                     
                     lockPromise = this.checkRecordLockStatus(this.ncRecord.ncsn)
@@ -405,11 +404,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 lockPromise
                     .then(() => {
                         // Skip if component was destroyed
-                        if (this.isComponentDestroyed) return;
+                        if (this.componentDestroyed) return;
                         
                         // Process all UI updates in a single Angular zone entry
                         this.cdService.runInsideAngular(() => {
-                            if (this.isComponentDestroyed) return;
+                            if (this.componentDestroyed) return;
                             
                             try {
                                 // Execute all queued UI actions
@@ -418,12 +417,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                 }
                                 
                                 // Load approvals if needed
-                                if (shouldLoadApprovals && !this.isComponentDestroyed) {
+                                if (shouldLoadApprovals && !this.componentDestroyed) {
                                     this.loadNCApprovalsGrid();
                                 }
                                 
                                 // Activate the component if needed
-                                if (shouldActivate && !this.isComponentDestroyed) {
+                                if (shouldActivate && !this.componentDestroyed) {
                                     this.activate();
                                 }
                                 
@@ -446,13 +445,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     })
                     .catch(error => {
                         // Final error handler
-                        if (this.isComponentDestroyed) return;
+                        if (this.componentDestroyed) return;
                         
                         this.loggingService.error('Unhandled error in loadData:', error);
                         
                         // Handle error inside Angular zone
                         this.cdService.runInsideAngular(() => {
-                            if (this.isComponentDestroyed) return;
+                            if (this.componentDestroyed) return;
                             
                             this.warningMessage = 'An unexpected error occurred. Please try again.';
                             this.tipSharedService.messageDialogBoxService.show(
@@ -470,7 +469,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 
                 // Handle error inside Angular zone
                 this.cdService.runInsideAngular(() => {
-                    if (this.isComponentDestroyed) return;
+                    if (this.componentDestroyed) return;
                     
                     this.warningMessage = 'Error loading data. Please try again.';
                     this.tipSharedService.messageDialogBoxService.show(
@@ -647,7 +646,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
      */
     loadNCApprovalsGrid(): void {
         // If component is already destroyed, don't proceed
-        if (this.isComponentDestroyed) {
+        if (this.componentDestroyed) {
             return;
         }
         
@@ -666,13 +665,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     {
                         next: (data) => {
                             // Skip if component was destroyed during async operation
-                            if (this.isComponentDestroyed) {
+                            if (this.componentDestroyed) {
                                 return;
                             }
                             
                             // Process inside Angular zone for UI updates
                             this.cdService.runInsideAngular(() => {
-                                if (this.isComponentDestroyed) return;
+                                if (this.componentDestroyed) return;
                                 
                                 try {
                                     if (data.message) {
@@ -701,7 +700,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         },
                         error: (error) => {
                             // Skip if component was destroyed during async operation
-                            if (this.isComponentDestroyed) {
+                            if (this.componentDestroyed) {
                                 return;
                             }
                             
@@ -709,7 +708,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                             
                             // Process error inside Angular zone for UI updates
                             this.cdService.runInsideAngular(() => {
-                                if (this.isComponentDestroyed) return;
+                                if (this.componentDestroyed) return;
                                 
                                 // Show error to user
                                 this.warningMessage = 'Error loading approvals data. Please try again.';
@@ -730,7 +729,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 
                 // Handle error inside Angular zone
                 this.cdService.runInsideAngular(() => {
-                    if (this.isComponentDestroyed) return;
+                    if (this.componentDestroyed) return;
                     
                     // Show error message to user
                     this.warningMessage = 'Error preparing approvals data request. Please try again.';
@@ -842,7 +841,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
      */
     process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
         // If component is already destroyed, don't proceed
-        if (this.isComponentDestroyed) {
+        if (this.componentDestroyed) {
             return;
         }
         
@@ -870,13 +869,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     if (count == 0) {
                         // Run inside Angular for processing
                         this.cdService.runInsideAngular(() => {
-                            if (this.isComponentDestroyed) return;
+                            if (this.componentDestroyed) return;
                             this.processToNextNcStatus();
                         });
                     } else if (processButtonPressed) {
                         // Show warning if button was pressed but not all items are approved
                         this.cdService.runInsideAngular(() => {
-                            if (this.isComponentDestroyed) return;
+                            if (this.componentDestroyed) return;
                             
                             this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
                             this.tipSharedService.messageDialogBoxService.show(
@@ -894,7 +893,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 
                 // Handle error inside Angular zone
                 this.cdService.runInsideAngular(() => {
-                    if (this.isComponentDestroyed) return;
+                    if (this.componentDestroyed) return;
                     
                     // Show error message to user
                     this.warningMessage = 'Error during process. Please try again.';

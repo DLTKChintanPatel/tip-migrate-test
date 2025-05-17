@@ -113,9 +113,9 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     /** Array to track active timers for proper cleanup */
     private cleanupTimers: number[] = [];
-
-/** Array to track active subscriptions for proper cleanup */
-private subscriptions: Subscription[] = [];
+    
+    // Using standardized SubSink from BaseComponentController
+    // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
 
 /**
  * Handles operation errors with consistent error handling
@@ -132,6 +132,7 @@ private handleOperationError(error: any): void {
 
 /**
  * Creates a managed timeout that is automatically tracked and cleaned up when component is destroyed
+ * Uses standardized componentDestroyed flag from BaseComponentController
  * @param callback Function to execute after delay
  * @param delay Delay in milliseconds
  * @param description Optional description for debugging
@@ -139,11 +140,11 @@ private handleOperationError(error: any): void {
  */
 private createManagedTimeout(callback: () => void, delay: number, description?: string): number {
     // Skip if component is already destroyed
-    if (this.isComponentDestroyed) return 0;
+    if (this.componentDestroyed) return 0;
     
     const timerId = setTimeout(() => {
         // Check component state before executing callback
-        if (this.isComponentDestroyed) return;
+        if (this.componentDestroyed) return;
         
         // Execute the callback
         callback();
@@ -167,6 +168,7 @@ private createManagedTimeout(callback: () => void, delay: number, description?: 
 
 /**
  * Creates a managed subscription that is automatically tracked and cleaned up when component is destroyed
+ * Uses standardized SubSink from BaseComponentController
  * @param observable The observable to subscribe to
  * @param observer The observer object with next, error, and complete handlers
  * @param description Optional description for debugging
@@ -176,7 +178,7 @@ private createManagedSubscription<T>(observable: Observable<T>,
                                     observer: Partial<Observer<T>>, 
                                     description?: string): Subscription {
     // Skip if component is already destroyed
-    if (this.isComponentDestroyed) {
+    if (this.componentDestroyed) {
         console.debug('Component already destroyed, skipping subscription');
         return new Subscription(); // Return a dummy subscription
     }
@@ -185,7 +187,7 @@ private createManagedSubscription<T>(observable: Observable<T>,
     const safeObserver: Partial<Observer<T>> = {
         next: (value: T) => {
             // Skip if component is destroyed
-            if (this.isComponentDestroyed) return;
+            if (this.componentDestroyed) return;
             
             // Call original next handler if provided
             if (observer.next) {
@@ -197,21 +199,23 @@ private createManagedSubscription<T>(observable: Observable<T>,
             console.error(`Error in subscription${description ? ' [' + description + ']' : ''}:`, error);
             
             // Call original error handler if provided
-            if (observer.error && !this.isComponentDestroyed) {
+            if (observer.error && !this.componentDestroyed) {
                 observer.error(error);
             }
         },
         complete: () => {
             // Call original complete handler if provided
-            if (observer.complete && !this.isComponentDestroyed) {
+            if (observer.complete && !this.componentDestroyed) {
                 observer.complete();
             }
         }
     };
     
-    // Create and track the subscription
+    // Create subscription
     const subscription = observable.subscribe(safeObserver);
-    this.subscriptions.push(subscription);
+    
+    // Add to standardized SubSink for automatic cleanup
+    this.subSink.add(subscription);
     
     if (description) {
         console.debug(`Created managed subscription: ${description}`);
@@ -222,19 +226,15 @@ private createManagedSubscription<T>(observable: Observable<T>,
     
     /**
  * Safely triggers change detection only if the component is not destroyed
+ * Uses standardized componentDestroyed flag from BaseComponentController
  * @returns true if change detection was triggered, false if component was destroyed
  */
 private detectChanges(): boolean {
-    if (!this.isComponentDestroyed) {
-        try {
-            this.cdr.detectChanges();
-            return true;
-        } catch (err) {
-            console.error('Error triggering change detection:', err);
-            return false;
-        }
-    }
-    return false;
+    return this.cdService.detectChanges(
+        this.cdr, 
+        this.componentDestroyed,
+        'NcDisposition'
+    );
 }
 
     // Removed duplicate implementation of createManagedTimeout
@@ -479,8 +479,7 @@ private detectChanges(): boolean {
     isNcNewLineAdded: boolean; 
     processChildNcPending: boolean = false;
     
-	// Flag to track component destruction for safe cleanup
-	private isComponentDestroyed: boolean = false;
+	// Using the inherited componentDestroyed flag from BaseComponentController
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -618,40 +617,26 @@ private detectChanges(): boolean {
     // Removed duplicate implementation of detectChanges()
 
 	ngOnDestroy(): void {
-		// Mark component as destroyed FIRST to prevent race conditions
-		this.isComponentDestroyed = true;
-		
-		// Clean up any pending timers
-        if (this.cleanupTimers.length > 0) {
-            console.debug(`Cleaning up ${this.cleanupTimers.length} timers on component destruction`);
-            this.cleanupTimers.forEach(timerId => {
-                clearTimeout(timerId);
-            });
-            this.cleanupTimers = [];
+		try {
+            // Clean up any pending timers
+            if (this.cleanupTimers.length > 0) {
+                console.debug(`Cleaning up ${this.cleanupTimers.length} timers on component destruction`);
+                this.cleanupTimers.forEach(timerId => {
+                    clearTimeout(timerId);
+                });
+                this.cleanupTimers = [];
+            }
+            
+            // Clean up service subscriptions using the new cleanup method
+            if (this.ncDispositionService && typeof this.ncDispositionService.cleanup === 'function') {
+                this.ncDispositionService.cleanup();
+            }
+        } catch (err) {
+            console.error('Error during component cleanup:', err);
+        } finally {
+            // Call parent onDestroy which handles SubSink cleanup and sets componentDestroyed flag
+            super.onDestroy();
         }
-        
-        // Clean up component's managed subscriptions
-        if (this.subscriptions.length > 0) {
-            console.debug(`Cleaning up ${this.subscriptions.length} subscriptions on component destruction`);
-            this.subscriptions.forEach(subscription => {
-                if (subscription && !subscription.closed) {
-                    try {
-                        subscription.unsubscribe();
-                    } catch (err) {
-                        console.error('Error unsubscribing:', err);
-                    }
-                }
-            });
-            this.subscriptions = [];
-        }
-        
-        // Clean up service subscriptions using the new cleanup method
-        if (this.ncDispositionService && typeof this.ncDispositionService.cleanup === 'function') {
-            this.ncDispositionService.cleanup();
-        }
-		
-		// Call parent onDestroy to handle common cleanup tasks
-		super.onDestroy();
 	}
 
 	ngAfterViewInit(): void {
@@ -781,7 +766,7 @@ private detectChanges(): boolean {
                      */
                     const timerId = setTimeout(() => {
                         // Skip processing if component already destroyed
-                        if (this.isComponentDestroyed) return;
+                        if (this.componentDestroyed) return;
                         
                         this.setEditorConfigForNcDesc();
                         this.setEditorConfigForActionNeededMemo();
@@ -821,7 +806,7 @@ private detectChanges(): boolean {
                     {
                         next: (data) => {
                             // Skip if component is destroyed
-                            if (this.isComponentDestroyed) return;
+                            if (this.componentDestroyed) return;
                             
                             // Return to Angular's zone to update UI
                             this.cdService.runInsideAngular(() => {
@@ -881,7 +866,7 @@ private detectChanges(): boolean {
         this.cdService.runOutsideAngular(() => {
             const timerId = setTimeout(() => {
                 // Skip processing if component already destroyed
-                if (this.isComponentDestroyed) return;
+                if (this.componentDestroyed) return;
                 
                 // Process child NC data and update loading state
                 if(isFromChildNc) {
@@ -1860,7 +1845,7 @@ private detectChanges(): boolean {
             }
             
             // Skip if component is already destroyed
-            if (this.isComponentDestroyed) return;
+            if (this.componentDestroyed) return;
             
             // Set processing state
             this.processClick = true;
@@ -1897,7 +1882,7 @@ private detectChanges(): boolean {
                         // Always execute this code regardless of success/failure
                         finalize(() => {
                             // Ensure we always reset processing state
-                            if (!this.isComponentDestroyed) {
+                            if (!this.componentDestroyed) {
                                 this.cdService.runInsideAngular(() => {
                                     // Use class property for consistency
                                     this.processClick = false;
@@ -1908,7 +1893,7 @@ private detectChanges(): boolean {
                     ).subscribe({
                         next: () => {
                             // Skip if component is destroyed
-                            if (this.isComponentDestroyed) return;
+                            if (this.componentDestroyed) return;
                             
                             this.cdService.runInsideAngular(() => {
                                 if (this.validateQty()) {
@@ -1938,7 +1923,7 @@ private detectChanges(): boolean {
                             }),
                             finalize(() => {
                                 // Ensure we always reset processing state
-                                if (!this.isComponentDestroyed) {
+                                if (!this.componentDestroyed) {
                                     this.cdService.runInsideAngular(() => {
                                         this.processClick = false;
                                         this.detectChanges();
@@ -1948,7 +1933,7 @@ private detectChanges(): boolean {
                         ).subscribe({
                             next: () => {
                                 // Skip if component is destroyed
-                                if (this.isComponentDestroyed) return;
+                                if (this.componentDestroyed) return;
                                 
                                 this.cdService.runInsideAngular(() => {
                                     this.processToNextNcStatus();
@@ -1976,7 +1961,7 @@ private detectChanges(): boolean {
                             }),
                             finalize(() => {
                                 // Ensure we always reset processing state
-                                if (!this.isComponentDestroyed) {
+                                if (!this.componentDestroyed) {
                                     this.cdService.runInsideAngular(() => {
                                         this.processClick = false;
                                         this.detectChanges();
@@ -1986,7 +1971,7 @@ private detectChanges(): boolean {
                         ).subscribe({
                             next: () => {
                                 // Skip if component is destroyed
-                                if (this.isComponentDestroyed) return;
+                                if (this.componentDestroyed) return;
                                 
                                 this.cdService.runInsideAngular(() => {
                                     this.processToNextNcStatus();
@@ -5190,7 +5175,7 @@ private detectChanges(): boolean {
             this.cdService.runOutsideAngular(() => {
                 const timerId = setTimeout(() => {
                     // Skip processing if component already destroyed
-                    if (this.isComponentDestroyed) return;
+                    if (this.componentDestroyed) return;
                     
                     this.cdService.runInsideAngular(() => {
                         this.dataLoading = false;
@@ -5716,7 +5701,7 @@ private detectChanges(): boolean {
                                 {
                                     next: (data1) => {
                                         // Skip if component is destroyed
-                                        if (this.isComponentDestroyed) return;
+                                        if (this.componentDestroyed) return;
                                         
                                         if (data1.message) {
                                             this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);

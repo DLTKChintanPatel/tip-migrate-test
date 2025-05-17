@@ -112,26 +112,18 @@ type SplitLetterDataType = {
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
 	
 	/**
-	 * Flag to prevent race conditions when component is being destroyed
-	 * Used to prevent operations on destroyed/ing component
-	 */
-	private isComponentDestroyed: boolean = false;
-	
-	/**
 	 * Array to track timer IDs for cleanup
 	 */
 	private cleanupTimers: number[] = [];
-	
-	/**
-	 * Array to track subscriptions for cleanup
-	 */
-	private subscriptions: Subscription[] = [];
 	
 	/**
 	 * Array to track animation frame IDs for cleanup
 	 * Prevents memory leaks from unprocessed animation frames when component is destroyed
 	 */
 	private animationFrameIds: number[] = [];
+	
+	// Using standardized SubSink from BaseComponentController
+	// The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
 
 	purchasingDetailGridContainer: string;
 	purchasingDetailGenericName: string;
@@ -342,7 +334,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 next: () => {
                     try {
-                        if (this.isComponentDestroyed) return;
+                        if (this.componentDestroyed) return;
                         
                         this.cdService.runInsideAngular(() => {
                             // Conditionally trigger change detection only when needed
@@ -358,7 +350,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         this.loggingService.error('Error handling UPDATE_LANG event:', error);
                         
                         // Ensure UI is properly updated even after error
-                        if (!this.isComponentDestroyed) {
+                        if (!this.componentDestroyed) {
                             this.cdService.runInsideAngular(() => {
                                 this.cdr.markForCheck();
                             });
@@ -369,7 +361,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.loggingService.error('Error in UPDATE_LANG event stream:', error);
                     
                     // Try to recover by marking for detection after error
-                    if (!this.isComponentDestroyed) {
+                    if (!this.componentDestroyed) {
                         this.cdService.runInsideAngular(() => {
                             this.cdr.markForCheck();
                         });
@@ -386,7 +378,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 next: () => {
                     try {
-                        if (this.isComponentDestroyed) return;
+                        if (this.componentDestroyed) return;
                         
                         this.cdService.runInsideAngular(() => {
                             this.dataModified();
@@ -397,7 +389,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         this.loggingService.error('Error handling CUSTOM_DATE_TIME_MODIFIED event:', error);
                         
                         // Ensure UI is properly updated even after error
-                        if (!this.isComponentDestroyed) {
+                        if (!this.componentDestroyed) {
                             this.cdService.runInsideAngular(() => {
                                 this.cdr.markForCheck();
                             });
@@ -408,7 +400,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.loggingService.error('Error in CUSTOM_DATE_TIME_MODIFIED event stream:', error);
                     
                     // Try to recover by marking for detection after error
-                    if (!this.isComponentDestroyed) {
+                    if (!this.componentDestroyed) {
                         this.cdService.runInsideAngular(() => {
                             this.cdr.markForCheck();
                         });
@@ -477,7 +469,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             // Then schedule initialization for the next tick to prevent ExpressionChangedAfterItHasBeenCheckedError
             // Use requestAnimationFrame instead of setTimeout for smoother visual updates
             // Track the animation frame ID to prevent memory leaks
-            if (!this.isComponentDestroyed) {
+            if (!this.componentDestroyed) {
                 const frameId = requestAnimationFrame(() => {
                     // Remove from tracking array when executed
                     const index = this.animationFrameIds.indexOf(frameId);
@@ -486,7 +478,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     }
                     
                     // Execute initialization if component is still alive
-                    if (!this.isComponentDestroyed) {
+                    if (!this.componentDestroyed) {
                         this.initializeComponents();
                     }
                 });
@@ -920,7 +912,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             callback, 
             delay, 
             this.cleanupTimers,
-            this.isComponentDestroyed,
+            this.componentDestroyed,
             description
         );
     }
@@ -937,13 +929,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         observer: Partial<Observer<T>> | ((value: T) => void),
         description?: string
     ): Subscription {
-        return this.resourceManager.createManagedSubscription(
-            observable,
-            observer,
-            this.subscriptions,
-            this.isComponentDestroyed,
-            description
-        );
+        let subscription: Subscription;
+        
+        if (typeof observer === 'function') {
+            subscription = observable.subscribe(observer);
+        } else {
+            subscription = observable.subscribe(observer);
+        }
+        
+        // Add to standardized SubSink for automatic cleanup
+        this.subSink.add(subscription);
+        
+        if (description) {
+            this.loggingService.debug(`Created subscription: ${description}`);
+        }
+        
+        return subscription;
     }
     
     /**
@@ -951,9 +952,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
      * @returns True if change detection was triggered, false otherwise
      */
     protected detectChanges(): boolean {
-        return this.resourceManager.detectChanges(
+        return this.cdService.detectChanges(
             this.cdr,
-            this.isComponentDestroyed,
+            this.componentDestroyed,
             'NonconformanceComponent'
         );
     }
@@ -963,18 +964,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
      * Implements comprehensive cleanup of all resources to prevent memory leaks
      */
     ngOnDestroy(): void {
-        // Set destruction flag to prevent race conditions
-        this.isComponentDestroyed = true;
-        
         try {
-            // Clean up managed subscriptions
-            this.resourceManager.cleanupSubscriptions(this.subscriptions);
-            
             // Clean up managed timers
-            this.resourceManager.cleanupTimers(this.cleanupTimers);
+            if (this.cleanupTimers && this.cleanupTimers.length > 0) {
+                this.cleanupTimers.forEach(timerId => {
+                    if (typeof timerId === 'number') {
+                        clearTimeout(timerId);
+                    }
+                });
+                this.cleanupTimers = [];
+            }
             
             // Clean up animation frames to prevent memory leaks
-            if (this.animationFrameIds.length > 0) {
+            if (this.animationFrameIds && this.animationFrameIds.length > 0) {
                 this.loggingService.debug(`Cleaning up ${this.animationFrameIds.length} animation frames`);
                 this.animationFrameIds.forEach(frameId => {
                     if (typeof cancelAnimationFrame === 'function') {
@@ -988,31 +990,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.animationFrameIds.length = 0;
             }
             
-            // Unsubscribe from event queue subscriptions
-            try {
-                if (this.tipSharedService && this.tipSharedService.appDomain) {
-                    // Events are managed through subscriptions
-                    // No need to explicitly remove events as they're handled by managed subscriptions
-                }
-                if (this.domain) {
-                    // Events are managed through subscriptions
-                    // No need to explicitly remove events as they're handled by managed subscriptions
-                }
-            } catch (eventError) {
-                this.loggingService.error('Error removing event subscriptions:', eventError);
-            }
-            
-            // Call parent cleanup
-            try {
-                super.onDestroy();
-            } catch (parentError) {
-                this.loggingService.error('Error in parent onDestroy:', parentError);
+            // Clean up service-specific resources if needed
+            if (this.nonconformanceService) {
+                // If the service has subscriptions property, clean them up
+                // Currently not needed as service subscriptions are managed elsewhere
             }
             
             // Log cleanup completion
             this.loggingService.debug('NonconformanceComponent resources cleaned up');
         } catch (error) {
             this.loggingService.error('Error in NonconformanceComponent.ngOnDestroy:', error);
+        } finally {
+            // Call parent cleanup to handle SubSink unsubscription and set componentDestroyed flag
+            super.onDestroy();
         }
     }
 

@@ -34,6 +34,7 @@ import { NotificationService } from '../common/notification/notification.service
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
 import { UserData } from '../common/user/user';
+import { SubSink } from '../utils/subscription-management/subsink';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -72,6 +73,16 @@ class BaseComponentController {
     deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
+    /**
+     * SubSink instance for managing RxJS subscriptions
+     * Used for consistent subscription cleanup in onDestroy
+     */
+    protected subSink = new SubSink();
+    /**
+     * Flag to track component destruction state
+     * Used to prevent race conditions in async operations
+     */
+    protected componentDestroyed = false;
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
     workOrderStatusList: any;
@@ -146,7 +157,24 @@ class BaseComponentController {
     subscribeToEventQueueService<T,R>(eventQueueService: EventQueueService<T,R>, eventType: T,
             next?: (value: AppEvent<T,R>) => void, error?: (error: any) => void, complete?: () => void) {
         const subscription = eventQueueService.on(eventType).subscribe(next, error, complete);
+        
+        // Track subscription in both places for backward compatibility
         this.eventQueueServiceSubscriptions.push(subscription);
+        this.subSink.add(subscription);
+        
+        return subscription;
+    }
+    
+    /**
+     * Adds subscription to the SubSink for automatic cleanup in onDestroy
+     * 
+     * @param subscription The subscription to add
+     * @returns The same subscription for chaining
+     */
+    protected addSubscription(subscription: Subscription): Subscription {
+        if (subscription) {
+            this.subSink.add(subscription);
+        }
         return subscription;
     }
 
@@ -158,7 +186,18 @@ class BaseComponentController {
     }
 
     onDestroy(): void {
-        this.deregisterAllEvents();
+        // Set destruction flag to prevent race conditions
+        this.componentDestroyed = true;
+        
+        try {
+            // Clean up all subscriptions using SubSink
+            this.subSink.unsubscribe();
+            
+            // Legacy cleanup for backward compatibility
+            this.deregisterAllEvents();
+        } catch (error) {
+            console.error('Error in onDestroy:', error);
+        }
     }
 
     registerDefaultTransitionStart() {

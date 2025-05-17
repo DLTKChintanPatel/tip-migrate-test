@@ -157,11 +157,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     splittedWarningMsgs: string[];
     ClockOffCompletingSFEOP: boolean;
     
-    /** Flag to track component destruction state */
-    private isComponentDestroyed = false;
-    
     /** Array to track active timers for proper cleanup */
     private cleanupTimers: number[] = [];
+    
+    // Using standardized SubSink from BaseComponentController
+    // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -254,55 +254,51 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     ngOnDestroy(): void {
-        this.isComponentDestroyed = true;
-        
-        // Explicit cleanup of service subscriptions in addition to parent class cleanup
-        // This is intentional as the parent class (NonconformanceCommonController) handles
-        // event queue subscriptions, but not the service-specific subscriptions we add here
-        if (this.ncClosureService && this.ncClosureService.subscriptions) {
-            const subscriptionsCopy = [...this.ncClosureService.subscriptions];
-            
-            // Process subscriptions in reverse order (newest first) to avoid race conditions
-            // with any in-flight operations that might have dependencies
-            for (let i = subscriptionsCopy.length - 1; i >= 0; i--) {
-                const subscription = subscriptionsCopy[i];
-                if (subscription && !subscription.closed) {
-                    try {
-                        subscription.unsubscribe();
-                    } catch (err) {
-                        console.error('Error unsubscribing:', err);
+        try {
+            // Explicit cleanup of service subscriptions in addition to parent class cleanup
+            if (this.ncClosureService && this.ncClosureService.subscriptions) {
+                const subscriptionsCopy = [...this.ncClosureService.subscriptions];
+                
+                // Process subscriptions in reverse order (newest first) to avoid race conditions
+                for (let i = subscriptionsCopy.length - 1; i >= 0; i--) {
+                    const subscription = subscriptionsCopy[i];
+                    if (subscription && !subscription.closed) {
+                        try {
+                            subscription.unsubscribe();
+                        } catch (err) {
+                            console.error('Error unsubscribing service subscription:', err);
+                        }
                     }
                 }
             }
+            
+            // Clean up any pending timers
+            if (this.cleanupTimers.length > 0) {
+                console.debug(`Cleaning up ${this.cleanupTimers.length} timers on component destruction`);
+                this.cleanupTimers.forEach(timerId => {
+                    clearTimeout(timerId);
+                });
+                this.cleanupTimers = [];
+            }
+        } catch (err) {
+            console.error('Error during component cleanup:', err);
+        } finally {
+            // Call parent onDestroy which handles SubSink cleanup and sets componentDestroyed flag
+            super.onDestroy();
         }
-        
-        // Clean up any pending timers
-        if (this.cleanupTimers.length > 0) {
-            console.debug(`Cleaning up ${this.cleanupTimers.length} timers on component destruction`);
-            this.cleanupTimers.forEach(timerId => {
-                clearTimeout(timerId);
-            });
-            this.cleanupTimers = [];
-        }
-        
-        // Call parent onDestroy to handle common cleanup tasks
-        super.onDestroy();
     }
     
     /**
-     * Manually trigger change detection when needed
-     * This helps optimize change detection under OnPush strategy
-     */
-    /**
      * Safely triggers change detection only if the component is not destroyed
+     * Uses standardized componentDestroyed flag from BaseComponentController
      * @returns true if change detection was triggered, false if component was destroyed
      */
     private detectChanges(): boolean {
-        if (!this.isComponentDestroyed) {
-            this.cdr.detectChanges();
-            return true;
-        }
-        return false;
+        return this.cdService.detectChanges(
+            this.cdr, 
+            this.componentDestroyed, 
+            'NcClosure'
+        );
     }
 
     ngAfterViewInit(): void {
@@ -312,7 +308,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
 
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            if (!this.isComponentDestroyed) {
+            if (!this.componentDestroyed) {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.serialAssignGridConfig = this.getSerialAssignGridConfig();
                 this.detectChanges(); // Ensure UI is updated after async operation
@@ -328,7 +324,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     setLanguageFromUiConfiguration(): void {
-        if (this.isComponentDestroyed) return;
+        if (this.componentDestroyed) return;
         
         const lang = lodash.get(this, "ncTypeSetupDomain.localizationService.modifiedLang", null);
         if (lang) {
@@ -368,7 +364,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                  */
                 const timerId = setTimeout(() => {
                     // Skip processing if component already destroyed
-                    if (this.isComponentDestroyed) return;
+                    if (this.componentDestroyed) return;
                     
                     this.dataLoading = false;
                     // Manually trigger change detection after the timeout
@@ -960,7 +956,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             this.cdService.runOutsideAngular(() => {
                                 const timerId = setTimeout(() => {
                                     // Skip processing if component already destroyed
-                                    if (this.isComponentDestroyed) return;
+                                    if (this.componentDestroyed) return;
                                     
                                     this.dataLoading = false;
                                     this.detectChanges();
@@ -2011,7 +2007,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.cdService.runOutsideAngular(() => {
                     const timerId = setTimeout(() => {
                         // Skip processing if component already destroyed
-                        if (this.isComponentDestroyed) return;
+                        if (this.componentDestroyed) return;
                         
                         this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                         

@@ -303,15 +303,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     prevCaAttachGrp: number;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
     
-    /** Flag to track component destruction state */
-    private isComponentDestroyed = false;
-    
     /** Array to track timers that need to be cleaned up on destruction */
     private cleanupTimers: number[] = [];
     
-    /** Subscription sink for managing all component subscriptions */
-    private subsink: any = { add: (subscription: any) => { this._subscriptions.push(subscription); }, unsubscribe: () => { this._subscriptions.forEach(sub => sub.unsubscribe()); this._subscriptions = []; } };
-    private _subscriptions: any[] = [];
+    // Using the standardized SubSink implementation from BaseComponentController
+    // The inherited properties 'subSink' and 'componentDestroyed' are used instead of custom implementation
     forceNavigate: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -455,29 +451,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     /**
      * Performs component cleanup on destruction
      * Enhanced with better error handling and comprehensive resource cleanup
-     * Uses SubSink for unified subscription management
+     * Uses standardized SubSink from BaseComponentController for unified subscription management
      */
     ngOnDestroy(): void {
-        // Set flag first to prevent any async operations from updating state
-        this.isComponentDestroyed = true;
-        
         try {
-            // TODO: [REFACTOR] There is duplicate subscription cleanup here.
-            // Currently, we have two mechanisms for subscription management:
-            // 1. SubSink (this.subsink) - Used for component-level subscriptions
-            // 2. Service-level subscriptions (this.ncDiscrepancyService.subscriptions)
-            //
-            // In the future, this should be unified to use only SubSink for consistent 
-            // subscription management across the application. The entire codebase should
-            // be refactored to use SubSink consistently.
-            //
-            // For now, we maintain both cleanup approaches to ensure backward compatibility.
-            
-            // Clean up component-level subscriptions using SubSink
-            if (this.subsink) {
-                this.subsink.unsubscribe();
-            }
-            
             // Use the observableFactory helper to safely clean up service-level subscriptions
             if (this.observableFactory && this.ncDiscrepancyService?.subscriptions) {
                 this.observableFactory.cleanupSubscriptions(this.ncDiscrepancyService.subscriptions);
@@ -493,7 +470,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         try {
                             subscription.unsubscribe();
                         } catch (err) {
-                            console.error('Error unsubscribing in NcDiscrepancy:', err);
+                            console.error('Error unsubscribing service subscriptions in NcDiscrepancy:', err);
                         }
                     }
                 }
@@ -502,10 +479,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncDiscrepancyService.subscriptions.length = 0;
             }
             
-            // Part 2 of dual cleanup strategy: Clean up any remaining timers on component destruction
-            // This ensures that no timers continue to run after component is destroyed
-            // The dual strategy (with self-cleanup in the timer callback) provides comprehensive
-            // protection against memory leaks and stray timers
+            // Clean up any remaining timers on component destruction
             if (this.cleanupTimers && this.cleanupTimers.length > 0) {
                 // Log how many timers needed cleanup (helpful for debugging)
                 if (this.cleanupTimers.length > 0) {
@@ -523,7 +497,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } catch (err) {
             console.error('Error during NcDiscrepancy component cleanup:', err);
         } finally {
-            // Call parent onDestroy to handle common cleanup tasks
+            // Call parent onDestroy to handle common cleanup tasks including SubSink unsubscription
             super.onDestroy();
         }
     }
@@ -531,13 +505,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     /**
      * Safely triggers change detection only if the component is not destroyed
      * Uses the enhanced ChangeDetectionService for standardized handling
+     * Uses standardized componentDestroyed flag from BaseComponentController
      * 
      * @returns true if change detection was triggered, false if component was destroyed or error occurred
      */
     private detectChanges(): boolean {
         return this.cdService.detectChanges(
             this.cdr, 
-            this.isComponentDestroyed,
+            this.componentDestroyed, // Using standard flag from BaseComponentController
             'NcDiscrepancy'
         );
     }
@@ -629,7 +604,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
              */
             const timerId = setTimeout(() => {
                 // Skip processing if component already destroyed
-                if (this.isComponentDestroyed) return;
+                if (this.componentDestroyed) return;
                 
                 this.dataLoading = false;
                 if(isFromChildNc) {
@@ -1845,7 +1820,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         // Run this operation optimally using the change detection service
         this.cdService.optimizedOperation(this.cdr, () => {
             // Check component destruction before changing any state
-            if (this.isComponentDestroyed) return;
+            if (this.componentDestroyed) return;
             
             this.processClick = true;
             
@@ -1879,7 +1854,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     // Always execute this code regardless of success/failure
                     finalize(() => {
                         // Ensure we always reset processing state
-                        if (!this.isComponentDestroyed) {
+                        if (!this.componentDestroyed) {
                             this.cdService.runInsideAngular(() => {
                                 // Use class property for consistency
                                 this.processClick = false;
@@ -1890,7 +1865,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 ).subscribe({
                     next: (res) => {
                         // Use safe component destruction check with captured state
-                        if (!this.isComponentDestroyed) {
+                        if (!this.componentDestroyed) {
                             this.cdService.runInsideAngular(() => {
                                 // Always use the current component methods
                                 this.processToNextNcStatus(res);
@@ -1982,7 +1957,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }),
             // Single finalize for cleanup regardless of success/failure path
             finalize(() => {
-                if (this.isComponentDestroyed) return;
+                if (this.componentDestroyed) return;
                 
                 // Clean up any temporary state if needed
                 this.cdService.runInsideAngular(() => {
@@ -1995,7 +1970,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         ).subscribe({
             next: (res) => {
                 // Check component state and use captured state for decisions
-                if (this.isComponentDestroyed) return;
+                if (this.componentDestroyed) return;
                 
                 if (capturedState.shouldProcess) {
                     this.cdService.runInsideAngular(() => {
@@ -2039,7 +2014,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
      */
     private handleOperationError(error: any, showFeedback: boolean = true): void {
         // Skip processing if component is already destroyed
-        if (this.isComponentDestroyed) {
+        if (this.componentDestroyed) {
             return;
         }
         
@@ -4858,7 +4833,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
      */
     openWcaComments(): void {
         // Clean up any existing subscriptions before creating new ones
-        this.subsink.unsubscribe();
+        this.subSink.unsubscribe();
         
         // Reset model values and attachment settings
         this.caCommentsModel = "";
@@ -4874,8 +4849,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "ncLetter":     this.ncLineItem.ncLetter,
         };
         
-        // Add subscription to sink for managed cleanup
-        this.subsink.add(
+        // Add subscription to standardized SubSink for managed cleanup
+        this.subSink.add(
             this.ncDiscrepancyService.getNcCaCoLetter(params)
                 .subscribe(data => {
                     if (data.message) {
@@ -4898,8 +4873,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                 "businessUnit": data.nclineC.businessUnit
                             };
                             
-                            // Add nested subscription to sink for managed cleanup
-                            this.subsink.add(
+                            // Add nested subscription to standardized SubSink for managed cleanup
+                            this.subSink.add(
                                 this.ncDiscrepancyService.getMemoText(params1).subscribe(data1 => {
                                     if (data1.message) {
                                         this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -4921,8 +4896,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                 "businessUnit": data.nclineC.businessUnit
                             };
                             
-                            // Add nested subscription to sink for managed cleanup
-                            this.subsink.add(
+                            // Add nested subscription to standardized SubSink for managed cleanup
+                            this.subSink.add(
                                 this.ncDiscrepancyService.getMemoText(params2).subscribe(data1 => {
                                     if (data1.message) {
                                         this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
