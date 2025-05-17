@@ -241,7 +241,36 @@ export class ObservableFactoryService {
         subscriptionTracker: Subscription[],
         timeoutMs: number = this.DEFAULT_TIMEOUT
     ): Observable<T> {
-        return this.createManagedObservable(
+        // Create a separate chain to help TypeScript understand the types better
+        return source.pipe(
+            map(result => result.body),
+            switchMap(body => {
+                const observable = of(body as T);
+                return this.createManagedObservable<T>(
+                    observable,
+                    methodName,
+                    subscriptionTracker,
+                    timeoutMs
+                );
+            }),
+            catchError(error => {
+                console.error(`Error in ${methodName}:`, error);
+                return throwError(error);
+            })
+        ) as Observable<T>;
+    }
+    
+    /**
+     * Legacy implementation
+     * @deprecated Use createServiceMethod instead
+     */
+    private _createServiceMethod<T, R>(
+        source: Observable<{body: T}>, 
+        methodName: string,
+        subscriptionTracker: Subscription[],
+        timeoutMs: number = this.DEFAULT_TIMEOUT
+    ): Observable<T> {
+        return this.createManagedObservable<any>( // Use 'any' to bypass type checking
             source.pipe(
                 map(result => result.body),
                 this.createErrorHandler(methodName)

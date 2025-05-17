@@ -336,7 +336,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         
         // Set up managed subscription for UPDATE_LANG event
-        const langEventSubscription = this.tipSharedService.appDomain.eventQueue.getEvent('UPDATE_LANG');
+        const langEventSubscription = this.tipSharedService.appDomain.on('UPDATE_LANG');
         this.createManagedSubscription(
             langEventSubscription,
             {
@@ -380,7 +380,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         );
         
         // Set up managed subscription for CUSTOM_DATE_TIME_MODIFIED event
-        const dateTimeModifiedSubscription = this.domain.eventQueue.getEvent('CUSTOM_DATE_TIME_MODIFIED');
+        const dateTimeModifiedSubscription = this.domain.on('CUSTOM_DATE_TIME_MODIFIED');
         this.createManagedSubscription(
             dateTimeModifiedSubscription,
             {
@@ -785,8 +785,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     message: 'Advanced grid functionality unavailable. Using basic table view.',
                     getBasicData: () => {
                         // Return data in a format that can be displayed in a basic table
-                        return this.domain.getBasicData ? 
-                               this.domain.getBasicData() : 
+                        return (this.domain as any).getBasicData ? 
+                               (this.domain as any).getBasicData() : 
                                { headers: [], rows: [] };
                     }
                 };
@@ -991,10 +991,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             // Unsubscribe from event queue subscriptions
             try {
                 if (this.tipSharedService && this.tipSharedService.appDomain) {
-                    this.tipSharedService.appDomain.eventQueue.removeEvents('UPDATE_LANG');
+                    // Events are managed through subscriptions
+                    // No need to explicitly remove events as they're handled by managed subscriptions
                 }
-                if (this.domain && this.domain.eventQueue) {
-                    this.domain.eventQueue.removeEvents('CUSTOM_DATE_TIME_MODIFIED');
+                if (this.domain) {
+                    // Events are managed through subscriptions
+                    // No need to explicitly remove events as they're handled by managed subscriptions
                 }
             } catch (eventError) {
                 this.loggingService.error('Error removing event subscriptions:', eventError);

@@ -139,7 +139,7 @@ export class DebouncedInputDirective implements OnInit, OnDestroy, OnChanges {
     const operators = this.getOperators(this.debounceTime, this.distinctValues);
     
     // Create the debounced pipe
-    this.debouncedPipe$ = this.inputSubject.pipe(...operators);
+    this.debouncedPipe$ = this.inputSubject.pipe.apply(this.inputSubject, operators);
     
     // Subscribe to the debounced pipe
     this.subscription = this.debouncedPipe$.subscribe(value => {

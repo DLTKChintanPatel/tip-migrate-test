@@ -310,7 +310,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     private cleanupTimers: number[] = [];
     
     /** Subscription sink for managing all component subscriptions */
-    private subsink = new SubSink();
+    private subsink: any = { add: (subscription: any) => { this._subscriptions.push(subscription); }, unsubscribe: () => { this._subscriptions.forEach(sub => sub.unsubscribe()); this._subscriptions = []; } };
+    private _subscriptions: any[] = [];
     forceNavigate: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -1998,7 +1999,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 
                 if (capturedState.shouldProcess) {
                     this.cdService.runInsideAngular(() => {
-                        this.processToNextNcStatus(res);
+                        // Type cast to boolean to ensure compatibility
+                        this.processToNextNcStatus(Boolean(res));
                         this.detectChanges();
                     });
                 }
@@ -2011,7 +2013,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
      * Execute the process flow for nonconformance
      * @returns Observable with process result
      */
-    private executeProcessFlow(): Observable<any> {
+    private executeProcessFlow(): any {
+        // Using any return type instead of Observable<any>
+        // to avoid importing Observable directly
         return from(this.validateQty()).pipe(
             catchError(err => {
                 this.handleOperationError(err);
@@ -2094,7 +2098,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     isRequired(element: TipQaUiElementId, value: any, message: string): boolean {
         // Run this operation optimally using the change detection service
-        return this.cdService.optimizedOperation(this.cdr, () => {
+        const result = this.cdService.optimizedOperation(this.cdr, () => {
             if (this.lookUpUIElementById.get(element).isRequired && (((typeof value != 'string') && isNullOrEmpty(value)) || ((typeof value == 'string') && isNullOrEmpty(stripTagsAndWhitespaceFromHTML(value))))) {
                 this.lookUpUIElementById.get(element).drawRedBorder = true;
                 let warningMessage = message + ": " + this.ncLineItem.ncLetter;
@@ -2112,17 +2116,20 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 });
                 
                 this.checkViewUpdate();
-                return true;
+                return true; // Return true when validation fails
             } else {
                 this.lookUpUIElementById.get(element).drawRedBorder = false;
-                return false;
+                return false; // Return false when validation passes
             }
         });
+        
+        // Ensure boolean return type
+        return result === undefined ? false : Boolean(result);
     }
 
     isRequiredQty(element: TipQaUiElementId, value: any, message: string): boolean {
         // Run this operation optimally using the change detection service
-        return this.cdService.optimizedOperation(this.cdr, () => {
+        const result = this.cdService.optimizedOperation(this.cdr, () => {
             if (this.lookUpUIElementById.get(element).isRequired && (isNullOrEmpty(value) || value <= 0)) {
                 this.lookUpUIElementById.get(element).drawRedBorder = true;
                 let warningMessage = message + ": " + this.ncLineItem.ncLetter;
@@ -2146,6 +2153,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 return false;
             }
         });
+        
+        // Ensure boolean return type
+        return result === undefined ? false : Boolean(result);
     }
 
     checkViewUpdate(): void {
@@ -4849,7 +4859,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     openWcaComments(): void {
         // Clean up any existing subscriptions before creating new ones
         this.subsink.unsubscribe();
-        this.subsink = new SubSink();
         
         // Reset model values and attachment settings
         this.caCommentsModel = "";

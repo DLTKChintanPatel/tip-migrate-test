@@ -34,6 +34,10 @@ export interface OptimizedEditorOptions {
     debounceTime?: number;
     /** Callback function to handle debounced content changes */
     onContentChanged?: (content: string) => void;
+    /** Enable lazy loading of editor features */
+    enableLazyLoading?: boolean;
+    /** Enable performance monitoring for the editor */
+    enablePerformanceMonitoring?: boolean;
 }
 
 /**

@@ -475,6 +475,38 @@ export class OptimizedEditorService implements OnDestroy {
     }
     
     /**
+     * Get performance metrics for an editor instance
+     * Note: This is a stub implementation that can be expanded later
+     * 
+     * @param editor The editor component to get metrics for
+     * @returns Performance metrics for the editor (or null if not available)
+     */
+    getEditorPerformanceMetrics(editor: DxHtmlEditorComponent): any {
+        if (!editor) {
+            return null;
+        }
+        
+        // Return a basic metrics object
+        // In a real implementation, this would collect actual metrics
+        return {
+            // Average time for a keystroke to be processed (in ms)
+            avgKeystrokeTime: 0,
+            
+            // Average time for the editor to render after a content change (in ms)
+            avgRenderTime: 0,
+            
+            // Time for the editor to fully initialize (in ms)
+            initializationTime: 0,
+            
+            // Time for all features to load and be ready (in ms)
+            fullLoadTime: 0,
+            
+            // Average latency for user input to be reflected (in ms)
+            averageInputLatency: 0
+        };
+    }
+
+    /**
      * Clean up resources when service is destroyed
      */
     ngOnDestroy(): void {
