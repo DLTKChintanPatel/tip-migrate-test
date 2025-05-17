@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, ChangeDetectorRef } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, ChangeDetectorRef, SecurityContext } from "@angular/core";
+import { DomSanitizer } from "@angular/platform-browser";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -7,6 +8,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
+import { OptimizedEditorService, EditorUsagePattern } from "src/sm_client/app/utils/performance/editor";
 import { NcDiscrepancyService } from "./ncDiscrepancy.service";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -316,7 +318,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         private ncDiscrepancyService: NcDiscrepancyService,
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
-        private observableFactory: ObservableFactoryService) {
+        private observableFactory: ObservableFactoryService,
+        private optimizedEditorService: OptimizedEditorService,
+        private sanitizer: DomSanitizer) {
 		super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
@@ -4814,16 +4818,24 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return true;
     }
 
+    /**
+     * Configures a read-only HTML editor component with standard settings
+     * @param editorComponent The HTML editor component to configure
+     */
+    private configureReadOnlyEditor(editorComponent: DxHtmlEditorComponent): void {
+        this.optimizedEditorService.configureEditor(editorComponent, {
+            usagePattern: EditorUsagePattern.READ_ONLY,
+            height: 250,
+            onContentReady: (e) => {
+                // Mark for change detection after content is ready
+                this.cdr.markForCheck();
+            }
+        });
+    }
+
     setEditorConfigForStandardDisp(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstance = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstance);
-        };
-        setHtmlConfigToComponent(this.standardDispCommentsComponent, editorConfig);
+        // Use helper method to configure editor with read-only settings
+        this.configureReadOnlyEditor(this.standardDispCommentsComponent);
     }
 
     /**
@@ -4946,28 +4958,42 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.cdr.markForCheck(); // Trigger change detection after updating attachment group
     }
 
+    // Configurable debounce time for editors in milliseconds
+    private readonly editorDebounceTime = 300;
+    
+    /**
+     * Configures an editable HTML editor component with standard settings
+     * @param editorComponent The HTML editor component to configure
+     * @param modelProperty The name of the model property to update
+     */
+    private configureEditableEditor(editorComponent: DxHtmlEditorComponent, modelProperty: 'caCommentsModel' | 'causeCommentsModel'): void {
+        this.optimizedEditorService.configureEditor(editorComponent, {
+            usagePattern: EditorUsagePattern.COMMENTS,
+            height: 250,
+            debounceTime: this.editorDebounceTime, // Configurable debouncing for better input performance
+            onContentReady: (e) => {
+                // Mark for change detection after content is ready
+                this.cdr.markForCheck();
+            },
+            onContentChanged: (content) => {
+                // Handle content changes with improved performance
+                // Sanitize HTML content to prevent XSS attacks
+                if (content !== null && content !== undefined) {
+                    this[modelProperty] = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                    this.dataModified();
+                }
+            }
+        });
+    }
+
     setEditorConfigCa(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstance = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstance);
-        };
-        setHtmlConfigToComponent(this.caCommentsComponent, editorConfig);
+        // Use helper method to configure editor with common settings
+        this.configureEditableEditor(this.caCommentsComponent, 'caCommentsModel');
     }
 
     setEditorConfigCo(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstance = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstance);
-        };
-        setHtmlConfigToComponent(this.causeCommentsComponent, editorConfig);
+        // Use helper method to configure editor with common settings
+        this.configureEditableEditor(this.causeCommentsComponent, 'causeCommentsModel');
     }
 
     disableCaGenerate(): void {
@@ -5876,15 +5902,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     setEditorConfigForTemplateSelect(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstance = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstance);
-        };
-        setHtmlConfigToComponent(this.templateSelectCommentsComponent, editorConfig);
+        // Use helper method to configure editor with read-only settings
+        this.configureReadOnlyEditor(this.templateSelectCommentsComponent);
     }
 
     loadNcTaskTemplateCodeMemoText(rows: NcTaskPlanTemplateLower[]): void {

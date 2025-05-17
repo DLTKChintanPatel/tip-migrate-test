@@ -3,6 +3,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { PerformanceModule } from "../../utils/performance/performance.module";
+import { OptimizedEditorModule } from "../../utils/performance/editor/optimized-editor.module";
 
 import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
 import { NonconformanceComponent } from "./nonconformance.component";
@@ -47,6 +48,8 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         BrowserModule,
         // Import performance optimization tools (using forFeature to ensure singleton services)
         PerformanceModule.forFeature(),
+        // Import optimized editor module for enhanced HTML editor performance
+        OptimizedEditorModule.forFeature(),
         TipAuditTrailModule,
         NcAdministrationModule,
         TipDownloadFileModule,

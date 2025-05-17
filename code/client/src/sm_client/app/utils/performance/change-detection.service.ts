@@ -1,4 +1,4 @@
-import { Injectable, NgZone, ApplicationRef, ChangeDetectorRef } from '@angular/core';
+import { Injectable, NgZone, ApplicationRef, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { getIdleCallbackWindow, hasIdleCallback } from './window.interface';
 
 /**
@@ -8,7 +8,7 @@ import { getIdleCallbackWindow, hasIdleCallback } from './window.interface';
 @Injectable({
   providedIn: 'root'
 })
-export class ChangeDetectionService {
+export class ChangeDetectionService implements OnDestroy {
 
   constructor(
     private ngZone: NgZone,
@@ -332,6 +332,27 @@ export class ChangeDetectionService {
     };
   }
   
+  // Track instance-specific timers and resources
+  private instanceTimers: number[] = [];
+  
+  /**
+   * Implement OnDestroy to clear instance resources and cleanup interval when the service is destroyed
+   */
+  ngOnDestroy(): void {
+    // Clear instance-specific timers
+    if (this.instanceTimers.length > 0) {
+      this.instanceTimers.forEach(timerId => {
+        if (typeof window !== 'undefined') {
+          window.clearTimeout(timerId);
+        }
+      });
+      this.instanceTimers = [];
+    }
+    
+    // Call the static cleanup method to ensure all shared resources are released
+    ChangeDetectionService.cleanupAllPendingOperations();
+  }
+
   /**
    * Static cleanup method to cancel all pending operations
    * Call this when the application is shutting down
