@@ -1,5 +1,6 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef, SecurityContext } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
@@ -25,6 +26,8 @@ import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.ty
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
+import { OptimizedEditorService } from '../../utils/performance/editor/optimized-editor.service';
+import { EditorUsagePattern } from '../../utils/performance/editor/optimized-editor.types';
 import { NcReverseRequestDTO } from '../../common/dataservice/dto/ncReverseRequestDTO.model';
 import { GApprGroupsToLoginRel } from '../../common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -209,6 +212,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild('ncDiscDescHtmlEditor') ncDiscDescCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('ncDispInstHtmlEditor') ncDispInstContainer: DxHtmlEditorComponent;
     @ViewChild('refToMemoTextHtmlEditor') refToMemoTextContainer: DxHtmlEditorComponent;
+    
+    // Model properties for editor content
+    documentReversalCommentsModel: string;
+    ncDiscDescCommentsModel: string;
+    ncDispInstModel: string;
+    refToMemoTextModel: string;
+    
+    /**
+     * Configurable debounce time for editors in milliseconds
+     * Used to improve performance by reducing the frequency of updates
+     */
+    private readonly editorDebounceTime = 300;
+    
     isWorkflowEnabled: boolean;
     workFlowStepFind: string;
     purchasingDetailsData: PurchasingDetailReceipt[];
@@ -278,7 +294,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         private cdr: ChangeDetectorRef,
         private resourceManager: ResourceManagementService,
         private cdService: ChangeDetectionService,
-        private loggingService: LoggingService
+        private loggingService: LoggingService,
+        private optimizedEditorService: OptimizedEditorService,
+        private sanitizer: DomSanitizer
     ) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
@@ -1820,21 +1838,95 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
-    setEditorConfigDocRev(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 450;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.domain.isNcUpdating = true;
+    /**
+     * Configures an editable HTML editor with optimized performance
+     * @param editorComponent The HTML editor component to configure
+     * @param propertyName The name of the model property to update
+     * @param height The height of the editor (default: 450px)
+     */
+    private configureEditableEditor(
+        editorComponent: DxHtmlEditorComponent,
+        propertyName: string,
+        height: number = 450
+    ): void {
+        if (!editorComponent) {
+            this.loggingService.warn(`Editor component for ${propertyName} is not available`);
+            return;
+        }
+        
+        this.optimizedEditorService.configureEditor(editorComponent, {
+            usagePattern: EditorUsagePattern.COMMENTS,
+            height: height,
+            debounceTime: this.editorDebounceTime,
+            onContentReady: () => {
+                try {
+                    // Check if component is still alive before any operations
+                    if (this.componentDestroyed) return;
+                    
+                    const quillInstance = editorComponent.instance.getQuillInstance();
+                    if (quillInstance) {
+                        // Apply font handling to maintain style consistency
+                        removeFontOnPasteFromHtml(quillInstance);
+                    }
+                    
+                    // Mark for change detection only when content is ready
+                    this.cdr.markForCheck();
+                } catch (err) {
+                    this.loggingService.warn('Error accessing Quill instance:', err);
                 }
-            });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
+            },
+            onContentChanged: (content) => {
+                // Only update if content is valid and component is still alive
+                if (this.componentDestroyed) return;
+                
+                if (content !== null && content !== undefined) {
+                    // Sanitize HTML content to prevent XSS attacks
+                    const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                    
+                    // Validate property exists before assignment
+                    if (propertyName in this) {
+                        this[propertyName] = sanitizedContent;
+                        
+                        // Set flag to indicate content has changed
+                        if (!this.componentDestroyed) {
+                            this.domain.isNcUpdating = true;
+                        }
+                    } else {
+                        this.loggingService.warn(`Property ${propertyName} does not exist on component`);
+                    }
+                }
+            }
+        });
+    }
+    
+    setEditorConfigDocRev(): void {
+        // Use the optimized editor helper method for all editors
+        this.configureEditableEditor(
+            this.documentReversalCommentsContainer,
+            'documentReversalCommentsModel'
+        );
+        
+        // Configure additional editors if they're available
+        if (this.ncDiscDescCommentsContainer) {
+            this.configureEditableEditor(
+                this.ncDiscDescCommentsContainer,
+                'ncDiscDescCommentsModel'
+            );
+        }
+        
+        if (this.ncDispInstContainer) {
+            this.configureEditableEditor(
+                this.ncDispInstContainer,
+                'ncDispInstModel'
+            );
+        }
+        
+        if (this.refToMemoTextContainer) {
+            this.configureEditableEditor(
+                this.refToMemoTextContainer,
+                'refToMemoTextModel'
+            );
+        }
     }
 
     isProcessEnabled(): boolean {
