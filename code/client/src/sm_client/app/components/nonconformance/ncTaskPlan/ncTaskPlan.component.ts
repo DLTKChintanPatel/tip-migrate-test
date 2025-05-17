@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SecurityContext } from "@angular/core";
+import { DomSanitizer } from "@angular/platform-browser";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -40,11 +41,16 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import DataSource from "devextreme/data/data_source";
 import { NcTaskPlan } from "src/sm_client/app/common/dataservice/domain/ncTaskPlan.model";
+import { OptimizedEditorService } from "src/sm_client/app/utils/performance/editor/optimized-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/performance/editor/optimized-editor.types";
+import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
+import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
 
 @Component({
     selector: 'nc-task-plan',
     templateUrl: './ncTaskPlan.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcTaskPlanComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -122,6 +128,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     taskPlanText: string;
     resultMtsnInProgress: number;
     resultsText: string;
+    
+    /**
+     * Configurable debounce time for editors in milliseconds
+     * Used to improve performance by reducing the frequency of updates
+     */
+    private readonly editorDebounceTime = 300;
     canAddResultsComments: boolean;
     taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
     taskPlanTemplateLower: NcTaskPlanTemplateLower[];
@@ -148,7 +160,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
 		public nonconformanceService: NonconformanceService,
-		private ncTaskPlanService: NcTaskPlanService) {
+		private ncTaskPlanService: NcTaskPlanService,
+		private cdr: ChangeDetectorRef,
+		private cdService: ChangeDetectionService,
+		private loggingService: LoggingService,
+		private optimizedEditorService: OptimizedEditorService,
+		private sanitizer: DomSanitizer) {
 		super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService);
 
             this.thisContext = this;
@@ -207,6 +224,71 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 			forceIsoDateParsing: true,
 		})
 	}
+    
+    /**
+     * Helper method to safely trigger change detection
+     * @returns true if change detection was triggered, false if component was destroyed
+     */
+    private detectChanges(): boolean {
+        return this.cdService.detectChanges(
+            this.cdr, 
+            this.componentDestroyed, 
+            'NcTaskPlan'
+        );
+    }
+    
+    /**
+     * Configures an editable HTML editor with optimized performance and consistent handling
+     * @param editorComponent The HTML editor component to configure
+     * @param propertyName The property to update with editor content
+     * @param updateMethod Optional callback method to invoke when content changes
+     * @param height Optional height for the editor (default: 250px)
+     */
+    private configureEditableEditor(
+        editorComponent: DxHtmlEditorComponent, 
+        propertyName: string,
+        updateMethod?: () => void,
+        height: number = 250
+    ): void {
+        if (!editorComponent) {
+            this.loggingService.warn(`Editor component for ${propertyName} is not available`);
+            return;
+        }
+        
+        this.optimizedEditorService.configureEditor(editorComponent, {
+            usagePattern: EditorUsagePattern.COMMENTS,
+            height: height,
+            debounceTime: this.editorDebounceTime,
+            onContentReady: () => {
+                // Check if component is still alive before updating UI
+                if (this.componentDestroyed) return;
+                
+                // Mark for change detection only when content is ready
+                this.cdr.markForCheck();
+            },
+            onContentChanged: (content) => {
+                // Only update if content is valid and component is still alive
+                if (this.componentDestroyed) return;
+                
+                if (content !== null && content !== undefined) {
+                    // Sanitize HTML content to prevent XSS attacks
+                    const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                    
+                    // Update the component property if it exists
+                    if (propertyName in this) {
+                        this[propertyName] = sanitizedContent;
+                        
+                        // Call the provided update method if specified
+                        if (updateMethod && !this.componentDestroyed) {
+                            updateMethod.call(this);
+                        }
+                    } else {
+                        this.loggingService.warn(`Property ${propertyName} does not exist on component`);
+                    }
+                }
+            }
+        });
+    }
 
 	ngAfterViewInit(): void {
 		this.ncTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTaskCodesGridContainer, this.ncTaskPlanGridGenericName, this.ncTaskPlanGrid.getGridInstance());
@@ -1644,54 +1726,33 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     setEditorConfigForTaskPlan() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.updateTaskPlanText();
-                }
-            });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.taskPlanComments, editorConfig);
+        this.configureEditableEditor(
+            this.taskPlanComments,
+            'taskPlanText',
+            this.updateTaskPlanText
+        );
     }
 
     setEditorConfigForResultText() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.updateResultText();
-                }
-            });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.resultsComments, editorConfig);
-        setHtmlConfigToComponent(this.ncTaskCodeComments, editorConfig);
+        this.configureEditableEditor(
+            this.resultsComments,
+            'resultsText',
+            this.updateResultText
+        );
     }
 
     setEditorConfigForTaskCodeSelect() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.ncTaskCodeComments, editorConfig);
+        this.configureEditableEditor(
+            this.ncTaskCodeComments,
+            'ncTaskCodeText'
+        );
     }
 
     setEditorConfigForTemplateSelect() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
+        this.configureEditableEditor(
+            this.ncTaskTemplateComments,
+            'ncTaskTemplateText'
+        );
     }
 
     openPersonApprovalGroupModal(rowIndex: number) {
