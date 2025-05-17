@@ -261,6 +261,12 @@ These optimizations ensure the ncApprovals component follows the same patterns a
     - [x] Implemented consistent pattern with null/undefined checks for content
     - [x] Applied optimized editor configuration across all editor instances
     - [x] Added performance enhancement with configurable debounce time
+  - [x] Implemented OptimizedEditorService in ncApprovals component:
+    - [x] Added proper dependency injection for OptimizedEditorService and DomSanitizer
+    - [x] Created helper methods for configuring different editor types (editable, read-only)
+    - [x] Updated setEditorConfig method to use the optimized service
+    - [x] Added sanitization and null/undefined checks for content
+    - [x] Implemented consistent pattern with the other NC components
   - [ ] Future implementation items (LOW severity issues):
     - [ ] Use enum for feature names and component status keys to enforce consistency
     - [ ] Add more element existence checks in animation frame callbacks

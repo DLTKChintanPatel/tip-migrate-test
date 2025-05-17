@@ -1,4 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, SecurityContext } from "@angular/core";
+import { DomSanitizer } from "@angular/platform-browser";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -32,6 +33,8 @@ import { Observable, Observer, Subscription } from "rxjs";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { ResourceManagementService } from "src/sm_client/app/utils/performance/resource-management.service";
 import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
+import { OptimizedEditorService } from "src/sm_client/app/utils/performance/editor/optimized-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/performance/editor/optimized-editor.types";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
@@ -48,8 +51,82 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     /** Array to track timers for cleanup */
     private cleanupTimers: number[] = [];
     
+    // Model properties for editor content
+    private approvalCommentsModel: string = '';
+    private instructionCommentsModel: string = '';
+    
     // Using standardized SubSink from BaseComponentController
     // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
+    
+    /**
+     * Configurable debounce time for editors in milliseconds
+     * Used to improve performance by reducing the frequency of updates
+     */
+    private readonly editorDebounceTime = 300;
+    /**
+     * Type-safe property names for model binding
+     */
+    private readonly MODEL_PROPERTIES = {
+        approvalComments: 'approvalCommentsModel',
+        instructionComments: 'instructionCommentsModel'
+    } as const;
+    
+    /**
+     * Configures an editable HTML editor component with comments-style settings
+     * Using type-safe approach for property access
+     * @param editorComponent The HTML editor component to configure
+     * @param propertyName Property name from MODEL_PROPERTIES
+     * @param height Optional height for the editor (defaults to 250px)
+     */
+    private configureEditableCommentsEditor(
+        editorComponent: DxHtmlEditorComponent, 
+        propertyName: keyof typeof this.MODEL_PROPERTIES,
+        height: number = 250
+    ): void {
+        if (!editorComponent) {
+            this.loggingService.warn(`Editor component ${propertyName} is not available`);
+            return;
+        }
+        
+        this.optimizedEditorService.configureEditor(editorComponent, {
+            usagePattern: EditorUsagePattern.COMMENTS,
+            height: height,
+            debounceTime: this.editorDebounceTime,
+            onContentReady: () => {
+                // Check if component is still alive before updating UI
+                if (this.componentDestroyed) return;
+                
+                // Mark for change detection only when content is ready
+                this.cdr.markForCheck();
+            },
+            onContentChanged: (content) => {
+                // Only update if content is valid and component is still alive
+                if (this.componentDestroyed) return;
+                
+                if (content !== null && content !== undefined) {
+                    // Sanitize HTML content to prevent XSS attacks
+                    const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                    if (sanitizedContent) {
+                        // Use the mapped property name from our type-safe mapping
+                        const modelProperty = this.MODEL_PROPERTIES[propertyName];
+                        
+                        // Validate property exists before assignment
+                        if (modelProperty in this) {
+                            this[modelProperty] = sanitizedContent;
+                        } else {
+                            this.loggingService.warn(`Property ${modelProperty} does not exist on component`);
+                        }
+                        
+                        // Check again if component is still alive before calling dataModified
+                        if (!this.componentDestroyed) {
+                            this.dataModified();
+                        }
+                    }
+                }
+            }
+        });
+    }
+
 
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
 	@ViewChild('ncApprovalsGrid') ncApprovalsGrid: GridComponent;
@@ -103,7 +180,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
         private loggingService: LoggingService,
-        private resourceManagement: ResourceManagementService
+        private resourceManagement: ResourceManagementService,
+        private optimizedEditorService: OptimizedEditorService,
+        private sanitizer: DomSanitizer
     ) {
         super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
         
@@ -1708,14 +1787,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     setEditorConfig() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.approvalComments, editorConfig);
-        setHtmlConfigToComponent(this.instructionComments, editorConfig);
+        // Configure approval and instruction comments with editable editors
+        // Use type-safe property names and consistent height with debounce time
+        this.configureEditableCommentsEditor(this.approvalComments, 'approvalComments', 200);
+        this.configureEditableCommentsEditor(this.instructionComments, 'instructionComments', 200);
     }
 
 	showNcApprovalsWarning(message?: string): void {
