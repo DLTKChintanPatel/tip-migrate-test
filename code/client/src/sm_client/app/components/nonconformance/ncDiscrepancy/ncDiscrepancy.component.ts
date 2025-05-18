@@ -8,7 +8,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
-import { OptimizedEditorService, EditorUsagePattern } from "src/sm_client/app/utils/performance/editor";
+import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { NcDiscrepancyService } from "./ncDiscrepancy.service";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -319,7 +320,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
         private observableFactory: ObservableFactoryService,
-        private optimizedEditorService: OptimizedEditorService,
+        private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer) {
 		super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
 
@@ -4823,7 +4824,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
      * @param editorComponent The HTML editor component to configure
      */
     private configureReadOnlyEditor(editorComponent: DxHtmlEditorComponent): void {
-        this.optimizedEditorService.configureEditor(editorComponent, {
+        this.richTextEditorService.configureEditor(editorComponent, {
             usagePattern: EditorUsagePattern.READ_ONLY,
             height: 250,
             onContentReady: (e) => {
@@ -4835,7 +4836,23 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     setEditorConfigForStandardDisp(): void {
         // Use helper method to configure editor with read-only settings
-        this.configureReadOnlyEditor(this.standardDispCommentsComponent);
+        // Use data-aware initialization to prevent race conditions
+        if (this.standardDispCommentsComponent) {
+            this.richTextEditorService.initializeWhenDataReady({
+                editor: this.standardDispCommentsComponent,
+                options: {
+                    usagePattern: EditorUsagePattern.READ_ONLY,
+                    height: 250,
+                    onContentReady: (e) => {
+                        this.cdr.markForCheck();
+                    }
+                },
+                isDataLoaded: this.ncRecord != null && this.ncLineItem != null,
+                onInitialized: () => {
+                    this.cdr.markForCheck();
+                }
+            });
+        }
     }
 
     /**
@@ -4967,10 +4984,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
      * @param modelProperty The name of the model property to update
      */
     private configureEditableEditor(editorComponent: DxHtmlEditorComponent, modelProperty: 'caCommentsModel' | 'causeCommentsModel'): void {
-        this.optimizedEditorService.configureEditor(editorComponent, {
+        this.richTextEditorService.configureEditor(editorComponent, {
             usagePattern: EditorUsagePattern.COMMENTS,
             height: 250,
             debounceTime: this.editorDebounceTime, // Configurable debouncing for better input performance
+            skipSanitizationDuringTyping: true, // Skip sanitization during typing for better performance
             onContentReady: (e) => {
                 // Mark for change detection after content is ready
                 this.cdr.markForCheck();
@@ -4979,6 +4997,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 // Handle content changes with improved performance
                 // Sanitize HTML content to prevent XSS attacks
                 if (content !== null && content !== undefined) {
+                    // Always ensure sanitization is applied before saving to model
                     this[modelProperty] = this.sanitizer.sanitize(SecurityContext.HTML, content);
                     this.dataModified();
                 }
