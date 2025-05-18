@@ -29,12 +29,9 @@ import { auditIdentificationState } from './auditIdentification/auditIdentificat
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { isNullOrUndefined } from '@uirouter/core';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
-import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { AuditListComponent } from './auditList/auditList.component';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
-import { Subscription } from 'rxjs';
 import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
 import { getCustomerName } from '../../utils/customerUtils';
 import { isNullOrEmptyString } from '../../utils/objectUtils';
@@ -125,7 +122,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         super.onInit();
         const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
 		this.domain.previousState = fromState;
-        this.loadAndPopulateCodesInDomain();
+        this.loadFracasIdentifier();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         super.activate();
     }
