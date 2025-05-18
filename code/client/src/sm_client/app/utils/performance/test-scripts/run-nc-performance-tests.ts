@@ -261,7 +261,9 @@ export class NCPerformanceTestRunner {
     } {
         const result = {
             componentRenderTimes: {} as Record<string, number>,
-            inputResponseTimes: {} as Record<string, number>
+            inputResponseTimes: {} as Record<string, number>,
+            avgKeystrokeTime: 0,
+            avgRenderTime: 0
         };
         
         // Extract average keystroke response time

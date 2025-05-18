@@ -502,6 +502,97 @@ export class RichTextEditorService implements OnDestroy {
   }
   
   /**
+   * Refreshes the content of an editor without reinitializing it completely
+   * Used when the editor is already initialized but data changes need to be reflected
+   * 
+   * @param editor The HTML editor component to refresh
+   * @param content The new content to set
+   * @param options Optional configuration for the refresh operation
+   * @returns True if the refresh operation was successful, false otherwise
+   */
+  /**
+   * Refreshes the content of an editor without reinitializing it completely
+   * Used when the editor is already initialized but data changes need to be reflected
+   * 
+   * @param editor The HTML editor component to refresh
+   * @param content The new content to set
+   * @param options Optional configuration for the refresh operation
+   * @param componentDestroyed Optional flag to check if the parent component has been destroyed
+   * @returns True if the refresh operation was successful, false otherwise
+   */
+  refreshContent(editor: DxHtmlEditorComponent, content: string, options?: {
+    triggerChange?: boolean; // Whether to trigger change handlers (default: false)
+    markDirty?: boolean;     // Whether to mark the form control as dirty (default: false)
+    componentDestroyed?: boolean; // Whether the parent component has been destroyed
+  }): boolean {
+    try {
+      // Check if the component has been destroyed
+      if (options?.componentDestroyed) {
+        this.loggingService.warn('Not refreshing content for editor with destroyed component', {}, LogCategory.EDITOR);
+        return false;
+      }
+      
+      if (!editor) {
+        this.loggingService.error('Cannot refresh content for null or undefined editor instance', {}, LogCategory.EDITOR);
+        return false;
+      }
+      
+      // Skip if editor hasn't been properly initialized
+      if (!editor.instance) {
+        this.loggingService.warn('Editor instance not available for content refresh', {}, LogCategory.EDITOR);
+        return false;
+      }
+      
+      // Set the content in DevExtreme API
+      this.ngZone.run(() => {
+        try {
+          // Check again if editor instance is still valid (could be destroyed during zone entry)
+          if (!editor || !editor.instance) {
+            this.loggingService.warn('Editor no longer available during content refresh', {}, LogCategory.EDITOR);
+            return false;
+          }
+          
+          // Editor will handle HTML sanitization internally
+          editor.instance.option('value', content || '');
+          
+          // Trigger change handlers if requested
+          if (options?.triggerChange && editor.onValueChanged) {
+            const event = { 
+              component: editor.instance, 
+              value: content || '',
+              previousValue: editor.instance.option('value') 
+            };
+            
+            // Handle different types of event handlers
+            if (typeof editor.onValueChanged === 'function') {
+              (editor.onValueChanged as any)(event);
+            } else if (typeof editor.onValueChanged === 'object' && 
+                       editor.onValueChanged && 
+                       typeof (editor.onValueChanged as any).emit === 'function') {
+              (editor.onValueChanged as any).emit(event);
+            }
+          }
+          
+          // Log the operation at debug level
+          this.loggingService.debug('Editor content refreshed', { 
+            hasContent: !!content,
+            contentLength: content?.length || 0,
+            options
+          }, LogCategory.EDITOR);
+        } catch (error) {
+          this.loggingService.error('Error setting editor content', error, LogCategory.EDITOR);
+          return false;
+        }
+      });
+      
+      return true;
+    } catch (error) {
+      this.loggingService.error('Error refreshing editor content', error, LogCategory.EDITOR);
+      return false;
+    }
+  }
+  
+  /**
    * Sets up debounced input handling for the editor to improve performance
    * 
    * This method creates a debounced event handler for the editor's text-change events.

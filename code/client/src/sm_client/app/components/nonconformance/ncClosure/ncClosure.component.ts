@@ -33,8 +33,8 @@ import { Observable, from, EMPTY, Subscription } from "rxjs";
 import { switchMap, catchError, finalize } from "rxjs/operators";
 import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
-import { OptimizedEditorService } from "src/sm_client/app/utils/performance/editor/optimized-editor.service";
-import { EditorUsagePattern } from "src/sm_client/app/utils/performance/editor/optimized-editor.types";
+import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { NclineCls } from "src/sm_client/app/common/dataservice/domain/nclineCls.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -185,7 +185,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
         private loggingService: LoggingService,
-        private optimizedEditorService: OptimizedEditorService,
+        private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer) {
 		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
 
@@ -1350,16 +1350,54 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
             if (clMemoText) {
                 this.ncLineItem.clsCommentsText = clMemoText;
+                
+                // Refresh editor content if it's initialized
+                if (this.standardClosureComments) {
+                    this.richTextEditorService.refreshContent(
+                        this.standardClosureComments,
+                        clMemoText || '',
+                        { 
+                            triggerChange: false,
+                            componentDestroyed: this.componentDestroyed 
+                        }
+                    );
+                }
+                
                 return Promise.resolve();
             } else {
                 return firstValueFrom(this.ncClosureService.getMemoText(descriptionMemoReqDto))
                     .then(data => {
                         this.ncLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
+                        
+                        // Refresh editor content if it's initialized
+                        if (this.standardClosureComments) {
+                            this.richTextEditorService.refreshContent(
+                                this.standardClosureComments,
+                                data.text || '',
+                                { 
+                                    triggerChange: false,
+                                    componentDestroyed: this.componentDestroyed 
+                                }
+                            );
+                        }
                     });
             }
         } else {
             this.ncLineItem.clsCommentsText = "";
+            
+            // Clear editor content if it's initialized
+            if (this.standardClosureComments) {
+                this.richTextEditorService.refreshContent(
+                    this.standardClosureComments,
+                    '',
+                    { 
+                        triggerChange: false,
+                        componentDestroyed: this.componentDestroyed 
+                    }
+                );
+            }
+            
             return Promise.resolve();
         }
     }
@@ -1881,9 +1919,33 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.ncClosureService.getMemoText(standardClosureMemoReqDto)
                 .subscribe(data => {
                     this.standardClosureModalValue = data.text;
+                    
+                    // Refresh editor content if it's initialized
+                    if (this.standardClosureComments) {
+                        this.richTextEditorService.refreshContent(
+                            this.standardClosureComments,
+                            data.text || '',
+                            { 
+                                triggerChange: false,
+                                componentDestroyed: this.componentDestroyed 
+                            }
+                        );
+                    }
                 });
         } else {
             this.standardClosureModalValue = '';
+            
+            // Clear editor content if it's initialized
+            if (this.standardClosureComments) {
+                this.richTextEditorService.refreshContent(
+                    this.standardClosureComments,
+                    '',
+                    { 
+                        triggerChange: false,
+                        componentDestroyed: this.componentDestroyed 
+                    }
+                );
+            }
         }
         this.standardClosureAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
@@ -2129,47 +2191,96 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             return;
         }
         
-        this.optimizedEditorService.configureEditor(editorComponent, {
-            usagePattern: EditorUsagePattern.COMMENTS,
-            height: height,
-            debounceTime: this.editorDebounceTime,
-            onContentReady: () => {
-                // Check if component is still alive before updating UI
-                if (this.componentDestroyed) return;
-                
-                // Mark for change detection only when content is ready
-                this.cdr.markForCheck();
+        this.richTextEditorService.initializeWhenDataReady({
+            editor: editorComponent,
+            options: {
+                usagePattern: EditorUsagePattern.COMMENTS,
+                height: height,
+                debounceTime: this.editorDebounceTime,
+                skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
+                onContentReady: () => {
+                    // Check if component is still alive before updating UI
+                    if (this.componentDestroyed) return;
+                    
+                    // Mark for change detection only when content is ready
+                    this.cdr.markForCheck();
+                },
+                onContentChanged: (content) => {
+                    // Only update if content is valid and component is still alive
+                    if (this.componentDestroyed) return;
+                    
+                    if (content !== null && content !== undefined) {
+                        // Sanitize HTML content to prevent XSS attacks
+                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                        
+                        // Validate property exists before assignment
+                        if (propertyName in this) {
+                            this[propertyName] = sanitizedContent;
+                        } else {
+                            this.loggingService.warn(`Property ${propertyName} does not exist on component`);
+                        }
+                        
+                        // Check again if component is still alive before calling dataModified
+                        if (!this.componentDestroyed) {
+                            this.dataModified();
+                        }
+                    }
+                },
+                initialContent: propertyName && this[propertyName] ? this[propertyName] : ''
             },
-            onContentChanged: (content) => {
-                // Only update if content is valid and component is still alive
-                if (this.componentDestroyed) return;
-                
-                if (content !== null && content !== undefined) {
-                    // Sanitize HTML content to prevent XSS attacks
-                    const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                    
-                    // Validate property exists before assignment
-                    if (propertyName in this) {
-                        this[propertyName] = sanitizedContent;
-                    } else {
-                        this.loggingService.warn(`Property ${propertyName} does not exist on component`);
-                    }
-                    
-                    // Check again if component is still alive before calling dataModified
-                    if (!this.componentDestroyed) {
-                        this.dataModified();
-                    }
+            isDataLoaded: true,
+            onInitialized: () => {
+                if (!this.componentDestroyed) {
+                    this.cdr.markForCheck();
                 }
+            },
+            onError: (error) => {
+                this.loggingService.error(`Error initializing ${propertyName} editor`, error);
             }
         });
     }
     
     setEditorConfigForStandardCls(): void {
-        // Configure standard closure comments with optimized editor
-        this.configureEditableEditor(
-            this.standardClosureComments,
-            'standardClosureCommentsModel'
-        );
+        // Configure standard closure comments with standardized editor
+        if (this.standardClosureComments) {
+            this.richTextEditorService.initializeWhenDataReady({
+                editor: this.standardClosureComments,
+                options: {
+                    usagePattern: EditorUsagePattern.COMMENTS,
+                    height: 250,
+                    debounceTime: this.editorDebounceTime,
+                    skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
+                    onContentReady: () => {
+                        // Check if component is still alive before updating UI
+                        if (this.componentDestroyed) return;
+                        this.cdr.markForCheck();
+                    },
+                    onContentChanged: (content) => {
+                        // Only update if content is valid and component is still alive
+                        if (this.componentDestroyed) return;
+                        
+                        if (content !== null && content !== undefined) {
+                            // Sanitize HTML content to prevent XSS attacks
+                            const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                            if (sanitizedContent) {
+                                this.standardClosureCommentsModel = sanitizedContent;
+                                this.dataModified();
+                            }
+                        }
+                    },
+                    initialContent: this.standardClosureCommentsModel || ''
+                },
+                isDataLoaded: this.ncLineItem != null,
+                onInitialized: () => {
+                    if (!this.componentDestroyed) {
+                        this.cdr.markForCheck();
+                    }
+                },
+                onError: (error) => {
+                    this.loggingService.error('Error initializing standard closure editor', error);
+                }
+            });
+        }
     }
 
     clickWarningYesDynamic(): void {

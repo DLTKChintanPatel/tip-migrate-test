@@ -200,6 +200,21 @@ private setupLegacyEventHandling(editorId: string): void {
 - Legacy support code adds ~4KB until Phase 2 completion
 - Lazy loading will eventually mitigate most bundle size concerns
 
+### 6. TypeScript Compilation Constraints
+
+- **CRITICAL**: All code changes must pass TypeScript compilation checks using `npx tsc --skipLibCheck --noEmit`
+- Run this verification after EVERY file change before committing
+- Common issues to watch for:
+  - Generic type parameters must be properly constrained
+  - Return types must be explicitly declared for all public methods
+  - Type assertions should be avoided where possible
+  - Nullable types must be handled with proper null checks
+  - Event handler types must match the expected signatures
+  - Observable chains must maintain type safety throughout
+  - Avoid any usage except in very specific interface boundaries
+  - Object literals must satisfy their interface requirements
+  - Array types must be consistently typed (T[] vs Array<T>)
+
 ## Testing Guidance for Developers
 
 ### 1. Performance Testing

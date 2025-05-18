@@ -26,8 +26,8 @@ import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.ty
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
-import { OptimizedEditorService } from '../../utils/performance/editor/optimized-editor.service';
-import { EditorUsagePattern } from '../../utils/performance/editor/optimized-editor.types';
+import { RichTextEditorService } from '../../utils/editor/rich-text-editor.service';
+import { EditorUsagePattern } from '../../utils/editor/rich-text-editor.types';
 import { NcReverseRequestDTO } from '../../common/dataservice/dto/ncReverseRequestDTO.model';
 import { GApprGroupsToLoginRel } from '../../common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -295,7 +295,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         private resourceManager: ResourceManagementService,
         private cdService: ChangeDetectionService,
         private loggingService: LoggingService,
-        private optimizedEditorService: OptimizedEditorService,
+        private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer
     ) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
@@ -1854,7 +1854,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return;
         }
         
-        this.optimizedEditorService.configureEditor(editorComponent, {
+        this.richTextEditorService.configureEditor(editorComponent, {
             usagePattern: EditorUsagePattern.COMMENTS,
             height: height,
             debounceTime: this.editorDebounceTime,

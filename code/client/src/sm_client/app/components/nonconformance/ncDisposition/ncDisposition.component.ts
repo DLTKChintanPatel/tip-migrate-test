@@ -12,8 +12,8 @@ import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/gr
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { OptimizedEditorService } from "src/sm_client/app/utils/performance/editor/optimized-editor.service";
-import { EditorUsagePattern } from "src/sm_client/app/utils/performance/editor/optimized-editor.types";
+import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/defectCodeResponseDTO.model";
@@ -256,29 +256,54 @@ private detectChanges(): boolean {
      * @param propertyName Optional property name to update when content changes
      * @param height Optional height for the editor (defaults to 250px)
      */
+    /**
+     * Configures an editable HTML editor component with comments-style settings
+     * Using the standardized editor configuration for consistent behavior
+     * @param editorComponent The HTML editor component to configure
+     * @param propertyName Property name to update with content changes
+     * @param height Optional height for the editor (defaults to 250px)
+     */
     private configureEditableCommentsEditor(
         editorComponent: DxHtmlEditorComponent, 
         propertyName?: string,
         height: number = 250
     ): void {
-        this.optimizedEditorService.configureEditor(editorComponent, {
-            usagePattern: EditorUsagePattern.COMMENTS,
-            height: height,
-            debounceTime: this.editorDebounceTime,
-            onContentReady: () => {
-                // Mark for change detection only when content is ready
-                this.cdr.markForCheck();
+        this.richTextEditorService.initializeWhenDataReady({
+            editor: editorComponent,
+            options: {
+                usagePattern: EditorUsagePattern.COMMENTS,
+                height: height,
+                debounceTime: this.editorDebounceTime,
+                skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
+                onContentReady: () => {
+                    // Mark for change detection only when content is ready
+                    if (!this.componentDestroyed) {
+                        this.cdr.markForCheck();
+                    }
+                },
+                onContentChanged: (content) => {
+                    // Only update if content is valid and component is still alive
+                    if (this.componentDestroyed) return;
+                    
+                    if (content !== null && content !== undefined && propertyName) {
+                        // Sanitize HTML content to prevent XSS attacks
+                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                        if (sanitizedContent || content === '') {
+                            this[propertyName] = sanitizedContent;
+                            this.dataModified();
+                        }
+                    }
+                },
+                initialContent: propertyName && this[propertyName] ? this[propertyName] : ''
             },
-            onContentChanged: (content) => {
-                // Only update if content is valid and component is still alive
-                if (this.componentDestroyed) return;
-                
-                if (content !== null && content !== undefined && propertyName) {
-                    // Sanitize HTML content to prevent XSS attacks
-                    const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                    this[propertyName] = sanitizedContent;
-                    this.dataModified();
+            isDataLoaded: true,
+            onInitialized: () => {
+                if (!this.componentDestroyed) {
+                    this.cdr.markForCheck();
                 }
+            },
+            onError: (error) => {
+                this.loggingService.error('Error initializing editor', error);
             }
         });
     }
@@ -288,16 +313,33 @@ private detectChanges(): boolean {
      * @param editorComponent The HTML editor component to configure
      * @param height Optional height for the editor (defaults to 250px)
      */
+    /**
+     * Configures a read-only HTML editor component with standard settings
+     * Using the standardized editor configuration for consistent behavior
+     * @param editorComponent The HTML editor component to configure
+     * @param height Optional height for the editor (defaults to 250px)
+     */
     private configureReadOnlyEditor(
         editorComponent: DxHtmlEditorComponent,
         height: number = 250
     ): void {
-        this.optimizedEditorService.configureEditor(editorComponent, {
-            usagePattern: EditorUsagePattern.READ_ONLY,
-            height: height,
-            onContentReady: () => {
-                // Mark for change detection only when content is ready
-                this.cdr.markForCheck();
+        this.richTextEditorService.initializeWhenDataReady({
+            editor: editorComponent,
+            options: {
+                usagePattern: EditorUsagePattern.READ_ONLY,
+                height: height,
+                onContentReady: () => {
+                    // Mark for change detection only when content is ready
+                    if (!this.componentDestroyed) {
+                        this.cdr.markForCheck();
+                    }
+                }
+            },
+            isDataLoaded: true,
+            onInitialized: () => {
+                if (!this.componentDestroyed) {
+                    this.cdr.markForCheck();
+                }
             }
         });
     }
@@ -549,7 +591,7 @@ private detectChanges(): boolean {
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
         private loggingService: LoggingService,
-        private optimizedEditorService: OptimizedEditorService,
+        private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer) {
 		super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService);
 		
@@ -4853,6 +4895,18 @@ private detectChanges(): boolean {
         this.ncDispositionService.getMemoText(actionNeededMemoRequest)
             .subscribe(result => {
                 this.actionNeededMemo = this.originalActionNeededMemo = result.text;
+                
+                // Refresh editor content if it's initialized
+                if (this.actionNeededComments) {
+                    this.richTextEditorService.refreshContent(
+                        this.actionNeededComments,
+                        result.text || '',
+                        { 
+                            triggerChange: false,
+                            componentDestroyed: this.componentDestroyed 
+                        }
+                    );
+                }
             });
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
 
@@ -4866,6 +4920,18 @@ private detectChanges(): boolean {
         this.ncDispositionService.getMemoText(actionTakenMemoRequest)
             .subscribe(result => {
                 this.actionTakenMemo = this.originalActionTakenMemo = result.text;
+                
+                // Refresh editor content if it's initialized
+                if (this.actionTakenComments) {
+                    this.richTextEditorService.refreshContent(
+                        this.actionTakenComments,
+                        result.text || '',
+                        { 
+                            triggerChange: false,
+                            componentDestroyed: this.componentDestroyed 
+                        }
+                    );
+                }
             });
         this.actionTakenAttachSettings.attachmentGrp = data.attachmentGrpActionTaken;
 
@@ -4880,6 +4946,18 @@ private detectChanges(): boolean {
         this.ncDispositionService.getMemoText(ncDescriptionMemoRequest)
             .subscribe(result => {
                 this.ncDescription = this.originalNcDescriptionMemo = result.text;
+                
+                // Refresh editor content if it's initialized
+                if (this.ncDescriptionComments) {
+                    this.richTextEditorService.refreshContent(
+                        this.ncDescriptionComments,
+                        result.text || '',
+                        { 
+                            triggerChange: false,
+                            componentDestroyed: this.componentDestroyed 
+                        }
+                    );
+                }
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;
         this.previousNcDescriptionAttachmentGrp = this.descriptionAttachGrp;
@@ -5310,6 +5388,18 @@ private detectChanges(): boolean {
             memoTextPromise = firstValueFrom(this.ncDispositionService.getMemoText(standardDispoMemoReqDto))
                 .then(data => {
                     this.standardDispoModalValue = data.text;
+                    
+                    // Refresh editor content if it's initialized
+                    if (this.standardDispoComments) {
+                        this.richTextEditorService.refreshContent(
+                            this.standardDispoComments,
+                            data.text || '',
+                            { 
+                                triggerChange: false,
+                                componentDestroyed: this.componentDestroyed 
+                            }
+                        );
+                    }
                 });
         } else {
             this.standardDispoModalValue = '';
@@ -5634,15 +5724,24 @@ private detectChanges(): boolean {
         }
     }
 
+    /**
+     * Configures the NC description editor with appropriate settings
+     * Uses data-aware initialization to prevent race conditions
+     */
     setEditorConfigForNcDesc(): void {
-        // Configure NC description comments with optimized editor
+        // Configure NC description comments with standardized editor
         if (this.ncDescriptionComments) {
-            this.optimizedEditorService.configureEditor(this.ncDescriptionComments, {
+            this.richTextEditorService.initializeWhenDataReady({
+                editor: this.ncDescriptionComments,
+                options: {
                 usagePattern: EditorUsagePattern.COMMENTS,
                 height: 250,
                 debounceTime: this.editorDebounceTime,
                 readOnly: this.ncDescriptionMemoIsReadOnly,
+                skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
                 onContentReady: () => {
+                    // Check if component is still alive before updating UI
+                    if (this.componentDestroyed) return;
                     this.cdr.markForCheck();
                 },
                 onContentChanged: (content) => {
@@ -5660,94 +5759,209 @@ private detectChanges(): boolean {
                             this.dataModified();
                         }
                     }
+                },
+                initialContent: this.ncDescription || ''
+            },
+            isDataLoaded: this.ncLineItem != null,
+            onInitialized: () => {
+                if (!this.componentDestroyed) {
+                    this.cdr.markForCheck();
                 }
+            },
+            onError: (error) => {
+                this.loggingService.error('Error initializing NC description editor', error);
+            }
             });
         }
     }
 
+    /**
+     * Configures the Action Needed memo editor with standardized configuration
+     * Uses data-aware initialization to prevent race conditions
+     */
     setEditorConfigForActionNeededMemo(): void {
-        // Configure action needed memo with optimized editor
+        // Configure action needed memo with standardized editor
         if (this.actionNeededComments) {
-            this.optimizedEditorService.configureEditor(this.actionNeededComments, {
-                usagePattern: EditorUsagePattern.COMMENTS,
-                height: 250,
-                debounceTime: this.editorDebounceTime,
-                readOnly: this.actionNeededMemoIsReadOnly,
-                onContentReady: () => {
-                    this.cdr.markForCheck();
-                },
-                onContentChanged: (content) => {
-                    // Only update if content is valid and component is still alive
-                    if (this.componentDestroyed) return;
-                    
-                    // Mark NC as updating when content changes
-                    this.domain.isNcUpdating = true;
-                    
-                    if (content !== null && content !== undefined) {
-                        // Sanitize HTML content to prevent XSS attacks
-                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                        if (sanitizedContent) {
-                            this.actionNeededMemo = sanitizedContent;
-                            this.dataModified();
+            this.richTextEditorService.initializeWhenDataReady({
+                editor: this.actionNeededComments,
+                options: {
+                    usagePattern: EditorUsagePattern.COMMENTS,
+                    height: 250,
+                    debounceTime: this.editorDebounceTime,
+                    readOnly: this.actionNeededMemoIsReadOnly,
+                    skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
+                    onContentReady: () => {
+                        // Check if component is still alive before updating UI
+                        if (this.componentDestroyed) return;
+                        this.cdr.markForCheck();
+                    },
+                    onContentChanged: (content) => {
+                        // Only update if content is valid and component is still alive
+                        if (this.componentDestroyed) return;
+                        
+                        // Mark NC as updating when content changes
+                        this.domain.isNcUpdating = true;
+                        
+                        if (content !== null && content !== undefined) {
+                            // Sanitize HTML content to prevent XSS attacks
+                            const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                            if (sanitizedContent) {
+                                this.actionNeededMemo = sanitizedContent;
+                                this.dataModified();
+                            }
                         }
+                    },
+                    initialContent: this.actionNeededMemo || ''
+                },
+                isDataLoaded: this.ncLineItem != null,
+                onInitialized: () => {
+                    if (!this.componentDestroyed) {
+                        this.cdr.markForCheck();
                     }
+                },
+                onError: (error) => {
+                    this.loggingService.error('Error initializing Action Needed memo editor', error);
                 }
             });
         }
     }
 
+    /**
+     * Configures the Action Taken memo editor with standardized configuration
+     * Uses data-aware initialization to prevent race conditions
+     */
     setEditorConfigForActionTakenMemo(): void {
-        // Configure action taken memo with optimized editor
+        // Configure action taken memo with standardized editor
         if (this.actionTakenComments) {
-            this.optimizedEditorService.configureEditor(this.actionTakenComments, {
-                usagePattern: EditorUsagePattern.COMMENTS,
-                height: 250,
-                debounceTime: this.editorDebounceTime,
-                readOnly: this.actionTakenMemoIsReadOnly,
-                onContentReady: () => {
-                    this.cdr.markForCheck();
-                },
-                onContentChanged: (content) => {
-                    // Only update if content is valid and component is still alive
-                    if (this.componentDestroyed) return;
-                    
-                    // Mark NC as updating when content changes
-                    this.domain.isNcUpdating = true;
-                    
-                    if (content !== null && content !== undefined) {
-                        // Sanitize HTML content to prevent XSS attacks
-                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                        if (sanitizedContent) {
-                            this.actionTakenMemo = sanitizedContent;
-                            this.dataModified();
+            this.richTextEditorService.initializeWhenDataReady({
+                editor: this.actionTakenComments,
+                options: {
+                    usagePattern: EditorUsagePattern.COMMENTS,
+                    height: 250,
+                    debounceTime: this.editorDebounceTime,
+                    readOnly: this.actionTakenMemoIsReadOnly,
+                    skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
+                    onContentReady: () => {
+                        // Check if component is still alive before updating UI
+                        if (this.componentDestroyed) return;
+                        this.cdr.markForCheck();
+                    },
+                    onContentChanged: (content) => {
+                        // Only update if content is valid and component is still alive
+                        if (this.componentDestroyed) return;
+                        
+                        // Mark NC as updating when content changes
+                        this.domain.isNcUpdating = true;
+                        
+                        if (content !== null && content !== undefined) {
+                            // Sanitize HTML content to prevent XSS attacks
+                            const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                            if (sanitizedContent) {
+                                this.actionTakenMemo = sanitizedContent;
+                                this.dataModified();
+                            }
                         }
+                    },
+                    initialContent: this.actionTakenMemo || ''
+                },
+                isDataLoaded: this.ncLineItem != null,
+                onInitialized: () => {
+                    if (!this.componentDestroyed) {
+                        this.cdr.markForCheck();
                     }
+                },
+                onError: (error) => {
+                    this.loggingService.error('Error initializing Action Taken memo editor', error);
                 }
             });
         }
     }
 
     setEditorConfigForAddLetterNcDescription(): void {
-        // Configure add letter NC description with editable editor
+        // Configure add letter NC description with standardized editor
         if (this.addLetterNcDescriptionComments) {
-            this.configureEditableCommentsEditor(
-                this.addLetterNcDescriptionComments,
-                'addLetterNcDescriptionCommentsModel'
-            );
+            this.richTextEditorService.initializeWhenDataReady({
+                editor: this.addLetterNcDescriptionComments,
+                options: {
+                    usagePattern: EditorUsagePattern.COMMENTS,
+                    height: 250,
+                    skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
+                    onContentReady: () => {
+                        // Check if component is still alive before updating UI
+                        if (this.componentDestroyed) return;
+                        this.cdr.markForCheck();
+                    },
+                    onContentChanged: (content) => {
+                        // Only update if content is valid and component is still alive
+                        if (this.componentDestroyed) return;
+                        
+                        if (content !== null && content !== undefined) {
+                            // Sanitize HTML content to prevent XSS attacks
+                            const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                            if (sanitizedContent) {
+                                this.addLetterNcDescription = sanitizedContent;
+                                this.dataModified();
+                            }
+                        }
+                    },
+                    initialContent: this.addLetterNcDescription || ''
+                },
+                isDataLoaded: true, // This form is shown on demand, so data is always ready
+                onInitialized: () => {
+                    if (!this.componentDestroyed) {
+                        this.cdr.markForCheck();
+                    }
+                },
+                onError: (error) => {
+                    this.loggingService.error('Error initializing add letter description editor', error);
+                }
+            });
         }
     }
 
     setEditorConfigForActionNeededMemoAudit(): void {
-        // Configure action needed audit comments as read-only
+        // Configure action needed audit comments with standardized read-only editor
         if (this.actionNeededAuditComments) {
-            this.configureReadOnlyEditor(this.actionNeededAuditComments);
+            this.richTextEditorService.initializeWhenDataReady({
+                editor: this.actionNeededAuditComments,
+                options: {
+                    usagePattern: EditorUsagePattern.READ_ONLY,
+                    height: 250,
+                    onContentReady: () => {
+                        if (this.componentDestroyed) return;
+                        this.cdr.markForCheck();
+                    }
+                },
+                isDataLoaded: true, // Audit data is loaded as needed
+                onInitialized: () => {
+                    if (!this.componentDestroyed) {
+                        this.cdr.markForCheck();
+                    }
+                }
+            });
         }
     }
 
     setEditorConfigForActionTakenMemoAudit(): void {
-        // Configure action taken audit comments as read-only
+        // Configure action taken audit comments with standardized read-only editor
         if (this.actionTakenAuditComments) {
-            this.configureReadOnlyEditor(this.actionTakenAuditComments);
+            this.richTextEditorService.initializeWhenDataReady({
+                editor: this.actionTakenAuditComments,
+                options: {
+                    usagePattern: EditorUsagePattern.READ_ONLY,
+                    height: 250,
+                    onContentReady: () => {
+                        if (this.componentDestroyed) return;
+                        this.cdr.markForCheck();
+                    }
+                },
+                isDataLoaded: true, // Audit data is loaded as needed
+                onInitialized: () => {
+                    if (!this.componentDestroyed) {
+                        this.cdr.markForCheck();
+                    }
+                }
+            });
         }
     }
 
@@ -5790,6 +6004,19 @@ private detectChanges(): boolean {
                                             this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                         } else {
                                             this.closureCommentsModel = data1.text;
+                                            
+                                            // Refresh editor content if it's initialized
+                                            if (this.closureComments) {
+                                                this.richTextEditorService.refreshContent(
+                                                    this.closureComments,
+                                                    data1.text || '',
+                                                    { 
+                                                        triggerChange: false,
+                                                        componentDestroyed: this.componentDestroyed 
+                                                    }
+                                                );
+                                            }
+                                            
                                             this.detectChanges(); // Ensure UI updates
                                         }
                                     },

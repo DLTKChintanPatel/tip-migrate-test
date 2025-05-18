@@ -4910,6 +4910,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         this.cdr.markForCheck(); // Trigger change detection after error
                                     } else {
                                         this.causeCommentsModel = data1.text;
+                                        
+                                        // Use standardized refresh content method to update editor
+                                        if (this.causeCommentsComponent && this.causeCommentsComponent.instance) {
+                                            this.richTextEditorService.refreshContent(
+                                                this.causeCommentsComponent,
+                                                data1.text || '',
+                                                { triggerChange: false }
+                                            );
+                                        }
+                                        
                                         this.cdr.markForCheck(); // Trigger change detection after updating model
                                     }
                                 })
@@ -4933,6 +4943,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         this.cdr.markForCheck(); // Trigger change detection after error
                                     } else {
                                         this.caCommentsModel = data1.text;
+                                        
+                                        // Use standardized refresh content method to update editor
+                                        if (this.caCommentsComponent && this.caCommentsComponent.instance) {
+                                            this.richTextEditorService.refreshContent(
+                                                this.caCommentsComponent,
+                                                data1.text || '',
+                                                { triggerChange: false }
+                                            );
+                                        }
+                                        
                                         this.cdr.markForCheck(); // Trigger change detection after updating model
                                     }
                                 })

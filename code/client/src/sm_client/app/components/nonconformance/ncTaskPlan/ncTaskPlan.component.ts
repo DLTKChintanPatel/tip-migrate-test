@@ -41,8 +41,8 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import DataSource from "devextreme/data/data_source";
 import { NcTaskPlan } from "src/sm_client/app/common/dataservice/domain/ncTaskPlan.model";
-import { OptimizedEditorService } from "src/sm_client/app/utils/performance/editor/optimized-editor.service";
-import { EditorUsagePattern } from "src/sm_client/app/utils/performance/editor/optimized-editor.types";
+import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
@@ -128,6 +128,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     taskPlanText: string;
     resultMtsnInProgress: number;
     resultsText: string;
+    ncTaskCodeText: string;
+    ncTaskTemplateText: string;
     
     /**
      * Configurable debounce time for editors in milliseconds
@@ -140,7 +142,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
     taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
     ncTaskTemplateCodeText: string;
-    ncTaskCodeText: string;
     zoomElement: TipQaUiElement;
     ncTaskCodesGridData: NcTaskCode[];
     ncTaskCodesGridConfig: TipGridConfig<NcTaskCode>;
@@ -164,7 +165,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		private cdr: ChangeDetectorRef,
 		private cdService: ChangeDetectionService,
 		private loggingService: LoggingService,
-		private optimizedEditorService: OptimizedEditorService,
+		private richTextEditorService: RichTextEditorService,
 		private sanitizer: DomSanitizer) {
 		super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService);
 
@@ -244,6 +245,15 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
      * @param updateMethod Optional callback method to invoke when content changes
      * @param height Optional height for the editor (default: 250px)
      */
+    /**
+     * Configures an editable HTML editor with optimized performance and consistent handling
+     * Uses the standardized RichTextEditorService for editor management
+     * 
+     * @param editorComponent The HTML editor component to configure
+     * @param propertyName The property to update with editor content
+     * @param updateMethod Optional callback method to invoke when content changes
+     * @param height Optional height for the editor (default: 250px)
+     */
     private configureEditableEditor(
         editorComponent: DxHtmlEditorComponent, 
         propertyName: string,
@@ -255,16 +265,27 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             return;
         }
         
-        this.optimizedEditorService.configureEditor(editorComponent, {
+        this.richTextEditorService.configureEditor(editorComponent, {
             usagePattern: EditorUsagePattern.COMMENTS,
             height: height,
             debounceTime: this.editorDebounceTime,
             onContentReady: () => {
-                // Check if component is still alive before updating UI
-                if (this.componentDestroyed) return;
-                
-                // Mark for change detection only when content is ready
-                this.cdr.markForCheck();
+                // Get editor instance for additional configuration
+                try {
+                    // Check if component is still alive before any operations
+                    if (this.componentDestroyed) return;
+                    
+                    const quillInstance = editorComponent.instance.getQuillInstance();
+                    if (quillInstance) {
+                        // Apply font handling to maintain style consistency
+                        removeFontOnPasteFromHtml(quillInstance);
+                    }
+                    
+                    // Mark for change detection only when content is ready
+                    this.cdr.markForCheck();
+                } catch (err) {
+                    this.loggingService.warn('Error accessing Quill instance:', err);
+                }
             },
             onContentChanged: (content) => {
                 // Only update if content is valid and component is still alive
@@ -1729,16 +1750,19 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.configureEditableEditor(
             this.taskPlanComments,
             'taskPlanText',
-            this.updateTaskPlanText
+            () => this.updateTaskPlanText()
         );
     }
 
     setEditorConfigForResultText() {
+        // Configure resultsComments editor
         this.configureEditableEditor(
             this.resultsComments,
             'resultsText',
-            this.updateResultText
+            () => this.updateResultText()
         );
+        
+        // Note: ncTaskCodeComments is now configured exclusively in setEditorConfigForTaskCodeSelect
     }
 
     setEditorConfigForTaskCodeSelect() {

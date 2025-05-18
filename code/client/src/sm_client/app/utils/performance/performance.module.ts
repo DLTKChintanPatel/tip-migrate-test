@@ -7,7 +7,6 @@ import { HttpClientModule } from '@angular/common/http';
 import { PerformanceMonitorService } from './performance-monitor.service';
 import { ChangeDetectionService } from './change-detection.service';
 import { DataOptimizationService } from './data-optimization.service';
-import { OptimizedEditorService } from './optimized-editor.service';
 import { PerformanceConfigService } from './environment';
 
 // Import validation module
@@ -94,7 +93,6 @@ export class PerformanceModule {
         PerformanceMonitorService,
         ChangeDetectionService,
         DataOptimizationService,
-        OptimizedEditorService,
         PerformanceConfigService,
         {
           provide: APP_INITIALIZER,

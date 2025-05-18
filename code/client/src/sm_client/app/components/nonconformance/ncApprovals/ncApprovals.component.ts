@@ -33,8 +33,8 @@ import { Observable, Observer, Subscription } from "rxjs";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { ResourceManagementService } from "src/sm_client/app/utils/performance/resource-management.service";
 import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
-import { OptimizedEditorService } from "src/sm_client/app/utils/performance/editor/optimized-editor.service";
-import { EditorUsagePattern } from "src/sm_client/app/utils/performance/editor/optimized-editor.types";
+import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
@@ -80,7 +80,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
      */
     private configureEditableCommentsEditor(
         editorComponent: DxHtmlEditorComponent, 
-        propertyName: keyof typeof this.MODEL_PROPERTIES,
+        propertyName: 'approvalComments' | 'instructionComments',
         height: number = 250
     ): void {
         if (!editorComponent) {
@@ -88,10 +88,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             return;
         }
         
-        this.optimizedEditorService.configureEditor(editorComponent, {
+        // Get the model property name from the mapping
+        const modelProperty = this.MODEL_PROPERTIES[propertyName];
+        
+        // Use standard editor configuration
+        this.richTextEditorService.configureEditor(editorComponent, {
             usagePattern: EditorUsagePattern.COMMENTS,
             height: height,
             debounceTime: this.editorDebounceTime,
+            skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
             onContentReady: () => {
                 // Check if component is still alive before updating UI
                 if (this.componentDestroyed) return;
@@ -100,25 +105,17 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 this.cdr.markForCheck();
             },
             onContentChanged: (content) => {
-                // Only update if content is valid and component is still alive
+                // Only update if component is still active
                 if (this.componentDestroyed) return;
                 
+                // Sanitize content before saving to model
                 if (content !== null && content !== undefined) {
-                    // Sanitize HTML content to prevent XSS attacks
                     const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                    if (sanitizedContent) {
-                        // Use the mapped property name from our type-safe mapping
-                        const modelProperty = this.MODEL_PROPERTIES[propertyName];
-                        
-                        // Validate property exists before assignment
+                    if (sanitizedContent !== null) {
+                        // Add property existence check before assignment
                         if (modelProperty in this) {
-                            this[modelProperty] = sanitizedContent;
-                        } else {
-                            this.loggingService.warn(`Property ${modelProperty} does not exist on component`);
-                        }
-                        
-                        // Check again if component is still alive before calling dataModified
-                        if (!this.componentDestroyed) {
+                            (this as any)[modelProperty] = sanitizedContent;
+                            // Notify of data modification
                             this.dataModified();
                         }
                     }
@@ -181,7 +178,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         private cdService: ChangeDetectionService,
         private loggingService: LoggingService,
         private resourceManagement: ResourceManagementService,
-        private optimizedEditorService: OptimizedEditorService,
+        private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer
     ) {
         super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
@@ -563,16 +560,35 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
     }
 
+    /**
+     * Component activation with enhanced editor handling
+     * Implements data-aware initialization pattern
+     */
     activate(): void {
         super.activate();
         this.initAttachmentBars();
         this.ApprUserName = this.userData.loginId;
+        
         if (this.ncRecord) {
             this.loadNCApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
             this.updateWithNcRecord(this.ncRecord);
+            
+            // Refresh editor content with any loaded data
+            if (this.approvalComments && this.approvalComments.instance && this.ncData.descriptionText) {
+                this.richTextEditorService.refreshContent(
+                    this.approvalComments,
+                    this.ncData.descriptionText,
+                    { 
+                        triggerChange: false,
+                        componentDestroyed: this.componentDestroyed 
+                    }
+                );
+            }
         }
+        
         this.addApprovalGrp = false;
+        
         if (this.ncRecord) {
             this.allowAccess();
             if (this.ncRecord.approvalMtsn) {
@@ -845,6 +861,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.currentRevision = result;
     }
 
+    /**
+     * Loads comment memo text and updates editors
+     * Uses the standardized rich text editor service for content updates
+     */
     loadCommentMemoText(): void {
         let descriptionMemoReqDto: MemoRequestDTO = {
             "moduleType":   "NC",
@@ -853,14 +873,52 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "businessUnit": this.userData.businessUnit
         };
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
-            this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
-                .subscribe(data => {
+            // Use managed subscription pattern for proper cleanup
+            this.createManagedSubscription(
+                this.ncApprovalsService.getMemoText(descriptionMemoReqDto),
+                data => {
+                    // Skip if component was destroyed during async operation
+                    if (this.componentDestroyed) return;
+                    
+                    // Update the model
                     this.ncData.descriptionText = data.text;
                     this.previousComments = this.ncData.descriptionText;
-                });
+                    
+                    // Update editor content using the service
+                    if (this.approvalComments && this.approvalComments.instance) {
+                        this.richTextEditorService.refreshContent(
+                            this.approvalComments, 
+                            this.ncData.descriptionText || '',
+                            { 
+                                triggerChange: false,
+                                componentDestroyed: this.componentDestroyed 
+                            }
+                        );
+                    }
+                    
+                    // Trigger change detection
+                    this.cdr.markForCheck();
+                },
+                'loadCommentMemoText subscription'
+            );
         } else {
             this.ncData.descriptionText = '';
-            this.previousComments =  '';
+            this.previousComments = '';
+            
+            // Clear editor content using the service
+            if (this.approvalComments && this.approvalComments.instance) {
+                this.richTextEditorService.refreshContent(
+                    this.approvalComments, 
+                    '',
+                    { 
+                        triggerChange: false,
+                        componentDestroyed: this.componentDestroyed 
+                    }
+                );
+            }
+            
+            // Trigger change detection
+            this.cdr.markForCheck();
         }
     }
 
@@ -1786,11 +1844,104 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
     }
 
-    setEditorConfig() {
-        // Configure approval and instruction comments with editable editors
-        // Use type-safe property names and consistent height with debounce time
-        this.configureEditableCommentsEditor(this.approvalComments, 'approvalComments', 200);
-        this.configureEditableCommentsEditor(this.instructionComments, 'instructionComments', 200);
+    /**
+     * Sets up editor configuration with data-aware initialization
+     * Uses the standardized RichTextEditorService with data loading safety
+     */
+    setEditorConfig(): void {
+        try {
+            // Use data-aware initialization to prevent race conditions
+            if (this.approvalComments) {
+                this.richTextEditorService.initializeWhenDataReady({
+                    editor: this.approvalComments,
+                    options: {
+                        usagePattern: EditorUsagePattern.COMMENTS,
+                        height: 200,
+                        debounceTime: this.editorDebounceTime,
+                        skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
+                        onContentReady: () => {
+                            // Check if component is still alive before updating UI
+                            if (this.componentDestroyed) return;
+                            
+                            // Mark for change detection only when content is ready
+                            this.cdr.markForCheck();
+                        },
+                        onContentChanged: (content) => {
+                            // Only update if component is still active
+                            if (this.componentDestroyed) return;
+                            
+                            // Sanitize content before saving to model
+                            if (content !== null && content !== undefined) {
+                                const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                                if (sanitizedContent !== null) {
+                                    // Use type assertion to handle string indexing
+                                    this.approvalCommentsModel = sanitizedContent;
+                                    // Notify of data modification
+                                    this.dataModified();
+                                }
+                            }
+                        }
+                    },
+                    isDataLoaded: this.ncRecord != null,
+                    onInitialized: (editor) => {
+                        // Mark component for change detection after initialization
+                        if (!this.componentDestroyed) {
+                            this.cdr.markForCheck();
+                        }
+                    },
+                    onError: (error) => {
+                        this.loggingService.error('Error initializing approval comments editor', error);
+                    }
+                });
+            }
+            
+            // Use data-aware initialization for instruction comments
+            if (this.instructionComments) {
+                this.richTextEditorService.initializeWhenDataReady({
+                    editor: this.instructionComments,
+                    options: {
+                        usagePattern: EditorUsagePattern.COMMENTS,
+                        height: 200,
+                        debounceTime: this.editorDebounceTime,
+                        skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
+                        onContentReady: () => {
+                            // Check if component is still alive before updating UI
+                            if (this.componentDestroyed) return;
+                            
+                            // Mark for change detection only when content is ready
+                            this.cdr.markForCheck();
+                        },
+                        onContentChanged: (content) => {
+                            // Only update if component is still active
+                            if (this.componentDestroyed) return;
+                            
+                            // Sanitize content before saving to model
+                            if (content !== null && content !== undefined) {
+                                const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
+                                if (sanitizedContent !== null) {
+                                    // Use type assertion to handle string indexing
+                                    this.instructionCommentsModel = sanitizedContent;
+                                    // Notify of data modification
+                                    this.dataModified();
+                                }
+                            }
+                        }
+                    },
+                    isDataLoaded: this.ncRecord != null,
+                    onInitialized: (editor) => {
+                        // Mark component for change detection after initialization
+                        if (!this.componentDestroyed) {
+                            this.cdr.markForCheck();
+                        }
+                    },
+                    onError: (error) => {
+                        this.loggingService.error('Error initializing instruction comments editor', error);
+                    }
+                });
+            }
+        } catch (error) {
+            this.loggingService.error('Error setting up editor configuration', error);
+        }
     }
 
 	showNcApprovalsWarning(message?: string): void {
