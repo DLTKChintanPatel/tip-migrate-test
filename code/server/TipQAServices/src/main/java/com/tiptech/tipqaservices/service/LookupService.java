@@ -1535,14 +1535,14 @@ public class LookupService {
 
     public FindFormAssetNumberResponseDTO validateToolNumber(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getToolNum(), request.getBusinessUnit(), request.getGtype(), request.getStockRoom());
         if(!isNull(gtMaster) && request.getStatusList().contains(gtMaster.getGtStatusCode())){
             List<GtMaster> gtMasterList = new ArrayList<>();
             gtMasterList.add(gtMaster);
             response.setGtMasterList(gtMasterList);
         }
         else{
-            response.setMessage("PLEASE_ENTER_VALID_TOOL_NUMBER");
+            response.setMessage("PLEASE_ENTER_VALID_ASSET_NUMBER_FOR_THIS_ASSET_TYPE_STOCK_ROOM_COMBINATION");
         }
         return response;
     }

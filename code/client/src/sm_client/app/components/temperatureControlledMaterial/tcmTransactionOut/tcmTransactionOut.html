@@ -88,7 +88,7 @@
             <label class="ng-binding">{{vari[0].INVENTORY_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
-            <select id='tcmTransactionOutDropdown1' class="form-control required-field" (ngModelChange)="inventoryStatusChanged()"
+            <select id='tcmTransactionOutDropdown1' class="form-control required-field"
                 [(ngModel)]="currentRecord.inventoryStatus"
                 (ngModelChange)="inventoryStatusChanged()"
                 [disabled]="screenReadOnly === true"
@@ -377,4 +377,8 @@
     (onOkClicked)="selectInventoryItemNumberFindClickOK($event)">
 </tip-inventory-item-number-find-form>
 <tip-download-file [vari]="vari[0]"></tip-download-file>
-<tip-transaction-in-and-out-warning [lang]="vari[0]" *ngIf="transactionInAndOutWarningModal.componentLoaded" (onOkClicked)="transactionInAndOutWarningModalClickOk($event)"></tip-transaction-in-and-out-warning>
+<tip-transaction-in-and-out-warning *ngIf="transactionInAndOutWarningModal.componentLoaded"
+    [lang]="vari[0]" 
+    (onOkClicked)="transactionInAndOutWarningModalClickOk($event)"
+    (onCancelClicked)="setFocusToMainField()">
+</tip-transaction-in-and-out-warning>

@@ -1410,6 +1410,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.isElementValid(element);
 			});
 
+			if(!this.validateMaster()) {
+				this.tipSharedService.messageDialogBoxService.show(this.vari[0].MORE_THAN_ONE_UNIQUE_MASTER_WARN, this.enums.MESSAGE_DIALOG_BOX.OK);
+				resolve(false);
+			}
+
 			if (!this.validData) {
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
