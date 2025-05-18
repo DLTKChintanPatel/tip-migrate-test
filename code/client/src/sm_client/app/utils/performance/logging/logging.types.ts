@@ -32,8 +32,8 @@ export enum LogCategory {
   MODULE_AM = 'auditManagement',
   SYSTEM = 'system',
   // Adding these for compatibility with existing code
-  'editor' = 'editor',
-  'editor-templates' = 'editor-templates'
+  EDITOR = 'editor',
+  EDITOR_TEMPLATES = 'editor-templates'
 }
 
 /**
