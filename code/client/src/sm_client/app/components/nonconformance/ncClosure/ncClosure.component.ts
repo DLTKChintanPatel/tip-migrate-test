@@ -31,7 +31,6 @@ import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/datase
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { Observable, from, EMPTY, Subscription } from "rxjs";
 import { switchMap, catchError, finalize } from "rxjs/operators";
-import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
 import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
@@ -88,7 +87,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
      */
     private handleOperationError(error: any): void {
         this.cdService.runInsideAngular(() => {
-            this.loggingService.error('Operation error:', error);
+            console.error('Operation error:', error);
             const errorMessage = error?.message || this.vari[0].UNEXPECTED_ERROR;
             this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.detectChanges();
@@ -184,7 +183,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         private ncClosureService: NcClosureService,
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
-        private loggingService: LoggingService,
+        
         private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer) {
 		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
@@ -2187,7 +2186,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         height: number = 250
     ): void {
         if (!editorComponent) {
-            this.loggingService.warn(`Editor component for ${propertyName} is not available`);
+            console.warn(`Editor component for ${propertyName} is not available`);
             return;
         }
         
@@ -2217,7 +2216,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (propertyName in this) {
                             this[propertyName] = sanitizedContent;
                         } else {
-                            this.loggingService.warn(`Property ${propertyName} does not exist on component`);
+                            console.warn(`Property ${propertyName} does not exist on component`);
                         }
                         
                         // Check again if component is still alive before calling dataModified
@@ -2235,7 +2234,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
             },
             onError: (error) => {
-                this.loggingService.error(`Error initializing ${propertyName} editor`, error);
+                console.error(`Error initializing ${propertyName} editor`, error);
             }
         });
     }
@@ -2277,7 +2276,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                 },
                 onError: (error) => {
-                    this.loggingService.error('Error initializing standard closure editor', error);
+                    console.error('Error initializing standard closure editor', error);
                 }
             });
         }

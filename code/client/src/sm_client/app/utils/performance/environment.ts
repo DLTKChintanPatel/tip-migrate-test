@@ -159,7 +159,15 @@ export class PerformanceConfigService implements OnDestroy {
       this.activeHttpSubscription = null;
     }
     
-    // Try to load system properties from backend
+    // Decide whether to try loading from backend or use defaults immediately
+    if (!environment.production) {
+      // In development, just use defaults and avoid the 404 error
+      console.log('Development environment detected - using default performance configuration');
+      setTimeout(() => this.handleConfigLoadError(null), 0);
+      return;
+    }
+    
+    // Only attempt to load from backend in production
     this.activeHttpSubscription = this.http.get('/api/system/properties?prefix=PERFORMANCE_')
       .pipe(
         // Add 3 second timeout
@@ -175,82 +183,88 @@ export class PerformanceConfigService implements OnDestroy {
         })
       )
       .subscribe(
-        (props: any) => {
-          try {
-            // Create new config by extending defaults with loaded properties
-            const config = { ...defaultPerformanceEnvironment };
-            
-            // Type guard to ensure props is an object
-            if (!props || typeof props !== 'object') {
-              throw new Error('Invalid configuration format: properties must be an object');
-            }
-            
-            // Define a function to safely get string property values
-            const getSafeStringProp = (obj: Record<string, any>, key: string): string | undefined => {
-              if (obj && typeof obj === 'object' && obj.hasOwnProperty(key) && obj[key] !== null && obj[key] !== undefined) {
-                return String(obj[key]); // Always convert to string for safety
-              }
-              return undefined;
-            };
-            
-            // Map properties from backend to our config with proper type safety
-            const consoleLoggingValue = getSafeStringProp(props, 'PERFORMANCE_ENABLE_CONSOLE_LOGGING');
-            if (consoleLoggingValue !== undefined) {
-              config.enableConsoleLogging = consoleLoggingValue === 'TRUE';
-            }
-            
-            const safetyTimeoutValue = getSafeStringProp(props, 'PERFORMANCE_SAFETY_TIMEOUT');
-            if (safetyTimeoutValue !== undefined) {
-              const timeout = parseInt(safetyTimeoutValue, 10);
-              if (!isNaN(timeout) && isFinite(timeout) && timeout > 0) {
-                config.safetyTimeout = Math.min(timeout, 30000); // Cap at 30s for safety
-              }
-            }
-            
-            const cacheSizeValue = getSafeStringProp(props, 'PERFORMANCE_DEFAULT_MAX_CACHE_SIZE');
-            if (cacheSizeValue !== undefined) {
-              const cacheSize = parseInt(cacheSizeValue, 10);
-              if (!isNaN(cacheSize) && isFinite(cacheSize) && cacheSize > 0) {
-                // Set reasonable boundaries
-                config.defaultMaxCacheSize = Math.min(Math.max(cacheSize, 10), 10000);
-              }
-            }
-            
-            const debounceTimeValue = getSafeStringProp(props, 'PERFORMANCE_DEFAULT_DEBOUNCE_TIME');
-            if (debounceTimeValue !== undefined) {
-              const debounceTime = parseInt(debounceTimeValue, 10);
-              if (!isNaN(debounceTime) && isFinite(debounceTime) && debounceTime > 0) {
-                // Set reasonable boundaries
-                config.defaultDebounceTime = Math.min(Math.max(debounceTime, 10), 5000);
-              }
-            }
-            
-            const simulatedDataValue = getSafeStringProp(props, 'PERFORMANCE_USE_SIMULATED_DATA');
-            if (simulatedDataValue !== undefined) {
-              config.useSimulatedData = simulatedDataValue === 'TRUE';
-            }
-            
-            // Update the config
-            this.configSubject.next(config);
-            
-            // Mark as loaded and notify all pending subscribers
-            this.loaded = true;
-            this.loadingInProgress = false;
-            
-            // Notify all pending subscribers
-            for (const subscriber of this.pendingSubscribers) {
-              subscriber.resolve(config);
-            }
-            this.pendingSubscribers = [];
-          } catch (err) {
-            console.error('Error processing performance configuration:', err);
-            this.handleConfigLoadError(err);
-          }
-        },
+        (props: any) => this.handleConfigLoadSuccess(props),
         error => {
           this.handleConfigLoadError(error);
         }
       );
+  }
+  
+  /**
+   * Handle successful loading of configuration
+   */
+  private handleConfigLoadSuccess(props: any): void {
+    try {
+      // Create new config by extending defaults with loaded properties
+      const config = { ...defaultPerformanceEnvironment };
+      
+      // Type guard to ensure props is an object
+      if (!props || typeof props !== 'object') {
+        throw new Error('Invalid configuration format: properties must be an object');
+      }
+      
+      // Define a function to safely get string property values
+      const getSafeStringProp = (obj: Record<string, any>, key: string): string | undefined => {
+        if (obj && typeof obj === 'object' && obj.hasOwnProperty(key) && obj[key] !== null && obj[key] !== undefined) {
+          return String(obj[key]); // Always convert to string for safety
+        }
+        return undefined;
+      };
+            
+      // Map properties from backend to our config with proper type safety
+      const consoleLoggingValue = getSafeStringProp(props, 'PERFORMANCE_ENABLE_CONSOLE_LOGGING');
+      if (consoleLoggingValue !== undefined) {
+        config.enableConsoleLogging = consoleLoggingValue === 'TRUE';
+      }
+      
+      const safetyTimeoutValue = getSafeStringProp(props, 'PERFORMANCE_SAFETY_TIMEOUT');
+      if (safetyTimeoutValue !== undefined) {
+        const timeout = parseInt(safetyTimeoutValue, 10);
+        if (!isNaN(timeout) && isFinite(timeout) && timeout > 0) {
+          config.safetyTimeout = Math.min(timeout, 30000); // Cap at 30s for safety
+        }
+      }
+      
+      const cacheSizeValue = getSafeStringProp(props, 'PERFORMANCE_DEFAULT_MAX_CACHE_SIZE');
+      if (cacheSizeValue !== undefined) {
+        const cacheSize = parseInt(cacheSizeValue, 10);
+        if (!isNaN(cacheSize) && isFinite(cacheSize) && cacheSize > 0) {
+          // Set reasonable boundaries
+          config.defaultMaxCacheSize = Math.min(Math.max(cacheSize, 10), 10000);
+        }
+      }
+      
+      const debounceTimeValue = getSafeStringProp(props, 'PERFORMANCE_DEFAULT_DEBOUNCE_TIME');
+      if (debounceTimeValue !== undefined) {
+        const debounceTime = parseInt(debounceTimeValue, 10);
+        if (!isNaN(debounceTime) && isFinite(debounceTime) && debounceTime > 0) {
+          // Set reasonable boundaries
+          config.defaultDebounceTime = Math.min(Math.max(debounceTime, 10), 5000);
+        }
+      }
+      
+      const simulatedDataValue = getSafeStringProp(props, 'PERFORMANCE_USE_SIMULATED_DATA');
+      if (simulatedDataValue !== undefined) {
+        config.useSimulatedData = simulatedDataValue === 'TRUE';
+      }
+      
+      // Update the config
+      this.configSubject.next(config);
+      
+      // Mark as loaded and notify all pending subscribers
+      this.loaded = true;
+      this.loadingInProgress = false;
+      
+      // Notify all pending subscribers
+      for (const subscriber of this.pendingSubscribers) {
+        subscriber.resolve(config);
+      }
+      this.pendingSubscribers = [];
+    } catch (err) {
+      console.error('Error processing performance configuration:', err);
+      this.handleConfigLoadError(err);
+    }
+  
   }
   
   /**

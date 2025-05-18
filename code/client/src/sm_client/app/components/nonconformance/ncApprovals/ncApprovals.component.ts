@@ -32,7 +32,6 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { Observable, Observer, Subscription } from "rxjs";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { ResourceManagementService } from "src/sm_client/app/utils/performance/resource-management.service";
-import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
 import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
@@ -84,7 +83,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         height: number = 250
     ): void {
         if (!editorComponent) {
-            this.loggingService.warn(`Editor component ${propertyName} is not available`);
+            console.warn(`Editor component ${propertyName} is not available`);
             return;
         }
         
@@ -176,7 +175,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         private ncApprovalsService: NcApprovalsService,
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
-        private loggingService: LoggingService,
+        
         private resourceManagement: ResourceManagementService,
         private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer
@@ -295,7 +294,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             // Clean up service subscriptions
             this.ncApprovalsService.cleanup();
         } catch (err) {
-            this.loggingService.error('Error during component cleanup:', err);
+            console.error('Error during component cleanup:', err);
         } finally {
             // Always call parent onDestroy which handles SubSink cleanup and sets componentDestroyed flag
             super.onDestroy();
@@ -339,7 +338,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 );
             }
         } catch (error) {
-            this.loggingService.error('Error in ngAfterViewInit:', error);
+            console.error('Error in ngAfterViewInit:', error);
             
             // Handle error inside Angular zone
             this.cdService.runInsideAngular(() => {
@@ -463,7 +462,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                 return;
                             }
                             
-                            this.loggingService.error('Error checking record lock status:', error);
+                            console.error('Error checking record lock status:', error);
                             
                             // Queue error handling UI action for later execution
                             uiActions.push(() => {
@@ -505,7 +504,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                 // Trigger change detection ONCE at the end
                                 this.detectChanges();
                             } catch (error) {
-                                this.loggingService.error('Error finalizing data loading:', error);
+                                console.error('Error finalizing data loading:', error);
                                 
                                 // Show error message to user
                                 this.warningMessage = 'Error processing component data. Please try again.';
@@ -523,7 +522,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         // Final error handler
                         if (this.componentDestroyed) return;
                         
-                        this.loggingService.error('Unhandled error in loadData:', error);
+                        console.error('Unhandled error in loadData:', error);
                         
                         // Handle error inside Angular zone
                         this.cdService.runInsideAngular(() => {
@@ -541,7 +540,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     });
             } catch (error) {
                 // Handle synchronous errors
-                this.loggingService.error('Error in loadData:', error);
+                console.error('Error in loadData:', error);
                 
                 // Handle error inside Angular zone
                 this.cdService.runInsideAngular(() => {
@@ -781,7 +780,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     // Update UI
                                     this.detectChanges();
                                 } catch (error) {
-                                    this.loggingService.error('Error processing approvals data:', error);
+                                    console.error('Error processing approvals data:', error);
                                     
                                     // Show error to user
                                     this.warningMessage = 'Error loading approvals data. Please try again.';
@@ -799,7 +798,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                 return;
                             }
                             
-                            this.loggingService.error('Error loading approvals data:', error);
+                            console.error('Error loading approvals data:', error);
                             
                             // Process error inside Angular zone for UI updates
                             this.cdService.runInsideAngular(() => {
@@ -820,7 +819,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     'loadNCApprovalsGrid subscription'
                 );
             } catch (error) {
-                this.loggingService.error('Error in loadNCApprovalsGrid:', error);
+                console.error('Error in loadNCApprovalsGrid:', error);
                 
                 // Handle error inside Angular zone
                 this.cdService.runInsideAngular(() => {
@@ -1026,7 +1025,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     }
                 }
             } catch (error) {
-                this.loggingService.error('Error in process method:', error);
+                console.error('Error in process method:', error);
                 
                 // Handle error inside Angular zone
                 this.cdService.runInsideAngular(() => {
@@ -1890,7 +1889,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         }
                     },
                     onError: (error) => {
-                        this.loggingService.error('Error initializing approval comments editor', error);
+                        console.error('Error initializing approval comments editor', error);
                     }
                 });
             }
@@ -1935,12 +1934,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         }
                     },
                     onError: (error) => {
-                        this.loggingService.error('Error initializing instruction comments editor', error);
+                        console.error('Error initializing instruction comments editor', error);
                     }
                 });
             }
         } catch (error) {
-            this.loggingService.error('Error setting up editor configuration', error);
+            console.error('Error setting up editor configuration', error);
         }
     }
 

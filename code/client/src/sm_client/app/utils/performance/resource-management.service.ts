@@ -1,6 +1,5 @@
 import { Injectable, ChangeDetectorRef } from '@angular/core';
 import { Observable, Observer, Subscription } from 'rxjs';
-import { LoggingService } from './logging.service';
 import { ChangeDetectionService } from './change-detection.service';
 
 /**
@@ -12,7 +11,6 @@ import { ChangeDetectionService } from './change-detection.service';
 })
 export class ResourceManagementService {
   constructor(
-    private loggingService: LoggingService,
     private cdService: ChangeDetectionService
   ) {}
 
@@ -45,7 +43,7 @@ export class ResourceManagementService {
         // Execute the callback
         callback();
       } catch (error) {
-        this.loggingService.error(`Error in managed timeout${description ? ' (' + description + ')' : ''}:`, error);
+        console.error(`Error in managed timeout${description ? ' (' + description + ')' : ''}:`, error);
       } finally {
         // Self-cleanup using a separate method to avoid race conditions
         this.removeFromTimerTracking(timerId, cleanupTimers, isComponentDestroyed);
@@ -75,7 +73,7 @@ export class ResourceManagementService {
         cleanupTimers.splice(index, 1);
       }
     } catch (error) {
-      this.loggingService.error('Error removing timer from tracking array:', error);
+      console.error('Error removing timer from tracking array:', error);
     }
   }
   
@@ -117,7 +115,7 @@ export class ResourceManagementService {
         if (!isComponentDestroyed && observerObj.error) {
           observerObj.error(error);
         } else if (!isComponentDestroyed) {
-          this.loggingService.error(`Error in subscription${description ? ' (' + description + ')' : ''}:`, error);
+          console.error(`Error in subscription${description ? ' (' + description + ')' : ''}:`, error);
         }
       },
       complete: () => {

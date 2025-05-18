@@ -5,8 +5,6 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { EditorTemplate, TemplateAccessType, TemplateFilter } from './editor-template.model';
 import { RICH_TEXT_EDITOR_CONFIG } from './rich-text-editor.tokens';
 import { RichTextEditorConfig } from './rich-text-editor.types';
-import { LoggingService } from '../performance/logging/logging.service';
-import { LogCategory } from '../performance/logging/logging.types';
 
 /**
  * Service for handling editor template operations
@@ -14,9 +12,7 @@ import { LogCategory } from '../performance/logging/logging.types';
  * This service integrates with the backend API to manage editor templates
  * including loading, saving, and managing template metadata.
  */
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable()
 export class EditorTemplateService implements OnDestroy {
   /** API endpoint for template operations */
   private readonly API_ENDPOINT: string;
@@ -32,7 +28,6 @@ export class EditorTemplateService implements OnDestroy {
   
   constructor(
     private http: HttpClient,
-    private loggingService: LoggingService,
     @Optional() @Inject(RICH_TEXT_EDITOR_CONFIG) private config: RichTextEditorConfig
   ) {
     // Set API endpoint from config or use default
@@ -41,10 +36,7 @@ export class EditorTemplateService implements OnDestroy {
     // Initialize service
     this.cleanupCacheOnVisibilityChange();
     
-    this.loggingService.debug('EditorTemplateService initialized', 
-      { apiEndpoint: this.API_ENDPOINT }, 
-      LogCategory.EDITOR_TEMPLATES
-    );
+    console.debug('EditorTemplateService initialized', { apiEndpoint: this.API_ENDPOINT });
   }
   
   /**
@@ -59,13 +51,13 @@ export class EditorTemplateService implements OnDestroy {
     if (!skipCache) {
       const cached = this.templateCache.get(templateId);
       if (cached && (Date.now() - cached.timestamp < this.CACHE_EXPIRATION)) {
-        this.loggingService.debug('Template loaded from cache', { templateId }, LogCategory.EDITOR_TEMPLATES);
+        console.debug('Template loaded from cache', { templateId });
         return of(cached.template);
       }
     }
     
     // Fetch from API
-    this.loggingService.debug('Fetching template from API', { templateId }, LogCategory.EDITOR_TEMPLATES);
+    console.debug('Fetching template from API', { templateId });
     
     return this.http.get<EditorTemplate>(`${this.API_ENDPOINT}/${templateId}`)
       .pipe(
@@ -75,14 +67,10 @@ export class EditorTemplateService implements OnDestroy {
             template,
             timestamp: Date.now()
           });
-          this.loggingService.debug('Template fetched and cached', { templateId }, LogCategory.EDITOR_TEMPLATES);
+          console.debug('Template fetched and cached', { templateId });
         }),
         catchError(error => {
-          this.loggingService.error(
-            `Error fetching template ${templateId}`, 
-            error, 
-            LogCategory.EDITOR_TEMPLATES
-          );
+          console.error(`Error fetching template ${templateId}`, error);
           return throwError(() => new Error(`Failed to load template: ${error.message || 'Unknown error'}`));
         })
       );
@@ -136,12 +124,12 @@ export class EditorTemplateService implements OnDestroy {
       }
     }
     
-    this.loggingService.debug('Fetching all templates', { filter }, LogCategory.EDITOR_TEMPLATES);
+    console.debug('Fetching all templates', { filter });
     
     return this.http.get<EditorTemplate[]>(url)
       .pipe(
         catchError(error => {
-          this.loggingService.error('Error fetching templates', error, LogCategory.EDITOR_TEMPLATES);
+          console.error('Error fetching templates', error);
           return throwError(() => new Error(`Failed to load templates: ${error.message || 'Unknown error'}`));
         })
       );
@@ -157,12 +145,12 @@ export class EditorTemplateService implements OnDestroy {
     // For new templates (no ID)
     if (!template.id) {
       // Log only metadata without content to avoid logging potentially sensitive content
-      this.loggingService.debug('Creating new template', { 
+      console.debug('Creating new template', { 
         templateId: template.id,
         name: template.name, 
         category: template.category,
         accessType: template.accessType
-      }, LogCategory.EDITOR_TEMPLATES);
+      });
       
       return this.http.post<EditorTemplate>(this.API_ENDPOINT, template)
         .pipe(
@@ -172,17 +160,17 @@ export class EditorTemplateService implements OnDestroy {
               template: savedTemplate,
               timestamp: Date.now()
             });
-            this.loggingService.debug('Template created', { templateId: savedTemplate.id }, LogCategory.EDITOR_TEMPLATES);
+            console.debug('Template created', { templateId: savedTemplate.id });
           }),
           catchError(error => {
-            this.loggingService.error('Error creating template', error, LogCategory.EDITOR_TEMPLATES);
+            console.error('Error creating template', error);
             return throwError(() => new Error(`Failed to create template: ${error.message || 'Unknown error'}`));
           })
         );
     }
     
     // For existing templates (update)
-    this.loggingService.debug('Updating template', { templateId: template.id }, LogCategory.EDITOR_TEMPLATES);
+    console.debug('Updating template', { templateId: template.id });
     
     return this.http.put<EditorTemplate>(`${this.API_ENDPOINT}/${template.id}`, template)
       .pipe(
@@ -192,10 +180,10 @@ export class EditorTemplateService implements OnDestroy {
             template: updatedTemplate,
             timestamp: Date.now()
           });
-          this.loggingService.debug('Template updated', { templateId: template.id }, LogCategory.EDITOR_TEMPLATES);
+          console.debug('Template updated', { templateId: template.id });
         }),
         catchError(error => {
-          this.loggingService.error(`Error updating template ${template.id}`, error, LogCategory.EDITOR_TEMPLATES);
+          console.error(`Error updating template ${template.id}`, error);
           return throwError(() => new Error(`Failed to update template: ${error.message || 'Unknown error'}`));
         })
       );
@@ -208,18 +196,18 @@ export class EditorTemplateService implements OnDestroy {
    * @returns Observable that emits a success status
    */
   deleteTemplate(templateId: string): Observable<boolean> {
-    this.loggingService.debug('Deleting template', { templateId }, LogCategory.EDITOR_TEMPLATES);
+    console.debug('Deleting template', { templateId });
     
     return this.http.delete<any>(`${this.API_ENDPOINT}/${templateId}`)
       .pipe(
         map(() => {
           // Remove from cache on successful deletion
           this.templateCache.delete(templateId);
-          this.loggingService.debug('Template deleted', { templateId }, LogCategory.EDITOR_TEMPLATES);
+          console.debug('Template deleted', { templateId });
           return true;
         }),
         catchError(error => {
-          this.loggingService.error(`Error deleting template ${templateId}`, error, LogCategory.EDITOR_TEMPLATES);
+          console.error(`Error deleting template ${templateId}`, error);
           return throwError(() => new Error(`Failed to delete template: ${error.message || 'Unknown error'}`));
         })
       );
@@ -238,12 +226,12 @@ export class EditorTemplateService implements OnDestroy {
       url += `&category=${encodeURIComponent(category)}`;
     }
     
-    this.loggingService.debug('Searching templates', { searchTerm, category }, LogCategory.EDITOR_TEMPLATES);
+    console.debug('Searching templates', { searchTerm, category });
     
     return this.http.get<EditorTemplate[]>(url)
       .pipe(
         catchError(error => {
-          this.loggingService.error(`Error searching templates`, error, LogCategory.EDITOR_TEMPLATES);
+          console.error(`Error searching templates`, error);
           return throwError(() => new Error(`Failed to search templates: ${error.message || 'Unknown error'}`));
         })
       );
@@ -256,12 +244,12 @@ export class EditorTemplateService implements OnDestroy {
    * @returns Observable that emits templates in the category
    */
   getTemplatesByCategory(category: string): Observable<EditorTemplate[]> {
-    this.loggingService.debug('Getting templates by category', { category }, LogCategory.EDITOR_TEMPLATES);
+    console.debug('Getting templates by category', { category });
     
     return this.http.get<EditorTemplate[]>(`${this.API_ENDPOINT}/category/${encodeURIComponent(category)}`)
       .pipe(
         catchError(error => {
-          this.loggingService.error(`Error fetching templates for category ${category}`, error, LogCategory.EDITOR_TEMPLATES);
+          console.error(`Error fetching templates for category ${category}`, error);
           return throwError(() => new Error(`Failed to load templates: ${error.message || 'Unknown error'}`));
         })
       );
@@ -271,7 +259,7 @@ export class EditorTemplateService implements OnDestroy {
    * Clear the template cache
    */
   clearCache(): void {
-    this.loggingService.debug('Clearing template cache', {}, LogCategory.EDITOR_TEMPLATES);
+    console.debug('Clearing template cache');
     this.templateCache.clear();
   }
   
@@ -290,7 +278,7 @@ export class EditorTemplateService implements OnDestroy {
     });
     
     if (expiredCount > 0) {
-      this.loggingService.debug('Cleaned up template cache', { expiredCount }, LogCategory.EDITOR_TEMPLATES);
+      console.debug('Cleaned up template cache', { expiredCount });
     }
   }
   
@@ -322,6 +310,6 @@ export class EditorTemplateService implements OnDestroy {
     // Clear cache to prevent memory leaks
     this.clearCache();
     
-    this.loggingService.debug('EditorTemplateService destroyed', {}, LogCategory.EDITOR_TEMPLATES);
+    console.debug('EditorTemplateService destroyed');
   }
 }

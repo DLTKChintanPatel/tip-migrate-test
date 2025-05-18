@@ -44,7 +44,6 @@ import { NcTaskPlan } from "src/sm_client/app/common/dataservice/domain/ncTaskPl
 import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
 import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
-import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
 
 @Component({
@@ -164,7 +163,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		private ncTaskPlanService: NcTaskPlanService,
 		private cdr: ChangeDetectorRef,
 		private cdService: ChangeDetectionService,
-		private loggingService: LoggingService,
+		
 		private richTextEditorService: RichTextEditorService,
 		private sanitizer: DomSanitizer) {
 		super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService);
@@ -261,7 +260,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         height: number = 250
     ): void {
         if (!editorComponent) {
-            this.loggingService.warn(`Editor component for ${propertyName} is not available`);
+            console.warn(`Editor component for ${propertyName} is not available`);
             return;
         }
         
@@ -284,7 +283,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     // Mark for change detection only when content is ready
                     this.cdr.markForCheck();
                 } catch (err) {
-                    this.loggingService.warn('Error accessing Quill instance:', err);
+                    console.warn('Error accessing Quill instance:', err);
                 }
             },
             onContentChanged: (content) => {
@@ -304,7 +303,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                             updateMethod.call(this);
                         }
                     } else {
-                        this.loggingService.warn(`Property ${propertyName} does not exist on component`);
+                        console.warn(`Property ${propertyName} does not exist on component`);
                     }
                 }
             }

@@ -15,8 +15,6 @@ import {
 } from './rich-text-editor.types';
 import { RICH_TEXT_EDITOR_CONFIG } from './rich-text-editor.tokens';
 import { EditorTemplateService } from './editor-template.service';
-import { LoggingService } from '../performance/logging/logging.service';
-import { LogCategory } from '../performance/logging/logging.types';
 
 /**
  * Service for standardized rich text editor functionality
@@ -24,9 +22,7 @@ import { LogCategory } from '../performance/logging/logging.types';
  * This service provides a centralized way to configure and manage 
  * rich text editors throughout the application with consistent behavior.
  */
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable()
 export class RichTextEditorService implements OnDestroy {
   /** Subject that emits when the service is being destroyed */
   private readonly destroy$ = new Subject<void>();
@@ -101,18 +97,13 @@ export class RichTextEditorService implements OnDestroy {
   constructor(
     private domSanitizer: DomSanitizer,
     private editorTemplateService: EditorTemplateService,
-    private loggingService: LoggingService,
     private ngZone: NgZone,
     @Optional() @Inject(RICH_TEXT_EDITOR_CONFIG) private config: RichTextEditorConfig
   ) {
     // Merge provided config with default config
     this.config = { ...this.defaultConfig, ...this.config };
     
-    this.loggingService.debug(
-      'RichTextEditorService initialized', 
-      { config: this.config }, 
-      LogCategory.EDITOR
-    );
+    console.debug('RichTextEditorService initialized', { config: this.config });
   }
   
   /**
@@ -133,7 +124,7 @@ export class RichTextEditorService implements OnDestroy {
   configureEditor(editor: DxHtmlEditorComponent, options: RichTextEditorOptions = {}): boolean {
     try {
       if (!editor) {
-        this.loggingService.error('Cannot configure null or undefined editor instance', {}, LogCategory.EDITOR);
+        console.error('Cannot configure null or undefined editor instance');
         return false;
       }
 
@@ -143,10 +134,10 @@ export class RichTextEditorService implements OnDestroy {
       // Create optimized configuration based on usage pattern
       const editorConfig = this.createEditorConfig(options);
       
-      this.loggingService.debug('Configuring editor', { 
+      console.debug('Configuring editor', { 
         usagePattern: options.usagePattern,
         editorConfig 
-      }, LogCategory.EDITOR);
+      });
       
       // Apply the configuration through DevExtreme API if available
       // This is safer than direct property assignment after component initialization
@@ -183,7 +174,7 @@ export class RichTextEditorService implements OnDestroy {
             }
           }
         } catch (err) {
-          self.loggingService.error('Error calling original content ready handler', err, LogCategory.EDITOR);
+          console.error('Error calling original content ready handler', err);
           
           // Emit error event to notify components about the initialization failure
           self.editorEvents$.next({
@@ -246,7 +237,7 @@ export class RichTextEditorService implements OnDestroy {
       
       return true;
     } catch (error) {
-      this.loggingService.error('Error configuring editor', error, LogCategory.EDITOR);
+      console.error('Error configuring editor', error);
       return false;
     }
   }
@@ -267,7 +258,7 @@ export class RichTextEditorService implements OnDestroy {
       // Use Angular's DomSanitizer to sanitize the content
       return this.domSanitizer.sanitize(SecurityContext.HTML, htmlContent) || '';
     } catch (error) {
-      this.loggingService.error('Error sanitizing content', error, LogCategory.EDITOR);
+      console.error('Error sanitizing content', error);
       // Return an empty string if sanitization fails
       return '';
     }
@@ -344,16 +335,15 @@ export class RichTextEditorService implements OnDestroy {
       const { editor, options, isDataLoaded } = context;
       
       if (!editor) {
-        this.loggingService.error('Cannot initialize a null or undefined editor', {}, LogCategory.EDITOR);
+        console.error('Cannot initialize a null or undefined editor');
         return false;
       }
       
       // If data isn't loaded yet, set the editor status to waiting
       if (!isDataLoaded) {
         this.editorRegistry.set(editor, EditorInitializationStatus.WAITING_FOR_DATA);
-        this.loggingService.debug('Editor initialization waiting for data', 
-          { editorType: options.usagePattern },
-          LogCategory.EDITOR
+        console.debug('Editor initialization waiting for data', 
+          { editorType: options.usagePattern }
         );
         return true;
       }
@@ -370,7 +360,7 @@ export class RichTextEditorService implements OnDestroy {
       
       return success;
     } catch (error) {
-      this.loggingService.error('Error during editor initialization', error, LogCategory.EDITOR);
+      console.error('Error during editor initialization', error);
       
       // Call error callback if provided
       if (context.onError) {
@@ -528,18 +518,18 @@ export class RichTextEditorService implements OnDestroy {
     try {
       // Check if the component has been destroyed
       if (options?.componentDestroyed) {
-        this.loggingService.warn('Not refreshing content for editor with destroyed component', {}, LogCategory.EDITOR);
+        console.warn('Not refreshing content for editor with destroyed component');
         return false;
       }
       
       if (!editor) {
-        this.loggingService.error('Cannot refresh content for null or undefined editor instance', {}, LogCategory.EDITOR);
+        console.error('Cannot refresh content for null or undefined editor instance');
         return false;
       }
       
       // Skip if editor hasn't been properly initialized
       if (!editor.instance) {
-        this.loggingService.warn('Editor instance not available for content refresh', {}, LogCategory.EDITOR);
+        console.warn('Editor instance not available for content refresh');
         return false;
       }
       
@@ -548,7 +538,7 @@ export class RichTextEditorService implements OnDestroy {
         try {
           // Check again if editor instance is still valid (could be destroyed during zone entry)
           if (!editor || !editor.instance) {
-            this.loggingService.warn('Editor no longer available during content refresh', {}, LogCategory.EDITOR);
+            console.warn('Editor no longer available during content refresh');
             return false;
           }
           
@@ -574,20 +564,20 @@ export class RichTextEditorService implements OnDestroy {
           }
           
           // Log the operation at debug level
-          this.loggingService.debug('Editor content refreshed', { 
+          console.debug('Editor content refreshed', { 
             hasContent: !!content,
             contentLength: content?.length || 0,
             options
-          }, LogCategory.EDITOR);
+          });
         } catch (error) {
-          this.loggingService.error('Error setting editor content', error, LogCategory.EDITOR);
+          console.error('Error setting editor content', error);
           return false;
         }
       });
       
       return true;
     } catch (error) {
-      this.loggingService.error('Error refreshing editor content', error, LogCategory.EDITOR);
+      console.error('Error refreshing editor content', error);
       return false;
     }
   }
@@ -629,7 +619,7 @@ export class RichTextEditorService implements OnDestroy {
         this.trackEventListener(quillInstance, 'text-change', textChangeHandler);
       });
     } catch (error) {
-      this.loggingService.error('Failed to setup debounced input for editor', error, LogCategory.EDITOR);
+      console.error('Failed to setup debounced input for editor', error);
     }
   }
   
@@ -751,7 +741,7 @@ export class RichTextEditorService implements OnDestroy {
         // Call the callback with the content (sanitized or raw)
         contentChangedCallback(content);
       } catch (error) {
-        this.loggingService.error('Error calling content changed callback', error, LogCategory.EDITOR);
+        console.error('Error calling content changed callback', error);
       }
     });
   }
@@ -801,7 +791,7 @@ export class RichTextEditorService implements OnDestroy {
             );
           }
         } catch (error) {
-          this.loggingService.error('Error removing event listener', error, LogCategory.EDITOR);
+          console.error('Error removing event listener', error);
         }
       });
       this.editorEventListeners.delete(element);
@@ -839,9 +829,9 @@ export class RichTextEditorService implements OnDestroy {
       // Clear the editor registry
       this.editorRegistry.clear();
       
-      this.loggingService.debug('RichTextEditorService destroyed', {}, LogCategory.EDITOR);
+      console.debug('RichTextEditorService destroyed');
     } catch (error) {
-      this.loggingService.error('Error during service cleanup', error, LogCategory.EDITOR);
+      console.error('Error during service cleanup', error);
     }
   }
 }

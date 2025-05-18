@@ -77,7 +77,6 @@ import { NclineD } from '../../common/dataservice/domain/nclineD.model';
 import { Ncline } from '../../common/dataservice/domain/ncline.model';
 import { ResourceManagementService } from '../../utils/performance/resource-management.service';
 import { ChangeDetectionService } from '../../utils/performance/change-detection.service';
-import { LoggingService } from '../../utils/performance/logging.service';
 import { Observable, Observer, Subscription } from 'rxjs';
 
 class ProcessReportType implements NcReportRequestDTO {
@@ -294,7 +293,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         private cdr: ChangeDetectorRef,
         private resourceManager: ResourceManagementService,
         private cdService: ChangeDetectionService,
-        private loggingService: LoggingService,
         private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer
     ) {
@@ -365,7 +363,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             }
                         });
                     } catch (error) {
-                        this.loggingService.error('Error handling UPDATE_LANG event:', error);
+                        console.error('Error handling UPDATE_LANG event:', error);
                         
                         // Ensure UI is properly updated even after error
                         if (!this.componentDestroyed) {
@@ -376,7 +374,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     }
                 },
                 error: (error) => {
-                    this.loggingService.error('Error in UPDATE_LANG event stream:', error);
+                    console.error('Error in UPDATE_LANG event stream:', error);
                     
                     // Try to recover by marking for detection after error
                     if (!this.componentDestroyed) {
@@ -404,7 +402,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             // rather than automatically triggering it here
                         });
                     } catch (error) {
-                        this.loggingService.error('Error handling CUSTOM_DATE_TIME_MODIFIED event:', error);
+                        console.error('Error handling CUSTOM_DATE_TIME_MODIFIED event:', error);
                         
                         // Ensure UI is properly updated even after error
                         if (!this.componentDestroyed) {
@@ -415,7 +413,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     }
                 },
                 error: (error) => {
-                    this.loggingService.error('Error in CUSTOM_DATE_TIME_MODIFIED event stream:', error);
+                    console.error('Error in CUSTOM_DATE_TIME_MODIFIED event stream:', error);
                     
                     // Try to recover by marking for detection after error
                     if (!this.componentDestroyed) {
@@ -425,7 +423,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     }
                 },
                 complete: () => {
-                    this.loggingService.debug('CUSTOM_DATE_TIME_MODIFIED event stream completed');
+                    console.debug('CUSTOM_DATE_TIME_MODIFIED event stream completed');
                 }
             },
             'CUSTOM_DATE_TIME_MODIFIED subscription'
@@ -521,7 +519,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
         
         // Log initialization start
-        this.loggingService.debug('Preparing component initialization');
+        console.debug('Preparing component initialization');
     }
     
     /**
@@ -544,10 +542,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             // Only exit degraded mode if all critical components initialized successfully
             if (allCriticalComponentsInitialized) {
                 this.isDegradedMode = false;
-                this.loggingService.debug('All critical components initialized successfully');
+                console.debug('All critical components initialized successfully');
             } else {
                 // If any critical component failed, log which ones
-                this.loggingService.warn('Some critical components failed to initialize:', 
+                console.warn('Some critical components failed to initialize:', 
                     Object.entries(this.componentStatus)
                         .filter(([_, status]) => status === false)
                         .map(([key, _]) => key)
@@ -560,7 +558,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.cdr.markForCheck();
             });
         } catch (error) {
-            this.loggingService.error('Error during component initialization:', error);
+            console.error('Error during component initialization:', error);
             
             // Handle errors inside Angular zone
             this.cdService.runInsideAngular(() => {
@@ -588,7 +586,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.setEditorConfigDocRev();
             this.componentStatus.editorConfigInitialized = true;
         } catch (error) {
-            this.loggingService.error('Error initializing editor config:', error);
+            console.error('Error initializing editor config:', error);
             this.componentStatus.editorConfigInitialized = false;
         }
         
@@ -606,7 +604,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.auditTrailComponent.loadComponent();
             this.componentStatus.auditTrailInitialized = true;
         } catch (error) {
-            this.loggingService.error('Error initializing audit trail:', error);
+            console.error('Error initializing audit trail:', error);
             this.componentStatus.auditTrailInitialized = false;
         }
         
@@ -615,7 +613,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.loadPopupCodeSetupData();
             this.componentStatus.popupCodeSetupInitialized = true;
         } catch (error) {
-            this.loggingService.error('Error initializing popup code setup:', error);
+            console.error('Error initializing popup code setup:', error);
             this.componentStatus.popupCodeSetupInitialized = false;
         }
         
@@ -624,7 +622,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.loadManufacturerList();
             this.componentStatus.manufacturerListInitialized = true;
         } catch (error) {
-            this.loggingService.error('Error initializing manufacturer list:', error);
+            console.error('Error initializing manufacturer list:', error);
             this.componentStatus.manufacturerListInitialized = false;
         }
     }
@@ -647,7 +645,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 const gridInstance = this.purchasingDetailGrid.getGridInstance();
                 
                 if (gridInstance != null && typeof gridInstance !== 'undefined') {
-                    this.loggingService.debug('Initializing purchasingDetailGridHelper');
+                    console.debug('Initializing purchasingDetailGridHelper');
                     
                     this.purchasingDetailGridHelper = new GridHelper(
                         this.tipSharedService.angularDataService, 
@@ -657,13 +655,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     );
                     purchasingGridInitialized = true;
                 } else {
-                    this.loggingService.warn('purchasingDetailGrid.getGridInstance() returned null or undefined');
+                    console.warn('purchasingDetailGrid.getGridInstance() returned null or undefined');
                 }
             } else {
-                this.loggingService.warn('purchasingDetailGrid is null, undefined, or missing getGridInstance method');
+                console.warn('purchasingDetailGrid is null, undefined, or missing getGridInstance method');
             }
         } catch (error) {
-            this.loggingService.error('Error initializing purchasingDetailGridHelper:', error);
+            console.error('Error initializing purchasingDetailGridHelper:', error);
             purchasingGridInitialized = false;
         }
         
@@ -676,7 +674,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 const gridInstance = this.ncLetterListGrid.getGridInstance();
                 
                 if (gridInstance != null && typeof gridInstance !== 'undefined') {
-                    this.loggingService.debug('Initializing ncLetterListGridHelper');
+                    console.debug('Initializing ncLetterListGridHelper');
                     
                     this.ncLetterListGridHelper = new GridHelper(
                         this.tipSharedService.angularDataService, 
@@ -686,13 +684,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     );
                     letterListGridInitialized = true;
                 } else {
-                    this.loggingService.warn('ncLetterListGrid.getGridInstance() returned null or undefined');
+                    console.warn('ncLetterListGrid.getGridInstance() returned null or undefined');
                 }
             } else {
-                this.loggingService.warn('ncLetterListGrid is null, undefined, or missing getGridInstance method');
+                console.warn('ncLetterListGrid is null, undefined, or missing getGridInstance method');
             }
         } catch (error) {
-            this.loggingService.error('Error initializing ncLetterListGridHelper:', error);
+            console.error('Error initializing ncLetterListGridHelper:', error);
             letterListGridInitialized = false;
         }
         
@@ -701,7 +699,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.componentStatus.gridHelpersInitialized = purchasingGridInitialized || letterListGridInitialized;
         
         // Log initialization status
-        this.loggingService.debug('Grid helpers initialization status:', {
+        console.debug('Grid helpers initialization status:', {
             purchasingGrid: purchasingGridInitialized,
             letterListGrid: letterListGridInitialized,
             overallStatus: this.componentStatus.gridHelpersInitialized
@@ -769,7 +767,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         
         // If feature isn't recognized, log warning and return false
-        this.loggingService.warn(`Unknown feature checked: ${feature}`);
+        console.warn(`Unknown feature checked: ${feature}`);
         return false;
     }
     
@@ -845,13 +843,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     public applyFeatureFallback(feature: string): boolean {
         // Handle undefined feature
         if (!feature) {
-            this.loggingService.error('Undefined feature requested for fallback');
+            console.error('Undefined feature requested for fallback');
             return false;
         }
 
         // Validate feature name against known features
         if (!Object.values(NonconformanceComponent.FEATURES).includes(feature)) {
-            this.loggingService.error(`Unknown feature requested: ${feature}`);
+            console.error(`Unknown feature requested: ${feature}`);
             return false; // Unknown feature, use fallback by default
         }
         
@@ -860,7 +858,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         
         // Log the fallback usage
-        this.loggingService.warn(`Using fallback for unavailable feature: ${feature}`);
+        console.warn(`Using fallback for unavailable feature: ${feature}`);
         
         // Get the appropriate alternative
         const alternative = this.getFeatureAlternative(feature);
@@ -882,7 +880,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
      * @param originalError The error that triggered recovery
      */
     private attemptCriticalComponentRecovery(originalError: any): void {
-        this.loggingService.warn('Attempting critical component recovery after error:', originalError);
+        console.warn('Attempting critical component recovery after error:', originalError);
         
         // Set degraded mode flag
         this.isDegradedMode = true;
@@ -892,7 +890,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.setEditorConfigDocRev();
             this.componentStatus.editorConfigInitialized = true;
         } catch (error) {
-            this.loggingService.error('Failed to recover editor config:', error);
+            console.error('Failed to recover editor config:', error);
             this.componentStatus.editorConfigInitialized = false;
         }
         
@@ -901,7 +899,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.initializeGridHelpers();
             this.componentStatus.gridHelpersInitialized = true;
         } catch (error) {
-            this.loggingService.error('Failed to recover grid helpers:', error);
+            console.error('Failed to recover grid helpers:', error);
             this.componentStatus.gridHelpersInitialized = false;
         }
         
@@ -910,12 +908,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.auditTrailComponent.loadComponent();
             this.componentStatus.auditTrailInitialized = true;
         } catch (error) {
-            this.loggingService.error('Failed to recover audit trail:', error);
+            console.error('Failed to recover audit trail:', error);
             this.componentStatus.auditTrailInitialized = false;
         }
         
         // Log degraded mode status
-        this.loggingService.warn('Component initialized in degraded mode. Feature availability:', this.componentStatus);
+        console.warn('Component initialized in degraded mode. Feature availability:', this.componentStatus);
     }
     
     /**
@@ -959,7 +957,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.subSink.add(subscription);
         
         if (description) {
-            this.loggingService.debug(`Created subscription: ${description}`);
+            console.debug(`Created subscription: ${description}`);
         }
         
         return subscription;
@@ -995,13 +993,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             
             // Clean up animation frames to prevent memory leaks
             if (this.animationFrameIds && this.animationFrameIds.length > 0) {
-                this.loggingService.debug(`Cleaning up ${this.animationFrameIds.length} animation frames`);
+                console.debug(`Cleaning up ${this.animationFrameIds.length} animation frames`);
                 this.animationFrameIds.forEach(frameId => {
                     if (typeof cancelAnimationFrame === 'function') {
                         try {
                             cancelAnimationFrame(frameId);
                         } catch (frameError) {
-                            this.loggingService.error('Error canceling animation frame:', frameError);
+                            console.error('Error canceling animation frame:', frameError);
                         }
                     }
                 });
@@ -1015,9 +1013,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
             
             // Log cleanup completion
-            this.loggingService.debug('NonconformanceComponent resources cleaned up');
+            console.debug('NonconformanceComponent resources cleaned up');
         } catch (error) {
-            this.loggingService.error('Error in NonconformanceComponent.ngOnDestroy:', error);
+            console.error('Error in NonconformanceComponent.ngOnDestroy:', error);
         } finally {
             // Call parent cleanup to handle SubSink unsubscription and set componentDestroyed flag
             super.onDestroy();
@@ -1850,7 +1848,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         height: number = 450
     ): void {
         if (!editorComponent) {
-            this.loggingService.warn(`Editor component for ${propertyName} is not available`);
+            console.warn(`Editor component for ${propertyName} is not available`);
             return;
         }
         
@@ -1872,7 +1870,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     // Mark for change detection only when content is ready
                     this.cdr.markForCheck();
                 } catch (err) {
-                    this.loggingService.warn('Error accessing Quill instance:', err);
+                    console.warn('Error accessing Quill instance:', err);
                 }
             },
             onContentChanged: (content) => {
@@ -1892,7 +1890,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             this.domain.isNcUpdating = true;
                         }
                     } else {
-                        this.loggingService.warn(`Property ${propertyName} does not exist on component`);
+                        console.warn(`Property ${propertyName} does not exist on component`);
                     }
                 }
             }

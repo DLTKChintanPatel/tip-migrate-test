@@ -9,6 +9,10 @@ import { ChangeDetectionService } from './change-detection.service';
 import { DataOptimizationService } from './data-optimization.service';
 import { PerformanceConfigService } from './environment';
 
+// Import editor services to break circular dependency
+import { EditorTemplateService } from '../editor/editor-template.service';
+import { RichTextEditorService } from '../editor/rich-text-editor.service';
+
 // Import validation module
 import { ValidationModule } from './validation';
 
@@ -94,6 +98,9 @@ export class PerformanceModule {
         ChangeDetectionService,
         DataOptimizationService,
         PerformanceConfigService,
+        // Include editor services to break circular dependency
+        { provide: EditorTemplateService, useClass: EditorTemplateService },
+        { provide: RichTextEditorService, useClass: RichTextEditorService },
         {
           provide: APP_INITIALIZER,
           useFactory: initializePerformanceConfig,
@@ -113,6 +120,7 @@ export class PerformanceModule {
     return {
       ngModule: PerformanceModule,
       providers: [] // No providers to ensure singleton pattern
+      // Services from forRoot() will be available through root injector
     };
   }
 }

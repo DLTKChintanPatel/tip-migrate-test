@@ -13,7 +13,6 @@ import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/datas
 import { Observable, Subscription, throwError } from "rxjs";
 import { ObservableFactoryService } from "src/sm_client/app/sharedTools/observableFactory.service";
 import { catchError } from "rxjs/operators";
-import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 
 /**
  * Service for managing NC Approvals functionality
@@ -32,7 +31,6 @@ export class NcApprovalsService {
     constructor(
         private angularDataService: AngularDataService,
         private observableFactory: ObservableFactoryService,
-        private loggingService: LoggingService
     ) {}
 
     /**
@@ -43,12 +41,12 @@ export class NcApprovalsService {
     getNCApprovalsData(param: NcApprovalsListRequestDTO): Observable<any> {
         try {
             const methodName = 'getNCApprovalsData';
-            this.loggingService.debug(`${methodName} called with:`, param);
+            console.debug(`${methodName} called with:`, param);
             
             return this.observableFactory.createServiceMethod(
                 this.angularDataService.getNCApprovals(param).pipe(
                     catchError(error => {
-                        this.loggingService.error(`${methodName} error:`, error);
+                        console.error(`${methodName} error:`, error);
                         return throwError(error);
                     })
                 ),
@@ -57,7 +55,7 @@ export class NcApprovalsService {
                 this.DEFAULT_TIMEOUT
             );
         } catch (error) {
-            this.loggingService.error('Error creating getNCApprovalsData observable:', error);
+            console.error('Error creating getNCApprovalsData observable:', error);
             return throwError(error);
         }
     }
@@ -70,12 +68,12 @@ export class NcApprovalsService {
     getMemoText(request: MemoRequestDTO): Observable<any> {
         try {
             const methodName = 'getMemoText';
-            this.loggingService.debug(`${methodName} called with:`, request);
+            console.debug(`${methodName} called with:`, request);
             
             return this.observableFactory.createServiceMethod(
                 this.angularDataService.getMemo(request).pipe(
                     catchError(error => {
-                        this.loggingService.error(`${methodName} error:`, error);
+                        console.error(`${methodName} error:`, error);
                         return throwError(error);
                     })
                 ),
@@ -84,7 +82,7 @@ export class NcApprovalsService {
                 this.DEFAULT_TIMEOUT
             );
         } catch (error) {
-            this.loggingService.error('Error creating getMemoText observable:', error);
+            console.error('Error creating getMemoText observable:', error);
             return throwError(error);
         }
     }
@@ -302,11 +300,11 @@ export class NcApprovalsService {
     cleanup(): void {
         try {
             if (this.subscriptions.length > 0) {
-                this.loggingService.debug(`Cleaning up ${this.subscriptions.length} subscriptions in NcApprovalsService`);
+                console.debug(`Cleaning up ${this.subscriptions.length} subscriptions in NcApprovalsService`);
                 this.observableFactory.cleanupSubscriptions(this.subscriptions);
             }
         } catch (error) {
-            this.loggingService.error('Error during NcApprovalsService cleanup:', error);
+            console.error('Error during NcApprovalsService cleanup:', error);
         }
     }
 }

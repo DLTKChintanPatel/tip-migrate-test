@@ -39,7 +39,6 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { from, EMPTY, Observable, Observer, Subscription } from "rxjs";
 import { switchMap, catchError, finalize } from "rxjs/operators";
 import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
-import { LoggingService } from "src/sm_client/app/utils/performance/logging.service";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -126,7 +125,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
  */
 private handleOperationError(error: any): void {
     this.cdService.runInsideAngular(() => {
-        this.loggingService.error('Operation error:', error);
+        console.error('Operation error:', error);
         const errorMessage = error?.message || this.vari[0].UNEXPECTED_ERROR;
         this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         this.detectChanges();
@@ -303,7 +302,7 @@ private detectChanges(): boolean {
                 }
             },
             onError: (error) => {
-                this.loggingService.error('Error initializing editor', error);
+                console.error('Error initializing editor', error);
             }
         });
     }
@@ -590,7 +589,6 @@ private detectChanges(): boolean {
         private ncDispositionService: NcDispositionService,
         private cdr: ChangeDetectorRef,
         private cdService: ChangeDetectionService,
-        private loggingService: LoggingService,
         private richTextEditorService: RichTextEditorService,
         private sanitizer: DomSanitizer) {
 		super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService);
@@ -5769,7 +5767,7 @@ private detectChanges(): boolean {
                 }
             },
             onError: (error) => {
-                this.loggingService.error('Error initializing NC description editor', error);
+                console.error('Error initializing NC description editor', error);
             }
             });
         }
@@ -5820,7 +5818,7 @@ private detectChanges(): boolean {
                     }
                 },
                 onError: (error) => {
-                    this.loggingService.error('Error initializing Action Needed memo editor', error);
+                    console.error('Error initializing Action Needed memo editor', error);
                 }
             });
         }
@@ -5871,7 +5869,7 @@ private detectChanges(): boolean {
                     }
                 },
                 onError: (error) => {
-                    this.loggingService.error('Error initializing Action Taken memo editor', error);
+                    console.error('Error initializing Action Taken memo editor', error);
                 }
             });
         }
@@ -5913,7 +5911,7 @@ private detectChanges(): boolean {
                     }
                 },
                 onError: (error) => {
-                    this.loggingService.error('Error initializing add letter description editor', error);
+                    console.error('Error initializing add letter description editor', error);
                 }
             });
         }

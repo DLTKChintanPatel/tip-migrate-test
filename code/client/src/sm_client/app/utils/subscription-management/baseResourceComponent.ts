@@ -3,7 +3,6 @@ import { Observable, Subscription, Subject, Observer } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { SubSink } from './subsink';
 import { ResourceAwareComponent } from './resource-aware.interface';
-import { LoggingService } from '../performance/logging.service';
 
 /**
  * BaseResourceComponent provides common functionality for components with built-in resource management
@@ -48,24 +47,21 @@ export abstract class BaseResourceComponent implements OnInit, OnDestroy, Resour
   animationFrames: number[] = [];
 
   /**
-   * Provides a default no-op logger when no logging service is injected
+   * Simple logger interface using console methods
    */
-  private get logger(): any {
-    return this.loggingService || {
-      error: () => {},
-      warn: () => {},
-      info: () => {},
-      debug: () => {},
-      trace: () => {}
-    };
-  }
+  private logger = {
+    error: console.error,
+    warn: console.warn,
+    info: console.info,
+    debug: console.debug,
+    trace: console.trace
+  };
 
   /**
-   * Constructor with required ChangeDetectorRef and optional LoggingService
+   * Constructor with required ChangeDetectorRef
    */
   constructor(
-    protected cdr: ChangeDetectorRef,
-    private loggingService?: LoggingService
+    protected cdr: ChangeDetectorRef
   ) {}
   
   /**
