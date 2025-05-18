@@ -309,7 +309,97 @@ These optimizations ensure the ncApprovals component follows the same patterns a
   - [x] Documented future component refactoring plan
   - [x] Added resource management improvement suggestions
 
-## Phase 2A: Architectural Improvements (Before Proceeding to Additional Modules)
+## Phase 2A: Application Initialization and Login Performance
+
+Before proceeding with additional module optimizations, we need to address a critical performance bottleneck in the application's initialization and login process. Users are experiencing a 2-3 minute delay between login and redirection to the main application interface, which significantly impacts the overall user experience.
+
+### Priority 1: Transfer Component Optimization
+
+The transfer component (responsible for login-to-app redirection) currently takes 2-3 minutes to complete in the development environment, but only 15-20 seconds in the server environment. This significant discrepancy suggests that the performance issue might be environment-specific rather than inherent to the code itself. 
+
+We will implement a systematic, step-by-step optimization process to identify the root causes of this environment-specific performance difference and address the bottlenecks:
+
+#### Step 1: Performance Instrumentation and Bottleneck Identification
+- [ ] Add detailed performance logging to transfer.component.ts
+  - [ ] Add console timestamps at the start and end of each major function
+  - [ ] Log timing for each API call (start and completion)
+  - [ ] Add timing logs for readMRUItems() execution
+  - [ ] Track language loading steps with timestamps
+  - [ ] Add performance markers in the doTransfer function
+  - [ ] Log the total time from component initialization to redirect
+- [ ] Run the application with logging enabled
+  - [ ] Identify the longest-running operations
+  - [ ] Note any unexpected delays or bottlenecks
+  - [ ] Determine which parts of the process contribute most to the delay
+  - [ ] Create a list of high-priority optimizations based on logs
+
+#### Step 2: API Call Optimization
+- [ ] Refactor API calls to use parallel execution where possible
+  - [ ] Implement Promise.all for independent API calls
+  - [ ] Use RxJS forkJoin for combining multiple API requests
+  - [ ] Ensure proper error handling for parallel operations
+- [ ] Optimize language loading sequence
+  - [ ] Refactor getLanguagePreferanceFromDB and getLanguage to operate in parallel
+  - [ ] Implement request caching for language data
+  - [ ] Consider preloading language data during authentication
+- [ ] Improve readMRUItems() efficiency
+  - [ ] Add caching mechanism to prevent redundant server calls
+  - [ ] Defer non-critical MRU loading until after initial navigation
+  - [ ] Optimize data processing to reduce CPU load
+
+#### Step 3: Change Detection Optimization
+- [ ] Apply OnPush change detection to the TransferComponent
+  - [ ] Update component decorator with ChangeDetectionStrategy.OnPush
+  - [ ] Inject ChangeDetectorRef in constructor
+  - [ ] Replace two-way data binding with reactivity patterns
+  - [ ] Add explicit detectChanges() calls only when needed
+- [ ] Implement zone optimization
+  - [ ] Run expensive operations outside Angular zone
+  - [ ] Use runOutsideAngular for data processing
+  - [ ] Apply zone-optimized event handling
+
+#### Step 4: Workflow Optimization
+- [ ] Refactor forceChangePasswordOrDoTransfer and doTransfer functions
+  - [ ] Break down complex conditional logic
+  - [ ] Implement early returns for improved flow
+  - [ ] Separate core navigation logic from permission checking
+- [ ] Add proper state management
+  - [ ] Implement component state tracking
+  - [ ] Add safety checks to prevent redundant operations
+  - [ ] Create cleanup handlers for all resources
+
+#### Step 5: Resource Management
+- [ ] Enhance ngOnInit/ngOnDestroy implementation
+  - [ ] Add comprehensive subscription tracking
+  - [ ] Implement proper timer and interval cleanup
+  - [ ] Use SubSink pattern for subscription management
+- [ ] Add error boundaries and recovery mechanisms
+  - [ ] Implement timeout handling for API calls
+  - [ ] Add fallback behavior for failed operations
+  - [ ] Create user-friendly error feedback
+
+#### Step 6: Verification and Tuning
+- [ ] Conduct performance measurement after optimizations
+  - [ ] Compare with baseline measurements
+  - [ ] Verify improvement in each targeted area
+  - [ ] Document remaining bottlenecks
+- [ ] Perform final tuning based on measurements
+  - [ ] Address any remaining performance issues
+  - [ ] Optimize further based on real-world testing
+  - [ ] Document optimization results and recommendations
+
+This step-by-step approach ensures we systematically identify and address performance bottlenecks, measure improvements, and create a sustainable pattern for transfer component optimization. We'll implement changes gradually, testing and validating each improvement to ensure it's having the intended effect.
+
+**Incremental Implementation Strategy**:
+- Implement and test one optimization at a time
+- Add logging before and after each optimization to verify its impact
+- Prioritize optimizations based on the timing logs from Step 1
+- Focus on the most impactful changes first
+- Maintain a log of improvements and their measured impact
+
+**Note on Expectations**: The large performance difference between development and server environments (2-3 minutes vs. 15-20 seconds) suggests environment-specific factors may be at play. Our optimization approach focuses on improving code that will benefit all environments, but we'll need to be mindful that some factors may be beyond our control in specific environments. Each improvement will be validated with clear before/after metrics to ensure we're making meaningful progress.
+
+## Phase 2B: Architectural Improvements (Before Proceeding to Additional Modules)
 
 Based on the optimizations implemented in Phase 1 and the NC module in Phase 2, we've identified critical architectural improvements that should be implemented before proceeding with other modules. These foundational changes will ensure consistency across the codebase and avoid the need for extensive refactoring later.
 
@@ -435,7 +525,7 @@ We've successfully implemented a production-ready Editor Template Service with t
 
 This implementation fully replaces the mock implementation with a production-ready service that properly integrates with backend APIs while maintaining backward compatibility for existing code. The OptimizedEditorService has been successfully applied to the NC module components, providing significant performance improvements for HTML editor usage.
 
-### Priority 3: Simplified Logging Implementation
+### Priority 3: Simplified Logging and Configuration Implementation
 - [x] Evaluate and simplify application logging:
   - [x] Assess current logging service usage and requirements
   - [x] Determine that a complex logging service added unnecessary complexity
@@ -450,15 +540,23 @@ This implementation fully replaces the mock implementation with a production-rea
     - [x] Update baseResourceComponent.ts
     - [x] Update resource-management.service.ts
     - [x] Update all nonconformance module components
+  - [x] Simplify performance configuration:
+    - [x] Removed HTTP calls to server-side configuration endpoint
+    - [x] Simplified PerformanceConfigService to use static configuration 
+    - [x] Removed APP_INITIALIZER to avoid unnecessary initialization delays
+    - [x] Maintained backward compatibility with existing code
+    - [x] Eliminated error messages from failed HTTP calls
 
 **Key Achievements:**
-- Eliminated complex service that was causing circular dependencies and excessive abstraction
+- Eliminated complex services that were causing circular dependencies and excessive abstraction
 - Simplified the codebase by removing unnecessary files and abstraction layers
-- Improved application startup and runtime performance by eliminating unnecessary services
-- Reduced code complexity while maintaining essential logging functionality
+- Improved application startup and runtime performance by eliminating unnecessary services and HTTP calls
+- Reduced code complexity while maintaining essential functionality
 - Fixed dependency injection issues across multiple components
+- Removed error messages in browser console from missing server configuration endpoints
+- Simplified application initialization sequence
 
-The simplified approach follows the principle of "less code, fewer problems" and eliminates a source of bugs and complexity without sacrificing necessary functionality.
+The simplified approach follows the principle of "less code, fewer problems" and eliminates sources of bugs and complexity without sacrificing necessary functionality. These changes improved both the developer experience and the application startup time.
 
 ### Priority 4: Rich Text Editor Standardization
 - [x] Standardize Quill.js usage throughout the application:
