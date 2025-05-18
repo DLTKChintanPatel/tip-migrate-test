@@ -368,6 +368,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
 	loadListGridBasedOnPreviousActions(): void {
+		// Add debugging for grid loading
+		console.debug('[ncList] Loading list grid based on previous actions');
 		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
 			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.ncListGrid);
 			this.loadNcListGrid();
@@ -506,6 +508,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
     listGetGridConfig() {
+        console.debug('[ncList] Creating grid configuration');
         let gridConfig = this.ncListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
 
@@ -526,11 +529,15 @@ export class NcListComponent extends NonconformanceCommonController implements O
             superOnContentReady(e);
 			
             if(!this.isGridContentReadyExecuted) {
+                console.debug('[ncList] First time grid content ready - calling handler');
                 this.ncListGridContentReadyHandler(e);
             }
             this.isGridContentReadyExecuted = true;
 
             e.component.endUpdate();
+            
+            // Explicitly trigger change detection to ensure the UI updates
+            this.batchDetectChanges();
         };
 
 		const superOnSelectionChanged = gridConfig.onSelectionChanged;
@@ -557,6 +564,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
 	ncListGridContentReadyHandler(e) {
+		console.debug('[ncList] Processing grid content ready handler');
 		if (this.userData && this.userData.showPartCost !== "T") {
 			e.component.columnOption("ncPnCost", "visible", false);
 			e.component.columnOption("partExtendedCost", "visible", false);
@@ -577,6 +585,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     loadNcListGrid(params?: QueryBuilderQueryType, qsource?: QuerySourceType) {
+        // Add debugging to track load grid calls
+        console.debug('[ncList] loadNcListGrid called with params:', params, 'qsource:', qsource);
         if (!isNullOrEmpty(qsource) && qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
@@ -603,45 +613,89 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
 	performNcListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
-		return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO)).then(data => {
-			if (data.message && data.messageType != "INFO") {
-				this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-			} else if (!isPivotGridQuery) {
-				if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-				}
-				const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
+		// Add diagnostic logging
+		console.debug('[ncList] Performing NC list query', params, 'isPivotGridQuery:', isPivotGridQuery);
+		
+		// Use ngZone to ensure proper change detection
+		return this.ngZone.runOutsideAngular(() => {
+			return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO))
+				.then(data => {
+					// Log successful response
+					console.debug('[ncList] Query successful', data);
+					
+					// Move back to Angular zone for UI updates
+					return this.ngZone.run(() => {
+						try {
+							if (data.message && data.messageType != "INFO") {
+								this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+							} else if (!isPivotGridQuery) {
+								if (data.message) {
+									this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+								}
+								const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
 
-				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
-                this.ncListGrid.updateSelectedRowIndex(currentPageIndex);
-				this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
-				this.domain.pwAdmin = data.ncPwadmin;
-				this.ncPwAdmin = data.ncPwadmin;
-				this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
-				this.ncRowData = null;
-                this.needRefreshForFormatting = true;
-				if(!lodash.size(this.domain.getNcList())) {
-                    this.domain.setNcData({});
-                } 
+								this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
+								this.ncListGrid.updateSelectedRowIndex(currentPageIndex);
+								this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
+								this.domain.pwAdmin = data.ncPwadmin;
+								this.ncPwAdmin = data.ncPwadmin;
+								this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
+								this.ncRowData = null;
+								this.needRefreshForFormatting = true;
+								if(!lodash.size(this.domain.getNcList())) {
+									this.domain.setNcData({});
+								} 
 
-				this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
-			} 			
-
-			return Promise.resolve( {
-				"data":       data.ncList ?? [],
-				"totalCount": data.totalCount ?? 0
-			});
-		}).catch(err => {
-			this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
-			return Promise.resolve({
-				"data":       [],
-				"totalCount": 0
-			});
-		});;
+								this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
+								
+								// Explicitly trigger change detection to update the UI
+								this.batchDetectChanges();
+							}
+							
+							return {
+								"data": data.ncList ?? [],
+								"totalCount": data.totalCount ?? 0
+							};
+						} catch (error) {
+							// Log any errors during processing
+							console.error('[ncList] Error processing query results:', error);
+							return {
+								"data": [],
+								"totalCount": 0
+							};
+						}
+					});
+				})
+				.catch(err => {
+					// Log errors and move back to Angular zone
+					console.error('[ncList] Query error:', err);
+					
+					return this.ngZone.run(() => {
+						this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+						// Explicitly trigger change detection to update the UI even in error state
+						this.batchDetectChanges();
+						return {
+							"data": [],
+							"totalCount": 0
+						};
+					});
+				});
+		});
 	}
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-		this.ncListGridCustomStore = this.ncListGrid.setupCustomStoreForQuery("ncsn", params, (params) => this.performNcListQuery(params));
+		// Add diagnostic logging to track custom store setup
+		console.debug('[ncList] Setting up custom store for query', params);
+		
+		// Setup the custom store with proper error handling
+		this.ncListGridCustomStore = this.ncListGrid.setupCustomStoreForQuery("ncsn", params, (params) => {
+			// Log when query is triggered
+			console.debug('[ncList] Custom store load triggered', params);
+			return this.performNcListQuery(params);
+		});
+		
+		// Log after setup is complete
+		console.debug('[ncList] Custom store setup complete');
 	}
 
     refreshData() {

@@ -1,4 +1,4 @@
-import { NgModule, ModuleWithProviders, APP_INITIALIZER } from '@angular/core';
+import { NgModule, ModuleWithProviders } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
@@ -23,27 +23,7 @@ import { DebouncedInputDirective } from './debounced-input.directive';
 // Import components
 import { PerformanceBaselineComponent } from './baseline/performance-baseline.component';
 
-// Factory function to initialize the config service
-export function initializePerformanceConfig(configService: PerformanceConfigService) {
-  return (): Promise<any> => {
-    // Return the actual promise from loadConfig so Angular waits for it
-    return new Promise<void>((resolve, reject) => {
-      try {
-        // Call loadConfig and wait for it to complete with proper error handling
-        configService.loadConfig().subscribe(
-          () => resolve(),
-          (error) => {
-            console.warn('Failed to load performance configuration, using defaults:', error);
-            resolve(); // Resolve anyway to not block the app loading
-          }
-        );
-      } catch (err) {
-        console.warn('Error initializing performance configuration:', err);
-        resolve(); // Resolve anyway to not block the app loading
-      }
-    });
-  };
-}
+// No factory function needed as we're using static configuration
 
 /**
  * Module containing performance optimization utilities and directives
@@ -100,13 +80,7 @@ export class PerformanceModule {
         PerformanceConfigService,
         // Include editor services to break circular dependency
         { provide: EditorTemplateService, useClass: EditorTemplateService },
-        { provide: RichTextEditorService, useClass: RichTextEditorService },
-        {
-          provide: APP_INITIALIZER,
-          useFactory: initializePerformanceConfig,
-          deps: [PerformanceConfigService],
-          multi: true
-        }
+        { provide: RichTextEditorService, useClass: RichTextEditorService }
       ]
     };
   }
