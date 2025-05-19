@@ -423,7 +423,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.createDm.docRev = this.createDm.docRev.toUpperCase();
             hideModal('#DmRevisionSelect');
             this.selectFiles();
-            this.domain.dmCreating = false;
         } else {
             this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
             this.showWarningMessage("DM_REVISION_NOT_FORMATTED_CORRECTLY");
@@ -1322,16 +1321,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return disable;
     }
 
-    // isEditingRecord () {
-    //     return (this.domain.dmResults && (this.domain.dmCreating));
-    // }
-
     allowPrev(): boolean {
-        return (this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex > 0);
+        return this.domain.saveDataDisable;
     }
 
     allowNext(): boolean {
-        return (this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < (this.domain.getCurrentGridResults().length - 1));
+        return this.domain.saveDataDisable;
     }
 
     // prevRecord(): void {

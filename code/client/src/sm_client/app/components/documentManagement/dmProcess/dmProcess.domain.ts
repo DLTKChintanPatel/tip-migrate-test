@@ -223,6 +223,7 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
         };
 
         this.copyDmData = null;
+        this.initGridStateInfo();
     }
 
     clearDmData(): void {
