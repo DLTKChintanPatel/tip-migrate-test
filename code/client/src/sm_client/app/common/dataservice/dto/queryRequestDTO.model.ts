@@ -37,4 +37,5 @@ export interface QueryRequestDTO extends RequestDTO {
     isInspectionQuery?: boolean;
     supplierSiteCodeMap?: any;
     allowViewRecordsInpectedByOthers?: boolean;
+    subStepOrder?: number;
 }
