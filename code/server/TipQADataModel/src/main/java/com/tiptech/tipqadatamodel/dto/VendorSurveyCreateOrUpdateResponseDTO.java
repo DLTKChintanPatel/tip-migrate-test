@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 public class VendorSurveyCreateOrUpdateResponseDTO extends BaseDTO{
     private boolean isSuccess;
     private GVendorSurvey smRecord;
+    private boolean validationFailed;
 
     public boolean isIsSuccess() {
         return isSuccess;
@@ -33,6 +34,14 @@ public class VendorSurveyCreateOrUpdateResponseDTO extends BaseDTO{
 
     public void setMessage(String message) {
         this.message = message;
+    }
+
+    public boolean isValidationFailed() {
+        return validationFailed;
+    }
+
+    public void setValidationFailed(boolean validationFailed) {
+        this.validationFailed = validationFailed;
     }
 
     @Override

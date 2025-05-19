@@ -737,6 +737,16 @@
             <comment>A new checkbox parameter with a default of not checked on the Supplier Management>Supplier Category>General Tab</comment>
         </column>
     </property>
+    <property name="lockSurveyByFld" type="string">
+        <column length="1" name="LOCK_SURVEY_BY_FLD" default="'F'">
+            <comment>Lock Survey By Field: When checked (true), this parameter prevents changes to the Survey By field.</comment>
+        </column>
+    </property>
+    <property name="surveyByValidate" type="string">
+        <column length="1" name="SURVEY_BY_VALIDATE" default="'O'">
+            <comment>To validate Survey By with values.</comment>
+        </column>
+    </property>
   </class>
 
   <database-object>

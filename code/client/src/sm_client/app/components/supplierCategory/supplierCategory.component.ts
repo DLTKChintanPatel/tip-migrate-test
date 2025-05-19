@@ -188,6 +188,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     partNumberValidations: string[];
     capabilityValidations: string[];
     commodityCodeValidations: string[];
+    parentVNumberValidate: string;
+    lockParentVNumberFld: string;
+    surveyByValidate: string; 
+    lockSurveyByFld: string;
 
     // reportingTab
     ratingAlertUser: string;
@@ -1033,6 +1037,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.commodityValidate = this.srCategorySpecificData?.supplierCategory?.commodityValidate;
         this.partStatusEffectiveFrom = this.srCategorySpecificData?.supplierCategory?.partStatusEffectiveFrom;
         this.partStatusEffectiveTo = this.srCategorySpecificData?.supplierCategory?.partStatusEffectiveTo;
+        this.parentVNumberValidate = this.srCategorySpecificData?.supplierCategory?.parentVNumberValidate;
+        this.lockParentVNumberFld = this.srCategorySpecificData?.supplierCategory?.lockParentVNumberFld;
+        this.surveyByValidate = this.srCategorySpecificData?.supplierCategory?.surveyByValidate;
+        this.lockSurveyByFld = this.srCategorySpecificData?.supplierCategory?.lockSurveyByFld;
 
         // reporting
         this.ratingAlertUser = this.srCategorySpecificData?.supplierCategory?.ratingAlertUser;
@@ -1143,6 +1151,14 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.pnValidate = "L";
         this.domain.srCategorySpecificData.supplierCategory.vendorTypeValidate = "O";
         this.vendorTypeValidate = "O";
+        this.domain.srCategorySpecificData.supplierCategory.parentVNumberValidate = "O";
+        this.parentVNumberValidate = "O";
+        this.domain.srCategorySpecificData.supplierCategory.lockParentVNumberFld = "F";
+        this.lockParentVNumberFld = "F";
+        this.domain.srCategorySpecificData.supplierCategory.surveyByValidate = "O";
+        this.surveyByValidate = "O";
+        this.domain.srCategorySpecificData.supplierCategory.lockSurveyByFld = "F";
+        this.lockSurveyByFld = "F";
 
         // Reporting
         this.alertUseRate = "Q01";
@@ -1449,7 +1465,11 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
             "ncAllowNegative":                  this.ncAllowNegative,
             "integrateSmPartStatusDm":          this.integrateSmPartStatusDm,
-            "useCaCcaCode":                     this.useCaCcaCode
+            "useCaCcaCode":                     this.useCaCcaCode,
+            "parentVNumberValidate":            this.parentVNumberValidate,
+            "lockParentVNumberFld":             this.lockParentVNumberFld,
+            "surveyByValidate":                 this.surveyByValidate,
+            "lockSurveyByFld":                  this.lockSurveyByFld
         };
 
         let isValidSrCategory: boolean = this.validateSrcategorySetup();
@@ -1508,6 +1528,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
 
     setValuesFromDomain(): void {
         this.vendorTypeValidate = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.vendorTypeValidate');
+        this.parentVNumberValidate = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.parentVNumberValidate');
+        this.lockParentVNumberFld =  lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.lockParentVNumberFld');
+        this.surveyByValidate = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.surveyByValidate');
+        this.lockSurveyByFld =  lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.lockSurveyByFld');
     }
 
     setSrCategoryInQicWeight(): void {

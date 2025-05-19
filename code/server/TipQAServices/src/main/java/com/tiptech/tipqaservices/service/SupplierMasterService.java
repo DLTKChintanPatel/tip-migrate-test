@@ -1199,6 +1199,8 @@ public class SupplierMasterService {
         VendorSurveyCreateOrUpdateResponseDTO response = new VendorSurveyCreateOrUpdateResponseDTO();
         response.setIsSuccess( false );
 
+        SrSetup srSetup = srSetupDAO.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+
         boolean isSuccess = false;
         boolean canSave = false;
 
@@ -1218,6 +1220,14 @@ public class SupplierMasterService {
         } else if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
             smRecord = new GVendorSurvey();
             canSave = true;
+        }
+
+        String errorMsg = validateSurveyRecord(request, srSetup);
+        if (!isNullorEmpty(errorMsg)) {
+            response.setMessage(errorMsg);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
+            return response;
         }
 
         this.updateVendorSurveyMemoText( request );
@@ -3014,6 +3024,28 @@ public class SupplierMasterService {
         resultPair = validationService.validateSupplier(request.getParentVNumber(), businessUnit, validationType);
         if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
             fails.put("parentSupplierID", validationType.getText());
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private String validateSurveyRecord(VendorSurveyCreateOrUpdateRequestDTO request, SrSetup srSetup) throws JsonProcessingException {
+        Map<String, String> fails = new HashMap<>();
+        String businessUnit = request.getBusinessUnit();
+        boolean userAcceptAllWarning = request.isAcceptWarning();
+        ResultAndMessage resultPair;
+        ValidationType validationType;
+
+
+        validationType = ValidationType.fromString(srSetup.getSurveyByValidate());
+        resultPair = validationService.validateSurveyBy(request.getSurveyBy(), businessUnit, validationType);
+        if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
+            fails.put("surveyBy", validationType.getText());
         }
 
         String tempMessage = "";
