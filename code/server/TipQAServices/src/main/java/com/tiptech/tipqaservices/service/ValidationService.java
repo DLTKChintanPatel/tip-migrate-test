@@ -1193,6 +1193,25 @@ public class ValidationService {
         return resultPair;
     }
 
+    public ResultAndMessage validateSurveyBy(String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            AcIdsBum aRecord = new AcIdsBum();
+            if(value != null) {
+                aRecord = businessUnitDAO.getAcIdsBum(value, aBusinessUnit);
+            }
+            resultPair.isSuccessful = (value != null && aRecord != null);
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Survey By", value);
+            }
+        }
+
+        return resultPair;
+    }
+
     public ResultAndMessage validateContract(String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
         return validateContract(null, value, businessUnit, aBusinessUnits, aValidationType);
     }

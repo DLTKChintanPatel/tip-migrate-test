@@ -109,6 +109,7 @@ public class SrCategoryUpdateRequestDTO {
     private String partStatusEffectiveFrom;
     private String partStatusEffectiveTo;
     private String parentVNumberValidate;
+    private String surveyByValidate;
 
     //Report
     private String ratingAlertUser;
@@ -146,6 +147,7 @@ public class SrCategoryUpdateRequestDTO {
 
     //Lock fields
     private String lockParentVNumberFld;
+    private String lockSurveyByFld;
 
     public String getIncludeDpmoCalc() {
         return includeDpmoCalc;
@@ -985,6 +987,22 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setUseCaCcaCode(String useCaCcaCode) {
         this.useCaCcaCode = useCaCcaCode;
+    }
+
+    public String getLockSurveyByFld() {
+        return lockSurveyByFld;
+    }
+
+    public void setLockSurveyByFld(String lockSurveyByFld) {
+        this.lockSurveyByFld = lockSurveyByFld;
+    }
+
+    public String getSurveyByValidate() {
+        return surveyByValidate;
+    }
+
+    public void setSurveyByValidate(String surveyByValidate) {
+        this.surveyByValidate = surveyByValidate;
     }
 
     public boolean validate() throws Exception {
