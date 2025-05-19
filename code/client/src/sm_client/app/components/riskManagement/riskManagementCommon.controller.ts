@@ -908,9 +908,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockRsk( this.getRecordLockedInCurrentSession() );
                 }
-                if (this.getRecordLockedInCurrentSession() && this.notificationService) {
-                    this.unsubscribeRskRecord();
-                }
+                this.unsubscribeRskRecord();
                 doLogout = false;
                 break;
             case "unloadHandler":
@@ -920,9 +918,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 if ( this.getCurrentRecordSn() ) {
                     this.unlockRsk( this.getCurrentRecordSn() );
                 }
-                if (this.getCurrentRecordSn() && this.notificationService) {
-                    this.unsubscribeRskRecord();
-                }
+                this.unsubscribeRskRecord();
                 doLogout = false;
                 break;
         }

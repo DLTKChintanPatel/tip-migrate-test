@@ -23,6 +23,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
+import { GCharMngmntPartNumRel } from '../../common/dataservice/domain/gCharMngmntPartNumRel.model';
 
 export class CharManagementCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -542,16 +543,24 @@ export class CharManagementCommonController extends BaseComponentController {
         return this.domain.userHasEditAccess && this.domain.currentSelectedRecord && !this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementquery");
     }
 
-    updatePartRevBeforeSave(inspectionType, partNumberRelList) : void{
+    updatePartRevBeforeSave(inspectionType: string, partNumberRelList: GCharMngmntPartNumRel[]): void {
         partNumberRelList.forEach(rel => {
-            if (this.domain.getIpRiSetup(inspectionType).ignorePartRev == "T") {
-                rel.partRevision = this.getSubstPartRev(inspectionType);
-            }
+            rel.partRevision = this.getPartRevision(inspectionType, rel.partRevision);
         });
     }
 
-    getSubstPartRev(inspectionType) {
-        return inspectionType == "IP" ? null : this.domain.riSetup.substPartRev;
+    getPartRevision(inspectionType: string, partRevision: string): string {
+        return this.checkIgnorePartRev(inspectionType) || !partRevision?.trim()
+            ? this.getSubstPartRev(inspectionType)
+            : partRevision;
+    }
+
+    checkIgnorePartRev(inspectionType: string): boolean {
+        return this.domain.getIpRiSetup(inspectionType).ignorePartRev == "T";
+    }
+
+    getSubstPartRev(inspectionType: string): string {
+        return inspectionType == "IP" ? null : this.domain.riSetup.substPartRev?.trim();
     }
     getPartNumberRelList(record, deleting) {
         let partNumberRelList = [];
