@@ -444,10 +444,10 @@ public class RiRecordDAO extends BaseDAO{
         sql.append("SELECT \n");
         sql.append("* FROM RI_RECORD \n");
         sql.append("WHERE\n");
-        sql.append("    BUSINESS_UNIT IN (:buList)\n");
+        sql.append("    BUSINESS_UNIT IN (:businessUnit)\n");
         if(!isNullorEmpty(req.getReceiverNumber())){
             if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")){
-                sql.append("    AND RI_RECEIVER_NUM LIKE :receiverNum \n");
+                sql.append("    AND RECEIVER_NUM LIKE :receiverNum \n");
             }else{
                 sql.append("    AND RECEIVER_NUM = :receiverNum \n");
             }
@@ -570,7 +570,7 @@ public class RiRecordDAO extends BaseDAO{
         if(!isNull(req.getSupplierSiteCodeMap()) && !req.getSupplierSiteCodeMap().isEmpty()) {
             sql.append(" AND INSP_ORIGIN <> 'R'\n");
         }
-        sql.append(" AND R_STATUS = 'R'\n");
+        sql.append(" AND R_STATUS = 'A'\n");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<RiRecord> query = session.createNativeQuery(sql.toString(), RiRecord.class);
         if(!isNullorEmpty(req.getReceiverNumber())){
