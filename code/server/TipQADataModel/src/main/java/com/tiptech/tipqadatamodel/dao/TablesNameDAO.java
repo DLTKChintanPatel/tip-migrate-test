@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
+import com.tiptech.tipqadatamodel.dto.JoinInfoDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.codec.binary.Base32;
 import org.apache.commons.collections.map.MultiKeyMap;
@@ -36,6 +37,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "TablesNameDAO")
 @Transactional
@@ -104,14 +107,69 @@ public class TablesNameDAO {
         return list;
     }
 
+    public String generateJoinString(String parentTable, JoinInfoDTO joinInfo) {
+        String childTable = joinInfo.getChildTable();
+        String[] childJoinColumns = joinInfo.getChildJoinColumnList();
+        String[] parentJoinColumns = joinInfo.getParentJoinColumnList();
+        StringBuilder joinCondition = new StringBuilder();
+        if(isNull(childJoinColumns)) {
+            System.out.println(parentTable);
+        }
+        for (int i = 0; i < childJoinColumns.length; i++) {
+            if (i > 0) {
+                joinCondition.append(" AND ");
+            }
+            joinCondition.append(parentTable).append(".").append(parentJoinColumns[i])
+                    .append(" = ").append(childTable).append(".").append(childJoinColumns[i]);
+        }
+        return "LEFT JOIN " + childTable + " ON " + joinCondition.toString();
+    }
+
+    public String buildJoinCondition(String tableName, Map<String, JoinInfoDTO> linkedMap) {
+        if (!linkedMap.containsKey(tableName)) {
+            return "";
+        }
+        return generateJoinString(tableName, linkedMap.get(tableName)) + "\n" +
+                buildJoinCondition(linkedMap.get(tableName).getChildTable(), linkedMap);
+    }
+
+    public String findChildTableHavingBuCol(String tableName, Map<String, JoinInfoDTO> linkedMap) {
+        if (!linkedMap.containsKey(tableName)) {
+            return tableName;
+        }
+        return findChildTableHavingBuCol(linkedMap.get(tableName).getChildTable(), linkedMap);
+    }
+
+    public boolean checkIfTableHasAnyChild(JoinInfoDTO joinInfo) {
+        return joinInfo != null && !isNull(joinInfo.getChildTable());
+    }
+
     public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue, String fileLocation) {
+         generateCsvFile(tableName, fieldName, fieldValue, fileLocation, null);
+    }
+
+    public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue, String fileLocation,
+                                             Map<String, JoinInfoDTO> tableRelationShipMap) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
         try (Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
 //            logger.debug( "Getting table data: SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' " );
-            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ");
+            JoinInfoDTO joinInfo = !isNull(tableRelationShipMap) ? tableRelationShipMap.get(tableName) : null;
+            String query;
+            if (isNull(joinInfo) ) {
+                query = "SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ";
+            } else {
+                query = "SELECT * FROM " + tableName;
+                if (checkIfTableHasAnyChild(joinInfo)) {
+                    String joinString =  buildJoinCondition(tableName, tableRelationShipMap);
+                    String childTableHavingBuCol = findChildTableHavingBuCol(tableName, tableRelationShipMap);
+                    query += " " + joinString + " WHERE " + childTableHavingBuCol + "." + fieldName + " = '" + fieldValue + "' ";
+                }
+            }
+            ResultSet rset = stmt.executeQuery(query);
+
             
             ResultSetMetaData rsmd = rset.getMetaData();
             //Create File directory path
