@@ -30,8 +30,9 @@
         <div class="row margin-btn-rows">
             <div class="col-md-6 col-sm-6 has-feedback">
                 <label>{{ vari[0].PART_NUMBER}}</label>
-                <input id="partNumber" list="partNumberMRUList" type="text" [(ngModel)]="domain.record.partNumber" class="form-control" [readOnly]="!domain.isNewRecord()" name="partNumber"
-                capitalize="true" name="partNumber" autocomplete="off" maxlength="50" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:0')" >
+                <input id="partNumber" list="partNumberMRUList" type="text" [(ngModel)]="domain.record.partNumber" class="form-control" 
+                    [readOnly]="!domain.isNewRecord()" capitalize="true" maxlength="50" (blur)="getPartDetail(domain.record)"
+                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:0')" >
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                 </datalist>
@@ -109,7 +110,11 @@
 
 </tip-code-maintenance>
 
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form *ngIf="partNumberFindForm.componentLoaded"
+    [lang]="vari[0]"
+    modalClass='modal2'
+    (onOkClicked)="partNumberFindFormGridClickOK($event)">
+</tip-part-number-find-form>
 <tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 <tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
@@ -281,8 +286,9 @@
                             </div>
                             <div class="col-sm-4">
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input id='riSpecificCriteria11' type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" [(ngModel)]="domain.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:16')" />
+                                    <input id='riSpecificCriteria11' type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" 
+                                        [(ngModel)]="domain.newHeaderObj.partNumber" capitalize="true" (blur)="getPartDetail(domain.newHeaderObj)"
+                                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1bf55a5cf21776aa105ae9e60e0882e25faa1b5aea02225b39d20cff62ae36a2:16')" />
                                     <datalist id="partNumberMRUListNH">
                                         <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
                                     </datalist>
