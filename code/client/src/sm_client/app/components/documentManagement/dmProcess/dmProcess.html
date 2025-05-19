@@ -42,14 +42,7 @@
                             <button id='dmProcessButton1' [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
                             <!-- <a class="Copy" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></a> -->
                         </div>
-                        <tip-nav-bar #dmNavBar
-                            *ngIf = "!hidden()"
-                            [lang]= "vari[0]"
-                            [currentGridState] = "domain.gridStateInfo"
-                            [allowPrevious] = "allowPrev()"
-                            [allowNext] = "allowNext()"
-                            (onNavigation) = "navigateNcRecord($event)"
-                        ></tip-nav-bar>
+
                         <div class="pull-right">
                             <button id='dmProcessButton2' class="btn btn-primary" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedDmsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
                             <button id='dmProcessButton3' class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedDmsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
@@ -57,6 +50,14 @@
                             <button id='dmProcessButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button id='dmProcessButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button id='dmProcessButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> -->
+                            <tip-nav-bar #dmNavBar
+                            *ngIf = "!hidden()"
+                            [lang]= "vari[0]"
+                            [currentGridState] = "domain.gridStateInfo"
+                            [allowPrevious] = "allowPrev()"
+                            [allowNext] = "allowNext()"
+                            (onNavigation) = "navigateNcRecord($event)"
+                        ></tip-nav-bar>
                             <button id='dmProcessButton8' class="btn" title="CREATE" (click)="findDmTypeCodes()" [disabled]="allowCreate()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button id='dmProcessButton9' class="btn" title="Save" (click)="saveData()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button id='dmProcessButton10' class="btn" title="Cancel" (click)="cancelChanges()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-remove noMargin"></i></button>

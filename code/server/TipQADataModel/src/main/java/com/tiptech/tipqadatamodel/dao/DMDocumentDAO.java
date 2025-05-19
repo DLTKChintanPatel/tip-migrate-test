@@ -3594,7 +3594,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         CteQueryResponseDTO initialDmDocListCte = getBaseDmDocQuery("InitialDmDocListCte", lockString,  buList,  dmTypes, qOptions,
                 supplierSiteCodeMap,  loginid,
-         isSupplierRestricted, siteCodeActivated,  businessUnit, fromDashboard,  loadOptions,  exportingData);
+         isSupplierRestricted, siteCodeActivated,  businessUnit, fromDashboard,  loadOptions,  exportingData, filterString);
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("WITH " + NEW_LINE_SEPARATOR);
@@ -3864,7 +3864,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     public CteQueryResponseDTO getBaseDmDocQuery(String cteName, String lockString, List<String> buList, List<String> dmTypesToView, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap,
                                                  String loginid, boolean isSupplierRestricted, boolean siteCodeActivated,
-                                                 String businessUnit, boolean fromDashboard, Map<String, String> loadOptions, Boolean exportingData) {
+                                                 String businessUnit, boolean fromDashboard, Map<String, String> loadOptions, Boolean exportingData, String filterString) {
         List<SelectDTO> selects = qOptions.getSelects();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" " + cteName + " AS (\n");
@@ -3908,6 +3908,12 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append("\n");
         }
 
+        if (!filterString.isEmpty()) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+
         if(isSupplierRestricted) {
             sql.append(" AND ( \n");
             sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("DM_DOCUMENT", "WHO_RESP",  siteCodeActivated, loginid, businessUnit));
@@ -3916,7 +3922,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" )\n");
             sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", siteCodeActivated));
         }
-        sql.append(" ORDER BY DM_DOCUMENT.DMSN \n");
+
         sql.append(")");
         return new CteQueryResponseDTO(sql.toString(), cteName);
     }
