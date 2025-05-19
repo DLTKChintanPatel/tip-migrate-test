@@ -1938,6 +1938,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 } else {
                     this.domain.currentIpRecordIndex = 0;
                     this.domain.ipSelectRow = null;
+                    this.domain.inspectDetails = {};
+                    this.domain.inspectDetails.ipRec = {};
                     this.navigateToListTab();
                 }
             }
@@ -2058,9 +2060,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
             ipsnList.push(this.domain.ipSelectRow.ipsn);
         } else if ( this.processReport.reportOption === "selectedIp") {
-            ipsnList = this.domain.allSelectedListRows.map( ipRecord => {
-                return ipRecord.ipsn;
-            });
+            let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
+            ipsnList = selectedRows.map(item => item.rowData.ipsn);
         } else {
             if (this.domain.lastQuery) {
                 await this.loadListForIpReportDownload(this.domain.lastQuery, undefined, true);

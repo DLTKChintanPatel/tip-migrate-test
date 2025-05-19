@@ -485,6 +485,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 this.domain.ipInspectListGridData = data.records;
                 this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
                 this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
+                this.resetCurrentSelectedRecordAndIndex();
                 this.domain.ipInspectListGridDataSource.refreshMapSource();
             }
 
