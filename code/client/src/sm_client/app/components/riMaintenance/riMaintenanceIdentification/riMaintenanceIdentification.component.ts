@@ -39,8 +39,6 @@ import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
-import { RiPoLineItemDTO } from 'src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model';
-import { PartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
 	selector: 'ri-maintenance-identification',
@@ -2349,8 +2347,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                     this.domain.modifiedRiIdentRec.riRecord.partBuyer = data.itemMaster.partBuyer;
                     this.domain.modifiedRiIdentRec.riRecord.partGroup = data.itemMaster.partGroup;
                     this.domain.modifiedRiIdentRec.riRecord.factoryCode = data.itemMaster.factoryCode;
-                    this.domain.modifiedRiIdentRec.riRecord.partRevision = lodash.get(this.domain.riSetup, "ignorePartRev", "F") == "F" ? 
-                        data.itemMaster.partRevision : null;
+                    this.domain.modifiedRiIdentRec.riRecord.partRevision = data.itemMaster.partRevision;
                     this.domain.modifiedRiIdentRec.riRecord.unitOfMeasure = data.itemMaster.unitOfMeasure;
                     this.domain.modifiedRiIdentRec.riRecord.partFamily = data.itemMaster.partFamily;
                     this.domain.modifiedRiIdentRec.riRecord.country = data.itemMaster.countryCode;
@@ -2902,27 +2899,24 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
     getPoData() {
-        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.poNumber 
-                && this.domain.modifiedRiIdentRec.riRecord.lineNumber 
-                && (this.domain.modifiedRiIdentRec.riRecord.releaseNum || this.domain.modifiedRiIdentRec.riRecord.releaseNum === 0)) {
-                    let params = {
-                        "businessUnit": this.userData.businessUnit,
-                        "poNumber":     (this.domain.modifiedRiIdentRec.riRecord.poNumber).toUpperCase(),
-                        "poLine":       this.domain.modifiedRiIdentRec.riRecord.lineNumber,
-                        "releaseNum":   this.domain.modifiedRiIdentRec.riRecord.releaseNum
-                    };
-                    this.riMaintenanceIdentificationService.validatePO(params).subscribe(data => {
-                        if (data.message) {
-                            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if (data) {
-                                this.domain.modifiedRiIdentRec.riRecord.partNumber = data.partNumber;
-                                this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
-                                this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
-                            }
-                        }
-                    });
+        if (this.domain.modifiedRiIdentRec?.riRecord?.poNumber && this.domain.modifiedRiIdentRec.riRecord.lineNumber 
+            && (this.domain.modifiedRiIdentRec.riRecord.releaseNum || this.domain.modifiedRiIdentRec.riRecord.releaseNum === 0)) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "poNumber":     (this.domain.modifiedRiIdentRec.riRecord.poNumber).toUpperCase(),
+                "poLine":       this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+                "releaseNum":   this.domain.modifiedRiIdentRec.riRecord.releaseNum
+            };
+            this.riMaintenanceIdentificationService.validatePO(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.modifiedRiIdentRec.riRecord.partNumber = data.partNumber;
+                    this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
+                    this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
                 }
+            });
+        }
     }
 }
 
