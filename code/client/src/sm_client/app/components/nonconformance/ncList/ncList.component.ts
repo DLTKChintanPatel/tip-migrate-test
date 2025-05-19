@@ -370,18 +370,51 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	loadListGridBasedOnPreviousActions(): void {
 		// Add debugging for grid loading
 		console.debug('[ncList] Loading list grid based on previous actions');
-		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.ncListGrid);
-			this.loadNcListGrid();
-		} else if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
-            this.refreshData();
-        } else if (this.passedQuery) {
-            this.loadNcListGrid(this.passedQuery);
-            this.passedQuery = null;
-        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
-            this.queryArg.autoLoad = false;
-            this.loadNcListGrid(this.domain.lastQuery);
-        }
+		
+		// Ensure change detection after grid loading
+		// This helps with OnPush strategy to make sure the view gets updated
+		setTimeout(() => {
+			// Run inside Angular zone to ensure change detection
+			this.ngZone.run(() => {
+				// Check if the current view has an active query already in progress
+				// This prevents overriding user-initiated queries like "NC Number which is blank"
+				const hasActiveGridQuery = this.ncListGrid && 
+					this.ncListGrid.getGridInstance() && 
+					this.ncListGrid.getGridInstance().getCombinedFilter();
+					
+				if (hasActiveGridQuery) {
+					// If there's already an active query in the grid, don't override it
+					console.debug('[ncList] Grid has an active query, using existing filter');
+					// Just ensure change detection triggers correctly
+					this.batchDetectChanges();
+					return;
+				}
+				
+				if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+					this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.ncListGrid);
+					this.loadNcListGrid();
+				} else if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
+					this.refreshData();
+				} else if (this.passedQuery) {
+					this.loadNcListGrid(this.passedQuery);
+					this.passedQuery = null;
+				} else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
+					this.queryArg.autoLoad = false;
+					this.loadNcListGrid(this.domain.lastQuery);
+				} else if (this.queryArg.autoLoad) {
+					// Only use default parameters when we specifically want to auto-load
+					// and there are no other queries in progress
+					console.debug('[ncList] No previous actions found, loading with default parameters');
+					this.loadNcListGrid({ queryType: "NC", conditions: '{}' });
+				} else {
+					// In all other cases, let the user initiate the query manually
+					console.debug('[ncList] No auto-load requested, waiting for user query');
+				}
+				
+				// Trigger change detection manually to ensure UI updates
+				this.batchDetectChanges();
+			});
+		}, 100); // Small delay to ensure component is fully initialized
 	}
 
     getCurrentModule(current: string): string {
@@ -392,11 +425,21 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     queryNc($event: QueryParamsType): void {
+        // Add debugging for query tracking
+        console.debug('[ncList] Processing user query', $event);
+        
         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
 		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.isPivotGridUpdated = false;		
 		this.domain.initGridStateInfo();
-        this.loadNcListGrid($event.params, $event.querySource);
+        
+        // Ensure we're running in Angular's zone for proper change detection
+        this.ngZone.run(() => {
+            this.loadNcListGrid($event.params, $event.querySource);
+            
+            // Explicitly trigger change detection to ensure UI updates
+            this.batchDetectChanges();
+        });
     }
 
     clearNcQuery(): void {
