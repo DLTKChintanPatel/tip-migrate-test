@@ -1035,6 +1035,24 @@ public class LookupService {
         return response;
     }
 
+    public FindFormReceiverResponseDTO getReceiverListListWithPagination(FindFormReceiverRequestDTO req) {
+        FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        Map<Long, List<RiRecord>> resultMap = riRecordDAO.getReceiverListListWithPagination(req, businessUnits, req.getLoadOptions(), req.getExportingData());
+        List<RiRecord> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<RiRecord>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+        response.setReceiverList(resultList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
+        return response;
+    }
+
     public ClauseCodeListResponseDTO getClauseCodeList(ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = new ClauseCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

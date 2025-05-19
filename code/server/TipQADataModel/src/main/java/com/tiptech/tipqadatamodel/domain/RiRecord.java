@@ -181,6 +181,164 @@ public class RiRecord  extends DomainBase implements Cloneable {
         this.isSerialized = "F";
     }
 
+    public RiRecord(BigDecimal riRecordPk, BigDecimal risn, String receiverNum, String partNumber, String partRevision,
+                    String supplier, String manufacturer, String poNumber, BigDecimal lineNumber, String RStatus,
+                    String commRefNum, String inspRequired, BigDecimal lotQty, BigDecimal qtyOpen,
+                    BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyScrap, BigDecimal qtyMrb,
+                    String inspBy, Date dateRec, Date dateInsp, Date dateCompleted, Date dueDate, String drawingRev,
+                    String lotNumber, String country, BigDecimal sampleSize, String workOrder, String location,
+                    String warehouse, String iitype, String wdsProject, BigDecimal purchPrice, String inspPriority,
+                    Date shelfLifeExpire, BigDecimal timeSpent, String partGroup, String snPattern,
+                    BigDecimal qtyStocked, BigDecimal lotResultMtsn, String currentOperation, String currentOperDesc,
+                    String factoryCode, String hostOrderNumber, String fromHost, BigDecimal origLotQty, BigDecimal srcsn,
+                    Date srcDateInserted, String inspStatus, String inspOrigin, String isSerialized,
+                    BigDecimal srcTotalQtyRcvd, BigDecimal srcRmainQtyAcpt, String srcFullyReceived,
+                    BigDecimal attachmentGrp, String businessUnit, String serializedDateCd, String startedBy,
+                    String whoModified, Date dateModified, String reinspect, String usedInZ14Samp,
+                    String usedInAutoSamp, BigDecimal releaseNum, String autoReceiver, BigDecimal revision,
+                    String isTextRevised, String isAttachmentRevised, String hasDateCodes, BigDecimal auditCommentsMtsn,
+                    String programCode, String partBuyer, String isKeyDataModified, String issuingAgencyCode,
+                    String enterpriseIdentifier, String siteCode, String hasInspectorAttach, String drawingNumber,
+                    String additionalChanges, BigDecimal riFirstArticleId, String mfgProcessRef, String hostOrganization,
+                    BigDecimal hostPoKey, String isLotControlled, String useInvtAbbrv, String isLotSerial,
+                    String purchDetailViewed, BigDecimal purchNotesMtsn, BigDecimal purchAttachmentGrp,
+                    BigDecimal qtyDestroyed, String ardNumber, String mfgPartNumber, BigDecimal hostInspId,
+                    String whoResp, String countryOfMelt, Date dateCreated, String supplierPartNumber, String partFamily,
+                    String unitOfMeasure, String autoReceivedMethod, String partCriticalityCode, BigDecimal stepOrder,
+                    String stepOrderDesc, String salesOrderNumber, String salesOrderLineNumber, String hostMrpType,
+                    Date hostLastImportDate, String customerNumber, String purchasingUom, String inventoryUom,
+                    BigDecimal ptiUomConvFactor, String ptiUomConvMethod, String ptiInvUomConvRounding, String contract,
+                    BigDecimal receiptLine, String mfgCageCode, String usedIn1916Samp, String traceFromHost,
+                    Date dateSourceInspDue, String approvedBy, Date dateApproved, String riApproved,
+                    String locationAccept, BigDecimal editReversalMtsn, String receiptNum, String customerName) {
+        this.riRecordPk = riRecordPk.longValue();
+        this.risn = risn.longValue();
+        this.receiverNum = receiverNum;
+        this.partNumber = partNumber;
+        this.partRevision = partRevision;
+        this.supplier = supplier;
+        this.manufacturer = manufacturer;
+        this.poNumber = poNumber;
+        this.lineNumber = lineNumber.longValue();
+        this.RStatus = RStatus;
+        this.commRefNum = commRefNum;
+        this.inspRequired = inspRequired;
+        this.lotQty = lotQty;
+        this.qtyOpen = qtyOpen;
+        this.qtyAccepted = qtyAccepted;
+        this.qtyRejected = qtyRejected;
+        this.qtyScrap = qtyScrap;
+        this.qtyMrb = qtyMrb;
+        this.inspBy = inspBy;
+        this.dateRec = dateRec;
+        this.dateInsp = dateInsp;
+        this.dateCompleted = dateCompleted;
+        this.dueDate = dueDate;
+        this.drawingRev = drawingRev;
+        this.lotNumber = lotNumber;
+        this.country = country;
+        this.sampleSize = sampleSize;
+        this.workOrder = workOrder;
+        this.location = location;
+        this.warehouse = warehouse;
+        this.iitype = iitype;
+        this.wdsProject = wdsProject;
+        this.purchPrice = purchPrice;
+        this.inspPriority = inspPriority;
+        this.shelfLifeExpire = shelfLifeExpire;
+        this.timeSpent = timeSpent.longValue();
+        this.partGroup = partGroup;
+        this.snPattern = snPattern;
+        this.qtyStocked = qtyStocked;
+        this.lotResultMtsn = lotResultMtsn.longValue();
+        this.currentOperation = currentOperation;
+        this.currentOperDesc = currentOperDesc;
+        this.factoryCode = factoryCode;
+        this.hostOrderNumber = hostOrderNumber;
+        this.fromHost = fromHost;
+        this.origLotQty = origLotQty;
+        this.srcsn = srcsn.longValue();
+        this.srcDateInserted = srcDateInserted;
+        this.inspStatus = inspStatus;
+        this.inspOrigin = inspOrigin;
+        this.isSerialized = isSerialized;
+        this.srcTotalQtyRcvd = srcTotalQtyRcvd;
+        this.srcRmainQtyAcpt = srcRmainQtyAcpt;
+        this.srcFullyReceived = srcFullyReceived;
+        this.attachmentGrp = attachmentGrp.longValue();
+        this.businessUnit = businessUnit;
+        this.serializedDateCd = serializedDateCd;
+        this.startedBy = startedBy;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.reinspect = reinspect;
+        this.usedInZ14Samp = usedInZ14Samp;
+        this.usedInAutoSamp = usedInAutoSamp;
+        this.releaseNum = releaseNum.longValue();
+        this.autoReceiver = autoReceiver;
+        this.revision = revision.longValue();
+        this.isTextRevised = isTextRevised;
+        this.isAttachmentRevised = isAttachmentRevised;
+        this.hasDateCodes = hasDateCodes;
+        this.auditCommentsMtsn = auditCommentsMtsn.longValue();
+        this.programCode = programCode;
+        this.partBuyer = partBuyer;
+        this.isKeyDataModified = isKeyDataModified;
+        this.issuingAgencyCode = issuingAgencyCode;
+        this.enterpriseIdentifier = enterpriseIdentifier;
+        this.siteCode = siteCode;
+        this.hasInspectorAttach = hasInspectorAttach;
+        this.drawingNumber = drawingNumber;
+        this.additionalChanges = additionalChanges;
+        this.riFirstArticleId = riFirstArticleId.longValue();
+        this.mfgProcessRef = mfgProcessRef;
+        this.hostOrganization = hostOrganization;
+        this.hostPoKey = hostPoKey.longValue();
+        this.isLotControlled = isLotControlled;
+        this.useInvtAbbrv = useInvtAbbrv;
+        this.isLotSerial = isLotSerial;
+        this.purchDetailViewed = purchDetailViewed;
+        this.purchNotesMtsn = purchNotesMtsn.longValue();
+        this.purchAttachmentGrp = purchAttachmentGrp.longValue();
+        this.qtyDestroyed = qtyDestroyed;
+        this.ardNumber = ardNumber;
+        this.mfgPartNumber = mfgPartNumber;
+        this.hostInspId = hostInspId.longValue();
+        this.whoResp = whoResp;
+        this.countryOfMelt = countryOfMelt;
+        this.dateCreated = dateCreated;
+        this.supplierPartNumber = supplierPartNumber;
+        this.partFamily = partFamily;
+        this.unitOfMeasure = unitOfMeasure;
+        this.autoReceivedMethod = autoReceivedMethod;
+        this.partCriticalityCode = partCriticalityCode;
+        this.stepOrder = stepOrder.longValue();
+        this.stepOrderDesc = stepOrderDesc;
+        this.salesOrderNumber = salesOrderNumber;
+        this.salesOrderLineNumber = salesOrderLineNumber;
+        this.hostMrpType = hostMrpType;
+        this.hostLastImportDate = hostLastImportDate;
+        this.customerNumber = customerNumber;
+        this.purchasingUom = purchasingUom;
+        this.inventoryUom = inventoryUom;
+        this.ptiUomConvFactor = ptiUomConvFactor;
+        this.ptiUomConvMethod = ptiUomConvMethod;
+        this.ptiInvUomConvRounding = ptiInvUomConvRounding;
+        this.contract = contract;
+        this.receiptLine = receiptLine.longValue();
+        this.mfgCageCode = mfgCageCode;
+        this.usedIn1916Samp = usedIn1916Samp;
+        this.traceFromHost = traceFromHost;
+        this.dateSourceInspDue = dateSourceInspDue;
+        this.approvedBy = approvedBy;
+        this.dateApproved = dateApproved;
+        this.riApproved = riApproved;
+        this.locationAccept = locationAccept;
+        this.editReversalMtsn = editReversalMtsn.longValue();
+        this.receiptNum = receiptNum;
+        this.customerName = customerName;
+    }
+
     public String getRiApproved() {
         return riApproved;
     }

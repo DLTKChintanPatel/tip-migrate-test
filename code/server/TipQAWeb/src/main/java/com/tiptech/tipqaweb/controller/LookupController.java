@@ -768,7 +768,7 @@ public class LookupController {
         //this end-point is being called from tip-receiver-find-form
         try {
             if (req != null && req.validate()) {
-                response = lookupService.getReceiverList(req);
+                response = lookupService.getReceiverListListWithPagination(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
