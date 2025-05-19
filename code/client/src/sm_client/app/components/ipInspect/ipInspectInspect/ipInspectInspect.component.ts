@@ -126,6 +126,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     customDataCalcGridConfig:TipGridConfig<any>;
     ipFaiDetailGridConfig: TipGridConfig<IpFirstReceipt>;
     isCriteriaChangesValidated: boolean;
+    gridConfigInitialized: boolean = false;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set InfoDrilDownFindFormInit(e: TipInfoDrilldownComponent) {
@@ -229,18 +230,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.focusId = "";
         this.isCriteriaChangesValidated = true;
 
-
-        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn &&
-            this.domain.ipSelectRow && (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk)) {
-            this.inspectionData = this.domain.inspectDetails;
-            this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
-            this.critRequiredTools = lodash.cloneDeep(this.domain.inspectDetails.critRequiredTools);
-            this.domain.setFlagChange( false );
-            this.activate();
-        } else {
-            this.getData();
-        }
-
         this.subscribeToEventQueueService(this.domain, "IP_RECORD_SAVE", (event) => {
             let rows = [];
             for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
@@ -298,6 +287,19 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.getData();
         });
 
+
+        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn &&
+            this.domain.ipSelectRow && (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk)) {
+            this.inspectionData = this.domain.inspectDetails;
+            this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
+            this.critRequiredTools = lodash.cloneDeep(this.domain.inspectDetails.critRequiredTools);
+            this.domain.setFlagChange( false );
+            this.activate();
+        } else {
+            this.getData();
+        }
+
+
         this.retrievalMethods = [
             {
                 "Method": "Entry"
@@ -343,6 +345,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.domain.setSelectedRowIndex.bind(this.domain)
         );
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        if(!this.gridConfigInitialized && this?.ipType && this?.inspectionData?.ipRec && this?.domain?.inspectDetails?.ipPwadmin){
+            this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
+            this.gridConfigInitialized = true;
+        }
     }
 
     activate () {
@@ -359,7 +365,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.ipFaiDetailGridData = [];
         this.ipType = this.inspectionData.ipTypeObj;
         this.setMeasurementFailed(this.domain.ipInspectInspectionGridData);
-        this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
+        if(!this.gridConfigInitialized){
+            this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
+            this.gridConfigInitialized = true;
+        }
         if (this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked

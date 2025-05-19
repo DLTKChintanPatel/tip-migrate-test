@@ -7478,10 +7478,6 @@ public class InterfaceToTipQaDataService {
         if(itemMaster != null) {
             defaultReceiverData.put("partGroup", itemMaster.getPartGroup());
         }
-
-        if("T".equals(riSetup.getIgnorePartRev())) {
-            defaultReceiverData.put("partRev", riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
-        }
         return defaultReceiverData;
     }
 
@@ -7507,10 +7503,6 @@ public class InterfaceToTipQaDataService {
 
         if(isNullorEmpty(riRecord.getPartGroup())) {
             riRecord.setPartGroup(defaultReceiverValues.get("partGroup"));
-        }
-
-        if(isNullorEmpty(riRecord.getPartRevision())) {
-            riRecord.setPartRevision(defaultReceiverValues.get("partRev"));
         }
     }
     private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {

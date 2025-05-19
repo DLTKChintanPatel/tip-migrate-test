@@ -70,7 +70,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
     reqPoLineSI: boolean;
     siPoLineLock: boolean;
     appliesToSiPoNumber: boolean;
-    editPartRev: boolean;
     siPomfgPartNumber: string;
     disManDropDown: boolean;
     siPartTraceBySerialNumber: string;
@@ -246,8 +245,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
         } else {
             this.appliesToSiPoNumber = false;
         }
-       
-        this.editPartRev = true;
       
         if (this.supplier && this.siConfigData.autofillManWSup == "T") {
             this.siPomfgPartNumber = this.supplier;
@@ -359,11 +356,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                     this.createdQty = data.createdQty;
                     this.siScheduleDate = this.siScheduleDate ? this.siScheduleDate : this.siPoRecord.scheduleDate;
                     this.formatDate();
-                    if (this.siPoRecord.partRevision) {
-                        this.siPoPartRevision = this.siPoRecord.partRevision;
-                    } else {
-                        this.siPoPartRevision = this.siConfigData.substPartRev;
-                    }
+                    this.siPoPartRevision = this.siPoRecord.partRevision;
 
                     this.internalContact = this.userData.loginId;
                     this.invalidInput = false;
@@ -872,8 +865,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.siPoPartNumber = selectedRow[0].partNumber;
-            this.siPoPartRevision = lodash.get(this.siConfigData, "ignorePartRev", "F") == "F" ? 
-                selectedRow[0].partRevision : null;
+            this.siPoPartRevision = selectedRow[0].partRevision;
             this.setDefaultSerialLotTraceability(selectedRow[0]);
         }
     }
@@ -930,6 +922,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             "partNumber":   this.siPoPartNumber
         };
         this.sourceCreateService.getItemMaster( params ).subscribe( (data) => {
+            this.siPoPartRevision = data.itemMaster?.partRevision;
             this.setDefaultSerialLotTraceability(data.itemMaster);
         });
     }
