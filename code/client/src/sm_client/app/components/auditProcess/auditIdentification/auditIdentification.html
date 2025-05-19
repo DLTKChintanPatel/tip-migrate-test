@@ -221,13 +221,13 @@
                     </div>
                     <div class="col-sm-5">
                         <input id='auditIdentification1' class="form-control" type="text" list="supplierMRUList" 
-                            [(ngModel)]="setParams.supplier" capitalize="true" [disabled]="isSupplierReadOnly" 
+                            [(ngModel)]="setParams.supplier" capitalize="true"
                             (blur)="validateSupplierAndGetSiteCodes()" [ngClass]="{'required-field': isSupplierReq}"
                             (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:0')" >
                         <datalist id="supplierMRUList">
                             <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                         </datalist>
-                        <span (click)="!isSupplierReadOnly && openAmSupplierFindForm()" style="pointer-events: auto; cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span (click)="openAmSupplierFindForm()" style="pointer-events: auto; cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -237,7 +237,7 @@
                     </div>
                     <div class="col-sm-5">
                         <select id='auditIdentificationDropdown1' [(ngModel)]="setParams.siteCode" class="form-control"
-                            [disabled]="isSiteCodeReadOnly" [ngClass]="{'required-field': isSiteCodeReq}"
+                            [ngClass]="{'required-field': isSiteCodeReq}"
                             (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:1')">
                             <option *ngFor="let temp of previewSiteCodeList" [value]="temp">{{temp}}</option>
                         </select>
@@ -250,9 +250,9 @@
                     </div>
                     <div class="col-sm-5">
                         <input id='auditIdentification2' class="form-control" type="text" [(ngModel)]="setParams.project" 
-                        [disabled]="isProjectReadOnly" capitalize="true" [ngClass]="{'required-field': isProjectReq}"
+                        capitalize="true" [ngClass]="{'required-field': isProjectReq}"
                         (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:2')" >
-                        <span (click)="!isProjectReadOnly && openProjectFindForm()" style="pointer-events: auto; cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span (click)="openProjectFindForm()" style="pointer-events: auto; cursor:pointer; left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -261,11 +261,13 @@
                         <span [hidden]="!isLocationCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select id='auditIdentificationDropdown2' [(ngModel)]="setParams.locationCode" class="form-control" 
-                            [disabled]="isLocationCodeReadOnly" [ngClass]="{'required-field': isLocationCodeReq}"
-                            (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:3')" >
-                            <option *ngFor="let temp of auditIdentificationData?.amRecord?.locationCodeList" [value]="temp">{{temp}}</option>
-                        </select>
+                        <input id='auditIdentification3' type="text" [(ngModel)]="setParams.locationCode" class="form-control"
+                            [ngClass]="{'required-field': isLocationCodeReq}" (blur)="locationCodeOrFactoryCodeChanged()" capitalize="true" 
+                            (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:3')">
+                        <span style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px);" class="form-control-feedback"
+                            (click)="openLocationFindForm()">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="isFromInitiate">
@@ -273,11 +275,13 @@
                         <label>{{vari[0].FACTORY_CODE}}</label><span [hidden]="!isFactoryCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select id='auditIdentificationDropdown3' [(ngModel)]="setParams.factoryCode" class="form-control" 
-                            [disabled]="isFactoryCodeReadOnly" [ngClass]="{'required-field': isFactoryCodeReq}"
+                        <input id='auditIdentification4' type="text" [(ngModel)]="setParams.factoryCode" class="form-control"
+                            [ngClass]="{'required-field': isFactoryCodeReq}" (blur)="locationCodeOrFactoryCodeChanged()" capitalize="true" 
                             (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '9cd6316bc7e5f889486466fac395b9cd1d3508e4ebaa86bd3c1783659d879ef7:4')" >
-                            <option *ngFor="let temp of auditIdentificationData?.amRecord?.factoryCodeList" [value]="temp">{{temp}}</option>
-                        </select>
+                        <span style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px);" class="form-control-feedback"
+                            (click)="openFactoryFindForm()">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
             </div>

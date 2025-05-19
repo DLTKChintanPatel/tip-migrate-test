@@ -185,7 +185,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].RECEIVER_NUMBER}}</label>
                                 <input id='receivingInspection1' type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.receiverNum"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:8')"/>
                             </div>
                         </div>
@@ -206,7 +206,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_NUMBER}}</label>
                                 <input id='receivingInspection2' type="text" list="partNumberMRUList" maxlength="50" [(ngModel)]="previewCriteriaFields.partNumber"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:10')" />
                                     <datalist id="partNumberMRUList">
                                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
@@ -221,7 +221,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_REVISION}}</label>
                                 <input id='receivingInspection3' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partRevision"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" /> 
                             </div>
                         </div>
@@ -231,7 +231,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_GROUP}}</label>
                                 <input id='receivingInspection4' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partGroup"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:12')" />
                                     <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -243,7 +243,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_NUMBER}}</label>
                                 <input id='receivingInspection5' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.poNumber"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:13')" />
                             </div>
                         </div>
@@ -253,7 +253,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
                                 <input id='receivingInspection6' type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lineNumber"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" validate-number
                                     (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:14')"/>
                             </div>
                         </div>
@@ -263,7 +263,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].COMMODITY_CODE}}</label>
                                 <input id='receivingInspection7' type="text" maxlength="81" [(ngModel)]="previewCriteriaFields.commRefNum"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:15')" />
                                     <span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -275,7 +275,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].SUPPLIER}}</label>
                                 <input id='receivingInspection8' type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.supplier"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:16')" />
                                     <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -287,7 +287,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].SITE_CODE}}</label>
                                 <input id='receivingInspection9' type="text" maxlength="15" [(ngModel)]="previewCriteriaFields.siteCode"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:17')" />
                             </div>
                         </div>
@@ -297,7 +297,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].MANUFACTURER}}</label>
                                 <input id='receivingInspection10' type="text" maxlength="25" [(ngModel)]="previewCriteriaFields.manufacturer"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:18')" />
                                     <span (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -309,7 +309,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].PART_FAMILY}}</label>
                                 <input id='receivingInspection11' type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.partFamily"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:19')" />
                                     <span (click)="openPartFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -321,7 +321,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].LOT_QUANTITY}}</label>
                                 <input id='receivingInspection12' type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lotQty"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" validate-number
                                     (focus)="helpModalListener(vari[0].LOT_QUANTITY, 'Lot_Quantity', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:20')" />
                             </div>
                         </div>
@@ -331,7 +331,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].CUSTOMER}}</label>
                                 <input id='receivingInspection13' type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.customerNumber"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:21')" />
                                     <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -343,7 +343,7 @@
                             <div class="col-sm-12">
                                 <label>{{vari[0].WAREHOUSE}}</label>
                                 <input id='receivingInspection14' type="text" maxlength="8" [(ngModel)]="previewCriteriaFields.warehouse"
-                                    class="form-control"  name="none" autocomplete="off"
+                                    class="form-control" capitalize="true"
                                     (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:22')" />
                                     <span (click)="openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

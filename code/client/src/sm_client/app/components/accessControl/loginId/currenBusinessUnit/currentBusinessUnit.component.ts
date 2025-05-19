@@ -350,9 +350,10 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
        let key = e.element.id;
        if(this.domain.currentBusinessUnitDetail[key] == e.value) {
           this.allowEditMode = false;
+       }else{
+        this.allowEditMode = true;
+        this.domain.isEditMode = true;
+        this.domain.loginIdDataModified = true;
        }
     }
-
-
-
 }

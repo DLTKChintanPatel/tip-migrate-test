@@ -301,8 +301,9 @@
     (onOkClicked)="selectInventoryItemNumberFind($event)">
 </tip-inventory-item-number-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormClickOK($event)"></tip-asset-number-find-form>
-<tip-transaction-in-and-out-warning [lang]="vari[0]" 
-    *ngIf="transactionInAndOutWarningComponent.componentLoaded"
-    (onOkClicked)="transactionInAndOutWarningModalClickOk($event)">
+<tip-transaction-in-and-out-warning *ngIf="transactionInAndOutWarningComponent.componentLoaded"
+    [lang]="vari[0]" 
+    (onOkClicked)="transactionInAndOutWarningModalClickOk($event)"
+    (onCancelClicked)="setFocusToMainField()">
 </tip-transaction-in-and-out-warning>
 <tip-download-file [vari]="vari[0]"></tip-download-file>

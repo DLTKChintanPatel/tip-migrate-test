@@ -17,7 +17,5 @@ export interface AuditIdentificationResponseDTO extends BaseDTO {
     amAuditToProcTabDTO?: AmAuditToProcTabDTO[];
     amAuditToPartNumTabDTO?: AmAuditToPartNumTabDTO[];
     amType?: AmType;
-    locationCodesList?: string[];
-    factoryCodesList?: string[];
     fracasIdentifierList?: string[];
 }
