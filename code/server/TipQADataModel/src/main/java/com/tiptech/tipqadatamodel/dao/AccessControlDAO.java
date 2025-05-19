@@ -1748,8 +1748,8 @@ public class AccessControlDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT bum.LOGINID \n");
-        sql.append(" FROM AC_IDS_BUM bum").append(getNolockString()).append("\n");
-        sql.append(" JOIN AC_IDS ids").append(getNolockString()).append("\n");
+        sql.append(" FROM AC_IDS_BUM bum").append(getNolockString());
+        sql.append(" JOIN AC_IDS ids").append(getNolockString());
         sql.append(" ON bum.LOGINID = ids.LOGINID\n");
         sql.append(" WHERE (bum.SUPERVISOR = :loginid) ");
         sql.append(" AND (bum.ALLOW_BU_ACCESS = 'T') ");

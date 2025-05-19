@@ -169,6 +169,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -570,19 +571,14 @@ public class SupplierMasterService {
         }
         removeSiteCodeJoins(qOptions, buInfo);
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
         List<String> businessUnits = new ArrayList<>();
         String businessUnit = userInfo.getBusinessUnit();
         businessUnits.add(businessUnit);
         if (Boolean.TRUE.equals(req.getQueryLbu())) {
             businessUnits.addAll(businessUnitService.getChildBusinessUnits(businessUnit));
         }
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(businessUnits, buInfo, qOptions, req, maxplus);
+        Pair<Long, List<SupplierListResultDTO>> resultPair = supplierMasterDAO.getSupplierList(businessUnits, buInfo, qOptions, req);
+        List<SupplierListResultDTO> temp = resultPair.getRight();
         List<SupplierListResultDTO> supList = new ArrayList<>();
 
         for ( SupplierListResultDTO result : temp ) {
@@ -598,15 +594,10 @@ public class SupplierMasterService {
         }
 
         SupplierListResponseDTO response = new SupplierListResponseDTO();
-        if (!supList.isEmpty() && max > 0 && supList.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            supList.subList(max, supList.size()).clear();
-        }
-
+        response.setTotalCount(resultPair.getLeft());
         response.setSupplierListResponseDTO( supList );
         response.setBusinessUnit( userInfo.getBusinessUnit() );
-        response.setActivateSupplierBySiteCode( ( ( buInfo != null ) ? buInfo.getActivateSupplierBySiteCode() : null ) );
+        response.setActivateSupplierBySiteCode(buInfo.getActivateSupplierBySiteCode());
 
         return response;
     }
@@ -623,13 +614,6 @@ public class SupplierMasterService {
             }
         }
         qOptions.setJoins(joins);
-    }
-
-    public List<String> getVNumbers ( QueryRequestDTO req ) throws Throwable {
-        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
-        List<String> businesUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
-        List<String> temp = supplierMasterDAO.getVNumbers( businesUnits, qOptions, userInfo.getBusinessUnit() );
-        return temp;
     }
 
     public SupplierDefaultResponseDTO getDefaultVNumbers () throws Throwable {

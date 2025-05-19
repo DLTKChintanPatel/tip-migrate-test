@@ -390,13 +390,13 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
-        sql.append("    LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString()+"\n");
+        sql.append("    LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
         sql.append("        INNER JOIN (SELECT gwoos3.WORK_ORDER, \n");
         sql.append("            gwoos3.BUSINESS_UNIT, \n");
         sql.append("            gwoos3.STEP_ORDER, \n");
         sql.append("            gwoos3.STEP_ORDER_SUB, \n");
         sql.append("            MAX(gwoos3.ROUTE_REV) ROUTE_REV \n");
-        sql.append("        FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 "+getNolockString()+"\n");
+        sql.append("        FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 "+getNolockString());
         sql.append("        GROUP BY gwoos3.WORK_ORDER, \n");
         sql.append("        gwoos3.BUSINESS_UNIT, \n");
         sql.append("        gwoos3.STEP_ORDER, \n");
@@ -2299,7 +2299,7 @@ public class ShopFloorDAO extends BaseDAO {
     public long getMinStepSn (Session session, String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT MIN(STEP_SN)\n"
-                + "FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n"
+                + "FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()
                 + "WHERE WORK_ORDER       = :workOrder\n"
                 + "AND OPERATION_CODE = :operationCode\n"
                 + "AND STEP_ORDER       = :stepOrder\n"
@@ -2479,7 +2479,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n"
                 + "                AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n"
 
-                + "    LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS "+getNolockString()+"\n"
+                + "    LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS "+getNolockString()
                 + "          ON SN_TRANS_HIST.WORK_ORDER = WOS.WORK_ORDER\n"
                 + "          AND SN_TRANS_HIST.OPERATION = WOS.OPERATION_CODE\n"
                 + "          AND SN_TRANS_HIST.STEP_ORDER = WOS.STEP_ORDER\n"
@@ -2487,7 +2487,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "          LEFT JOIN SFE_WORK_ORDER_GROUPS\n"
                 + "          ON  (SFE_WORK_ORDER_GROUPS.SNSN = (\n"
                 + "                  SELECT MIN(STEP_SN)\n"
-                + "                  FROM G_WORK_ORDER_OPERATION_STEPS WOS_B "+getNolockString()+"\n"
+                + "                  FROM G_WORK_ORDER_OPERATION_STEPS WOS_B "+getNolockString()
                 + "                  WHERE WOS.WORK_ORDER = WOS_B.WORK_ORDER\n"
                 + "                  AND WOS.OPERATION_CODE = WOS_B.OPERATION_CODE\n"
                 + "                  AND WOS.STEP_ORDER = WOS_B.STEP_ORDER\n"
@@ -4359,7 +4359,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
         sql.append("    AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
         sql.append(" (  SELECT MAX (mxstep.STEP_SN) \n ");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS mxstep "+getNolockString()+"\n ");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS mxstep "+getNolockString());
         sql.append(" WHERE     mxstep.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n ");
         sql.append(" AND mxstep.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n ");
         sql.append(" AND mxstep.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n ");
@@ -4489,7 +4489,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         sql.append("FROM G_WORK_ORDERS \n");
         if(hasOperationStepRelatedConditions) {
-            sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n");
+            sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString());
             sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
             sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
             if(visitedSteps != null && !visitedSteps.isEmpty()) {
