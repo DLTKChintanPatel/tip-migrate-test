@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -11,6 +11,10 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
+import CustomStore from 'devextreme/data/custom_store';
+import { FindFormReceiverRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormReceiverRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-receiver-find-form',
@@ -30,6 +34,7 @@ export class ReceiverFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldownComponent : TipInfoDrilldownComponent;
+    receiverFindFormCustomStore: CustomStore;
     
     parentScope?: any;
     isSupplierReadOnly: boolean;
@@ -42,6 +47,7 @@ export class ReceiverFindFormComponent implements OnInit {
     customerNumberMRUValues?: string[];
     commodityCodeMRUValues?: string[];
     supplierMRUValues?: string[];
+    isExporting: boolean;
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -64,11 +70,26 @@ export class ReceiverFindFormComponent implements OnInit {
 		let gridContainer = 'receiverFindFormGridContainer';
         this.gridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.receiverGridClickOK.bind(this)),
-            "gridData":         []
+            "gridConfig":       this.getGridConfig(gridContainer),
+            "gridData":         this.receiverFindFormCustomStore
         }
     }
+
+    getGridConfig (gridContainer: string): TipGridConfig<RiRecord> {
+        const gridConfig = new FindFormGridUtils()
+							.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.receiverGridClickOK.bind(this));
+
+		gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
+		return gridConfig;
+    }
+
+	prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
+		return {
+			"isListGrid": false,
+			"dataSource": this.receiverFindFormCustomStore,
+			"gridContainer": gridContainer,
+		} as TipGridConfigPreparationParams;
+	}
 
     getGridColumns() {
         // Add grid columns here
@@ -208,7 +229,6 @@ export class ReceiverFindFormComponent implements OnInit {
             this.angularDataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
         }
 
-        this.gridInfo.gridData = [];
         let params = {
             receiverNumber:      this.findFormData.receiverNumber,
             partNumber:          this.findFormData.partNumber,
@@ -232,7 +252,8 @@ export class ReceiverFindFormComponent implements OnInit {
             isSerialized:        false,
             isLotControlled:     false,
             dateCompletedCheck:  this.findFormData.dateCompletedCheck,
-            supplierSiteCodeMap: this.userData.supplierSiteCodeMap
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
+            exportingData:		 this.isExporting
         };
 
         if ( this.parentScope?.addNewReceiversFlag ) {
@@ -255,15 +276,9 @@ export class ReceiverFindFormComponent implements OnInit {
             }
         }
 
-        this.angularDataService.findReceiverList( params ).subscribe( data =>{
-            if ( data?.message ) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridInfo.gridData = data.receiverList;
-                this.findFormComponent.navigateToListTab();
-            }
-        } );
+        this.gridInfo.gridData = this.getCustomStoreForReceiverNumberQuery(params);
+        this.findFormComponent.navigateToListTab();
+            
     }
 
     receiverGridClickOK() {
@@ -384,8 +399,34 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
+
+    getCustomStoreForReceiverNumberQuery(params: FindFormReceiverRequestDTO): CustomStore {
+        const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery("receiverNum", params, (params) => this.performReceiverNumberQuery(params));
+        return customStore;
+    }
+
+    performReceiverNumberQuery(params: FindFormReceiverRequestDTO) {
+		firstValueFrom(this.angularDataService.findReceiverList(params)).then((data) => {
+			if (data.message) {
+				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+			}
+
+			return Promise.resolve({
+				"data":       data.receiverList,
+				"totalCount": data.totalCount
+			});
+			
+		}).catch(err => {
+			console.log(err);
+			return Promise.resolve({
+				"data":       [],
+				"totalCount": 0
+			});
+		});  
+	}
 }
 
 type SupplierDetailsDataType = {
