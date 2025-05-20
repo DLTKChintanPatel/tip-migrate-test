@@ -48,7 +48,8 @@ public enum SmRecordColumns {
     qualityContact (Map.of("dbName", "G_VENDOR_SITES", "columnName1", "CONTACT1")),
     qualityContactPhone (Map.of("dbName", "G_VENDOR_SITES", "columnName1", "CONTACT1_PHONE")),
     qualityContactEmail (Map.of("dbName", "G_VENDOR_SITES", "columnName1", "CONTACT1_EMAIL")),
-    commodityCode (Map.of("dbName", "SR_COMMODITY_STATUS", "columnName1", "COMM_REF_NUM"));
+    commodityCode (Map.of("dbName", "SR_COMMODITY_STATUS", "columnName1", "COMM_REF_NUM")),
+    hostLastImportDate (Map.of("dbName", "G_VENDOR", "columnName1", "HOST_LAST_IMPORT_DATE"));
 
     private final Map<String, String> smRecordListColumnIndicator;
 
