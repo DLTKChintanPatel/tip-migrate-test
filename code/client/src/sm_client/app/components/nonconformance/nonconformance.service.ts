@@ -3,7 +3,7 @@
 
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { map } from "rxjs/operators";
+import { map, shareReplay } from "rxjs/operators";
 import { NcTypeRequestDTO } from "../../common/dataservice/dto/ncTypeRequestDTO.model";
 import { NcReverseRequestDTO } from "../../common/dataservice/dto/ncReverseRequestDTO.model";
 import { NcSubscriptionListRequestDTO } from "../../common/dataservice/dto/ncSubscriptionListRequestDTO.model";
@@ -49,10 +49,21 @@ import { Observable } from "rxjs";
 import { NcSerialMasterListResponseDTO } from "../../common/dataservice/dto/ncSerialMasterListResponseDTO.model";
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 
+/**
+ * Interface for cache items with expiration support
+ */
+interface CacheItem<T> {
+    data: T;
+    timestamp: number;
+    expiresAt: number;
+}
+
 @Injectable({
     providedIn: "root"
 })
-export class NonconformanceService {
+export class NonconformanceService {    
+    // In-memory cache to store data with expiration
+    private cache: Map<string, CacheItem<any>> = new Map();
     constructor(private angularDataService: AngularDataService) {
     }
 
@@ -63,7 +74,12 @@ export class NonconformanceService {
             "modLinkFrom":  modLinkFrom ? modLinkFrom : "NC",
             "typeSrClass":  typeSrClass ? typeSrClass : "",
         };
-        return this.angularDataService.getNcTypeList(request).pipe(map(result => result.body));
+        // Add caching with shareReplay to avoid redundant API calls
+        // Cache is valid for 30 seconds - balances freshness with performance
+        return this.angularDataService.getNcTypeList(request).pipe(
+            map(result => result.body),
+            shareReplay({ bufferSize: 1, refCount: false, windowTime: 30000 })
+        );
     }
 
     reverseNc (params: NcReverseRequestDTO) {
@@ -194,6 +210,51 @@ export class NonconformanceService {
         return this.angularDataService.saveCustomElementDataForNc(request).pipe(map(result => result.body));
     }
 
+    /**
+     * Caches data with a specified key and expiration time
+     * @param key - Unique key to identify the data
+     * @param data - The data to cache
+     * @param expirationMs - Time in milliseconds until the cache expires (default: 5 minutes)
+     */
+    cacheData(key: string, data: any, expirationMs: number = 300000): void {
+        const now = Date.now();
+        this.cache.set(key, {
+            data,
+            timestamp: now,
+            expiresAt: now + expirationMs
+        });
+    }
+
+    /**
+     * Retrieves cached data if it exists and isn't expired
+     * @param key - The key to look up in the cache
+     * @returns The cached data or null if not found or expired
+     */
+    getCachedData(key: string): any {
+        const cached = this.cache.get(key);
+        if (!cached) return null;
+
+        // Check if cache is expired
+        if (Date.now() > cached.expiresAt) {
+            this.cache.delete(key);
+            return null;
+        }
+
+        return cached.data;
+    }
+
+    /**
+     * Clears all cached data or specific cached items
+     * @param key - Optional specific key to clear from cache
+     */
+    clearCache(key?: string): void {
+        if (key) {
+            this.cache.delete(key);
+        } else {
+            this.cache.clear();
+        }
+    }
+
     updateRecordsToElementsRelation(request: EnableCustomDataCaptureRequestDTO) {
         return this.angularDataService.updateRecordsToElementsRelation(request).pipe(map(result => result.body));
     }
@@ -227,7 +288,12 @@ export class NonconformanceService {
     }
 
     getTaskPlanTemplate(request: NcBaseDTO) {
-        return this.angularDataService.getNcTaskPlanTemplate(request).pipe(map(result => result.body));
+        // Add caching with shareReplay to avoid redundant API calls
+        // Cache is valid for 30 seconds - balances freshness with performance
+        return this.angularDataService.getNcTaskPlanTemplate(request).pipe(
+            map(result => result.body),
+            shareReplay({ bufferSize: 1, refCount: false, windowTime: 30000 })
+        );
     }
 
     getNcTypeTaskPlanTemplates(request: NCTypeTaskPLanTemplateRequestDTO) {

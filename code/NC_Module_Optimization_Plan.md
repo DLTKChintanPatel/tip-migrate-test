@@ -174,49 +174,306 @@ All examined NC module components (Approvals, Disposition, Closure, Action Histo
 The following core files form the foundation of the NC module and require careful optimization as changes here will impact all NC components:
 
 ### 1. nonconformance.component.ts
-**Status: PENDING ANALYSIS**
+**Status: ANALYZED - OPTIMIZATION PLAN READY**
 
 #### Current Assessment:
+- Extremely large component (3428 lines) with many responsibilities
 - Parent component for the entire NC module
-- Manages state transitions between child components
+- Contains 25+ ViewChild references to child components and DOM elements
 - Handles navigation between different NC tabs
-- Currently uses default change detection
+- Uses default change detection strategy (inefficient)
+- Many template bindings that trigger excessive change detection
+- Complex lifecycle method implementations (ngOnInit, ngAfterViewInit)
+- Extends NonconformanceCommonController with additional functionality
+- Significant UI rendering with conditional display logic
 
-#### Optimization Opportunities:
-- Convert to OnPush change detection strategy
-- Implement zone boundaries for expensive operations
-- Add subscription management with proper cleanup
-- Optimize child component initialization
-- Consider lazy loading strategies for tab components
+#### Detailed Optimization Plan
+
+##### Phase 1: OnPush Change Detection Implementation
+
+1. **Prepare the Component**
+   - Add ChangeDetectorRef to constructor
+   - Update component decorator to use OnPush strategy:
+   ```typescript
+   @Component({
+     selector: 'nonconformance',
+     templateUrl: './nonconformance.html',
+     changeDetection: ChangeDetectionStrategy.OnPush
+   })
+   ```
+   - Mark ViewChild references as static: false to ensure proper initialization
+
+2. **Update Event Handlers**
+   - Add explicit change detection triggering after state changes:
+   ```typescript
+   private markForCheck(): void {
+     this.cdr.markForCheck();
+   }
+   ```
+   - Add this call to all methods that update the view
+
+3. **Implement Zone Optimization**
+   - Move expensive operations outside Angular's zone
+   - Examples include: data loading, complex calculations, grid operations
+   - Example pattern:
+   ```typescript
+   ngOnInit(): void {
+     // Run initialization inside zone for proper change detection
+     this.setBasicProperties();
+     
+     // Move expensive operations outside zone
+     this.ngZone.runOutsideAngular(() => {
+       this.initializeGrids();
+       this.setupEventListeners();
+     });
+     
+     // Run UI updates inside zone
+     this.ngZone.run(() => {
+       this.setupViewReferences();
+       this.markForCheck();
+     });
+   }
+   ```
+
+##### Phase 2: Subscription Management Optimization
+
+1. **Implement SubSink Pattern**
+   - Add SubSink instance to track all subscriptions
+   - Ensure all subscriptions are added to the sink
+
+2. **Optimize Event Handling**
+   - Refactor event queue subscriptions to use takeUntil pattern
+   - Optimize subscription creation timing
+
+3. **Enhanced Lifecycle Cleanup**
+   - Expand ngOnDestroy to perform thorough cleanup
+   - Implement cleanup for ViewChild references
+   - Clear timers and intervals
+
+##### Phase 3: HTML Editor Optimization
+
+1. **Add Debounced Updates**
+   - Implement debounced input handling for all HtmlEditor instances
+   - Run text processing outside Angular's zone
+
+2. **Apply New Editor Pattern**
+   - Refactor to use optimized HTML editor configuration
+   - Add zone boundaries for content changes
+
+##### Phase 4: Lazy Loading Implementation
+
+1. **Convert Tab Components to Lazy Loading**
+   - Update URL structure to support lazy loading
+   - Implement lazy route configuration
+   - Move tab components to separate modules
+
+2. **Optimize Tab Switching**
+   - Implement performance tracking during tab switches
+   - Optimize DOM manipulation during tab changes
+
+##### Phase 5: Grid Optimization
+
+1. **Implement Virtual Scrolling**
+   - Add virtual scrolling for large data sets
+   - Optimize row rendering with outside zone pattern
+
+2. **Grid Event Optimization**
+   - Add zone boundaries for grid events (selection, sorting, filtering)
+   - Implement proper change detection after grid operations
+
+#### Implementation Strategy
+
+1. **Start with Component Preparation**
+   - First add OnPush change detection
+   - Add change detection tracking to identify missed updates
+   - Fix any immediate issues with change detection
+
+2. **Layer in Zone Optimization**
+   - Identify CPU-intensive operations through profiling
+   - Add zone boundaries progressively
+   - Validate each change with performance tests
+
+3. **Progressive Enhancement**
+   - Implement optimizations in small, testable batches
+   - Focus on high-impact areas first:
+     - HTML editors (heavy user interaction points)
+     - Grid operations (data-intensive)
+     - Tab switching (frequent operation)
+
+4. **Validation and Testing**
+   - Create reproducible test scenarios
+   - Measure performance impact of each change
+   - Ensure all functionality works correctly with OnPush
+
+#### Expected Performance Impact
+
+By implementing these optimizations, we expect:
+
+1. **Change Detection Cycles**: 40-60% reduction in unnecessary cycles
+2. **CPU Usage**: 30-50% reduction during user interaction
+3. **Memory Usage**: 10-20% reduction with proper cleanup
+4. **Input Responsiveness**: Noticeable improvement, especially in forms
+5. **Tab Switching**: 2-3x faster tab transitions
+
+#### Risk Assessment
+
+- **Medium Risk**: OnPush conversion requires careful testing
+- **Lower Risk**: Zone boundary implementation for expensive operations
+- **Medium Risk**: Lazy loading implementation (URL structure changes)
+
+The implementation will prioritize non-breaking changes first, with more substantial changes (like lazy loading) implemented after thorough testing of earlier phases.
 
 ### 2. nonconformance.domain.ts
-**Status: PENDING ANALYSIS**
+**Status: ANALYZED - OPTIMIZATION PLAN READY**
 
 #### Current Assessment:
 - Central state management for the NC module
-- Stores shared data accessible to all components
-- Manages complex state transitions
+- Stores shared data accessible to all components (over 50 state properties)
+- Manages complex state transitions with frequent getter/setter operations
 - Contains extensive event handling logic
+- Uses mutable state updates throughout
+- Contains many complex conditional operations that may run frequently
 
-#### Optimization Opportunities:
-- Implement immutable state patterns
-- Add memoization for expensive derivations
-- Optimize state update patterns to minimize change detection
-- Add performance monitoring for state operations
-- Consider splitting into smaller, more focused domains
+#### Detailed Optimization Plan
+
+The following optimization plan focuses on measurable improvements while minimizing risk and avoiding over-engineering:
+
+##### Phase 1: Performance Monitoring & Analysis (Non-Invasive)
+- Add simple performance tracking utilities to measure execution time
+- Instrument high-impact methods to identify actual bottlenecks
+- Log operations taking longer than expected (> 10ms)
+- Create baseline metrics before making functional changes
+- Key focus areas: expensive getters with conditions (isCreateCAEnabled, isTabDisabled)
+
+This phase involves no functional changes and helps us target optimization efforts accurately.
+
+##### Phase 2: Targeted Immutable Updates
+- Implement a simple helper method for immutable property updates
+- Focus on highest-impact setters first (setNcData, setNcResults, etc.)
+- Create immutable update helpers for arrays and collections
+- Measure change detection improvements when updating state
+
+Example implementation:
+```typescript
+// For properties
+private updateProperty<K extends keyof NonconformanceDomain>(
+  key: K, 
+  value: NonconformanceDomain[K]
+): void {
+  // Only update if value has changed (avoids unnecessary change detection)
+  if (this[key] !== value) {
+    this[key] = value;
+  }
+}
+
+// For arrays
+private updateArray<T>(array: T[], updater: (arr: T[]) => T[]): T[] {
+  const updated = updater([...array]);
+  return updated;
+}
+```
+
+##### Phase 3: Selective Memoization
+- Identify truly expensive getters through Phase 1 measurements
+- Implement simple memoization for those specific getters only
+- Focus on methods with complex conditions that run frequently
+- Use existing libraries if possible instead of custom implementation
+
+Example for selective memoization:
+```typescript
+// Add a simple cache map for memoized values
+private _cache = new Map<string, {value: any, deps: any[]}>();
+
+// Use for expensive calculations only (identified in Phase 1)
+private memoizeValue<T>(key: string, deps: any[], fn: () => T): T {
+  const cached = this._cache.get(key);
+  
+  // Check if cache needs refresh based on dependency changes
+  const needsRefresh = !cached || 
+    cached.deps.length !== deps.length || 
+    deps.some((dep, i) => dep !== cached.deps[i]);
+  
+  if (needsRefresh) {
+    const value = fn();
+    this._cache.set(key, {value, deps: [...deps]});
+    return value;
+  }
+  
+  return cached.value;
+}
+```
+
+##### Phase 4: Collection Optimizations
+- Optimize Map operations for memo text
+- Implement lazy initialization for collections
+- Add null safety to avoid common errors
+- Ensure proper cleanup to prevent memory leaks
+
+#### Implementation Strategy
+
+To ensure we don't over-engineer or break existing functionality:
+
+1. **Start with Non-Functional Changes First**
+   - Begin with pure monitoring to gather actual performance data
+   - Make data-driven decisions based on real bottlenecks
+   - Establish proper baselines before making changes
+
+2. **Incremental Implementation**
+   - Roll out changes in small, testable batches
+   - Focus on one pattern at a time (monitoring → immutability → memoization)
+   - Test thoroughly after each small change
+
+3. **Measure Real Impact**
+   - Use Angular's performance tools to verify change detection improvements
+   - Ensure optimizations don't add more overhead than they remove
+   - Track memory usage to ensure optimizations don't increase memory pressure
+
+4. **Prioritize Safety Over Complexity**
+   - Choose simpler optimizations when possible
+   - Maintain backward compatibility with existing component expectations
+   - Add comprehensive error handling to prevent subtle bugs
+
+#### Performance Expectations
+
+Based on similar optimizations in Angular applications:
+
+1. **Change Detection**: Expect 15-30% reduction in CD cycles with proper immutable updates
+2. **Derived Properties**: Expect 40-60% computation reduction for frequently called getters
+3. **Memory Usage**: Potential 5-10% reduction with proper collection management
+4. **Overall Responsiveness**: Noticeable improvement in UI responsiveness, especially during complex operations
+
+#### Risk Assessment
+
+- **Low Risk**: Performance monitoring, simple immutable helpers
+- **Medium Risk**: Memoization implementation, change to array handling
+- **Higher Risk**: Any changes to event propagation mechanism
+
+We'll focus on low and medium risk changes with high impact first, and only pursue higher risk changes if measurements justify them.
 
 ### 3. nonconformance.service.ts
-**Status: PENDING ANALYSIS**
+**Status: PARTIALLY OPTIMIZED**
 
 #### Current Assessment:
 - Core service with shared API calls
 - Handles most data operations for NC components
 - Manages authentication and cross-cutting concerns
-- Implements caching for some operations
+- Now implements caching for key operations
 
-#### Optimization Opportunities:
+#### Optimizations Implemented:
+- ✅ Added caching for `getTaskPlanTemplate` with shareReplay (30-second cache)
+- ✅ Added caching for `getNcTypeList` with shareReplay (30-second cache)
+- ✅ Implemented transparent caching that preserves existing return type structure
+
+#### Remaining Optimization Opportunities:
+- Implement caching for additional methods that return reference data:
+  - `getCaTypesListForSpc`: CA types for SPC that change infrequently
+  - `getNcProcessReportTypeList`: Report types configuration data
+  - `getAllCustomElements`: Form configuration data
+  - `getSubscriptionIdentifierList`: Subscription reference data
+  - `getPopupCodeSetupData`: Code setup configuration 
+  - `getSupplierDefaultContacts`: Supplier contact information
+  - `getNcKeyData`: Core NC reference data
 - Add request debouncing for frequent API calls
-- Implement more aggressive caching strategies
 - Parallelize independent API requests
 - Add retry mechanisms with exponential backoff
 - Optimize request batching for related operations

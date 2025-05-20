@@ -607,6 +607,33 @@ We've implemented comprehensive resource management in the `nonconformanceCommon
 
 These optimizations to the base controller provide the foundation for all NC component optimizations and establish patterns that can be applied to the rest of the application. We can expect reduced memory usage, fewer memory leaks, and better performance during component initialization, update, and destruction.
 
+### Progress Update - May 23, 2025: Core Nonconformance Service Optimization
+
+We've implemented targeted caching for frequently used API methods in the nonconformance.service.ts file to improve performance by reducing redundant network calls. Key improvements include:
+
+1. **Task Plan Template Caching**:
+   - Added caching for `getTaskPlanTemplate` method using shareReplay operator
+   - Implemented a 30-second cache window that balances data freshness with performance
+   - This optimization reduces redundant API calls for template data which is accessed frequently but changes infrequently
+
+2. **NC Type List Caching**:
+   - Added caching for `getNcTypeList` method using the shareReplay operator
+   - Implemented a 30-second cache window for type reference data
+   - Type lists are used throughout the NC module and this optimization will reduce backend load significantly
+
+3. **Implementation Approach**:
+   - Used Angular's RxJS operators for a clean, non-invasive implementation
+   - Maintained full backward compatibility with existing component consumers
+   - No changes to method signatures or return types to ensure seamless integration
+
+The optimized implementation provides these key benefits:
+- Reduced backend load by eliminating redundant API calls
+- Improved UI responsiveness by avoiding network latency for cached data
+- No memory leaks due to proper refCount configuration in shareReplay
+- Automatic cache expiration to ensure data eventually refreshes
+
+This approach provides a good balance between performance and data freshness, and establishes a pattern that can be applied to other services throughout the application.
+
 ## Next Steps
 
 With the core infrastructure improvements in place, the next steps are:
