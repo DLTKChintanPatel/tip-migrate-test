@@ -290,12 +290,7 @@ public class GRouteCodeDAO extends BaseDAO{
         try { 
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if(isNew){
-                session.save(gRouteCode);
-            }
-            else{
-                session.update(gRouteCode);
-            }
+            saveOrUpdateRouteCodeCommon(session, gRouteCode, isNew);
             tx.commit();
             session.close(); 
             isSuccess = true;
@@ -308,6 +303,26 @@ public class GRouteCodeDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+
+    public Boolean saveOrUpdateRouteCodeInCurrentTransaction(GRouteCode gRouteCode, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        Boolean isSuccess = false;
+        try {
+            saveOrUpdateRouteCodeCommon(session, gRouteCode, isNew);
+            isSuccess = true;
+        } catch (Exception e) {
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public void saveOrUpdateRouteCodeCommon(Session session, GRouteCode gRouteCode, boolean isNew) {
+        if(isNew){
+            session.save(gRouteCode);
+        } else{
+            session.update(gRouteCode);
+        }
     }
     
     public Boolean saveOrUpdateRouteCodeOpStep(GRouteOperationSteps operationStep, boolean isNew) {
