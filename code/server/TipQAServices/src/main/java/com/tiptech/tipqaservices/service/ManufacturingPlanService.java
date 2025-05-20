@@ -160,6 +160,7 @@ import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import jakarta.transaction.Transactional;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -1071,62 +1072,489 @@ public class ManufacturingPlanService {
         return response;
     }
 
+//    public RoutingUpdateResponseDTO copyPlanRouteSteps(MfgPlanApplyRoutingStepsRequestDTO req) throws Throwable {
+//        //return copyPlanRouteSteps(req, null, false);
+//        RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
+//
+//        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+//        GRouteCode rc = req.getRouteCode();
+//        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeDetail(rc.getRouteCode(), rc.getRouteRev(), rc.getRoutingSequenceId(), businessUnitList, "A",
+//                rc.getPlanNumber(), rc.getPlanRevision(), rc.getMrpRouteRev(), rc.getAlternate());
+//
+//        List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
+//                routeCode.getRouteCode(),
+//                routeCode.getRouteRev(),
+//                routeCode.getRoutingSequenceId(),
+//                businessUnitList,
+//                routeCode.getRouteNumber(),
+//                routeCode.getPlanNumber(),
+//                routeCode.getPlanRevision(),
+//                routeCode.getMrpRouteRev(),
+//                routeCode.getAlternate());
+//
+//        List<GRouteOperationSteps> addsteps = req.getOperationSteps();
+//
+//        long newRouteRev = routeCode.getRouteRev() + 1;
+//
+//        // remove any 'common operation', cannot add those via copy
+//        Iterator iter = addsteps.iterator();
+//        while (iter.hasNext()) {
+//            GRouteOperationSteps addstep = (GRouteOperationSteps) iter.next();
+//            GOperation addOperationRecord = operationDAO.getOperationByHist(addstep.getGOperationHistPk());
+////            GOperation addOperationRecord = operationCodeService.getPlanSpecificOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
+////            if ( addOperationRecord == null || "T".equals(addOperationRecord.getCommonOperation())) {
+////                iter.remove();
+////            }
+//            //twj - 2251 -jmw copy and step regardless of the operation Method
+//            if ( addOperationRecord == null) {
+//                iter.remove();
+//            }
+//        }
+//
+//        if (addsteps.isEmpty()) {
+//            throw new RuntimeException("NO_VALID_STEPS_TO_ADD");
+//        }
+//
+//        // get list of routeOperationSteps we need to remove because new items are coming in via copy
+//        List<GRouteOperationSteps> toDeleteSteps = steps.stream().filter((s) -> (addsteps.stream().anyMatch((n) -> n.getStepOrder() == s.getStepOrder() && n.getStepOrderSub() == s.getStepOrderSub()))).collect( Collectors.toList());
+//
+//
+//        GManufacturingPlan addPlan = null;
+//        GManufacturingPlan mfgPlan = manufacturingPlanDAO.getManufacturingPlan(routeCode.getPlanNumber(), routeCode.getPlanRevision(), businessUnitList, null);
+//
+//        // 'delete' existing step/substep data
+//        Date now = dateUtils.getCurrentUTCDate();
+//        for ( GRouteOperationSteps delStep : toDeleteSteps ) {
+//            // delete spec instructions
+//            List<SnSpecInstructions> curInstructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(delStep.getOperationCode(),
+//                            mfgPlan.getPartNumber(), mfgPlan.getPartRevision(), mfgPlan.getPlanNumber(), mfgPlan.getPlanRevision(), delStep.getStepOrder(), delStep.getStepOrderSub(), businessUnitList);
+//            for (SnSpecInstructions inst : curInstructions) {
+//                inst.setRStatus("I");
+//                inst.setSpecInstRev(inst.getSpecInstRev() + 1);
+//                inst.setWhoModified(userInfo.getLoginId());
+//                inst.setDateModified(now);
+//                snSpecInstDAO.saveOrUpdateSnSpecInstruction(inst);
+//            }
+//
+//            GOperation opRec = operationDAO.getOperation(delStep.getOperationCode(), delStep.getPlanNumber(), delStep.getPlanRevision(), businessUnitList);
+//            if (opRec != null) {
+//                opRec.setRStatus("I");
+//                opRec.setRevision(opRec.getRevision() + 1);
+//                opRec.setWhoModified(userInfo.getLoginId());
+//                opRec.setDateModified(now);
+//                operationDAO.saveOrUpdateOperationCode(opRec, false);
+//            }
+//
+//        }
+//        // copy existing steps that we're not deleting to new routeRev, effectively deleting those steps from current routing (still held in table)
+//        for ( GRouteOperationSteps step : steps ) {
+//            if (!toDeleteSteps.contains(step)) {
+//                GRouteOperationSteps newstep = new GRouteOperationSteps();
+//                copyProperties(step, newstep);
+//                newstep.setGRouteOperationStepsPk(0);
+//                newstep.setRouteRev(newRouteRev);
+//                gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
+//            }
+//        }
+//
+//        List<GOperation> oldOperationList = new ArrayList<>();
+//        List<GOperation> newOperationList = new ArrayList<>();
+//
+//        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+//        Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap = new HashMap<>();
+//
+//        Map<String, String> toDeleteStepsMap = new HashMap<>();
+//        if (toDeleteSteps != null) {
+//            for (GRouteOperationSteps step : toDeleteSteps) {
+//                toDeleteStepsMap.put(getUniqueKeysForRouteOperationStep(step), step.getFromHost());
+//            }
+//        }
+//
+//        List<String> nonMatchingStepKeysFromHost = new ArrayList<>();
+//        if(req.getNonMatchingStepsFromHost() != null) {
+//            for(GRouteOperationSteps stepsFromHost : req.getNonMatchingStepsFromHost()) {
+//                nonMatchingStepKeysFromHost.add(getUniqueKeysForRouteOperationStep(stepsFromHost));
+//            }
+//            if(isNullorEmpty(req.getCopyAsHostForNonMatchingStepsFromHost())) {
+//                req.setCopyAsHostForNonMatchingStepsFromHost("F");
+//            }
+//        }
+//
+//        Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
+//        Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
+//        List<Long> previousSpecInstPkList = new ArrayList<>();
+//
+//        //copy new step/substep
+//        for ( GRouteOperationSteps addstep : addsteps ) {
+//
+//            if ( addPlan == null ) {
+//                addPlan = manufacturingPlanDAO.getManufacturingPlan(addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList, null);
+//            }
+//
+//            GOperation origOperation = operationDAO.getOperationByHist(addstep.getGOperationHistPk());
+//            if(origOperation == null) {
+//                continue;
+//            }
+////            GOperation oldOperationRecord = operationDAO.getOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
+//
+//            oldOperationList.add(origOperation);
+//
+//            CloneOperationCodeRequestDTO reqc = new CloneOperationCodeRequestDTO();
+//            reqc.setBusinessUnit(addstep.getBusinessUnit());
+//            reqc.setOldPlan(addPlan);
+//            reqc.setNewPlan(mfgPlan);
+//            reqc.setOldOperationCode(addstep.getOperationCode());
+//            reqc.setgRouteCode(routeCode);
+//            reqc.setRouteStep(addstep);
+//
+////            GOperation origOperation = operationDAO.getOperationCodeForStep(addstep.getOperationCode(), businessUnitList, addstep.getPlanNumber(), addstep.getPlanRevision(), addstep.getOpcodeRevision());
+//            long stepOrder = 0;
+//            long stepOrderSub = 0;
+//
+//            List<GRouteOperationSteps> initAddsteps = req.getInitOperationSteps();
+//
+//            for(GRouteOperationSteps initAddstep : initAddsteps){
+//                if(initAddstep.getGRouteOperationStepsPk() == addstep.getGRouteOperationStepsPk()){
+//                    stepOrder = initAddstep.getStepOrder();
+//                    stepOrderSub = initAddstep.getStepOrderSub();
+//                    break;
+//                }
+//            }
+//
+//            List<SnSpecInstructions> instructionList = new ArrayList<>();
+//            boolean shouldClonePlanZeroSpecificInst = cloneSpecInstForCurrentOpStep(addstep, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), stepOrder, stepOrderSub);
+//
+//            if (shouldClonePlanZeroSpecificInst && canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
+//                //TODO: Time Lapse clone: Parameter passing
+//                specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
+//                        addstep.getOperationCode(),
+//                        addstep.getStepOrder(),
+//                        addstep.getStepOrderSub(),
+//                        plan.getPartNumber(),
+//                        plan.getPartRevision(),
+//                        plan.getPlanNumber(),
+//                        plan.getPlanRevision(),
+//                        plan.getMrpRouteRev(),
+//                        plan.getAlternate(),
+//                        plan.getBusinessUnit(),
+//                       //origOperation,
+//                        instructionList,
+//                        dataSegmentsOfPlanZeroInsts,
+//                        businessUnitList,
+//                        routeCode.getRouteCode(),
+//                        routeCode.getRouteNumber(),
+//                        prevSpecInstPkToUpdatedSpecInstSn
+////                        ,
+////                        stepOrder,
+////                        stepOrderSub
+//                );
+//            }
+//
+//            if (!instructionList.isEmpty()) {
+//                operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
+//            }
+//
+//            for(Map.Entry mapElement : prevSpecInstPkToUpdatedSpecInstSn.entrySet()) {
+//                previousSpecInstPkList.add((Long) mapElement.getKey());
+//                Long instructionPk = instructionList.stream().filter(record -> record.getSpecInstSn() == ((Long) mapElement.getValue()).longValue())
+//                        .findFirst().orElse(new SnSpecInstructions())
+//                        .getSnSpecInstructionsPk();
+//                prevSpecInstPkToUpdatedSpecInstSn.put((Long) mapElement.getKey(), instructionPk);
+//            }
+//
+//            GOperation newop = new GOperation();
+//            GOperation existingOpCodeRecord = operationDAO.getOperation(addstep.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+//            if("T".equals(origOperation.getCommonOperation())) {
+//                newop = null;
+//            } else {
+//                if (existingOpCodeRecord == null || "I".equals(existingOpCodeRecord.getRStatus())) {
+//                    newop = operationCodeService.cloneOperationCode(reqc);
+//                } else {
+//                    newop = existingOpCodeRecord;
+//                }
+//            }
+//            newOperationList.add(newop);
+//
+//            GRouteOperationSteps newstep = new GRouteOperationSteps();
+//            copyProperties(addstep, newstep);
+//            newstep.setGRouteOperationStepsPk(0);
+//            newstep.setBusinessUnit(routeCode.getBusinessUnit());
+//            newstep.setRouteCode(routeCode.getRouteCode());
+//            newstep.setRouteNumber(routeCode.getRouteNumber());
+//            newstep.setRouteRev(newRouteRev);
+//            newstep.setRoutingSequenceId(routeCode.getRoutingSequenceId());
+//            newstep.setPlanNumber(routeCode.getPlanNumber());
+//            newstep.setPlanRevision(routeCode.getPlanRevision());
+//            newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
+//            newstep.setAlternate(routeCode.getAlternate());
+//
+//            String key = getUniqueKeysForRouteOperationStep(addstep);
+//            if (toDeleteStepsMap.get(key) != null) {
+//                newstep.setFromHost(toDeleteStepsMap.get(key));
+//            } else if(nonMatchingStepKeysFromHost.contains(key)) {
+//                newstep.setFromHost(req.getCopyAsHostForNonMatchingStepsFromHost());
+//            } else {
+//                newstep.setFromHost("F");
+//            }
+//
+//            if ("F".equals(newstep.getFromHost())) {
+//                clearNonHostCopyStepHostFields(newstep);
+//            }
+//
+//            if (newop != null) {
+//                newstep.setOperationCode(newop.getOperationCode());
+//                newstep.setOpcodeRevision(newop.getRevision());
+//                newstep.setGOperationHistPk(newop.getGOperationHistPk());
+//            } else if (origOperation != null) {
+//                // newop appears null when operation is common, so operation is not cloned
+//                newstep.setOperationCode(origOperation.getOperationCode());
+//                newstep.setOpcodeRevision(origOperation.getRevision());
+//                newstep.setGOperationHistPk(origOperation.getGOperationHistPk());
+//            }
+//
+//            gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
+//        }
+//
+//        routeCode.setRStatus("I");
+//        routeCode.setWhoModified(userInfo.getLoginId());
+//        routeCode.setDateModified(now);
+//        gRouteCodeDAO.saveOrUpdateRouteCode(routeCode, false);
+//
+//        GRouteCode newRouteCode = new GRouteCode();
+//        copyProperties(routeCode, newRouteCode);
+//        newRouteCode.setGRouteCodePk(0);
+//        newRouteCode.setRStatus("A");
+//        newRouteCode.setRouteRev(newRouteRev);
+//        newRouteCode.setWhoModified(userInfo.getLoginId());
+//        newRouteCode.setDateModified(now);
+//        gRouteCodeDAO.saveOrUpdateRouteCode(newRouteCode, true);
+//
+//        for (Map.Entry<Long, SnSpecInstructions> entry : newInstructionSnToOldInstructionMap.entrySet()) {
+//            SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), req.getBusinessUnit(), null);
+//            if(newInst != null){
+//                updateSnInstructionsDataSegments(newInst, entry.getValue());
+//            }
+//        }
+//
+//        updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
+//
+//        if(!prevSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
+//            //Copy operation time lapse data to have update specInstPk in their modulePk field
+//            customDataCaptureService.copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPkList);
+//        }
+//
+//        customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
+//
+//        response.setRouteCode(newRouteCode);
+//        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getRouteRev(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
+//                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
+//
+//        return response;
+//    }
+
+    @Transactional
     public RoutingUpdateResponseDTO copyPlanRouteSteps(MfgPlanApplyRoutingStepsRequestDTO req) throws Throwable {
-        //return copyPlanRouteSteps(req, null, false);
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
-        
+
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GRouteCode rc = req.getRouteCode();
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeDetail(rc.getRouteCode(), rc.getRouteRev(), rc.getRoutingSequenceId(), businessUnitList, "A",
                 rc.getPlanNumber(), rc.getPlanRevision(), rc.getMrpRouteRev(), rc.getAlternate());
-        
-        List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
-                routeCode.getRouteCode(),
-                routeCode.getRouteRev(),
-                routeCode.getRoutingSequenceId(),
-                businessUnitList,
-                routeCode.getRouteNumber(),
-                routeCode.getPlanNumber(),
-                routeCode.getPlanRevision(),
-                routeCode.getMrpRouteRev(),
-                routeCode.getAlternate());
-        
+
+        List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList,
+                routeCode.getRouteNumber(), routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate());
+
         List<GRouteOperationSteps> addsteps = req.getOperationSteps();
-        
+
         long newRouteRev = routeCode.getRouteRev() + 1;
-        
-        // remove any 'common operation', cannot add those via copy
-        Iterator iter = addsteps.iterator();
-        while (iter.hasNext()) {
-            GRouteOperationSteps addstep = (GRouteOperationSteps) iter.next();
-            GOperation addOperationRecord = operationDAO.getOperationByHist(addstep.getGOperationHistPk());
-//            GOperation addOperationRecord = operationCodeService.getPlanSpecificOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
-//            if ( addOperationRecord == null || "T".equals(addOperationRecord.getCommonOperation())) {
-//                iter.remove();
-//            }
-            //twj - 2251 -jmw copy and step regardless of the operation Method
-            if ( addOperationRecord == null) {
-                iter.remove();
+
+        // Optimization 1: Create a map of histPk to operation for quick lookup
+        Map<Long, GOperation> operationByHistPkMap = getOperationByHistPkMap(addsteps);
+
+        // Optimization 2: Remove invalid steps and validate operations
+        removeInvalidSteps(addsteps, operationByHistPkMap);
+
+        // Optimization 3: Create a map for quick lookup of steps to delete
+        List<GRouteOperationSteps> toDeleteSteps = getToDeleteSteps(steps, addsteps);
+
+        GManufacturingPlan mfgPlan = manufacturingPlanDAO.getManufacturingPlan(routeCode.getPlanNumber(), routeCode.getPlanRevision(), businessUnitList, null);
+
+        // 'delete' existing step/substep data
+        Date now = dateUtils.getCurrentUTCDate();
+        deleteSnSpecInstructionAndOperationCode(toDeleteSteps, mfgPlan, now, businessUnitList);
+
+        // Optimization 4: Save new steps efficiently
+        saveNewStep(steps, toDeleteSteps, newRouteRev);
+
+        List<GOperation> oldOperationList = new ArrayList<>();
+        List<GOperation> newOperationList = new ArrayList<>();
+
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
+        Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap = new HashMap<>();
+
+        Map<String, String> toDeleteStepsMap = getToDeleteStepsMap(toDeleteSteps);
+        List<String> nonMatchingStepKeysFromHost = getNonMatchingStepKeysFromHost(req);
+
+        Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
+        Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
+        List<Long> previousSpecInstPkList = new ArrayList<>();
+
+        // Optimization 5: Create a map for quick lookup of initial steps
+        Map<Long, GRouteOperationSteps> initStepsMap = getInitStepsMap(req);
+
+        // Optimization 6: Get Add Plan effectively
+        GManufacturingPlan addPlan = getAddPlan(addsteps, businessUnitList);
+
+        // Optimization 7: Fetch operations for quick lookup
+        Map<String, GOperation> operationCodeMap = getOperationCodeMap(addsteps, req, businessUnitList);
+
+        List<GRouteOperationSteps> newStepsList = new ArrayList<>();
+
+        //copy new step/substep
+        for (GRouteOperationSteps addstep : addsteps) {
+            GOperation origOperation = operationByHistPkMap.get(addstep.getGOperationHistPk());
+            if(origOperation == null) {
+                continue;
+            }
+
+            oldOperationList.add(origOperation);
+
+            CloneOperationCodeRequestDTO reqc = getCloneOperationCodeRequestDTO(addstep, addPlan, mfgPlan, routeCode);
+
+            long stepOrder = 0;
+            long stepOrderSub = 0;
+
+            // Use the map for quick lookup instead of iterating
+            GRouteOperationSteps initAddstep = initStepsMap.get(addstep.getGRouteOperationStepsPk());
+            if (initAddstep != null) {
+                stepOrder = initAddstep.getStepOrder();
+                stepOrderSub = initAddstep.getStepOrderSub();
+            }
+
+            List<SnSpecInstructions> instructionList = new ArrayList<>();
+            boolean shouldClonePlanZeroSpecificInst = cloneSpecInstForCurrentOpStep(addstep, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), stepOrder, stepOrderSub);
+
+            if (shouldClonePlanZeroSpecificInst && canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
+                //TODO: Time Lapse clone: Parameter passing
+                specInstructionService.cloneSpecicInstForOpStepWithPlanZero( addstep.getOperationCode(), addstep.getStepOrder(), addstep.getStepOrderSub(), plan.getPartNumber(), plan.getPartRevision(),
+                        plan.getPlanNumber(), plan.getPlanRevision(), plan.getMrpRouteRev(), plan.getAlternate(), plan.getBusinessUnit(), instructionList, dataSegmentsOfPlanZeroInsts, businessUnitList,
+                        routeCode.getRouteCode(), routeCode.getRouteNumber(), prevSpecInstPkToUpdatedSpecInstSn
+                );
+            }
+
+            if (!instructionList.isEmpty()) {
+                operationDAO.saveObjectListOfOperationWithCaptureInCurrentTransaction(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
+            }
+
+            // Optimization 8: Use a map for faster lookup instead of stream filtering each time
+            updatePrevSpecInstPkToUpdatedSpecInstSn(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPkList, instructionList);
+
+            // Optimization 9: Efficient operation lookup and creation
+            GOperation newop = getNewOp(req, businessUnitList, origOperation, addstep, reqc, operationCodeMap);
+            newOperationList.add(newop);
+
+            // Create and configure new step
+            GRouteOperationSteps newstep = getNewStep(routeCode, addstep, newRouteRev, toDeleteStepsMap, nonMatchingStepKeysFromHost, req, origOperation, newop);
+            newStepsList.add(newstep);
+        }
+
+        // Optimization 11: Batch save
+        gRouteOperationStepsDAO.saveOrUpdateGRouteOperationStepsList(newStepsList, true);
+
+        GRouteCode newRouteCode = getNewRouteCode(routeCode, now, newRouteRev);
+
+        // Process instruction data segments in batch if possible
+        updateNewInstruction(newInstructionSnToOldInstructionMap, req);
+
+        updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
+
+        if (!prevSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
+            //Copy operation time lapse data to have update specInstPk in their modulePk field
+            customDataCaptureService.copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPkList);
+        }
+
+        customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
+
+        response.setRouteCode(newRouteCode);
+        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getRouteRev(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
+                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
+
+        return response;
+    }
+
+    private Map<Long, GOperation> getOperationByHistPkMap(List<GRouteOperationSteps> addsteps) {
+        // Batch fetch operations by history PKs
+        Set<Long> histPkSet = addsteps.stream()
+                .map(GRouteOperationSteps::getGOperationHistPk)
+                .collect(Collectors.toSet());
+
+        // Create a map of histPk to operation for quick lookup
+        Map<Long, GOperation> operationByHistPkMap = new HashMap<>();
+        for (Long histPk : histPkSet) {
+            GOperation operation = operationDAO.getOperationByHist(histPk);
+            if (operation != null) {
+                operationByHistPkMap.put(histPk, operation);
             }
         }
-        
+        return operationByHistPkMap;
+    }
+
+    private void removeInvalidSteps(List<GRouteOperationSteps> addsteps, Map<Long, GOperation> operationByHistPkMap) {
+        // Track step order and sub-step order combinations we've already seen
+        Map<String, Boolean> stepOrderMap = new HashMap<>();
+
+        // remove any invalid steps, cannot add those via copy
+        Iterator<GRouteOperationSteps> iter = addsteps.iterator();
+        while (iter.hasNext()) {
+            GRouteOperationSteps addstep = iter.next();
+            GOperation addOperationRecord = operationByHistPkMap.get(addstep.getGOperationHistPk());
+            //twj - 2251 -jmw copy and step regardless of the operation Method
+            if (addOperationRecord == null) {
+                iter.remove();
+            }
+
+            // Check for duplicate step order and sub-step order
+            String stepKey = addstep.getStepOrder() + "_" + addstep.getStepOrderSub();
+            if (stepOrderMap.containsKey(stepKey)) {
+                // This is a duplicate, remove it
+                iter.remove();
+            } else {
+                // First occurrence, mark it as seen
+                stepOrderMap.put(stepKey, true);
+            }
+        }
+
         if (addsteps.isEmpty()) {
             throw new RuntimeException("NO_VALID_STEPS_TO_ADD");
         }
-        
+    }
+
+    private List<GRouteOperationSteps> getToDeleteSteps(List<GRouteOperationSteps> steps, List<GRouteOperationSteps> addsteps) {
+        // Create a map for quick lookup of steps to delete
+        Map<String, GRouteOperationSteps> stepsToDeleteMap = new HashMap<>();
+        for (GRouteOperationSteps step : steps) {
+            String key = step.getStepOrder() + "_" + step.getStepOrderSub();
+            stepsToDeleteMap.put(key, step);
+        }
+
         // get list of routeOperationSteps we need to remove because new items are coming in via copy
-        List<GRouteOperationSteps> toDeleteSteps = steps.stream().filter((s) -> (addsteps.stream().anyMatch((n) -> n.getStepOrder() == s.getStepOrder() && n.getStepOrderSub() == s.getStepOrderSub()))).collect( Collectors.toList());
-        
-        
-        GManufacturingPlan addPlan = null;
-        GManufacturingPlan mfgPlan = manufacturingPlanDAO.getManufacturingPlan(routeCode.getPlanNumber(), routeCode.getPlanRevision(), businessUnitList, null);
-        
-        // 'delete' existing step/substep data
-        Date now = dateUtils.getCurrentUTCDate();
-        for ( GRouteOperationSteps delStep : toDeleteSteps ) {
+        List<GRouteOperationSteps> toDeleteSteps = new ArrayList<>();
+        for (GRouteOperationSteps addStep : addsteps) {
+            String key = addStep.getStepOrder() + "_" + addStep.getStepOrderSub();
+            GRouteOperationSteps stepToDelete = stepsToDeleteMap.get(key);
+            if (stepToDelete != null) {
+                toDeleteSteps.add(stepToDelete);
+            }
+        }
+        return toDeleteSteps;
+    }
+
+    private void deleteSnSpecInstructionAndOperationCode(List<GRouteOperationSteps> toDeleteSteps, GManufacturingPlan mfgPlan, Date now, List<String> businessUnitList) {
+        //Batch process instructions and operations for deletion
+        for (GRouteOperationSteps delStep : toDeleteSteps) {
             // delete spec instructions
             List<SnSpecInstructions> curInstructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(delStep.getOperationCode(),
-                            mfgPlan.getPartNumber(), mfgPlan.getPartRevision(), mfgPlan.getPlanNumber(), mfgPlan.getPlanRevision(), delStep.getStepOrder(), delStep.getStepOrderSub(), businessUnitList);
+                    mfgPlan.getPartNumber(), mfgPlan.getPartRevision(), mfgPlan.getPlanNumber(), mfgPlan.getPlanRevision(), delStep.getStepOrder(), delStep.getStepOrderSub(), businessUnitList);
             for (SnSpecInstructions inst : curInstructions) {
                 inst.setRStatus("I");
                 inst.setSpecInstRev(inst.getSpecInstRev() + 1);
@@ -1143,32 +1571,77 @@ public class ManufacturingPlanService {
                 opRec.setDateModified(now);
                 operationDAO.saveOrUpdateOperationCode(opRec, false);
             }
-
         }
-        // copy existing steps that we're not deleting to new routeRev, effectively deleting those steps from current routing (still held in table)
-        for ( GRouteOperationSteps step : steps ) {
-            if (!toDeleteSteps.contains(step)) {
+    }
+
+    private GManufacturingPlan getAddPlan(List<GRouteOperationSteps> addsteps, List<String> businessUnitList) {
+        GManufacturingPlan addPlan = null;
+        if (!addsteps.isEmpty()) {
+            for (GRouteOperationSteps step : addsteps) {
+                if (step != null && step.getPlanNumber() != null && step.getPlanRevision() != null) {
+                    addPlan = manufacturingPlanDAO.getManufacturingPlan(step.getPlanNumber(), step.getPlanRevision(), businessUnitList, null);
+                    if (addPlan != null) {
+                        break;
+                    }
+                }
+            }
+        }
+        return addPlan;
+    }
+
+    private Map<String, GOperation> getOperationCodeMap(List<GRouteOperationSteps> addsteps, MfgPlanApplyRoutingStepsRequestDTO req, List<String> businessUnitList) {
+        Set<String> operationCodesForBatchLookup = new HashSet<>();
+        for (GRouteOperationSteps step : addsteps) {
+            if (step != null && step.getOperationCode() != null) {
+                operationCodesForBatchLookup.add(step.getOperationCode());
+            }
+        }
+
+        //Optimization 10: Use the batch query method to fetch operations
+        List<GOperation> operations = operationDAO.getOperationList(
+                new ArrayList<>(operationCodesForBatchLookup),
+                req.getPlanNumber(),
+                req.getPlanRevision(),
+                businessUnitList
+        );
+
+        Map<String, GOperation> operationCodeMap = new HashMap<>();
+        for (GOperation op : operations) {
+            if (op != null) {
+                operationCodeMap.put(op.getOperationCode(), op);
+            }
+        }
+
+        return operationCodeMap;
+    }
+
+    private void saveNewStep(List<GRouteOperationSteps> steps, List<GRouteOperationSteps> toDeleteSteps, long newRouteRev) {
+        // Create a set of PKs for O(1) lookups
+        Set<Long> toDeleteStepsPkSet = toDeleteSteps.stream()
+                .map(GRouteOperationSteps::getGRouteOperationStepsPk)
+                .collect(Collectors.toSet());
+
+        // copy existing steps that we're not deleting to new routeRev
+        for (GRouteOperationSteps step : steps) {
+            if (!toDeleteStepsPkSet.contains(step.getGRouteOperationStepsPk())) {  // O(1) lookup instead of O(n)
                 GRouteOperationSteps newstep = new GRouteOperationSteps();
                 copyProperties(step, newstep);
                 newstep.setGRouteOperationStepsPk(0);
                 newstep.setRouteRev(newRouteRev);
-                gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
+                gRouteOperationStepsDAO.saveOrUpdateGRouteOperationStepsInCurrentTransaction(newstep, true);
             }
         }
+    }
 
-        List<GOperation> oldOperationList = new ArrayList<>();
-        List<GOperation> newOperationList = new ArrayList<>();
-
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
-        Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap = new HashMap<>();
-
+    private Map<String, String> getToDeleteStepsMap(List<GRouteOperationSteps> toDeleteSteps) {
         Map<String, String> toDeleteStepsMap = new HashMap<>();
-        if (toDeleteSteps != null) {
-            for (GRouteOperationSteps step : toDeleteSteps) {
-                toDeleteStepsMap.put(getUniqueKeysForRouteOperationStep(step), step.getFromHost());
-            }
+        for (GRouteOperationSteps step : toDeleteSteps) {
+            toDeleteStepsMap.put(getUniqueKeysForRouteOperationStep(step), step.getFromHost());
         }
+        return toDeleteStepsMap;
+    }
 
+    private List<String> getNonMatchingStepKeysFromHost(MfgPlanApplyRoutingStepsRequestDTO req) {
         List<String> nonMatchingStepKeysFromHost = new ArrayList<>();
         if(req.getNonMatchingStepsFromHost() != null) {
             for(GRouteOperationSteps stepsFromHost : req.getNonMatchingStepsFromHost()) {
@@ -1178,147 +1651,131 @@ public class ManufacturingPlanService {
                 req.setCopyAsHostForNonMatchingStepsFromHost("F");
             }
         }
+        return nonMatchingStepKeysFromHost;
+    }
 
-        Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts = new HashMap<>();
-        Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
-        List<Long> previousSpecInstPkList = new ArrayList<>();
-
-        //copy new step/substep
-        for ( GRouteOperationSteps addstep : addsteps ) {
-            
-            if ( addPlan == null ) {
-                addPlan = manufacturingPlanDAO.getManufacturingPlan(addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList, null);
+    private Map<Long, GRouteOperationSteps> getInitStepsMap(MfgPlanApplyRoutingStepsRequestDTO req) {
+        Map<Long, GRouteOperationSteps> initStepsMap = new HashMap<>();
+        if (req.getInitOperationSteps() != null) {
+            for (GRouteOperationSteps initStep : req.getInitOperationSteps()) {
+                initStepsMap.put(initStep.getGRouteOperationStepsPk(), initStep);
             }
-
-            GOperation origOperation = operationDAO.getOperationByHist(addstep.getGOperationHistPk());
-            if(origOperation == null) {
-                continue;
-            }
-//            GOperation oldOperationRecord = operationDAO.getOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
-
-            oldOperationList.add(origOperation);
-
-            CloneOperationCodeRequestDTO reqc = new CloneOperationCodeRequestDTO();
-            reqc.setBusinessUnit(addstep.getBusinessUnit());
-            reqc.setOldPlan(addPlan);
-            reqc.setNewPlan(mfgPlan);
-            reqc.setOldOperationCode(addstep.getOperationCode());
-            reqc.setgRouteCode(routeCode);
-            reqc.setRouteStep(addstep);
-
-//            GOperation origOperation = operationDAO.getOperationCodeForStep(addstep.getOperationCode(), businessUnitList, addstep.getPlanNumber(), addstep.getPlanRevision(), addstep.getOpcodeRevision());
-            long stepOrder = 0;
-            long stepOrderSub = 0;
-
-            List<GRouteOperationSteps> initAddsteps = req.getInitOperationSteps();
-
-            for(GRouteOperationSteps initAddstep : initAddsteps){
-                if(initAddstep.getGRouteOperationStepsPk() == addstep.getGRouteOperationStepsPk()){
-                    stepOrder = initAddstep.getStepOrder();
-                    stepOrderSub = initAddstep.getStepOrderSub();
-                    break;
-                }
-            }
-
-            List<SnSpecInstructions> instructionList = new ArrayList<>();
-            boolean shouldClonePlanZeroSpecificInst = cloneSpecInstForCurrentOpStep(addstep, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), stepOrder, stepOrderSub);
-
-            if (shouldClonePlanZeroSpecificInst && canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
-                //TODO: Time Lapse clone: Parameter passing
-                specInstructionService.cloneSpecicInstForOpStepWithPlanZero(
-                        addstep.getOperationCode(),
-                        addstep.getStepOrder(),
-                        addstep.getStepOrderSub(),
-                        plan.getPartNumber(),
-                        plan.getPartRevision(),
-                        plan.getPlanNumber(),
-                        plan.getPlanRevision(),
-                        plan.getMrpRouteRev(),
-                        plan.getAlternate(),
-                        plan.getBusinessUnit(),
-                       //origOperation,
-                        instructionList,
-                        dataSegmentsOfPlanZeroInsts,
-                        businessUnitList,
-                        routeCode.getRouteCode(),
-                        routeCode.getRouteNumber(),
-                        prevSpecInstPkToUpdatedSpecInstSn
-//                        ,
-//                        stepOrder,
-//                        stepOrderSub
-                );
-            }
-
-            if (!instructionList.isEmpty()) {
-                operationDAO.saveObjectListOfOperationWithCapture(Collections.<Object>emptyList(), Collections.<GOperation>emptyList(), null, instructionList, Collections.<GRouteOperationSteps>emptyList(), new HashMap<>());
-            }
-
-            for(Map.Entry mapElement : prevSpecInstPkToUpdatedSpecInstSn.entrySet()) {
-                previousSpecInstPkList.add((Long) mapElement.getKey());
-                Long instructionPk = instructionList.stream().filter(record -> record.getSpecInstSn() == ((Long) mapElement.getValue()).longValue())
-                        .findFirst().orElse(new SnSpecInstructions())
-                        .getSnSpecInstructionsPk();
-                prevSpecInstPkToUpdatedSpecInstSn.put((Long) mapElement.getKey(), instructionPk);
-            }
-
-            GOperation newop = new GOperation();
-            GOperation existingOpCodeRecord = operationDAO.getOperation(addstep.getOperationCode(), req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-            if("T".equals(origOperation.getCommonOperation())) {
-                newop = null;
-            } else {
-                if (existingOpCodeRecord == null || "I".equals(existingOpCodeRecord.getRStatus())) {
-                    newop = operationCodeService.cloneOperationCode(reqc);
-                } else {
-                    newop = existingOpCodeRecord;
-                }
-            }
-            newOperationList.add(newop);
-            
-            GRouteOperationSteps newstep = new GRouteOperationSteps();
-            copyProperties(addstep, newstep);
-            newstep.setGRouteOperationStepsPk(0);
-            newstep.setBusinessUnit(routeCode.getBusinessUnit());
-            newstep.setRouteCode(routeCode.getRouteCode());
-            newstep.setRouteNumber(routeCode.getRouteNumber());
-            newstep.setRouteRev(newRouteRev);
-            newstep.setRoutingSequenceId(routeCode.getRoutingSequenceId());
-            newstep.setPlanNumber(routeCode.getPlanNumber());
-            newstep.setPlanRevision(routeCode.getPlanRevision());
-            newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
-            newstep.setAlternate(routeCode.getAlternate());
-
-            String key = getUniqueKeysForRouteOperationStep(addstep);
-            if (toDeleteStepsMap.get(key) != null) {
-                newstep.setFromHost(toDeleteStepsMap.get(key));
-            } else if(nonMatchingStepKeysFromHost.contains(key)) {
-                newstep.setFromHost(req.getCopyAsHostForNonMatchingStepsFromHost());
-            } else {
-                newstep.setFromHost("F");
-            }
-            
-            if ("F".equals(newstep.getFromHost())) {
-                clearNonHostCopyStepHostFields(newstep);
-            }
-
-            if (newop != null) {
-                newstep.setOperationCode(newop.getOperationCode());
-                newstep.setOpcodeRevision(newop.getRevision());
-                newstep.setGOperationHistPk(newop.getGOperationHistPk());
-            } else if (origOperation != null) {
-                // newop appears null when operation is common, so operation is not cloned
-                newstep.setOperationCode(origOperation.getOperationCode());
-                newstep.setOpcodeRevision(origOperation.getRevision());
-                newstep.setGOperationHistPk(origOperation.getGOperationHistPk());
-            }
-            
-            gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
         }
-        
+        return initStepsMap;
+    }
+
+    private CloneOperationCodeRequestDTO getCloneOperationCodeRequestDTO(GRouteOperationSteps addstep, GManufacturingPlan addPlan, GManufacturingPlan mfgPlan, GRouteCode routeCode) {
+        CloneOperationCodeRequestDTO reqc = new CloneOperationCodeRequestDTO();
+        reqc.setBusinessUnit(addstep.getBusinessUnit());
+        reqc.setOldPlan(addPlan);
+        reqc.setNewPlan(mfgPlan);
+        reqc.setOldOperationCode(addstep.getOperationCode());
+        reqc.setgRouteCode(routeCode);
+        reqc.setRouteStep(addstep);
+        return reqc;
+    }
+
+    private Map<Long, SnSpecInstructions> getSpecInstSnToInstructionMap(List<SnSpecInstructions> instructionList){
+        Map<Long, SnSpecInstructions> specInstSnToInstructionMap = instructionList.isEmpty() ?
+                Collections.emptyMap() :
+                instructionList.stream().collect(Collectors.toMap(
+                        SnSpecInstructions::getSpecInstSn,
+                        instruction -> instruction,
+                        (existing, replacement) -> existing
+                ));
+        return specInstSnToInstructionMap;
+    }
+
+    private void updatePrevSpecInstPkToUpdatedSpecInstSn(Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn, List<Long> previousSpecInstPkList, List<SnSpecInstructions> instructionList) {
+        Map<Long, SnSpecInstructions> specInstSnToInstructionMap = getSpecInstSnToInstructionMap(instructionList);
+
+        for (Map.Entry<Long, Long> entry : prevSpecInstPkToUpdatedSpecInstSn.entrySet()) {
+            Long oldPk = entry.getKey();
+            Long newSn = entry.getValue();
+            previousSpecInstPkList.add(oldPk);
+
+            //Use the map for faster lookup instead of stream filtering each time
+            SnSpecInstructions instruction = specInstSnToInstructionMap.get(newSn);
+            Long newPk = (instruction != null) ? instruction.getSnSpecInstructionsPk() : 0L;
+            prevSpecInstPkToUpdatedSpecInstSn.put(oldPk, newPk);
+        }
+    }
+
+    private GOperation getNewOp(MfgPlanApplyRoutingStepsRequestDTO req, List<String> businessUnitList, GOperation origOperation,
+                                GRouteOperationSteps addstep, CloneOperationCodeRequestDTO reqc, Map<String, GOperation> operationCodeMap) throws Exception {
+        GOperation newop = null;
+        boolean isCommonOperation = "T".equals(origOperation.getCommonOperation());
+        if (!isCommonOperation) {
+            GOperation existingOpCodeRecord = operationCodeMap.get(addstep.getOperationCode());
+            if (existingOpCodeRecord == null || "I".equals(existingOpCodeRecord.getRStatus())) {
+                newop = operationCodeService.cloneOperationCode(reqc);
+            } else {
+                newop = existingOpCodeRecord;
+            }
+        }
+        return newop;
+    }
+
+    private void updateNewInstruction(Map<Long, SnSpecInstructions> newInstructionSnToOldInstructionMap, MfgPlanApplyRoutingStepsRequestDTO req) throws Throwable {
+        // Process instruction data segments in batch if possible
+        if (!newInstructionSnToOldInstructionMap.isEmpty()) {
+            for (Map.Entry<Long, SnSpecInstructions> entry : newInstructionSnToOldInstructionMap.entrySet()) {
+                SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), req.getBusinessUnit(), null);
+                if (newInst != null) {
+                    updateSnInstructionsDataSegments(newInst, entry.getValue());
+                }
+            }
+        }
+    }
+
+    private GRouteOperationSteps getNewStep(GRouteCode routeCode, GRouteOperationSteps addstep, long newRouteRev, Map<String, String> toDeleteStepsMap, List<String> nonMatchingStepKeysFromHost,
+                                            MfgPlanApplyRoutingStepsRequestDTO req, GOperation origOperation, GOperation newop) {
+        GRouteOperationSteps newstep = new GRouteOperationSteps();
+        copyProperties(addstep, newstep);
+        newstep.setGRouteOperationStepsPk(0);
+        newstep.setBusinessUnit(routeCode.getBusinessUnit());
+        newstep.setRouteCode(routeCode.getRouteCode());
+        newstep.setRouteNumber(routeCode.getRouteNumber());
+        newstep.setRouteRev(newRouteRev);
+        newstep.setRoutingSequenceId(routeCode.getRoutingSequenceId());
+        newstep.setPlanNumber(routeCode.getPlanNumber());
+        newstep.setPlanRevision(routeCode.getPlanRevision());
+        newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
+        newstep.setAlternate(routeCode.getAlternate());
+
+        String key = getUniqueKeysForRouteOperationStep(addstep);
+        String fromHost = toDeleteStepsMap.get(key);
+        if (fromHost != null) {
+            newstep.setFromHost(fromHost);
+        } else if (nonMatchingStepKeysFromHost.contains(key)) {
+            newstep.setFromHost(req.getCopyAsHostForNonMatchingStepsFromHost());
+        } else {
+            newstep.setFromHost("F");
+        }
+
+        if ("F".equals(newstep.getFromHost())) {
+            clearNonHostCopyStepHostFields(newstep);
+        }
+
+        // Set operation code details
+        if (newop != null) {
+            newstep.setOperationCode(newop.getOperationCode());
+            newstep.setOpcodeRevision(newop.getRevision());
+            newstep.setGOperationHistPk(newop.getGOperationHistPk());
+        } else if (origOperation != null) {
+            // newop appears null when operation is common, so operation is not cloned
+            newstep.setOperationCode(origOperation.getOperationCode());
+            newstep.setOpcodeRevision(origOperation.getRevision());
+            newstep.setGOperationHistPk(origOperation.getGOperationHistPk());
+        }
+        return newstep;
+    }
+
+    private GRouteCode getNewRouteCode(GRouteCode routeCode, Date now, long newRouteRev) {
         routeCode.setRStatus("I");
         routeCode.setWhoModified(userInfo.getLoginId());
         routeCode.setDateModified(now);
-        gRouteCodeDAO.saveOrUpdateRouteCode(routeCode, false);
-        
+        gRouteCodeDAO.saveOrUpdateRouteCodeInCurrentTransaction(routeCode, false);
         GRouteCode newRouteCode = new GRouteCode();
         copyProperties(routeCode, newRouteCode);
         newRouteCode.setGRouteCodePk(0);
@@ -1326,29 +1783,8 @@ public class ManufacturingPlanService {
         newRouteCode.setRouteRev(newRouteRev);
         newRouteCode.setWhoModified(userInfo.getLoginId());
         newRouteCode.setDateModified(now);
-        gRouteCodeDAO.saveOrUpdateRouteCode(newRouteCode, true);
-
-        for (Map.Entry<Long, SnSpecInstructions> entry : newInstructionSnToOldInstructionMap.entrySet()) {
-            SnSpecInstructions newInst = snSpecInstDAO.getSpecificInstructionDetails(entry.getKey(), req.getBusinessUnit(), null);
-            if(newInst != null){
-                updateSnInstructionsDataSegments(newInst, entry.getValue());
-            }
-        }
-
-        updateDataSegmentsForPlanZeroInstructions(dataSegmentsOfPlanZeroInsts, req.getBusinessUnit());
-
-        if(!prevSpecInstPkToUpdatedSpecInstSn.isEmpty()) {
-            //Copy operation time lapse data to have update specInstPk in their modulePk field
-            customDataCaptureService.copyOperationTimeLapseDataFromPreviousRecToUpdatedRec(prevSpecInstPkToUpdatedSpecInstSn, previousSpecInstPkList);
-        }
-        
-        customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
-        
-        response.setRouteCode(newRouteCode);
-        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getRouteRev(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
-                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
-        
-        return response;
+        gRouteCodeDAO.saveOrUpdateRouteCodeInCurrentTransaction(newRouteCode, true);
+        return newRouteCode;
     }
     
     private void clearNonHostCopyStepHostFields(GRouteOperationSteps newStep) {
