@@ -113,8 +113,8 @@ The performance optimization tools have been integrated into the application's m
 
 ### Nonconformance (NC) Module
 - [x] Create baseline performance metrics for NC module components
-- [ ] Implement ObservableFactoryService for consistent observable handling
-- [ ] Implement resource management patterns
+- [x] Implement ObservableFactoryService for consistent observable handling
+- [x] Implement resource management patterns
 - [ ] Convert components to OnPush change detection
 - [ ] Apply debouncing to input fields
 - [x] Optimize rich text editors (completed for ncDiscrepancy, in progress for other components)
@@ -576,18 +576,59 @@ We've made important architectural decisions about rich text editor implementati
 
 These guidelines will help ensure consistent editor implementations across the application with optimal performance characteristics.
 
+### Progress Update - May 22, 2025: Nonconformance Common Controller Optimization
+
+We've implemented comprehensive resource management in the `nonconformanceCommon.controller.ts` file, which serves as the base controller for all NC components. This is a critical optimization as it affects all NC components that extend this controller. Key improvements include:
+
+1. **Centralized Subscription Management**:
+   - Implemented `SubSink` pattern for tracking and automatic cleanup of RxJS subscriptions
+   - Updated all service calls to use tracked subscriptions
+   - Added safety checks to prevent callback execution after component destruction
+
+2. **Resource Tracking Systems**:
+   - Added tracking for timeouts with automatic cleanup on component destruction
+   - Added tracking for intervals with automatic cleanup
+   - Implemented safe timeout/interval creation with component lifecycle awareness
+
+3. **Zone-Aware Event Handling**:
+   - Created a `createZoneAwareHandler` utility method for zone-optimized event handling
+   - This allows expensive operations to run outside Angular's zone while keeping UI updates inside the zone
+   - The pattern will significantly reduce change detection cycles in all NC components
+
+4. **Component Lifecycle Management**:
+   - Enhanced initialization with component destruction state tracking
+   - Implemented comprehensive cleanup in `onDestroy`
+   - Added safeguards to prevent race conditions in async operations
+
+5. **Documentation and Usage Examples**:
+   - Added comprehensive JSDoc comments
+   - Included usage examples for all utility methods
+   - Documented best practices for zone handling and resource management
+
+These optimizations to the base controller provide the foundation for all NC component optimizations and establish patterns that can be applied to the rest of the application. We can expect reduced memory usage, fewer memory leaks, and better performance during component initialization, update, and destruction.
+
 ## Next Steps
 
-With the infrastructure in place and architectural improvements underway, the next steps are:
+With the core infrastructure improvements in place, the next steps are:
 
-1. **Continue NC module implementation** as a priority:
+1. **Continue NC module component optimization**:
+   - Apply the newly created zone-aware patterns to NC components
    - Implement OnPush change detection for NC components
    - Apply input debouncing to NC components
    - Continue optimizing rich text editors in NC components
-   - Fix remaining grid loading issues in NC components
 
-2. Begin implementation of the Transfer Component Optimization plan
+2. **Optimize nonconformance.service.ts**:
+   - Implement request debouncing for frequent API calls
+   - Add more aggressive caching strategies
+   - Parallelize independent API requests
 
-3. Continue with Form Validation Standardization
+3. **Enhance nonconformance.domain.ts**:
+   - Optimize state update patterns
+   - Add performance monitoring points
+   - Implement immutable state patterns where appropriate
 
-4. Plan for upcoming Document Management (DM) and Corrective Action (CA) Module optimizations
+4. Begin implementation of the Transfer Component Optimization plan
+
+5. Continue with Form Validation Standardization
+
+6. Plan for upcoming Document Management (DM) and Corrective Action (CA) Module optimizations
