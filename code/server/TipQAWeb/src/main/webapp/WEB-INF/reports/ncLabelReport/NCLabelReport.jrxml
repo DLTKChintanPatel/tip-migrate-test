@@ -18,6 +18,7 @@
 	<style name="SubTitle" forecolor="#736343" fontSize="18"/>
 	<style name="Column header" forecolor="#666666" fontSize="12" isBold="true"/>
 	<style name="Detail" fontSize="12"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<style name="Row" mode="Transparent">
 		<conditionalStyle>
 			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
@@ -51,7 +52,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[NC Number:]]></text>
 			</staticText>
@@ -60,7 +61,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
 			</textField>
@@ -69,7 +70,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[WO Number:]]></text>
 			</staticText>
@@ -79,7 +80,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[NC Qty:]]></text>
 			</staticText>
@@ -88,7 +89,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncQty}]]></textFieldExpression>
 			</textField>
@@ -98,7 +99,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Created:]]></text>
 			</staticText>
@@ -107,7 +108,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{date}]]></textFieldExpression>
 			</textField>
@@ -116,7 +117,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Location Code:]]></text>
 			</staticText>
@@ -125,7 +126,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{defectLocation}]]></textFieldExpression>
 			</textField>
@@ -151,7 +152,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Part Number:]]></text>
 			</staticText>
@@ -168,7 +169,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partNumber} != "&&BLANK&&" ? $F{partNumber} : ""]]></textFieldExpression>
 			</textField>
@@ -177,7 +178,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Part Rev:]]></text>
 			</staticText>
@@ -189,7 +190,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="7" isBold="false"/>
 				</textElement>
-				<text><![CDATA[BAR CODE TO LONG]]></text>
+				<text><![CDATA[BAR CODE TOO LONG]]></text>
 			</staticText>
 			<staticText>
 				<reportElement style="Column header" x="2" y="56" width="120" height="20" forecolor="#000000" uuid="32dafb30-bf76-4496-95eb-0c91a3bcf706">
@@ -199,7 +200,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="7" isBold="false"/>
 				</textElement>
-				<text><![CDATA[BAR CODE TO LONG]]></text>
+				<text><![CDATA[BAR CODE TOO LONG]]></text>
 			</staticText>
 			<staticText>
 				<reportElement style="Column header" x="1" y="145" width="120" height="20" forecolor="#000000" uuid="1aa20977-c55b-4790-8049-9edfc0aeffe7">
@@ -209,14 +210,14 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="7" isBold="false"/>
 				</textElement>
-				<text><![CDATA[BAR CODE TO LONG]]></text>
+				<text><![CDATA[BAR CODE TOO LONG]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement style="Detail" x="59" y="40" width="155" height="14" uuid="26c52ddd-6e3b-44fb-8048-5d2e79d104df">
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{woNumber} != "&&BLANK&&" ? $F{woNumber} : ""]]></textFieldExpression>
 			</textField>
@@ -225,7 +226,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
 			</textField>
@@ -234,7 +235,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Author:]]></text>
 			</staticText>
@@ -243,7 +244,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
 			</textField>
@@ -253,7 +254,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" size="8" isBold="false"/>
+					<font size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Summary:]]></text>
 			</staticText>
@@ -263,7 +264,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<textElement verticalAlignment="Top" markup="html">
-					<font fontName="Source Han Sans" size="8"/>
+					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
 			</textField>

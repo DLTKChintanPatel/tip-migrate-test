@@ -3035,7 +3035,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdfCustomFont(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC_Label.pdf", "Source Han Sans");
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC_Label.pdf");
 
         return response;
     }
