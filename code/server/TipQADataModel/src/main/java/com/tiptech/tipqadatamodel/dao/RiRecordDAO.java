@@ -603,6 +603,13 @@ public class RiRecordDAO extends BaseDAO{
         if(!isNullorEmpty(req.getSiteCode())){
             sql.append("    AND SITE_CODE = :siteCode \n");
         }
+        if(!isNullorEmpty(req.getInspectedBy())){
+            if(req.getInspectedBy().contains("%") || req.getInspectedBy().contains("_")){
+                sql.append("    AND INSP_BY LIKE :inspBy \n");
+            }else{
+                sql.append("    AND INSP_BY = :inspBy \n");
+            }
+        }
         if(!isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
                 sql.append("    AND WDS_PROJECT LIKE :wdsProject \n");
