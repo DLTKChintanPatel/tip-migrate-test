@@ -171,28 +171,32 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
 
-        sql.append(" LEFT JOIN sr_vendor_rate vr").append(getNolockString());
-        sql.append(" ON vr.v_number = G_VENDOR.V_NUMBER  \n");
-        sql.append(" and vr.business_unit = G_VENDOR.BUSINESS_UNIT  \n");
-        sql.append(" and vr.R_YR = (select MAX(R_YR) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT)  \n");
-        sql.append(" and vr.R_MNT = (select MAX(R_MNT) from sr_vendor_rate where v_number = vr.V_NUMBER and BUSINESS_UNIT = vr.BUSINESS_UNIT and r_yr = vr.r_yr)  \n");
+        sql.append(" LEFT JOIN SR_VENDOR_RATE").append(getNolockString());
+        sql.append(" ON SR_VENDOR_RATE.v_number = G_VENDOR.V_NUMBER  \n");
+        sql.append(" and SR_VENDOR_RATE.business_unit = G_VENDOR.BUSINESS_UNIT  \n");
+        sql.append(" and SR_VENDOR_RATE.R_YR = (select MAX(R_YR) from SR_VENDOR_RATE \n")
+                .append("where v_number = SR_VENDOR_RATE.V_NUMBER and BUSINESS_UNIT = SR_VENDOR_RATE.BUSINESS_UNIT) \n");
+        sql.append(" and SR_VENDOR_RATE.R_MNT = (select MAX(R_MNT) from SR_VENDOR_RATE \n")
+                .append("where v_number = SR_VENDOR_RATE.V_NUMBER and BUSINESS_UNIT = SR_VENDOR_RATE.BUSINESS_UNIT and r_yr = SR_VENDOR_RATE.r_yr) \n");
         if (siteCodeActivated) {
-            sql.append("and vr.site_code = G_VENDOR_SITES.SITE_CODE \n");
+            sql.append("and SR_VENDOR_RATE.site_code = G_VENDOR_SITES.SITE_CODE \n");
         }
-        sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm").append(getNolockString());
-        sql.append("on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
-        sql.append(" and vrqm.RATING_TYPE = 'S' \n");
+        sql.append(" LEFT JOIN SR_VENDOR_RATE_QM").append(getNolockString());
+        sql.append("on SR_VENDOR_RATE_QM.RATE_FK = SR_VENDOR_RATE.SR_VENDOR_RATE_PK  \n");
+        sql.append(" and SR_VENDOR_RATE_QM.RATING_TYPE = 'S' \n");
 
-        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP gvrs").append(getNolockString());
-        sql.append("on gvrs.SUPPLIER = G_VENDOR.V_NUMBER and  gvrs.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT  ");
+        sql.append("LEFT JOIN G_VENDOR_REPORT_SETUP").append(getNolockString())
+                .append("ON G_VENDOR_REPORT_SETUP.SUPPLIER = G_VENDOR.V_NUMBER \n")
+                .append("AND G_VENDOR_REPORT_SETUP.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
         if (siteCodeActivated) {
-            sql.append(" AND gvrs.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+            sql.append(" AND G_VENDOR_REPORT_SETUP.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
-        sql.append(" LEFT JOIN G_VENDOR_SURVEY gvsy").append(getNolockString());
-        sql.append("ON gvsy.SUPPLIER = G_VENDOR.V_NUMBER AND gvsy.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
+        sql.append("LEFT JOIN G_VENDOR_SURVEY").append(getNolockString())
+                .append("ON G_VENDOR_SURVEY.SUPPLIER = G_VENDOR.V_NUMBER \n")
+                .append("AND G_VENDOR_SURVEY.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
         if (siteCodeActivated) {
-            sql.append(" AND gvsy.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+            sql.append(" AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
         sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT").append(getNolockString());
@@ -206,26 +210,16 @@ public class SupplierMasterDAO extends BaseDAO{
         }
         sql.append(" AND ss2.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ))  \n");
 
-        if (!StringHelper.stringListHasSubstring(qOptions.getJoins(), "INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT")
-                && StringHelper.stringListHasSubstring(qOptions.getCriteria(),"SR_COMMODITY_STATUS")) {
-            sql.append("LEFT JOIN SR_COMMODITY_STATUS").append(getNolockString());
-            sql.append("ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN SR_COMMODITY_STATUS").append(getNolockString())
+                .append("ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER \n")
+                .append("AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
+        if (siteCodeActivated) {
+            sql.append("AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
         }
 
         if (qOptions.getJoins() != null) {
             for (String join : qOptions.getJoins()) {
-                if(join.contains("AND G_VENDOR_SURVEY.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
-                    continue;
-                }
-                if (join.contains("INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE")) {
-                    sql.append("LEFT JOIN SR_COMMODITY_STATUS").append(getNolockString());
-                    sql.append("ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE");
-                } else if (join.contains("INNER JOIN SR_COMMODITY_STATUS ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT")) {
-                    sql.append("LEFT JOIN SR_COMMODITY_STATUS").append(getNolockString());
-                    sql.append("ON SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT");
-                } else {
-                    sql.append(join);
-                }
+                sql.append(join);
                 sql.append("\n");
             }
         }
@@ -250,8 +244,8 @@ public class SupplierMasterDAO extends BaseDAO{
         }
         sql.append("G_VENDOR.V_BUSS_CODE, \n");                                             //  4
         sql.append("G_VENDOR.V_LABOR_TYPE, \n");                                            //  5
-        sql.append("vr.RI_QUALITY, \n");                                                    //  6
-        sql.append("vr.RI_DELIVERY, \n");                                                   //  7
+        sql.append("SR_VENDOR_RATE.RI_QUALITY, \n");                                        //  6
+        sql.append("SR_VENDOR_RATE.RI_DELIVERY, \n");                                       //  7
         sql.append("G_VENDOR.V_PRICE_RATE, \n");                                            //  8
         sql.append("G_VENDOR.V_OTHER_RATE, \n");                                            //  9
         sql.append("G_VENDOR.V_OVERALL, \n");                                               // 10
@@ -315,18 +309,18 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("SR_STAT.NEW_STATUS, \n");                                               // 50
 
         //For ratings
-        sql.append("       vr.overall, \n");                                                // 51
-        sql.append("       vr.o_3_month,  \n");                                             // 52
-        sql.append("       vr.o_6_month,  \n");                                             // 53
-        sql.append("       vr.o_12_month,  \n");                                            // 54
-        sql.append("       vr.q_overall,  \n");                                             // 55
-        sql.append("       vr.q_3_month,  \n");                                             // 56
-        sql.append("       vr.q_6_month,  \n");                                             // 57
-        sql.append("       vr.q_12_month,  \n");                                            // 58
-        sql.append("       vrqm.delivery_1_month,  \n");                                    // 59
-        sql.append("       vrqm.delivery_3_month,  \n");                                    // 60
-        sql.append("       vrqm.delivery_6_month,  \n");                                    // 61
-        sql.append("       vrqm.delivery_12_month  \n");                                    // 62
+        sql.append("SR_VENDOR_RATE.overall, \n");                                           // 51
+        sql.append("SR_VENDOR_RATE.o_3_month,  \n");                                        // 52
+        sql.append("SR_VENDOR_RATE.o_6_month,  \n");                                        // 53
+        sql.append("SR_VENDOR_RATE.o_12_month,  \n");                                       // 54
+        sql.append("SR_VENDOR_RATE.q_overall,  \n");                                        // 55
+        sql.append("SR_VENDOR_RATE.q_3_month,  \n");                                        // 56
+        sql.append("SR_VENDOR_RATE.q_6_month,  \n");                                        // 57
+        sql.append("SR_VENDOR_RATE.q_12_month,  \n");                                       // 58
+        sql.append("SR_VENDOR_RATE_QM.delivery_1_month,  \n");                              // 59
+        sql.append("SR_VENDOR_RATE_QM.delivery_3_month,  \n");                              // 60
+        sql.append("SR_VENDOR_RATE_QM.delivery_6_month,  \n");                              // 61
+        sql.append("SR_VENDOR_RATE_QM.delivery_12_month  \n");                              // 62
 
         if (activateSupplierBySiteCode) {
             sql.append(", G_VENDOR_SITES.ENTID_D_CAGE_CODE, \n");                           // 63
@@ -338,11 +332,9 @@ public class SupplierMasterDAO extends BaseDAO{
             sql.append("G_VENDOR_SITES.SITE_CODE ");                                        // 69
         }
 
-        sql.append(", gvsy.SURVEY_LAST \n");                                                // 70
-        sql.append(", gvrs.LETTER_GROUP \n");                                               // 71
-        if(StringHelper.stringListHasSubstring(qOptions.getCriteria(),"SR_COMMODITY_STATUS")) {
-            sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n");                            // 72
-        }
+        sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n");                                     // 70
+        sql.append(", G_VENDOR_REPORT_SETUP.LETTER_GROUP \n");                              // 71
+        sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n");                                // 72
         sql.append(", G_VENDOR.CALIBRATION_SUPPLIER \n");                                   // 73
         sql.append(", G_VENDOR.SUPPRESS_ESCALATION_EMAIL \n");                              // 74
         sql.append(", G_VENDOR.HOST_LAST_IMPORT_DATE \n");                                  // 75
@@ -478,9 +470,7 @@ public class SupplierMasterDAO extends BaseDAO{
             supplier.setDateLastSurveyed((item[i] != null) ? (Date) item[i] : null);
             i++;
             supplier.setPrintGroup((String) item[i++]);
-            if(StringHelper.stringListHasSubstring(qOptions.getCriteria(),"SR_COMMODITY_STATUS")) {
-                supplier.setCommodityCode((String) item[i++]);
-            }
+            supplier.setCommodityCode((String) item[i++]);
             supplier.setCalibrationSupplier((String) item[i++]);
             supplier.setSuppressEscalationEmail((String) item[i++]);
             supplier.setHostLastImportDate((Date) item[i++]);
