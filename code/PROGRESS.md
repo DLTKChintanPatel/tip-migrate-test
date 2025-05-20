@@ -435,6 +435,34 @@ Performance improvements will be documented as optimizations are implemented and
 
 ## Recent Updates
 
+### Progress Update - May 22, 2025: NC Module Optimization Plan
+
+Based on our analysis of the remaining NC module components, we've created a comprehensive optimization plan to continue improving performance across the module. The plan focuses on these key areas:
+
+#### Component Analysis
+- Identified optimization opportunities in 4 key NC components:
+  - **NcApprovalsComponent**: HTML editor, grid operations, and subscription management
+  - **NcDispositionComponent**: Multiple HTML editors, complex grid operations
+  - **NcClosureComponent**: Grid configuration and HTML editor optimizations
+  - **NcActionHistoryComponent**: Event-based communication and zone optimization
+
+#### Prioritized Approach
+- Created a prioritized implementation plan:
+  1. HTML editor optimizations in high-priority components (Approvals, Disposition)
+  2. Zone boundary implementation for grid operations
+  3. Conversion to OnPush change detection
+  4. Subscription management improvements with SubSink pattern
+  5. Medium-priority component optimizations (Closure, Action History)
+
+#### Technical Templates
+- Developed reusable optimization templates for:
+  - HTML editor zone-aware implementation
+  - Grid operations with proper zone boundaries
+  - OnPush change detection implementation pattern
+  - Resource tracking and cleanup
+
+Details are available in the [`NC_Module_Optimization_Plan.md`](./NC_Module_Optimization_Plan.md) file.
+
 ### Progress Update - May 21, 2025: HTML Editor Implementation Best Practices
 
 We've addressed several code review comments and established best practices for HTML editor implementations, with a focus on proper resource management and optimal zone handling. Key improvements include:
