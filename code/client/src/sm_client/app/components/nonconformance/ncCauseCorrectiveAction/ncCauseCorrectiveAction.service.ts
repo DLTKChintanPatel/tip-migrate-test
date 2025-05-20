@@ -1,8 +1,6 @@
 import { Injectable } from "@angular/core";
-import { map, catchError } from "rxjs/operators";
+import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { Observable, Subscription, throwError } from "rxjs";
-import { ObservableFactoryService } from "src/sm_client/app/sharedTools/observableFactory.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { ReassignNcRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignNcRequestDTO.model";
@@ -20,119 +18,55 @@ import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/datas
     providedIn: "root"
 })
 export class NcCauseCorrectiveActionService {
-    /** Array to track all subscriptions for cleanup */
-    private subscriptions: Subscription[] = [];
-    
-    constructor(
-        private angularDataService: AngularDataService,
-        private observableFactory: ObservableFactoryService
-    ) {
-    }
-    
-    /**
-     * Cleans up all managed subscriptions when service is destroyed or component calls cleanup
-     */
-    cleanup(): void {
-        if (this.subscriptions.length > 0) {
-            console.debug(`Cleaning up ${this.subscriptions.length} subscriptions in NcCauseCorrectiveActionService`);
-            this.observableFactory.cleanupSubscriptions(this.subscriptions);
-        }
+    constructor(private angularDataService: AngularDataService) {
     }
 
-    getMemoText(request: MemoRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getMemo(request),
-            'getMemoText',
-            this.subscriptions
-        );
+    getMemoText(request: MemoRequestDTO) {
+        return this.angularDataService.getMemo(request).pipe(map(result => result.body));
     }
 
-    reassignNc(request: ReassignNcRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.reassignNc(request),
-            'reassignNc',
-            this.subscriptions
-        );
+    reassignNc(request: ReassignNcRequestDTO) {
+        return this.angularDataService.reassignNc(request).pipe(map(result => result.body));
     }
 
-    saveCaCoForNc(request: NclineCListDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.saveCaCoForNc(request),
-            'saveCaCoForNc',
-            this.subscriptions
-        );
+    saveCaCoForNc(request: NclineCListDTO) {
+        return this.angularDataService.saveCaCoForNc(request).pipe(map(result => result.body));
     }
 
-    processToNextNcStatus(request: NcProcessToNextStatusRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.processToNextNcStatus(request),
-            'processToNextNcStatus',
-            this.subscriptions
-        );
+    processToNextNcStatus(request: NcProcessToNextStatusRequestDTO) {
+        return this.angularDataService.processToNextNcStatus(request).pipe(map(result => result.body));
     }
 
-    getApprovalData(request: ApprovalGroupRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getApprovalData(request),
-            'getApprovalData',
-            this.subscriptions
-        );
+    getApprovalData(request: ApprovalGroupRequestDTO) {
+        return this.angularDataService.getApprovalData(request).pipe(map(result => result.body));
     }
 
-    getNextStatusAssignTo(request: NcProcessToNextStatusRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getNextStatusAssignTo(request),
-            'getNextStatusAssignTo',
-            this.subscriptions
-        );
+    getNextStatusAssignTo(request: NcProcessToNextStatusRequestDTO) {
+        return this.angularDataService.getNextStatusAssignTo(request).pipe(map(result => result.body));
     }
 
-    checkModifyNclineC(request: NcLetterRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.checkModifyNclineC(request),
-            'checkModifyNclineC',
-            this.subscriptions
-        );
+    checkModifyNclineC(request: NcLetterRequestDTO) {
+        return this.angularDataService.checkModifyNclineC(request).pipe(map(result => result.body));
     }
 
-    getSavedCustomElementDataForNc(request: NcCustomDataGetRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getSavedCustomElementDataForNc(request),
-            'getSavedCustomElementDataForNc',
-            this.subscriptions
-        );
+    getSavedCustomElementDataForNc(request: NcCustomDataGetRequestDTO) {
+        return this.angularDataService.getSavedCustomElementDataForNc(request).pipe(map(result => result.body));
     }
 
-    saveCustomElementDataForNc(request: NcCustomDataSaveRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.saveCustomElementDataForNc(request),
-            'saveCustomElementDataForNc',
-            this.subscriptions
-        );
+    saveCustomElementDataForNc(request: NcCustomDataSaveRequestDTO) {
+        return this.angularDataService.saveCustomElementDataForNc(request).pipe(map(result => result.body));
     }
 
-    getAllCustomElements(params: CustomElementGetRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getAllCustomElements(params),
-            'getAllCustomElements',
-            this.subscriptions
-        );
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(params).pipe(map(result => result.body));
     }
 
-    updateRecordsToElementsRelation(params: EnableCustomDataCaptureRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.updateRecordsToElementsRelation(params),
-            'updateRecordsToElementsRelation',
-            this.subscriptions
-        );
+    updateRecordsToElementsRelation(params: EnableCustomDataCaptureRequestDTO) {
+        return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(result => result.body));
     }
 
-    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getSupplierDefaultContacts(request),
-            'getSupplierDefaultContacts',
-            this.subscriptions
-        );
+    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
     }
 
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {

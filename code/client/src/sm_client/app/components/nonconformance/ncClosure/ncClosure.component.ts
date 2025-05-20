@@ -1,5 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, ChangeDetectorRef, SecurityContext } from "@angular/core";
-import { DomSanitizer } from "@angular/platform-browser";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -29,11 +28,6 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { Observable, from, EMPTY, Subscription } from "rxjs";
-import { switchMap, catchError, finalize } from "rxjs/operators";
-import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
-import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
-import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { NclineCls } from "src/sm_client/app/common/dataservice/domain/nclineCls.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -63,36 +57,8 @@ interface NcSerialClosure extends NcSerialMaster {
 @Component({
     selector: 'nc-closure',
     templateUrl: './ncClosure.html',
-    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    /** Array to track active timers for proper cleanup */
-    private cleanupTimers: number[] = [];
-    
-    // Model property for editor content
-    private standardClosureCommentsModel: string = '';
-    
-    // Using standardized SubSink from BaseComponentController
-    // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
-    
-    /**
-     * Configurable debounce time for editors in milliseconds
-     * Used to improve performance by reducing the frequency of updates
-     */
-    private readonly editorDebounceTime = 300;
-    
-    /**
-     * Handles operation errors with consistent error handling
-     * @param error The error that occurred
-     */
-    private handleOperationError(error: any): void {
-        this.cdService.runInsideAngular(() => {
-            console.error('Operation error:', error);
-            const errorMessage = error?.message || this.vari[0].UNEXPECTED_ERROR;
-            this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.detectChanges();
-        });
-    }
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -173,19 +139,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     isDoneButtonClicked: boolean;
     splittedWarningMsgs: string[];
     ClockOffCompletingSFEOP: boolean;
-    
-    // Using standardized SubSink from BaseComponentController
-    // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService,
-        private ncClosureService: NcClosureService,
-        private cdr: ChangeDetectorRef,
-        private cdService: ChangeDetectionService,
-        
-        private richTextEditorService: RichTextEditorService,
-        private sanitizer: DomSanitizer) {
+        private ncClosureService: NcClosureService) {
 		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.ncLineItem = {};
@@ -270,51 +228,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     ngOnDestroy(): void {
-        try {
-            // Explicit cleanup of service subscriptions in addition to parent class cleanup
-            if (this.ncClosureService && this.ncClosureService.subscriptions) {
-                const subscriptionsCopy = [...this.ncClosureService.subscriptions];
-                
-                // Process subscriptions in reverse order (newest first) to avoid race conditions
-                for (let i = subscriptionsCopy.length - 1; i >= 0; i--) {
-                    const subscription = subscriptionsCopy[i];
-                    if (subscription && !subscription.closed) {
-                        try {
-                            subscription.unsubscribe();
-                        } catch (err) {
-                            console.error('Error unsubscribing service subscription:', err);
-                        }
-                    }
-                }
-            }
-            
-            // Clean up any pending timers
-            if (this.cleanupTimers.length > 0) {
-                console.debug(`Cleaning up ${this.cleanupTimers.length} timers on component destruction`);
-                this.cleanupTimers.forEach(timerId => {
-                    clearTimeout(timerId);
-                });
-                this.cleanupTimers = [];
-            }
-        } catch (err) {
-            console.error('Error during component cleanup:', err);
-        } finally {
-            // Call parent onDestroy which handles SubSink cleanup and sets componentDestroyed flag
-            super.onDestroy();
-        }
-    }
-    
-    /**
-     * Safely triggers change detection only if the component is not destroyed
-     * Uses standardized componentDestroyed flag from BaseComponentController
-     * @returns true if change detection was triggered, false if component was destroyed
-     */
-    private detectChanges(): boolean {
-        return this.cdService.detectChanges(
-            this.cdr, 
-            this.componentDestroyed, 
-            'NcClosure'
-        );
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {
@@ -324,11 +238,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
 
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            if (!this.componentDestroyed) {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.serialAssignGridConfig = this.getSerialAssignGridConfig();
-                this.detectChanges(); // Ensure UI is updated after async operation
-            }
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+            this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         });
         if (this.vari) {
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
@@ -340,93 +251,49 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     setLanguageFromUiConfiguration(): void {
-        if (this.componentDestroyed) return;
-        
         const lang = lodash.get(this, "ncTypeSetupDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
 
         GridHelper.updateGridColumns(this.serialAssignGrid, this.ncClosureService.getSerialAssignGridColumns(this.vari[0]));
-        this.detectChanges(); // Ensure UI is updated after grid columns change
     }
 
     loadData(): void {
-        // Run this operation optimally using the change detection service
-        this.cdService.optimizedOperation(this.cdr, () => {
-            // No need to check where it came from, ncList always loads current record
-            this.dataLoading = true;
-            this.isScreenViewOnly = false;
-            this.ncData = this.domain.getNcData();
-            this.ncDataCopy = lodash.cloneDeep(this.ncData);
-            this.ncRecord = this.ncData.ncRecord;
-            this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-            this.ncPwAdmin = this.domain.getPwAdmin();
-            
-            if (this.userData.restrictSupplier) {
-                this.getDefaultContacts();
-            }
-            
-            if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-                this.activate();
-            }
-            
-            // Use the change detection service runOutsideAngular to avoid triggering change detection
-            this.cdService.runOutsideAngular(() => {
-                /**
-                 * Using dual cleanup pattern for timers:
-                 * 1. Self-removal from tracking array when complete
-                 * 2. Component destruction cleanup via ngOnDestroy
-                 */
-                const timerId = setTimeout(() => {
-                    // Skip processing if component already destroyed
-                    if (this.componentDestroyed) return;
-                    
-                    this.dataLoading = false;
-                    // Manually trigger change detection after the timeout
-                    this.detectChanges();
-                    
-                    // Part 1 of dual cleanup: Self-removal from tracking array
-                    const index = this.cleanupTimers.indexOf(timerId);
-                    if (index !== -1) {
-                        this.cleanupTimers.splice(index, 1);
-                    }
-                }, 250);
-                
-                // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
-                this.cleanupTimers.push(timerId);
-            });
-        });
+        // No need to check where it came from, ncList always loads current record
+        this.dataLoading = true;
+        this.isScreenViewOnly = false;
+        this.ncData = this.domain.getNcData();
+        this.ncDataCopy = lodash.cloneDeep(this.ncData);
+        this.ncRecord = this.ncData.ncRecord;
+        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        this.ncPwAdmin = this.domain.getPwAdmin();
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
+        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
+            this.activate();
+        }
+        setTimeout(() => {
+            this.dataLoading = false;
+        }, 250);
     }
 
     activate(): void {
-        // Run activate operations optimally using the change detection service
-        this.cdService.optimizedOperation(this.cdr, () => {
-            super.activate();
-            this.initAttachmentBars();
-            this.initUISortingOptions();
-            this.loadNCClosureData();
-            this.checkIfTaskPlanExist();
-            
-            if (this.domain.failedLinkedRecMessage) {
-                this.handleValidationErrors(this.domain.failedLinkedRecMessage);
-                this.domain.failedLinkedRecMessage = "";
-            }
-    
-            if (this.validationMessageFromTaskPlan != null) {
-                this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
-                // Show dialog outside the optimized operation since it's a UI interaction
-                this.cdService.runInsideAngular(() => {
-                    this.tipSharedService.messageDialogBoxService.show(
-                        this.validationMessageFromTaskPlan, 
-                        this.enums.MESSAGE_DIALOG_BOX.OK
-                    );
-                }, false); // Don't trigger change detection
-            }
-            
-            // Manually trigger change detection
-            this.detectChanges();
-        });
+        super.activate();
+        this.initAttachmentBars();
+        this.initUISortingOptions();
+        this.loadNCClosureData();
+        this.checkIfTaskPlanExist();
+        if (this.domain.failedLinkedRecMessage) {
+            this.handleValidationErrors(this.domain.failedLinkedRecMessage);
+            this.domain.failedLinkedRecMessage = "";
+        }
+
+        if (this.validationMessageFromTaskPlan != null) {
+            this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
+            this.tipSharedService.messageDialogBoxService.show(this.validationMessageFromTaskPlan, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     updateNcType(): void {
@@ -551,16 +418,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     dataModified(): void {
-        // Run this operation optimally to prevent unnecessary change detection
-        this.cdService.runOutsideAngular(() => {
-            if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading) {
-                this.domain.isNcUpdating = true;
-                this.lockNcRecord(this.ncRecord.ncsn);
-                
-                // Manually trigger change detection after state changes
-                this.detectChanges();
-            }
-        });
+        if (this.ncRecord && this.ncRecord.ncsn && !this.dataLoading) {
+            this.domain.isNcUpdating = true;
+            this.lockNcRecord(this.ncRecord.ncsn);
+        }
     }
 
 	drilldownRevisedBy(): void {
@@ -796,28 +657,17 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     process(): void {
-        // Optimize this heavy operation using the change detection service
-        this.cdService.runOutsideAngular(() => {
-            if(!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls)) {
-                return;
-            }
-            
-            this.processClick = true;
-            // Manually trigger change detection for UI update
-            this.detectChanges();
-            
-            this.saveData().then(() => {
-                let promise1 = this.loadCustomElementsDataForValidation(this.ncData.nclinesCls);
-                Promise.all([promise1]).then(() => {
-                    if(!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup)) {
-                        return;
-                    }
-                    
-                    // Execute validation inside Angular's zone but without triggering change detection
-                    this.cdService.runInsideAngular(() => {
-                        this.validateNcLinesData();
-                    }, false);
-                });
+        if(!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls)) {
+            return;
+        }
+        this.processClick = true;
+        this.saveData().then(() => {
+            let promise1 = this.loadCustomElementsDataForValidation(this.ncData.nclinesCls);
+            Promise.all([promise1]).then(() => {
+                if(!this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup)) {
+                    return;
+                }
+                this.validateNcLinesData();
             });
         });
     }
@@ -968,25 +818,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                     this.openPopup67();
                                 }
                             }
-                            // Use timer with dual cleanup
-                            this.cdService.runOutsideAngular(() => {
-                                const timerId = setTimeout(() => {
-                                    // Skip processing if component already destroyed
-                                    if (this.componentDestroyed) return;
-                                    
-                                    this.dataLoading = false;
-                                    this.detectChanges();
-                                    
-                                    // Part 1 of dual cleanup: Self-removal from tracking array
-                                    const index = this.cleanupTimers.indexOf(timerId);
-                                    if (index !== -1) {
-                                        this.cleanupTimers.splice(index, 1);
-                                    }
-                                }, 250);
-                                
-                                // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
-                                this.cleanupTimers.push(timerId);
-                            });
+                            setTimeout(() => {
+                                this.dataLoading = false;
+                            }, 250);
                             if(shouldCheckAutoDisplay){
                                 this.checkAutoDisplayPopup();
                             }
@@ -1055,112 +889,77 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.processToNextStatus();
     }
 
-    /**
-     * Process NC to next status with optimized zone handling and simplified control flow
-     */
     processToNextStatus(): void {
-        // Use change detection service to optimize this operation
-        this.cdService.optimizedOperation(this.cdr, () => {
-            const params: NcProcessToNextStatusRequestDTO = {
-                "ncsn": this.ncRecord.ncsn,
-                "businessUnit": this.userData.businessUnit,
-                "loginId": this.userData.loginId,
-                "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
-                "alreadyCheckedPopupData": this.ncType.typeClsPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
-            };
-            
-            // Use RxJS operators for cleaner flow control outside Angular's zone
-            this.cdService.runOutsideAngular(() => {
-                this.ncClosureService.processToNextNcStatus(params).pipe(
-                    // Handle the main response
-                    switchMap(data => {
-                        // Process the initial response inside Angular (without nested zones)
-                        return from(new Promise<any>(resolve => {
-                            this.cdService.runInsideAngular(() => {
-                                // Case 1: Handle error or warning messages
-                                if (data.message && 
-                                    data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" &&
-                                    data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED" &&
-                                    !this.IsJsonString(data.message) &&
-                                    data.message != "OPERATION_COMPLETED" &&
-                                    data.message != "COMPLETE_LINKED_FAI_FROM_IP" &&
-                                    data.message != "COMPLETE_LINKED_FAI_FROM_RI") {
-                                    
-                                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
-                                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else if (data.messageType == "WARNING") {
-                                        this.splittedWarningMsgs = data.message.split("%split%");
-                                        this.showNextSplittedWarningMessage();
-                                    } else {
-                                        this.userAcceptedAllWarnings = false;
-                                        this.warningMessage = this.getVariMessage(data.message);
-                                        if (isNullOrEmpty(this.warningMessage)) {
-                                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-                                        }
-                                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    }
-                                }
-                                // Case 2: Handle success/info messages
-                                else {
-                                    // Show standard messages
-                                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || 
-                                        data.message == "OPERATION_COMPLETED" || 
-                                        data.message == "COMPLETE_LINKED_FAI_FROM_IP" || 
-                                        data.message == "COMPLETE_LINKED_FAI_FROM_RI") {
-                                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    }
-                                    
-                                    // Handle shop floor execution special case
-                                    if (data.message == "OPERATION_COMPLETED" && 
-                                        this.ncRecord.modLinkFrom == "IP" && 
-                                        this.stateName.includes("app.shopfloorexecution")) {
-                                        this.handleShopFloorOperationCompleted();
-                                    }
-                                    
-                                    // Process any JSON message
-                                    this.domain.failedLinkedRecMessage = "";
-                                    if (this.IsJsonString(data.message)) {
-                                        this.domain.failedLinkedRecMessage = data.message;
-                                    }
-                                }
-                                
-                                // Continue the chain with the data 
-                                this.detectChanges();
-                                resolve(data);
-                            });
-                        }));
-                    }),
-                    
-                    // Process NC record if needed
-                    switchMap(data => {
-                        if (data.ncRecord) {
-                            const reqParams: NonconformanceGetRequestDTO = {
-                                "ncnumber": data.ncRecord.ncnumber,
-                                "loginId": this.userData.loginId,
-                                "businessUnit": this.userData.businessUnit,
-                                "ncsn": data.ncRecord.ncsn,
-                                "siteCode": data.ncRecord.siteCode,
-                                "supplierNumber": data.ncRecord.ncSupplier,
-                                "securityGroups": this.userData.securityGroups
-                            };
-                            
-                            return this.nonconformanceService.getNcRecord(reqParams);
+        let params: NcProcessToNextStatusRequestDTO = {
+            "ncsn":                    this.ncRecord.ncsn,
+            "businessUnit":            this.userData.businessUnit,
+            "loginId":                 this.userData.loginId,
+            "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+            "alreadyCheckedPopupData":    this.ncType.typeClsPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
+        };
+        this.ncClosureService.processToNextNcStatus(params)
+            .subscribe(data => {
+                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"
+                    && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED"
+                    && !this.IsJsonString(data.message)
+                    && data.message != "OPERATION_COMPLETED"
+                    && data.message != "COMPLETE_LINKED_FAI_FROM_IP" &&
+                    data.message != "COMPLETE_LINKED_FAI_FROM_RI"
+                ) {
+                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.messageType == "WARNING") {
+                        this.splittedWarningMsgs = data.message.split("%split%");
+                        this.showNextSplittedWarningMessage();
+                    } else {
+                        this.userAcceptedAllWarnings = false;
+                        this.warningMessage = this.getVariMessage(data.message);
+                        if (isNullOrEmpty(this.warningMessage)) {
+                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                         }
-                        return EMPTY; // No further processing needed
-                    }),
-                    
-                    // Handle any errors in the entire flow
-                    catchError(error => {
-                        this.handleOperationError(error);
-                        return EMPTY;
-                    })
-                ).subscribe({
-                    next: (ncData: any) => {
-                        // Only run this for the getNcRecord response
-                        if (ncData && ncData.ncRecord) {
-                            this.cdService.runInsideAngular(() => {
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED" 
+                        || data.message == "COMPLETE_LINKED_FAI_FROM_IP" || data.message == "COMPLETE_LINKED_FAI_FROM_RI") {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+
+                    if (data.message == "OPERATION_COMPLETED" && this.ncRecord.modLinkFrom == "IP" && this.stateName.includes("app.shopfloorexecution")) {
+                        this.getUserPreference().then(() => {
+                            if (this.ClockOffCompletingSFEOP) {
+                                this.domain.externalDomain.offClockOffWarn = true;
+                                this.domain.tipSfeClockComponent.loadComponent().then(element => {
+                                    element.runClockOff(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
+                                        this.domain.externalDomain.offClockOffWarn = false;
+                                        if ( result.clockedOff ) {
+                                            this.getClockState();
+                                        }
+                                    });
+                                });
+                            }
+                        });
+                    }
+
+                    this.domain.failedLinkedRecMessage = "";
+                    if (this.IsJsonString(data.message)) {
+                        // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
+                        this.domain.failedLinkedRecMessage = data.message;
+                    }
+                    if (data.ncRecord) {
+                        let reqParams: NonconformanceGetRequestDTO = {
+                            "ncnumber":       data.ncRecord.ncnumber,
+                            "loginId":        this.userData.loginId,
+                            "businessUnit":   this.userData.businessUnit,
+                            "ncsn":           data.ncRecord.ncsn,
+                            "siteCode":       data.ncRecord.siteCode,
+                            "supplierNumber": data.ncRecord.ncSupplier,
+                            "securityGroups": this.userData.securityGroups
+                        };
+                        this.nonconformanceService.getNcRecord(reqParams)
+                            .subscribe(ncData => {
                                 if (ncData.message) {
                                     this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -1168,43 +967,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                     this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
-                                    
                                     if (this.userData.restrictSupplier) {
                                         this.getDefaultContacts();
                                     }
-                                    
+                                    // this.eraseRedBorders();
                                     this.changeState();
-                                    this.detectChanges();
                                 }
                             });
-                        }
-                    },
-                    error: error => this.handleOperationError(error)
-                });
+                    }
+                }
             });
-        });
-    }
-    
-    /**
-     * Handle shop floor execution when operation is completed
-     * Extracted from processToNextStatus for cleaner code
-     */
-    private handleShopFloorOperationCompleted(): void {
-        // For SFE operations, handle clock management
-        this.getUserPreference().then(() => {
-            if (this.ClockOffCompletingSFEOP) {
-                this.domain.externalDomain.offClockOffWarn = true;
-                this.domain.tipSfeClockComponent.loadComponent().then(element => {
-                    element.runClockOff(this.userData.loginId, this.domain.externalDomain, this.userData)
-                        .then(result => {
-                            this.domain.externalDomain.offClockOffWarn = false;
-                            if (result.clockedOff) {
-                                this.getClockState();
-                            }
-                        });
-                });
-            }
-        });
     }
 
     changeState(): void {
@@ -1349,54 +1121,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
             if (clMemoText) {
                 this.ncLineItem.clsCommentsText = clMemoText;
-                
-                // Refresh editor content if it's initialized
-                if (this.standardClosureComments) {
-                    this.richTextEditorService.refreshContent(
-                        this.standardClosureComments,
-                        clMemoText || '',
-                        { 
-                            triggerChange: false,
-                            componentDestroyed: this.componentDestroyed 
-                        }
-                    );
-                }
-                
                 return Promise.resolve();
             } else {
                 return firstValueFrom(this.ncClosureService.getMemoText(descriptionMemoReqDto))
                     .then(data => {
                         this.ncLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
-                        
-                        // Refresh editor content if it's initialized
-                        if (this.standardClosureComments) {
-                            this.richTextEditorService.refreshContent(
-                                this.standardClosureComments,
-                                data.text || '',
-                                { 
-                                    triggerChange: false,
-                                    componentDestroyed: this.componentDestroyed 
-                                }
-                            );
-                        }
                     });
             }
         } else {
             this.ncLineItem.clsCommentsText = "";
-            
-            // Clear editor content if it's initialized
-            if (this.standardClosureComments) {
-                this.richTextEditorService.refreshContent(
-                    this.standardClosureComments,
-                    '',
-                    { 
-                        triggerChange: false,
-                        componentDestroyed: this.componentDestroyed 
-                    }
-                );
-            }
-            
             return Promise.resolve();
         }
     }
@@ -1918,33 +1652,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.ncClosureService.getMemoText(standardClosureMemoReqDto)
                 .subscribe(data => {
                     this.standardClosureModalValue = data.text;
-                    
-                    // Refresh editor content if it's initialized
-                    if (this.standardClosureComments) {
-                        this.richTextEditorService.refreshContent(
-                            this.standardClosureComments,
-                            data.text || '',
-                            { 
-                                triggerChange: false,
-                                componentDestroyed: this.componentDestroyed 
-                            }
-                        );
-                    }
                 });
         } else {
             this.standardClosureModalValue = '';
-            
-            // Clear editor content if it's initialized
-            if (this.standardClosureComments) {
-                this.richTextEditorService.refreshContent(
-                    this.standardClosureComments,
-                    '',
-                    { 
-                        triggerChange: false,
-                        componentDestroyed: this.componentDestroyed 
-                    }
-                );
-            }
         }
         this.standardClosureAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
@@ -2081,24 +1791,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                 }
-                // Use timer with dual cleanup
-                this.cdService.runOutsideAngular(() => {
-                    const timerId = setTimeout(() => {
-                        // Skip processing if component already destroyed
-                        if (this.componentDestroyed) return;
-                        
-                        this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
-                        
-                        // Part 1 of dual cleanup: Self-removal from tracking array
-                        const index = this.cleanupTimers.indexOf(timerId);
-                        if (index !== -1) {
-                            this.cleanupTimers.splice(index, 1);
-                        }
-                    }, 100);
-                    
-                    // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
-                    this.cleanupTimers.push(timerId);
-                });
+                setTimeout(() => {
+                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                }, 100);
             });
         }
     }
@@ -2174,112 +1869,14 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
-    /**
-     * Configures an editable HTML editor with optimized performance
-     * @param editorComponent The HTML editor component to configure
-     * @param propertyName The name of the model property to update
-     * @param height The height of the editor (default: 250px)
-     */
-    private configureEditableEditor(
-        editorComponent: DxHtmlEditorComponent,
-        propertyName: string,
-        height: number = 250
-    ): void {
-        if (!editorComponent) {
-            console.warn(`Editor component for ${propertyName} is not available`);
-            return;
-        }
-        
-        this.richTextEditorService.initializeWhenDataReady({
-            editor: editorComponent,
-            options: {
-                usagePattern: EditorUsagePattern.COMMENTS,
-                height: height,
-                debounceTime: this.editorDebounceTime,
-                skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
-                onContentReady: () => {
-                    // Check if component is still alive before updating UI
-                    if (this.componentDestroyed) return;
-                    
-                    // Mark for change detection only when content is ready
-                    this.cdr.markForCheck();
-                },
-                onContentChanged: (content) => {
-                    // Only update if content is valid and component is still alive
-                    if (this.componentDestroyed) return;
-                    
-                    if (content !== null && content !== undefined) {
-                        // Sanitize HTML content to prevent XSS attacks
-                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                        
-                        // Validate property exists before assignment
-                        if (propertyName in this) {
-                            this[propertyName] = sanitizedContent;
-                        } else {
-                            console.warn(`Property ${propertyName} does not exist on component`);
-                        }
-                        
-                        // Check again if component is still alive before calling dataModified
-                        if (!this.componentDestroyed) {
-                            this.dataModified();
-                        }
-                    }
-                },
-                initialContent: propertyName && this[propertyName] ? this[propertyName] : ''
-            },
-            isDataLoaded: true,
-            onInitialized: () => {
-                if (!this.componentDestroyed) {
-                    this.cdr.markForCheck();
-                }
-            },
-            onError: (error) => {
-                console.error(`Error initializing ${propertyName} editor`, error);
-            }
-        });
-    }
-    
     setEditorConfigForStandardCls(): void {
-        // Configure standard closure comments with standardized editor
-        if (this.standardClosureComments) {
-            this.richTextEditorService.initializeWhenDataReady({
-                editor: this.standardClosureComments,
-                options: {
-                    usagePattern: EditorUsagePattern.COMMENTS,
-                    height: 250,
-                    debounceTime: this.editorDebounceTime,
-                    skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
-                    onContentReady: () => {
-                        // Check if component is still alive before updating UI
-                        if (this.componentDestroyed) return;
-                        this.cdr.markForCheck();
-                    },
-                    onContentChanged: (content) => {
-                        // Only update if content is valid and component is still alive
-                        if (this.componentDestroyed) return;
-                        
-                        if (content !== null && content !== undefined) {
-                            // Sanitize HTML content to prevent XSS attacks
-                            const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                            if (sanitizedContent) {
-                                this.standardClosureCommentsModel = sanitizedContent;
-                                this.dataModified();
-                            }
-                        }
-                    },
-                    initialContent: this.standardClosureCommentsModel || ''
-                },
-                isDataLoaded: this.ncLineItem != null,
-                onInitialized: () => {
-                    if (!this.componentDestroyed) {
-                        this.cdr.markForCheck();
-                    }
-                },
-                onError: (error) => {
-                    console.error('Error initializing standard closure editor', error);
-                }
-            });
-        }
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.standardClosureComments, editorConfig);
     }
 
     clickWarningYesDynamic(): void {

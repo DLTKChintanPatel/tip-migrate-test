@@ -78,11 +78,13 @@ class BaseComponentController {
      * Used for consistent subscription cleanup in onDestroy
      */
     protected subSink = new SubSink();
+    
     /**
      * Flag to track component destruction state
      * Used to prevent race conditions in async operations
      */
     protected componentDestroyed = false;
+    
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
     workOrderStatusList: any;
@@ -177,6 +179,8 @@ class BaseComponentController {
         }
         return subscription;
     }
+    
+    
 
     onInit(): void {
         this.registerDefaultTransitionStart();

@@ -1,8 +1,6 @@
 import { Injectable } from "@angular/core";
-import { map, catchError, finalize, first } from "rxjs/operators";
+import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { Observable, Subscription, throwError } from "rxjs";
-import { ObservableFactoryService } from "src/sm_client/app/sharedTools/observableFactory.service";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { CaLinkedDocumentInsertRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentInsertRequestDTO.model";
 import { CorrectiveActionVerifyRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionVerifyRequestDTO.model";
@@ -35,144 +33,58 @@ import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTyp
 import { UpdateTraceableQtyRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateTraceableQtyRequestDTO.model";
 import { NcTraceableHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistoryRequestDTO.model";
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
+import { Observable } from "rxjs";
 import { NcTaskPlanListDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanListDTO.model";
 
 @Injectable({
     providedIn: "root"
 })
 export class NcDiscrepancyService {
-    // Track active subscriptions for cleanup
-    subscriptions: Subscription[] = [];
-    
-    constructor(
-        private angularDataService: AngularDataService,
-        private observableFactory: ObservableFactoryService
-    ) {}
-    
-    /**
-     * Helper method to track subscriptions for proper cleanup
-     * @param subscription The subscription to track
-     * @returns The same subscription for method chaining
-     */
-    private addSubscription<T>(subscription: Subscription): Subscription {
-        // Only add if not already completed
-        if (subscription && !subscription.closed) {
-            this.subscriptions.push(subscription);
-        }
-        return subscription;
+    constructor(private angularDataService: AngularDataService) {
     }
 
     verifyCorrectiveAction(request: CorrectiveActionVerifyRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.verifyCorrectiveAction(request).pipe(map(result => result.body)),
-            'verifyCorrectiveAction',
-            this.subscriptions
-        );
+        return this.angularDataService.verifyCorrectiveAction(request).pipe(map(result => result.body));
     }
 
     insertCaLinkedDocument(request: CaLinkedDocumentInsertRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.insertCaLinkedDocument(request).pipe(map(result => result.body)),
-            'insertCaLinkedDocument',
-            this.subscriptions
-        );
+        return this.angularDataService.insertCaLinkedDocument(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Get memo text with managed observable for proper subscription tracking
-     * @param request MemoRequestDTO containing request parameters
-     * @returns Observable of memo text data with automatic subscription cleanup
-     */
     getMemoText(request: MemoRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.getMemo(request).pipe(map(result => result.body)),
-            'getMemoText',
-            this.subscriptions
-        );
+        return this.angularDataService.getMemo(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Reassign NC with managed observable for proper subscription tracking
-     * @param request ReassignNcRequestDTO containing request parameters
-     * @returns Observable of reassignment data with automatic subscription cleanup
-     */
     reassignNc(request: ReassignNcRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.reassignNc(request).pipe(map(result => result.body)),
-            'reassignNc',
-            this.subscriptions
-        );
+        return this.angularDataService.reassignNc(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Get NC serial master with managed observable for proper subscription tracking
-     * @param request NcBaseDTO containing request parameters
-     * @returns Observable of serial master data with automatic subscription cleanup
-     */
     getNcSerialMaster(request: NcBaseDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.getNcSerialMaster(request).pipe(map(result => result.body)),
-            'getNcSerialMaster',
-            this.subscriptions
-        );
+        return this.angularDataService.getNcSerialMaster(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Get allocated items based on letter with managed observable for proper subscription tracking
-     * @param request NcSerialCreateDTO containing request parameters
-     * @returns Observable of allocation data with automatic subscription cleanup
-     */
     getAllocatedBasedOnLetter(request: NcSerialCreateDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.getAllocatedBasedOnLetter(request).pipe(map(result => result.body)),
-            'getAllocatedBasedOnLetter',
-            this.subscriptions
-        );
+        return this.angularDataService.getAllocatedBasedOnLetter(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Save NC discrepancy with managed observable for proper subscription tracking
-     * @param request NclineListDTO containing request parameters
-     * @returns Observable of save result with automatic subscription cleanup
-     */
     saveNcDiscrepancy(request: NclineListDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.saveNcDiscrepancy(request).pipe(map(result => result.body)),
-            'saveNcDiscrepancy',
-            this.subscriptions
-        );
+        return this.angularDataService.saveNcDiscrepancy(request).pipe(map(result => result.body));
     }
 
     getDefectCodesBasedOnProcCodeForNc(request: GDefectCodeFromProcessCodeAndDefLocRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.getDefectCodesBasedOnProcCodeForNc(request).pipe(map(result => result.body)),
-            'getDefectCodesBasedOnProcCodeForNc',
-            this.subscriptions
-        );
+        return this.angularDataService.getDefectCodesBasedOnProcCodeForNc(request).pipe(map(result => result.body));
     }
 
     getDefectCodeBasedOnDefLocationForNc(request: GDefectCodeFromProcessCodeAndDefLocRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.getDefectCodeBasedOnDefLocationForNc(request).pipe(map(result => result.body)),
-            'getDefectCodeBasedOnDefLocationForNc',
-            this.subscriptions
-        );
+        return this.angularDataService.getDefectCodeBasedOnDefLocationForNc(request).pipe(map(result => result.body));
     }
 
     saveNcSerialCreatePerLetterPerTraceability(request: NcSerialCreateListDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.saveNcSerialCreatePerLetterPerTraceability(request).pipe(map(result => result.body)),
-            'saveNcSerialCreatePerLetterPerTraceability',
-            this.subscriptions
-        );
+        return this.angularDataService.saveNcSerialCreatePerLetterPerTraceability(request).pipe(map(result => result.body));
     }
 
     deleteNcSerialCreate(request: NcSerialCreateListDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.deleteNcSerialCreate(request).pipe(map(result => result.body)),
-            'deleteNcSerialCreate',
-            this.subscriptions
-        );
+        return this.angularDataService.deleteNcSerialCreate(request).pipe(map(result => result.body));
     }
 
     validatePartNum(request: ValidatePartNumberRequestDTO) {
@@ -184,20 +96,7 @@ export class NcDiscrepancyService {
     }
 
     processToNextNcStatus(request: NcProcessToNextStatusRequestDTO): Observable<NcProcessToNextStatusResponseDTO> {
-        // Apply finalize separately before using the factory since it's specific to this method
-        const source = this.angularDataService.processToNextNcStatus(request).pipe(
-            map(result => result.body),
-            finalize(() => {
-                // Any cleanup needed after request completes (success or error)
-                console.log('Process request finalized');
-            })
-        );
-        
-        return this.observableFactory.createManagedObservable(
-            source,
-            'processToNextNcStatus',
-            this.subscriptions
-        );
+        return this.angularDataService.processToNextNcStatus(request).pipe(map(result => result.body));
     }
 
     getNcRecord(request: NonconformanceGetRequestDTO) {
@@ -225,11 +124,7 @@ export class NcDiscrepancyService {
     }
 
     getNcTypeTaskPlanTemplates(request: NCTypeTaskPLanTemplateRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.getNcTypeTaskPlanTemplates(request).pipe(map(result => result.body)),
-            'getNcTypeTaskPlanTemplates',
-            this.subscriptions
-        );
+        return this.angularDataService.getNcTypeTaskPlanTemplates(request).pipe(map(result => result.body));
     }
 
     getSavedCustomElementDataForNc(request: NcCustomDataGetRequestDTO) {
@@ -293,10 +188,7 @@ export class NcDiscrepancyService {
     }
 
     saveNcTaskPlans(request: NcTaskPlanUpdateDTO): Observable<NcTaskPlanListDTO> {
-        return this.observableFactory.createOneTimeObservable(
-            this.angularDataService.saveNcTaskPlans(request).pipe(map(result => result.body)),
-            'saveNcTaskPlans'
-        );
+        return this.angularDataService.saveNcTaskPlans(request).pipe(map(result => result.body));
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {

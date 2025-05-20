@@ -76,7 +76,6 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
 import { NcTypeRecResponseDTO } from "../../common/dataservice/dto/ncTypeRecResponseDTO.model";
-import { Directive } from "@angular/core";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -185,7 +184,6 @@ export type WorkFlowDataType = {
     reworkStepOrder?: number;
     reworkStepOrderSub?: number;
 }
-@Directive()
 export class NonconformanceCommonController extends BaseComponentController {
     siState: string;
     ncRecord: ExtendedNonconform = {};

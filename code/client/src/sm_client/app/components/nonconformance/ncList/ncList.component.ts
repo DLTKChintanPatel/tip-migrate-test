@@ -1,11 +1,10 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, NgZone } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import NonconformanceDomain from '../nonconformance.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NcListService } from './ncList.service';
 import NonconformanceService from '../nonconformance.service';
-import { ChangeDetectorRef } from '@angular/core';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 import { TipGridConfigPreparationParams, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -40,15 +39,19 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { ValidationStateMachineService, ValidationController, ValidationState } from 'src/sm_client/app/utils/performance/validation';
+import { NgZone } from '@angular/core';
+import { SubSink } from 'src/sm_client/app/utils/subscription-management/subsink';
 
 @Component({
     templateUrl: './ncList.html',
-    selector: 'nc-list'
+    selector: 'nc-list',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    // Button disabled state for checkout functionality
-    private checkOutBtnDisabled: boolean = true;
+    // Subscription management
+    private subs: SubSink = new SubSink();
+    // Track timeouts for cleanup
+    private timeouts: number[] = [];
     passedQuery: any;
     filter: any = null;
     sortOptions: any = null;
@@ -80,7 +83,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     disablePhysicalAccountability: boolean;
     ncRowData: NcSQMListDTO;
     physAcctStatus: string;
-    physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean; firstName?: string; lastName?: string};
+    physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
     isDetailView: boolean;
     approvalPassword: string;
     paramsForRecLock: MassRecordLockRequestDTO;
@@ -120,16 +123,16 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
-    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public shopfloorexecutiondomain: ShopFloorExecutionDomain,
-        public nonconformanceService: NonconformanceService, public ncListService: NcListService,
-        // ChangeDetectorRef used for explicit change detection with OnPush strategy
-        // No need for cleanup as it's a framework service
+    constructor(
+        public domain: NonconformanceDomain, 
+        public tipSharedService: TipSharedService,
+        public notificationService: NotificationService, 
+        public shopfloorexecutiondomain: ShopFloorExecutionDomain,
+        public nonconformanceService: NonconformanceService, 
+        public ncListService: NcListService,
         private cdr: ChangeDetectorRef,
-        // NgZone used to optimize change detection by batching updates
-        private ngZone: NgZone,
-        // Validation service for input state management
-        private validationService: ValidationStateMachineService) {
+        private zone: NgZone
+    ) {
 		super('ncList', domain, tipSharedService, notificationService, nonconformanceService);    
 
         this.ncListGridContainer = 'ncListGridContainer';
@@ -178,17 +181,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     ngOnInit(): void {
+        // Reset component destroyed flag on init
+        if (this.hasOwnProperty('componentDestroyed')) {
+            this.componentDestroyed = false;
+        }
+        
         super.onInit();
         this.currentScope = this;
         this.pwAdminLoaded = objectIsEmpty(this.domain.getPwAdmin()) ? this.getPwAdmin() : Promise.resolve(true);
-        
-        // Initialize validation controller for login ID input
-        this.loginValidationController = this.validationService.createValidationController<string>({
-            onBlurValidation: (value) => this.doVerifyLogin(),
-            onLightweightValidation: (value) => this.performLightweightValidation(value),
-            debounceTime: 300,
-            safetyMargin: 50
-        });
 		const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
 		this.domain.previousState = fromState;
 
@@ -206,25 +206,46 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			this.lastSelectedRow = this.domain.getSelectedListRow();
 		}
 
-        this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            let ncTypeCode = this.domain.ncData.ncType;
-            let ncTypeRevision = this.domain.ncData.ncTypeRev;
-            this.changeSelectedRow(true);
-            this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
+        const ncRecordChangedSub = this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
+            this.zone.run(() => {
+                if (this.hasOwnProperty('componentDestroyed') && this.componentDestroyed) return;
+                let ncTypeCode = this.domain.ncData.ncType;
+                let ncTypeRevision = this.domain.ncData.ncTypeRev;
+                this.changeSelectedRow(true);
+                this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
+                this.cdr.markForCheck();
+            });
         });
+        if (ncRecordChangedSub) {
+            this.subs.add(ncRecordChangedSub);
+        }
 
-        this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
-            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
-            this.domain.setSelectedListRow(null);
-            this.emptyHeaderInfo();
-            if (this.domain.lastQuery) {
-                this.loadNcListGrid(this.domain.lastQuery);
-            }
+        const sfeRecordChangedSub = this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
+            this.zone.run(() => {
+                if (this.hasOwnProperty('componentDestroyed') && this.componentDestroyed) return;
+                this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+                this.domain.setSelectedListRow(null);
+                this.emptyHeaderInfo();
+                if (this.domain.lastQuery) {
+                    this.loadNcListGrid(this.domain.lastQuery);
+                }
+                this.cdr.markForCheck();
+            });
         });
+        if (sfeRecordChangedSub) {
+            this.subs.add(sfeRecordChangedSub);
+        }
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.refreshData();
+        const recordRefreshedSub = this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.zone.run(() => {    
+                if (this.hasOwnProperty('componentDestroyed') && this.componentDestroyed) return;    
+                this.refreshData();
+                this.cdr.markForCheck();
+            });
         });
+        if (recordRefreshedSub) {
+            this.subs.add(recordRefreshedSub);
+        }
         if(this.domain.isRecordRefreshing) {
             this.refreshData();
         }
@@ -232,116 +253,59 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.isGridContentReadyExecuted = false;
     }
 
-    /**
-     * Track pending change detection to batch multiple updates
-     * Reduces number of change detection cycles when multiple inputs are updated
-     */
-    private pendingDetectChanges = false;
-    private detectChangesTimeoutId: number | null = null;
-    
-    /**
-     * Request change detection in a batched manner
-     * Multiple calls within the same JavaScript event loop will be batched
-     * Uses a more robust approach with double-checking isDestroyed to prevent memory leaks
-     */
-    private batchDetectChanges(): void {
-        // If component is destroyed, don't schedule change detection
-        if (this.isDestroyed) {
-            return;
-        }
-        
-        // Mark that we have a pending change detection
-        this.pendingDetectChanges = true;
-        
-        // If we already have a scheduled update, no need to schedule another
-        if (this.detectChangesTimeoutId !== null) {
-            return;
-        }
-        
-        // Capture current destroyed state for safety checking in closure
-        const componentWasDestroyed = this.isDestroyed;
-
-        // Run outside of Angular's zone to prevent triggering change detection immediately
-        this.ngZone.runOutsideAngular(() => {
-            // Verify component hasn't been destroyed after zone exit
-            if (componentWasDestroyed || this.isDestroyed) {
-                return;
-            }
-
-            // Schedule a microtask to batch multiple change detection requests
-            try {
-                this.detectChangesTimeoutId = window.setTimeout(() => {
-                    // Double-check destroyed state before executing timeout callback
-                    if (this.isDestroyed) {
-                        // Clean up the timeout id
-                        this.detectChangesTimeoutId = null;
-                        return;
-                    }
-
-                    // Run inside Angular's zone to perform change detection
-                    this.ngZone.run(() => {
-                        // Final check before update
-                        if (this.pendingDetectChanges && !this.isDestroyed) {
-                            try {
-                                this.cdr.markForCheck();
-                            } catch (error) {
-                                console.error('[ncList] Error during change detection:', error);
-                            }
-                            this.pendingDetectChanges = false;
-                        }
-                        this.detectChangesTimeoutId = null;
-                    });
-                }, 0);
-            } catch (error) {
-                // Handle any errors during timeout creation
-                console.error('[ncList] Error scheduling change detection:', error);
-                this.detectChangesTimeoutId = null;
-            }
-        });
-    }
-    
     ngOnDestroy(): void {
 		if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
 		}
-        
-        // Set destroyed flag to prevent further operations
-        this.isDestroyed = true;
-        
-        // Clear pending change detection timeout
-        if (this.detectChangesTimeoutId !== null) {
-            try {
-                clearTimeout(this.detectChangesTimeoutId);
-            } catch (error) {
-                console.error('[ncList] Error clearing timeout:', error);
-            }
-            this.detectChangesTimeoutId = null;
-        }
-        
-        // Explicitly destroy the validation controller to ensure proper cleanup
-        if (this.loginValidationController) {
-            try {
-                this.loginValidationController.destroy();
-            } catch (error) {
-                console.error('[ncList] Error destroying validation controller:', error);
-            }
-        }
 
-        super.onDestroy();
+        try {
+            // Mark component as destroyed to prevent race conditions in async callbacks
+            if (this.hasOwnProperty('componentDestroyed')) {
+                this.componentDestroyed = true;
+            }
+
+            // Unsubscribe from all subscriptions at once
+            if (this.subs) {
+                this.subs.unsubscribe();
+            }
+
+            // Clear all timeouts to prevent memory leaks
+            if (this.timeouts && this.timeouts.length > 0) {
+                this.timeouts.forEach(timeoutId => clearTimeout(timeoutId));
+                this.timeouts = [];
+            }
+        } catch (error) {
+            console.error("Error during ngOnDestroy cleanup in ncList component:", error);
+        } finally {
+            // Always call parent onDestroy
+            super.onDestroy();
+        }
     }
 
     ngAfterViewInit(): void {
-        this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
-        this.pwAdminLoaded.then(() => {
-			if (this.vari) {
-				this.ncListGridConfig = this.listGetGridConfig();
-			} else {
-				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-					this.vari = this.tipSharedService.angularDataService.returnLanguage();
-					this.ncListGridConfig = this.listGetGridConfig();
-				});
-			}
-		})
+        // Wrap grid initialization in zone.run to ensure change detection is triggered properly with OnPush
+        this.zone.run(() => {
+            this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
+            this.pwAdminLoaded.then(() => {
+                if (this.vari) {
+                    this.ncListGridConfig = this.listGetGridConfig();
+                    // Mark for check to ensure change detection picks up the update
+                    this.cdr.markForCheck();
+                } else {
+                    const languageReadySub = this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                        if (this.hasOwnProperty('componentDestroyed') && this.componentDestroyed) return;
+                        this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                        this.ncListGridConfig = this.listGetGridConfig();
+                        // Mark for check to ensure change detection picks up the update
+                        this.cdr.markForCheck();
+                    });
+                    
+                    if (languageReadySub) {
+                        this.subs.add(languageReadySub);
+                    }
+                }
+            });
+        });
 
         if (this.domain.isShopFloorNc && this.domain.externalDomain 
             && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N' 
@@ -373,9 +337,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		
 		// Ensure change detection after grid loading
 		// This helps with OnPush strategy to make sure the view gets updated
-		setTimeout(() => {
-			// Run inside Angular zone to ensure change detection
-			this.ngZone.run(() => {
+		const timeoutId1 = setTimeout(() => {
+			// Check if component is destroyed before executing
+			if (this.componentDestroyed) return;
+			// Run data operations outside Angular zone for better performance
+			this.zone.runOutsideAngular(() => {
 				// Check if the current view has an active query already in progress
 				// This prevents overriding user-initiated queries like "NC Number which is blank"
 				const hasActiveGridQuery = this.ncListGrid && 
@@ -385,8 +351,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 				if (hasActiveGridQuery) {
 					// If there's already an active query in the grid, don't override it
 					console.debug('[ncList] Grid has an active query, using existing filter');
-					// Just ensure change detection triggers correctly
-					this.batchDetectChanges();
+					// Only UI updates need to run in zone
+					this.zone.run(() => this.batchDetectChanges());
 					return;
 				}
 				
@@ -402,19 +368,25 @@ export class NcListComponent extends NonconformanceCommonController implements O
 					this.queryArg.autoLoad = false;
 					this.loadNcListGrid(this.domain.lastQuery);
 				} else if (this.queryArg.autoLoad) {
-					// Only use default parameters when we specifically want to auto-load
-					// and there are no other queries in progress
-					console.debug('[ncList] No previous actions found, loading with default parameters');
-					this.loadNcListGrid({ queryType: "NC", conditions: '{}' });
+					// When no previous actions are found, simulate clicking the find button
+					console.debug('[ncList] No previous actions found, simulating find button click');
+					// First set up default query params
+					const defaultQuery = { queryType: "NC", conditions: '{}' };
+					// Then trigger query to simulate find button click
+					this.queryNc({ params: defaultQuery, querySource: 'QF' });
 				} else {
 					// In all other cases, let the user initiate the query manually
 					console.debug('[ncList] No auto-load requested, waiting for user query');
 				}
 				
-				// Trigger change detection manually to ensure UI updates
-				this.batchDetectChanges();
+				// Only run UI updates inside Angular zone
+				this.zone.run(() => {
+					// Trigger change detection manually to ensure UI updates
+					this.batchDetectChanges();
+				});
 			});
 		}, 100); // Small delay to ensure component is fully initialized
+        this.timeouts.push(timeoutId1);
 	}
 
     getCurrentModule(current: string): string {
@@ -428,17 +400,21 @@ export class NcListComponent extends NonconformanceCommonController implements O
         // Add debugging for query tracking
         console.debug('[ncList] Processing user query', $event);
         
-        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
-		this.domain.gridStateInfo.listQueryInitiated = true;
-		this.domain.isPivotGridUpdated = false;		
-		this.domain.initGridStateInfo();
-        
-        // Ensure we're running in Angular's zone for proper change detection
-        this.ngZone.run(() => {
+        // Run data preparation outside Angular zone for better performance
+        this.zone.runOutsideAngular(() => {
+            this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
+            this.domain.gridStateInfo.listQueryInitiated = true;
+            this.domain.isPivotGridUpdated = false;		
+            this.domain.initGridStateInfo();
+            
+            // Process the query
             this.loadNcListGrid($event.params, $event.querySource);
             
-            // Explicitly trigger change detection to ensure UI updates
-            this.batchDetectChanges();
+            // Only run UI updates inside Angular zone
+            this.zone.run(() => {
+                // Explicitly trigger change detection to ensure UI updates
+                this.batchDetectChanges();
+            });
         });
     }
 
@@ -449,22 +425,25 @@ export class NcListComponent extends NonconformanceCommonController implements O
     getNcTypeKeyList(): void {
         this.nonconformanceService.getNcTypeList()
             .subscribe(data => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncTypeKeyList = new Map();
-                    let typesProcessed = 0;
-					let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
-					
-                    data.ncTypeList.forEach(code => {
-                        typesProcessed++;
-                        this.ncTypeKeyList.set(code.typeCode, code);
-                        if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(allSelectedListRows)) {
-                            this.setPhysAcctButtons(allSelectedListRows);
-                            this.setMassProcessAndReverseButtons(allSelectedListRows);
-                        }
-                    });
-                }
+                this.zone.run(() => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ncTypeKeyList = new Map();
+                        let typesProcessed = 0;
+                        let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+                        
+                        data.ncTypeList.forEach(code => {
+                            typesProcessed++;
+                            this.ncTypeKeyList.set(code.typeCode, code);
+                            if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(allSelectedListRows)) {
+                                this.setPhysAcctButtons(allSelectedListRows);
+                                this.setMassProcessAndReverseButtons(allSelectedListRows);
+                            }
+                        });
+                    }
+                    this.cdr.markForCheck();
+                });
             });
     }
 
@@ -551,7 +530,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
     listGetGridConfig() {
-        console.debug('[ncList] Creating grid configuration');
         let gridConfig = this.ncListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
 
@@ -567,31 +545,49 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => { 
-            e.component.beginUpdate();
-
-            superOnContentReady(e);
-			
-            if(!this.isGridContentReadyExecuted) {
-                console.debug('[ncList] First time grid content ready - calling handler');
-                this.ncListGridContentReadyHandler(e);
-            }
-            this.isGridContentReadyExecuted = true;
-
-            e.component.endUpdate();
-            
-            // Explicitly trigger change detection to ensure the UI updates
-            this.batchDetectChanges();
+            // Wrap grid operations in zone.runOutsideAngular for better performance
+            this.zone.runOutsideAngular(() => {
+                e.component.beginUpdate();
+    
+                superOnContentReady(e);
+                    
+                if(!this.isGridContentReadyExecuted) {
+                    // Run handler in zone to ensure UI updates are properly detected
+                    this.zone.run(() => {
+                        this.ncListGridContentReadyHandler(e);
+                    });
+                }
+                this.isGridContentReadyExecuted = true;
+    
+                e.component.endUpdate();
+                
+                // Ensure changes are detected after grid operations complete
+                this.zone.run(() => this.cdr.markForCheck());
+            });
         };
 
 		const superOnSelectionChanged = gridConfig.onSelectionChanged;
 		gridConfig.onSelectionChanged = (e) => {
             if(this.isGridContentReadyExecuted) {
-                superOnSelectionChanged(e);
-			    this.onSelectionChangedProcess(e);
+                // Wrap in zone.runOutsideAngular for performance-critical operations
+                this.zone.runOutsideAngular(() => {
+                    superOnSelectionChanged(e);
+                    
+                    // Run UI updates inside zone to ensure proper change detection
+                    this.zone.run(() => {
+                        this.onSelectionChangedProcess(e);
+                        this.cdr.markForCheck();
+                    });
+                });
             }
 		}
 
-        gridConfig.onRowPrepared = (e) => this.ncListGridRowPreparedHandler(e);
+        gridConfig.onRowPrepared = (e) => {
+            // Row preparation can be intensive, so run outside the Angular zone
+            this.zone.runOutsideAngular(() => {
+                this.ncListGridRowPreparedHandler(e);
+            });
+        };
 		
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
@@ -607,13 +603,22 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
 	ncListGridContentReadyHandler(e) {
-		console.debug('[ncList] Processing grid content ready handler');
+		// Handle grid column visibility based on user permissions
+		// This is a critical zone operation for grid performance
 		if (this.userData && this.userData.showPartCost !== "T") {
-			e.component.columnOption("ncPnCost", "visible", false);
-			e.component.columnOption("partExtendedCost", "visible", false);
-			e.component.columnOption('ncPnCost', 'showInColumnChooser', false);
-			e.component.columnOption('partExtendedCost', 'showInColumnChooser', false);
-		} 
+			// Run column visibility updates in a safe way
+			try {
+				e.component.columnOption("ncPnCost", "visible", false);
+				e.component.columnOption("partExtendedCost", "visible", false);
+				e.component.columnOption('ncPnCost', 'showInColumnChooser', false);
+				e.component.columnOption('partExtendedCost', 'showInColumnChooser', false);
+			} catch (error) {
+				console.error('Error updating column visibility in ncListGridContentReadyHandler', error);
+			}
+		}
+		
+		// Ensure changes are detected after grid updates
+		this.cdr.markForCheck();
 	}
 
 	ncListGridRowPreparedHandler(e: RowPreparedEvent) {
@@ -628,117 +633,96 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     loadNcListGrid(params?: QueryBuilderQueryType, qsource?: QuerySourceType) {
-        // Add debugging to track load grid calls
-        console.debug('[ncList] loadNcListGrid called with params:', params, 'qsource:', qsource);
-        if (!isNullOrEmpty(qsource) && qsource == 'QF') {
-            this.domain.qfQuery = lodash.cloneDeep(params);
-        }
+        // Run data preparation outside Angular zone for better performance
+        this.zone.runOutsideAngular(() => {
+            if (!isNullOrEmpty(qsource) && qsource == 'QF') {
+                this.domain.qfQuery = lodash.cloneDeep(params);
+            }
 
-		if (isObjectNullOrEmpty(params)) {
-			params = { queryType: "NC", conditions: '{}' };
-		}
+            if (isObjectNullOrEmpty(params)) {
+                params = { queryType: "NC", conditions: '{}' };
+            }
 
-		this.domain.isPivotGridUpdated = false;
-        this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
-        this.domain.lineItemUpdated = false;
-        this.domain.lastQuery = params;
+            this.domain.isPivotGridUpdated = false;
+            this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
+            this.domain.lineItemUpdated = false;
+            this.domain.lastQuery = params;
 
-        if (this.ncListGrid && this.ncListGrid.getGridInstance() && !listNullOrEmpty(this.ncListGrid.getGridInstance().getCombinedFilter())) {
-            let loadoption = {filter: this.ncListGrid.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.ncListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
-        }
+            if (this.ncListGrid && this.ncListGrid.getGridInstance() && !listNullOrEmpty(this.ncListGrid.getGridInstance().getCombinedFilter())) {
+                let loadoption = {filter: this.ncListGrid.getGridInstance().getCombinedFilter()};
+                params.loadOptions = this.ncListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+            }
 
-        if (params) {
-            params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-
-			this.setupCustomStoreForQuery(params);
-        }
+            if (params) {
+                params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+                
+                // Setup custom store for query - this is a UI operation, so we need to run it inside the Angular zone
+                this.zone.run(() => {
+                    this.setupCustomStoreForQuery(params);
+                    // Only trigger change detection after UI updates
+                    this.cdr.markForCheck();
+                });
+            }
+        });
     }
 
 	performNcListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
-		// Add diagnostic logging
-		console.debug('[ncList] Performing NC list query', params, 'isPivotGridQuery:', isPivotGridQuery);
-		
-		// Use ngZone to ensure proper change detection
-		return this.ngZone.runOutsideAngular(() => {
-			return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO))
-				.then(data => {
-					// Log successful response
-					console.debug('[ncList] Query successful', data);
-					
-					// Move back to Angular zone for UI updates
-					return this.ngZone.run(() => {
-						try {
-							if (data.message && data.messageType != "INFO") {
-								this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-							} else if (!isPivotGridQuery) {
-								if (data.message) {
-									this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-								}
-								const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
+		return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO)).then(data => {
+            // Create a wrapper for zone-related operations
+            const processResults = () => {
+                if (data.message && data.messageType != "INFO") {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (!isPivotGridQuery) {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
 
-								this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
-								this.ncListGrid.updateSelectedRowIndex(currentPageIndex);
-								this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
-								this.domain.pwAdmin = data.ncPwadmin;
-								this.ncPwAdmin = data.ncPwadmin;
-								this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
-								this.ncRowData = null;
-								this.needRefreshForFormatting = true;
-								if(!lodash.size(this.domain.getNcList())) {
-									this.domain.setNcData({});
-								} 
+                    this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
+                    this.ncListGrid.updateSelectedRowIndex(currentPageIndex);
+                    this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
+                    this.domain.pwAdmin = data.ncPwadmin;
+                    this.ncPwAdmin = data.ncPwadmin;
+                    this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
+                    this.ncRowData = null;
+                    this.needRefreshForFormatting = true;
+                    if(!lodash.size(this.domain.getNcList())) {
+                        this.domain.setNcData({});
+                    } 
 
-								this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
-								
-								// Explicitly trigger change detection to update the UI
-								this.batchDetectChanges();
-							}
-							
-							return {
-								"data": data.ncList ?? [],
-								"totalCount": data.totalCount ?? 0
-							};
-						} catch (error) {
-							// Log any errors during processing
-							console.error('[ncList] Error processing query results:', error);
-							return {
-								"data": [],
-								"totalCount": 0
-							};
-						}
-					});
-				})
-				.catch(err => {
-					// Log errors and move back to Angular zone
-					console.error('[ncList] Query error:', err);
-					
-					return this.ngZone.run(() => {
-						this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
-						// Explicitly trigger change detection to update the UI even in error state
-						this.batchDetectChanges();
-						return {
-							"data": [],
-							"totalCount": 0
-						};
-					});
-				});
+                    this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
+                    
+                    // Trigger change detection
+                    this.cdr.markForCheck();
+                }
+            };
+            
+            // Use zone for performance-sensitive operations
+            if (!isPivotGridQuery) {
+                this.zone.run(processResults);
+            } else {
+                // For pivot grid queries, we can run outside Angular's change detection
+                this.zone.runOutsideAngular(processResults);
+            }
+			
+			return Promise.resolve({
+				"data": data.ncList ?? [],
+				"totalCount": data.totalCount ?? 0
+			});
+		}).catch(err => {
+            this.zone.run(() => {
+                this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.cdr.markForCheck();
+            });
+			return Promise.resolve({
+				"data": [],
+				"totalCount": 0
+			});
 		});
 	}
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-		// Add diagnostic logging to track custom store setup
-		console.debug('[ncList] Setting up custom store for query', params);
-		
-		// Setup the custom store with proper error handling
-		this.ncListGridCustomStore = this.ncListGrid.setupCustomStoreForQuery("ncsn", params, (params) => {
-			// Log when query is triggered
-			console.debug('[ncList] Custom store load triggered', params);
-			return this.performNcListQuery(params);
-		});
-		
-		// Log after setup is complete
-		console.debug('[ncList] Custom store setup complete');
+		this.ncListGridCustomStore = this.ncListGrid.setupCustomStoreForQuery("ncsn", params, (params) => this.performNcListQuery(params));
 	}
 
     refreshData() {
@@ -769,19 +753,26 @@ export class NcListComponent extends NonconformanceCommonController implements O
         };
         this.ncListService.nonconformanceGetNcType(params)
             .subscribe( data => {
-                if ( data.message ) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.setNcType(data.ncType);
-                    this.domain.ncTypeObject = data.ncType;
-                    if (navigateToPage && rowData && !this.domain.isRecordRefreshing) {
-                        this.navigateToIdentificationTab(rowData);
+                this.zone.run(() => {
+                    if ( data.message ) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.setNcType(data.ncType);
+                        this.domain.ncTypeObject = data.ncType;
+                        if (navigateToPage && rowData && !this.domain.isRecordRefreshing) {
+                            this.navigateToIdentificationTab(rowData);
+                        }
+                        
+                        const timeoutId2 = setTimeout(() => {
+                            // Check if component is destroyed before executing
+                            if (this.componentDestroyed) return;
+                            this.domain.isRecordRefreshing = false;
+                        }, 1000);
+                        // Track timeout for cleanup
+                        this.timeouts.push(timeoutId2);
                     }
-                    
-                    setTimeout(() => {
-                        this.domain.isRecordRefreshing = false;
-                    },1000);                    
-                }
+                    this.cdr.markForCheck();
+                });
             });
     }
 
@@ -799,15 +790,18 @@ export class NcListComponent extends NonconformanceCommonController implements O
             };
             this.nonconformanceService.getNcRecord(request)
                 .subscribe(data => {
-                    if (!data.message || data.messageType === 'INFO') {
-                        this.domain.setNcData(data);
-                        this.clearSelectedLetterAndLine();
-                        super.setHeaderInfo(data.ncRecord);
-                        if (data.ncRecord) {
-							this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, selectedListRow);                      
-						}
-                        this.lockStatusCheck(data.ncRecord.ncsn);
-                    }
+                    this.zone.run(() => {
+                        if (!data.message || data.messageType === 'INFO') {
+                            this.domain.setNcData(data);
+                            this.clearSelectedLetterAndLine();
+                            super.setHeaderInfo(data.ncRecord);
+                            if (data.ncRecord) {
+                                this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, selectedListRow);                      
+                            }
+                            this.lockStatusCheck(data.ncRecord.ncsn);
+                        }
+                        this.cdr.markForCheck();
+                    });
                 });
         }
     }
@@ -931,17 +925,20 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
             this.ncListService.updateNcPhysicalAccountability(params)
                 .subscribe(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else if (data.data) {
-                        this.updateSelectedRowPhysAcctStatus();
-                        this.setPhysAcctButtons(this.domain.getAllSelectedListRows());
-                    } else {
-                        this.emptyHeaderInfo();
-                        //clear past selected
-                        this.domain.selectedListRow = null;
-                        this.refreshData();
-                    }
+                    this.zone.run(() => {
+                        if (data.message) {
+                            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.data) {
+                            this.updateSelectedRowPhysAcctStatus();
+                            this.setPhysAcctButtons(this.domain.getAllSelectedListRows());
+                        } else {
+                            this.emptyHeaderInfo();
+                            //clear past selected
+                            this.domain.selectedListRow = null;
+                            this.refreshData();
+                        }
+                        this.cdr.markForCheck();
+                    });
                 });
         }
     }
@@ -1001,7 +998,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     openMassCommentReass(additionalAction?: string): void {
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+        const timeoutId3 = setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            // Check if component is destroyed before executing
+            if (this.componentDestroyed) return;
             let allSelectRows = this.ncListGrid.getGridInstance().getSelectedRowsData();
             let selectRows = this.arrayUnique(allSelectRows);
             if (!listNullOrEmpty(selectRows)) {
@@ -1035,6 +1034,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 });
             }
         }, 0);
+        // Track timeout for cleanup
+        this.timeouts.push(timeoutId3);
     }
 
     arrayUnique(arr: any[]): any[] {
@@ -1107,26 +1108,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         showModal('#physicalAccountabilityConfirmation');
     }
 
-    // Validation controller for login input validation
-    private loginValidationController: ValidationController<string>;
-    
-    // Flag to track component destruction
-    private isDestroyed = false;
-    
-    /**
-     * Verify login when input field loses focus
-     * This is the entry point from the blur event
-     */
     verifyLogin(): void {
-        this.loginValidationController.handleBlur(this.physAcctObj.loginId || '');
-    }
-    
-    /**
-     * Actual login verification logic
-     * Called from performLoginValidation when needed
-     * @private
-     */
-    private doVerifyLogin(): void {
         if (this.physAcctObj.loginId != "" && this.physAcctObj.loginId != undefined && this.physAcctObj.loginId != this.userData.loginId) {
             hideModal('#physicalAccountabilityConfirmation');
             showModal('#changeApprovalModel');
@@ -1135,66 +1117,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
     
-    /**
-     * Handle debounced login ID input
-     * Reduces typing lag by only processing after user stops typing
-     * @param value The debounced input value
-     */
     onLoginIdChanged(value: string): void {
-        // Run outside Angular zone to prevent unnecessary change detection
-        this.ngZone.runOutsideAngular(() => {
-            // Update model with the debounced value
+        if (this.physAcctObj) {
             this.physAcctObj.loginId = value;
-            
-            // Handle input via validation controller
-            this.loginValidationController.handleInput(value);
-            
-            // Schedule batched change detection
-            this.batchDetectChanges();
-        });
-    }
-    
-    /**
-     * Performs lightweight validation during typing
-     * For immediate feedback without heavy processing
-     * @private
-     * @param value The current input value to validate
-     */
-    private performLightweightValidation(value: string): void {
-        // Basic validation - just check for emptiness or invalid format
-        // This is a lightweight check during typing
-        if (!value || value.trim() === '') {
-            // Clear related fields if login ID is empty
-            if (this.physAcctObj) {
-                this.physAcctObj.firstName = '';
-                this.physAcctObj.lastName = '';
-            }
-            
-            // Safely update button state
-            this.checkOutBtnDisabled = true;
-        } else if (this.physAcctObj && value && value.trim().length > 0) {
-            // Enable the button if we have valid input
-            // But don't do a full server validation yet
-            this.checkOutBtnDisabled = false;
         }
-        
-        // Add visual indicators or messages for validation state
-        // but avoid heavy server calls or modal dialogs during typing
     }
     
-    /**
-     * Handle debounced password input
-     * Reduces typing lag by only processing after user stops typing
-     */
     onPasswordChanged(value: string): void {
-        // Run outside Angular zone to prevent unnecessary change detection
-        this.ngZone.runOutsideAngular(() => {
-            // Update model with the debounced value
-            this.approvalPassword = value;
-            
-            // Schedule batched change detection
-            this.batchDetectChanges();
-        });
+        this.approvalPassword = value;
     }
 
     changeApproval(): void {
@@ -1280,6 +1210,26 @@ export class NcListComponent extends NonconformanceCommonController implements O
     isDisabledFromSFE() {
         return (this.domain.isShopFloorNc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
+    
+    /**
+     * Helper method for batched change detection with OnPush strategy
+     * Safely triggers change detection with component destroyed check
+     */
+    batchDetectChanges(): void {
+        if (this.hasOwnProperty('componentDestroyed') && this.componentDestroyed) return;
+        
+        // First, mark for check to tell Angular this component needs checking
+        this.cdr.markForCheck();
+        
+        // Manual change detection instead of using service
+        if (!this.componentDestroyed) {
+            try {
+                this.cdr.detectChanges();
+            } catch (error) {
+                console.error('Error during change detection in NcList:', error);
+            }
+        }
+    }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         switch (eventType) {
@@ -1298,9 +1248,13 @@ export class NcListComponent extends NonconformanceCommonController implements O
                                     if (result.clockedOn) {
                                         this.getClockState();
                                     }
-                                    setTimeout(() => {
+                                    const timeoutId4 = setTimeout(() => {
+                                        // Check if component is destroyed before executing
+                                        if (this.componentDestroyed) return;
                                         this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
                                     }, 100);
+                                    // Track timeout for cleanup
+                                    this.timeouts.push(timeoutId4);
                                 });
                             });
                             break;

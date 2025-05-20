@@ -1,5 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, NgZone, QueryList, ViewChild, ViewChildren, SecurityContext } from "@angular/core";
-import { DomSanitizer } from "@angular/platform-browser";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -12,8 +11,6 @@ import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/gr
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
-import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/defectCodeResponseDTO.model";
@@ -36,9 +33,6 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { from, EMPTY, Observable, Observer, Subscription } from "rxjs";
-import { switchMap, catchError, finalize } from "rxjs/operators";
-import { ChangeDetectionService } from "src/sm_client/app/utils/performance/change-detection.service";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
@@ -110,238 +104,8 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
 @Component({
     selector: 'nc-disposition',
     templateUrl: './ncDisposition.html',
-    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    /** Array to track active timers for proper cleanup */
-    private cleanupTimers: number[] = [];
-    
-    // Using standardized SubSink from BaseComponentController
-    // The inherited properties 'subSink' and 'componentDestroyed' are used for subscription management
-
-/**
- * Handles operation errors with consistent error handling
- * @param error The error that occurred
- */
-private handleOperationError(error: any): void {
-    this.cdService.runInsideAngular(() => {
-        console.error('Operation error:', error);
-        const errorMessage = error?.message || this.vari[0].UNEXPECTED_ERROR;
-        this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        this.detectChanges();
-    });
-}
-
-/**
- * Creates a managed timeout that is automatically tracked and cleaned up when component is destroyed
- * Uses standardized componentDestroyed flag from BaseComponentController
- * @param callback Function to execute after delay
- * @param delay Delay in milliseconds
- * @param description Optional description for debugging
- * @returns The timer ID, automatically tracked for cleanup
- */
-private createManagedTimeout(callback: () => void, delay: number, description?: string): number {
-    // Skip if component is already destroyed
-    if (this.componentDestroyed) return 0;
-    
-    const timerId = setTimeout(() => {
-        // Check component state before executing callback
-        if (this.componentDestroyed) return;
-        
-        // Execute the callback
-        callback();
-        
-        // Self-cleanup from tracking array when timer completes
-        const index = this.cleanupTimers.indexOf(timerId);
-        if (index !== -1) {
-            this.cleanupTimers.splice(index, 1);
-        }
-    }, delay);
-    
-    // Add to tracking array for cleanup during component destruction
-    this.cleanupTimers.push(timerId);
-    
-    if (description) {
-        console.debug(`Created managed timeout [${timerId}]: ${description}`);
-    }
-    
-    return timerId;
-}
-
-/**
- * Creates a managed subscription that is automatically tracked and cleaned up when component is destroyed
- * Uses standardized SubSink from BaseComponentController
- * @param observable The observable to subscribe to
- * @param observer The observer object with next, error, and complete handlers
- * @param description Optional description for debugging
- * @returns The subscription, automatically tracked for cleanup
- */
-private createManagedSubscription<T>(observable: Observable<T>, 
-                                    observer: Partial<Observer<T>>, 
-                                    description?: string): Subscription {
-    // Skip if component is already destroyed
-    if (this.componentDestroyed) {
-        console.debug('Component already destroyed, skipping subscription');
-        return new Subscription(); // Return a dummy subscription
-    }
-    
-    // Create enhanced observer with safety checks
-    const safeObserver: Partial<Observer<T>> = {
-        next: (value: T) => {
-            // Skip if component is destroyed
-            if (this.componentDestroyed) return;
-            
-            // Call original next handler if provided
-            if (observer.next) {
-                observer.next(value);
-            }
-        },
-        error: (error: any) => {
-            // Always log the error, even if component is destroyed
-            console.error(`Error in subscription${description ? ' [' + description + ']' : ''}:`, error);
-            
-            // Call original error handler if provided
-            if (observer.error && !this.componentDestroyed) {
-                observer.error(error);
-            }
-        },
-        complete: () => {
-            // Call original complete handler if provided
-            if (observer.complete && !this.componentDestroyed) {
-                observer.complete();
-            }
-        }
-    };
-    
-    // Create subscription
-    const subscription = observable.subscribe(safeObserver);
-    
-    // Add to standardized SubSink for automatic cleanup
-    this.subSink.add(subscription);
-    
-    if (description) {
-        console.debug(`Created managed subscription: ${description}`);
-    }
-    
-    return subscription;
-}
-    
-    /**
- * Safely triggers change detection only if the component is not destroyed
- * Uses standardized componentDestroyed flag from BaseComponentController
- * @returns true if change detection was triggered, false if component was destroyed
- */
-private detectChanges(): boolean {
-    return this.cdService.detectChanges(
-        this.cdr, 
-        this.componentDestroyed,
-        'NcDisposition'
-    );
-}
-
-    // Removed duplicate implementation of createManagedTimeout
-    
-    // Removed duplicate implementation of createManagedSubscription
-    
-    /**
-     * Configurable debounce time for editors in milliseconds
-     * Used to improve performance by reducing the frequency of updates
-     */
-    private readonly editorDebounceTime = 300;
-
-    /**
-     * Configures an editable HTML editor component with comments-style settings
-     * @param editorComponent The HTML editor component to configure
-     * @param propertyName Optional property name to update when content changes
-     * @param height Optional height for the editor (defaults to 250px)
-     */
-    /**
-     * Configures an editable HTML editor component with comments-style settings
-     * Using the standardized editor configuration for consistent behavior
-     * @param editorComponent The HTML editor component to configure
-     * @param propertyName Property name to update with content changes
-     * @param height Optional height for the editor (defaults to 250px)
-     */
-    private configureEditableCommentsEditor(
-        editorComponent: DxHtmlEditorComponent, 
-        propertyName?: string,
-        height: number = 250
-    ): void {
-        this.richTextEditorService.initializeWhenDataReady({
-            editor: editorComponent,
-            options: {
-                usagePattern: EditorUsagePattern.COMMENTS,
-                height: height,
-                debounceTime: this.editorDebounceTime,
-                skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
-                onContentReady: () => {
-                    // Mark for change detection only when content is ready
-                    if (!this.componentDestroyed) {
-                        this.cdr.markForCheck();
-                    }
-                },
-                onContentChanged: (content) => {
-                    // Only update if content is valid and component is still alive
-                    if (this.componentDestroyed) return;
-                    
-                    if (content !== null && content !== undefined && propertyName) {
-                        // Sanitize HTML content to prevent XSS attacks
-                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                        if (sanitizedContent || content === '') {
-                            this[propertyName] = sanitizedContent;
-                            this.dataModified();
-                        }
-                    }
-                },
-                initialContent: propertyName && this[propertyName] ? this[propertyName] : ''
-            },
-            isDataLoaded: true,
-            onInitialized: () => {
-                if (!this.componentDestroyed) {
-                    this.cdr.markForCheck();
-                }
-            },
-            onError: (error) => {
-                console.error('Error initializing editor', error);
-            }
-        });
-    }
-
-    /**
-     * Configures a read-only HTML editor component with standard settings
-     * @param editorComponent The HTML editor component to configure
-     * @param height Optional height for the editor (defaults to 250px)
-     */
-    /**
-     * Configures a read-only HTML editor component with standard settings
-     * Using the standardized editor configuration for consistent behavior
-     * @param editorComponent The HTML editor component to configure
-     * @param height Optional height for the editor (defaults to 250px)
-     */
-    private configureReadOnlyEditor(
-        editorComponent: DxHtmlEditorComponent,
-        height: number = 250
-    ): void {
-        this.richTextEditorService.initializeWhenDataReady({
-            editor: editorComponent,
-            options: {
-                usagePattern: EditorUsagePattern.READ_ONLY,
-                height: height,
-                onContentReady: () => {
-                    // Mark for change detection only when content is ready
-                    if (!this.componentDestroyed) {
-                        this.cdr.markForCheck();
-                    }
-                }
-            },
-            isDataLoaded: true,
-            onInitialized: () => {
-                if (!this.componentDestroyed) {
-                    this.cdr.markForCheck();
-                }
-            }
-        });
-    }
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -581,16 +345,10 @@ private detectChanges(): boolean {
     isNcNewLineAdded: boolean; 
     processChildNcPending: boolean = false;
     
-	// Using the inherited componentDestroyed flag from BaseComponentController
-
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService, 
-        private ncDispositionService: NcDispositionService,
-        private cdr: ChangeDetectorRef,
-        private cdService: ChangeDetectionService,
-        private richTextEditorService: RichTextEditorService,
-        private sanitizer: DomSanitizer) {
+        private ncDispositionService: NcDispositionService) {
 		super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -713,33 +471,8 @@ private detectChanges(): boolean {
         });
 	}
 
-	/**
-     * Safely triggers change detection only if the component is not destroyed
-     * @returns true if change detection was triggered, false if component was destroyed
-     */
-    // Removed duplicate implementation of detectChanges()
-
 	ngOnDestroy(): void {
-		try {
-            // Clean up any pending timers
-            if (this.cleanupTimers.length > 0) {
-                console.debug(`Cleaning up ${this.cleanupTimers.length} timers on component destruction`);
-                this.cleanupTimers.forEach(timerId => {
-                    clearTimeout(timerId);
-                });
-                this.cleanupTimers = [];
-            }
-            
-            // Clean up service subscriptions using the new cleanup method
-            if (this.ncDispositionService && typeof this.ncDispositionService.cleanup === 'function') {
-                this.ncDispositionService.cleanup();
-            }
-        } catch (err) {
-            console.error('Error during component cleanup:', err);
-        } finally {
-            // Call parent onDestroy which handles SubSink cleanup and sets componentDestroyed flag
-            super.onDestroy();
-        }
+		super.onDestroy();
 	}
 
 	ngAfterViewInit(): void {
@@ -860,31 +593,11 @@ private detectChanges(): boolean {
                         }
                     }
                 });
-                // Using the change detection service for optimized zone handling
-                this.cdService.runOutsideAngular(() => {
-                    /**
-                     * Using dual cleanup pattern for timers:
-                     * 1. Self-removal from tracking array when complete
-                     * 2. Component destruction cleanup via ngOnDestroy
-                     */
-                    const timerId = setTimeout(() => {
-                        // Skip processing if component already destroyed
-                        if (this.componentDestroyed) return;
-                        
-                        this.setEditorConfigForNcDesc();
-                        this.setEditorConfigForActionNeededMemo();
-                        this.setEditorConfigForActionTakenMemo();
-                        
-                        // Part 1 of dual cleanup: Self-removal from tracking array
-                        const index = this.cleanupTimers.indexOf(timerId);
-                        if (index !== -1) {
-                            this.cleanupTimers.splice(index, 1);
-                        }
-                    }, 0);
-                    
-                    // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
-                    this.cleanupTimers.push(timerId);
-                });
+                setTimeout(() => {
+                    this.setEditorConfigForNcDesc();
+                    this.setEditorConfigForActionNeededMemo();
+                    this.setEditorConfigForActionTakenMemo();
+                }, 0);
             } else {
                 this.dispositionManagerIsIncomplete = false;
             }
@@ -902,38 +615,16 @@ private detectChanges(): boolean {
                 "ncsn":         this.ncRecord.ncsn,
                 "businessUnit": this.ncRecord.businessUnit
             };
-            // Execute this operation outside Angular's zone for better performance
-            this.cdService.runOutsideAngular(() => {
-                this.createManagedSubscription(
-                    this.ncDispositionService.getNcMutipleReceivers(multipleReceiversParams),
-                    {
-                        next: (data) => {
-                            // Skip if component is destroyed
-                            if (this.componentDestroyed) return;
-                            
-                            // Return to Angular's zone to update UI
-                            this.cdService.runInsideAngular(() => {
-                                if (data.message) {
-                                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    this.isMutipleReceiverAttachedWithNC = !listNullOrEmpty(data.ncMutipleReceiversList);
-                                    this.detectChanges(); // Trigger change detection for UI updates
-                                }
-                            });
-                        },
-                        error: (err) => {
-                            console.error('Error getting multiple receivers:', err);
-                            // Return to Angular's zone to show error message
-                            this.cdService.runInsideAngular(() => {
-                                this.tipSharedService.messageDialogBoxService.show(
-                                    'Error retrieving multiple receivers. Please try again.',
-                                    this.enums.MESSAGE_DIALOG_BOX.OK
-                                );
-                            });
-                        }
-                    },
-                    'Get multiple receivers for NC'
-                );
+            this.ncDispositionService.getNcMutipleReceivers(multipleReceiversParams).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!listNullOrEmpty(data.ncMutipleReceiversList)) {
+                        this.isMutipleReceiverAttachedWithNC = true;
+                    } else {
+                        this.isMutipleReceiverAttachedWithNC = false;
+                    }
+                }
             });
 
             let associatedWorkOrdersParams = {
@@ -965,33 +656,13 @@ private detectChanges(): boolean {
             "dataSource": this,
             "bindValue":  "standardDispoModalValue"
         };
-        // Using the change detection service for optimized zone handling
-        this.cdService.runOutsideAngular(() => {
-            const timerId = setTimeout(() => {
-                // Skip processing if component already destroyed
-                if (this.componentDestroyed) return;
-                
-                // Process child NC data and update loading state
-                if(isFromChildNc) {
-                    this.domain.childNcNotSaved = false;
-                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
-                }
-                
-                this.cdService.runInsideAngular(() => {
-                    this.dataLoading = false;
-                    this.detectChanges(); // Trigger change detection
-                });
-                
-                // Part 1 of dual cleanup: Self-removal from tracking array
-                const index = this.cleanupTimers.indexOf(timerId);
-                if (index !== -1) {
-                    this.cleanupTimers.splice(index, 1);
-                }
-            }, 250);
-            
-            // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
-            this.cleanupTimers.push(timerId);
-        });
+        setTimeout(() => {
+            if(isFromChildNc) {
+                this.domain.childNcNotSaved = false;
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
+            }
+            this.dataLoading = false;
+        }, 250);
     }
 
     activate(): void {
@@ -1279,10 +950,9 @@ private detectChanges(): boolean {
             this.domain.isNcUpdating = true;
             this.lockNcRecord(this.ncRecord.ncsn);
         }
-        this.createManagedTimeout(() => {
+        setTimeout(() => {
             this.navigateBtnClick = false;
-            this.detectChanges();
-        }, 200, 'Reset navigateBtnClick flag');
+        }, 200);
     }
 
     changeDisposition() {
@@ -1931,165 +1601,32 @@ private detectChanges(): boolean {
         super.navigateToPage('nctaskplan', params);
     }
 
-    /**
-     * Process the current nonconformance to the next status
-     * Using cdService for optimized change detection and proper zone handling
-     * Implementing state capture pattern to prevent race conditions
-     */
     process(): void {
-        // Run this operation optimally using the change detection service
-        this.cdService.optimizedOperation(this.cdr, () => {
-            // Validate popup completion before proceeding
-            if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, 
-                this.ncType.typeDisPopup == TIP_POPUP_IDS.NC_DISP_POPUP_7 ? 
-                this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null, 
-                this.ncType.typeDisPopup)) {
-                return;
-            }
-            
-            // Skip if component is already destroyed
-            if (this.componentDestroyed) return;
-            
-            // Set processing state
+        if(!this.isPopupComplete(this.ncType.frcCmpltDisPop, this.ncDomainData.nclinesD, this.ncType.typeDisPopup == TIP_POPUP_IDS.NC_DISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null, this.ncType.typeDisPopup)) {
+            return;
+        }
+        if (!this.useDispositionManager) {
             this.processClick = true;
-            
-            // Capture all required state at the beginning to prevent race conditions
-            const capturedState = {
-                // Component instance for referencing methods that won't change
-                component: this,
-                // UI state flags
-                processClick: true,
-                // Any other state needed for validation
-                ncLineItem: lodash.cloneDeep(this.ncLineItem),
-                useDispositionManager: this.useDispositionManager,
-                isNcUpdating: this.domain.isNcUpdating,
-                originalActionNeededMemo: this.originalActionNeededMemo,
-                actionNeededMemo: this.actionNeededMemo,
-                originalActionTakenMemo: this.originalActionTakenMemo,
-                actionTakenMemo: this.actionTakenMemo
-            };
-            
-            // Execute the validation and process flow outside Angular's zone
-            this.cdService.runOutsideAngular(() => {
-                // Use different process flows based on disposition manager setting
-                if (!capturedState.useDispositionManager) {
-                    // Use from() to convert promises to observables for better flow control
-                    from(this.validateNclinesData(true)).pipe(
-                        // Use switchMap for sequential promise execution
-                        switchMap(() => from(this.saveData())),
-                        // Handle any errors in the entire flow
-                        catchError(error => {
-                            this.handleOperationError(error);
-                            return EMPTY;
-                        }),
-                        // Always execute this code regardless of success/failure
-                        finalize(() => {
-                            // Ensure we always reset processing state
-                            if (!this.componentDestroyed) {
-                                this.cdService.runInsideAngular(() => {
-                                    // Use class property for consistency
-                                    this.processClick = false;
-                                    this.detectChanges();
-                                });
-                            }
-                        })
-                    ).subscribe({
-                        next: () => {
-                            // Skip if component is destroyed
-                            if (this.componentDestroyed) return;
-                            
-                            this.cdService.runInsideAngular(() => {
-                                if (this.validateQty()) {
-                                    this.processToNextNcStatus();
-                                }
-                                this.detectChanges();
-                            });
-                        },
-                        error: (err) => {
-                            // Already handled in catchError, but log for debugging
-                            console.error('Process operation failed:', err);
-                        }
-                    });
-                } else {
-                    // Handle disposition manager flow
-                    if (capturedState.isNcUpdating || 
-                        capturedState.originalActionNeededMemo !== capturedState.actionNeededMemo || 
-                        capturedState.originalActionTakenMemo !== capturedState.actionTakenMemo) {
-                        
-                        // Using observables for better control flow
-                        from(this.saveDispositionManager(
-                            this.dispositionManagerAuditGrid.getGridInstance().getSelectedRowsData()[0]
-                        )).pipe(
-                            catchError(error => {
-                                this.handleOperationError(error);
-                                return EMPTY;
-                            }),
-                            finalize(() => {
-                                // Ensure we always reset processing state
-                                if (!this.componentDestroyed) {
-                                    this.cdService.runInsideAngular(() => {
-                                        this.processClick = false;
-                                        this.detectChanges();
-                                    });
-                                }
-                            })
-                        ).subscribe({
-                            next: () => {
-                                // Skip if component is destroyed
-                                if (this.componentDestroyed) return;
-                                
-                                this.cdService.runInsideAngular(() => {
-                                    this.processToNextNcStatus();
-                                    this.detectChanges();
-                                });
-                            },
-                            error: (err) => {
-                                // Already handled in catchError, but log for debugging
-                                console.error('Process operation failed:', err);
-                            }
-                        });
-                    } else {
-                        const docRevision = this.getDocRevision(capturedState.ncLineItem, this.ncData.nclinesD);
-                        
-                        // Using observables for better control flow
-                        from(this.saveCustomElementsData(
-                            capturedState.ncLineItem.ncLetter, 
-                            capturedState.ncLineItem.lineNumber, 
-                            null, 
-                            docRevision
-                        )).pipe(
-                            catchError(error => {
-                                this.handleOperationError(error);
-                                return EMPTY;
-                            }),
-                            finalize(() => {
-                                // Ensure we always reset processing state
-                                if (!this.componentDestroyed) {
-                                    this.cdService.runInsideAngular(() => {
-                                        this.processClick = false;
-                                        this.detectChanges();
-                                    });
-                                }
-                            })
-                        ).subscribe({
-                            next: () => {
-                                // Skip if component is destroyed
-                                if (this.componentDestroyed) return;
-                                
-                                this.cdService.runInsideAngular(() => {
-                                    this.processToNextNcStatus();
-                                    this.detectChanges();
-                                });
-                            },
-                            error: (err) => {
-                                // Already handled in catchError, but log for debugging
-                                console.error('Process operation failed:', err);
-                            }
-                        });
+            this.validateNclinesData(true).then(result => {
+                this.saveData().then(() => {
+                    if (this.validateQty()) {
+                        this.processToNextNcStatus();
                     }
-                }
+                }).catch(() => {
+                });
             });
-        });
+        } else {
+            if (this.domain.isNcUpdating || this.originalActionNeededMemo !== this.actionNeededMemo || this.originalActionTakenMemo !== this.actionTakenMemo) {
+                this.saveDispositionManager(this.dispositionManagerAuditGrid.getGridInstance().getSelectedRowsData()[0]).then(data => {
+                    this.processToNextNcStatus();
+                });
+            } else {
+                let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
+                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
+                    this.processToNextNcStatus();
+                });
+            }
+        }
     }
 
     clickWarningYes(): void {
@@ -2673,10 +2210,15 @@ private detectChanges(): boolean {
     }
 
     setEditorConfigForTemplateSelect(): void {
-        // Configure the task template comments editor as read-only
-        if (this.ncTaskTemplateComments) {
-            this.configureReadOnlyEditor(this.ncTaskTemplateComments);
-        }
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
     }
 
     loadNcTaskTemplateCodeMemoText(rows: NcTaskPlanTemplateLower[]): void {
@@ -4893,18 +4435,6 @@ private detectChanges(): boolean {
         this.ncDispositionService.getMemoText(actionNeededMemoRequest)
             .subscribe(result => {
                 this.actionNeededMemo = this.originalActionNeededMemo = result.text;
-                
-                // Refresh editor content if it's initialized
-                if (this.actionNeededComments) {
-                    this.richTextEditorService.refreshContent(
-                        this.actionNeededComments,
-                        result.text || '',
-                        { 
-                            triggerChange: false,
-                            componentDestroyed: this.componentDestroyed 
-                        }
-                    );
-                }
             });
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
 
@@ -4918,18 +4448,6 @@ private detectChanges(): boolean {
         this.ncDispositionService.getMemoText(actionTakenMemoRequest)
             .subscribe(result => {
                 this.actionTakenMemo = this.originalActionTakenMemo = result.text;
-                
-                // Refresh editor content if it's initialized
-                if (this.actionTakenComments) {
-                    this.richTextEditorService.refreshContent(
-                        this.actionTakenComments,
-                        result.text || '',
-                        { 
-                            triggerChange: false,
-                            componentDestroyed: this.componentDestroyed 
-                        }
-                    );
-                }
             });
         this.actionTakenAttachSettings.attachmentGrp = data.attachmentGrpActionTaken;
 
@@ -4944,18 +4462,6 @@ private detectChanges(): boolean {
         this.ncDispositionService.getMemoText(ncDescriptionMemoRequest)
             .subscribe(result => {
                 this.ncDescription = this.originalNcDescriptionMemo = result.text;
-                
-                // Refresh editor content if it's initialized
-                if (this.ncDescriptionComments) {
-                    this.richTextEditorService.refreshContent(
-                        this.ncDescriptionComments,
-                        result.text || '',
-                        { 
-                            triggerChange: false,
-                            componentDestroyed: this.componentDestroyed 
-                        }
-                    );
-                }
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;
         this.previousNcDescriptionAttachmentGrp = this.descriptionAttachGrp;
@@ -5305,27 +4811,9 @@ private detectChanges(): boolean {
                 this.saveData(false, false);
             }
             this.updateViews();
-            // Using the change detection service for optimized zone handling
-            this.cdService.runOutsideAngular(() => {
-                const timerId = setTimeout(() => {
-                    // Skip processing if component already destroyed
-                    if (this.componentDestroyed) return;
-                    
-                    this.cdService.runInsideAngular(() => {
-                        this.dataLoading = false;
-                        this.detectChanges(); // Trigger change detection
-                    });
-                    
-                    // Part 1 of dual cleanup: Self-removal from tracking array
-                    const index = this.cleanupTimers.indexOf(timerId);
-                    if (index !== -1) {
-                        this.cleanupTimers.splice(index, 1);
-                    }
-                }, 250);
-                
-                // Part 2 of dual cleanup: Add to tracking array for ngOnDestroy cleanup
-                this.cleanupTimers.push(timerId);
-            });
+            setTimeout(() => {
+                this.dataLoading = false;
+            }, 250);
         }
     }
 
@@ -5386,18 +4874,6 @@ private detectChanges(): boolean {
             memoTextPromise = firstValueFrom(this.ncDispositionService.getMemoText(standardDispoMemoReqDto))
                 .then(data => {
                     this.standardDispoModalValue = data.text;
-                    
-                    // Refresh editor content if it's initialized
-                    if (this.standardDispoComments) {
-                        this.richTextEditorService.refreshContent(
-                            this.standardDispoComments,
-                            data.text || '',
-                            { 
-                                triggerChange: false,
-                                componentDestroyed: this.componentDestroyed 
-                            }
-                        );
-                    }
                 });
         } else {
             this.standardDispoModalValue = '';
@@ -5716,251 +5192,102 @@ private detectChanges(): boolean {
     }
 
     setEditorConfigForStandardDisp(): void {
-        // Configure standard disposition comments as read-only
-        if (this.standardDispoComments) {
-            this.configureReadOnlyEditor(this.standardDispoComments);
-        }
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.standardDispoComments, editorConfig);
     }
 
-    /**
-     * Configures the NC description editor with appropriate settings
-     * Uses data-aware initialization to prevent race conditions
-     */
     setEditorConfigForNcDesc(): void {
-        // Configure NC description comments with standardized editor
-        if (this.ncDescriptionComments) {
-            this.richTextEditorService.initializeWhenDataReady({
-                editor: this.ncDescriptionComments,
-                options: {
-                usagePattern: EditorUsagePattern.COMMENTS,
-                height: 250,
-                debounceTime: this.editorDebounceTime,
-                readOnly: this.ncDescriptionMemoIsReadOnly,
-                skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
-                onContentReady: () => {
-                    // Check if component is still alive before updating UI
-                    if (this.componentDestroyed) return;
-                    this.cdr.markForCheck();
-                },
-                onContentChanged: (content) => {
-                    // Only update if content is valid and component is still alive
-                    if (this.componentDestroyed) return;
-                    
-                    // Mark NC as updating when content changes
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
                     this.domain.isNcUpdating = true;
-                    
-                    if (content !== null && content !== undefined) {
-                        // Sanitize HTML content to prevent XSS attacks
-                        const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                        if (sanitizedContent) {
-                            this.ncDescription = sanitizedContent;
-                            this.dataModified();
-                        }
-                    }
-                },
-                initialContent: this.ncDescription || ''
-            },
-            isDataLoaded: this.ncLineItem != null,
-            onInitialized: () => {
-                if (!this.componentDestroyed) {
-                    this.cdr.markForCheck();
                 }
-            },
-            onError: (error) => {
-                console.error('Error initializing NC description editor', error);
-            }
             });
-        }
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        editorConfig.readOnly = this.ncDescriptionMemoIsReadOnly;
+        setHtmlConfigToComponent(this.ncDescriptionComments, editorConfig);
     }
 
-    /**
-     * Configures the Action Needed memo editor with standardized configuration
-     * Uses data-aware initialization to prevent race conditions
-     */
     setEditorConfigForActionNeededMemo(): void {
-        // Configure action needed memo with standardized editor
-        if (this.actionNeededComments) {
-            this.richTextEditorService.initializeWhenDataReady({
-                editor: this.actionNeededComments,
-                options: {
-                    usagePattern: EditorUsagePattern.COMMENTS,
-                    height: 250,
-                    debounceTime: this.editorDebounceTime,
-                    readOnly: this.actionNeededMemoIsReadOnly,
-                    skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
-                    onContentReady: () => {
-                        // Check if component is still alive before updating UI
-                        if (this.componentDestroyed) return;
-                        this.cdr.markForCheck();
-                    },
-                    onContentChanged: (content) => {
-                        // Only update if content is valid and component is still alive
-                        if (this.componentDestroyed) return;
-                        
-                        // Mark NC as updating when content changes
-                        this.domain.isNcUpdating = true;
-                        
-                        if (content !== null && content !== undefined) {
-                            // Sanitize HTML content to prevent XSS attacks
-                            const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                            if (sanitizedContent) {
-                                this.actionNeededMemo = sanitizedContent;
-                                this.dataModified();
-                            }
-                        }
-                    },
-                    initialContent: this.actionNeededMemo || ''
-                },
-                isDataLoaded: this.ncLineItem != null,
-                onInitialized: () => {
-                    if (!this.componentDestroyed) {
-                        this.cdr.markForCheck();
-                    }
-                },
-                onError: (error) => {
-                    console.error('Error initializing Action Needed memo editor', error);
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.domain.isNcUpdating = true;
                 }
             });
-        }
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        editorConfig.readOnly = this.actionNeededMemoIsReadOnly;
+        setHtmlConfigToComponent(this.actionNeededComments, editorConfig);
     }
 
-    /**
-     * Configures the Action Taken memo editor with standardized configuration
-     * Uses data-aware initialization to prevent race conditions
-     */
     setEditorConfigForActionTakenMemo(): void {
-        // Configure action taken memo with standardized editor
-        if (this.actionTakenComments) {
-            this.richTextEditorService.initializeWhenDataReady({
-                editor: this.actionTakenComments,
-                options: {
-                    usagePattern: EditorUsagePattern.COMMENTS,
-                    height: 250,
-                    debounceTime: this.editorDebounceTime,
-                    readOnly: this.actionTakenMemoIsReadOnly,
-                    skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
-                    onContentReady: () => {
-                        // Check if component is still alive before updating UI
-                        if (this.componentDestroyed) return;
-                        this.cdr.markForCheck();
-                    },
-                    onContentChanged: (content) => {
-                        // Only update if content is valid and component is still alive
-                        if (this.componentDestroyed) return;
-                        
-                        // Mark NC as updating when content changes
-                        this.domain.isNcUpdating = true;
-                        
-                        if (content !== null && content !== undefined) {
-                            // Sanitize HTML content to prevent XSS attacks
-                            const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                            if (sanitizedContent) {
-                                this.actionTakenMemo = sanitizedContent;
-                                this.dataModified();
-                            }
-                        }
-                    },
-                    initialContent: this.actionTakenMemo || ''
-                },
-                isDataLoaded: this.ncLineItem != null,
-                onInitialized: () => {
-                    if (!this.componentDestroyed) {
-                        this.cdr.markForCheck();
-                    }
-                },
-                onError: (error) => {
-                    console.error('Error initializing Action Taken memo editor', error);
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.domain.isNcUpdating = true;
                 }
             });
-        }
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        editorConfig.readOnly = this.actionTakenMemoIsReadOnly;
+        setHtmlConfigToComponent(this.actionTakenComments, editorConfig);
     }
 
     setEditorConfigForAddLetterNcDescription(): void {
-        // Configure add letter NC description with standardized editor
-        if (this.addLetterNcDescriptionComments) {
-            this.richTextEditorService.initializeWhenDataReady({
-                editor: this.addLetterNcDescriptionComments,
-                options: {
-                    usagePattern: EditorUsagePattern.COMMENTS,
-                    height: 250,
-                    skipSanitizationDuringTyping: true, // Skip sanitization while typing for better performance
-                    onContentReady: () => {
-                        // Check if component is still alive before updating UI
-                        if (this.componentDestroyed) return;
-                        this.cdr.markForCheck();
-                    },
-                    onContentChanged: (content) => {
-                        // Only update if content is valid and component is still alive
-                        if (this.componentDestroyed) return;
-                        
-                        if (content !== null && content !== undefined) {
-                            // Sanitize HTML content to prevent XSS attacks
-                            const sanitizedContent = this.sanitizer.sanitize(SecurityContext.HTML, content);
-                            if (sanitizedContent) {
-                                this.addLetterNcDescription = sanitizedContent;
-                                this.dataModified();
-                            }
-                        }
-                    },
-                    initialContent: this.addLetterNcDescription || ''
-                },
-                isDataLoaded: true, // This form is shown on demand, so data is always ready
-                onInitialized: () => {
-                    if (!this.componentDestroyed) {
-                        this.cdr.markForCheck();
-                    }
-                },
-                onError: (error) => {
-                    console.error('Error initializing add letter description editor', error);
-                }
-            });
-        }
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.addLetterNcDescriptionComments, editorConfig);
     }
 
     setEditorConfigForActionNeededMemoAudit(): void {
-        // Configure action needed audit comments with standardized read-only editor
-        if (this.actionNeededAuditComments) {
-            this.richTextEditorService.initializeWhenDataReady({
-                editor: this.actionNeededAuditComments,
-                options: {
-                    usagePattern: EditorUsagePattern.READ_ONLY,
-                    height: 250,
-                    onContentReady: () => {
-                        if (this.componentDestroyed) return;
-                        this.cdr.markForCheck();
-                    }
-                },
-                isDataLoaded: true, // Audit data is loaded as needed
-                onInitialized: () => {
-                    if (!this.componentDestroyed) {
-                        this.cdr.markForCheck();
-                    }
-                }
-            });
-        }
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.actionNeededAuditComments, editorConfig);
     }
 
     setEditorConfigForActionTakenMemoAudit(): void {
-        // Configure action taken audit comments with standardized read-only editor
-        if (this.actionTakenAuditComments) {
-            this.richTextEditorService.initializeWhenDataReady({
-                editor: this.actionTakenAuditComments,
-                options: {
-                    usagePattern: EditorUsagePattern.READ_ONLY,
-                    height: 250,
-                    onContentReady: () => {
-                        if (this.componentDestroyed) return;
-                        this.cdr.markForCheck();
-                    }
-                },
-                isDataLoaded: true, // Audit data is loaded as needed
-                onInitialized: () => {
-                    if (!this.componentDestroyed) {
-                        this.cdr.markForCheck();
-                    }
-                }
-            });
-        }
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.actionTakenAuditComments, editorConfig);
     }
 
     openClosureComments(): void {
@@ -5991,40 +5318,13 @@ private detectChanges(): boolean {
                             "businessUnit": data.nclineCls.businessUnit
                         };
                         if (params1.mtsn != null && params1.mtsn != 0) {
-                            this.createManagedSubscription(
-                                this.ncDispositionService.getMemoText(params1),
-                                {
-                                    next: (data1) => {
-                                        // Skip if component is destroyed
-                                        if (this.componentDestroyed) return;
-                                        
-                                        if (data1.message) {
-                                            this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                        } else {
-                                            this.closureCommentsModel = data1.text;
-                                            
-                                            // Refresh editor content if it's initialized
-                                            if (this.closureComments) {
-                                                this.richTextEditorService.refreshContent(
-                                                    this.closureComments,
-                                                    data1.text || '',
-                                                    { 
-                                                        triggerChange: false,
-                                                        componentDestroyed: this.componentDestroyed 
-                                                    }
-                                                );
-                                            }
-                                            
-                                            this.detectChanges(); // Ensure UI updates
-                                        }
-                                    },
-                                    error: (err) => {
-                                        console.error('Error fetching memo text:', err);
-                                        this.tipSharedService.messageDialogBoxService.show('Error loading memo text. Please try again.', this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    }
-                                },
-                                'Get closure comments memo'
-                            );
+                            this.ncDispositionService.getMemoText(params1).subscribe(data1 => {
+                                if (data1.message) {
+                                    this.tipSharedService.messageDialogBoxService.show(data1.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else {
+                                    this.closureCommentsModel = data1.text;
+                                }
+                            });
                         }
                     }
                 }
@@ -6048,11 +5348,15 @@ private detectChanges(): boolean {
     }
 
     setEditorConfig(): void {
-        // Configure the closure comments editor as an editable editor
-        // Uses increased height of 450px for better user experience
-        if (this.closureComments) {
-            this.configureEditableCommentsEditor(this.closureComments, 'closureCommentsModel', 450);
-        }
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.closureComments, editorConfig);
     }
 
     cancelDisable(): boolean {

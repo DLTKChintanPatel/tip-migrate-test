@@ -1,8 +1,6 @@
 import { Injectable } from "@angular/core";
-import { map, catchError, first, finalize } from "rxjs/operators";
+import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { Observable, Subscription, throwError } from "rxjs";
-import { ObservableFactoryService } from "src/sm_client/app/sharedTools/observableFactory.service";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
@@ -18,46 +16,21 @@ import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/datas
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
 import { UserSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsResponseDTO.model";
+import { Observable } from "rxjs";
 
 @Injectable({
     providedIn: "root"
 })
 export class NcClosureService {
-    // Track active subscriptions for cleanup
-    subscriptions: Subscription[] = [];
-    
-    constructor(
-        private angularDataService: AngularDataService,
-        private observableFactory: ObservableFactoryService
-    ) {}
-    
-    /**
-     * Helper method to track subscriptions for proper cleanup
-     * @param subscription The subscription to track
-     * @returns The same subscription for method chaining
-     */
-    private addSubscription<T>(subscription: Subscription): Subscription {
-        // Only add if not already completed
-        if (subscription && !subscription.closed) {
-            this.subscriptions.push(subscription);
-        }
-        return subscription;
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getMemoText(request: MemoRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.getMemo(request).pipe(map(result => result.body)),
-            'getMemoText',
-            this.subscriptions
-        );
+        return this.angularDataService.getMemo(request).pipe(map(result => result.body));
     }
 
     saveNcClosure(request: NclineClsListDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.saveNcClosure(request).pipe(map(result => result.body)),
-            'saveNcClosure',
-            this.subscriptions
-        );
+        return this.angularDataService.saveNcClosure(request).pipe(map(result => result.body));
     }
 
     reassignNc(request: ReassignNcRequestDTO) {
@@ -77,11 +50,7 @@ export class NcClosureService {
     }
 
     processToNextNcStatus(request: NcProcessToNextStatusRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.processToNextNcStatus(request).pipe(map(result => result.body)),
-            'processToNextNcStatus',
-            this.subscriptions
-        );
+        return this.angularDataService.processToNextNcStatus(request).pipe(map(result => result.body));
     }
 
     getApprovalData(request: ApprovalGroupRequestDTO) {
@@ -109,17 +78,12 @@ export class NcClosureService {
     }
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
-        return this.observableFactory.createManagedObservable(
-            this.angularDataService.getSupplierDefaultContacts(params).pipe(map(result => result.body)),
-            'getSupplierDefaultContacts',
-            this.subscriptions
-        );
+        return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(result => result.body));
     }
 
     getUserPref(params: UserSettingsRequestDTO): Observable<UserSettingsResponseDTO> {
-        return this.observableFactory.createOneTimeObservable(
-            this.angularDataService.getUserPref(params).pipe(map(response => response.body)),
-            'getUserPref'
+        return this.angularDataService.getUserPref(params).pipe(
+            map(response => response.body)
         );
     }
 

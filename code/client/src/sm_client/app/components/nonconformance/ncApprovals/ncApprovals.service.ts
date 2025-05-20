@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { NcApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncApprovalsListRequestDTO.model";
@@ -10,198 +11,57 @@ import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataserv
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { Observable, Subscription, throwError } from "rxjs";
-import { ObservableFactoryService } from "src/sm_client/app/sharedTools/observableFactory.service";
-import { catchError } from "rxjs/operators";
 
-/**
- * Service for managing NC Approvals functionality
- * Provides methods for working with NC approvals data and operations
- */
+
 @Injectable({
     providedIn: "root"
 })
 export class NcApprovalsService {
-    /** Array to track all subscriptions for cleanup */
-    private subscriptions: Subscription[] = [];
-    
-    /** Default timeout for service operations in milliseconds */
-    private readonly DEFAULT_TIMEOUT = 60000;
-
-    constructor(
-        private angularDataService: AngularDataService,
-        private observableFactory: ObservableFactoryService,
-    ) {}
-
-    /**
-     * Gets NC approvals data with explicit error handling
-     * @param param Request object containing filter parameters
-     * @returns Observable with NC approvals data
-     */
-    getNCApprovalsData(param: NcApprovalsListRequestDTO): Observable<any> {
-        try {
-            const methodName = 'getNCApprovalsData';
-            console.debug(`${methodName} called with:`, param);
-            
-            return this.observableFactory.createServiceMethod(
-                this.angularDataService.getNCApprovals(param).pipe(
-                    catchError(error => {
-                        console.error(`${methodName} error:`, error);
-                        return throwError(error);
-                    })
-                ),
-                methodName,
-                this.subscriptions,
-                this.DEFAULT_TIMEOUT
-            );
-        } catch (error) {
-            console.error('Error creating getNCApprovalsData observable:', error);
-            return throwError(error);
-        }
+    constructor(private angularDataService: AngularDataService) {
     }
 
-    /**
-     * Gets memo text content with explicit error handling
-     * @param request Request object with memo ID
-     * @returns Observable with memo text data
-     */
-    getMemoText(request: MemoRequestDTO): Observable<any> {
-        try {
-            const methodName = 'getMemoText';
-            console.debug(`${methodName} called with:`, request);
-            
-            return this.observableFactory.createServiceMethod(
-                this.angularDataService.getMemo(request).pipe(
-                    catchError(error => {
-                        console.error(`${methodName} error:`, error);
-                        return throwError(error);
-                    })
-                ),
-                methodName,
-                this.subscriptions,
-                this.DEFAULT_TIMEOUT
-            );
-        } catch (error) {
-            console.error('Error creating getMemoText observable:', error);
-            return throwError(error);
-        }
+    getNCApprovalsData(param: NcApprovalsListRequestDTO) {
+        return this.angularDataService.getNCApprovals(param).pipe(map(result => result.body));
     }
 
-    /**
-     * Updates an approval comment
-     * @param request Comment update request data
-     * @returns Observable with update operation result
-     */
-    updateApprovalComment(request: NCApprovalCommentsRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.updateNCApprovalComment(request),
-            'updateApprovalComment',
-            this.subscriptions
-        );
+    getMemoText(request: MemoRequestDTO) {
+        return this.angularDataService.getMemo(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Sorts approval records
-     * @param request Sort parameters
-     * @returns Observable with sorted approval data
-     */
-    sortApprovals(request: NcSortApprovalRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.sortNcApprovals(request),
-            'sortApprovals',
-            this.subscriptions
-        );
+    updateApprovalComment(request: NCApprovalCommentsRequestDTO) {
+        return this.angularDataService.updateNCApprovalComment(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Creates or updates an NC approval
-     * @param param Approval data
-     * @returns Observable with operation result
-     */
-    createOrUpdateNcApproval(param: NcProcessToNextStatusRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.createOrUpdateNcApproval(param),
-            'createOrUpdateNcApproval',
-            this.subscriptions
-        );
+    sortApprovals(request: NcSortApprovalRequestDTO) {
+        return this.angularDataService.sortNcApprovals(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Validates an approval group
-     * @param param Validation request parameters
-     * @returns Observable with validation result
-     */
-    validateApprovedGrp(param: ValidateApprovedGrpRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.validateApprovedGrp(param),
-            'validateApprovedGrp',
-            this.subscriptions
-        );
+    createOrUpdateNcApproval(param: NcProcessToNextStatusRequestDTO) {
+        return this.angularDataService.createOrUpdateNcApproval(param).pipe(map(result => result.body));
     }
 
-    /**
-     * Processes an NC to its next status
-     * @param request Process request data
-     * @returns Observable with processing result
-     */
-    processToNextNcStatus(request: NcProcessToNextStatusRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.processToNextNcStatus(request),
-            'processToNextNcStatus',
-            this.subscriptions
-        );
+    validateApprovedGrp(param: ValidateApprovedGrpRequestDTO) {
+        return this.angularDataService.validateApprovedGrp(param).pipe(map(result => result.body));
     }
 
-    /**
-     * Gets nonconformance record data
-     * @param request NC record request parameters
-     * @returns Observable with NC record data
-     */
-    getNcRecord(request: NonconformanceGetRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getNcRecord(request),
-            'getNcRecord',
-            this.subscriptions
-        );
+    processToNextNcStatus(request: NcProcessToNextStatusRequestDTO) {
+        return this.angularDataService.processToNextNcStatus(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Gets approval group data
-     * @param request Approval group request
-     * @returns Observable with approval group data
-     */
-    getApprovalData(request: ApprovalGroupRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getApprovalData(request),
-            'getApprovalData',
-            this.subscriptions
-        );
+    getNcRecord(request: NonconformanceGetRequestDTO) {
+        return this.angularDataService.getNcRecord(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Gets assignment info for the next status
-     * @param request Status transition request data
-     * @returns Observable with assignment data
-     */
-    getNextStatusAssignTo(request: NcProcessToNextStatusRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getNextStatusAssignTo(request),
-            'getNextStatusAssignTo',
-            this.subscriptions
-        );
+    getApprovalData(request: ApprovalGroupRequestDTO) {
+        return this.angularDataService.getApprovalData(request).pipe(map(result => result.body));
     }
 
-    /**
-     * Gets supplier default contacts
-     * @param request Supplier contacts request parameters
-     * @returns Observable with supplier contact data
-     */
-    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO): Observable<any> {
-        return this.observableFactory.createServiceMethod(
-            this.angularDataService.getSupplierDefaultContacts(request),
-            'getSupplierDefaultContacts',
-            this.subscriptions
-        );
+    getNextStatusAssignTo(request: NcProcessToNextStatusRequestDTO) {
+        return this.angularDataService.getNextStatusAssignTo(request).pipe(map(result => result.body));
+    }
+
+    getSupplierDefaultContacts(request: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
     }
 
     getApprovalsGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -291,20 +151,5 @@ export class NcApprovalsService {
 
         ];
         return columns;
-    }
-
-    /**
-     * Cleans up all managed subscriptions when service is destroyed or component calls cleanup
-     * Uses LoggingService for environment-appropriate logging
-     */
-    cleanup(): void {
-        try {
-            if (this.subscriptions.length > 0) {
-                console.debug(`Cleaning up ${this.subscriptions.length} subscriptions in NcApprovalsService`);
-                this.observableFactory.cleanupSubscriptions(this.subscriptions);
-            }
-        } catch (error) {
-            console.error('Error during NcApprovalsService cleanup:', error);
-        }
     }
 }

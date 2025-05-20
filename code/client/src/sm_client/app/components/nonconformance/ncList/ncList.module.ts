@@ -2,7 +2,6 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { PerformanceModule } from "../../../utils/performance/performance.module";
 import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
@@ -21,8 +20,6 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
         CommonModule,
         GridModule,
         QueryBuilderModule,
-        // Import performance optimization tools
-        PerformanceModule.forFeature(),
         TipPivotGridModule,
         LocationFindFormModule,
         LoginIdFindFormModule,

@@ -2,7 +2,6 @@ import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
-import { PerformanceModule } from "../../utils/performance/performance.module";
 
 import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
 import { NonconformanceComponent } from "./nonconformance.component";
@@ -45,8 +44,6 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         FormsModule,
 		TipTrimSpaceModule,
         BrowserModule,
-        // Import performance optimization tools (using forFeature to ensure singleton services)
-        PerformanceModule.forFeature(),
         TipAuditTrailModule,
         NcAdministrationModule,
         TipDownloadFileModule,
@@ -59,6 +56,7 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         StepOrderFindFormModule,
         SerialAssignFindFormModule,
         TipAttachmentBarModule,
+        DxHtmlEditorModule,
         NcListModule,
         NcIdentificationModule,
         NcDiscrepancyModule,
