@@ -67,7 +67,6 @@ import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
-import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRPrintElement;
@@ -77,7 +76,7 @@ import net.sf.jasperreports.engine.JRPropertiesUtil;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReportsContext;
+import net.sf.jasperreports.engine.SimpleJasperReportsContext;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.engine.export.JRXlsExporter;
@@ -197,9 +196,8 @@ public class ReportService {
 
     public boolean exportToPdfCustomFont(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName, String customFontName) throws JRException{
         boolean success = false;
-
-        JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
-        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
+        SimpleJasperReportsContext localContext = new SimpleJasperReportsContext();
+        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(localContext);
         String jrPropertyName = "net.sf.jasperreports.default.font.name";
         String jrDefaultFontName = jrPropertiesUtil.getProperty(jrPropertyName);
         jrPropertiesUtil.setProperty(jrPropertyName, customFontName);
@@ -236,9 +234,8 @@ public class ReportService {
 
     public boolean exportToPdfCustomFont(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName, String customFontName) throws JRException{
         boolean success = false;
-
-        JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
-        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
+        SimpleJasperReportsContext localContext = new SimpleJasperReportsContext();
+        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(localContext);
         String jrPropertyName = "net.sf.jasperreports.default.font.name";
         String jrDefaultFontName = jrPropertiesUtil.getProperty(jrPropertyName);
         jrPropertiesUtil.setProperty(jrPropertyName, customFontName);
