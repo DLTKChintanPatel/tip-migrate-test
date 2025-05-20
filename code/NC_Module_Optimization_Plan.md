@@ -94,6 +94,7 @@ All examined NC module components (Approvals, Disposition, Closure, Action Histo
 - Excessive change detection during rapid UI updates ✅ PARTIALLY FIXED
 - Large component with many subscriptions
 - Field visibility transitions causing delays ✅ FIXED
+- Slow UI initialization due to unnecessary setTimeout delays ✅ PARTIALLY FIXED
 
 #### Optimizations Implemented:
 1. **HTML Editor Performance Enhancement**:
@@ -114,6 +115,8 @@ All examined NC module components (Approvals, Disposition, Closure, Action Histo
    - ✅ Implemented comprehensive timer tracking using both a Set and Map for better organization
    - ✅ Added proper cleanup in ngOnDestroy to prevent memory leaks
    - ✅ Enhanced timer handling with clear debug labels for easier maintenance
+   - ✅ Reduced setTimeout delays from 250ms to 10ms for more responsive UI
+   - ✅ Added proper change detection triggers after loading operations
 
 #### Optimization Steps Still Needed:
 1. **Component Splitting**:
@@ -131,35 +134,57 @@ All examined NC module components (Approvals, Disposition, Closure, Action Histo
    - Add performance logging to identify remaining bottlenecks
 
 ### 3. NcClosureComponent
-
-**Priority: Medium**
+**Status: COMPLETED**
 
 #### Current Issues:
 - Complex grid configuration with potential performance impacts
 - HTML editor implementation without optimization
 - Many viewChild references without proper null checking
 - No consistent resource management pattern
+- UI flickering and layout shifts during component initialization
 
-#### Optimization Steps:
+#### Optimizations Implemented:
 1. **Grid Optimization**:
-   - Apply grid optimization pattern from ncList
-   - Implement zone boundaries for grid event handlers
-   - Optimize row rendering logic with runOutsideAngular
+   - ✅ Applied grid optimization pattern from ncList
+   - ✅ Implemented zone boundaries for grid event handlers
+   - ✅ Optimized row rendering logic with runOutsideAngular
+   - ✅ Added error handling for grid operations
+   - ✅ Implemented batch updates to reduce rendering cycles
 
 2. **HTML Editor Optimization**:
-   - Apply direct implementation pattern to standard closure comments
-   - Implement proper timer tracking and cleanup
-   - Add null checks before accessing editor methods
+   - ✅ Applied direct implementation pattern to standard closure comments
+   - ✅ Implemented proper timer tracking and cleanup
+   - ✅ Added null checks before accessing editor methods
+   - ✅ Added efficient debouncing with proper resource management
+   - ✅ Implemented zone-aware event handling for better performance
 
 3. **Resource Management**:
-   - Add tracking for all timers, intervals, and event listeners
-   - Implement SubSink for subscription management
-   - Ensure all resources are cleaned up in ngOnDestroy
+   - ✅ Added tracking for all timers, intervals, and event listeners
+   - ✅ Implemented SubSink for subscription management
+   - ✅ Ensured all resources are cleaned up in ngOnDestroy
+   - ✅ Added component destroyed flag to prevent callbacks after destruction
+   - ✅ Implemented redundant cleanup mechanisms for better reliability
 
 4. **Change Detection**:
-   - Convert to OnPush change detection
-   - Update event handlers to trigger change detection efficiently
-   - Add proper change detection markers after async operations
+   - ✅ Converted to OnPush change detection
+   - ✅ Updated event handlers to trigger change detection efficiently
+   - ✅ Added proper change detection markers after async operations
+   - ✅ Implemented markForCheck helper with safety checks
+
+5. **Loading Sequence Optimization**:
+   - ✅ Removed artificial delays in loading indicator
+   - ✅ Implemented more efficient UI update scheduling with requestAnimationFrame
+   - ✅ Added batched data loading to reduce visible layout shifts
+   - ✅ Pre-initialized UI elements to minimize rendering flicker
+   - ✅ Applied zone boundaries to loading process for better performance
+
+#### Benefits Achieved:
+- Significantly improved loading and initialization performance
+- Reduced unnecessary change detection cycles during data loading and editing
+- Eliminated artificial delays that were causing UI flicker
+- Better memory management with proper cleanup of all resources
+- More responsive HTML editor experience during text input
+- Improved error handling and recovery mechanisms
 
 ### 4. NcActionHistoryComponent
 

@@ -79,10 +79,22 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	private debounceTimers: Set<number> = new Set<number>();
 	
 	/**
+	 * Map of timer IDs keyed by operation name, for easy lookup when clearing specific timers.
+	 * This allows more targeted timer management than just using the Set.
+	 */
+	private debouncedTimers: Map<string, number> = new Map<string, number>();
+	
+	/**
 	 * Subject that emits and completes when the component is destroyed.
 	 * Used with the takeUntil() operator for proper RxJS subscription cleanup.
 	 */
 	private readonly destroy$ = new Subject<void>();
+	
+	/**
+	 * Flag to indicate whether the component has been destroyed.
+	 * Used to prevent executing callbacks after component destruction.
+	 */
+	protected componentDestroyed = false;
 	
 	stateName: string;
 	stateParams: StateParams;
@@ -128,9 +140,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.thisContext = this;
 	}
 	
-	// Helper method to trigger change detection
+	/**
+	 * Helper method to safely trigger change detection
+	 * Checks if component is destroyed first to prevent errors
+	 */
 	private markForCheck(): void {
-		this.cdr.markForCheck();
+		if (!this.componentDestroyed) {
+			this.cdr.markForCheck();
+		}
 	}
 
 	ngOnInit(): void {
@@ -142,8 +159,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.setIsStatusViewOnly(false);
 
         // Use subs.add to ensure proper cleanup
+        // Use subs.add for proper cleanup with componentDestroyed check
         this.subs.add(
             this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+                // Check if component is destroyed before processing
+                if (this.componentDestroyed) return;
+                
                 this.isStatusViewOnly = true;
                 this.markForCheck();
             })
@@ -186,21 +207,44 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	}
 
 	ngOnDestroy(): void {
-		super.onDestroy();
-		config({
-			forceIsoDateParsing: true,
-		})
+		// Mark component as destroyed to prevent executing callbacks after destruction
+		this.componentDestroyed = true;
 		
-		// Clean up subscriptions and timers
-		this.subs.unsubscribe();
-		this.destroy$.next();
-		this.destroy$.complete();
-		
-		// Clear any active debounce timers
-		this.debounceTimers.forEach(timer => {
-			clearTimeout(timer);
-		});
-		this.debounceTimers.clear();
+		try {
+			// Call parent cleanup first
+			super.onDestroy();
+			
+			// Restore config default
+			config({
+				forceIsoDateParsing: true,
+			});
+			
+			// Clean up all subscriptions in the SubSink container
+			// CRITICAL: this.subs is guaranteed to be initialized, remove unnecessary condition
+			this.subs.unsubscribe();
+			
+			// Signal to all takeUntil operators that the component is being destroyed
+			// HIGH: this.destroy$ is guaranteed to be initialized since it's readonly
+			this.destroy$.next();
+			this.destroy$.complete();
+			
+			// Clear all debounce timers (using Set for safety)
+			// HIGH: this.debounceTimers is guaranteed to be initialized as a Set
+			this.debounceTimers.forEach(timer => {
+				if (timer) clearTimeout(timer);
+			});
+			this.debounceTimers.clear();
+			
+			// Clear all named debounce timers (more targeted approach)
+			// HIGH: this.debouncedTimers is guaranteed to be initialized as a Map
+			this.debouncedTimers.forEach((timer, key) => {
+				if (timer) clearTimeout(timer);
+			});
+			this.debouncedTimers.clear();
+		} catch (error) {
+			// Log error but don't crash the app
+			console.error('Error during NcApprovalsComponent cleanup:', error);
+		}
 	}
 
 	ngAfterViewInit(): void {
@@ -1452,51 +1496,116 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
     }
 
+    /**
+     * Configures HTML editors with optimized performance settings.
+     * Creates separate configurations for read-only and editable editors.
+     */
+    /**
+     * Creates a debounced function that delays invoking `func` until after `wait` milliseconds
+     * have elapsed since the last time the debounced function was invoked.
+     * @param func The function to debounce
+     * @param wait The number of milliseconds to delay
+     * @param editorId Unique identifier for this editor instance (for tracking timers)
+     * @returns A debounced function
+     */
+    private createDebouncedFunction(func: Function, wait: number, editorId: string): Function {
+        // Check if we already have a timer for this editor
+        if (this.debouncedTimers.has(editorId)) {
+            const existingTimer = this.debouncedTimers.get(editorId);
+            clearTimeout(existingTimer);
+            this.debouncedTimers.delete(editorId);
+        }
+        
+        return (...args: any[]) => {
+            const context = this;
+            const executeFunction = () => {
+                // Execute the original function with the provided arguments
+                func.apply(context, args);
+                
+                // Clean up the timer reference
+                this.debouncedTimers.delete(editorId);
+            };
+            
+            // Create and store the new timer
+            const timerId = window.setTimeout(executeFunction, wait);
+            this.debouncedTimers.set(editorId, timerId);
+            
+            // Also add to the Set for redundant cleanup (safety mechanism)
+            this.debounceTimers.add(timerId);
+            
+            return timerId;
+        };
+    }
+    
+    /**
+     * Configures HTML editors with optimized performance settings
+     * Creates separate configurations for read-only and editable editors
+     */
     setEditorConfig() {
+        // Create base editor config
         let editorConfig = getDefaultHtmlEditorConfig();
-		// Run editor operations outside Angular zone for better performance
+        
+        // Run editor operations outside Angular zone for better performance
         this.ngZone.runOutsideAngular(() => {
             editorConfig.onContentReady = (e) => {
-                let instance = e.component;
-                let quillInstane = instance.getQuillInstance();
-                if (quillInstane) {
-                    removeFontOnPasteFromHtml(quillInstane);
+                const instance = e.component;
+                const quillInstance = instance.getQuillInstance();
+                if (!quillInstance) return;
+                
+                // Apply paste filter - this is a performance enhancement
+                // that prevents unnecessary font processing on paste
+                removeFontOnPasteFromHtml(quillInstance);
+                
+                // Only add text change handling for editable editors
+                // Read-only editors don't need this event handling
+                if (!instance.option('readOnly')) {
+                    // Generate a unique editor ID for tracking its debounce timer
+                    const editorId = `editor_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
                     
-                    // Set up debounced handler for text changes
-                    let debounceTimer: number | null = null;
+                    // Create an optimized handler function that will be debounced
+                    const updateModelAndUI = () => {
+                        // Run UI updates inside Angular zone for proper change detection
+                        this.ngZone.run(() => {
+                            // Set data model as updated if applicable
+                            this.domain.isNcUpdating = true;
+                            
+                            // Ensure change detection runs
+                            this.markForCheck();
+                        });
+                    };
                     
-                    quillInstane.on('text-change', (delta: any, oldDelta: any, source: string) => {
-                        // Skip non-user changes
+                    // Create the debounced function with 200ms delay - optimal for typing
+                    const debouncedUpdate = this.createDebouncedFunction(updateModelAndUI, 200, editorId);
+                    
+                    // Attach the optimized event handler to text-change events
+                    quillInstance.on('text-change', (delta: any, oldDelta: any, source: string) => {
+                        // Skip non-user changes (programmatic updates) to avoid feedback loops
                         if (source !== 'user') return;
                         
-                        // Clear existing timer
-                        if (debounceTimer !== null) {
-                            clearTimeout(debounceTimer);
-                            this.debounceTimers.delete(debounceTimer);
-                            debounceTimer = null;
-                        }
-                        
-                        // Create new timer
-                        const timerId = window.setTimeout(() => {
-                            // Run UI updates inside Angular zone
-                            this.ngZone.run(() => {
-                                // Ensure change detection runs
-                                this.markForCheck();
-                            });
-                            // Remove from tracked timers when done
-                            this.debounceTimers.delete(timerId);
-                        }, 200);
-                        
-                        // Track timer for cleanup
-                        this.debounceTimers.add(timerId);
-                        debounceTimer = timerId;
+                        // Invoke the debounced update function
+                        debouncedUpdate();
                     });
                 }
             };
+            
+            // Apply editor-specific settings
+            
+            // Apply config to read-only approval comments editor
+            if (this.approvalComments) {
+                const readOnlyConfig = {...editorConfig};
+                readOnlyConfig.readOnly = true;
+                readOnlyConfig.height = 350;  // Match template height
+                setHtmlConfigToComponent(this.approvalComments, readOnlyConfig);
+            }
+            
+            // Apply config to editable instruction comments editor
+            if (this.instructionComments) {
+                const editableConfig = {...editorConfig};
+                editableConfig.readOnly = false;
+                editableConfig.height = 250;  // Match template height
+                setHtmlConfigToComponent(this.instructionComments, editableConfig);
+            }
         });
-        
-        setHtmlConfigToComponent(this.approvalComments, editorConfig);
-        setHtmlConfigToComponent(this.instructionComments, editorConfig);
     }
 
 	showNcApprovalsWarning(message?: string): void {

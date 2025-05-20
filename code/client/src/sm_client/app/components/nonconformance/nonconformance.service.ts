@@ -61,7 +61,7 @@ interface CacheItem<T> {
 @Injectable({
     providedIn: "root"
 })
-export class NonconformanceService {    
+export class NonconformanceService {
     // In-memory cache to store data with expiration
     private cache: Map<string, CacheItem<any>> = new Map();
     constructor(private angularDataService: AngularDataService) {
@@ -208,51 +208,6 @@ export class NonconformanceService {
 
     saveCustomElementDataForNc(request: NcCustomDataSaveRequestDTO) {
         return this.angularDataService.saveCustomElementDataForNc(request).pipe(map(result => result.body));
-    }
-
-    /**
-     * Caches data with a specified key and expiration time
-     * @param key - Unique key to identify the data
-     * @param data - The data to cache
-     * @param expirationMs - Time in milliseconds until the cache expires (default: 5 minutes)
-     */
-    cacheData(key: string, data: any, expirationMs: number = 300000): void {
-        const now = Date.now();
-        this.cache.set(key, {
-            data,
-            timestamp: now,
-            expiresAt: now + expirationMs
-        });
-    }
-
-    /**
-     * Retrieves cached data if it exists and isn't expired
-     * @param key - The key to look up in the cache
-     * @returns The cached data or null if not found or expired
-     */
-    getCachedData(key: string): any {
-        const cached = this.cache.get(key);
-        if (!cached) return null;
-
-        // Check if cache is expired
-        if (Date.now() > cached.expiresAt) {
-            this.cache.delete(key);
-            return null;
-        }
-
-        return cached.data;
-    }
-
-    /**
-     * Clears all cached data or specific cached items
-     * @param key - Optional specific key to clear from cache
-     */
-    clearCache(key?: string): void {
-        if (key) {
-            this.cache.delete(key);
-        } else {
-            this.cache.clear();
-        }
     }
 
     updateRecordsToElementsRelation(request: EnableCustomDataCaptureRequestDTO) {
@@ -505,6 +460,51 @@ export class NonconformanceService {
 
     getItemMaster(params: ItemMasterRequestDTO) {
         return this.angularDataService.getItemMaster(params).pipe(map(result => result.body));
+    }
+    
+    /**
+     * Caches data with a specified key and expiration time
+     * @param key - Unique key to identify the data
+     * @param data - The data to cache
+     * @param expirationMs - Time in milliseconds until the cache expires (default: 5 minutes)
+     */
+    cacheData(key: string, data: any, expirationMs: number = 300000): void {
+        const now = Date.now();
+        this.cache.set(key, {
+            data,
+            timestamp: now,
+            expiresAt: now + expirationMs
+        });
+    }
+
+    /**
+     * Retrieves cached data if it exists and isn't expired
+     * @param key - The key to look up in the cache
+     * @returns The cached data or null if not found or expired
+     */
+    getCachedData(key: string): any {
+        const cached = this.cache.get(key);
+        if (!cached) return null;
+
+        // Check if cache is expired
+        if (Date.now() > cached.expiresAt) {
+            this.cache.delete(key);
+            return null;
+        }
+
+        return cached.data;
+    }
+
+    /**
+     * Clears all cached data or specific cached items
+     * @param key - Optional specific key to clear from cache
+     */
+    clearCache(key?: string): void {
+        if (key) {
+            this.cache.delete(key);
+        } else {
+            this.cache.clear();
+        }
     }
 }
 
