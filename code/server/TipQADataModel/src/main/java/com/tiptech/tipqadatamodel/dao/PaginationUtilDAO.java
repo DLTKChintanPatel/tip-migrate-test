@@ -205,7 +205,7 @@ public class PaginationUtilDAO extends BaseDAO {
             }
 
             if (mappedColumn == null) {
-                // #columnName will be replaced later
+                // #columnName will be replaced in the modifyFilterString function
                 dbColumnInfo.append("#").append(columnName);
             } else {
                 Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(mappedColumn);
