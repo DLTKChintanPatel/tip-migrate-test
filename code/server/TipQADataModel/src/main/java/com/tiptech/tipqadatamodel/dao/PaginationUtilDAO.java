@@ -481,6 +481,23 @@ public class PaginationUtilDAO extends BaseDAO {
         return false;
     }
 
+    /**
+     * Prepares a paginated native SQL query with filtering, sorting, and pagination capabilities.
+     * This method constructs a complete SQL query based on the provided parameters and options,
+     * applying filters, sorting criteria, and pagination limits as specified.
+     *
+     * @param qOptions The query options containing selection criteria, lists, and dates to be used in the query.
+     * @param loadOptions A map of options for loading data, including filter, sort, skip, and take parameters.
+     * @param exportingData A flag indicating whether the query is for data export (true) or regular pagination (false).
+     *                     When true, pagination limits are not applied.
+     * @param sql The StringBuilder containing the initial part of the SQL query to be completed.
+     * @param mainCteName The name of the main Common Table Expression (CTE) to be used in the query.
+     * @param defaultOrderByColumn The default column name to use for sorting when no explicit sort options are provided.
+     * @param columnMapping A mapping of display column names to their database representations and properties.
+     * @param modifyFilterString A function to modify the filter string before it's applied to the query, or null if no modification is needed.
+     * @param modifySortQueryString A function to modify the sort query string before it's applied to the query, or null if no modification is needed.
+     * @return A configured NativeQuery object ready for execution, with all parameters set according to the provided options.
+     */
     public NativeQuery<Object[]> preparePaginationQuery(QueryOptionsDTO qOptions, Map<String, String> loadOptions,
                                                         Boolean exportingData, StringBuilder sql,
                                                         String mainCteName, String defaultOrderByColumn,
