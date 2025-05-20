@@ -433,14 +433,121 @@ Performance improvements will be documented as optimizations are implemented and
 - DevExtreme components (optimized configurations)
 - Angular's ChangeDetectionStrategy.OnPush
 
+## Recent Updates
+
+### Progress Update - May 21, 2025: HTML Editor Implementation Best Practices
+
+We've addressed several code review comments and established best practices for HTML editor implementations, with a focus on proper resource management and optimal zone handling. Key improvements include:
+
+#### TipQaUiComponent Improvements
+- Fixed potential memory leaks by properly tracking and cleaning up debounce timers
+- Removed unused map of editor instances 
+- Made dependency injection consistent with Angular best practices
+- Added null checks to prevent potential runtime errors
+- Enhanced event handling with better compatibility for DevExtreme HTML editors
+- Improved typing with proper TypeScript declarations
+
+#### RichTextEditor Architectural Decision
+
+We've made important architectural decisions about rich text editor implementations:
+
+1. **Direct Implementation vs. Service-Based Approach**:
+   - The `TipQaUiComponent` now uses a direct implementation with zone-aware debouncing
+   - This is more performant than using the RichTextEditorService for simple editor scenarios
+   - The `RichTextEditorService` remains available for complex editor configurations 
+   - The service is provided at the application root level through `PerformanceModule.forRoot()`
+
+2. **Guidelines for New HTML Editor Implementations**:
+   
+   **For Simple Editor Scenarios** (most common case):
+   ```typescript
+   // In component:
+   htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
+     const instance = e.component;
+     if (!instance) return;
+     
+     const quillInstance = instance.getQuillInstance();
+     if (!quillInstance) return;
+     
+     // Run outside Angular's zone for better performance
+     this.ngZone.runOutsideAngular(() => {
+       // Set up debounced handler
+       let debounceTimer: number | null = null;
+       
+       quillInstance.on('text-change', (delta, oldDelta, source) => {
+         // Skip non-user changes
+         if (source !== 'user') return;
+         
+         // Clear existing timer
+         if (debounceTimer !== null) {
+           clearTimeout(debounceTimer);
+           this.debounceTimers.delete(debounceTimer);
+           debounceTimer = null;
+         }
+         
+         // Create new timer
+         const timerId = window.setTimeout(() => {
+           // Run UI updates inside Angular zone
+           this.ngZone.run(() => {
+             // Handle content change
+             // Run change detection as needed
+             this.cdr.markForCheck();
+           });
+           this.debounceTimers.delete(timerId);
+         }, 200);
+         
+         // Track timer for cleanup
+         this.debounceTimers.add(timerId);
+         debounceTimer = timerId;
+       });
+     });
+   }
+   
+   // Don't forget cleanup in ngOnDestroy:
+   ngOnDestroy(): void {
+     // Clean up timers
+     this.debounceTimers.forEach(timerId => {
+       clearTimeout(timerId);
+     });
+     this.debounceTimers.clear();
+   }
+   ```
+
+   **For Complex Editor Scenarios** (when configurability is important):
+   ```typescript
+   // In component constructor:
+   constructor(private richTextEditorService: RichTextEditorService) { }
+   
+   // In afterViewInit or similar:
+   setupEditor(): void {
+     this.richTextEditorService.configureEditor(this.editor, {
+       usagePattern: EditorUsagePattern.FULL_EDITING,
+       height: 250,
+       skipSanitizationDuringTyping: true,
+       onContentChanged: (content) => {
+         this.model.content = content;
+       }
+     });
+   }
+   ```
+
+3. **Performance Considerations**:
+   - The direct implementation offers better performance for simple editing scenarios
+   - The service-based approach provides more configuration options but with slight overhead
+   - Both approaches properly manage Angular zones to prevent performance issues
+   - Both approaches implement debouncing to reduce change detection cycles
+   - Both approaches handle proper cleanup to prevent memory leaks
+
+These guidelines will help ensure consistent editor implementations across the application with optimal performance characteristics.
+
 ## Next Steps
 
 With the infrastructure in place and architectural improvements underway, the next steps are:
 
-1. **Start NC module implementation** as a priority:
+1. **Continue NC module implementation** as a priority:
    - Implement OnPush change detection for NC components
    - Apply input debouncing to NC components
-   - Optimize rich text editors in NC components
+   - Continue optimizing rich text editors in NC components
    - Fix remaining grid loading issues in NC components
 
 2. Begin implementation of the Transfer Component Optimization plan
