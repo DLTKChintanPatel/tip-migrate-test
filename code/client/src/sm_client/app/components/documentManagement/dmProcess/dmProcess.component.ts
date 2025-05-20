@@ -1328,27 +1328,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     allowNext(): boolean {
         return this.domain.saveDataDisable;
     }
-
-    // prevRecord(): void {
-    //     this.domain.currentDmRecordIndex--;
-    //     this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    // }
-
-    // nextRecord(): void {
-    //     this.domain.currentDmRecordIndex++;
-    //     this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    // }
-
-    // firstRecord(): void {
-    //     this.domain.currentDmRecordIndex = 0;
-    //     this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    // }
-
-    // lastRecord(): void {
-    //     this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-    //     this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    // }
-
     selectDMGridRow(index: number): void {
         this.domain.currentDmRecordIndex = index;
         this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
