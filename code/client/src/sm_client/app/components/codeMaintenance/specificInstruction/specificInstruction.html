@@ -38,13 +38,13 @@
         <div class="col-md-4 col-sm-4">
             <button id='lockRecordBtn' 
                 class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
-                [hidden]="domain.lockedSn == 0 && !domain.lockedByOther" 
+                [hidden]="domain.lockedSn == 0 && !domain.lockedByOther || domain.accessType != 'E'" 
                 [disabled] = "isNullOrEmpty(domain.currentSelectedSpecificInstructionRecord)">
                     <i class="fa fa-lock fa-lg"></i>
             </button>
             <button id='lockRecordBtn' 
                 class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
-                [hidden]="domain.lockedSn != 0 || domain.lockedByOther" 
+                [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && domain.accessType == 'E'" 
                 [disabled] = "isNullOrEmpty(domain.currentSelectedSpecificInstructionRecord)">
                     <i class="fa fa-unlock fa-lg"></i>
             </button>   

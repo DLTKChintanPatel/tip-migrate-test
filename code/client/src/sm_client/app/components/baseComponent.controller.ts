@@ -2025,7 +2025,7 @@ class BaseComponentController {
     /*Record Lock Start*/
     //Lock Record
     lockRecord(sn: number, domain: any): void {
-        if (domain.lockedSn != domain.currentSelectedSpecificInstructionRecord.specInstSn && !this.recordLockIsProcessing) {
+        if (domain.lockedSn != sn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             this.doLock(sn, domain,).then(()=>{
                 this.recordLockIsProcessing = false;
@@ -2178,29 +2178,34 @@ class BaseComponentController {
     }
 
     //Status check
-    lockStatusCheck(specInstSn: number, notificationService: NotificationService, domain: any): void {
-        this.checkRecordLockStatusbyDomain(specInstSn, domain).then( data => {
+    lockStatusCheck(sn: number, notificationService: NotificationService, domain: any): void {
+        this.checkRecordLockStatusbyDomain(sn, domain).then( data => {
             if (!objectIsEmpty(data)) {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                    this.setScreenReadOnly(domain);
                     let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.manageSubscription(domain.recordLockModuleCode + specInstSn + this.userData.businessUnit, this, domain.topicSubscribers, notificationService);
+                    this.manageSubscription(domain.recordLockModuleCode + sn + this.userData.businessUnit, this, domain.topicSubscribers, notificationService);
                 }
             }
         });
     }
 
-    checkRecordLockStatusbyDomain(specInstSn: number, domain: any): Promise<RecordLockStatusDTO> {
+    unsubscribeRecord(sn: number, notificationService: NotificationService, domain: any): void {
+        notificationService.unsubscribe(domain.recordLockModuleCode + sn + this.userData.businessUnit, this);
+    }
+
+    checkRecordLockStatusbyDomain(sn: number, domain: any): Promise<RecordLockStatusDTO> {
         let previouslock = lodash.cloneDeep(domain.lockedByOther);
         domain.lockedByOther = false;
         domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
-            "lockSN":       specInstSn,
+            "lockSN":       sn,
             "moduleCode":   domain.recordLockModuleCode
         };
         return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(result => result.body))).then( data => {
@@ -2213,7 +2218,7 @@ class BaseComponentController {
                     if (data.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                return this.updateRecordLockWithNewSessionByDomain(specInstSn, domain).then(() => {
+                                return this.updateRecordLockWithNewSessionByDomain(sn, domain).then(() => {
                                     return data;
                                 });
                             } else {
@@ -2222,7 +2227,7 @@ class BaseComponentController {
                             return data;
                         });
                     } else {
-                        this.updateLockStatus(specInstSn, false, domain);
+                        this.updateLockStatus(sn, false, domain);
                     }
                 } else {
                     this.updateLockStatus(0, false, domain);

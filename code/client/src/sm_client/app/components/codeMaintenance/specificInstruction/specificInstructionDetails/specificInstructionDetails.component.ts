@@ -155,6 +155,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain = specificInstructionDomain;
         this.angularDataService = angularDataService;
         this.domain.reactivateDisable = false;
+        this.domain.screenIsViewOnly = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.uiRouter = uiRouter;
         this.angularDataService = angularDataService;
@@ -235,10 +236,20 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.performPostNavigationOperationOnMfgPlan(self);
         });
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.domain.screenIsViewOnly = true;
+            self.checkForEditable();
+        });
+
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.performPostNavigationOperationOnMfgPlan(self);
             this.initAttachmentBars();
             this.getSpecificInstructionForPlan("Details",this);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -287,7 +298,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         } else {
             this.initializeVariables();
         }
-        this.lockStatusCheck(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain)
+        if (this.domain.currentSelectedSpecificInstructionRecord && this.domain.currentSelectedSpecificInstructionRecord.specInstSn > 0) {
+            this.lockStatusCheck(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain)
+        }
     }
 
     ngAfterViewChecked(): void {
@@ -538,7 +551,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
 
     checkForEditable () {
-        this.domain.screenIsViewOnly = false;
         if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
@@ -551,7 +563,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
                 || (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
                 || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-                || !this.canEditSpecInst();
+                || !this.canEditSpecInst()
+                || this.domain.screenIsViewOnly;
             this.domain.deleteDisable = this.domain.screenIsViewOnly;
             this.domain.recreateDisable = this.domain.accessType != 'E' || this.domain.screenIsViewOnly;
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
@@ -979,6 +992,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.isNew = false;
                         this.domain.saveDataDisable = true;
                         console.log( "NO DATA CHANGES" );
+                        if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                            this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
+                        }
                     } else if ( data.message ) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal("#specificInstructionDetailsWarningModal");
@@ -1008,6 +1024,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.isSpecficInstructionAddToPlan = false;
                         this.isSpecificInstructionCommentUpdated = false;
                         this.domain.cancelDataModified(this);
+                        if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                            this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
+                        }
                         this.updateDmWhereUsedList();
                     }
                 } );
@@ -2143,6 +2162,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
+                if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                    this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
+                }
+                if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn && this.notificationService) {
+                    this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                }
                 break;
         }
         return true;
