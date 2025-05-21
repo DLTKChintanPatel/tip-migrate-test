@@ -9503,6 +9503,9 @@ public class ShopFloorService {
                                                                             String operationCode, long stepOrder, long stepOrderSub,
                                                                             boolean ignoreAltOperationFilter, Session session) {
         GWorkOrders gWorkOrders = session != null ? workOrderDAO.getGWorkOrder(session, workOrder, businessUnit) : workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        if (gWorkOrders == null || "CMP".equals(gWorkOrders.getWorkOrderStatus()) || "CLS".equals(gWorkOrders.getWorkOrderStatus())) {
+            return null;
+        }
         List<GWorkOrderOperationSteps> operationList = session != null ?
                 workOrderDAO.getGWorkOrderOperationSteps(session, workOrder, businessUnit, gWorkOrders.getRouteRev(), ignoreAltOperationFilter)
                 : workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit, gWorkOrders.getRouteRev(), ignoreAltOperationFilter);
@@ -9518,7 +9521,8 @@ public class ShopFloorService {
                 }
                 continue;
             } else {
-                if ("N".equals(opStep.getLaunchExternalType()) && !"C".equals(opStep.getOperationStatus())) {
+                String opType = opStep.getLaunchExternalType();
+                if (("N".equals(opType) || "P".equals(opType)) && !"C".equals(opStep.getOperationStatus())) {
                     incompleteManufacturingStep = true;
                 }
             }
@@ -9526,7 +9530,7 @@ public class ShopFloorService {
                 if (!currentStepFound) {
                     incompleteManufacturingStep = false;
                 } else {
-                    return incompleteManufacturingStep ? null : opStep;
+                    return (incompleteManufacturingStep || "C".equals(opStep.getOperationStatus())) ? null : opStep;
                 }
             }
         }
