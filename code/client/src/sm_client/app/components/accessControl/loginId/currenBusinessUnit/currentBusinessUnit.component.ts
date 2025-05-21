@@ -332,18 +332,20 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     buAccessChange(e: any) {
-        if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
-            if(e.value === false && !this.firstCall) {
-             let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
-             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-             this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
-             e.component.option("value", true);
-           }
-        } else {
-            this.currentBusinessUnitDataChanged();
+        if(e.event) {
+            if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
+                if(e.value === false && !this.firstCall) {
+                let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
+                e.component.option("value", true);
+            }
+            } else {
+                this.currentBusinessUnitDataChanged();
+            }
+            this.allowEditMode = true;
+            this.firstCall = false;
         }
-        this.allowEditMode = true;
-        this.firstCall = false;
     }
 
     textBoxValueChanged(e: any) {
