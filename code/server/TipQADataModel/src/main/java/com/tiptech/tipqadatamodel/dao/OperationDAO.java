@@ -1604,11 +1604,11 @@ public class OperationDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT DISTINCT OP_CRIT_REQ_TOOLS.* FROM OP_CRIT_REQ_TOOLS\n" +
-                "LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n" +
+                "LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString() +
                 "ON OP_CRIT_REQ_TOOLS.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n" +
                 "AND OP_CRIT_REQ_TOOLS.REVISION = G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION \n" +
                 "AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN (SELECT MAX(STEP_SN)\n" +
-                "       FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 "+getNolockString()+"\n" +
+                "       FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 "+getNolockString() +
                 "       WHERE G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = :workOrder \n" +
                 "       AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN (:businessUnitList) \n" +
                 "       GROUP BY GROUP_ID)\n" +
