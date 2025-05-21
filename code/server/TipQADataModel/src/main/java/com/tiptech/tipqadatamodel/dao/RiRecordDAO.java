@@ -570,21 +570,21 @@ public class RiRecordDAO extends BaseDAO{
         if(!isNullorEmpty(req.getReceiverNumber())){
             if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")){
                 sql.append("    AND RECEIVER_NUM LIKE :receiverNum \n");
-            }else{
+            } else{
                 sql.append("    AND RECEIVER_NUM = :receiverNum \n");
             }
         }
         if(!isNullorEmpty(req.getPartNumber())){
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
                 sql.append("    AND PART_NUMBER LIKE :partNumber \n");
-            }else{
+            } else{
                 sql.append("    AND PART_NUMBER = :partNumber \n");
             }
         }
         if(!isNullorEmpty(req.getPoNumber())){
             if(req.getPoNumber().contains("%") || req.getPoNumber().contains("_")){
                 sql.append("    AND PO_NUMBER LIKE :poNumber \n");
-            }else{
+            } else{
                 sql.append("    AND PO_NUMBER = :poNumber \n");
             }
         }
@@ -594,7 +594,7 @@ public class RiRecordDAO extends BaseDAO{
         if(!isNullorEmpty(req.getSupplier())){
             if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
                 sql.append("    AND SUPPLIER LIKE :supplier \n");
-            }else{
+            } else{
                 sql.append("    AND SUPPLIER = :supplier \n");
             }
         }
@@ -603,15 +603,15 @@ public class RiRecordDAO extends BaseDAO{
         }
         if(!isNullorEmpty(req.getInspectedBy())){
             if(req.getInspectedBy().contains("%") || req.getInspectedBy().contains("_")){
-                sql.append("    AND INSP_BY LIKE :inspBy \n");
-            }else{
-                sql.append("    AND INSP_BY = :inspBy \n");
+                sql.append("    AND UPPER(INSP_BY) LIKE UPPER(:inspBy) \n");
+            } else{
+                sql.append("    AND UPPER(INSP_BY) = UPPER(:inspBy) \n");
             }
         }
         if(!isNullorEmpty(req.getProject())){
             if(req.getProject().contains("%") || req.getProject().contains("_")){
                 sql.append("    AND WDS_PROJECT LIKE :wdsProject \n");
-            }else{
+            } else{
                 sql.append("    AND WDS_PROJECT = :wdsProject \n");
             }
         }
@@ -628,35 +628,35 @@ public class RiRecordDAO extends BaseDAO{
         if(!isNullorEmpty(req.getCommodityCode())){
             if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")){
                 sql.append("    AND COMM_REF_NUM LIKE :commRefNum \n");
-            }else{
+            } else{
                 sql.append("    AND COMM_REF_NUM = :commRefNum \n");
             }
         }
         if(!isNullorEmpty(req.getPartGroup())){
             if(req.getPartGroup().contains("%") || req.getPartGroup().contains("_")){
                 sql.append("    AND PART_GROUP LIKE :partGroup \n");
-            }else{
+            } else{
                 sql.append("    AND PART_GROUP = :partGroup \n");
             }
         }
         if(!isNullorEmpty(req.getProgramCode())){
             if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")){
                 sql.append("    AND PROGRAM_CODE LIKE :programCode \n");
-            }else{
+            } else{
                 sql.append("    AND PROGRAM_CODE = :programCode \n");
             }
         }
         if(!isNullorEmpty(req.getPartCriticalityCode())){
             if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")){
                 sql.append("    AND PART_CRITICALITY_CODE LIKE :partCriticalityCode \n");
-            }else{
+            } else{
                 sql.append("    AND PART_CRITICALITY_CODE = :partCriticalityCode \n");
             }
         }
         if(!isNullorEmpty(req.getCustomer())){
             if(req.getCustomer().contains("%") || req.getCustomer().contains("_")){
                 sql.append("    AND CUSTOMER_NUMBER LIKE :customerNumber \n");
-            }else{
+            } else{
                 sql.append("    AND CUSTOMER_NUMBER = :customerNumber \n");
             }
         }
