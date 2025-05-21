@@ -24,8 +24,6 @@ export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_R
 
 type modifiedType = "amRecord";
 export interface AmRecordAndDescriptionDTOModified extends AmRecordAndDescriptionDTO {
-    locationCodeList?: string[],
-    factoryCodeList?: string[],
     fracasIdentifierList?: string[],
     supplierList?: string[],
     siteCodeList?: string[],
@@ -52,9 +50,7 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
     dateAuditDue: string;
     businessUnit: string;
     isBuIndependent: boolean;
-    locationCodes: string[];
     fracasIdentifierList: string[];
-    factoryCodes: string[];
     defaultContacts: SupplierContactDTO[];
     currentAuditRecordIndex: number;
     lockedSn: number;
@@ -132,9 +128,7 @@ export class AuditProcessDomain extends PaginatedGridDomain<AuditListResultDTO, 
         this.auditCriteriaAndDetails = null;
         this.allAttachmentBarSettings = [];
         this.amRecord = {};
-        this.locationCodes = [];
         this.fracasIdentifierList = [];
-        this.factoryCodes = [];
         this.addCol = { "active": { 'val': true, 'display': 'ACTIVE' } };
         this.initGridStateInfo();
     }

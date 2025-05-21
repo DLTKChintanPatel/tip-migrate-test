@@ -945,7 +945,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     updateIsApprovalStatus() {
-        if (this.mdManufacturingPlanDomain.currentSelectedRecord && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED") {
+        if (this.uiRouter.globals.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode') && this.mdManufacturingPlanDomain.currentSelectedRecord && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED") {
             this.isPlanApproved = true;
         } else {
             this.isPlanApproved = false;

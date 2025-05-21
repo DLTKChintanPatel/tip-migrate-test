@@ -291,7 +291,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
     ncTaskTemplateCodeText: string;
     ncTaskPlanGridData: NcTaskPlanExtended[];
-    readOnlyForSupplierRestrictedUser: boolean;
     thisContext: NcDiscrepancyComponent;
     isCreateApprovalGroup: boolean;
     splittedWarningMsgs: string[];
@@ -385,7 +384,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.initAttachmentBars();
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.ncRecordChangedEvent();
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
@@ -1417,7 +1416,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         // this.lookUpUIElementById.get(element).isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         if (readOnlyValue == 'T' || (this.ncRecord && ((this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
                 || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
-                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))) {
+                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))
+                || this.domain.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
             if(this.lookUpUIElementById.get(element).attachmentSettings){
                 this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = true;
@@ -1559,7 +1559,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             setTimeout(() => this.enableDisableFields());
         }
         if (this.ncRecord) {
-            if (this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd) {
+            if(this.domain.readOnlyForSupplierRestrictedUser) {
+                this.domain.setProcessEnabled(false);
+            } else if (this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' && this.screenPermWpd) {
                 this.domain.setProcessEnabled(true);
             } else if (this.ncPwAdmin.allowProcPre != 'T' && this.ncRecord.ncStatus == 'WPD') {
                 this.domain.setProcessEnabled(false);
@@ -2587,7 +2589,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     canDeleteLetter(): boolean {
-        return this.canEditThisStatus && this.currentLetterScope.currentNumber > -1;
+        return this.canEditThisStatus && this.currentLetterScope.currentNumber > -1 && !this.domain.readOnlyForSupplierRestrictedUser;
     }
 
     handleDefaultDiscrepancyDesc(discrepancyDesc: string): void {
@@ -3127,7 +3129,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
                     }
                     let canEditThisStatus = usrStatEdit && this.canEditWithoutReverse;
-                    let isScreenViewOnly = !this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold());
+                    let isScreenViewOnly = !this.userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold());
                     if (isScreenViewOnly) {
                         this.setScreenViewOnly(canEditThisStatus);
                     }

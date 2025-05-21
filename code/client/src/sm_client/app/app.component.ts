@@ -899,7 +899,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.angularDataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
             this.angularDataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
                 console.log("NEW User Data", result);
-                if (result.message) {
+                if (result.message && result.messageType != 'INFO') {
                     hideModal("#selectBU");
                     hideModal("#buChangeFailed");
                 } else {
@@ -5036,6 +5036,13 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.fmetype.fmetypelist",
                                         "parentName": "app.fmetype",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeType')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('FMEfrmNotificationTemplate1111'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.fmenotificationtemplate",
+                                        "parentName": "app.fmenotificationtemplate",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmNotificationTemplate1111')
                                     }
                                 ]
                             }
@@ -5134,6 +5141,13 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.rsktype.rsktypelist",
                                         "parentName": "app.rsktype",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskType1124 ? this.userData.menuAccessMap.RSKfrmRskType1124.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('RSKfrmNotificationTemplate1124'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.rskNotificationTemplate",
+                                        "parentName": "app.rskNotificationTemplate",
+                                        "accessType": this.getMenuAccessMatch('RSKfrmNotificationTemplate1124')
                                     }
                                 ]
                             }

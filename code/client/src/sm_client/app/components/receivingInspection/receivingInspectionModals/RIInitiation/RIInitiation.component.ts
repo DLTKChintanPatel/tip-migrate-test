@@ -373,7 +373,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "vnumber":                   this.domain.currentSelectedRI.supplier,
             "siteCode":                  this.domain.currentSelectedRI.siteCode,
             "manufacturer":              this.domain.currentSelectedRI.manufacturer,
-            "includeMbu":                this.userData.businessUnitObj && this.userData.businessUnitObj.controlInspectionsAtMbu && this.userData.businessUnitObj.controlInspectionsAtMbu == 'T' ? true : false,
+            "includeMbu":                this.userData?.businessUnitObj?.controlInspectionsAtMbu == 'T',
             "filterWithFirstRcptKeyRel": true
         };
         let faiPromise = firstValueFrom(this.angularDataService.queryRiFai(params).pipe(map(response => response.body))).then( result => {
@@ -604,7 +604,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "elementType":    "input",
                 "displayLabelID": "PART_REVISION",
                 "isVisible":      true,
-                "isReadOnly":     this.isFieldsReadOnly || this.domain.riSetup.allowModPartRev == 'F',
+                "isReadOnly":     this.isFieldsReadOnly || this.domain.riSetup.ignorePartRev == "T" || this.domain.riSetup.allowModPartRev == 'F',
                 "isRequired":     false,
                 "drawRedBorder":  this.domain.drawRedBorderRiIdent['partRevision'],
                 "dataSource":     this.inspectionParams,

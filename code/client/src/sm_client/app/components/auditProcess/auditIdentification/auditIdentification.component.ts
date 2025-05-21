@@ -13,7 +13,7 @@ import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/t
 import { isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { dateToFrmtDate, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
@@ -48,7 +48,6 @@ import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/info
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
-import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
 import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { ReassignAuditResponseDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditResponseDTO.model';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
@@ -65,12 +64,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
-import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
-import { AuditListComponent } from '../auditList/auditList.component';
-import { Subscription } from 'rxjs';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
+import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
 
 type SetParamsType = {
     supplier?: string,
@@ -106,7 +103,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     fromAssignedTo: boolean;
     fromToBeAudited: boolean;
     supplierMRUValues: string[];
-    amsn: string;
+    amsn: number;
     standardAuditObjectiveAttachSettings: TipAttachmentSettings;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     receiving: boolean;
@@ -133,11 +130,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     partNumberListGenericName: string;
     gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>;
     isNcViewOnly: boolean;
-    isSupplierReadOnly: boolean;
-    isSiteCodeReadOnly: boolean;
-    isProjectReadOnly: boolean;
-    isLocationCodeReadOnly: boolean;
-    isFactoryCodeReadOnly: boolean;
     isLocationCodeReq: boolean;
     isSupplierReq: boolean;
     isFactoryCodeReq: boolean;
@@ -322,7 +314,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
-        this.loadAndPopulateCodesInDomain();
+        this.loadFracasIdentifier();
 
         this.subscribeToEventQueueService(this.domain, 'AM_RECORD_CHANGED', () => {
             this.dataChanged = false;
@@ -642,8 +634,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
     updateViews() {
-        this.updateLocationList();
-        this.updateFactoryCodeList();
         this.updateFracasIdentifierList();
         this.populateSiteCodes();
         this.setEmptyDataSourceIfNullAndDefaultValues();
@@ -664,18 +654,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    updateLocationList() {
-        this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes;
-        this.auditIdentificationData.amRecord.locationCodeList.sort();
-    }
-
-    updateFactoryCodeList() {
-        this.auditIdentificationData.amRecord.factoryCodeList = this.domain.factoryCodes;
-    }
-
     updateFracasIdentifierList() {
         this.auditIdentificationData.amRecord.fracasIdentifierList = this.domain.fracasIdentifierList;
-        this.auditIdentificationData.amRecord.locationCodeList.sort();
+        this.auditIdentificationData.amRecord.fracasIdentifierList.sort((a, b) => a.localeCompare(b));
     }
 
     populateSiteCodes() {
@@ -1192,12 +1173,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.standardView = [
             {
                 "id":                      "location",
-                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "LOCATION_CODE",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.auditIdentificationData.amRecord,
-                "dropdownselection":       "locationCodeList",
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "location",
                 "ngClickEvent":            this.openLocationFindForm.bind(this),
@@ -1212,15 +1192,14 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             },
             {
                 "id":                      "factoryCode",
-                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "FACTORY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              this.setFieldReadOnlyStatus(),
-                "dataSource":             this.auditIdentificationData.amRecord,
-                "dropdownselection":       "factoryCodeList",
+                "dataSource":              this.auditIdentificationData.amRecord,
                 "ngChangeEvent":           this.dataUpdated.bind(this),
                 "bindValue":               "factoryCode",
-                "ngClickEvent":            this.openAmFactoryFindForm.bind(this),
+                "ngClickEvent":            this.openFactoryFindForm.bind(this),
                 "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1507,7 +1486,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 });
         } else if ((!auditParams?.amsn || auditParams?.amsn == 0) && auditParams?.auditType) {
             let auditType = this.domain.getAmType();
-            let data = {
+            let data: AuditIdentificationResponseDTO = {
                 "amAuditToCommCodeTabDTO": [],
                 "amAuditToPartNumTabDTO":  [],
                 "amAuditToPgrpTabDTO":     [],
@@ -1523,7 +1502,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     "assignedTo":     this.userData.loginId,
                     "customerName":   "",
                 },
-                "objCommentText": ""
+                "objCommentText": "",
+                "fracasIdentifierList": this.domain.fracasIdentifierList
             };
             let loadDataPromise: Promise<string> = Promise.resolve("");
             if(!isNullOrEmptyString(data.amRecord.customerNumber)) {
@@ -1613,16 +1593,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
-    bindDataToScreen(data, dontClearDataChanged: boolean = false) {
+    bindDataToScreen(data: AuditIdentificationResponseDTO, dontClearDataChanged: boolean = false): void {
         this.assignDataToElements(data, dontClearDataChanged);
-        this.loadAndPopulateCodesInDomain();
         this.loadUILayoutIdentification(data.amRecord.auditType, data.amRecord.auditTypeRev);
         this.updateViews();
         this.clearRecordChanged();
         super.setHeaderInfo(data.amRecord);
     }
 
-    assignDataToElements(data, dontClearDataChanged: boolean) {
+    assignDataToElements(data: AuditIdentificationResponseDTO, dontClearDataChanged: boolean): void {
         data.amRecord.scheduledDate = data.amRecord.scheduledDate ? ((typeof data.amRecord.scheduledDate) == "string" ? frmtDateToDate(data.amRecord.scheduledDate) : dateToFrmtDate(data.amRecord.scheduledDate)) : data.amRecord.scheduledDate;
         data.amRecord.dateApproved = data.amRecord.dateApproved ? ((typeof data.amRecord.dateApproved) == "string" ? frmtDateToDate(data.amRecord.dateApproved) : dateToFrmtDate(data.amRecord.dateApproved)) : data.amRecord.dateApproved;
         data.amRecord.dateCompleted = data.amRecord.dateCompleted ? ((typeof data.amRecord.dateCompleted) == "string" ? frmtDateToDate(data.amRecord.dateCompleted) : dateToFrmtDate(data.amRecord.dateCompleted)) : data.amRecord.dateCompleted;
@@ -1643,6 +1622,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
         this.amRecord = data.amRecord;
         this.amsn = data.amRecord.amsn;
+        this.domain.fracasIdentifierList = this.auditIdentificationData.fracasIdentifierList;
         this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
         this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
@@ -1900,15 +1880,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             }
 
             if (this.auditIdentificationData.amRecord.dateCompleted) {
-                this.auditIdentificationData.amRecord.dateCompleted = frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateCompleted, true);
+                this.auditIdentificationData.amRecord.dateCompleted = dateToFrmtDateDetailedWithoutAmPm(this.auditIdentificationData.amRecord.dateCompleted, true);
             }
 
             if (this.auditIdentificationData.amRecord.dateStarted) {
-                this.auditIdentificationData.amRecord.dateStarted = frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateStarted, true);
+                this.auditIdentificationData.amRecord.dateStarted = dateToFrmtDateDetailedWithoutAmPm(this.auditIdentificationData.amRecord.dateStarted, true);
             }
 
             if (this.auditIdentificationData.amRecord.dateModified) {
-                this.auditIdentificationData.amRecord.dateModified = frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateModified, true);
+                this.auditIdentificationData.amRecord.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.auditIdentificationData.amRecord.dateModified, true);
             }
 
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
@@ -2188,7 +2168,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let params: AuditIdentificationRequestDTO | SaveAuditRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
-                "amSn":         Number.parseInt(this.amsn)
+                "amSn":        this.amsn
             };
             $log.info('params: ' + params);
             this.auditProcessService.unlockAudit(params, cleanup).subscribe();
@@ -2635,31 +2615,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
         this.previewSiteCodeList = this.auditIdentificationData.amRecord.siteCodeList;
 
-        this.isSupplierReadOnly = false;
-        if (this.setParams.supplier && this.setParams.supplier.trim() != "") {
-            this.isSupplierReadOnly = true;
-        }
-
-        this.isSiteCodeReadOnly = false;
-        if (this.setParams.siteCode && this.setParams.siteCode.trim() != "") {
-            this.isSiteCodeReadOnly = true;
-        }
-
-        this.isProjectReadOnly = false;
-        if (this.setParams.project && this.setParams.project.trim() != "") {
-            this.isProjectReadOnly = true;
-        }
-
-        this.isLocationCodeReadOnly = false;
-        if (this.setParams.locationCode && this.setParams.locationCode.trim() != "") {
-            this.isLocationCodeReadOnly = true;
-        }
-
-        this.isFactoryCodeReadOnly = false;
-        if (this.setParams.factoryCode && this.setParams.factoryCode.trim() != "") {
-            this.isFactoryCodeReadOnly = true;
-        }
-
         this.isLocationCodeReq = false;
         if (this.amTypeData?.locationValidate == 'V') {
             this.isLocationCodeReq = true;
@@ -2829,16 +2784,16 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     //factory find form
-    openAmFactoryFindForm() {
-        let useLocationToFactoryRel = this.domain.getAmType().useLocationFactoryRel=='T'
+    openFactoryFindForm() {
+        const locationCode = this.domain.getAmType()?.useLocationFactoryRel == 'T' ? this.getLocationCode() : null;
         this.factoryFindForm.loadComponent().then(component => {
-            component.showFindForm("AM", false, useLocationToFactoryRel ? this.auditIdentificationData.amRecord.location : null)
+            component.showFindForm("AM", false, locationCode)
         });
     }
 
     factoryFindFormGridClickOK(rows: FactoryFindFormEvent) {
         if (lodash.size(rows) > 0) {
-            this.auditIdentificationData.amRecord.factoryCode = rows[0].factoryCode;
+            this.setFactoryCode(rows[0].factoryCode);
             this.locationCodeOrFactoryCodeChanged();
         }
     }
@@ -2855,38 +2810,66 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     locationFindFormGridClickOK(rows: LocationFindFormEvent) {
         if (lodash.size(rows) > 0) {
-            this.auditIdentificationData.amRecord.location = rows[0].locateCode;
+            this.setLocationCode(rows[0].locateCode);
             this.locationCodeOrFactoryCodeChanged();
         }
     }
 
-    locationCodeOrFactoryCodeChanged(){
-        let self = this;
-        if(self.domain.getAmType()?.useLocationFactoryRel=='T'){
-            if(!isNullOrEmptyString(self.auditIdentificationData.amRecord.factoryCode) && !isNullOrEmptyString(self.auditIdentificationData.amRecord.location)){
-                let params: LocationCodeListRequestDTO = {
-                    locateCode:     self.auditIdentificationData.amRecord.location,
-                    appliesToAm:    'T',
-                    businessUnit:   self.userData.businessUnit,
-                    queryLbu:       false,
-                }
-                self.auditIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
-                    if (data.message) {
-                        let warningMessage = self.getVariMessage(data.message);
-                        self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList;
-                        let isMatchFound = relations.some(relation => relation.factoryCode == self.auditIdentificationData.amRecord.factoryCode);
-                        if(!isMatchFound){
-                            self.auditIdentificationData.amRecord.factoryCode = "";
-                            let warningMessage = self.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
-                            self.tipSharedService.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                    }
-                });
-            }
-        }
+    locationCodeOrFactoryCodeChanged(): void {
         this.dataUpdated();
+        if (this.domain.getAmType()?.useLocationFactoryRel != 'T') {
+            return;
+        }
+        const factoryCode = this.getFactoryCode();
+        const locationCode = this.getLocationCode();
+        if (isNullOrEmptyString(factoryCode) || isNullOrEmptyString(locationCode)) {
+            return;
+        }
+        const params: LocationCodeListRequestDTO = {
+            locateCode:      locationCode,
+            businessUnit:    this.userData.businessUnit,
+        }
+        this.auditIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                const isMatchFound = data.locationFactoryRelList?.some(relation => relation.factoryCode == factoryCode);
+                if (!isMatchFound) {
+                    this.setFactoryCode('');
+                    this.showMessageBox('FACTORY_INVALID_AGAINST_LOCATION', this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
+    }
+
+    getLocationCode(): string {
+        if (this.isFromInitiate || this.isFromPreview) {
+            return this.setParams.locationCode;
+        }
+        return this.auditIdentificationData.amRecord.location;
+    }
+
+    setLocationCode(locationCode: string): void {
+        if (this.isFromInitiate || this.isFromPreview) {
+            this.setParams.locationCode = locationCode;
+        } else {
+            this.auditIdentificationData.amRecord.location = locationCode;
+        }
+    }
+
+    getFactoryCode(): string {
+        if (this.isFromInitiate || this.isFromPreview) {
+            return this.setParams.factoryCode;
+        }
+        return this.auditIdentificationData.amRecord.factoryCode;
+    }
+
+    setFactoryCode(factoryCode: string): void {
+        if (this.isFromInitiate || this.isFromPreview) {
+            this.setParams.factoryCode = factoryCode;
+        } else {
+            this.auditIdentificationData.amRecord.factoryCode = factoryCode;
+        }
     }
 
     drilldownApprovedBy() {

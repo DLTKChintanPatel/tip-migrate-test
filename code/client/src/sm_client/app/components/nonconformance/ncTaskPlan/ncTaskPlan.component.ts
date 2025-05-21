@@ -186,7 +186,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         };
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.cancelAndNavBack();
+            this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
+                this.cancelAndNavBack();
+            });
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
