@@ -118,6 +118,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -809,6 +811,35 @@ public class InterfaceToTipQaDataService {
         return bomListGroupByUlPart;
     }
 
+    // Helper method to group work orders for batch processing
+    /**
+     * Original method kept for backward compatibility
+     */
+    Map<String, List<StgWorkOrder>> getMappedWorkOrderList(List<StgWorkOrder> stgWorkOrders) {
+        return getMappedWorkOrderListConcurrent(stgWorkOrders);
+    }
+
+    /**
+     * Groups work orders by part number using concurrent collections for thread safety
+     * @param stgWorkOrders The list of work orders to group
+     * @return A ConcurrentHashMap where keys are part numbers and values are lists of work orders
+     */
+    Map<String, List<StgWorkOrder>> getMappedWorkOrderListConcurrent(List<StgWorkOrder> stgWorkOrders) {
+        if (stgWorkOrders == null || stgWorkOrders.isEmpty()) {
+            return new ConcurrentHashMap<>();
+        }
+        
+        ConcurrentHashMap<String, List<StgWorkOrder>> workOrdersGroupedByPartNumber = new ConcurrentHashMap<>();
+        
+        for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
+            String key = !isNullorEmpty(stgWorkOrder.getPartNumber()) ? stgWorkOrder.getPartNumber() : "N/A";
+            workOrdersGroupedByPartNumber.computeIfAbsent(key, k -> 
+                Collections.synchronizedList(new ArrayList<>())).add(stgWorkOrder);
+        }
+        
+        return workOrdersGroupedByPartNumber;
+    }
+
 
     public Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO, boolean isWOSubAgent) throws Exception {
         Boolean response = false;
@@ -1095,6 +1126,244 @@ public class InterfaceToTipQaDataService {
             }
         }
         agentLog.pushAgentLog(logs, true);
+    }
+
+    private void processStgWorkOrderTask(List<StgWorkOrder> stgWorkOrders, InterfaceAgentLogDTO interfaceAgentLogDTO,
+                                         AtomicBoolean hasErrors, AtomicInteger processedCount,
+                                         ConcurrentLinkedQueue<String> workOrderUpdateList, ConcurrentLinkedQueue<String> qtyUpdatedWoList,
+                                         ConcurrentLinkedQueue<Pair<StgWorkOrder, Boolean>> stgWorkOrdersPairForSn,
+                                         ConcurrentHashMap<String, GItemMaster> itemMasterCache,
+                                         ConcurrentHashMap<String, GItemMasterExt> itemMasterExtCache,
+                                         AtomicInteger cacheHits, AtomicInteger cacheMisses,
+                                         GBusinessUnit businessUnitObject, List<String> businessUnitList) throws Exception {
+        
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        
+        // Use ConcurrentLinkedQueue for thread-safe log collection with precise timestamp ordering
+        List<AgentLogDTO> threadLocalLogs = Collections.synchronizedList(new ArrayList<>());
+        
+        // businessUnitObject and businessUnitList are passed in from parent method to avoid redundant DB calls
+        
+        for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
+            if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                break;
+            }
+            
+            String uniqueIdentifier = "Work Order record - workOrder: " + stgWorkOrder.getWorkOrder();
+            
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, threadLocalLogs);
+            boolean hasSavedWorkOrder = false;
+            boolean responseStgWorkOrder = false;
+            GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
+            Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
+            
+            if (!newRecord && skipProcessOfWipOrCmpWO(stgWorkOrder.getWorkOrderStatus(), workOrder.getWorkOrderStatus(), businessUnitObject)) {
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus()), threadLocalLogs);
+                stgWorkOrder.setrStatus("C");
+                stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs);
+                continue;
+            }
+            
+            // Using ConcurrentLinkedQueue - no need for synchronization
+            if (!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
+                qtyUpdatedWoList.add(stgWorkOrder.getWorkOrder());
+            }
+            
+            // Using ConcurrentLinkedQueue - no need for synchronization
+            if (!newRecord) {
+                workOrderUpdateList.add(workOrder.getWorkOrder());
+            }
+            
+            if ("A".equals(workOrder.getRStatus())) {
+                /** transType -
+                 A=Add
+                 U=Update - If the record does not exist, then it will act as an "A" (add).
+                 D=Delete
+                 */
+                if ("D".equals(stgWorkOrder.getTransType()) && !newRecord) {
+                    workOrder.setRStatus("I");  //Inactivate the Work Order in main table
+                }
+                
+                StgWorkOrderRouteHeader routeHeader = getWoRoutingHeader(agentInfo, logId, threadLocalLogs, stgWorkOrder.getWorkOrder(),
+                        businessUnit);
+                boolean routingExists = routeHeader != null;
+                // Use cached GItemMaster if available or fetch and cache it
+                String partNumberKey = stgWorkOrder.getPartNumber() + "_" + businessUnit;
+                boolean cacheContainsKey = itemMasterCache.containsKey(partNumberKey);
+                // Count cache hit if it's already in the cache
+                if (cacheContainsKey) cacheHits.incrementAndGet();
+                
+                // Create final copy of flag for lambda
+                final boolean finalCacheContainsKey = cacheContainsKey;
+                
+                GItemMaster gItemMaster = itemMasterCache.computeIfAbsent(partNumberKey, key -> {
+                    // Count cache miss
+                    if (!finalCacheContainsKey) cacheMisses.incrementAndGet();
+                    try {
+                        return stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
+                    } catch (Exception e) {
+                        logger.error("Error fetching GItemMaster for part number: " + stgWorkOrder.getPartNumber(), e);
+                        return null;
+                    }
+                });
+                
+                // Use cached GItemMasterExt if available or fetch and cache it
+                GItemMasterExt gItemMasterExt = new GItemMasterExt();
+                if (gItemMaster != null) {
+                    String extKey = stgWorkOrder.getPartNumber() + "_" + gItemMaster.getBusinessUnit();
+                    boolean extCacheContainsKey = itemMasterExtCache.containsKey(extKey);
+                    // Count cache hit if it's already in the cache
+                    if (extCacheContainsKey) cacheHits.incrementAndGet();
+                    
+                    // Create final copy of flag for lambda
+                    final boolean finalExtCacheContainsKey = extCacheContainsKey;
+                    
+                    gItemMasterExt = itemMasterExtCache.computeIfAbsent(extKey, key -> {
+                        // Count cache miss
+                        if (!finalExtCacheContainsKey) cacheMisses.incrementAndGet();
+                        try {
+                            return itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(), gItemMaster.getBusinessUnit());
+                        } catch (Exception e) {
+                            logger.error("Error fetching GItemMasterExt for part number: " + stgWorkOrder.getPartNumber(), e);
+                            return new GItemMasterExt(); // Return empty object on error
+                        }
+                    });
+                }
+                
+                if (!routingExists && stgWorkOrder.getPartNumber() != null && gItemMaster != null) {
+                    workOrder.setSnPattern(gItemMaster.getPatternNumber());
+                }
+                
+                populateGWorkOrderFromStage(workOrder, stgWorkOrder, newRecord, logId, agentInfo);
+                long routeHeaderRouteNumber = getRouteNumberOrDefault(routeHeader);
+                if (routeHeaderRouteNumber > 1) {
+                    workOrder.setRouteNumber(routeHeaderRouteNumber);
+                }
+                if (workOrder.getRouteNumber() == 0) {
+                    workOrder.setRouteNumber(1);
+                }
+                List<String> busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+                
+                String warehouse = stgWorkOrder.getWarehouse();
+                if (!StringUtils.isBlank(warehouse)) {
+                    Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(busList, warehouse);
+                    if (!warehouseExists) {
+                        addWarehouse(stgWorkOrder.getBusinessUnit(), warehouse, null, businessUnitObject);
+                    }
+                } else {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                            "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), threadLocalLogs);
+                }
+                
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), threadLocalLogs);
+                
+                evaluateManufacture(workOrder, gItemMaster, gItemMasterExt);
+                
+                try {
+                    if (!newRecord && shouldRunWoRoutingForMfg(workOrder, gItemMaster, routeHeader, false, agentInfo, logId)) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIdentifier + " Updating Route Rev", threadLocalLogs);
+                        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+                        gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(),
+                                workOrder.getBusinessUnit(), workOrder.getRouteRev());
+                    }
+                    workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
+                    if (!routingExists && newRecord) {
+                        processWoRountingRelation(workOrder, gItemMaster, gItemMasterExt, agentInfo, logId, threadLocalLogs);
+                    }
+                    workOrderDAO.saveGWorkOrders(workOrder);
+                    stgWorkOrder.setrStatus("C");
+                    hasSavedWorkOrder = true;
+                    ErrorHandler.handleError(ErrorHandler.getStat(true), null, stgWorkOrder);
+                } catch (Exception e) {
+                    stgWorkOrder.setrStatus("E");
+                    hasSavedWorkOrder = false;
+                    logger.error(e);
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrder);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                    hasErrors.set(true);
+                }
+                
+                responseStgWorkOrder = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs);
+                if (responseStgWorkOrder && hasSavedWorkOrder) {
+                    // Using ConcurrentLinkedQueue - no need for synchronization
+                stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
+                }
+            } else {
+                stgWorkOrder.setrStatus("E");
+                ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
+                        + stgWorkOrder.getWorkOrder() + ") Unable to update record due to " +
+                        "it no longer being active in the system.", stgWorkOrder);
+                interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier,
+                        interfaceAgentLogDTO.getAgentNotifications());
+                stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs);
+            }
+            
+            processedCount.incrementAndGet();
+        }
+        
+        // Add all logs with precise timestamp ordering to prevent intermixing between threads
+        // and keep logs for each work order grouped together
+        if (!threadLocalLogs.isEmpty()) {
+            synchronized (interfaceAgentLogDTO.getLogs()) {
+                // Get thread ID to ensure unique log entries from different threads
+                long threadId = Thread.currentThread().getId();
+                
+                // Group logs by work order to keep them together when fetched
+                Map<String, List<AgentLogDTO>> logsByWorkOrder = new HashMap<>();
+                for (AgentLogDTO log : threadLocalLogs) {
+                    String workOrderId = "unknown";
+                    if (log.getLogTrace() != null && log.getLogTrace().contains("Work Order record - workOrder:")) {
+                        // Extract work order ID from log trace
+                        int startIndex = log.getLogTrace().indexOf("Work Order record - workOrder:") + "Work Order record - workOrder:".length();
+                        int endIndex = log.getLogTrace().indexOf(" ", startIndex);
+                        if (endIndex == -1) endIndex = log.getLogTrace().length();
+                        workOrderId = log.getLogTrace().substring(startIndex, endIndex).trim();
+                    }
+                    
+                    if (!logsByWorkOrder.containsKey(workOrderId)) {
+                        logsByWorkOrder.put(workOrderId, new ArrayList<>());
+                    }
+                    logsByWorkOrder.get(workOrderId).add(log);
+                }
+                
+                // Sort each group by timestamp
+                for (List<AgentLogDTO> workOrderLogs : logsByWorkOrder.values()) {
+                    Collections.sort(workOrderLogs, (log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
+                }
+                
+                // Process each work order's logs with sequential timestamps to keep them together
+                Date now = dateUtils.getCurrentUTCDate();
+                for (String workOrderId : logsByWorkOrder.keySet()) {
+                    // Add a bigger gap between different work orders (100ms)
+                    now = new Date(now.getTime() + 100);
+                    
+                    List<AgentLogDTO> workOrderLogs = logsByWorkOrder.get(workOrderId);
+                    for (AgentLogDTO log : workOrderLogs) {
+                        // Add a small increment for each log within same work order (1ms)
+                        now = new Date(now.getTime() + 1);
+                        log.setLogDate(now);
+                        
+                        // Mark log with thread and work order ID for traceability
+                        if (log.getLogTrace() != null && !log.getLogTrace().contains(" [Thread-" + threadId + "]")) {
+                            log.setLogTrace(log.getLogTrace() + " [Thread-" + threadId + ", WO-" + workOrderId + "]");
+                        }
+                    }
+                }
+                
+                // Add all logs back to the main list after proper ordering
+                List<AgentLogDTO> orderedLogs = new ArrayList<>();
+                for (List<AgentLogDTO> workOrderLogs : logsByWorkOrder.values()) {
+                    orderedLogs.addAll(workOrderLogs);
+                }
+                
+                // Double check the final ordering by timestamp
+                Collections.sort(orderedLogs, (log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
+                interfaceAgentLogDTO.getLogs().addAll(orderedLogs);
+            }
+        }
     }
 
     private String processBomLower(String businessUnit, AgentInfoDTO agentInfo, long logId, boolean isWOSubAgent, List<AgentLogDTO> logs, String agentLogExceptionPrefix,
@@ -2898,7 +3167,6 @@ public class InterfaceToTipQaDataService {
 
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        Boolean routingExists = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         String businessUnit = agentInfo.getBusinessUnit();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -2906,6 +3174,7 @@ public class InterfaceToTipQaDataService {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         int agentRecordProcessCount = 0;
         String uniqueIdentifier = "";
+        long startTime = System.currentTimeMillis(); // Start timing
 
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -2917,136 +3186,88 @@ public class InterfaceToTipQaDataService {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
 
+            // Use the previously fetched businessUnitObject
+            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(businessUnit);
+            
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
-            List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
-            List<String> workOrderUpdateList = new ArrayList<>();
-            List<String> qtyUpdatedWoList = new ArrayList<>();
-            if(stgWorkOrders != null) {
+            // Using concurrent collections for better thread safety and performance
+            ConcurrentLinkedQueue<Pair<StgWorkOrder, Boolean>> stgWorkOrdersPairForSn = new ConcurrentLinkedQueue<>();
+            ConcurrentLinkedQueue<String> workOrderUpdateList = new ConcurrentLinkedQueue<>();
+            ConcurrentLinkedQueue<String> qtyUpdatedWoList = new ConcurrentLinkedQueue<>();
+            
+            // Cache for GItemMaster and GItemMasterExt to reduce database hits
+            ConcurrentHashMap<String, GItemMaster> itemMasterCache = new ConcurrentHashMap<>();
+            ConcurrentHashMap<String, GItemMasterExt> itemMasterExtCache = new ConcurrentHashMap<>();
+            
+            // Performance counters for cache stats
+            AtomicInteger cacheHits = new AtomicInteger(0);
+            AtomicInteger cacheMisses = new AtomicInteger(0);
+            AtomicBoolean hasErrors = new AtomicBoolean(false);
+            AtomicInteger processedCount = new AtomicInteger(0);
+            
+            if (stgWorkOrders != null) {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
-            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
-            for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+
+            // Create a thread pool with configurable size
+            int poolSize = Integer.parseInt(isNullorEmpty(PropertyUtil.getSystemPropertiesValue("WORKORDER_MAX_THREAD_POOL_SIZE")) ?
+                    "10" : PropertyUtil.getSystemPropertiesValue("WORKORDER_MAX_THREAD_POOL_SIZE"));
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                poolSize = Integer.min(5, poolSize);
+            }
+            ExecutorService executorService = Executors.newFixedThreadPool(poolSize);
+            
+            // Group work orders by part number for batch processing
+            // Using ConcurrentHashMap for better thread safety with concurrent access
+            Map<String, List<StgWorkOrder>> workOrdersGroupedByPartNumber = getMappedWorkOrderListConcurrent(stgWorkOrders);
+            
+            // List to hold the tasks
+            List<Callable<Void>> tasks = new ArrayList<>();
+            
+            for (Map.Entry<String, List<StgWorkOrder>> entry : workOrdersGroupedByPartNumber.entrySet()) {
+                List<StgWorkOrder> workOrderBatch = entry.getValue();
+                if (AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
                 }
-                uniqueIdentifier = "Work Order record - workOrder: " + stgWorkOrder.getWorkOrder();
-
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
-                boolean hasSavedWorkOrder = false;
-                boolean responseStgWorkOrder = false;
-                GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
-                Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
-                if(!newRecord && skipProcessOfWipOrCmpWO(stgWorkOrder.getWorkOrderStatus(), workOrder.getWorkOrderStatus(), businessUnitObject)) {
-                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus()), logs);
-                    stgWorkOrder.setrStatus("C");
-                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
-                    continue;
-                }
-                if(!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
-                    qtyUpdatedWoList.add(stgWorkOrder.getWorkOrder());
-                }
-                if (!newRecord) {
-                    workOrderUpdateList.add(workOrder.getWorkOrder());
-                }
-                if ("A".equals(workOrder.getRStatus())) {
-                    /** transType -
-                     A=Add
-                     U=Update - If the record does not exist, then it will act as an "A" (add).
-                     D=Delete
-                     */
-                    if ("D".equals(stgWorkOrder.getTransType()) && !newRecord) {
-                        workOrder.setRStatus("I");  //Inactivate the Work Order in main table
-                    }
-                    StgWorkOrderRouteHeader routeHeader = getWoRoutingHeader(agentInfo, logId, logs, stgWorkOrder.getWorkOrder(),
-                            businessUnit);
-                    routingExists = routeHeader != null;
-                    GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
-                    GItemMasterExt gItemMasterExt = new GItemMasterExt();
-                    if (gItemMaster != null) {
-                         gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),gItemMaster.getBusinessUnit());
-                    }
-
-                    //  boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
-                    if (!routingExists && stgWorkOrder.getPartNumber() != null && gItemMaster != null) {
-                        //  Long routeRev = stgWorkOrderDAO.getTemplateRouteRev(routingInfo.getRouteCodeSn(),
-                        //  businessUnit);
-
-                        // workOrder.setTemplateRouteCodeUsed(routingInfo.getRouteCodeSn());
-                        workOrder.setSnPattern(gItemMaster.getPatternNumber());
-                        //  workOrder.setTemplateRouteRevUsed(routeRev);
-                    }
-
-                    populateGWorkOrderFromStage(workOrder, stgWorkOrder, newRecord, logId, agentInfo);
-                    long routeHeaderRouteNumber = getRouteNumberOrDefault(routeHeader);
-                    if (routeHeaderRouteNumber > 1) {
-                        workOrder.setRouteNumber(routeHeaderRouteNumber);
-                    }
-                    if (workOrder.getRouteNumber() == 0) {
-                        workOrder.setRouteNumber(1);
-                    }
-                    List<String> busList = new ArrayList();
-                    busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
-
-                    String warehouse = stgWorkOrder.getWarehouse();
-                    if(!StringUtils.isBlank(warehouse)) {
-                        Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(busList, warehouse );
-                        if (!warehouseExists) {
-                            addWarehouse(stgWorkOrder.getBusinessUnit(), warehouse, null, businessUnitObject);
-                        }
-                    } else {
-                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), logs);
-                    }
-
-                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                            "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), logs);
-
-                    evaluateManufacture(workOrder, gItemMaster, gItemMasterExt);
-
-                    try {
-
-                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, gItemMaster, routeHeader, false, agentInfo, logId)) {
-                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIdentifier + " Updating Route Rev", logs);
-                            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
-                            //Setting the work order's route revision
-                            gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(),
-                                    workOrder.getBusinessUnit(), workOrder.getRouteRev());
-                        }
-                        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
-                        if(!routingExists && newRecord) {
-                            processWoRountingRelation(workOrder, gItemMaster, gItemMasterExt, agentInfo, logId,  logs);
-                        }
-                        workOrderDAO.saveGWorkOrders(workOrder);
-                        stgWorkOrder.setrStatus("C");
-                        hasSavedWorkOrder = true;
-                        ErrorHandler.handleError(ErrorHandler.getStat(true), null, stgWorkOrder);
-                    } catch (Exception e) {
-                        stgWorkOrder.setrStatus("E");
-                        hasSavedWorkOrder = false;
-                        logger.error(e);
-                        ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrder);
-                        interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
-                    }
-
-                    responseStgWorkOrder = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
-                    if (responseStgWorkOrder && hasSavedWorkOrder) {
-                        stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
-                    }
-                } else {
-                    stgWorkOrder.setrStatus("E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
-                            + stgWorkOrder.getWorkOrder() + ") Unable to update record due to " +
-                            "it no longer being active in the system.", stgWorkOrder);
-                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier,
-                            interfaceAgentLogDTO.getAgentNotifications());
-                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
+                
+                tasks.add(() -> {
+                    processStgWorkOrderTask(workOrderBatch, interfaceAgentLogDTO, hasErrors, processedCount, 
+                            workOrderUpdateList, qtyUpdatedWoList, stgWorkOrdersPairForSn,
+                            itemMasterCache, itemMasterExtCache, cacheHits, cacheMisses,
+                            businessUnitObject, businessUnitList);
+                    return null;
+                });
+            }
+            
+            // Execute all tasks and wait for completion
+            List<Future<Void>> futures = executorService.invokeAll(tasks);
+            
+            // Check for exceptions in the futures
+            for (Future<Void> future : futures) {
+                try {
+                    // get() will throw an ExecutionException if the task threw an exception
+                    future.get();
+                } catch (Exception e) {
+                    hasErrors.set(true);
+                    logger.error("Error in work order processing task: " + e.getMessage(), e);
+                    logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentWorkOrder Task Exception", 
+                            "Work Order processing task", interfaceAgentLogDTO);
                 }
             }
-            response = true;
+            
+            response = !hasErrors.get();
 
-            if(!qtyUpdatedWoList.isEmpty()) {
-                gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(qtyUpdatedWoList, businessUnit);
+            if (!qtyUpdatedWoList.isEmpty()) {
+                // Convert ConcurrentLinkedQueue to List for compatibility with existing method
+                gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(new ArrayList<>(qtyUpdatedWoList), businessUnit);
             }
+            
+            // Log cache performance statistics
+            logger.info("Item master cache performance - Size: " + itemMasterCache.size() + 
+                      ", Total lookups: " + (cacheHits.get() + cacheMisses.get()) + 
+                      ", Hit ratio: " + (cacheHits.get() > 0 ? 
+                         (double)cacheHits.get() / (cacheHits.get() + cacheMisses.get()) * 100 + "%" : "0%"));
+            
             // WO Customer
             boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions, deltekToQAOptions);
             if (shouldProcessWoCustomer) {
@@ -3062,7 +3283,6 @@ public class InterfaceToTipQaDataService {
             boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
             /*Work Order BOM*/
             if (shouldProcessWoBom) {
-//                response = processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
                 response = processAgentBom(interfaceAgentLogDTO, true);
             }
 
@@ -3071,15 +3291,16 @@ public class InterfaceToTipQaDataService {
             if (shouldProcessWoOperations) {
                 processSubAgentOperations(interfaceAgentLogDTO);
             }
+            
             // process Work Oder Sn
             if (stgWorkOrdersPairForSn.size() > 0 && ((agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderSNAssign == true) || agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
-                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))  ||
+                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
                     EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
-            || ((agentInfo.getMrpType().equals(
+                    || ((agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment))) {
-                for (Pair<StgWorkOrder,Boolean> stgWorkOrderBooleanPair : stgWorkOrdersPairForSn) {
+                for (Pair<StgWorkOrder, Boolean> stgWorkOrderBooleanPair : stgWorkOrdersPairForSn) {
                     processSubAgentWoProcessSn(stgWorkOrderBooleanPair.getLeft(), stgWorkOrderBooleanPair.getRight(), interfaceAgentLogDTO);
                 }
             } else if (stgWorkOrdersPairForSn.size() == 0 && ((agentInfo.getMrpType().equals(
@@ -3087,12 +3308,10 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
                     EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
-            || (agentInfo.getMrpType().equals(
+                    || (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null &&
                     d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment)) {
-                // Commented out this log as per discussion that we need to remove excessive logging
-//                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-//                        "0 Records have been processed by the Work Order SN Agent");
+                // SN assignment enabled but no records to process
             }
 
             // WO Pick List
@@ -3105,6 +3324,11 @@ public class InterfaceToTipQaDataService {
             e.printStackTrace();
             logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentWorkOrder", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
+            // Record timing information
+            long executionTime = System.currentTimeMillis() - startTime;
+            logger.info("Total time taken for Work Order processing: " + executionTime + " ms");
+            logger.info("Total Work Order records processed: " + agentRecordProcessCount);
+            
             completeAgentLogForAgent("Work Order", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
@@ -3123,13 +3347,25 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setRouteRev(routeRev == null ? 1L : routeRev + 1L);
     }
 
-    private Boolean processSubAgentWoOrderRouting(InterfaceAgentLogDTO interfaceAgentLogDTO, List<String> workOrderUpdateList) throws Exception {
-        Boolean response = false;AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+    private Boolean processSubAgentWoOrderRouting(InterfaceAgentLogDTO interfaceAgentLogDTO, ConcurrentLinkedQueue<String> workOrderUpdateList) throws Exception {
+        // Create caches for GItemMaster and GItemMasterExt to reduce database hits
+        ConcurrentHashMap<String, GItemMaster> itemMasterCache = new ConcurrentHashMap<>();
+        ConcurrentHashMap<String, GItemMasterExt> itemMasterExtCache = new ConcurrentHashMap<>();
+        
+        // Track cache performance using AtomicIntegers for thread safety and to make them effectively final
+        AtomicInteger cacheHits = new AtomicInteger(0);
+        AtomicInteger cacheMisses = new AtomicInteger(0);
+        Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         String businessUnit = agentInfo.getBusinessUnit();
         long logId = interfaceAgentLogDTO.getLogId();
         int agentRecordProcessCount = 0;
         String uniqueIdentifier = "";
+        
+        // Pre-fetch shared business unit data to avoid redundant database calls
+        GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(businessUnit);
+        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(businessUnit);
 
         try {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -3137,11 +3373,11 @@ public class InterfaceToTipQaDataService {
 
             List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(
                     businessUnit);
-            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(businessUnit);
+            // businessUnitObj already fetched at the beginning of the method
             if(stgWorkOrderRouteHeaders != null) {
                 agentRecordProcessCount = stgWorkOrderRouteHeaders.size();
             }
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+            // businessUnitList already fetched at the beginning of the method
             for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
                 if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                     break;
@@ -3167,7 +3403,26 @@ public class InterfaceToTipQaDataService {
                     interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrderRouteHeader, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     continue;
                 }
-                GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit, businessUnitList);
+                // Use cached GItemMaster if available or fetch and cache it
+                String partNumberKey = gWorkOrder.getPartNumber() + "_" + businessUnit;
+                boolean cacheContainsKey = itemMasterCache.containsKey(partNumberKey);
+                
+                // Count cache hit if it's already in the cache
+                if (cacheContainsKey) cacheHits.incrementAndGet();
+                
+                // Create final copy of flag for lambda
+                final boolean finalCacheContainsKey = cacheContainsKey;
+                
+                GItemMaster gItemMaster = itemMasterCache.computeIfAbsent(partNumberKey, key -> {
+                    try {
+                        // Count cache miss
+                        if (!finalCacheContainsKey) cacheMisses.incrementAndGet();
+                        return stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit, businessUnitList);
+                    } catch (Exception e) {
+                        logger.error("Error fetching GItemMaster for part number: " + gWorkOrder.getPartNumber(), e);
+                        return null;
+                    }
+                });
 
                 if (gItemMaster == null) {
                     errorMessage = String.format("Work Order Routing Error: Item Master record (%s) is null", gWorkOrder.getPartNumber());
@@ -3181,7 +3436,7 @@ public class InterfaceToTipQaDataService {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
 
-                boolean isWorkOrderUpdating = workOrderUpdateList.contains(stgWorkOrderRouteHeader.getWorkOrder());
+                boolean isWorkOrderUpdating = workOrderUpdateList.stream().anyMatch(wo -> wo.equals(stgWorkOrderRouteHeader.getWorkOrder()));
                 boolean isMfgPlanWOUpdating = isWorkOrderUpdating && gWorkOrder.getPlanNumber() > 0L;
                 boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, stgWorkOrderRouteHeader,
                         true, agentInfo, logId) || isMfgPlanWOUpdating;
@@ -3252,6 +3507,15 @@ public class InterfaceToTipQaDataService {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         agentRecordProcessCount + " Records have been processed by the Work Orders Routing Agent", logs);
             }
+            
+            // Log cache performance statistics
+            int hits = cacheHits.get();
+            int misses = cacheMisses.get();
+            int total = hits + misses;
+            logger.info("Sub agent routing - Item master cache performance - Size: " + itemMasterCache.size() + 
+                      ", Total lookups: " + total + 
+                      ", Hit ratio: " + (hits > 0 ? 
+                         (double)hits / total * 100 + "%" : "0%"));
         }
 
         return response;
@@ -11225,17 +11489,110 @@ stgSpecificCriteria.getSiteCode() : null,
                 && stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(op.getDeptCode()));
     }
 
+    /**
+     * Ensures that logs have unique identifiers to prevent duplicate logs from different threads
+     * and groups logs by work order for better readability when fetched
+     * @param logs The list of logs to process
+     * @return The modified list with unique identifiers and work order grouping
+     */
+    private List<AgentLogDTO> ensureUniqueThreadLogs(List<AgentLogDTO> logs) {
+        if (logs == null || logs.isEmpty()) {
+            return logs;
+        }
+        
+        // Get thread ID to ensure unique log entries
+        long threadId = Thread.currentThread().getId();
+        
+        // Group logs by work order if possible
+        Map<String, List<AgentLogDTO>> logsByWorkOrder = new HashMap<>();
+        for (AgentLogDTO log : logs) {
+            String workOrderId = "unknown";
+            if (log.getLogTrace() != null) {
+                // Try to extract work order ID from log trace
+                if (log.getLogTrace().contains("Work Order record - workOrder:")) {
+                    int startIndex = log.getLogTrace().indexOf("Work Order record - workOrder:") + "Work Order record - workOrder:".length();
+                    int endIndex = log.getLogTrace().indexOf(" ", startIndex);
+                    if (endIndex == -1) endIndex = log.getLogTrace().length();
+                    workOrderId = log.getLogTrace().substring(startIndex, endIndex).trim();
+                } else if (log.getLogTrace().contains(" WO-")) {
+                    // Extract work order ID from already tagged log
+                    int startIndex = log.getLogTrace().indexOf(" WO-") + " WO-".length();
+                    int endIndex = log.getLogTrace().indexOf("]", startIndex);
+                    if (endIndex != -1) {
+                        workOrderId = log.getLogTrace().substring(startIndex, endIndex).trim();
+                    }
+                }
+            }
+            
+            if (!logsByWorkOrder.containsKey(workOrderId)) {
+                logsByWorkOrder.put(workOrderId, new ArrayList<>());
+            }
+            logsByWorkOrder.get(workOrderId).add(log);
+        }
+        
+        // Set timestamps to keep work order logs together
+        Date now = dateUtils.getCurrentUTCDate();
+        List<AgentLogDTO> orderedLogs = new ArrayList<>();
+        
+        for (Map.Entry<String, List<AgentLogDTO>> entry : logsByWorkOrder.entrySet()) {
+            String workOrderId = entry.getKey();
+            List<AgentLogDTO> workOrderLogs = entry.getValue();
+            
+            // Sort logs within work order group by original timestamp
+            Collections.sort(workOrderLogs, (log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
+            
+            // Add a gap between different work orders (100ms)
+            now = new Date(now.getTime() + 100);
+            
+            for (AgentLogDTO log : workOrderLogs) {
+                // Increment timestamp by 1ms for each log in the same work order
+                now = new Date(now.getTime() + 1);
+                log.setLogDate(now);
+                
+                // Mark log with thread and work order ID
+                if (log.getLogTrace() != null && !log.getLogTrace().contains(" [Thread-" + threadId + "]")) {
+                    if ("unknown".equals(workOrderId)) {
+                        log.setLogTrace(log.getLogTrace() + " [Thread-" + threadId + "]");
+                    } else {
+                        log.setLogTrace(log.getLogTrace() + " [Thread-" + threadId + ", WO-" + workOrderId + "]");
+                    }
+                }
+            }
+            
+            orderedLogs.addAll(workOrderLogs);
+        }
+        
+        return orderedLogs;
+    }
+    
     public void logExceptionForAgent(Exception ex, String functionName, String uniqueIdentifier, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace = AgentUtil.getStackTraceMessage(ex);
         String errorMessage = functionName + " Exception: " + ex.getMessage();
-        agentLog.addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        
+        // Ensure logs have unique thread identifiers
+        ensureUniqueThreadLogs(logDTO.getLogs());
+        
+        agentLog.addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                errorMessage + " [Thread-" + Thread.currentThread().getId() + "]", 
+                logDTO.getLogs(), stackTrace);
+                
         interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, logDTO.getAgentNotifications());
         logger.error(ex);
     }
 
     public void completeAgentLogForAgent(String agentName, Integer agentRecordProcessCount, InterfaceAgentLogDTO logDTO) throws Exception {
+        // Ensure logs have unique thread identifiers and are grouped by work order before pushing
+        List<AgentLogDTO> orderedLogs = ensureUniqueThreadLogs(logDTO.getLogs());
+        
+        // Replace the logs with the ordered version
+        synchronized (logDTO.getLogs()) {
+            logDTO.getLogs().clear();
+            logDTO.getLogs().addAll(orderedLogs);
+        }
+        
         agentLog.pushAgentLog(logDTO.getLogs(), true);
-        agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
+        agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
+                "Completed " + agentName + " [Thread-" + Thread.currentThread().getId() + "]");
 
         if (agentRecordProcessCount > 0L) {
             agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
