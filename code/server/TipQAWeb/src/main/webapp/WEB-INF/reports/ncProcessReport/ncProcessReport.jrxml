@@ -8,6 +8,7 @@
 	<property name="net.sf.jasperreports.awt.ignore.missing.font" value="true"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
@@ -94,7 +95,7 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showReportTitle}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{reportTitle}]]></textFieldExpression>
 			</textField>
@@ -139,7 +140,7 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
 			</textField>
@@ -216,7 +217,7 @@
 					<printWhenExpression><![CDATA[new Boolean("F".equals($F{excludeProcessingDates}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Processing Dates"]]></textFieldExpression>
 			</textField>
@@ -253,7 +254,7 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCreatePre}) && $P{ncCreatePredispDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Discrepancy"]]></textFieldExpression>
 			</textField>
@@ -267,7 +268,7 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Disposition"]]></textFieldExpression>
 			</textField>
@@ -302,7 +303,7 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
 			</textField>
@@ -329,7 +330,7 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCauseCa}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Cause / Corrective Action"]]></textFieldExpression>
 			</textField>
@@ -350,7 +351,7 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Closure"]]></textFieldExpression>
 			</textField>
@@ -377,7 +378,7 @@
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showActionHist}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Action History"]]></textFieldExpression>
 			</textField>
@@ -451,7 +452,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["5WhyPopUp1"]]></textFieldExpression>
 			</textField>
