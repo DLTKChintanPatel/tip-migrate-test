@@ -43,6 +43,11 @@ export class SpecificInstructionCommonController extends BaseComponentController
         if(this.isFromMfgPlan) {
             this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
         }
+
+        this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
+            console.log('Record Refreshed');
+            this.refreshInstructionRecord();
+        });
     }
 
     onInit(): void{
@@ -364,5 +369,29 @@ export class SpecificInstructionCommonController extends BaseComponentController
         if(this.domain.currentSelectedSpecificInstructionRecord.specInstSn) {
             this.lockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain);
         }
+    }
+
+    refreshInstructionRecord() {
+        let params = {
+            "rStatus":       "A",
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren,
+            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+        };
+
+        this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.specificInstructionList) {
+                    this.domain.currentSelectedSpecificInstructionRecord = data.specificInstructionList[0];
+                    if (this.domain.currentRecordIndex != -1) {
+                        this.domain.specificInstructionGridData[this.domain.currentRecordIndex] = data.specificInstructionList[0];
+                    }
+                    this.domain.dispatchEvent('RECORD_REFRESHED');
+                }
+            }
+        });
     }
 }   
