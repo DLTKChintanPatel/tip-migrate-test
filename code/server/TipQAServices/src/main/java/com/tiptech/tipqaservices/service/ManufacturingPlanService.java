@@ -6068,13 +6068,6 @@ public class ManufacturingPlanService {
         return workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit(), businessUnitList, routeRevOfLastApprovedWorkOrder);
     }
 
-    public List<WoOpStepResultDTO> getNewAddedInspectionOpSteps(List<WoOpStepResultDTO> opStepsOfLastApprovedWorkOrder, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder) {
-        return opStepsOfCurrentWorkOrder.stream().filter(curr ->
-                opStepsOfLastApprovedWorkOrder.stream().noneMatch(prev -> prev.getStepOrder() == curr.getStepOrder() && prev.getStepOrderSub() == curr.getStepOrderSub())
-                    && ("I".equals(curr.getLaunchExternalType()) || "S".equals(curr.getLaunchExternalType()))).toList();
-
-    }
-
     public List<WoOpStepResultDTO> checkAndGetOpStepListForCallBoardIncrement(List<WoOpStepResultDTO> newAddedInspectionOpSteps, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder) {
         List<WoOpStepResultDTO> result = new ArrayList<>();
         for (WoOpStepResultDTO newOpStep : newAddedInspectionOpSteps) {
