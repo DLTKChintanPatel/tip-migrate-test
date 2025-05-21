@@ -572,7 +572,12 @@ public class RiRecord  extends DomainBase implements Cloneable {
 
         // If there's a totalCount field at the end (for pagination)
         if (item.length > i  && !isNull(item[i])) {
-            this.totalCount = Long.valueOf((Integer)item[i]);
+            if(item[i] instanceof Integer) {
+                this.totalCount = Long.valueOf((Integer)item[i]);
+            } else {
+                this.totalCount = ((BigDecimal)item[i]).longValue();
+            }
+
         }
     }
 
