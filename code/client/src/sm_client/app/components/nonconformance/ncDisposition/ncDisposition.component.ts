@@ -110,6 +110,8 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Flag to track component destruction state
+    protected componentDestroyed = false;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -559,14 +561,19 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	}
 
 	/**
-	 * Helper method to trigger change detection in this component
+	 * Helper method to safely trigger change detection in this component
 	 * Call this method whenever state changes that should be reflected in the UI
 	 */
 	private markForCheck(): void {
-		this.cdr.markForCheck();
+		if (!this.componentDestroyed) {
+			this.cdr.markForCheck();
+		}
 	}
 
 	ngOnDestroy(): void {
+		// Set the flag to indicate component is being destroyed
+		this.componentDestroyed = true;
+		
 		// Clean up subscriptions and timers
 		this.subs.unsubscribe();
 		this.destroy$.next();
@@ -5333,9 +5340,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             editorConfig.height = 250;
             editorConfig.readOnly = true;
             editorConfig.onContentReady = (e) => {
-                let instance = e.component;
-                let quillInstane = instance.getQuillInstance();
-                removeFontOnPasteFromHtml(quillInstane);
+                if (!this.componentDestroyed) {
+                    let instance = e.component;
+                    let quillInstane = instance.getQuillInstance();
+                    removeFontOnPasteFromHtml(quillInstane);
+                }
             };
             setHtmlConfigToComponent(this.standardDispoComments, editorConfig);
         });
@@ -5345,34 +5354,38 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ngZone.runOutsideAngular(() => {
             let editorConfig = getDefaultHtmlEditorConfig();
             editorConfig.height = 250;
-            editorConfig.onContentReady = (e) => {
-                let instance = e.component;
-                let quillInstane = instance.getQuillInstance();
-                quillInstane.on('text-change', (delta, oldDelta, source) => {
-                    if (source == 'user') {
-                        // Clear any existing debounce timer
-                        const timerId = this.debouncedTimers.get('ncDescriptionUpdate');
-                        if (timerId) {
-                            clearTimeout(timerId);
-                            this.debounceTimers.delete(timerId);
-                        }
-                        
-                        // Create a new debounced timer (300ms)
-                        const newTimerId = setTimeout(() => {
-                            this.ngZone.run(() => {
-                                this.domain.isNcUpdating = true;
-                                this.debounceTimers.delete(newTimerId);
-                            });
-                        }, 300);
-                        
-                        // Store the new timer ID
-                        this.debounceTimers.add(newTimerId);
-                        this.debouncedTimers.set('ncDescriptionUpdate', newTimerId);
-                    }
-                });
-                removeFontOnPasteFromHtml(quillInstane);
-            };
             editorConfig.readOnly = this.ncDescriptionMemoIsReadOnly;
+            editorConfig.onContentReady = (e) => {
+                if (!this.componentDestroyed) {
+                    let instance = e.component;
+                    let quillInstane = instance.getQuillInstance();
+                    quillInstane.on('text-change', (delta, oldDelta, source) => {
+                        if (source == 'user' && !this.componentDestroyed) {
+                            // Clear any existing debounce timer
+                            const timerId = this.debouncedTimers.get('ncDescriptionUpdate');
+                            if (timerId) {
+                                clearTimeout(timerId);
+                                this.debounceTimers.delete(timerId);
+                            }
+                            
+                            // Create a new debounced timer (300ms)
+                            const newTimerId = setTimeout(() => {
+                                this.ngZone.run(() => {
+                                    if (!this.componentDestroyed) {
+                                        this.domain.isNcUpdating = true;
+                                    }
+                                    this.debounceTimers.delete(newTimerId);
+                                });
+                            }, 300);
+                            
+                            // Store the new timer ID
+                            this.debounceTimers.add(newTimerId);
+                            this.debouncedTimers.set('ncDescriptionUpdate', newTimerId);
+                        }
+                    });
+                    removeFontOnPasteFromHtml(quillInstane);
+                }
+            };
             setHtmlConfigToComponent(this.ncDescriptionComments, editorConfig);
         });
     }
