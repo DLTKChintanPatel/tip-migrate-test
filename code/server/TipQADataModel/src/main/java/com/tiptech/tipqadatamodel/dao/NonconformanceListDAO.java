@@ -651,7 +651,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(ncRecordsWithCauseCodeAccessCte.getQueryString() + NEW_LINE_SEPARATOR);
             }
             final String queryAlias = "PR";
-            sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, finalNcListCte.getCteName(), queryAlias));
+            sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalNcListCte.getCteName(), queryAlias));
 
             if (isListNullOrEmpty(sortOptions)) {
                 sql.append("ORDER BY " + queryAlias + ".NCSN" + " DESC");
