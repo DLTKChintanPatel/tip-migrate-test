@@ -17,9 +17,9 @@ public class ChooseDirectory extends JFrame {
         
         that = this;
 
-        String directory = Utils.getDirectory();
+        String directory = "";//ettings.directory;//Utils.getDirectory();
         if(directory.isEmpty()) {
-            directory = Settings.currentDirectory + File.separator + Settings.defaultTipQAWarExtractedFolder;
+            directory = Settings.directory + File.separator + Settings.defaultTipQAWarExtractedFolder;
         } else {
             //directory is saved by user then it is
             Settings.isManualInstall = true;

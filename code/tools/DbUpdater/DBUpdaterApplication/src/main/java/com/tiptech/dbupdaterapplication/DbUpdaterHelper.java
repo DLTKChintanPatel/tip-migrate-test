@@ -17,7 +17,7 @@ public  class DbUpdaterHelper {
             boolean dbUpdaterFolderExist = dbUpdaterFolder.exists();
             if(!dbUpdaterFolderExist && showWarning) {
                 JOptionPane.showMessageDialog(component,
-                        "TipQA directory is not set. Check Manual Install checkbox and choose the TipQAWeb directory.",
+                        "TipQA directory is not set. Check Manual Install checkbox and choose the TipQAWeb directory." + dbScripts,
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
 

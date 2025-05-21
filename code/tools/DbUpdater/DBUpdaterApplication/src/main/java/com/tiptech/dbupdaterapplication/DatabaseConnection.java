@@ -30,11 +30,13 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -138,7 +140,7 @@ public class DatabaseConnection {
         if(connectionSettings == null) {
             return;
         }
-        String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
+        String serverName = "tcp:ASHV1911.ads.deltek.com,1433";//getServerNameFromConnectionSettings(databaseType, connectionSettings);
 
         String currentDirectory = Settings.directory;
         String folderPath = currentDirectory + File.separator + "WEB-INF"+ File.separator + "database_scripts" + File.separator + directoryName;
@@ -397,7 +399,7 @@ public class DatabaseConnection {
     public static void runSQLFile(ConnectionSettings connectionSettings,
                                   String serverName, File file) throws Exception {
         ProcessBuilder processBuilder = new ProcessBuilder();
-        String serverNameSQL = serverName.replace(";encrypt=false;", "");
+        String serverNameSQL = "tcp:ASHV1911.ads.deltek.com,1433";//serverName.replace(";encrypt=false;", "");
         String sqlCommand;
         Process proc;
         boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
@@ -418,6 +420,7 @@ public class DatabaseConnection {
                 } else {
                     sqlCommand = "sqlcmd -S " + serverNameSQL + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
                             " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
+                    //sqlCommand = "sqlcmd -S tcp:ASHV1911.ads.deltek.com,1433 -U dev_sql -P dev_sql -d dev_sql -i \"C:\\Program Files\\TIP Technologies, Inc\\TIPWEB\\TipQAWeb\\WEB-INF\\database_scripts\\Update\\sqlserver\\update_prep.sql\" -I -b -r\n";
                 }
                 //Log.appendLog("DB connection string: " + "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName());
             } else {
@@ -430,6 +433,22 @@ public class DatabaseConnection {
             }else{
                 processBuilder.command("bash", "-c", sqlCommand);
             }
+            try {
+            String desktopPath = System.getProperty("user.home") + File.separator + "Desktop";
+            File logFile = new File(desktopPath, "dbupdater2-log.txt");
+            try (PrintWriter writer = new PrintWriter(new FileWriter(logFile, true))) {
+                writer.println("=== DBUpdater Started ===");
+                writer.println(sqlCommand);
+                writer.println(); // Blank line between runs
+                writer.println(serverNameSQL);
+                writer.println(connectionSettings.toString());
+            }
+
+            System.out.println("Log written to: " + logFile.getAbsolutePath());
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
             //Log.appendLog("Done establishing DB connection");
             proc = processBuilder.start();
             BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
@@ -713,7 +732,7 @@ public class DatabaseConnection {
     }
 
     public static ConnectionSettings getConnectionSettingsFromConnectionFile() throws IOException, ClassNotFoundException {
-        String appDataFolder = Utils.getAppdataDirectory();
+        String appDataFolder = Utils.getAppdataDirectory(); // !: What
         String fileName ;
         if(Settings.os.contains("linux")) {
             fileName = appDataFolder+"/connection.inf";

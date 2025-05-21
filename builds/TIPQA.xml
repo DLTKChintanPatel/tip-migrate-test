@@ -1,7 +1,7 @@
 <project>
     <shortName>TIP</shortName>
     <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIP.17</version>
+    <version>10.0.0-TIP.19.5</version>
     <splashImage>build_root/DeltekTipLogo.png</splashImage>
     <componentList>
         <component>
@@ -1399,7 +1399,7 @@ saml.keystore.alias.password = ${aliasPassword}
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
-				<isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -2191,7 +2191,7 @@ saml.keystore.alias.password = ${aliasPassword}
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
-				 <isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -2241,7 +2241,7 @@ saml.keystore.alias.password = ${aliasPassword}
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
-				 <isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -2314,7 +2314,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 <isFalse>
                     <value>${useHttps}</value>
                 </isFalse>
-				<isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -2343,7 +2343,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
-				<isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -2392,7 +2392,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
-				 <isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -2491,7 +2491,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                     <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
-				<isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -2548,7 +2548,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
         <actionGroup>
             <explanation>Restore configuration from backup</explanation>
             <actionList>
-			 <copyFile>
+                <copyFile>
                     <destination>${installDir}\TipQAWebMisc\system.properties</destination>
                     <origin>${installDir}\config_backup\system.properties</origin>
                     <ruleList>
@@ -2556,8 +2556,8 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                             <path>${installDir}\config_backup\system.properties</path>
                         </fileExists>
                     </ruleList>
-             </copyFile>
-             <copyFile>
+                </copyFile>
+                <copyFile>
                     <destination>${installDir}\</destination>
                     <origin>${installDir}\config_backup\TipQAWebMisc</origin>
                     <ruleList>
@@ -2565,8 +2565,8 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                             <path>${installDir}\config_backup\TipQAWebMisc\</path>
                         </fileExists>
                     </ruleList>
-              </copyFile>
-			<copyFile>
+                </copyFile>
+                <copyFile>
                     <destination>${installDir}\apache-tomcat\conf\Catalina\localhost\TipQAWeb.xml</destination>
                     <origin>${installDir}\config_backup\TipQAWeb.xml</origin>
                     <ruleList>
@@ -2574,8 +2574,8 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                             <path>${installDir}\config_backup\TipQAWeb.xml</path>
                         </fileExists>
                     </ruleList>
-            </copyFile>
-				<substitute>
+                </copyFile>
+                <substitute>
                     <explanation>Substitute TIPQAWeb</explanation>
                     <files>${installDir}\apache-tomcat\conf\Catalina\localhost\TipQAWeb.xml</files>
                     <type>exact</type>
@@ -2596,7 +2596,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         <fileExists>
                             <path>${installDir}\apache-tomcat\conf\Catalina\localhost\TipQAWeb.xml</path>
                         </fileExists>
-                        
                     </ruleList>
                     <substitutionList>
                         <substitution>
@@ -2609,7 +2608,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                         </substitution>
                     </substitutionList>
                 </substitute>
-               <substitute>
+                <substitute>
                     <explanation>Setup Tomcat for HSTS</explanation>
                     <files>${installDir}\config_backup\web.xml</files>
                     <type>regexp</type>
@@ -2713,89 +2712,86 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                             <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreType" "certificateKeystoreType"</execArgs>
                             <name>keystoreType</name>
                         </setInstallerVariableFromScriptOutput>
-                         <setInstallerVariableFromScriptOutput>
+                        <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
                             <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "keystoreFile" "certificateKeystoreFile"</execArgs>
                             <name>sslKeyStorePath</name>
                         </setInstallerVariableFromScriptOutput>
-                         <setInstallerVariableFromScriptOutput>
+                        <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
                             <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "port"</execArgs>
                             <name>sslPort</name>
                         </setInstallerVariableFromScriptOutput>
-                       
                         <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
                             <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\config_backup\server.xml" "certificateKeystoreFile"</execArgs>
                             <name>certificateKeystoreFile</name>
                         </setInstallerVariableFromScriptOutput>
-
                         <setInstallerVariableFromScriptOutput>
                             <exec>${java_executable}</exec>
                             <execArgs>-cp "${installDir}" TIPEncryptor "${keyStorePassword}" "${defaultSecretKey}"</execArgs>
                             <name>keyStorePassword</name>
-                             <ruleList>
-                        <ruleGroup>
                             <ruleList>
-                                <compareValues>
-                                    <logic>equals</logic>
-                                    <value1>org.apache.coyote.http11.Http11NioProtocol</value1>
-                                    <value2>${connectorProtocol}</value2>
-                                </compareValues>
-                                <compareValues>
-                                 <logic>equals</logic>
-                                 <value1>${certificateKeystoreFile}</value1>
-                                 <value2>Pattern not found in the file.</value2>
-                        </compareValues>
+                                <ruleGroup>
+                                    <ruleList>
+                                        <compareValues>
+                                            <logic>equals</logic>
+                                            <value1>org.apache.coyote.http11.Http11NioProtocol</value1>
+                                            <value2>${connectorProtocol}</value2>
+                                        </compareValues>
+                                        <compareValues>
+                                            <logic>equals</logic>
+                                            <value1>${certificateKeystoreFile}</value1>
+                                            <value2>Pattern not found in the file.</value2>
+                                        </compareValues>
+                                    </ruleList>
+                                </ruleGroup>
                             </ruleList>
-                        </ruleGroup>
-                    </ruleList>
                         </setInstallerVariableFromScriptOutput>
 
-                    <!-- https configuration substitute -->
-                    <substitute>
-                    <files>${tomcatDir}\conf\server.xml</files>
-                    <type>regexp</type>
-                    <ruleList>
-                        <compareValues>
-                            <logic>does_not_equal</logic>
-                            <value1>${keystoreType}</value1>
-                            <value2>Pattern not found in the file.</value2>
-                        </compareValues>
-                    </ruleList>
-                    <substitutionList>
-                        <substitution>
-                            <pattern>port="8080" protocol="HTTP/1.1"</pattern>
-                            <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" sslImplementationName="com.tiptech.cryptoutility.CustomOpenSSLImplementation" maxThreads="150" scheme="https" secure="true" clientAuth="false" SSLEnabled="true"
+                        <!-- https configuration substitute -->
+
+                        <substitute>
+                            <files>${tomcatDir}\conf\server.xml</files>
+                            <type>regexp</type>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>does_not_equal</logic>
+                                    <value1>${keystoreType}</value1>
+                                    <value2>Pattern not found in the file.</value2>
+                                </compareValues>
+                            </ruleList>
+                            <substitutionList>
+                                <substitution>
+                                    <pattern>port="8080" protocol="HTTP/1.1"</pattern>
+                                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" sslImplementationName="com.tiptech.cryptoutility.CustomOpenSSLImplementation" maxThreads="150" scheme="https" secure="true" clientAuth="false" SSLEnabled="true"
                             sslEnabledProtocols="TLSv1.2"</value>
-                        </substitution>
-                        <substitution>
-                            <pattern>connectionTimeout="20000"</pattern>
-                            <value></value>
-                        </substitution>
-                        <substitution>
-                            <pattern>redirectPort="8443"</pattern>
-                            <value></value>
-                        </substitution>
-                        <substitution>
-                            <pattern>&lt;SSLHostConfig/&gt;</pattern>
-                            <value>&lt;SSLHostConfig  ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256" sslProtocol="TLS" &gt; &lt;Certificate
+                                </substitution>
+                                <substitution>
+                                    <pattern>connectionTimeout="20000"</pattern>
+                                    <value></value>
+                                </substitution>
+                                <substitution>
+                                    <pattern>redirectPort="8443"</pattern>
+                                    <value></value>
+                                </substitution>
+                                <substitution>
+                                    <pattern>&lt;SSLHostConfig/&gt;</pattern>
+                                    <value>&lt;SSLHostConfig  ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_128_GCM_SHA256, TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, TLS_AES_256_GCM_SHA384, TLS_AES_128_GCM_SHA256" sslProtocol="TLS" &gt; &lt;Certificate
                                 certificateKeystoreFile="${sslKeyStorePath}"
                                 certificateKeystorePassword="${keyStorePassword}"
                                 certificateKeystoreType="${keystoreType}"
                         /&gt;&lt;/SSLHostConfig&gt; </value>
-                        </substitution>
-                    </substitutionList>
-                    
-                    </substitute>  
-                            </actionList>
-                            <onErrorActionList>
-                                <showInfo>
-                                    <text>Error setting up HTTPS on Tomcat.</text>
-                                </showInfo>
-                            </onErrorActionList>
-               </actionGroup>
-
+                                </substitution>
+                            </substitutionList>
+                        </substitute>
+                    </actionList>
+                    <onErrorActionList>
+                        <showInfo>
+                            <text>Error setting up HTTPS on Tomcat.</text>
+                        </showInfo>
+                    </onErrorActionList>
+                </actionGroup>
                 <renameFile>
                     <destination>${installDir}\apache-tomcat-9.0.44-obsolete\</destination>
                     <origin>${installDir}\apache-tomcat-9.0.44\</origin>
@@ -2817,14 +2813,47 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                             <path>${installDir}\config_backup\</path>
                         </fileExists>
                     </ruleList>
-                </deleteFile>	
+                </deleteFile>
             </actionList>
-			<ruleList>
+            <ruleList>
                 <isTrue>
                     <value>${preserveSettings}</value>
                 </isTrue>
             </ruleList>
         </actionGroup>
+        <runProgram>
+			<explanation>Running Tip DB Updater Update function</explanation>
+            <progressText>Updating the database using Tip DB Updater...</progressText>
+            <!-- Conditional on the user’s checkbox -->
+            <ruleList>
+                <isTrue><value>${updateDatabase}</value></isTrue>
+            </ruleList>
+
+            <!-- Synchronous launch—installer will wait here -->
+            <program>${java_executable}</program>
+            <programArguments>
+                -jar
+                "${installdir}/DB-Updater.jar"
+                <!-- update -->
+                <!--                &#45;&#45;scriptsDir="${installer:installDir}/db/scripts"-->
+                <!--                &#45;&#45;dbType="${dbType}"-->
+                <!--                &#45;&#45;host="${dbServer}"-->
+                <!--                &#45;&#45;port="${dbPort}"-->
+                <!--                &#45;&#45;name="${dbName}"-->
+                <!--                &#45;&#45;user="${dbUsername}"-->
+                <!--                &#45;&#45;password="${dbPassword}"-->
+                <!-- no trailing & here! -->
+                "--directory=${installdir}"
+            </programArguments>
+
+            <onErrorActionList>
+                <showWarning><text>Error in DBUpdater : ${installdir} and ${pre_installdir}!: |${program_stderr} | ${installer_installation_log} | ${javaw_executable} | ${env(JRE_HOME)} |  ${installer:errorMessage} </text></showWarning>
+                <exit><exitCode>1</exitCode></exit>
+            </onErrorActionList>
+        </runProgram>
+        <showInfo>
+            <text>Database update finished. Output:\n${program_stdout}</text>
+        </showInfo>
         <propertiesFileSet>
             <file>${installdir}\TipQAWebMisc\system.properties</file>
             <key>USER_KEYSTRING</key>
@@ -2866,7 +2895,6 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
             </ruleList>
         </runProgram>
-       
         <runProgram>
             <explanation>Change user for the service to run(2)</explanation>
             <program>sc</program>
@@ -3158,7 +3186,7 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </copyFile>
-				<deleteFile>
+                <deleteFile>
                     <path>${warFileDumpPath}\TipQAWeb\WEB-INF\database_scripts\</path>
                 </deleteFile>
                 <copyFile>
@@ -3262,8 +3290,8 @@ The installer found Java at = ${javaw_executable}</text>
                 </isFalse>
             </ruleList>
         </deleteFile>
-		<deleteFile>
-		<path>${catalinaDir}\TipQAWeb.xml</path>
+        <deleteFile>
+            <path>${catalinaDir}\TipQAWeb.xml</path>
             <ruleList>
                 <isFalse>
                     <value>${onlyReplaceWarfile}</value>
@@ -3326,7 +3354,7 @@ The installer found Java at = ${javaw_executable}</text>
     <productDisplayIcon>build_root/icon/DeltekTip.ico</productDisplayIcon>
     <requireInstallationByRootUser>1</requireInstallationByRootUser>
     <saveRelativePaths>1</saveRelativePaths>
-    <vendor>TIP Technologies, Inc.</vendor>
+    <vendor>TIP Technologies, Inc. Test-Test</vendor>
     <width>550</width>
     <windows64bitMode>1</windows64bitMode>
     <windowsExecutableIcon>build_root/icon/DeltekTip.ico</windowsExecutableIcon>
@@ -3346,7 +3374,7 @@ The installer found Java at = ${javaw_executable}</text>
                 <isTrue>
                     <value>${useHttps}</value>
                 </isTrue>
-				<isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -3364,7 +3392,7 @@ The installer found Java at = ${javaw_executable}</text>
                 <isTrue>
                     <value>${useHttps}</value>
                 </isTrue>
-				<isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -3384,7 +3412,7 @@ The installer found Java at = ${javaw_executable}</text>
                 <isFalse>
                     <value>${useHttps}</value>
                 </isFalse>
-				<isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -3403,7 +3431,7 @@ The installer found Java at = ${javaw_executable}</text>
                 <isFalse>
                     <value>${useHttps}</value>
                 </isFalse>
-				<isFalse>
+                <isFalse>
                     <value>${preserveSettings}</value>
                 </isFalse>
             </ruleList>
@@ -3512,23 +3540,23 @@ Click "No" to continue for new installation.
                             <exec>${java_executable}</exec>
                             <execArgs>-cp "${installDir}" KeyValueFileReader "${installDir}\apache-tomcat\conf\server.xml" "keystoreType" "certificateKeystoreType"</execArgs>
                             <name>keystoreType</name>
-                        </setInstallerVariableFromScriptOutput>            
-                    <setInstallerVariable>
-                          <name>useHttps</name>
-                          <value>True</value>
-                          <ruleList>
-                            <compareValues>
-                            <logic>does_not_equal</logic>
-                            <value1>${keystoreType}</value1>
-                            <value2>Pattern not found in the file.</value2>
-                            </compareValues>
-                          </ruleList>
-                    </setInstallerVariable>
+                        </setInstallerVariableFromScriptOutput>
+                        <setInstallerVariable>
+                            <name>useHttps</name>
+                            <value>True</value>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>does_not_equal</logic>
+                                    <value1>${keystoreType}</value1>
+                                    <value2>Pattern not found in the file.</value2>
+                                </compareValues>
+                            </ruleList>
+                        </setInstallerVariable>
                     </actionList>
                     <ruleList>
-                         <isTrue>
-                             <value>${preserveSettings}</value>
-                         </isTrue>
+                        <isTrue>
+                            <value>${preserveSettings}</value>
+                        </isTrue>
                     </ruleList>
                 </actionGroup>
                 <showQuestion>
@@ -4574,19 +4602,19 @@ No will abort this installation process.</text>
                     <value2>${autoInstall}</value2>
                 </compareValues>
             </ruleList>
-            <validationActionList>
-                <throwError>
-                    <text>Incorrect Username or Password</text>
-                    <ruleList>
-                        <userTest>
-                            <logic>valid_password</logic>
-                            <negate>1</negate>
-                            <password>${servicePassword}</password>
-                            <username>${serviceUsername}</username>
-                        </userTest>
-                    </ruleList>
-                </throwError>
-            </validationActionList>
+<!--            <validationActionList>-->
+<!--                <throwError>-->
+<!--                    <text>Incorrect Username or Password</text>-->
+<!--                    <ruleList>-->
+<!--                        <userTest>-->
+<!--                            <logic>valid_password</logic>-->
+<!--                            <negate>1</negate>-->
+<!--                            <password>${servicePassword}</password>-->
+<!--                            <username>${serviceUsername}</username>-->
+<!--                        </userTest>-->
+<!--                    </ruleList>-->
+<!--                </throwError>-->
+<!--            </validationActionList>-->
         </parameterGroup>
         <booleanParameter>
             <name>installHelpDoc</name>
@@ -4604,6 +4632,16 @@ No will abort this installation process.</text>
                 </compareValues>
             </ruleList>
         </booleanParameter>
+        <booleanParameter>
+            <name>updateDatabase</name>
+            <description>Update database now</description>
+            <explanation>
+                Check this box if you want the installer to invoke DBUpdater and apply all SQL scripts before install.
+            </explanation>
+            <default>false</default>
+            <displayStyle>checkbox-left</displayStyle>
+        </booleanParameter>
+
     </parameterList>
 </project>
 
