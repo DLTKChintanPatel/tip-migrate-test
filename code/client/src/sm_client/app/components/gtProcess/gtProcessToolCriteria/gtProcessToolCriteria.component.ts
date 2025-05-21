@@ -910,7 +910,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     createTimeStamp () {
         $log.info( 'createTimeStamp()' );
-        let currentTime = moment().format( "MMM DD, YYYY" ) + " at " + moment().format( "h:mm:ss A" );
+        let currentTime = moment().format( "MMM DD, YYYY" ) + " at " + moment().format( "h:mm:ss A" ) + ' (' + this.getVariMessage("LOCAL_TIME") + ')';
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;

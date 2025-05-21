@@ -742,6 +742,24 @@ public class ShopFloorController {
         return response;
     }
 
+
+    @RequestMapping(value = "sf/workOrderListWithPagination", method = RequestMethod.PUT)
+    public SFEWorkOrderListResponseDTO findWorkOrderListPagination(@RequestBody SFEFindWorkOrderRequestDTO req) {
+        SFEWorkOrderListResponseDTO response;
+        //this method is being called from find-form
+        try {
+            response = shopFloorService.findWorkOrderListWithPagination(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SFEWorkOrderListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
     @RequestMapping(value = "sf/getOperationNotes", method = RequestMethod.PUT)
     public SFEOperationNotesResponseDTO getOperationNotes(@RequestBody SFEOperationNotesRequestDTO req) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();

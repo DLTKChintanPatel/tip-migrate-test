@@ -20,6 +20,7 @@ import { RskIdentificationModule } from "./rskIdentification/rskIdentification.m
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { FormsModule } from "@angular/forms";
 import { RskSubscriptionModule } from "./rskSubscription/rsk-subscription.module";
+import { RskNotificationTemplateModule } from "./rskAdministration/rskModuleSetup/rskNotificationTemplate/rskNotificationTemplate.module";
 
 @NgModule({
     imports: [
@@ -41,6 +42,7 @@ import { RskSubscriptionModule } from "./rskSubscription/rsk-subscription.module
         RskClosureModule,
         RskActionHistoryModule,
         RskSubscriptionModule,
+        RskNotificationTemplateModule,
         UIRouterModule.forChild({
             states: [
               riskManagementState

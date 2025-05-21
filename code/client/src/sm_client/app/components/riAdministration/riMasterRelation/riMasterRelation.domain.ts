@@ -6,7 +6,6 @@ import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMain
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import lodash from 'lodash';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
@@ -53,11 +52,13 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     originalRecord: RiMaster;
     riMasterRelationSamplingList: RiSampLevel[];
     partNumberDisabled: boolean;
+    partRevisionDisabled: boolean;
     supplierSiteCodeDisabled: boolean;
     partFamilyDisabled: boolean;
     manufacturerDisabled: boolean;
     uiRouter: UIRouter;
     relationDataEdited: boolean;
+    newRecordNavigationState: string;
 
     constructor (tipSharedService: TipSharedService) {
         super();
@@ -83,8 +84,8 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
             },
             {
                 title:  'SKIP_LOT',
-                url:    'formview',
-                name:   CODE_MAINTENANCE_TABS.FORM_VIEW,
+                url:    'skiplot',
+                name:   'skipLot',
             },
             {
                 title:  'FIRST_RECEIPT',
@@ -114,6 +115,10 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
         this.originalGridData = [];
         this.currentGridResults = [];
         this.record = {};
+        this.currentRecordIndex = -1;
+        this.currentSelectedRecord = {};
+        this.riPwAdmin = {};
+        this.riSetup = {};
     }
 
     getOriginalGridData() {
@@ -176,66 +181,28 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     }
 
     getNewRecord(userData: any): RiMasterQueryResultRecordDTO {
-        if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationsampling") || this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationlist")) {
-            this.enabledDiabledHeaderFldsBasedOnRiSetup(this.riSetup?.autoSampKeyRel);
-            // this.uiRouter.stateService.go( "app.rimasterrelation.rimasterrelationsampling", {},  { "reload": 'app.rimasterrelation.rimasterrelationsampling' } );
-        } else if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationformview")) {
-            this.enabledDiabledHeaderFldsBasedOnRiSetup(this.riSetup?.skipLotKeyRel);
-            // this.uiRouter.stateService.go( "app.rimasterrelation.rimasterrelationformview", {},  { "reload": 'app.rimasterrelation.rimasterrelationformview' } );
-        } else if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationfirstreceipt")) {
-            this.enabledDiabledHeaderFldsBasedOnRiSetup(this.riSetup?.firstRcptKeyRel);
-            // this.uiRouter.stateService.go( "app.rimasterrelation.rimasterrelationfirstreceipt", {},  { "reload": 'app.rimasterrelation.rimasterrelationfirstreceipt' } );
-        } else {
-            this.enabledDiabledHeaderFldsBasedOnRiSetup(this.riSetup?.autoSampKeyRel);
-            // this.uiRouter.stateService.go( "app.rimasterrelation.rimasterrelationsampling", {},  { "reload": 'app.rimasterrelation.rimasterrelationsampling' } );
-        }
         return {
-            isSkipLotModified:         false,
-            isFirstReceiptModified:    false,
-            isSamplingModified:        false,
-            rstatus:                    "A",
-            partRevision:               "",
-            partNumber:                 "",
-            manufacturer:               "",
-            supplier:                   "",
-            siteCode:                   "",
-            partFamily:                 "",
-            businessUnit:               userData.businessUnit,
-            riMasterPk:                 0,
-            useAsFirstRcpt:             "F",
-            firstDate:                  null,
-            forceFOnNextR:              "F",
-            useAsSkipLot:               "T",
-            allowSkipLotTmpl:           "T",
-            qualLotsReq:                1,
+            isSkipLotModified:      false,
+            isFirstReceiptModified: false,
+            isSamplingModified:     false,
+            rstatus:                "A",
+            partRevision:           this.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
+                                        ? this.riSetup.substPartRev
+                                        : null,
+            partNumber:             "",
+            manufacturer:           "",
+            supplier:               "",
+            siteCode:               "",
+            partFamily:             "",
+            businessUnit:           userData.businessUnit,
+            riMasterPk:             0,
+            useAsFirstRcpt:         "F",
+            firstDate:              null,
+            forceFOnNextR:          "F",
+            useAsSkipLot:           "T",
+            allowSkipLotTmpl:       "T",
+            qualLotsReq:            1,
         };
-    }
-
-    enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string) {
-        this.partNumberDisabled = false;
-        if (parameter == "S") {
-            this.supplierSiteCodeDisabled = false;
-            this.partFamilyDisabled = true;
-            this.manufacturerDisabled = true;
-        } else if (parameter == "M") {
-            this.supplierSiteCodeDisabled = true;
-            this.partFamilyDisabled = true;
-            this.manufacturerDisabled = false;
-        } else if (parameter == "B") {
-            this.supplierSiteCodeDisabled = false;
-            this.partFamilyDisabled = true;
-            this.manufacturerDisabled = false;
-        } else if (parameter == "O") {
-            this.partNumberDisabled = true;
-            this.supplierSiteCodeDisabled = true;
-            this.partFamilyDisabled = true;
-            this.manufacturerDisabled = false;
-        } else if (parameter == "F") {
-            this.partNumberDisabled = true;
-            this.supplierSiteCodeDisabled = false;
-            this.partFamilyDisabled = false;
-            this.manufacturerDisabled = true;
-        }
     }
 
     setDataGrid(dataGrid: GridComponent) {
