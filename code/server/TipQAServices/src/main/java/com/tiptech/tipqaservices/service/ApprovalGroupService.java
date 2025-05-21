@@ -59,6 +59,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -124,6 +125,9 @@ public class ApprovalGroupService {
     
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private DashboardService dashboardService;
 
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
@@ -576,6 +580,9 @@ public class ApprovalGroupService {
         } else {
             boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
             response.setSuccess(res);
+        }
+        if (response.isSuccess() && "I".equals(req.getRStatus())) {
+            dashboardService.decreaseCallBoardCountBasedOnApprovalGrp(req.getApprovalGroup(), req.getBusinessUnit());
         }
         return response;
     }
