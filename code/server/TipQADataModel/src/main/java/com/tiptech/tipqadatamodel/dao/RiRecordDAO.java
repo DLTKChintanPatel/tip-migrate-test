@@ -552,8 +552,6 @@ public class RiRecordDAO extends BaseDAO{
         }
         Long totalCount = 0L;
         String filterString = "";
-        String lockString = "";
-        String currentDate = "";
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
@@ -566,7 +564,7 @@ public class RiRecordDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT \n");
         appeandColumnName(sql);
-        sql.append(", COUNT(*) OVER () AS totalCount FROM RI_RECORD \n");
+        sql.append(", COUNT(*) OVER () AS totalCount FROM RI_RECORD " + getNolockString() + "\n");
         sql.append("WHERE\n");
         sql.append("    BUSINESS_UNIT IN (:businessUnit)\n");
         if(!isNullorEmpty(req.getReceiverNumber())){
