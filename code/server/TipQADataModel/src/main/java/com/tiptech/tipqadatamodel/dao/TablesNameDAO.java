@@ -112,9 +112,6 @@ public class TablesNameDAO {
         String[] childJoinColumns = joinInfo.getChildJoinColumnList();
         String[] parentJoinColumns = joinInfo.getParentJoinColumnList();
         StringBuilder joinCondition = new StringBuilder();
-        if(isNull(childJoinColumns)) {
-            System.out.println(parentTable);
-        }
         for (int i = 0; i < childJoinColumns.length; i++) {
             if (i > 0) {
                 joinCondition.append(" AND ");
@@ -149,22 +146,22 @@ public class TablesNameDAO {
     }
 
     public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue, String fileLocation,
-                                             Map<String, JoinInfoDTO> tableRelationShipMap) {
+                                             Map<String, JoinInfoDTO> tableRelationshipMap) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
         try (Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
 //            logger.debug( "Getting table data: SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' " );
-            JoinInfoDTO joinInfo = !isNull(tableRelationShipMap) ? tableRelationShipMap.get(tableName) : null;
+            JoinInfoDTO joinInfo = !isNull(tableRelationshipMap) ? tableRelationshipMap.get(tableName) : null;
             String query;
             if (isNull(joinInfo) ) {
                 query = "SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ";
             } else {
                 query = "SELECT * FROM " + tableName;
                 if (checkIfTableHasAnyChild(joinInfo)) {
-                    String joinString =  buildJoinCondition(tableName, tableRelationShipMap);
-                    String childTableHavingBuCol = findChildTableHavingBuCol(tableName, tableRelationShipMap);
+                    String joinString =  buildJoinCondition(tableName, tableRelationshipMap);
+                    String childTableHavingBuCol = findChildTableHavingBuCol(tableName, tableRelationshipMap);
                     query += " " + joinString + " WHERE " + childTableHavingBuCol + "." + fieldName + " = '" + fieldValue + "' ";
                 }
             }
