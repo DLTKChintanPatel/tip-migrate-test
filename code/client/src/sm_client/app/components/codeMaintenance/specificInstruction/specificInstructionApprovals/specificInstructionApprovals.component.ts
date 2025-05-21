@@ -38,7 +38,6 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
             }, 0);
             self.viewOnlyCheck();
         });
-        
         this.viewOnlyCheck();
         this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
             self.broadCastToRefreshSpecList();
@@ -59,6 +58,16 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
             this.getSpecificInstructionForPlan("Approvals");
         });
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.screenIsViewOnly = true;
+            this.viewOnlyCheck();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
     }
 
     ngOnInit(): void {
@@ -75,10 +84,9 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
     viewOnlyCheck() {
         this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType;
-        this.screenIsViewOnly = false;
         if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I"
         || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit
-        || this.domain.accessType == "V" || !this.domain.accessType || !this.canEditSpecInst()) {
+        || this.domain.accessType == "V" || !this.domain.accessType || !this.canEditSpecInst() || this.screenIsViewOnly) {
             this.screenIsViewOnly = true;
         }
     }
