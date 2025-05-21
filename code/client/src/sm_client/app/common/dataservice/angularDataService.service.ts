@@ -8431,6 +8431,9 @@ export class AngularDataService {
     getLoginIdQueryResult(params: LoginIdQueryRequestDTO) {
         return this.doPut<LoginIdQueryResponseDTO>('getloginidqueryresult', params);
     }
+    getLoginIdListQueryResult(params: LoginIdQueryRequestDTO) {
+        return this.doPut<LoginIdQueryResponseDTO>('getloginiListdqueryresult', params);
+    }
 
     getAcPwAdmin(params: pwAdminRequestDTO) {
         return this.doPut<AcPwadminResponseDTO>('ac/pwAdmin', params);
