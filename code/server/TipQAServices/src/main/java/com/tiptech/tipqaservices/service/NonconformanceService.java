@@ -485,6 +485,8 @@ public class NonconformanceService {
 
     @Autowired
     private GtCalRecordDAO gtCalRecordDAO;
+    
+
 
     @Autowired
     private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
@@ -537,6 +539,10 @@ public class NonconformanceService {
 
     @Autowired
     private AttachmentsService attachmentsService;
+
+    @Autowired
+    private GageAndToolService gageAndToolService;
+
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2981,6 +2987,20 @@ public class NonconformanceService {
                         req.isFromInterface() ? req.getLoginId() : userInfo.getLoginId(),
                         currentDBDate,
                         isFromInterface);
+                }
+
+                //Update GT record with NC
+                if(modLinkFrom.equals(EnumTypes.MODULE_NAME.GT.toString())){
+                    // Update the GT calibration record with NC information
+                    if (ncRecord.getModLinkSn() != null && ncRecord.getModLinkSn() > 0) {
+                        gageAndToolService.updateGtCalibrationWithNcInfo(ncRecord.getModLinkSn(),
+                                 ncRecord.getNcsn(),
+                                ncRecord.getBusinessUnit());
+                        logger.info("Auto-updated GT Calibration record " + ncRecord.getModLinkSn() +
+                                " with NC: " + ncRecord.getNcnumber() + " during NC creation");
+                    } else {
+                        logger.error("Cannot update GT calibration record: Invalid modLinkSn (GTSN) in NC record");
+                    }
                 }
 
                 req.setNonconformance(ncRecord);
@@ -5568,7 +5588,10 @@ public class NonconformanceService {
             businessUnitList = businessUnitService.getChildParentBusinessUnitList(aNonconformance.getBusinessUnit());
         }
         List<String> dispositionList = new ArrayList<>();
-        if(aNonconformance.getNcStatus().equals("WD")){
+        //we only want to take pre-disposition code into account only if WD status is not active for the nc type used
+        //change made from if(aNonconformance.getNcStatus().equals("WD")) to if("T".equals(ncTypeHistObj.getActivateDis()))
+        //change made for TFS-2382134
+        if("T".equals(ncTypeHistObj.getActivateDis())){
             List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             if(!isNull(nclineDList) && !nclineDList.isEmpty()){
                 for(NclineD nclineD: nclineDList){

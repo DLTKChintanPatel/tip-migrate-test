@@ -1463,7 +1463,12 @@ public final class EnumTypes {
         WHO_MODIFIED("whoModified"),
         DATE_MODIFIED("dateModified"),
         REVISION("revision"),
-        PART_NUMBER("partNumber");
+        PART_NUMBER("partNumber"),
+        PART_REVISION("partRevision"),
+        PART_FAMILY("partFamily"),
+        SUPPLIER("supplier"),
+        SITE_CODE("siteCode"),
+        MANUFACTURER("manufacturer");
 
         private final String value;
 

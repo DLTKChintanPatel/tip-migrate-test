@@ -45,6 +45,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "PurchasingDetailDAO")
@@ -80,7 +81,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append("and (GIM.PROPRIETARY = 'F' or GIM.PROPRIETARY IS NULL) ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
+        if (!isNullorEmpty(request.getPoNumber())) {
             if (request.getPoNumber().contains("%") || request.getPoNumber().contains("_")) {
                 sql.append("and RI.PO_NUMBER like :poNumber ");
             } else {
@@ -92,7 +93,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append("and RI.PO_LINE = :poLine ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+        if (!isNullorEmpty(request.getPartNumber())) {
             if (request.getPartNumber().contains("%") || request.getPartNumber().contains("_")) {
                 sql.append("and RI.PART_NUMBER like :partNumber ");
             } else {
@@ -100,7 +101,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getAltPartNumber())) {
+        if (!isNullorEmpty(request.getAltPartNumber())) {
             if (request.getAltPartNumber().contains("%") || request.getAltPartNumber().contains("_")) {
                 sql.append("and RI.ALT_MAT_NUM like :altPartNumber ");
             } else {
@@ -108,7 +109,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getMfgPartNumber())) {
+        if (!isNullorEmpty(request.getMfgPartNumber())) {
             if (request.getMfgPartNumber().contains("%") || request.getMfgPartNumber().contains("_")) {
                 sql.append("and RI.MFG_PART_NUMBER like :mfgPartNumber ");
             } else {
@@ -116,7 +117,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSupplierPartNumber())) {
+        if (!isNullorEmpty(request.getSupplierPartNumber())) {
             if (request.getSupplierPartNumber().contains("%") || request.getSupplierPartNumber().contains("_")) {
                 sql.append("and RI.SUPPLIER_PART_NUMBER like :supplierPartNumber ");
             } else {
@@ -129,7 +130,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         }
 
-        if(!isNull(supList) && !supList.isEmpty() && !StringHelper.isNullorEmpty(supList.get(0))) {
+        if(!isNull(supList) && !supList.isEmpty() && !isNullorEmpty(supList.get(0))) {
             if ((supList.get(0).contains("%") || supList.get(0).contains("_"))) {
                 sql.append("and RI.SUPPLIER like :supplier ");
             } else {
@@ -137,7 +138,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+        if (!isNullorEmpty(request.getSiteCode())) {
             if (request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
                 sql.append("and RI.SITE_CODE like :siteCode ");
             } else {
@@ -145,7 +146,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
   
-        if (!StringHelper.isNullorEmpty(request.getRouteCode())) {
+        if (!isNullorEmpty(request.getRouteCode())) {
             if (request.getRouteCode().contains("%") || request.getRouteCode().contains("_")) {
                 sql.append("and RI.ROUTE_CODE_SN like :routeCode ");
             } else {
@@ -153,19 +154,19 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getInspRequired())) {
+        if (!isNullorEmpty(request.getInspRequired())) {
             sql.append("and RI.INSP_REQUIRED = :inspRequired ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPoLineStatus())) {
+        if (!isNullorEmpty(request.getPoLineStatus())) {
             sql.append("and RI.PO_LINE_STATUS = :poLineStatus ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPurchaseType())) {
+        if (!isNullorEmpty(request.getPurchaseType())) {
             sql.append("and RI.PURCHASE_TYPE = :purchaseType ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getContractHeader())) {
+        if (!isNullorEmpty(request.getContractHeader())) {
             if (request.getContractHeader().contains("%") || request.getContractHeader().contains("_")) {
                 sql.append("and RI.CONTRACT_HEADER like :contractHeader ");
             } else {
@@ -173,7 +174,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPriorityRating())) {
+        if (!isNullorEmpty(request.getPriorityRating())) {
             if (request.getPriorityRating().contains("%") || request.getPriorityRating().contains("_")) {
                 sql.append("and RI.PRIORITY_RATING like :priorityRating ");
             } else {
@@ -181,7 +182,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPlanningStatus())) {
+        if (!isNullorEmpty(request.getPlanningStatus())) {
             if (request.getPlanningStatus().contains("%") || request.getPlanningStatus().contains("_")) {
                 sql.append("and RI.PLANNING_STATUS like :planningStatus ");
             } else {
@@ -189,7 +190,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getTransactionStatus())) {
+        if (!isNullorEmpty(request.getTransactionStatus())) {
             sql.append("and RI.TRANSTAT = :transactionStatus ");
         }
 
@@ -209,7 +210,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append("and CAST(RI.PROCESS_DATE AS DATE) = CAST(:dateProcessed AS DATE) ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartGroup())) {
+        if (!isNullorEmpty(request.getPartGroup())) {
             if (request.getPartGroup().contains("%") || request.getPartGroup().contains("_")) {
                 sql.append("and GIM.PART_GROUP like :partGroup ");
             } else {
@@ -217,7 +218,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
+        if (!isNullorEmpty(request.getCommodityCode())) {
             if (request.getCommodityCode().contains("%") || request.getCommodityCode().contains("_")) {
                 sql.append("and GIM.COMM_REF_NUM like :commodityCode ");
             } else {
@@ -225,7 +226,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartCriticalityCode())) {
+        if (!isNullorEmpty(request.getPartCriticalityCode())) {
             if (request.getPartCriticalityCode().contains("%") || request.getPartCriticalityCode().contains("_")) {
                 sql.append("and GIM.PART_CRITICALITY_CODE like :partCriticalityCode ");
             } else {
@@ -233,7 +234,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartFamily())) {
+        if (!isNullorEmpty(request.getPartFamily())) {
             if (request.getPartFamily().contains("%") || request.getPartFamily().contains("_")) {
                 sql.append("and GIM.PART_FAMILY like :partFamily ");
             } else {
@@ -262,7 +263,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         query.setParameter("rStatus", request.getrStatus());
 
-        if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
+        if (!isNullorEmpty(request.getPoNumber())) {
             query.setParameter("poNumber", request.getPoNumber());
         }
 
@@ -270,59 +271,59 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("poLine", request.getPoLine());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+        if (!isNullorEmpty(request.getPartNumber())) {
             query.setParameter("partNumber", request.getPartNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getAltPartNumber())) {
+        if (!isNullorEmpty(request.getAltPartNumber())) {
             query.setParameter("altPartNumber", request.getAltPartNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getMfgPartNumber())) {
+        if (!isNullorEmpty(request.getMfgPartNumber())) {
             query.setParameter("mfgPartNumber", request.getMfgPartNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSupplierPartNumber())) {
+        if (!isNullorEmpty(request.getSupplierPartNumber())) {
             query.setParameter("supplierPartNumber", request.getSupplierPartNumber());
         }
         
-        if (supList != null && supList.size() > 0 && !StringHelper.isNullorEmpty(supList.get(0))) {
+        if (supList != null && supList.size() > 0 && !isNullorEmpty(supList.get(0))) {
             query.setParameter("supplier", supList.get(0));
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+        if (!isNullorEmpty(request.getSiteCode())) {
             query.setParameter("siteCode", request.getSiteCode());
         }
         
-        if (!StringHelper.isNullorEmpty(request.getRouteCode())) {
+        if (!isNullorEmpty(request.getRouteCode())) {
             query.setParameter("routeCode", request.getRouteCode());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getInspRequired())) {
+        if (!isNullorEmpty(request.getInspRequired())) {
             query.setParameter("inspRequired", request.getInspRequired());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPoLineStatus())) {
+        if (!isNullorEmpty(request.getPoLineStatus())) {
             query.setParameter("poLineStatus", request.getPoLineStatus());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPurchaseType())) {
+        if (!isNullorEmpty(request.getPurchaseType())) {
             query.setParameter("purchaseType", request.getPurchaseType());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getContractHeader())) {
+        if (!isNullorEmpty(request.getContractHeader())) {
             query.setParameter("contractHeader", request.getContractHeader());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPriorityRating())) {
+        if (!isNullorEmpty(request.getPriorityRating())) {
             query.setParameter("priorityRating", request.getPriorityRating());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPlanningStatus())) {
+        if (!isNullorEmpty(request.getPlanningStatus())) {
             query.setParameter("planningStatus", request.getPlanningStatus());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getTransactionStatus())) {
+        if (!isNullorEmpty(request.getTransactionStatus())) {
             query.setParameter("transactionStatus", request.getTransactionStatus());
         }
 
@@ -342,19 +343,19 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("dateProcessed", request.getDateProcessed());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartGroup())) {
+        if (!isNullorEmpty(request.getPartGroup())) {
             query.setParameter("partGroup", request.getPartGroup());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
+        if (!isNullorEmpty(request.getCommodityCode())) {
             query.setParameter("commodityCode", request.getCommodityCode());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartCriticalityCode())) {
+        if (!isNullorEmpty(request.getPartCriticalityCode())) {
             query.setParameter("partCriticalityCode", request.getPartCriticalityCode());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartFamily())) {
+        if (!isNullorEmpty(request.getPartFamily())) {
             query.setParameter("partFamily", request.getPartFamily());
         }
 
@@ -654,13 +655,13 @@ public class PurchasingDetailDAO extends BaseDAO {
             riPoLineItem.setDateModified(currentDate);
             long poRevision = request.getRevision() + 1;
             riPoLineItem.setRevision(poRevision);
-            if (!StringHelper.isNullorEmpty(newRouteCode) && updateRouteCode) {
+            if (!isNullorEmpty(newRouteCode) && updateRouteCode) {
                 riPoLineItem.setRouteCodeSn(newRouteCode);
             }
-            if (!StringHelper.isNullorEmpty(newInspRequired) && updateInspRequired) {
+            if (!isNullorEmpty(newInspRequired) && updateInspRequired) {
                 riPoLineItem.setInspRequired(newInspRequired);
             }
-            if(!StringHelper.isNullorEmpty(rStatus) && updateRStatus){
+            if(!isNullorEmpty(rStatus) && updateRStatus){
                 riPoLineItem.setRStatus(rStatus);
             }
             if(updatePlanningStatus){
@@ -702,18 +703,18 @@ public class PurchasingDetailDAO extends BaseDAO {
             long pkValue = checkPurchasingOutbound(request.getPoNumber(), request.getPoLine(), request.getBusinessUnit());
 
             purchaseUpdates.setBusinessUnit(request.getBusinessUnit());
-            if (!StringHelper.isNullorEmpty(request.getHostOrganization())) {
+            if (!isNullorEmpty(request.getHostOrganization())) {
                 purchaseUpdates.setHostOrganization(request.getHostOrganization());
             }
-            if (!StringHelper.isNullorEmpty(newInspRequired)) {
+            if (!isNullorEmpty(newInspRequired)) {
                 purchaseUpdates.setInspRequired(newInspRequired);
             } else {
-                if (!StringHelper.isNullorEmpty(request.getInspRequired())) {
+                if (!isNullorEmpty(request.getInspRequired())) {
                     purchaseUpdates.setInspRequired(request.getInspRequired());
                 }
             }
             purchaseUpdates.setPoLine(request.getPoLine());
-            if (!StringHelper.isNullorEmpty(request.getPoLineStatus())) {
+            if (!isNullorEmpty(request.getPoLineStatus())) {
                 purchaseUpdates.setPoLineStatus(request.getPoLineStatus());
             }
             purchaseUpdates.setPoNumber(request.getPoNumber());
@@ -894,22 +895,15 @@ public class PurchasingDetailDAO extends BaseDAO {
     
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer) {
+            String ignorePartRev, String substPartRev, InspectionPlanRequestDTO request, String customer) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, reqCritApproval, request, customer);
+        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, substPartRev, request, customer);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(Session session, List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer) {
-
-        if(isNull(reqCritApproval)) {}
+            String ignorePartRev, String substPartRev, InspectionPlanRequestDTO request, String customer) {
 
         List<InspectionPlanDTO> response = new ArrayList<>();
-
-        //Criteria may exist without part, supplier and po number
-//        if (!StringHelper.isNullorEmpty(request.getPartNumber())
-//                && !StringHelper.isNullorEmpty(request.getSupplier())) {
-//                && !StringHelper.isNullorEmpty(request.getPoNumber())) {   
             
             StringBuilder sql = new StringBuilder(512);
             //CRIT_TYPE = 'S' - Specific
@@ -951,34 +945,41 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" AND (RIC.CRIT_STATUS = 'A') \n");
             sql.append(" AND (RIC.R_STATUS = 'A') \n");
                 
-            if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+            if (!isNullorEmpty(request.getPartNumber())) {
                 sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
                 sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
             } else {
                 sql.append(" AND (RIC.PART_NUMBER IS NULL) \n");
             }
 
-            if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
-                sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
-                sql.append(" OR (RIC.PART_REVISION = 'N/A') ");
-                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
+            if (isNullorEmpty(request.getPartRev())) {
+                sql.append(" AND (RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
+            } else {
+                sql.append(" AND (RIC.PART_REVISION = :partRevision");
+                if ("T".equals(ignorePartRev)) {
+                    sql.append(" OR RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
+                }
             }
+            if (!isNullorEmpty(substPartRev)) {
+                sql.append(" OR RIC.PART_REVISION = :substPartRev");
+            }
+            sql.append(")\n");
             
-            if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+            if (!isNullorEmpty(request.getSupplier())) {
                 sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
                 sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
             } else {
                 sql.append(" AND (RIC.SUPPLIER IS NULL) \n");
             }
 
-            if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+            if (!isNullorEmpty(request.getSiteCode())) {
                 sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
                 sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
             } else {
                 sql.append(" AND (RIC.SITE_CODE IS NULL) \n");
             }
             
-            if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
+            if (!isNullorEmpty(request.getPoNumber())) {
                 sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
                 sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
             } else {
@@ -1031,7 +1032,6 @@ public class PurchasingDetailDAO extends BaseDAO {
                 sql.append(" AND RIC.APPLIES_TO_CERTIFY = 'T' \n");
             }
             
-//            if (("T").equals(reqCritApproval)) {
             sql.append(" AND CRIT_REV = ");
             sql.append("  (SELECT MAX (CRIT_REV)");
             sql.append("   FROM RI_CRITERIA b");
@@ -1046,29 +1046,30 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append("     AND c.BUSINESS_UNIT = RIC.BUSINESS_UNIT");
             sql.append("     AND c.R_STATUS      = 'A' ");
             sql.append("  ) ");
-//            }
 
             sql.append("ORDER BY DISPLAY_ORDER");
 
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
-
-            if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
+            if (!isNullorEmpty(request.getPartRev())) {
                 query.setParameter("partRevision", request.getPartRev());
             }
-            if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+            if (!isNullorEmpty(substPartRev)) {
+                query.setParameter("substPartRev", substPartRev);
+            }
+            if (!isNullorEmpty(request.getSupplier())) {
                 query.setParameter("supplier", request.getSupplier());
             }
-            if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+            if (!isNullorEmpty(request.getSiteCode())) {
                 query.setParameter("siteCode", request.getSiteCode());
             }
-            if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
+            if (!isNullorEmpty(request.getPoNumber())) {
                 query.setParameter("poNumber", request.getPoNumber());
             }
             if ( poLineObj != null && poLineObj >= 0L) {
                 query.setParameter("poLine", poLineObj);
             }
-            if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+            if (!isNullorEmpty(request.getPartNumber())) {
                 query.setParameter("partNumber", request.getPartNumber());
             }
             if (StringUtils.isNotEmpty(request.getManufacturer())) {
@@ -1144,9 +1145,7 @@ public class PurchasingDetailDAO extends BaseDAO {
     }
     
     private List<InspectionPlanDTO> getInspectionPlanCommonCriteriaFor(Session session, INSP_PLAN_CRIT_TYPE critType,   
-            List<String> businessUnits, String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) {
-
-        if(isNull(reqCritApproval)) {}
+            List<String> businessUnits, InspectionPlanRequestDTO request, String clauseCode) {
 
         List<InspectionPlanDTO> response = new ArrayList<>();
 
@@ -1177,14 +1176,9 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         sql.append(getCommonCriteriaSelectSql(critType));
 
-//        if (("T").equals(reqCritApproval)) {
         sql.append("FROM RI_COMM_CRIT_HIST COMM ");
-//        }
-//        else {
-//            sql.append("FROM RI_COMM_CRIT COMM ");
-//        }
         sql.append(String.format("INNER JOIN %s CRT ON CRT.CRIT_CODE = COMM.CRIT_CODE AND CRT.BUSINESS_UNIT IN (:businessUnits) ", criteriaRelationTable));
-        if(!StringHelper.isNullorEmpty(request.getWarehouse())){
+        if(!isNullorEmpty(request.getWarehouse())){
             sql.append("AND (CRT.WAREHOUSE = :warehouse ");
             sql.append("OR CRT.WAREHOUSE IS NULL ");   //TODO - temporory code which needs to be fixed properly
             sql.append("OR CRT.WAREHOUSE = '') ");
@@ -1211,9 +1205,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
 
 
-//        if (("T").equals(reqCritApproval)) {
         sql.append(getCommonCriteriaApprovalSql());
-//        }
 
         sql.append("ORDER BY CRT.CRIT_CODE_ORDER");
         
@@ -1222,7 +1214,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("critObj", criteriaObjectValue);
-        if(!StringHelper.isNullorEmpty(request.getWarehouse())){
+        if(!isNullorEmpty(request.getWarehouse())){
             query.setParameter("warehouse", request.getWarehouse());
         }
 
@@ -1243,41 +1235,41 @@ public class PurchasingDetailDAO extends BaseDAO {
         
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForCommodityToCommonCriteria(List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request) {
+            InspectionPlanRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForCommodityToCommonCriteria(session, businessUnits, reqCritApproval, request);
+        return getInspectionPlanForCommodityToCommonCriteria(session, businessUnits, request);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForCommodityToCommonCriteria(Session session, List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request) {
+            InspectionPlanRequestDTO request) {
 
-        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.COMMODITY, businessUnits, reqCritApproval, request, "");
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.COMMODITY, businessUnits, request, "");
     }
     
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForPartGroupToCommonCriteria(List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request) {
+            InspectionPlanRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForPartGroupToCommonCriteria(session, businessUnits, reqCritApproval, request);
+        return getInspectionPlanForPartGroupToCommonCriteria(session, businessUnits, request);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForPartGroupToCommonCriteria(Session session, List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request) {
+            InspectionPlanRequestDTO request) {
     
-        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.PART_GROUP, businessUnits, reqCritApproval, request, "");
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.PART_GROUP, businessUnits, request, "");
     }
     
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForClauseToCommonCriteria(List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) {
+            InspectionPlanRequestDTO request, String clauseCode) {
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForClauseToCommonCriteria(session, businessUnits, reqCritApproval, request, clauseCode);
+        return getInspectionPlanForClauseToCommonCriteria(session, businessUnits, request, clauseCode);
     }
     
-    public List<InspectionPlanDTO> getInspectionPlanForClauseToCommonCriteria(Session session, List<String> businessUnits,  
-            String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode) {
+    public List<InspectionPlanDTO> getInspectionPlanForClauseToCommonCriteria(Session session, List<String> businessUnits,
+            InspectionPlanRequestDTO request, String clauseCode) {
         
-        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.CLAUSE_CODE, businessUnits, reqCritApproval, request, clauseCode);
+        return getInspectionPlanCommonCriteriaFor(session, INSP_PLAN_CRIT_TYPE.CLAUSE_CODE, businessUnits, request, clauseCode);
     }
     
     @Transactional
