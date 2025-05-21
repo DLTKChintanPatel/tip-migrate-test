@@ -6,7 +6,6 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RiSampleLevelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSampleLevelListRequestDTO.model';
 import { RiSampleLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSampleLevelSaveUpdateRequestDTO.model';
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
-import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -34,11 +33,6 @@ export class RiMasterRelationSamplingService {
         return this.angularDataService.saveUpdateRiSampleLevelList(params).pipe(
             map(response => response.body)
         );
-    }
-
-    saveUpdateDeleteRiMasterRecord(params: RiMasterSaveUpdateDeleteRequestDTO) {
-        return this.angularDataService.saveUpdateDeleteRiMasterRecord(params)
-          .pipe(map(response => response.body));
     }
 
     getRiSampleLevelHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
