@@ -434,26 +434,23 @@ public class PaginationUtilDAO extends BaseDAO {
         }
     }
 
-    public String getPaginatedResultsQueryString(String lockString, String finalResultCte, String aliasName) {
+    public String getPaginatedResultsQueryString(String finalResultCte, String aliasName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT " + aliasName + ".*, \n");
         sql.append(" COUNT(*) OVER () AS TotalCount \n");
-        sql.append(" FROM " + finalResultCte + " " + aliasName + " " + lockString + "\n");
+        sql.append(" FROM " + finalResultCte + " " + aliasName + getNolockString());
         return sql.toString();
     }
 
     public void updateEnumWithCustomFields(List<SelectDTO> selectDTOList) {
         for (SelectDTO entry: selectDTOList) {
             String[] dbProperties = entry.getDbField().split("\\.");
-            System.out.println("entry dbProperties"+dbProperties[0]);
-            System.out.println("entry dbProperties"+dbProperties[1]);
             if (dbProperties.length == 2) {
                 String dbField = dbProperties[0];
                 String dbColumn = dbProperties[1];
                 DynamicColumnManager.addDynamicColumn(entry.getDisplayKey(), Map.of("dbName", dbField, "columnName1", dbColumn, "aliasName1", entry.getSelectAs()));
             }
         }
-
     }
 
     public String normalizeDateString (String isoString, boolean skipConvert) {
