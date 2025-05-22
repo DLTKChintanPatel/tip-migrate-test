@@ -509,7 +509,7 @@ public class PaginationUtilDAO extends BaseDAO {
         }
 
         String filterString = "";
-        if (isNullorEmpty(filterString) && loadOptions != null && loadOptions.containsKey("filter")) {
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
             filterString = getFilterString(loadOptions.get("filter"), columnMapping);
             if (modifyFilterString != null) {
                 filterString = modifyFilterString.apply(filterString);
@@ -562,8 +562,9 @@ public class PaginationUtilDAO extends BaseDAO {
                     columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
                 }
                 if (columnInfo == null) {
+                    sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
                     // #sortSelector will be replaced in the modifySortQueryString function
-                    sortQueryString.append("ORDER BY ").append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
+                    sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
                 } else {
                     sortQueryString.append(getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0)).append("\n");
                 }

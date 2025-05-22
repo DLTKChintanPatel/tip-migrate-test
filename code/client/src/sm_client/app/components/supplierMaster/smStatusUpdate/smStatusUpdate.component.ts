@@ -333,8 +333,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     });
                 } else {
                     if (data.supplierListResponseDTO && data.supplierListResponseDTO.length > 0) {
-                        this.domain.setSupplierList(data.supplierListResponseDTO);
-                        this.domain.setCurrentSupplier(this.domain.supplierList[0]);
+                        this.domain.setCurrentSupplier(data.supplierListResponseDTO[0]);
                         this.domain.setSupplierSelected(true);
                     } else {
                         this.showWarningMessage("SUPPLIER_NOT_FOUND").then(() => {

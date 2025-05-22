@@ -30,7 +30,6 @@ import com.tiptech.tipqadatamodel.enums.SmRecordColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -50,8 +49,11 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static org.apache.commons.collections4.CollectionUtils.emptyIfNull;
@@ -66,6 +68,7 @@ import static org.apache.commons.collections4.CollectionUtils.emptyIfNull;
 public class SupplierMasterDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(SupplierMasterDAO.class);
+    static String compositeKey;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -134,6 +137,7 @@ public class SupplierMasterDAO extends BaseDAO{
 
     public Pair<Long, List<SupplierListResultDTO>> getSupplierList(List<String> businessUnits, SupplierBySiteCodeDTO buInfo,
                                                                    QueryOptionsDTO qOptions, QueryRequestDTO req) {
+        prepareCompositeKey(qOptions.getJoins());
         boolean siteCodeActivated = "T".equals(buInfo.getActivateSupplierBySiteCode());
         List<String> buList = new ArrayList<>(businessUnits);
         if (buInfo.getParentBU() != null) {
@@ -157,6 +161,45 @@ public class SupplierMasterDAO extends BaseDAO{
 
         List<Object[]> queryResponse = query.list();
         return prepareSupplierList(queryResponse, qOptions, siteCodeActivated);
+    }
+
+    private void prepareCompositeKey(List<String> joins) {
+        List<String> pkList = new ArrayList<>(Arrays.asList(
+                "G_VENDOR.G_VENDOR_PK",
+                "G_VENDOR_SITES.G_VENDOR_SITES_PK",
+                "G_VENDOR_SURVEY.G_VENDOR_SURVEY_PK",
+                "G_VENDOR_REPORT_SETUP.G_VENDOR_REPORT_SETUP_PK",
+                "SR_VENDOR_RATE.SR_VENDOR_RATE_PK",
+                "SR_VENDOR_RATE_QM.SR_VENDOR_RATE_QM_PK",
+                "SR_STAT.SR_STAT_CHANGE_PK",
+                "SR_COMMODITY_STATUS.SR_COMMODITY_STATUS_PK"
+        ));
+
+        if (joins != null && joins.stream().anyMatch(join -> join.contains("SR_PN_CERT"))) {
+            pkList.add("SR_PN_CERT.SR_PN_CERT_PK");
+        }
+
+        if (joins != null && joins.stream().anyMatch(join -> join.contains("SR_PART_NUMBER_STATUS"))) {
+            pkList.add("SR_PART_NUMBER_STATUS.SR_PART_NUMBER_STATUS_PK");
+        }
+
+        if (joins != null && joins.stream().anyMatch(join -> join.contains("SR_P_CODES"))) {
+            pkList.add("SR_P_CODES.SR_P_CODES_PK ");
+        }
+
+        if (joins != null && joins.stream().anyMatch(join -> join.contains("SR_CUSTOM_DATA"))) {
+            String joinString = joins.stream().filter(join -> join.contains("SR_CUSTOM_DATA")).findFirst().orElse("");
+            Pattern pattern = Pattern.compile("JOIN\\s+\\w+\\s+(\\w+)");
+            Matcher matcher = pattern.matcher(joinString);
+            if (matcher.find()) {
+                String alias = matcher.group(1);
+                pkList.add(alias + ".SR_CUSTOM_DATA_PK");
+            } else {
+                throw new IllegalArgumentException("Invalid join string for SR_CUSTOM_DATA");
+            }
+        }
+
+        compositeKey = getNestedConcatString(pkList, "'|'").toString();
     }
 
     public CteQueryResponseDTO getSupplierListCTE(String cteName, QueryOptionsDTO qOptions, boolean siteCodeActivated) {
@@ -320,24 +363,25 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("SR_VENDOR_RATE_QM.delivery_1_month,  \n");                              // 59
         sql.append("SR_VENDOR_RATE_QM.delivery_3_month,  \n");                              // 60
         sql.append("SR_VENDOR_RATE_QM.delivery_6_month,  \n");                              // 61
-        sql.append("SR_VENDOR_RATE_QM.delivery_12_month  \n");                              // 62
+        sql.append("SR_VENDOR_RATE_QM.delivery_12_month,  \n");                             // 62
 
         if (activateSupplierBySiteCode) {
-            sql.append(", G_VENDOR_SITES.ENTID_D_CAGE_CODE, \n");                           // 63
+            sql.append("G_VENDOR_SITES.ENTID_D_CAGE_CODE, \n");                             // 63
             sql.append("G_VENDOR_SITES.ENTID_LD_DO_DAAC, \n");                              // 64
             sql.append("G_VENDOR_SITES.ENTID_UN_DUNS, \n");                                 // 65
             sql.append("G_VENDOR_SITES.CONTACT1, \n");                                      // 66
             sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");                                // 67
             sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");                                // 68
-            sql.append("G_VENDOR_SITES.SITE_CODE ");                                        // 69
+            sql.append("G_VENDOR_SITES.SITE_CODE, ");                                       // 69
         }
 
-        sql.append(", G_VENDOR_SURVEY.SURVEY_LAST \n");                                     // 70
-        sql.append(", G_VENDOR_REPORT_SETUP.LETTER_GROUP \n");                              // 71
-        sql.append(", SR_COMMODITY_STATUS.COMM_REF_NUM \n");                                // 72
-        sql.append(", G_VENDOR.CALIBRATION_SUPPLIER \n");                                   // 73
-        sql.append(", G_VENDOR.SUPPRESS_ESCALATION_EMAIL \n");                              // 74
-        sql.append(", G_VENDOR.HOST_LAST_IMPORT_DATE \n");                                  // 75
+        sql.append("G_VENDOR_SURVEY.SURVEY_LAST, \n");                                      // 70
+        sql.append("G_VENDOR_REPORT_SETUP.LETTER_GROUP, \n");                               // 71
+        sql.append("SR_COMMODITY_STATUS.COMM_REF_NUM, \n");                                 // 72
+        sql.append("G_VENDOR.CALIBRATION_SUPPLIER, \n");                                    // 73
+        sql.append("G_VENDOR.SUPPRESS_ESCALATION_EMAIL, \n");                               // 74
+        sql.append("G_VENDOR.HOST_LAST_IMPORT_DATE, \n");                                   // 75
+        sql.append(compositeKey).append(" AS compositeKey");                                // 76
 
         if (qOptions.getSelects() != null) {
             for (SelectDTO s : qOptions.getSelects()) {
@@ -368,6 +412,8 @@ public class SupplierMasterDAO extends BaseDAO{
                 END
                 """;
         filterString = filterString.replace("#mrp_Status", replacement);
+
+        filterString = filterString.replace("#compositeKey", compositeKey);
 
         return filterString;
     }
@@ -474,6 +520,7 @@ public class SupplierMasterDAO extends BaseDAO{
             supplier.setCalibrationSupplier((String) item[i++]);
             supplier.setSuppressEscalationEmail((String) item[i++]);
             supplier.setHostLastImportDate((Date) item[i++]);
+            supplier.setCompositeKey((String) item[i++]);
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();

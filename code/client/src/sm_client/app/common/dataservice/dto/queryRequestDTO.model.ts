@@ -1,9 +1,9 @@
-import { HttpParams } from '@angular/common/http';
 import { RequestDTO } from '../dto/requestDTO.model';
 export interface QueryRequestDTO extends RequestDTO {
     queryType?: string;
     conditions?: string;
     rStatus?: string;
+    queryLbu?: boolean;
     showRouteOperations?: boolean;
     ignoreSupplierRestriction?: boolean;
     showLine?: boolean;
@@ -35,6 +35,8 @@ export interface QueryRequestDTO extends RequestDTO {
     isActionItemQuery?: boolean;
     isWitnessQuery?: boolean;
     isInspectionQuery?: boolean;
-    supplierSiteCodeMap?: any;
+    includeFailChain?: boolean;
+    isActionItemQueryForApprovalGroup?: boolean;
+    supplierSiteCodeMap?: { [key: string]: string[] };
     allowViewRecordsInpectedByOthers?: boolean;
 }
