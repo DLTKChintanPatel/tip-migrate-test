@@ -9,6 +9,7 @@
                     </div>
                     <div class="col-sm-9 col-md-9">
                         <dx-check-box
+                        (onOptionChanged)="textBoxValueChanged($event)"
                         (onValueChanged)="buAccessChange($event)"
                         id="allowBuAccessValue" 
                         name="allowBuAccessValue"
@@ -53,7 +54,7 @@
                         <div class="col-sm-2 col-md-2">
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="acTraceValue" 
                             name="acTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -67,7 +68,7 @@
                         <div class="col-sm-2 col-md-2">
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="caTraceValue" 
                             name="caTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -81,7 +82,7 @@
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="gtTraceValue" 
                             name="gtTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -98,7 +99,7 @@
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="ncTraceValue" 
                             name="ncTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -115,7 +116,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="snTraceValue" 
                             name="snTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -133,7 +134,7 @@
                        
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="srTraceValue" 
                             name="srTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -153,7 +154,7 @@
                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="amTraceValue" 
                             name="amTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -170,7 +171,7 @@
                     
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()"  
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)"  
                             id="chTraceValue" 
                             name="chTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -184,7 +185,7 @@
                         <div class="col-sm-2 col-md-2">
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="ipTraceValue" 
                             name="ipTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -201,7 +202,7 @@
                         
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="riTraceValue" 
                             name="riTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -218,7 +219,7 @@
                     
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="dmTraceValue" 
                             name="dmTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -235,7 +236,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="spcTraceValue" 
                             name="spcTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -256,7 +257,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="sfeTraceValue" 
                             name="sfeTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -271,7 +272,7 @@
                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="mdAccessValue" 
                             name="mdAccessValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -286,7 +287,7 @@
                       
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                              id="tmTraceValue" 
                              name="tmTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -300,7 +301,7 @@
                        
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="tcmAccessValue" 
                             name="tcmAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.tcm"
@@ -315,7 +316,7 @@
                     
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="apqAccessValue" 
                             name="apqAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.apq"
@@ -330,7 +331,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="rskAccessValue" 
                             name="rskAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.rsk"
@@ -347,7 +348,7 @@
                         
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()"  
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)"  
                             id="fmeAccessValue" 
                             name="fmeAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.fme"
@@ -362,7 +363,7 @@
                         
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="cmAccessValue" 
                             name="cmAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.cm"
@@ -383,7 +384,7 @@
                     
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="showPartCostValue" 
                             name="showPartCostValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -399,7 +400,7 @@
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="printPartCostValue" 
                             name="printPartCostValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -422,7 +423,7 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].TITLE_OCCUPATION}}">{{vari[0].TITLE_OCCUPATION}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input id="cbuTitleOccupation" type="text" maxlength="40" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()"
+                            <input id="cbuTitleOccupation" type="text" maxlength="40" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged($event)"
                             [(ngModel)]="domain.currentBusinessUnitDetail.personnelTitle" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TITLE_OCCUPATION, 'Title_Occupation', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:24')">
                             <span (click)="openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="domain.isScreenReadOnly" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -441,7 +442,7 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SUPERVISOR_LOGIN_ID}}">{{vari[0].SUPERVISOR_LOGIN_ID}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input id="cbuSupervisor" type="text" class="form-control" maxlength="8" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.supervisor"
+                            <input id="cbuSupervisor" type="text" class="form-control" maxlength="8" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged($event)" [(ngModel)]="domain.currentBusinessUnitDetail.supervisor"
                             toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPERVISOR_LOGIN_ID, 'Supervisor', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:26')">
                             <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="domain.isScreenReadOnly" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -467,7 +468,7 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input id="cbuDepNum" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.deptNum"
+                            <input id="cbuDepNum" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged($event)" [(ngModel)]="domain.currentBusinessUnitDetail.deptNum"
                             name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:29')">
                             <span (click)="openDepartmentFindForm()" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -484,7 +485,7 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORK_SHIFT}}">{{vari[0].WORK_SHIFT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input id="cbuWorkShift" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.workShift"
+                            <input id="cbuWorkShift" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged($event)" [(ngModel)]="domain.currentBusinessUnitDetail.workShift"
                             name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:31')">
                             <span (click)="openWorkShiftForm()" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -501,7 +502,7 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input id="cbuRestrictCustomerAccess" type="text" class="form-control" list="customerNumberMRUList" maxlength="30" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()"
+                            <input id="cbuRestrictCustomerAccess" type="text" class="form-control" list="customerNumberMRUList" maxlength="30" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged($event)"
                             [(ngModel)]="domain.currentBusinessUnitDetail.restrictCustomer" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:33')">
                             <datalist id="customerNumberMRUList">
                                 <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
@@ -531,7 +532,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="webAdministratorValue" 
                             name="webAdministratorValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -550,7 +551,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="currentBusinessUnitDataChanged($event, true)" 
                             id="dmViewerOnlyValue" 
                             name="dmViewerOnlyValue"
                             [disabled]="domain.isScreenReadOnly"

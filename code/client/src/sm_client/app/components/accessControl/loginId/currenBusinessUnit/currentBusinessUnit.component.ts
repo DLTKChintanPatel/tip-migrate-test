@@ -193,21 +193,23 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         return gridConfig;
     }
 
-    currentBusinessUnitDataChanged() {
-        if (!this.domain.currentBusinessUnitDetail.businessUnit) {
-            let newCurrentBusinessUnit = this.createNewBusinessUnit();
-            for (var property in this.domain.currentBusinessUnitDetail) {
-                if (this.domain.currentBusinessUnitDetail.hasOwnProperty(property)) {
-                    newCurrentBusinessUnit[property] = this.domain.currentBusinessUnitDetail[property];
+    currentBusinessUnitDataChanged(event?: any, isFromOnValueChanged?: boolean) {
+        if(!event || !isFromOnValueChanged || (event && isFromOnValueChanged && event.event)) {
+            if (!this.domain.currentBusinessUnitDetail.businessUnit) {
+                let newCurrentBusinessUnit = this.createNewBusinessUnit();
+                for (var property in this.domain.currentBusinessUnitDetail) {
+                    if (this.domain.currentBusinessUnitDetail.hasOwnProperty(property)) {
+                        newCurrentBusinessUnit[property] = this.domain.currentBusinessUnitDetail[property];
+                    }
                 }
+                this.domain.currentBusinessUnitDetail = newCurrentBusinessUnit;
             }
-            this.domain.currentBusinessUnitDetail = newCurrentBusinessUnit;
+            if(this.allowEditMode) {
+                this.domain.currentBusinessUnitDataModified = true;
+                this.dataModified();
+            }
+            this.allowEditMode = true;
         }
-        if(this.allowEditMode) {
-            this.domain.currentBusinessUnitDataModified = true;
-            this.dataModified();
-        }
-        this.allowEditMode = true;
     }
 
     commentTextUpdated() {
@@ -332,30 +334,29 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     buAccessChange(e: any) {
-        if(e.event) {
-            if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
-                if(e.value === false && !this.firstCall) {
-                let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
-                e.component.option("value", true);
-            }
-            } else {
-                this.currentBusinessUnitDataChanged();
-            }
-            this.allowEditMode = true;
-            this.firstCall = false;
+        if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
+            if(e.value === false && !this.firstCall) {
+            let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
+            e.component.option("value", true);
         }
+        } else {
+            this.currentBusinessUnitDataChanged(e, true);
+        }
+        this.allowEditMode = true;
+        this.firstCall = false;
     }
 
     textBoxValueChanged(e: any) {
-       let key = e.element.id;
-       if(this.domain.currentBusinessUnitDetail[key] == e.value) {
-          this.allowEditMode = false;
-       }else{
-        this.allowEditMode = true;
-        this.domain.isEditMode = true;
-        this.domain.loginIdDataModified = true;
-       }
+       if(e.name === "value") {
+            let key = e.element.id;
+            if(this.domain.currentBusinessUnitDetail[key] == e.value) {
+                this.allowEditMode = false;
+            }else{
+                this.allowEditMode = true;
+                this.domain.loginIdDataModified = true;
+            }
+        }
     }
 }
