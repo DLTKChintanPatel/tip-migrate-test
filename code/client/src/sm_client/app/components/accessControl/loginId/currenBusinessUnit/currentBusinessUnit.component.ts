@@ -193,23 +193,21 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         return gridConfig;
     }
 
-    currentBusinessUnitDataChanged(event?: any) {
-        if(!event || (event && event.event)) {
-            if (!this.domain.currentBusinessUnitDetail.businessUnit) {
-                let newCurrentBusinessUnit = this.createNewBusinessUnit();
-                for (var property in this.domain.currentBusinessUnitDetail) {
-                    if (this.domain.currentBusinessUnitDetail.hasOwnProperty(property)) {
-                        newCurrentBusinessUnit[property] = this.domain.currentBusinessUnitDetail[property];
-                    }
+    currentBusinessUnitDataChanged() {
+        if (!this.domain.currentBusinessUnitDetail.businessUnit) {
+            let newCurrentBusinessUnit = this.createNewBusinessUnit();
+            for (var property in this.domain.currentBusinessUnitDetail) {
+                if (this.domain.currentBusinessUnitDetail.hasOwnProperty(property)) {
+                    newCurrentBusinessUnit[property] = this.domain.currentBusinessUnitDetail[property];
                 }
-                this.domain.currentBusinessUnitDetail = newCurrentBusinessUnit;
             }
-            if(this.allowEditMode) {
-                this.domain.currentBusinessUnitDataModified = true;
-                this.dataModified();
-            }
-            this.allowEditMode = true;
+            this.domain.currentBusinessUnitDetail = newCurrentBusinessUnit;
         }
+        if(this.allowEditMode) {
+            this.domain.currentBusinessUnitDataModified = true;
+            this.dataModified();
+        }
+        this.allowEditMode = true;  
     }
 
     commentTextUpdated() {
@@ -342,7 +340,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             e.component.option("value", true);
         }
         } else {
-            this.currentBusinessUnitDataChanged(e);
+            this.checkBoxValueChanged(e);
         }
         this.allowEditMode = true;
         this.firstCall = false;
@@ -357,6 +355,12 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
                 this.allowEditMode = true;
                 this.domain.loginIdDataModified = true;
             }
+        }
+    }
+
+    checkBoxValueChanged(e: any) {
+        if(e.event) {
+            this.currentBusinessUnitDataChanged();
         }
     }
 }
