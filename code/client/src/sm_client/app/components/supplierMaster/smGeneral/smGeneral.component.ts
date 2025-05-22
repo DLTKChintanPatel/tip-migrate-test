@@ -843,10 +843,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                             this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
                         }
                         if (this.domain.isCreating) {
-                            this.domain.supplierList.push(this.smRecord);
-                            this.smListGridData.push(this.smRecord);
-                            this.domain.currentGridResults.push(this.smRecord);
-                            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+							this.domain.isGridUninitializedAfterRecordCreation = true;
                         }
                         this.domain.setCurrentSupplier(this.smRecord);
                         this.loadGVendor();

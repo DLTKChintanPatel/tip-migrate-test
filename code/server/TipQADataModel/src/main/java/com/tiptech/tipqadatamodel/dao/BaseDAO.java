@@ -936,7 +936,18 @@ public class BaseDAO {
         return new QueryCondition(conditionType, column, value);
     }
 
-    public StringBuilder getNestedConcatString(List strList) {
+    public StringBuilder getNestedConcatString(List<String> parts, String delimiter) {
+        List<String> concatParts = new ArrayList<>();
+        for (int i = 0; i < parts.size(); i++) {
+            concatParts.add(parts.get(i));
+            if (i < parts.size() - 1) {
+                concatParts.add(delimiter);
+            }
+        }
+        return getNestedConcatString(concatParts);
+    }
+
+    public StringBuilder getNestedConcatString(List<String> strList) {
         StringBuilder concantString = new StringBuilder();
 
         for (int idx = 0; idx < strList.size() - 1; idx++) {
