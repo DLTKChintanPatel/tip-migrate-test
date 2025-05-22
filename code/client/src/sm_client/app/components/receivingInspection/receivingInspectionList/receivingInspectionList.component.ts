@@ -32,6 +32,7 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import CustomStore from 'devextreme/data/custom_store';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -170,10 +171,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer, 
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
         
-        this.mapSource = new DataSource( {
-            "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
-            "paginate": false,
-        } );
+        // this.mapSource = new DataSource( {
+        //     "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
+        //     "paginate": false,
+        // } );
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
@@ -324,19 +325,35 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let self = this;
         this.domain.lastQuery = params;
         $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
-        this.receivingInspectionListService.queryRIList(params).subscribe( data => {
+        this.setupCustomStoreForQuery(params);
+    }
+
+    setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+        this.riListGridCustomStore = this.dataGrid.setupCustomStoreForQuery("risn", params, (params) => this.performRiListQuery(params));
+        console.log(this.riListGridCustomStore);
+    }
+
+
+    performRiListQuery (params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
+        let self = this;
+        return firstValueFrom(this.receivingInspectionListService.queryRIList(params)).then( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
             if ( data.message && data.messageType != "INFO") {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
+            } else if (!isPivotGridQuery) {
                 if (data.message) {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (this.passedQuery) {
                     this.passedQuery = null;
                 }
-                self.pivotGridConfig = {};
+
+                const currentPageIndex = this.dataGrid.getGridInstance().pageIndex();
+				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.riRecords ? data.riRecords : []);
+                this.dataGrid.updateSelectedRowIndex(currentPageIndex);
+
+                
                 self.domain.clear();
                 self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
@@ -347,9 +364,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.domain.currentReceivingInspectionGridResults = (self.mapSource.store() as any)._array.slice();
                 self.filter = null;
                 self.sortOptions = null;
-                self.clearGridSelection();
+                //self.clearGridSelection();
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
-                    self.buildAdditionalGridColumns();
+                    //self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
                     if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing) {
@@ -361,11 +378,20 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     this.domain.isRecordRefreshing = false;
                     self.initializeRiIdentificationFields();
                 }
-                setTimeout(() => {
-                    self.setPivotGridConfig();
-                }, 100);
+
+                return Promise.resolve({
+                    "data": data.riRecords ?? [],
+                    "totalCount": data.totalCount ?? 0
+                });
+                
             }
-        });
+        }).catch(err => {
+			this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+			return Promise.resolve({
+				"data":       [],
+				"totalCount": 0
+			});
+		});
     }
 
     assignAll() {
@@ -502,8 +528,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             }
             this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
         }
-        let riRecord =  this.domain.currentSelectedRI;
-        //todo: update header info
+        this.initializeRiIdentificationFields();
     }
 
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
@@ -925,13 +950,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let columns = this.buildAdditionalGridColumns();
         this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
         this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
-        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.receivingInspectionListData, columns);
+        //this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.receivingInspectionListData, columns);
     }
 
     updatePivotDataSource() {
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
-		this.perfromRI(params, true).then((data) => {
+		this.performRiListQuery(params, true).then((data) => {
 			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
 		})
     }
