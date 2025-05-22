@@ -37,6 +37,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 @Service( value = "IPInspectionListingService" )
 @Scope( "singleton" )
@@ -325,13 +326,6 @@ public class IPInspectionListingService {
     public InspectListResponseDTO queryIPInspectList(QueryRequestDTO req) throws Throwable {
         InspectListResponseDTO response = new InspectListResponseDTO();
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
-
         IpPwadmin ipPwadmin = securityDAO.getIpPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit() );
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
@@ -409,26 +403,30 @@ public class IPInspectionListingService {
             sb.append(insp);
             qOptions.getCriteria().add(sb.toString());
         }
-        
-        List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions, req.getrStatus(), maxplus);
-        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+
+        if(req.getSubStepOrder()!= null) {
+            StringBuilder sb = new StringBuilder(256);
+            sb.append(" AND ");
+            sb.append("( IP_RECORD.STEP_ORDER_SUB = " + req.getSubStepOrder() + " )");
+            qOptions.getCriteria().add(sb.toString());
         }
         
-        List<IPInspectRecord> reslist = new ArrayList<>();
-        for(IPInspectRecord rec : tlist) {
-            if(!exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
-                reslist.add(rec);
-            }
+        Map<Long, List<IPInspectRecord>> resultMap = inspectionDAO.queryIpListPagination(buList, qOptions, req.getrStatus(), req.getLoadOptions(), req.getExportingData(), userInfo.getLoginId());
+
+        List<IPInspectRecord> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<IPInspectRecord>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
         }
 
-        while (max > 0 && reslist.size() > max) {
-            reslist.remove(max);
+        response.setRecords(resultList);
+        if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
         }
-        
-        response.setRecords(reslist);
-        
+
         return response;
     }
 }
