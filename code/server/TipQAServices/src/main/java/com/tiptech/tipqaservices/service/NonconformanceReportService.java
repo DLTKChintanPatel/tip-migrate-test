@@ -1836,7 +1836,7 @@ public class NonconformanceReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdfCustomFont(jasperPrint, response, "NC Aging.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, response, "NC Aging.pdf");
         }else{
             reportService.exportToExcel(jasperPrint, response, "NC Aging.pdf");
         }
@@ -1915,7 +1915,7 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdfCustomFont(jasperPrint, response, "NC Daily Log.pdf", "Source Han Sans");
+        reportService.exportToPdf(jasperPrint, response, "NC Daily Log.pdf");
         
         return response;
     }
@@ -1936,7 +1936,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdfCustomFont(jasperPrint, response, "NC to CH Relation.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
         }else{
             reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");
         }
@@ -1966,7 +1966,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdfCustomFont(jasperPrint, response, "Work_Order_Specific_Router.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, response, "Work_Order_Specific_Router.pdf");
         }else{
             reportService.exportToExcel(jasperPrint, response, "Work_Order_Specific_Router.pdf");
         }
@@ -2300,11 +2300,11 @@ public class NonconformanceReportService {
                 shortNcParetoDTO = new ArrayList<>(addSpacePaddingToPartNumber(shortNcParetoDTO));
                 JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
                 printList.add(jasperPrint);
-                reportService.exportToPdfCustomFont(printList, response, "NC_Pareto.pdf", "Source Han Sans");
+                reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
             }
         } else {
             JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
-            reportService.exportToPdfCustomFont(jasperPrint, response, "NC_Pareto.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
         }
 
         long start = System.currentTimeMillis();
@@ -2530,7 +2530,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()){
-            reportService.exportToPdfCustomFont(jasperPrint, response, reportName + ".pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, response, reportName + ".pdf");
         }else{
             reportService.exportToExcel(jasperPrint, response, reportName + ".xls");
         }
@@ -2617,7 +2617,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()) {
-            reportService.exportToPdfCustomFont(jasperPrint, response, "NC_Listing.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, response, "NC_Listing.pdf");
         } else {
             reportService.exportToExcel(jasperPrint, response, "NC_Listing.xls");
         }
@@ -2732,7 +2732,7 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()) {
-            reportService.exportToPdfCustomFont(jasperPrint, response, "NC History.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, response, "NC History.pdf");
         } else {
             reportService.exportToExcel(jasperPrint, response, "NC History.xls");
         }
