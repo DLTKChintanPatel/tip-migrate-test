@@ -193,8 +193,8 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         return gridConfig;
     }
 
-    currentBusinessUnitDataChanged(event?: any, isFromOnValueChanged?: boolean) {
-        if(!event || !isFromOnValueChanged || (event && isFromOnValueChanged && event.event)) {
+    currentBusinessUnitDataChanged(event?: any) {
+        if(!event || (event && event.event)) {
             if (!this.domain.currentBusinessUnitDetail.businessUnit) {
                 let newCurrentBusinessUnit = this.createNewBusinessUnit();
                 for (var property in this.domain.currentBusinessUnitDetail) {
@@ -342,7 +342,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             e.component.option("value", true);
         }
         } else {
-            this.currentBusinessUnitDataChanged(e, true);
+            this.currentBusinessUnitDataChanged(e);
         }
         this.allowEditMode = true;
         this.firstCall = false;
