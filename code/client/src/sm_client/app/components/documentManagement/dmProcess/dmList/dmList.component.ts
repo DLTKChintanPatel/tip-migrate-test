@@ -58,6 +58,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     pivotDataSource: PivotGridDataSource;
     selectionUpdated: boolean = false;
     dmListGridCustomStore: CustomStore;
+    isGridContentReadyExecuted: boolean = false;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService) {
@@ -111,6 +112,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             this.refreshData();
         }
         super.recordLockCheck();
+        this.isGridContentReadyExecuted = false;
     }
 
     ngOnDestroy(): void {
@@ -203,8 +205,17 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             e.component.beginUpdate();
             $log.info('onContentReady', e);
             superOnContentReady(e);
+            this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
+            
         };
+
+        const superOnSelectionChanged = gridConfig.onSelectionChanged;
+		gridConfig.onSelectionChanged = (e) => {
+            if(this.isGridContentReadyExecuted) {
+                superOnSelectionChanged(e);
+            }
+		}
 
         const superOnRowClick = gridConfig.onRowClick;
         gridConfig.onRowClick = (e) => {
