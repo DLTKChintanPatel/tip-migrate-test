@@ -1098,6 +1098,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("ORDER BY CRIT_CODE_ORDER, RI_NUM_RESULT.NUM_RESULT_SN ASC ");
 
         logger.debug("getRiCriteriaRecords: " + sql.toString());
+        System.out.println("getRiCriteriaRecords: "+ sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
 

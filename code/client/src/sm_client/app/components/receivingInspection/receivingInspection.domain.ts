@@ -346,8 +346,18 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     setFlagChange(value) {
-        // Special behavior for Source Inspection with status "S"
-        if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S' && 
+        // During initiation, allow edit mode for all records including Source Inspection
+        if (this.isInitiationStarted) {
+            this.recordIsEdited = value;
+            
+            // Still make sure Source Inspection records are not read-only
+            if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S' && 
+                this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
+                this.isScreenReadOnly = false;
+            }
+        } 
+        // Special behavior for Source Inspection with status "S" (outside of initiation)
+        else if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S' && 
             this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
             // Force Source Inspection records with status S to always be:
             // 1. Editable (not read-only)
