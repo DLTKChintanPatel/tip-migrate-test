@@ -319,7 +319,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         console.log('updateSMSurveyResults');
         this.updateCustomElementValidations();
         this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.surveyByValidate = this.lookUpUIElementById.get('surveyBy').validationType;
-        this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockSurveyByFld = this.lookUpUIElementById.get('surveyBy').isLocked ? 'T' : 'F';
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         let auditResultsView = uiLayoutUtils.getViewWithoutDataSources(this.auditResultsView, true);
@@ -391,7 +390,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 "drilldownClickEvent":     this.drilldownSurveyBy.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngClickEvent":            this.openLoginIdFindForm.bind(this),
-                "isLockIconVisible":       this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
                 "isLookupIconVisible":     this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
                 "isNullIconVisible":       this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
                 "isValidationIconVisible": this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
@@ -941,10 +939,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
 
-    openLoginIdFindFormForPrimaryInternalContact(): void {
-        this.openLoginIdFindForm();
-    }
-
     openLoginIdFindForm(): void {
         this.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -975,11 +969,11 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     enableDisableField(): void {
         let smType: any = this.domain.srSetup;
         if (smType) {
-            this.setElementState("surveyBy", smType.lockSurveyByFld, smType.surveyByValidate, "F");
+            this.setElementState("surveyBy", "F", smType.surveyByValidate, "F");
         }
     }
 
-    /** Set element state based on NC type */
+    /** Set element state based on SM type */
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string): void {
         if (readOnlyValue == 'T' || this.isSmViewOnly) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
@@ -1027,7 +1021,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     setTypeCodes(): void {
         if (this.lookUpUIElementById) {
             this.lookUpUIElementById.get("surveyBy").validationType = this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.surveyByValidate;
-            this.lookUpUIElementById.get("surveyBy").isLocked = this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockSurveyByFld == 'T' ? true : false;
         }
     }
 
