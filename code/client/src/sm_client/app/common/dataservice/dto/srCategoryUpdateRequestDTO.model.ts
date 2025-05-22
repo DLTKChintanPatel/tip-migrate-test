@@ -109,5 +109,4 @@ export interface SrCategoryUpdateRequestDTO {
     integrateSmPartStatusDm?: string;
     useCaCcaCode?: string;
     surveyByValidate?: string; 
-    lockSurveyByFld?: string;
 }

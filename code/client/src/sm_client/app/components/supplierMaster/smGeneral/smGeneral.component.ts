@@ -1072,7 +1072,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.setElementState("suppressEscalationEmail", this.smRecord?.calibrationSupplier === 'T'? "F" : "T", "O", "F");
     }
 
-    /** Set element state based on NC type */
+    /** Set element state based on SM type */
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string): void {
         if (readOnlyValue == 'T' || this.isSmGeneralViewOnly) {
             this.lookUpUIElementById.get(element).isReadOnly = true;

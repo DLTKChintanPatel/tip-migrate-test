@@ -150,7 +150,6 @@ public class SrSetup  extends DomainBase {
      private String lockParentVNumberFld;
      private String parentVNumberValidate;
      private String integrateSmPartStatusDm;
-     private String lockSurveyByFld;
      private String surveyByValidate;
 
     public String getIncludeDpmoCalc() {
@@ -1241,14 +1240,6 @@ public class SrSetup  extends DomainBase {
 
     public void setIntegrateSmPartStatusDm(String integrateSmPartStatusDm) {
         this.integrateSmPartStatusDm = integrateSmPartStatusDm;
-    }
-
-    public String getLockSurveyByFld() {
-        return lockSurveyByFld;
-    }
-
-    public void setLockSurveyByFld(String lockSurveyByFld) {
-        this.lockSurveyByFld = lockSurveyByFld;
     }
 
     public String getSurveyByValidate() {
