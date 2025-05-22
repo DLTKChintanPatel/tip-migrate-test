@@ -289,32 +289,32 @@
 				<text><![CDATA[Rating History]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="186" y="29" width="41" height="15" backcolor="#A6A6A6" uuid="2cbfcf2a-4dd1-4713-b818-91bca21d162f"/>
+				<reportElement mode="Opaque" x="186" y="27" width="41" height="17" backcolor="#A6A6A6" uuid="2cbfcf2a-4dd1-4713-b818-91bca21d162f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Year]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="290" y="29" width="41" height="15" backcolor="#A6A6A6" uuid="190cb690-4f0f-4e60-a4e9-0966144607e8"/>
+				<reportElement mode="Opaque" x="290" y="27" width="41" height="17" backcolor="#A6A6A6" uuid="190cb690-4f0f-4e60-a4e9-0966144607e8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<text><![CDATA[Month]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="227" y="31" width="36" height="13" uuid="3a583536-e5ae-4cb9-bf66-7d146f3489b8">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
+				<reportElement positionType="Float" x="227" y="29" width="36" height="17" uuid="3a583536-e5ae-4cb9-bf66-7d146f3489b8"/>
 				<textElement>
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{RYr}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="335" y="31" width="36" height="13" uuid="a34054ea-875d-4b50-9406-85830de09e10">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
+				<reportElement positionType="Float" x="335" y="29" width="36" height="17" uuid="a34054ea-875d-4b50-9406-85830de09e10"/>
 				<textElement>
 					<font size="10"/>
 				</textElement>
