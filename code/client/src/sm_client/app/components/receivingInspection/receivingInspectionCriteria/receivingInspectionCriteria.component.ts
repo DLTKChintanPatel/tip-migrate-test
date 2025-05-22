@@ -228,7 +228,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         if(this.domain.isInitiationCompleting) {
             this.domain.clearRiInitiateFlags();
         }
-        this.setEditingStatus()
+        this.setEditingStatus();
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_RECORD_CHANGED", (event) => {
             this.firstLoad = true;
             this.setEditingStatus();
@@ -247,6 +247,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
         if (this.domain.previewCriteria) {
             this.loadCriteriaFromDomain();
+        }else if(this.domain.isInitiationStarted){
+            this.setEditingStatus();
+            this.loadData();
         }
 
         if (!this.domain.riFirstArticle || this.domain.riFirstArticle.risn !== this.domain.currentSelectedRI.risn) {
@@ -479,8 +482,15 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.fieldReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                             (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
-        this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
-        // isNullOrUndefined(this.domain.RICriteriaListData) || this.domain.RICriteriaListData.length == 0;
+        
+        // Don't make fields read-only if we're in initiation mode with status "S"
+        if (this.domain.isInitiationStarted && this.getInspStatus() == 'S') {
+            // Keep fields editable during initiation with "S" status
+            this.fieldReadOnly = false;
+        } else {
+            // Normal behavior - fields are read-only in "W" status
+            this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
+        }
     }
 
     loadCriteriaFromDomain() {
@@ -489,7 +499,14 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.fieldReadOnly = true;
             this.canEditCriteriaGridAndResults = false;
         } else {
+            // Call setEditingStatus which now checks isInitiationStarted
             this.setEditingStatus();
+            
+            // If we're in initiation mode with "S" status, ensure criteria are editable
+            if (this.domain.isInitiationStarted && this.getInspStatus() == 'S') {
+                this.canEditCriteriaGridAndResults = true;
+                this.fieldReadOnly = false;
+            }
         }
         this.setMeasurementFailed(this.domain.originalCriteriaGridData);
         if (!lodash.isUndefined(this.riCriteriaGridDataSource)) {

@@ -184,7 +184,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                         this.handleValidationErrors(data.message, false, true);
                     } else {
                         // If not a traceability error, proceed anyway
-                        this.loadCriteriaBeforeInitiation();
+                       this.loadCriteriaBeforeInitiation();
+                      // this.saveInitializationData();
                     }
                 }
             } else if (this.domain.isInitiationCompleting) {
@@ -587,11 +588,18 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     cancelChanges() {
+        // Call domain's cancel changes first (clears criteria, resets flags)
         this.domain.cancelChanges();
         this.okOrCancelClickedInInitiationModal = true;
+        
+        // Status reversion is now handled in the main component's cancelChanges method
+        
+        // Restore original transaction data
         if (this.domain.initiationRecordsSavedLocally) {
             this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
         }
+        
+        // Emit cancel event to parent component
         if (this.RIInitiationClickCancel) {
             this.RIInitiationClickCancel.emit();
         }

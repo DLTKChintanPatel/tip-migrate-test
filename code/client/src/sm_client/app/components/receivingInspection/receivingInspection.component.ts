@@ -360,10 +360,54 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     cancelChanges() {
+        // Call domain's cancel changes first
         this.domain.cancelChanges();
+        // If the record status was changed to "S" during initiation, revert it back to "W"
+        if (this.domain.isInitiationCanceled && 
+            this.domain.modifiedRiIdentRec && 
+            this.domain.modifiedRiIdentRec.riRecord && 
+            this.domain.modifiedRiIdentRec.riRecord.inspStatus === "S") {
+            
+            console.log("Reverting status from S to W on cancel using riReverseRiRecord");
+            
+            // Call the existing reverseRiRecord API
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+            };
+            
+            this.receivingInspectionService.riReverseRiRecord(params)
+                .subscribe(data => {
+                    // Update client-side status directly
+                    if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                        this.domain.modifiedRiIdentRec.riRecord.inspStatus = "W";
+                    }
+                    
+                    // Also update currentSelectedRI to keep them in sync
+                    if (this.domain.currentSelectedRI) {
+                        this.domain.currentSelectedRI.inspStatus = "W";
+                    }
+                    
+                    // Reset UI state to match "W" status
+                    this.domain.isScreenReadOnly = true; // Make fields read-only
+                    this.domain.recordIsEdited = false;  // Hide save/cancel buttons
+                    this.domain.originalCriteriaGridData = [];  // Clear criteria data
+                    this.domain.RICriteriaListData = [];
+                    
+                    // Notify components that the record has changed - this is the key!
+                    // This event will cause all components to refresh their state
+                    this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
+                });
+        }
+
+        
+        
+        // Unlock the record
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
             this.unlockRecord(this.domain.currentSelectedRI.risn);
         }
+        
+        // Notify UI that changes are canceled
         this.domain.dispatchEvent('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
 
@@ -929,15 +973,39 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     handlePreviewCriteria() {
+
+        let params:any = {};
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+
         if (this.previewCriteriaFields.partNumber) {
             this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.previewCriteriaFields.partNumber);
         }
 
-        let params = lodash.cloneDeep(this.previewCriteriaFields);
-
-        params.risn = this.domain.currentSelectedRI.risn;
-        params.businessUnit = this.userData.businessUnit;
-        params.preview = true;
+        params = lodash.cloneDeep(this.previewCriteriaFields);
+        // Set initialize=true when it's not just a preview but actual initiation
+        if (this.domain.isInitiationStarted) {
+            params.initialize = true;
+            // Always enable auto status change (since riSetup doesn't have this flag yet)
+            params.autoChangeStatusToStarted = true;
+            
+            // When initializing, we also need to include the serialList from modifiedRiIdentRec
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList) {
+                params.serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+                
+                // Format dates properly for the server
+                params.serialList.forEach(item => {
+                    if (item.dateTransact) {
+                        item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
+                    }
+                    if (item.shelfLifeExpire) {
+                        item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                    }
+                });
+            }
+        } else {
+            params.preview = true;
+        }
     
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
@@ -950,13 +1018,37 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     }
                 });
             } else {
+                // Update the record status if returned from server (when auto-changed to "S")
+                if (data.riRecord && this.domain.isInitiationStarted) {
+                    console.log("Updating status from server response: ", data.riRecord.inspStatus);
+                    
+                    // Update status in both records
+                    if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                        this.domain.modifiedRiIdentRec.riRecord.inspStatus = data.riRecord.inspStatus;
+                    }
+                    if (this.domain.currentSelectedRI) {
+                        this.domain.currentSelectedRI.inspStatus = data.riRecord.inspStatus;
+                    }
+                    
+                    // If status is now "S", update UI for editing
+                }
+                
+                if (data.riRecord.inspStatus === "S" && this.domain.isInitiationStarted) {
+                    this.domain.isScreenReadOnly = false;
+                    this.domain.setFlagChange(true); // Show save/cancel buttons
+                    // this.domain.previewCriteria = false;
+                    // this.domain.isInitiationStarted = false;
+                    // Notify UI that status has changed
+                    
+                }
+                
                 if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
                     this.domain.previewCriteria = !this.domain.isInitiationStarted ? true: this.domain.previewCriteria;
                     this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
-                    } else if(!this.domain.isInitiationStarted) {
+                    } else  { //if(!this.domain.isInitiationStarted)
                         this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
                     }
                 } else {
