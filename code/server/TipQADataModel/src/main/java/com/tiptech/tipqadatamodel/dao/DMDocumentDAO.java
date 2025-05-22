@@ -3598,7 +3598,7 @@ public class DMDocumentDAO extends BaseDAO {
 
 
         final String queryAlias = "PR";
-        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, initialDmDocListCte.getCteName(), queryAlias));
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(initialDmDocListCte.getCteName(), queryAlias));
 
         if (isListNullOrEmpty(sortOptions)) {
             sql.append("ORDER BY " + queryAlias + ".DMSN" + " DESC");
