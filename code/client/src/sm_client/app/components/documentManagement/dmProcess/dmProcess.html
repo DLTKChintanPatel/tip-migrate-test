@@ -46,10 +46,6 @@
                         <div class="pull-right">
                             <button id='dmProcessButton2' class="btn btn-primary" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedDmsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
                             <button id='dmProcessButton3' class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedDmsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
-                            <!-- <button id='dmProcessButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button id='dmProcessButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button id='dmProcessButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button id='dmProcessButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> -->
                             <tip-nav-bar #dmNavBar
                             *ngIf = "!hidden()"
                             [lang]= "vari[0]"
