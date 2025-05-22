@@ -194,9 +194,13 @@
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].INVETORY_MASTER_SHELF_LIFE_CALCULATION_DATE}}</label>
                                     <div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of shelfLifeCalcDateTypeOptions">
-                                        <input id='inventoryMasterList4' type="radio" name="shelfLifeCalcDateType" [(ngModel)]="shelfLifeCalcDateType" 
-                                        [value]="option.displayKey || option" />
-                                        {{option.displayValue || option}}
+                                        <input id='inventoryMasterList4' 
+											type="radio" 
+											name="shelfLifeCalcDateType" 
+											[(ngModel)]="shelfLifeCalcDateType" 
+											[value]="option.displayKey || option"
+											(ngModelChange)="handleMassUpdateShelfLifeCalcDateTypeChange()" />
+										{{option.displayValue || option}}
                                     </div>
                                 </div>
                                 <div class="col-md-6 form-inline">
