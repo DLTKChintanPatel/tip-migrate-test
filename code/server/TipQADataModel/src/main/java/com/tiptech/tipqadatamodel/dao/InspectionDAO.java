@@ -3246,7 +3246,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(exportUnrestrictedInspectionListCte.getQueryString() + "\n");
 
         final String queryAlias = "PR";
-        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, initialInspectionListCTE.getCteName(), queryAlias));
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(initialInspectionListCTE.getCteName(), queryAlias));
 
         if (isListNullOrEmpty(sortOptions)) {
             sql.append(" ORDER BY " + queryAlias + ".IP_RECORD_PK DESC \n");
