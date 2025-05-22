@@ -1900,6 +1900,24 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         keys.forEach(key => this.domain.modifiedRiIdentRec.riRecord[key] = this.domain.initiationData[key]);
         this.hideRiInitiationModal();
     }
+
+    hidden(): boolean {
+        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist';
+    }
+
+    navigationClicked(data): void {
+        this.selectGridRow(data);
+    }
+
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.currentRIIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
+                this.domain.dispatchEvent("RECEIVING_INSPECTION_RECORD_CHANGED");
+            }
+        }
+    }
 }
 
 
