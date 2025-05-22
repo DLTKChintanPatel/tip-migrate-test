@@ -205,6 +205,12 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     chooseDownloadReportType() {
+        let status: string[] = [];
+        let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
+        for (let i = 0; i < ncStatusLength; i++) {
+            status.push(this.record.ncStatus[i]);
+        }
+        
         if (!this.record.ncType || this.record.ncType.length == 0 || status.length == 0) {
             this.warningMessage = this.getVariMessage("PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING");
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -212,16 +218,10 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         }
         
         showModal('#downloadCommentsModel');
-        this.domain.downloadParams = {method: "PUT", name: 'nc/report/history', fields: this.prepParamsForReport()};
+        this.domain.downloadParams = {method: "PUT", name: 'nc/report/history', fields: this.prepParamsForReport(status)};
     }
 
-    prepParamsForReport () {
-        let status = [];
-        let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
-        for (let i = 0; i < ncStatusLength; i++) {
-            status.push(this.record.ncStatus[i]);
-        }
-
+    prepParamsForReport (status: string[]) {
         if (this.record.workOrder) {
             this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
         }
