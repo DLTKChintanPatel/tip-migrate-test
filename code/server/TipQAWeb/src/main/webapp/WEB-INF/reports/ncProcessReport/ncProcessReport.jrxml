@@ -422,26 +422,26 @@
 				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="78">
+		<band height="25" splitType="Immediate">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="4" y="5" width="550" height="17" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
+				<reportElement stretchType="ElementGroupHeight" x="4" y="5" width="550" height="20" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCloseMtsn}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="45" splitType="Immediate">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="4" y="31" width="296" height="17" uuid="4bde9d72-d90a-4ea6-b41a-0af3462f8f51">
+				<reportElement stretchType="ElementGroupHeight" x="4" y="5" width="296" height="20" uuid="4bde9d72-d90a-4ea6-b41a-0af3462f8f51">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthor}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="none"/>
 				<textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="4" y="48" width="296" height="17" uuid="35639135-effe-44b5-8db0-8b9000cec95d">
+				<reportElement stretchType="ElementGroupHeight" x="4" y="25" width="296" height="20" uuid="35639135-effe-44b5-8db0-8b9000cec95d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthTile}))]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="none"/>
 				<textFieldExpression><![CDATA[$F{authTitle}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -457,7 +457,7 @@
 				<textFieldExpression><![CDATA["5WhyPopUp1"]]></textFieldExpression>
 			</textField>
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" x="1" y="20" width="555" height="20" uuid="4cb8d128-ea6a-4f55-a868-65e81d0abf82">
+				<reportElement positionType="Float" x="1" y="20" width="553" height="20" uuid="4cb8d128-ea6a-4f55-a868-65e81d0abf82">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCreatePre}))]]></printWhenExpression>
@@ -506,21 +506,25 @@
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement style="BoldFont" x="2" y="16" width="568" height="49" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
+				<reportElement style="BoldFont" x="2" y="16" width="552" height="49" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{footerText}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="159" y="0" width="103" height="13" uuid="c6d644ab-7083-4677-a888-f971b1fed50d"/>
+				<reportElement x="159" y="0" width="103" height="15" uuid="c6d644ab-7083-4677-a888-f971b1fed50d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[NC Number]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="271" y="0" width="100" height="13" uuid="af2525d3-f76e-4914-90a3-dd3cd113fba1"/>
+				<reportElement x="271" y="0" width="100" height="15" uuid="af2525d3-f76e-4914-90a3-dd3cd113fba1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textFieldExpression><![CDATA[$P{ncNumber}]]></textFieldExpression>
 			</textField>
 		</band>
