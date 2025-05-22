@@ -643,7 +643,7 @@ export class DmProcessCommonController extends BaseComponentController {
             return;
         }
         $log.info('listGridSelect', rowData);
-        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
+        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmDocumentPk != this.domain.dmData.dmRecord.dmDocumentPk || override)) {
             this.unlockDm();
             let self = this;
             if (!ignoreRowDataUse) {
