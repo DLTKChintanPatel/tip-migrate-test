@@ -95,7 +95,7 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     isFetchingDmRecord: boolean = false;
-    private readonly ROW_KEY = 'dmsn';
+    private readonly ROW_KEY = 'dmDocumentPk';
     constructor() {
         super();
         this.clear();
