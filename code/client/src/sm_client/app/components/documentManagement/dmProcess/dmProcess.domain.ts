@@ -20,14 +20,14 @@ import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/doma
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-
+import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED";
 
 
 @Injectable({
     providedIn: "root"
 })
-export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface{
+export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEvents> implements DomainInterface{
     dmResults: DmDocument[];
     dmType: DmType;
     currentDmRecordIndex: number;
@@ -95,6 +95,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     isFetchingDmRecord: boolean = false;
+    private readonly ROW_KEY = 'dmsn';
     constructor() {
         super();
         this.clear();
@@ -222,6 +223,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
         };
 
         this.copyDmData = null;
+        this.initGridStateInfo();
     }
 
     clearDmData(): void {
@@ -331,6 +333,10 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
 
     getScreenViewOnly(): boolean {
         return this.screenViewOnly;
+    }
+
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.ROW_KEY);
     }
 
 }
