@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.Map;
+
 /**
  *
  * @author rs
@@ -20,7 +22,54 @@ public class FindFormPoListRequestDTO extends BaseRequestDTO {
     private String partGroup;
     private String commodityCode;
     private String routeCode;
+
+    public Long getSkipRows() {
+        return skipRows;
+    }
+
+    public void setSkipRows(Long skipRows) {
+        this.skipRows = skipRows;
+    }
+
+    public Long getTakeRows() {
+        return takeRows;
+    }
+
+    public void setTakeRows(Long takeRows) {
+        this.takeRows = takeRows;
+    }
+
+    public Boolean getRequireTotalCount() {
+        return requireTotalCount;
+    }
+
+    public void setRequireTotalCount(Boolean requireTotalCount) {
+        this.requireTotalCount = requireTotalCount;
+    }
+
+    public Map<String, String> getLoadOptions() {
+        return loadOptions;
+    }
+
+    public void setLoadOptions(Map<String, String> loadOptions) {
+        this.loadOptions = loadOptions;
+    }
+
+    public Boolean getExportingData() {
+        return exportingData;
+    }
+
+    public void setExportingData(Boolean exportingData) {
+        this.exportingData = exportingData;
+    }
+
     private String siteCode;
+
+    private Long skipRows;
+    private Long takeRows;
+    private Boolean requireTotalCount;
+    private Map<String, String> loadOptions;
+    private Boolean exportingData;
 
     public String getPoNumber() {
         return poNumber;
