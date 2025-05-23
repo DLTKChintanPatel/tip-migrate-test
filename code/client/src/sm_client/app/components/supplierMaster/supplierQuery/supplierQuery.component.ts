@@ -205,7 +205,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                 smListGridData.forEach(rowData => rowData.lastReceipt = dateToFrmtDate(rowData.lastReceipt));
                 this.domain.gridStateInfo.pageData.set(currentPageIndex, smListGridData);
                 this.smListGrid.updateSelectedRowIndex(currentPageIndex);
-                // this.domain.setSupplierList(smListGridData);
             }
             this.domain.isPivotGridUpdated = isPivotGridQuery;
             return {

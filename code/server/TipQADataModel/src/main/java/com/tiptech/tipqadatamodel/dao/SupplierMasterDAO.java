@@ -175,19 +175,19 @@ public class SupplierMasterDAO extends BaseDAO{
                 "SR_COMMODITY_STATUS.SR_COMMODITY_STATUS_PK"
         ));
 
-        if (joins != null && joins.stream().anyMatch(join -> join.contains("SR_PN_CERT"))) {
+        if (containsSubstring(joins, "SR_PN_CERT")) {
             pkList.add("SR_PN_CERT.SR_PN_CERT_PK");
         }
 
-        if (joins != null && joins.stream().anyMatch(join -> join.contains("SR_PART_NUMBER_STATUS"))) {
+        if (containsSubstring(joins, "SR_PART_NUMBER_STATUS")) {
             pkList.add("SR_PART_NUMBER_STATUS.SR_PART_NUMBER_STATUS_PK");
         }
 
-        if (joins != null && joins.stream().anyMatch(join -> join.contains("SR_P_CODES"))) {
-            pkList.add("SR_P_CODES.SR_P_CODES_PK ");
+        if (containsSubstring(joins, "SR_P_CODES")) {
+            pkList.add("SR_P_CODES.SR_P_CODES_PK");
         }
 
-        if (joins != null && joins.stream().anyMatch(join -> join.contains("SR_CUSTOM_DATA"))) {
+        if (containsSubstring(joins, "SR_CUSTOM_DATA")) {
             String joinString = joins.stream().filter(join -> join.contains("SR_CUSTOM_DATA")).findFirst().orElse("");
             Pattern pattern = Pattern.compile("JOIN\\s+\\w+\\s+(\\w+)");
             Matcher matcher = pattern.matcher(joinString);
@@ -200,6 +200,10 @@ public class SupplierMasterDAO extends BaseDAO{
         }
 
         compositeKey = getNestedConcatString(pkList, "'|'").toString();
+    }
+
+    private boolean containsSubstring(List<String> list, String substring) {
+        return list != null && list.stream().anyMatch(item -> item != null && item.contains(substring));
     }
 
     public CteQueryResponseDTO getSupplierListCTE(String cteName, QueryOptionsDTO qOptions, boolean siteCodeActivated) {
