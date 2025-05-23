@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -14,19 +14,15 @@ import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.
 import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
-import { FindPartNumberRequestDTO } from '../../../../common/dataservice/dto/findPartNumberRequestDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { Workbook } from 'exceljs';
-import { saveAs } from 'file-saver';
-import { exportDataGrid } from 'devextreme/excel_exporter';
 
 @Component({
   selector: 'tip-work-order-find-form',
   templateUrl: './workOrderFindForm.html'
 })
 
-export class WorkOrderFindFormComponent implements OnInit {
+export class WorkOrderFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Input() associatedWorkOrders?: string[]; // for filtering out the work orders that already exists in the parent component
     @Output() onOkClicked= new EventEmitter<WorkOrderFindFormEvent>();
@@ -77,7 +73,7 @@ export class WorkOrderFindFormComponent implements OnInit {
         this.getWorkOrderTypeList();
 	}
 
-    ngOnInit(): void {
+    ngAfterViewInit(): void {
         this.prepareGridInfo();
     }
 
@@ -91,8 +87,8 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
      getGridConfig (gridContainer: string): TipGridConfig<SfeWorkOrderDTO> {
-            const gridConfig = new FindFormGridUtils()
-                                .getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
+            const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+                this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
             
             return gridConfig;
     }
