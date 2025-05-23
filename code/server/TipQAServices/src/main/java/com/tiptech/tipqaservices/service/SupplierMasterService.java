@@ -2765,7 +2765,7 @@ public class SupplierMasterService {
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
             String outPutFileName = ( ("allSmInCq".equals(request.getReportOption()) && request.isIncludeAllInOneReport()) ? "" : request.getVnumber()+"_") + "Supplier_Master_Report.pdf";
-            reportService.exportToPdfCustomFont(reportList, response, outPutFileName, "Source Han Sans");
+            reportService.exportToPdf(reportList, response, outPutFileName);
         }
         return response;
     }
