@@ -7726,8 +7726,8 @@ public class InspectionService {
             AttachmentManager attachMgr = new AttachmentManager();
             JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
-                    rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, responsePdf,
+                    rec.getName() + "_" + "As9102Report.pdf");
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 
