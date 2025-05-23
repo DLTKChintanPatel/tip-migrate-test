@@ -1240,62 +1240,6 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return gWorkOrderCallBoardList;
     }
 
-    @Transactional
-    public List<GWorkOrderCallBoard> getActiveCallBoardRecordsByOperationCodeAndApprGrp(String operationCode, String businessUnit, String approvalGroup) {
-        List<GWorkOrderCallBoard> workOrderCallBoards = new ArrayList<>();
-        
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append(" SELECT gwocb.G_WORK_ORDER_CALL_BOARD_PK, gwocb.WORK_ORDER, gwocb.APPROVAL_GROUP, \n");
-        sql.append(" gwocb.DATE_ADDED, gwocb.BUSINESS_UNIT, gwocb.R_STATUS, gwocb.STEP_ORDER, gwocb.STEP_ORDER_SUB \n");
-        sql.append(" FROM G_WORK_ORDER_CALL_BOARD gwocb  \n");
-        sql.append(" INNER JOIN ( \n");
-        sql.append(" 	SELECT gwoos1.WORK_ORDER, gwoos1.STEP_ORDER, gwoos1.STEP_ORDER_SUB FROM G_WORK_ORDER_OPERATION_STEPS gwoos1 \n");
-        sql.append(" 	WHERE gwoos1.STEP_SN IN ( \n");
-        sql.append(" 		SELECT MAX(gwoos2.STEP_SN) FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 \n");
-        sql.append(" 	 	WHERE gwoos2.OPERATION_CODE = :operationCode \n");
-        sql.append(" 	 	AND gwoos2.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" 	 	GROUP BY gwoos2.GROUP_ID \n");
-        sql.append(" 	 ) \n");
-        sql.append(" 	AND gwoos1.BUSINESS_UNIT = :businessUnit \n");
-        sql.append(" 	AND gwoos1.R_STATUS = 'A' \n");
-        sql.append(" 	AND gwoos1.LAUNCH_EXTERNAL_TYPE in ('I', 'S') \n");
-        sql.append(" ) opStep \n");
-        sql.append(" ON gwocb.WORK_ORDER = opStep.WORK_ORDER \n");
-        sql.append(" AND gwocb.STEP_ORDER = opStep.STEP_ORDER  \n");
-        sql.append(" AND gwocb.STEP_ORDER_SUB = opStep.STEP_ORDER_SUB \n");
-        sql.append(" AND gwocb.APPROVAL_GROUP = :approvalGroup \n");
-
-        LOGGER.debug("getApprovalGroupFmeCounts: " + sql.toString());
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery<Object[]> query = session.createNativeQuery(sql.toString());
-        query.setParameter("operationCode", operationCode);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("approvalGroup", approvalGroup);
-
-        List<Object[]> items = query.list();
-        for (Object[] element : items) {
-            GWorkOrderCallBoard record = setValuesWorkOrderCallBoard(element);
-            workOrderCallBoards.add(record);
-        }
-        return workOrderCallBoards;
-    }
-
-    private GWorkOrderCallBoard setValuesWorkOrderCallBoard(Object[] element) {
-        GWorkOrderCallBoard record = new GWorkOrderCallBoard();
-        int index = 0;
-        record.setgWorkOrderCallBoardPk(((Number) element[index++]).longValue());
-        record.setWorkOrder((String) element[index++]);
-        record.setApprovalGroup((String) element[index++]);
-        record.setDateAdded((Date) element[index++]);
-        record.setBusinessUnit((String) element[index++]);
-        record.setrStatus((String) element[index++]);
-        record.setStepOrder(((Number) element[index++]).longValue());
-        record.setStepOrderSub(((Number) element[index]).longValue());
-        return record;
-    }
-
-
     public Map<String, DashboardCallBoardCountDTO> getApprovalGroupCallBoardCount(Session session, List<String> approvalGroups,
                                                                            String businessUnit) {
 
