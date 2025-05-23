@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardTrendDataDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -1460,7 +1461,7 @@ public class DashboardService {
             users = accessControlDAO.getLoginIdRecords(session, logins);
         }
         
-        List<AcIdsBum> acIdsBums = accessControlDAO.getAcidsBum(logins);
+        List<LoginIdDTO> acIdsBums = accessControlDAO.getLoginIdDetails(logins);
         
         List<DashboardActionCountDTO> result = new ArrayList<>();
         instantiateDtoForAllBuAndLogin(acIdsBums, result);
@@ -1788,7 +1789,7 @@ public class DashboardService {
                         .anyMatch(a ->
                                 a.getBusinessUnit().equals(r.getBusinessUnit()) &&
                                         a.getLoginid().equals(r.getLoginid()) &&
-                                        "F".equals(a.getAllowBuAccess())
+                                        ("F".equals(a.getAllowBuAccess()) || "I".equals(a.getRStatus()))
                         ) &&
                         r.hasAnyNonZeroCount() == false
         );
@@ -1799,7 +1800,7 @@ public class DashboardService {
         return response;
     }
 
-    private void instantiateDtoForAllBuAndLogin (List<AcIdsBum> acIdsBums, List<DashboardActionCountDTO> resList) {
+    private void instantiateDtoForAllBuAndLogin (List<LoginIdDTO> acIdsBums, List<DashboardActionCountDTO> resList) {
         acIdsBums.forEach(acIdsBum -> getDACDTO(acIdsBum.getBusinessUnit(), acIdsBum.getLoginid(), resList));
     }
 
