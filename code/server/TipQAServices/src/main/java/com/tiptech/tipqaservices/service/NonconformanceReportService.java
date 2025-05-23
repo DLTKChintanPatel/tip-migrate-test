@@ -2770,10 +2770,10 @@ public class NonconformanceReportService {
                 JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
                 printList.add(jasperPrint);
             }
-            reportService.exportToPdfCustomFont(printList, response, "NC Pareto.pdf", "Source Han Sans");
+            reportService.exportToPdf(printList, response, "NC Pareto.pdf");
         } else {
             JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
-            reportService.exportToPdfCustomFont(jasperPrint, response, "NC Pareto.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
         }
 
         long start = System.currentTimeMillis();
