@@ -293,7 +293,6 @@ public class OperationCodeService {
                                     request.getOperationRecord().getRevision(),
                                     request.getOperationRecord().getBusinessUnit()));
                             }
-                            decreaseCallBoardCountBasedOnApprovalGrpAndOp(fetchedOperationRecord, request.getOperationRecord());
                         }
                         else{
                             response.setMessage("NO_DATA_CHANGES");
@@ -940,15 +939,4 @@ public class OperationCodeService {
         }
         return operationRecord;
     }
-
-    private void decreaseCallBoardCountBasedOnApprovalGrpAndOp(GOperation originalOperation, GOperation requestedOperation) {
-        if (!StringHelper.isNullorEmpty(originalOperation.getInspectApprovalGrp())
-                && StringHelper.isNullorEmpty(requestedOperation.getInspectApprovalGrp())
-                && ("I".equals(requestedOperation.getLaunchExternalType())
-                || "S".equals(requestedOperation.getLaunchExternalType()))) {
-            dashboardService.decreaseCallBoardCountBasedOnApprGrpAndOp(requestedOperation.getOperationCode(), originalOperation.getInspectApprovalGrp(),
-                    requestedOperation.getBusinessUnit());
-        }
-    }
-
 }
