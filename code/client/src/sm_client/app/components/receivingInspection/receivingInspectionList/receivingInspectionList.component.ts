@@ -180,10 +180,12 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         if (this.domain.shouldPerformOpenQueryOnGridLoad()){
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
-            this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
+            if (this.passedQuery) {
+                this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
+            }
         }else if (this.passedQuery) {
             this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
-        }else if(this.domain.lastQuery){
+        }else if(this.domain.lastQuery && !this.isEmptyObject(this.domain.lastQuery)){
             this.refreshList();
         }
     }
@@ -193,6 +195,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
 		}
         super.onDestroy();
+    }
+
+    isEmptyObject(obj) {
+        return (obj && (Object.keys(obj).length === 0));
     }
 
 
