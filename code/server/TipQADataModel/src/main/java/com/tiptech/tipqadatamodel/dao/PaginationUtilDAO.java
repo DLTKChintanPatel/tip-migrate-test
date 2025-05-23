@@ -451,7 +451,6 @@ public class PaginationUtilDAO extends BaseDAO {
                 DynamicColumnManager.addDynamicColumn(entry.getDisplayKey(), Map.of("dbName", dbField, "columnName1", dbColumn, "aliasName1", entry.getSelectAs()));
             }
         }
-
     }
 
     public String normalizeDateString (String isoString, boolean skipConvert) {

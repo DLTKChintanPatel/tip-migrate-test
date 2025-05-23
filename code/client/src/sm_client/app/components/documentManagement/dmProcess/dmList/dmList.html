@@ -16,9 +16,10 @@
                 <tip-grid #dmListGrid 
                 [gridContainer]="dmListGridContainer" 
                 [gridConfig]="dmListGridConfig"
-                [results]="dmListGridData" 
+                [results]="dmListGridCustomStore" 
                 [stateGenericName]="dmListGenericName" 
                 [gridHelper]="gridHelper"
+                [currentGridState]="domain.gridStateInfo"
                 [lang]="vari[0]">
             </tip-grid>
         </div>

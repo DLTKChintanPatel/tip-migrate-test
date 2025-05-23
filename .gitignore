@@ -119,11 +119,11 @@ code/server/.scannerwork/*
 code/client/.scannerwork/*
 code/tools/DbUpdater/DBUpdaterApplication/.scannerwork/*
 code/client/src/sm_client/devextreme-license.ts
-**/.claude/settings.local.json
-code/.mcp.json
-code/CLAUDE.md
 
 # Claude Code Review files
 /.hooks/
 /.claude-code/
 /install-windows-hooks*.ps1
+code/CLAUDE.md
+code/.claude/* 
+code/.mcp.json
