@@ -177,11 +177,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             "paginate": false,
         } );
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
-
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
-        //this.setPivotGridConfig();
-        
-        
         if (this.domain.shouldPerformOpenQueryOnGridLoad()){
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
             this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
@@ -357,13 +353,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (this.passedQuery) {
                     this.passedQuery = null;
                 }
-
                 const currentPageIndex = this.dataGrid.getGridInstance().pageIndex();
 				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.riRecords ? data.riRecords : []);
                 this.dataGrid.updateSelectedRowIndex(currentPageIndex);
-
-                
-                //self.domain.clear();
                 self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
@@ -373,9 +365,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.domain.currentReceivingInspectionGridResults = (self.mapSource.store() as any)._array.slice();
                 self.filter = null;
                 self.sortOptions = null;
-                //self.clearGridSelection();
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
-                    //self.buildAdditionalGridColumns();
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
                     if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing) {
@@ -566,16 +556,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         gridConfig.export = {
             "enabled": true
         };
-        // gridConfig.scrolling = {
-        //     "mode": 'virtual'
-        // };
-        // gridConfig.selection = {
-        //     "mode": 'multiple'
-        // };
-        // gridConfig.paging = {
-        //     "enabled":  false,
-        //     "pageSize": 10
-        // };
         gridConfig.height = 500;
 
         const superOnIninitialized = gridConfig.onInitialized;
@@ -613,77 +593,20 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     }
                     self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
                 }
-
-                // let newFilter = e.component.getCombinedFilter();
-                // let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-
-                // let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
-
-                // if (isFilterOrSortChanged) {
-                //     self.filter = newFilter;
-                //     self.sortOptions = newSortOptions;
-                //     self.mapSource.filter(self.filter ? self.filter : null);
-                //     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-
-                //     self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
-
-                //     if (self.filter || self.sortOptions) {
-                //         self.mapSource.load().done((items) => {
-                //             $log.info('My filtered datasource', items);
-                //             self.domain.currentReceivingInspectionGridResults = items;
-                //             self.setRecordAfterSortOrFilterChanged();
-                //         });
-                //     } else {
-                //         self.setRecordAfterSortOrFilterChanged();
-                //     }
-                // }
             }
             e.component.endUpdate();
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
-        //gridConfig.stateStoring = this.receivingInspectionGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.receivingInspectionGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
-
-        
-        // gridConfig.onRowClick = (e) => {
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-        //         this.doubleClicked = false;
-        //         this.domain.currentSelectedRI = e.data ?? {};
-        //         this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
-        //         this.changeSelectedRow();
-        //         if (gridDoubleClick(e)) {
-        //             this.doubleClicked = true;
-        //             this.domain.modifiedRiIdentRec = {};
-        //             this.domain.modifiedRiIdentRec.riRecord = {};
-        //             this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
-        //         } else {
-        //             setTimeout(() => {
-        //                 if (!this.doubleClicked) {
-        //                     this.initializeRiIdentificationFields();
-        //                 }
-        //             }, 350);
-        //         }
-        //     }
-        // };
-
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = (e) => {
             if(this.isGridContentReadyExecuted) {
                 superOnSelectionChanged(e);
                 this.domain.allSelectedListRows = e.selectedRowsData;
             }
-            // if (e.selectedRowsData.length > 0) {
-            //     self.domain.allSelectedListRows = e.selectedRowsData;
-            //     self.domain.currentSelectedRI = e.selectedRowsData[0] ?? {};
-            //     self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(e.selectedRowsData[0]);
-            //     self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
-            // } else {
-            //     self.clearGridSelection();
-            // }
-
         };
 
         return gridConfig;
@@ -959,7 +882,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let columns = this.buildAdditionalGridColumns();
         this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
         this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
-        //this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.receivingInspectionListData, columns);
     }
 
     updatePivotDataSource() {
