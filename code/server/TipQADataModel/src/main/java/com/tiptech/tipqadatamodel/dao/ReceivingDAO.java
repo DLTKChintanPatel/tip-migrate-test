@@ -1463,8 +1463,19 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(exportControlActiveCte.getQueryString() + ",");
         CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
         sql.append(exportLicenseCte.getQueryString() + ",");
+        CteQueryResponseDTO finalRiListCTE = new CteQueryResponseDTO();
         CteQueryResponseDTO initialInspectionListCTE = getBaseSelectionRIListCTE("InitialRIListCTE", lockString, qOptions, def1, def2, buList.get(0), customer, rStatus, filterString);
         sql.append(initialInspectionListCTE.getQueryString() + ",");
+        finalRiListCTE = initialInspectionListCTE;
+
+        if(!qOptions.getSelects().isEmpty() && qOptions.getSelects().stream()
+                .anyMatch(dto -> "RI_TRANSACT_SN".equals(dto.getSelectAs()))){
+            CteQueryResponseDTO deduplicatedRiListCTE = getDeduplicatedRIListCTE("DeduplicatedRIListCTE", initialInspectionListCTE.getCteName());
+            sql.append(deduplicatedRiListCTE.getQueryString() + ",");
+            finalRiListCTE = deduplicatedRiListCTE;
+        }
+
+
 
 
 
@@ -1474,7 +1485,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(exportUnrestrictedInspectionListCte.getQueryString() + "\n");
 
         final String queryAlias = "PR";
-        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(initialInspectionListCTE.getCteName(), queryAlias));
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalRiListCTE.getCteName(), queryAlias));
 
         if (isListNullOrEmpty(sortOptions)) {
             sql.append(" ORDER BY " + queryAlias + ".RI_RECORD_PK DESC \n");
@@ -1633,6 +1644,36 @@ public class ReceivingDAO extends BaseDAO {
 
         logger.debug( "getListRI: " + sql.toString() );
         return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    /**
+     * Creates a CTE to deduplicate RI records based on RI_RECORD_PK and RI_TRANSACT_SN.
+     * This method handles the deduplication of receiving inspection records by ensuring
+     * only one record is returned for each unique combination of RI_RECORD_PK and RI_TRANSACT_SN.
+     *
+     * @param cteName The name for the CTE
+     * @param sourceCte The source CTE to deduplicate
+     * @return A CteQueryResponseDTO containing the SQL for the deduplication CTE
+     */
+    public CteQueryResponseDTO getDeduplicatedRIListCTE(String cteName, String sourceCte) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" ").append(cteName).append(" AS (\n");
+        sql.append("    SELECT PR.* FROM (\n");
+        sql.append("        SELECT t.*, \n");
+
+        // Use ROW_NUMBER() to identify duplicates based on RI_RECORD_PK and RI_TRANSACT_SN
+        sql.append("               ROW_NUMBER() OVER (PARTITION BY t.RI_RECORD_PK, t.RI_TRANSACT_SN \n");
+        sql.append("                               ORDER BY t.RI_RECORD_PK) AS RN \n");
+
+        sql.append("        FROM ").append(sourceCte).append(" t \n");
+        sql.append("    ) PR \n");
+        sql.append("    WHERE PR.RN = 1 \n");
+        sql.append(")\n");
+
+        CteQueryResponseDTO response = new CteQueryResponseDTO();
+        response.setCteName(cteName);
+        response.setQueryString(sql.toString());
+        return response;
     }
 
     private void riSelect(StringBuilder sql){
