@@ -871,7 +871,7 @@ public class NonconformanceReportService {
         
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispReportDTO> ncPredispData = new ArrayList<>();
-        fillCreatePreDispData(ncPredispData, ncRecord, reportLabels, attachmentList, reportableStatusList.contains(ncRecord.getNcStatus()) ? true : false);
+        fillCreatePreDispData(ncPredispData, ncRecord, reportLabels, attachmentList, reportableStatusList.contains(ncRecord.getNcStatus()));
         JRBeanCollectionDataSource ncCreatePredispDataSource = new JRBeanCollectionDataSource(ncPredispData);
 
         //NC Disposition data
@@ -881,7 +881,7 @@ public class NonconformanceReportService {
         
         //NC Cause/Corrective action data
         ArrayList<NcCreatePreDispReportDTO> ncCauseCa = new ArrayList<>();
-        fillNcCauseCa(ncCauseCa, ncRecord, reportLabels, attachmentList, reportableStatusList.contains(ncRecord.getNcStatus()) ? true : false);
+        fillNcCauseCa(ncCauseCa, ncRecord, reportLabels, attachmentList, reportableStatusList.contains(ncRecord.getNcStatus()));
         JRBeanCollectionDataSource ncCauseCaDataSource = new JRBeanCollectionDataSource(ncCauseCa);
            
         //NC Approval Data        
@@ -907,8 +907,8 @@ public class NonconformanceReportService {
         fillTaskPlanData(ncTaskPlanData, ncRecord, new ArrayList<>(), null);
         JRBeanCollectionDataSource ncTaskPlanDataSource = new JRBeanCollectionDataSource(ncTaskPlanData);
         
-        Map parameters = new HashMap();
-        byte dearr[] = userInfo.getReportHeaderImage();
+        Map<String, Object> parameters = new HashMap<>();
+        byte[] dearr = userInfo.getReportHeaderImage();
         if(dearr != null){
             InputStream companyLogoStream = new ByteArrayInputStream(dearr);
             BufferedImage image = ImageIO.read(companyLogoStream);
@@ -942,7 +942,7 @@ public class NonconformanceReportService {
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdfCustomFont(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC Process Report.pdf", "Source Han Sans");
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_NC Process Report.pdf");
         
         return response;
     }
