@@ -6,7 +6,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
@@ -325,7 +325,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if(this.isFromSupplierCategoryUIConfig) {
             console.log('updateSMGeneral');
             this.updateCustomElementValidations();
-            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate = this.lookUpUIElementById.get('supplierType').validationType;
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate = this.lookUpUIElementById.get('vtype').validationType;
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.parentVNumberValidate = this.lookUpUIElementById.get('parentSupplierID').validationType;
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockParentVNumberFld = this.lookUpUIElementById.get('parentSupplierID').isLocked ? 'T' : 'F';
             this.removeSrCategoryFromAdminDrawerView();
@@ -531,7 +531,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "helpdoc_key":    "PREVIOUS_YEAR_PO_TOTAL"
             },
             {
-                "id":                      "supplierType",
+                "id":                      "vtype",
                 "elementType":             "dropdown",
                 "displayLabelID":          "SM_SUPPLIER_TYPE",
                 "isVisible":               true,
@@ -1076,13 +1076,64 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     enableDisableField(): void {
         let smType: any = this.domain.srSetup;
         if (smType) {
-            this.lookUpUIElementById.get("parentSupplierID").isReadOnly = smType.lockParentVNumberFld === 'T';
-            this.lookUpUIElementById.get("srCategory").isReadOnly = this.domain.isCreating;
+            this.setElementState("parentSupplierID", smType.lockParentVNumberFld, smType.parentVNumberValidate, "F");
+            this.setElementState("srCategory", this.domain.isCreating? "T" : "F", "O", "F");
+            this.setElementState("vtype", "F", smType.vendorTypeValidate, "F");
         }
-        if (this.smRecord?.calibrationSupplier === 'T') {
-            this.lookUpUIElementById.get("suppressEscalationEmail").isReadOnly = false;
+
+        this.setElementState("suppressEscalationEmail", this.smRecord?.calibrationSupplier === 'T'? "F" : "T", "O", "F");
+    }
+
+    /** Set element state based on SM type */
+    setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string): void {
+        if (readOnlyValue == 'T' || this.isSmGeneralViewOnly) {
+            this.lookUpUIElementById.get(element).isReadOnly = true;
+            if(this.lookUpUIElementById.get(element).attachmentSettings){
+                this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = true;
+            }
         } else {
-            this.lookUpUIElementById.get("suppressEscalationEmail").isReadOnly = true;
+            this.lookUpUIElementById.get(element).isReadOnly = false;
+            if(this.lookUpUIElementById.get(element).attachmentSettings){
+                this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = false;
+            }
+        }
+        
+        this.lookUpUIElementById.get(element).validationType = validateValue;
+        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V";
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if (validateValue == 'D') {
+            let alreadyHidden = false;
+            for (let i = 0; i < this.adminDrawerView.length; i++) {
+                let hiddenElement = this.adminDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById.get(element).isVisible = true;
+                }
+            }
+            if (!alreadyHidden) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
+                this.lookUpUIElementById.delete(element)
+                elmentToMove.isVisible = true;
+                elmentToMove.isValidationIconDisabled = true;
+                this.criticalView = this.criticalView.filter((el) => {
+                    return el.id != element;
+                });
+                this.standardView = this.standardView.filter((el) => {
+                    return el.id != element;
+                });
+                this.quantityView = this.quantityView.filter((el) => {
+                    return el.id != element;
+                });
+                this.adminDrawerView.push(elmentToMove);
+                this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
+            }
         }
     }
 
@@ -1143,7 +1194,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     setTypeCodes(): void {
         if (this.lookUpUIElementById) {
-            this.lookUpUIElementById.get("supplierType").validationType = this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate;
+            this.lookUpUIElementById.get("vtype").validationType = this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate;
             this.lookUpUIElementById.get("parentSupplierID").validationType = this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.parentVNumberValidate;
             this.lookUpUIElementById.get("parentSupplierID").isLocked = this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.lockParentVNumberFld == 'T' ? true : false;
         }

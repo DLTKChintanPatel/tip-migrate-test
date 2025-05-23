@@ -132,4 +132,5 @@ export interface SrSetupHist extends DomainBase {
     lockParentVNumberFld?: string;
     parentVNumberValidate?: string;
     integrateSmPartStatusDm?: string;
+    surveyByValidate?: string;
 }
