@@ -348,9 +348,9 @@ public class LoginController {
             Saml2AuthenticatedPrincipal principal = (Saml2AuthenticatedPrincipal) authentication.getPrincipal();
             String loginId = null;
             for(Map.Entry<String, List<Object>> entry: principal.getAttributes().entrySet()) {
-                if(entry.getKey().equalsIgnoreCase("loginid") && !entry.getValue().isEmpty()) {
-                    System.out.println("loginid: " + entry.getValue());
+                if(entry.getKey().equalsIgnoreCase("loginid") && !entry.getValue().isEmpty() && !isNull(entry.getValue().get(0))) {
                     loginId = (String) entry.getValue().get(0);
+                    break;
                 }
             }
             logger.info("credential loginid:"+ loginId);
