@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Form2" pageWidth="752" pageHeight="554" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="840d0cde-1160-4998-9931-8186b2e1efc3">
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="partNumber" class="java.lang.String"/>
 	<parameter name="partDesc" class="java.lang.String"/>
 	<parameter name="serialNum" class="java.lang.String"/>
@@ -109,6 +110,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
@@ -124,6 +126,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partDesc}]]></textFieldExpression>
@@ -139,6 +142,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{serialNum}]]></textFieldExpression>
@@ -154,6 +158,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{sn}]]></textFieldExpression>
@@ -213,7 +218,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 11. Functional Test Procedure Number]]></text>
 			</staticText>
@@ -229,7 +234,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 12. Acceptance Report number, if applicable]]></text>
 			</staticText>
@@ -245,7 +250,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 					<paragraph spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 13. Comments]]></text>
@@ -263,6 +268,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{functionalTestNum}]]></textFieldExpression>
@@ -280,13 +286,16 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{acceptReportNum}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="82" y="74" width="668" height="46" uuid="4b493f32-fe73-420f-a338-a47a9d641e0a"/>
-				<textElement markup="html"/>
+				<textElement markup="html">
+					<font size="10"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{f2Comments}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">

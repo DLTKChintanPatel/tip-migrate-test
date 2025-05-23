@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Form2Sub1" pageWidth="752" pageHeight="60" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="13cd5867-f6e4-430a-982e-eb4fef9ea386">
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -29,7 +30,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 					<paragraph spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 5. Material or Process Name]]></text>
@@ -47,7 +48,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 					<paragraph spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 6. Specification Number]]></text>
@@ -65,7 +66,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 					<paragraph spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 7. Code]]></text>
@@ -84,7 +85,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 					<paragraph leftIndent="2" spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 8. Special Process Supplier Code]]></text>
@@ -103,7 +104,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 					<paragraph leftIndent="2" spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 9. Customer Approval Verification (Yes/No/NA)]]></text>
@@ -122,7 +123,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 					<paragraph leftIndent="2" spacingBefore="2"/>
 				</textElement>
 				<text><![CDATA[ 10. Certificate of Conformance Number]]></text>
@@ -146,6 +147,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{processName}]]></textFieldExpression>
@@ -164,6 +166,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{processSpec}]]></textFieldExpression>
@@ -182,6 +185,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{processCategory}]]></textFieldExpression>
@@ -200,6 +204,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{specialProcess}]]></textFieldExpression>
@@ -218,6 +223,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{customerApproval}]]></textFieldExpression>
@@ -236,6 +242,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle" markup="html">
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{certificate}]]></textFieldExpression>
