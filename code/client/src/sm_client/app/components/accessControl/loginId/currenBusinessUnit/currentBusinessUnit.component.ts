@@ -207,7 +207,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             this.domain.currentBusinessUnitDataModified = true;
             this.dataModified();
         }
-        this.allowEditMode = true;
+        this.allowEditMode = true;  
     }
 
     commentTextUpdated() {
@@ -334,26 +334,33 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     buAccessChange(e: any) {
         if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
             if(e.value === false && !this.firstCall) {
-             let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
-             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-             this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
-             e.component.option("value", true);
-           }
+            let warningMessage = this.vari[0].CHANGE_DEFAULT_BU_FIRST;
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
+            e.component.option("value", true);
+        }
         } else {
-            this.currentBusinessUnitDataChanged();
+            this.checkBoxValueChanged(e);
         }
         this.allowEditMode = true;
         this.firstCall = false;
     }
 
     textBoxValueChanged(e: any) {
-       let key = e.element.id;
-       if(this.domain.currentBusinessUnitDetail[key] == e.value) {
-          this.allowEditMode = false;
-       }else{
-        this.allowEditMode = true;
-        this.domain.isEditMode = true;
-        this.domain.loginIdDataModified = true;
-       }
+       if(e.name === "value") {
+            let key = e.element.id;
+            if(this.domain.currentBusinessUnitDetail[key] == e.value) {
+                this.allowEditMode = false;
+            }else{
+                this.allowEditMode = true;
+                this.domain.loginIdDataModified = true;
+            }
+        }
+    }
+
+    checkBoxValueChanged(e: any) {
+        if(e.event) {
+            this.currentBusinessUnitDataChanged();
+        }
     }
 }

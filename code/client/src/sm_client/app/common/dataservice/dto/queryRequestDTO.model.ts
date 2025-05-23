@@ -39,4 +39,5 @@ export interface QueryRequestDTO extends RequestDTO {
     isActionItemQueryForApprovalGroup?: boolean;
     supplierSiteCodeMap?: { [key: string]: string[] };
     allowViewRecordsInpectedByOthers?: boolean;
+    subStepOrder?: number;
 }
