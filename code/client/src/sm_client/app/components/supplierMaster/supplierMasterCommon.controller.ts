@@ -757,7 +757,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
     getAllValidationRequiredFieldWithDisplayLabel(): Record<string, string> {
         return {
             'supplierType':     'SM_SUPPLIER_TYPE',
-            'parentSupplierID': 'SM_PARENT_SUPPLIER_ID'
+            'parentSupplierID': 'SM_PARENT_SUPPLIER_ID',
+            'surveyBy':         'SURVEY_BY'
         };
     }
 
