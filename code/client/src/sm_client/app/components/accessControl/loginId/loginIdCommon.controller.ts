@@ -16,6 +16,7 @@ import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
 
 
 export class LoginIdCommonController extends BaseComponentController {
@@ -77,14 +78,18 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     loadLoginIdDetails() {
-        if (this.domain.isCreatingNew == false && this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
+        if (this.domain.isCreatingNew == false && ((this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) || (this.domain.headerData && this.domain.headerData.loginid))) {
             this.domain.addedCountryCodeList = [];
             this.domain.deletedCountryCodeList = [];
             this.domain.addedAssociationList = [];
             this.domain.deletedAssociationList = [];
             this.domain.securityGroupGridData = [];
+            const loginid = this.domain.currentSelectedLoginIdRecord &&
+                        this.domain.currentSelectedLoginIdRecord.loginid ?
+                        this.domain.currentSelectedLoginIdRecord.loginid :
+                        this.domain.headerData.loginid;
             let params = {
-                "loginid": this.domain.currentSelectedLoginIdRecord.loginid
+                "loginid": loginid
             };
 
            return firstValueFrom(this.loginIdService.getLoginIdData(params)).then(data => {
@@ -111,6 +116,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.getDigitalSignatureImage();
                     this.loadSecurityGroupList();
                     this.domain.personnelIdLocked = true;
+                    this.updateHeaderInfo({loginid: data.acIds.loginid,personnelId: data.acIds.personnelId});
                 }
             });
         }
@@ -206,18 +212,20 @@ export class LoginIdCommonController extends BaseComponentController {
             this.loadLoginIdDetails();
         }
     }
-
-    allowPrev() {
-        return (this.domain.currentLoginIdGridResults && this.domain.isEditMode === false && this.domain.isCreatingNew === false
-            && this.domain.currentRecordIndex > 0) ? true : false;
-    }
-
+      allowPrev() {
+      return (this.domain.isEditMode === false &&
+              this.domain.isCreatingNew === false &&
+              !this.domain.dataChanged);
+  }
     allowNext() {
-        return (this.domain.currentLoginIdGridResults && this.domain.isEditMode === false && this.domain.isCreatingNew === false
-            && this.domain.currentRecordIndex < (this.domain.currentLoginIdGridResults.length - 1)) ? true : false;
+      return (this.domain.isEditMode === false &&
+              this.domain.isCreatingNew === false &&
+              !this.domain.dataChanged);
     }
-
     createNewLoginId() {
+        this.clearHeaderInfo();
+        this.domain.dataChanged = true;
+         this.domain.recordCreationInProcess = true;
         this.domain.currentSelectedLoginIdDetail = {
             "dfltBusinessUnit":     this.userData.businessUnit,
             "chgPwNextLoginValue":  false,
@@ -260,6 +268,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     createNewBusinessUnit() {
+        this.domain.recordCreationInProcess = true;
         return {
             "businessUnit":          this.userData.businessUnit,
             "amTraceValue":          false,
@@ -302,6 +311,7 @@ export class LoginIdCommonController extends BaseComponentController {
         } else {
             this.proceedSavingData();
         }
+        this.domain.dataChanged = false;
     }
 
     promptCreatingPersonnelIdBasedOnLoginIdInfo() {
@@ -337,6 +347,9 @@ export class LoginIdCommonController extends BaseComponentController {
         let associationToAdd = null;
         let associationToDelete = null;
         let currentBusinessUnitToSave = null;
+          if (this.domain.isCreatingNew) {
+            this.domain.isGridUninitializedAfterRecordCreation = true;
+            }
         if (this.domain.loginIdDataModified || this.createPersonnelRecord) {
             this.domain.currentSelectedLoginIdDetail.chgPwNextLogin = this.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue == true ? 'T' : 'F';
 
@@ -536,7 +549,9 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.triggerDisablePersonnelId();
                 }
             });
+        
         }
+        
     }
 
     insertNewLoginIdIntoList() {
@@ -637,7 +652,9 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.domain.loginIdCountryCodeGridData = [];
                     this.domain.loginIdAssociationGridData = [];
                     this.clearPreserveRecords.call(this);
-                    this.domain.dispatchEvent('LOGIN_ID_RECORD_CHANGED');
+                    this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
+                    this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
+                    this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist');
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -665,6 +682,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.associationDataModified = false;
         this.isPersonnelIdRecordModified = null;
         this.createPersonnelRecord = false;
+        this.domain.recordCreationInProcess = false;
     }
 
     updateloginIdGridData () {
@@ -737,6 +755,8 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     cancelData() {
+        this.domain.isCreatingNew = false;
+        this.domain.dataChanged = false;
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.isCreatingNew) {
                 this.domain.securityGroupGridData = [];
@@ -750,14 +770,26 @@ export class LoginIdCommonController extends BaseComponentController {
             this.domain.currentBusinessUnitDetail = lodash.cloneDeep(this.domain.preserveCurrentBusinessUnitDetail);
             this.triggerDisablePersonnelId();
             this.domain.dispatchEvent('CANCEL_EDIT_MODE');
+            this.updateHeaderInfo(this.domain.currentSelectedLoginIdRecord)
         });
+    }
+    clearHeaderInfo(){
+        this.domain.headerData.loginid = "";
+        this.domain.headerData.personelId = "";
+    }
+    updateHeaderInfo(data: LoginIdDTO): void {
+        this.domain.headerData.loginid = data ? data.loginid : "";
+        this.domain.headerData.personelId = data ? data.personnelId : "";
     }
 
     setRecord(record) {
         this.domain.currentSelectedLoginIdRecord = record;
+        this.domain.gridStateInfo.selectedHeaderRowIndex = this.domain.currentRecordIndex;
+        this.domain.currentSelectedLoginIdRecord = record;
         this.isPersonnelIdRecordModified = null;
+        this.domain.recordCreationInProcess = false;
         this.createPersonnelRecord = false;
-        this.domain.dispatchEvent('LOGIN_ID_RECORD_CHANGED');
+        this.updateHeaderInfo(record);
     }
 
     isNullOrEmpty ( field ) {
@@ -783,8 +815,8 @@ export class LoginIdCommonController extends BaseComponentController {
 
     dataModified() {
         this.domain.isEditMode = true;
+        this.domain.dataChanged = true;
     }
-
     convertLoginIdDetailsData() {
         this.domain.currentSelectedLoginIdDetail.lastLoggedInDateText = this.domain.currentSelectedLoginIdDetail.lastLoggedInDate ? dateToFrmtDateDetailed(this.domain.currentSelectedLoginIdDetail.lastLoggedInDate) : null;
         this.domain.currentSelectedLoginIdDetail.dateModifiedText = this.domain.currentSelectedLoginIdDetail.dateModified ? dateToFrmtDateDetailed(this.domain.currentSelectedLoginIdDetail.dateModified) : null;
@@ -912,29 +944,42 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     performQuery(params?: LoginIdQueryRequestDTO) {
-        
-        this.loginIdService.getLoginIdQueryResult(params).subscribe(data => {
+    if (params) {
+          this.domain.savedQuery = lodash.cloneDeep(params);
+      }
+      return firstValueFrom(this.loginIdService.getLoginIdListQueryResult(params))
+          .then((data) => {
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-             
-                this.domain.loginIdGridData = lodash.size(data.loginIdList) > 0 ? data.loginIdList : [];
-
-                this.domain.showingInactiveRecords = !this.domain.loginIdQuery.activeRecords;
-                this.domain.currentSelectedLoginIdRecord = {};
-                this.domain.currentSelectedLoginIdDetail = {};
-                this.clearPreserveRecords.call(this);
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentLoginIdGridResults = [];
-                if (this.domain.gridRefreshClicked) {
-                    this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist', {}, { "reload": 'app.accesscontrol.loginid.loginidlist' });
-                } else {
-                    this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginidlist");
-                }
-            }
-        });
-    }
+              let warningMessage = this.getVariMessage(data.message);
+              this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+              return Promise.resolve({
+                  "data": [],
+                  "totalCount": 0
+              });
+          } else {
+              const datagrid = this.domain.dataGrid.getGridInstance();
+              this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.loginIdList ? data.loginIdList : []);
+              this.domain.dataGrid.updateSelectedRowIndex(datagrid.pageIndex());
+              this.domain.loginIdGridData = lodash.size(data.loginIdList) > 0 ? data.loginIdList : [];
+              this.domain.currentLoginIdGridResults = data.loginIdList || [];
+              this.domain.showingInactiveRecords = !this.domain.loginIdQuery.activeRecords;
+              this.domain.currentSelectedLoginIdRecord = {};
+              this.domain.currentSelectedLoginIdDetail = {};
+              this.domain.currentRecordIndex = 0;
+          }
+            return Promise.resolve({
+                "data": data.loginIdList || [],
+                 "totalCount": data.totalCount || (data.loginIdList ? data.loginIdList.length : 0)
+            });
+          })
+          .catch(err => {
+              console.error(err);
+              return Promise.resolve({
+                  "data": [],
+                  "totalCount": 0
+              });
+          });
+  }
 
     checkShouldPreventStateChange (transitionInfo: StateTransitionInfo) {
 
@@ -1077,7 +1122,26 @@ export class LoginIdCommonController extends BaseComponentController {
         }
         return true;
     }
-
+    
+    isHidden(){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.accesscontrol.loginid.loginidlist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.accesscontrol.loginid.loginidquery'){
+            return true;
+        }else{
+            return false;
+        }
+    }
+    navigationClicked(data): void {
+        this.selectGridRow(data)
+    }
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.currentRecordIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('loginIdList')) {
+                this.domain.dispatchEvent("LOGIN_ID_RECORD_CHANGED");
+            }
+        }
+    }
 
 }
 
