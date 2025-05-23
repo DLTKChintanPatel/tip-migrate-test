@@ -8,6 +8,8 @@ import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/SfePwAdmi
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
+import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { MODULE_NAME } from '../../common/enums-angular';
 
 export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'APQ_VOID_CHANGED' |
@@ -20,14 +22,17 @@ export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'CHANGE_CURRENT_PLAN' |
     'APPROVAL_PARENT_RECORD_CHANGED' |
     'UPDATE_LANG'|
-    'LANGUAGE_READY';
+    'LANGUAGE_READY' |
+    'SET_SCREEN_VIEW_ONLY' | 
+    'REFRESH_RECORD' | 
+    'RECORD_REFRESHED';
 
 const OC = new WeakMap();
 
 @Injectable({
     providedIn: 'root',
 })
-export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEventTypes, any> implements DomainInterface{
+export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEventTypes, any> implements DomainInterface, RecordLock{
     operationCodeGridData : GOperation[];
     currentSelectedOperationRecord: GOperation;
     currentRecordIndex: number;
@@ -47,6 +52,12 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     recordAssetGroupsGridData: any;
     riskAssessmentLevelList: any
     dmTemplateAttachmentBarComponent: TipAttachmentBarComponent;
+    lockedSn: number;
+    recordLockStatusMessage: string;
+    lockedByOther: boolean;
+    topicSubscribers: any[] = [];
+    readonly recordLockModuleCode: string = MODULE_NAME.OP;
+    usingChildren: boolean;
 
     constructor() {
         super();
@@ -64,7 +75,8 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
         this.alwEditRouteInspStepOnly = false;
         this.allowedOperationMethods = [ "I", "S" ];
         this.sfeSetup = {};
-        
+        this.lockedSn = 0;
+        this.usingChildren = false;
     }
 
     clearDomain() {
@@ -101,6 +113,18 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
         
     }
 
+    setScreenReadOnly(): void {
+        this.dispatchEvent('SET_SCREEN_VIEW_ONLY');
+    }
 
+    resetEditFlags(): void {
+        this.createNewDisable = false;
+        this.deleteDisable = false
+        this.saveDataDisable = true;
+    }
+
+    refreshSelectedRecord(): void {
+        this.dispatchEvent('REFRESH_RECORD');
+    }
     
 }

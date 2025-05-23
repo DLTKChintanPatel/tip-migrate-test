@@ -2964,6 +2964,7 @@ export enum MODULE_NAME {
   RSK = 'RSK',
   CM = 'CM',
   SN = 'SN',
+  OP = 'OP'
 }
 
 export enum LOCAL_STORAGE_KEYS {

@@ -397,12 +397,16 @@ export class GenericApprovalComponent extends BaseComponentController implements
     lockGenericRecord () {
         if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.SN) {
             this.lockRecord(this.specInstSn, this.parentVm.domain);
+        } else if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.OP) {
+            this.lockRecord(this.parentObject.goperationPk, this.parentVm.domain);
         }
     }
 
     unlockGenericRecord () {
         if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.SN) {
             this.unlockRecord(this.specInstSn, this.parentVm.domain);
+        } else if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.OP) {
+            this.unlockRecord(this.parentObject.goperationPk, this.parentVm.domain);
         }
     }
 
@@ -824,7 +828,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
         TipAttachmentBarComponent.cancelAttachmentBars([ this.updatecommentsAttachComponent ]).then(() => {
             this.memoTextModal = this.memoText;
             this.setAttachmentBars();
+            this.unlockGenericRecord();
         });
+    }
+    approvalGroupFindFormGridClickCancel(): void {
+        this.unlockGenericRecord();
     }
 
     saveCommentAttachments ( attachmentGrp: number ): void {
