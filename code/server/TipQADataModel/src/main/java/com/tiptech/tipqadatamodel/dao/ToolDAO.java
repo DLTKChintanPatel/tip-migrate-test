@@ -460,4 +460,14 @@ public class ToolDAO extends BaseDAO {
         return stockRoomLoctions;     
     }
 
+    public GtMasterUsage gtMasterUsageForDataSegment(Long snAssetCustomDataPk) throws Exception {
+        return gtMasterUsageForDataSegment(snAssetCustomDataPk, sessionFactory.getCurrentSession());
+    }
+    public GtMasterUsage gtMasterUsageForDataSegment(Long snAssetCustomDataPk, Session session) throws Exception {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snAssetCustomDataPk", snAssetCustomDataPk));
+        List<GtMasterUsage> gtMasterUsageList = queryList(GtMasterUsage.class, conditions, session);
+        return gtMasterUsageList.isEmpty()? null : gtMasterUsageList.get(0);
+    }
+
 }

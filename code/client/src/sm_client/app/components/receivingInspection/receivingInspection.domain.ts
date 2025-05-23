@@ -347,7 +347,18 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     }
 
     setFlagChange(value) {
-        this.recordIsEdited = value;
+        // Special behavior for Source Inspection with status "S"
+        if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S' && 
+            this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
+            // Force Source Inspection records with status S to always be:
+            // 1. Editable (not read-only)
+            this.isScreenReadOnly = false;
+            // 2.(no save/cancel buttons)
+            this.recordIsEdited = false;
+        } else {
+            // Normal behavior for all other records
+            this.recordIsEdited = value;
+        }
     }
 
     

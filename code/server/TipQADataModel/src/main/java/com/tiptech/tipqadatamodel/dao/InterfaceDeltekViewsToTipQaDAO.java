@@ -953,6 +953,8 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add(getViewJoinString(routeViewName, operationViewName, "HOST_ORGANIZATION"));
         sql.add(" AND ");
         sql.add(getViewJoinString(routeViewName, operationViewName, "ROUTE_NUMBER"));
+        sql.add(" AND ");
+        sql.add(getViewJoinString(routeViewName, operationViewName, "MRP_ROUTE_REV"));
         sql.add(" WHERE 1 = 1 ");
 
         setLastRunFilter(sql, viewNames.get(0));

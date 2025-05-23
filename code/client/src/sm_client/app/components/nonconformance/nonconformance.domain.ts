@@ -189,6 +189,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     copyNcTaskPlan: boolean = false;
     isFromChildNc: boolean;
 	lastInsertedTempTpsn: number;
+    readOnlyForSupplierRestrictedUser: boolean;
 
     constructor () {
         super();
@@ -260,6 +261,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         this.defaultContacts = [];
 		this.initGridStateInfo();
         this.isFromChildNc = false;
+        this.readOnlyForSupplierRestrictedUser = false;
     }
 
 	initGridStateInfo() {

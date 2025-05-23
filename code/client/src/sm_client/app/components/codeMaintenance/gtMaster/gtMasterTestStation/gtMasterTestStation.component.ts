@@ -48,7 +48,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     gridCanEdit: boolean;
     gtMasterTestStationListGridData: GtTstStationResponseDTO[];
     useAsTestStation: boolean;
-    testStationNewRecord: boolean;
+    testStationNewRecord: boolean = false;
     currentTestStationSelectedRecord: GtTstStationResponseDTOExtendedType;
     multiSelectProgramFindForm: boolean;
     disableDeleteButton: boolean;
@@ -65,8 +65,8 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     testStationListConfig: TipGridConfig<GtTstStationResponseDTO>;
     testStationAuditTrailGridConfig: TipGridConfig<GtTstStationResponseDTO>;
     
-    @ViewChild(GridComponent) testStationListGridComponent: GridComponent;
-    @ViewChild(GridComponent) testStationAuditTrailGridComponent: GridComponent;
+    @ViewChild('testStationListGrid') testStationListGridComponent: GridComponent;
+    @ViewChild('testStationAuditTrailGrid') testStationAuditTrailGridComponent: GridComponent;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -210,6 +210,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     updateGridRow() {
         let dataGrid = this.testStationListGridComponent.getGridInstance();
         dataGrid.selectRows([this.currentTestStationSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.masterTestStationRecordIndex, this.currentTestStationSelectedRecord);
     }
 
     addTestStation() {
@@ -229,6 +230,8 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             };
             this.gtMasterTestStationListGridData.push(params);
             this.currentTestStationSelectedRecord = params;
+            this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.length - 1;
+            this.updateGridRow()
         }
     }
 
@@ -266,7 +269,8 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 }
                 this.domain.testStationData = data.gtTstStationList;
                 this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
-                this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
+                this.masterTestStationRecordIndex = Math.max(this.masterTestStationRecordIndex - 1, 0);
+                this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] ? this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] : {};
                 this.testStationListGridComponent.getGridInstance().refresh();
             }
         });
@@ -367,6 +371,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 if (result.gtTstStationList && result.gtTstStationList.length > 0) {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
+                    this.testStationNewRecord = false;
                     if (this.multiSelectProgramFindForm) {
                         this.relationDataEdited = false;
                         this.relationNewRecord = false;
@@ -374,7 +379,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     }
                     this.domain.testStationData = result.gtTstStationList;
                     this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
-                    this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
+                    this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] ? this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] : {};
                     this.testStationListGridComponent.getGridInstance().refresh();
                     super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
                 }
@@ -400,8 +405,6 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.currentTestStationSelectedRecord = this.currentTestStationSelectedRecordCopy;
             this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex] = this.currentTestStationSelectedRecordCopy;
         }
-
-        //this.testStationDataEdited = false;
         this.relationDataEdited = false;
         this.testStationNewRecord = false;
         super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
@@ -412,6 +415,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         gridConfig.columns = this.gtMasterTestStationService.getListGridColumns(this);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling.mode = "standard";
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit
@@ -420,25 +424,27 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            let dataGrid = this.testStationListGridComponent.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
             if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
-                if (keys.length == 0) {
+                if (keys.length == 0 && !this.testStationNewRecord) {
                     e.component.selectRowsByIndexes([0]);
-                    this.currentTestStationSelectedRecord = dataGrid.getKeyByRowIndex(0);
+                    this.masterTestStationRecordIndex = 0;
                     this.currentTestStationSelectedRecord = (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) ? this.gtMasterTestStationListGridData[0] : {};
                 } else {
-                    dataGrid.selectRows([this.currentTestStationSelectedRecord], false);
-                    e.component.selectRowsByIndexes([this.gtMasterTestStationListGridData.indexOf(this.currentTestStationSelectedRecord)]);
                     this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(this.currentTestStationSelectedRecord);
-                    this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.gtMasterTestStationListGridData.indexOf(this.currentTestStationSelectedRecord)];
+                    this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.masterTestStationRecordIndex];
+                    e.component.selectRowsByIndexes([this.masterTestStationRecordIndex]);
                 }
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0]);
-            this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0])];
+            if (this.testStationNewRecord == false) {
+                this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0]);
+                this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0])];
+            }  else {
+                e.component.selectRowsByIndexes([this.masterTestStationRecordIndex]);
+            }
         };
 
         gridConfig.onRowClick = (e) => {

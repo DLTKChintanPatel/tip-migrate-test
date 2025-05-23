@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
@@ -58,7 +59,10 @@ import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
+import com.tiptech.tipqadatamodel.enums.InspectionRecordColumns;
+import com.tiptech.tipqadatamodel.enums.NcRecordColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
@@ -85,6 +89,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -99,6 +104,12 @@ public class InspectionDAO extends BaseDAO {
 
     @Autowired
     NonconformanceDAO nonconformanceDAO;
+
+    @Autowired
+    private PaginationUtilDAO paginationUtilDAO;
+
+    @Autowired
+    private ExportLicenseDAO exportLicenseDAO;
 
     public void resaveIpRecord ( IpRecord ipRecord ) throws Exception {
         Transaction tx = null;
@@ -1106,8 +1117,8 @@ public class InspectionDAO extends BaseDAO {
         newRec.setProjectDesc((String) item[74]);
         newRec.setCustomerName((String) item[75]);
         List<CustomDataDTO> addFields = new ArrayList<>();
+        int i = 75;
         if ( selects != null && selects.size() > 0 ) {
-            int i = 75;
             for ( SelectDTO s : selects ) {
                 i++;
                 CustomDataDTO data = new CustomDataDTO();
@@ -1118,6 +1129,10 @@ public class InspectionDAO extends BaseDAO {
             }
         }
         newRec.setAdditionalFields(addFields);
+        i++;
+        if (i < item.length && !isNull(item[i])) {
+            newRec.setTotalCount(((Number) item[i]).longValue());
+        }
 
 
         return newRec;
@@ -3167,14 +3182,136 @@ public class InspectionDAO extends BaseDAO {
         return null;
     }
 
-    public List<IPInspectRecord> queryIpList(List<String> buList, QueryOptionsDTO qOptions, String rStatus, int limit) {
+    public Map<Long, List<IPInspectRecord>> queryIpListPagination(List<String> buList, QueryOptionsDTO qOptions, String rStatus,
+                                                                  Map<String, String> loadOptions, Boolean exportingData,
+                                                                  String loginId) {
         Session session = sessionFactory.getCurrentSession();
+        Map<Long, List<IPInspectRecord>> resultMap = new HashMap<>();
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
 
         List<SelectDTO> selects = qOptions.getSelects();
 
-        StringBuilder sql = new StringBuilder( 4096 );
+        //test purpose - delete it after testing
+        if(loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
 
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        if (loadOptions.containsKey("filter")) {
+            Map<String, Map<String,String>> columnMapping = InspectionRecordColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("With  ");
+        CteQueryResponseDTO businessUnitsCte = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+        sql.append(businessUnitsCte.getQueryString() + ",");
+        CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
+        sql.append(countryCodesByLoginIdCte.getQueryString() + ",");
+        CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "IP_RECORD", "PART_NUMBER", false, businessUnitsCte.getCteName());
+        sql.append(itemMasterCte.getQueryString() + ",");
+        CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
+        sql.append(securityGroupCte.getQueryString() + ",");
+        CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+        sql.append(exportControlActiveCte.getQueryString() + ",");
+        CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
+        sql.append(exportLicenseCte.getQueryString() + ",");
+        CteQueryResponseDTO initialInspectionListCTE = getBaseSelectionInspectionListCTE("InitialIpListCTE", lockString, qOptions, rStatus, filterString);
+        sql.append(initialInspectionListCTE.getQueryString() + ",");
+
+        CteQueryResponseDTO exportUnrestrictedInspectionListCte = getInspectionListAfterFilteringExportUnrestrictedCTE(lockString, initialInspectionListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
+                securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
+
+        sql.append(exportUnrestrictedInspectionListCte.getQueryString() + "\n");
+
+        final String queryAlias = "PR";
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(initialInspectionListCTE.getCteName(), queryAlias));
+
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append(" ORDER BY " + queryAlias + ".IP_RECORD_PK DESC \n");
+        } else {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = InspectionRecordColumns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
+                sql.append("\n");
+            }
+        }
+
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+        logger.debug("queryIpList: " + sql.toString());
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+
+        query.setParameter("busUnit", buList.get(0));
+        query.setParameter("businessUnit", buList.get(0));
+        query.setParameterList("buList", buList);
+
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        query.setParameter("loginId", loginId);
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        List<Object[]> queryResponse = query.list();
         List<IPInspectRecord> records = new ArrayList<>();
+        for(Object item[] : queryResponse) {
+            IPInspectRecord newRec = arrayToIPInspectRecord( item, selects );
+            records.add( newRec );
+        }
+
+        totalCount = records.size() > 0 ? records.get(0).getTotalCount() : 0;
+        resultMap.put(totalCount, records);
+        return resultMap;
+    }
+
+    public CteQueryResponseDTO getBaseSelectionInspectionListCTE(String cteName, String lockString, QueryOptionsDTO qOptions,
+                                                                 String rStatus, String filterString
+    ) {
+
+        List<SelectDTO> selects = qOptions.getSelects();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" " + cteName + " AS (\n");
 
         ipInspectSelect( sql );
 
@@ -3187,13 +3324,13 @@ public class InspectionDAO extends BaseDAO {
         }
         sql.append(" \n");
 
-        sql.append( "FROM IP_RECORD \n" );
-        sql.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
+        sql.append( "FROM IP_RECORD " + lockString + " \n" );
+        sql.append( "LEFT JOIN G_ITEM_MASTER " + lockString + " ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sql.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
-        sql.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
+        sql.append( "LEFT JOIN G_PART_CRITICALITY " + lockString + " ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sql.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n" );
-        sql.append( "LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
-        sql.append( "LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
+        sql.append( "LEFT JOIN G_PROJECT " + lockString + " ON G_PROJECT.PROJECT = IP_RECORD.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+        sql.append( "LEFT JOIN G_CUSTOMER " + lockString + " ON (G_CUSTOMER.CUSTOMER_NUMBER = IP_RECORD.CUSTOMER_NUMBER) \n");
         sql.append( "                        AND (G_CUSTOMER.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT) \n");
 
         for(String join : qOptions.getJoins()) {
@@ -3233,36 +3370,32 @@ public class InspectionDAO extends BaseDAO {
             }
         }
 
-        sql.append(" ORDER BY IP_RECORD.IP_RECORD_PK \n");
-
-        logger.debug("queryIpList: " + sql.toString());
-        
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        if(limit > 0L) {
-            query.setMaxResults(limit);
+        if(!filterString.isEmpty()){
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
         }
-
-        query.setParameter("busUnit", buList.get(0));
-        query.setParameterList("buList", buList);
-
-        Map<String, List> vars = qOptions.getLists();
-        for(String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for(String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
-        }
-
-        List<Object[]> queryResponse = query.list();
-
-        for(Object item[] : queryResponse) {
-            IPInspectRecord newRec = arrayToIPInspectRecord( item, selects );
-            records.add( newRec );
-        }
-
-        return records;
+        sql.append(")");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
+
+
+    public CteQueryResponseDTO getInspectionListAfterFilteringExportUnrestrictedCTE(String lockString, String ipListResultCte,
+                                                                            String itemMasterInfoCte, String exportControlActiveCte, String securityGroupCte, String countryCodesByLoginIdCte, String exportLicenseCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "InspectionListAfterFilteringExportUnrestrictedCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT ipRecord.* \n");
+        sql.append("    FROM " + ipListResultCte + " ipRecord " + lockString + "\n");
+        sql.append("    LEFT JOIN " + itemMasterInfoCte + " IMI " + lockString + " ON (ipRecord.PART_NUMBER = IMI.PART_NUMBER) \n");
+        sql.append("    CROSS APPLY " + exportControlActiveCte + " ECA " + lockString + " \n");
+        sql.append("    WHERE  1 = 1 \n");
+        // apply export control and proprietary logic
+        sql.append(" AND " + exportLicenseDAO.filterExportUnrestrictedQueryString(lockString, "IMI",
+                exportControlActiveCte, securityGroupCte, countryCodesByLoginIdCte, exportLicenseCte));
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
 
     @Transactional
     public IpSampLevel getIpSampLevel(Long masterPk, String planCode, String busUnit) {

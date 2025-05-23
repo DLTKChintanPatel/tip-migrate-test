@@ -804,8 +804,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                         params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
                         this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
                             if (data.message && data.message != "AUTO_PROCESS") {
-                                this.handleValidationErrors(data.message, false, [], true);
+                                this.handleValidationErrors(data.message, false, true);
                             } else if (data.dmDocument) {
+                                if (this.domain.dmCreating) {
+                                    this.domain.isGridUninitializedAfterRecordCreation = true;
+                                }
                                 this.updateDmWhereUsedList(data.dmDocument);
                                 if (!this.domain.dmData.dmRecord.dmsn) {
                                     this.domain.dmResults.push(data.dmDocument);
@@ -824,6 +827,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                 this.domain.deleteDisable = false;
                                 this.domain.saveDataDisable = true;
                                 this.dropAutoLink = false;
+                                this.domain.dmCreating = false;
                                 if (this.domain.dmData.dmRecord.risn) {
                                     //link to risn. link document with RI;
                                     let dmToRiAttachmentUpdateParams: DmAttachmentToRiLinkRequestDTO = {

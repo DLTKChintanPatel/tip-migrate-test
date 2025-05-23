@@ -380,6 +380,8 @@ public class DMDocumentService {
     @Autowired
     private ProjectDAO projectDAO;
 
+    @Autowired
+    private UiLayoutService uiLayoutService;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
         Map<String, List<String>> allowDenyMap = new HashMap<>();
@@ -1384,7 +1386,7 @@ public class DMDocumentService {
         response.setDmDocumentToKeywordList(keyword);               
         return response;
     }
-        
+
     public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(
             DmDocumentCheckInOutRequestDTO req) throws Exception, Throwable {
         DmDcoumentManagementResponseDTO response = new DmDcoumentManagementResponseDTO();
@@ -1669,6 +1671,16 @@ public class DMDocumentService {
          ValidationType validation = ValidationType.Off;
 
          String validMessage = new String();
+
+         String layoutString = uiLayoutService.getUILayoutString(userInfo.getLoginId(), "dmParentDocument", req.getDmTypeCode(), 1, userInfo.getBusinessUnit());
+
+         if(!validationService.validateFieldBasedOnValueAndAdminDrawer("owner", req.getOwner(), layoutString)) {
+             fails.add(new ValidationResponse("owner", ValidationType.Validation.getText(), null));
+         }
+
+         if(!validationService.validateFieldBasedOnValueAndAdminDrawer("docAuthor", req.getDocAuthor(), layoutString)) {
+             fails.add(new ValidationResponse("docAuthor", ValidationType.Validation.getText(), null));
+         }
 
          validation = ValidationType.fromString(dmType.getProjectValidate());
          resultPair = validationService.validateProject(req.getProject(), req.getBusinessUnit(), validation, "F", null);
@@ -2955,15 +2967,8 @@ public class DMDocumentService {
         return response;
     }
     
-    public DmDocumentListResultDTO queryDmDocList(QueryRequestDTO req) throws Exception {
+    public DmDocumentListResultDTO queryDmDocListPagination(QueryRequestDTO req) throws Exception {
         DmDocumentListResultDTO response = new DmDocumentListResultDTO();
-
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
         
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
@@ -2995,14 +3000,23 @@ public class DMDocumentService {
         }
         
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        
-        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
-                maxplus, req.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getBusinessUnit(), req.getIsFromDashboard());
-        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
+
+        Map<Long, List<DmDocumentResultDTO>> tlistMap = dmDocumentDAO.getDmDocumentListForPagination(buList, dmTypesToView, qOptions,
+                req.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(), userInfo.getBusinessUnit(), req.getIsFromDashboard(),
+                req.getLoadOptions(), req.getExportingData());
+
         // Get set of those which are ONLY view
+
+        List<DmDocumentResultDTO> tlist = new ArrayList<>();
+        Long totalCount = 0L;
+        if (!tlistMap.isEmpty()) {
+            Map.Entry<Long, List<DmDocumentResultDTO>> entry = tlistMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            tlist = entry.getValue();
+        }
+        response.setTotalCount(totalCount);
+
         Set<String> dmTypesAvailableToViewOnly = new HashSet<>();
         dmTypesAvailableToViewOnly.addAll(dmTypesToView);
         dmTypesAvailableToViewOnly.removeAll(dmTypesToEdit);
@@ -3031,10 +3045,6 @@ public class DMDocumentService {
             }
         }
 
-        while (max > 0 && resultList.size() > max) {
-            resultList.remove(max);
-        }
-        
         response.setResultList(resultList);
         
         return response;

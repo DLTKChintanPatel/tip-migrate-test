@@ -149,6 +149,7 @@ public class ProjectDAO extends BaseDAO {
                         else {
                             sql.append(" AND (R_STATUS = 'A')");
                         }
+            sql.append(" ORDER BY G_PROJECT.DATE_MODIFIED DESC");
                        
 
 

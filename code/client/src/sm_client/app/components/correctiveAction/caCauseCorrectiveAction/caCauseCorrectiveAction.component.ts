@@ -1705,12 +1705,15 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     this.domain.setSelectedListRow( this.caData.caResults );
                     this.domain.setHeaderInfo( this.caData.caResults );
                     this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-                    this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                    if (this.getMenuAccessMatch('CAtsApprovals336') == 'N') {
-						this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
-                    } else {
-						this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
-                    }
+                    this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
+                        if(response) {
+                            if (this.getMenuAccessMatch('CAtsApprovals336') == 'N') {
+                                this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                            } else {
+                                this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
+                            }
+                        }
+                    });
                     //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
                 }
             }
@@ -2815,4 +2818,34 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.saveData();
         }
     }
+
+    allowPrevious() {
+		if (this.currentLetterScope.currentNumber > 0) {
+			return true;
+		}
+		return false;
+	}
+
+    allowNext() {
+		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+			return true;
+		}
+		return false;
+	}
+
+    allowFirst() {
+		if (this.currentLetterScope.currentNumber > 0) {
+			return true;
+		}
+		return false;
+	}
+
+    allowLast() {
+		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+			return true;
+		}
+		return false;
+	}
+
+
 }

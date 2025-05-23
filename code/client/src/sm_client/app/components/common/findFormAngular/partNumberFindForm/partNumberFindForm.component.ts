@@ -43,6 +43,7 @@ export class PartNumberFindFormComponent implements OnInit {
     pnFindFormCustomStore: CustomStore;
 	isExporting: boolean = false;
     @Input() modalClass: string = "modal";
+    private readonly FIND_FORM_GRID_ROW_KEY: string = "partNumber";
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -287,6 +288,7 @@ export class PartNumberFindFormComponent implements OnInit {
 
         const params = this.getFindPartNumberQueryParams();
         this.gridInfo.gridData = this.getCustomStoreForPartNumberQuery(params);
+        this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
         this.findFormComponent.navigateToListTab();
             
     }
@@ -317,7 +319,7 @@ export class PartNumberFindFormComponent implements OnInit {
     }
 
     getCustomStoreForPartNumberQuery (params: FindPartNumberRequestDTO): CustomStore {
-		const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performPartNumberQuery(params));
+		const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(this.FIND_FORM_GRID_ROW_KEY, params, (params) => this.performPartNumberQuery(params));
 
         return customStore;
     }
