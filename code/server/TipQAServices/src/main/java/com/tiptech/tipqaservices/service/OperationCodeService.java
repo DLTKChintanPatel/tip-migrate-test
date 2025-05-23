@@ -121,8 +121,6 @@ public class OperationCodeService {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
-    @Autowired
-    private DashboardService dashboardService;
 
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
