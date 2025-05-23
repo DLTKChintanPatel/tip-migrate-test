@@ -191,23 +191,6 @@ public class ReportService {
         return success;
     }
 
-    public boolean exportToPdfCustomFont(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName, String customFontName) throws JRException{
-        boolean success = false;
-        SimpleJasperReportsContext localContext = new SimpleJasperReportsContext();
-        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(localContext);
-        String jrPropertyName = "net.sf.jasperreports.default.font.name";
-        String jrDefaultFontName = jrPropertiesUtil.getProperty(jrPropertyName);
-        jrPropertiesUtil.setProperty(jrPropertyName, customFontName);
-        try{
-            success = this.exportToPdf(jasperPrint, response, outPutFileName);
-        } catch (Exception ex){
-            logger.error(ex.getMessage(), ex);
-        } finally {
-            jrPropertiesUtil.setProperty(jrPropertyName, jrDefaultFontName);
-        }
-        return success;
-    }
-
     /**
      * Convert multiple report to pdf stream
      */
@@ -228,23 +211,6 @@ public class ReportService {
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
         logger.error("TWJ-8760: End of ExportToPdf " + response.getAttachment() + response.getFilename());
-        return success;
-    }
-
-    public boolean exportToPdfCustomFont(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName, String customFontName) throws JRException{
-        boolean success = false;
-        SimpleJasperReportsContext localContext = new SimpleJasperReportsContext();
-        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(localContext);
-        String jrPropertyName = "net.sf.jasperreports.default.font.name";
-        String jrDefaultFontName = jrPropertiesUtil.getProperty(jrPropertyName);
-        jrPropertiesUtil.setProperty(jrPropertyName, customFontName);
-        try{
-            success = this.exportToPdf(jasperPrintList, response, outPutFileName);
-        } catch (Exception ex){
-            logger.error(ex.getMessage(), ex);
-        } finally {
-            jrPropertiesUtil.setProperty(jrPropertyName, jrDefaultFontName);
-        }
         return success;
     }
 
