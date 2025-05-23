@@ -1411,7 +1411,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public Map<Long, List<ReceivingInspectionRecordDTO>> queryIpListPagination(List<String> buList, QueryOptionsDTO qOptions, String def1, String def2, String customer, String rStatus,
+    public Map<Long, List<ReceivingInspectionRecordDTO>> queryRiListPagination(List<String> buList, QueryOptionsDTO qOptions, String def1, String def2, String customer, String rStatus,
                                                                   Map<String, String> loadOptions, Boolean exportingData, String loginId) {
         Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = new HashMap<>();
         Session session = sessionFactory.getCurrentSession();
@@ -1466,13 +1466,15 @@ public class ReceivingDAO extends BaseDAO {
         CteQueryResponseDTO initialInspectionListCTE = getBaseSelectionRIListCTE("InitialRIListCTE", lockString, qOptions, def1, def2, buList.get(0), customer, rStatus, filterString);
         sql.append(initialInspectionListCTE.getQueryString() + ",");
 
+
+
         CteQueryResponseDTO exportUnrestrictedInspectionListCte = getRiListAfterFilteringExportUnrestrictedCTE(lockString, initialInspectionListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                 securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
 
         sql.append(exportUnrestrictedInspectionListCte.getQueryString() + "\n");
 
         final String queryAlias = "PR";
-        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, initialInspectionListCTE.getCteName(), queryAlias));
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(initialInspectionListCTE.getCteName(), queryAlias));
 
         if (isListNullOrEmpty(sortOptions)) {
             sql.append(" ORDER BY " + queryAlias + ".RI_RECORD_PK DESC \n");
