@@ -1392,7 +1392,7 @@ public class ReceivingInspectionService {
         }
 
         //List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
-        Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = receivingDAO.queryIpListPagination(
+        Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = receivingDAO.queryRiListPagination(
                 buList,
                 qOptions,
                 riSetup.getDfltKeyRelVal(),
