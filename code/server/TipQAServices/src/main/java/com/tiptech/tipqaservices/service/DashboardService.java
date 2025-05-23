@@ -2102,14 +2102,6 @@ public class DashboardService {
         }
     }
 
-    public void decreaseCallBoardCountBasedOnApprGrpAndOp(String operationCode, String approvalGrp, String businessUnit) {
-        List<GWorkOrderCallBoard> previousCallBoardRecords = gDashboardApprovalGroupUsersDAO.getActiveCallBoardRecordsByOperationCodeAndApprGrp(operationCode, businessUnit, approvalGrp);
-        deactivateWorkOrderCallBoardRecords(previousCallBoardRecords);
-        if (!previousCallBoardRecords.isEmpty()) {
-            gDashboardApprovalGroupUsersDAO.saveOrUpdateObjects(previousCallBoardRecords);
-        }
-    }
-
     public void decreaseCallBoardCountBasedOnApprovalGrp(String approvalGrp, String businessUnit) {
         List<GWorkOrderCallBoard> previousCallBoardRecords = gDashboardApprovalGroupUsersDAO.getActiveCallBoardRecordsByApprovalGroup(approvalGrp, businessUnit);
         deactivateWorkOrderCallBoardRecords(previousCallBoardRecords);
