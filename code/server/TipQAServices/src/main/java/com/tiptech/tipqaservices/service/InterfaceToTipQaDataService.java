@@ -11363,7 +11363,7 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     private void decreaseWorkOrderCallBoardCount(GWorkOrders workOrder) {
-        if (!"CMP".equals(workOrder.getWorkOrderStatus()) && !"CLS".equals(workOrder.getWorkOrderStatus())) {
+        if ("CMP".equals(workOrder.getWorkOrderStatus()) || "CLS".equals(workOrder.getWorkOrderStatus())) {
             dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
         }
     }
