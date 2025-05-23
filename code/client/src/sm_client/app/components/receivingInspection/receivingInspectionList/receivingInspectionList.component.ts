@@ -28,11 +28,12 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import CustomStore from 'devextreme/data/custom_store';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -171,10 +172,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer, 
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
         
-        // this.mapSource = new DataSource( {
-        //     "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
-        //     "paginate": false,
-        // } );
+        this.mapSource = new DataSource( {
+            "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
+            "paginate": false,
+        } );
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
@@ -186,6 +187,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
         }else if (this.passedQuery) {
             this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
+        }else if(this.domain.lastQuery){
+            this.refreshList();
         }
     }
 
@@ -325,7 +328,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         let self = this;
         this.domain.lastQuery = params;
         $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
-        this.setupCustomStoreForQuery(params);
+        if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
+            let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+        }
+        if (params) {
+            this.setupCustomStoreForQuery(params);
+        }
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
@@ -354,7 +363,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 this.dataGrid.updateSelectedRowIndex(currentPageIndex);
 
                 
-                self.domain.clear();
+                //self.domain.clear();
                 self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
