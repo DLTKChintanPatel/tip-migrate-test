@@ -17,6 +17,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'operation-code-approvals',
@@ -30,7 +31,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     stateParams: StateParams;
     moduleName: String;
 
-    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService) {
+    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
         super("operationCodeApprovals", angularDataService, uiRouter, operationcodedomain, tipSharedService);  
         super.activate();
         //this.parentScope = $scope.$parent.$parent.vm;
@@ -44,6 +45,15 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
             this.viewOnlyCheck();
         });
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.screenIsViewOnly = true;
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
         this.viewOnlyCheck();
     }
 
@@ -51,6 +61,9 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
         super.onInit();
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.moduleName = this.stateParams ? this.stateParams.moduleName : null;
+        if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
+            this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
+        }
     }
 
     ngOnDestroy(): void {

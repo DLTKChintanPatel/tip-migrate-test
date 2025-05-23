@@ -1966,7 +1966,7 @@ class BaseComponentController {
     lockRecord(sn: number, domain: any): void {
         if (domain.lockedSn != sn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
-            this.doLock(sn, domain,).then(()=>{
+            this.doLock(sn, domain).then(()=>{
                 this.recordLockIsProcessing = false;
             });
         }

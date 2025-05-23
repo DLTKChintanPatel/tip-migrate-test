@@ -38,6 +38,7 @@ import {
 import { Column } from 'devextreme/ui/data_grid';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 
 @Component({
@@ -132,7 +133,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
 
     constructor(public operationCustomDataCaptureService: OperationCustomDataCaptureService, public domain: OperationCodeDomain, 
-        public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain) {
+        public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService) {
         super("operationCustomDataCapture", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     
         super.activate();
@@ -177,6 +178,15 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
             self.cancelChanges();
         });
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
         
         super.activate();
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -214,6 +224,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig();
+        if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
+            this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
+        }
     }
 
 
@@ -248,7 +261,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     getOperationTimeLapseDataList (customDataCaptureView) {
         if ( customDataCaptureView.isDataModified ) {
-            this.isDataModified = true;
+            this.dataModified();
         }
         let operationTimeLapseDataList : any = [];
         let attributes = customDataCaptureView.attributes;
@@ -317,6 +330,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         } else {
                             this.operationRecord = data.operationRecord;
                             this.updateGridResult(this.operationRecord);
+
+                            if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                                this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                            }
 
                             if ( data.customRecordDetail ) {
                                 this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
@@ -733,6 +750,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     dataModified () {
         this.isDataModified = true;
         this.domain.saveDataDisable = false;
+
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+            this.lockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+        }
     }
 
     initUISortingOptions () {
@@ -1215,6 +1236,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         if ( lodash.isEqual( this.operationRecord, {} ) ) {
             this.setScreenViewOnly();
         }
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+            this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+        }
         this.disableEditPieceLevelData = true;
         this.loadElements();
     }
@@ -1388,7 +1412,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         gridConfig.onRowUpdating = e => {
             console.log(e);
             selectedRow.isDataModified = true;
-            this.isDataModified = true;
+            this.dataModified();
         };
 
         gridConfig['height'] = 400;

@@ -18,6 +18,7 @@ import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import { OperationDefectRelationDTO } from '../../../../common/dataservice/dto/operationDefectRelationDTO.model';
 import { DefectCodeFindFormComponent } from '../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'operation-code-defect-relation',
@@ -41,7 +42,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService) {
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
         super("operationCodeDefectRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;
@@ -71,6 +72,15 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
             self_.cancelData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.screenIsViewOnly = true;
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -192,6 +202,9 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     }
                     this.originalDefectRelationData = lodash.cloneDeep( this.operationCodeDefectRelationListData );
                 }
+                if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
+                    this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
+                }
             } );
         }
     }
@@ -239,8 +252,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     };
                     this.operationCodeDefectRelationListData.push( element );
                 }
-                this.isDataModified = true;
-                this.domain.saveDataDisable = false;
+                this.dataModified();
             }
         }
     }
@@ -270,6 +282,9 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     this.originalDefectRelationData = lodash.cloneDeep( this.operationCodeDefectRelationListData );
                     this.isDataModified = false;
                     this.domain.saveDataDisable = true;
+                    if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                        this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                    }
                 }
             } );
         }
@@ -282,8 +297,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
             $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
             let rowKeys = dataGrid.getSelectedRowKeys();
             if ( rowKeys && rowKeys.length > 0 ) {
-                this.isDataModified = true;
-                this.domain.saveDataDisable = false;
+                this.dataModified();
             }
             let self = this;
             lodash.forEach( rowKeys, ( row, key ) => {
@@ -298,6 +312,10 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.operationCodeDefectRelationListData = this.originalDefectRelationData;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
+
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+            this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+        }
     }
 
     cleanup(eventType, transitionInfo?) {
@@ -319,6 +337,15 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                 break;
         }
         return true;
+    }
+
+    dataModified () {
+        this.isDataModified = true;
+        this.domain.saveDataDisable = false;
+
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+            this.lockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+        }
     }
 
 }
