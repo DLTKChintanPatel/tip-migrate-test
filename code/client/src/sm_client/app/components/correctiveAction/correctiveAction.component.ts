@@ -177,6 +177,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 		this.subscribeToEventQueueService(this.domain, "REVERSE_CA", (queryArg) => {
             this.doReverseCa(queryArg.payload.comments, queryArg.payload.assignTo);
         });
+        
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
         this.moduleName = "CA";
     }

@@ -166,7 +166,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         // this is a placeholder, this child class should implement this
     }
 
-    setCurrentRecord(record?: CAListResultDTO) {
+    setCurrentRecord(record?: CAListResultDTO, processingToNextState?: boolean): Promise<boolean> {
         this.domain.setHeaderInfo( record );
         if (record != this.domain.getSelectedListRow()) {
             if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
@@ -176,17 +176,27 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.domain.setSelectedListRow(record);
         this.domain.setCaRecord({});
         this.domain.setCaType({});
-        this.getCaData(record)
-            .then(data => {
+        return new Promise((resolve, reject) => {
+            this.getCaData(record).then(data => {
                 if (data?.caResults && (!data.message || data.messageType === 'INFO')) {
                     this.updateDomainData(data);
                     if(!this.domain.allowPreviousModule){
                         this.domain.clearPreviousStateData();
                     }
-                    this.domain.dispatchEvent('CA_RECORD_CHANGED');
+                    /* 
+                    * If the record is being processed no need to fire "CA_RECORD_CANGED" event as the
+                    * logic of this event will be handled regularly when the next state component loads.
+                    */
+                    if(!processingToNextState) {
+                        this.domain.dispatchEvent('CA_RECORD_CHANGED');
+                    }
                     this.setCaTypeAllowEdit();
+                    resolve(true);
+                } else {
+                    resolve(false);
                 }
             });
+        });
     }
 
     getCaData(record?: CAListResultDTO) {
@@ -1330,10 +1340,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     getNumberFromLetter(letter?: any): number {
-        if ( letter.length > 1 ) {
+        if ( letter?.length > 1 ) {
             return ( letter.charCodeAt( 0 ) - 64 ) * 26 + letter.charCodeAt( 1 ) - 65;
         } else {
-            return letter.charCodeAt( 0 ) - 65;
+            return letter?.charCodeAt( 0 ) - 65;
         }
     }
 

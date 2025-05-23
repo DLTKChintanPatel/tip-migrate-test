@@ -177,7 +177,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
 
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.ncRecordChangedEvent();
         });
 
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
@@ -639,9 +639,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     enableDisableFields(): void {
         this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
-        this.lookUpUIElementById.get("physicalQty").isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly());
+        this.lookUpUIElementById.get("physicalQty").isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser);
         if (this.ncRecord) {
-            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm) {
+            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.domain.readOnlyForSupplierRestrictedUser) {
                 this.domain.setProcessEnabled(true);
             } else {
                 this.domain.setProcessEnabled(false);
@@ -1238,8 +1238,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                 } else if (this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
-                                || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit)) {
+                        if (!this.domain.userHasEditAccess || !this.screenPerm ||
+                                !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
+                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser) {
                             this.setScreenViewOnly();
                         }
                     } else {

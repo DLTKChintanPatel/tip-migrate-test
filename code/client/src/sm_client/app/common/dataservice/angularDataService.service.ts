@@ -4472,6 +4472,11 @@ export class AngularDataService {
         return this.doPut<SfeFindWorkOrderListResponseDTO>('sf/findWorkOrderList', params).pipe(map(response => response.body));
     }
 
+    getWorkOrderListWithPagination(params: SfeFindWorkOrderListRequestDTO) {
+        return this.doPut<SfeFindWorkOrderListResponseDTO>('sf/workOrderListWithPagination', params).pipe(map(response => response.body));
+    }
+
+
     getWorkOrderTypeListFindForm(params: WorkOrderTypeListRequestDTO) {
         return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params).pipe(map(response => response.body));
     }

@@ -2864,7 +2864,7 @@ public class WorkOrderService {
             SFEInstructionDataRequestDTO instructionDataRequestDTO = prepareInstructionDataRequestDTO(operationStepsRecord, workOrderRecord);
             SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
             if (isNullorEmpty(sfeInstructionData.getMessage())) {
-                travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData);
+                travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData, detailReport.getStepSn());
                 response.setInstructionData(sfeInstructionData.getInstructionData());
             }
         }
@@ -2892,7 +2892,7 @@ public class WorkOrderService {
         return requestDTO;
     }
 
-    private List<SnSpecInstructionsDTO> prepareInstructionListForTravelerReport(SFEInstructionDataResponseDTO sfeInstructionData) throws IOException, SQLException {
+    private List<SnSpecInstructionsDTO> prepareInstructionListForTravelerReport(SFEInstructionDataResponseDTO sfeInstructionData, Long stepSn) throws IOException, SQLException {
         List<SnSpecInstructionsDTO> specInstructionsDTOList = new ArrayList<>();
         List<SFEInstructionDTO> sfeInstructionList = sfeInstructionData.getInstructionData();
         for (SFEInstructionDTO sfeInstructionDTO : sfeInstructionList) {
@@ -2902,7 +2902,7 @@ public class WorkOrderService {
             CustomElementGetResponseDTO customElementResponse = new CustomElementGetResponseDTO();
             customElementResponse.setElements(sfeInstructionDTO.getCustomElementsData());
             List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = reportService.prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList,
-                    customElementResponse, 0, "workOrderTravelerReport", sfeInstructionDTO.getSnSpecInstructionsPk());
+                    customElementResponse, 0, "workOrderTravelerReport", sfeInstructionDTO.getSnSpecInstructionsPk(), stepSn);
 
             specInstruction.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
             if (sfeInstructionDTO.getAttatchment() != null) {
