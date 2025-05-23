@@ -31,7 +31,7 @@ BEGIN
             -- ----------------------------------------------------------------------
 
 			
-			-- This is a corresponding script of m250515b and it is an empty script because we do not need to update rows with value of SURVEY_BY_VALIDATE as NULL to default 'O' beacsue oracle already sets it to default when creating that colum.
+			-- This is a corresponding script of m250515b and it is an empty script because we do not need to update rows with value of SURVEY_BY_VALIDATE as NULL to default 'O' beacsue oracle already sets it to default when creating that column.
 			
 			
             -- ----------------------------------------------------------------------
