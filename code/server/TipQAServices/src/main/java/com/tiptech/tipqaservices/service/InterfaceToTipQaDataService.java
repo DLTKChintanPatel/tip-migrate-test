@@ -141,7 +141,6 @@ public class InterfaceToTipQaDataService {
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaDataService.class);
 
     AtomicInteger woBomRecordCount = new AtomicInteger(0); // Helper variable, will be removed after completion of Bom performance issue.
-    final String LOCK_ACQUISITION_EXP = "LockAcquisitionException";
 
     @Autowired
     private DateUtils dateUtils;
@@ -300,9 +299,6 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private SnProcDAO snProcDAO;
-
-    @Autowired
-    private TraceableConfigurationListDAO traceableConfigurationListDAO;
 
     @Autowired
     private StgLocationCodesDAO stgLocationCodesDAO;
@@ -567,9 +563,6 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private DashboardService dashboardService;
-
-    @Autowired
-    private SnBomLowerDAO snBomLowerDAO;
 
     @Autowired
     private SupplierMasterService supplierMasterService;
@@ -1177,7 +1170,7 @@ public class InterfaceToTipQaDataService {
             }
             
             if ("A".equals(workOrder.getRStatus())) {
-                /** transType -
+                /* transType -
                  A=Add
                  U=Update - If the record does not exist, then it will act as an "A" (add).
                  D=Delete
@@ -1189,57 +1182,13 @@ public class InterfaceToTipQaDataService {
                 StgWorkOrderRouteHeader routeHeader = getWoRoutingHeader(agentInfo, logId, threadLocalLogs, stgWorkOrder.getWorkOrder(),
                         businessUnit);
                 boolean routingExists = routeHeader != null;
-                // Use cached GItemMaster if available or fetch and cache it
-                String partNumberKey = stgWorkOrder.getPartNumber() + "_" + businessUnit;
-                boolean cacheContainsKey = itemMasterCache.containsKey(partNumberKey);
-                // Count cache hit if it's already in the cache
-                if (cacheContainsKey) {
-                    cacheHits.incrementAndGet();
-                }
+                // Get cached or fetch GItemMaster and GItemMasterExt
+                Pair<GItemMaster, GItemMasterExt> itemMasterPair = getOrFetchItemMasterData(
+                    stgWorkOrder.getPartNumber(), businessUnit, businessUnitList,
+                    itemMasterCache, itemMasterExtCache, cacheHits, cacheMisses);
                 
-                // Create final copy of flag for lambda
-                final boolean finalCacheContainsKey = cacheContainsKey;
-                
-                GItemMaster gItemMaster = itemMasterCache.computeIfAbsent(partNumberKey, key -> {
-                    // Count cache miss
-                    if (!finalCacheContainsKey) {
-                        cacheMisses.incrementAndGet();
-                    }
-                    try {
-                        return stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
-                    } catch (Exception e) {
-                        logger.error("Error fetching GItemMaster for part number: " + stgWorkOrder.getPartNumber(), e);
-                        return null;
-                    }
-                });
-                
-                // Use cached GItemMasterExt if available or fetch and cache it
-                GItemMasterExt gItemMasterExt = new GItemMasterExt();
-                if (gItemMaster != null) {
-                    String extKey = stgWorkOrder.getPartNumber() + "_" + gItemMaster.getBusinessUnit();
-                    boolean extCacheContainsKey = itemMasterExtCache.containsKey(extKey);
-                    // Count cache hit if it's already in the cache
-                    if (extCacheContainsKey) {
-                        cacheHits.incrementAndGet();
-                    }
-
-                    
-                    // Create final copy of flag for lambda
-                    final boolean finalExtCacheContainsKey = extCacheContainsKey;
-                    
-                    gItemMasterExt = itemMasterExtCache.computeIfAbsent(extKey, key -> {
-                        // Count cache miss
-                        if (!finalExtCacheContainsKey) {
-                            cacheMisses.incrementAndGet();
-                        }
-                        try {
-                            return itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(), gItemMaster.getBusinessUnit());
-                        } catch (Exception e) {
-                            logger.error("Error fetching GItemMasterExt for part number: " + stgWorkOrder.getPartNumber(), e);
-                            return new GItemMasterExt(); // Return empty object on error
-                        }
-                    });
-                }
+                GItemMaster gItemMaster = itemMasterPair.getLeft();
+                GItemMasterExt gItemMasterExt = itemMasterPair.getRight();
                 
                 if (!routingExists && stgWorkOrder.getPartNumber() != null && gItemMaster != null) {
                     workOrder.setSnPattern(gItemMaster.getPatternNumber());
@@ -1280,17 +1229,17 @@ public class InterfaceToTipQaDataService {
                     }
                     workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
                     if (!routingExists && newRecord) {
-                        processWoRountingRelation(workOrder, gItemMaster, gItemMasterExt, agentInfo, logId, threadLocalLogs);
+                        processWoRoutingRelation(workOrder, gItemMaster, gItemMasterExt, agentInfo, logId, threadLocalLogs);
                     }
                     workOrderDAO.saveGWorkOrders(workOrder);
                     stgWorkOrder.setrStatus("C");
                     hasSavedWorkOrder = true;
                     ErrorHandler.handleError(ErrorHandler.getStat(true), null, stgWorkOrder);
-                } catch (Exception e) {
+                } catch (Exception ex) {
                     stgWorkOrder.setrStatus("E");
                     hasSavedWorkOrder = false;
-                    logger.error(e);
-                    ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrder);
+                    logger.error(ex);
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), ex.getMessage(), stgWorkOrder);
                     interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     hasErrors.set(true);
                 }
@@ -1313,65 +1262,203 @@ public class InterfaceToTipQaDataService {
             processedCount.incrementAndGet();
         }
         
-        // Add all logs with precise timestamp ordering to prevent intermixing between threads
-        // and keep logs for each work order grouped together
-        if (!threadLocalLogs.isEmpty()) {
-            synchronized (interfaceAgentLogDTO.getLogs()) {
-                // Get thread ID to ensure unique log entries from different threads
-                long threadId = Thread.currentThread().getId();
+        // Process and add thread-local logs to the main log collection
+        processAndAddThreadLocalLogs(threadLocalLogs, interfaceAgentLogDTO, "WorkOrder");
+    }
+
+    /**
+     * Processes thread-local logs with precise timestamp ordering to prevent intermixing between threads
+     * and keeps logs for each record grouped together. This method can be used by any agent that
+     * collects logs in a thread-local manner (work orders, commodities, item masters, etc.).
+     * 
+     * @param threadLocalLogs List of logs collected during thread execution
+     * @param interfaceAgentLogDTO The main log DTO to add processed logs to
+     * @param agentName The agent name where this function is being called so that logs can be modified conditionally
+     */
+    private void processAndAddThreadLocalLogs(List<AgentLogDTO> threadLocalLogs, InterfaceAgentLogDTO interfaceAgentLogDTO,
+                                              String agentName) {
+        if (threadLocalLogs == null || threadLocalLogs.isEmpty()) {
+            return;
+        }
+        
+        synchronized (interfaceAgentLogDTO.getLogs()) {
+            // Get thread ID to ensure unique log entries from different threads
+            long threadId = Thread.currentThread().getId();
+            
+            // Group logs by record to keep them together when fetched
+            Map<String, List<AgentLogDTO>> logsByRecord = new HashMap<>();
+            for (AgentLogDTO log : threadLocalLogs) {
+                String recordId = extractRecordIdFromLog(log, agentName);
                 
-                // Group logs by work order to keep them together when fetched
-                Map<String, List<AgentLogDTO>> logsByWorkOrder = new HashMap<>();
-                for (AgentLogDTO log : threadLocalLogs) {
-                    String workOrderId = "unknown";
-                    if (log.getLogTrace() != null && log.getLogTrace().contains("Work Order record - workOrder:")) {
-                        // Extract work order ID from log trace
-                        int startIndex = log.getLogTrace().indexOf("Work Order record - workOrder:") + "Work Order record - workOrder:".length();
-                        int endIndex = log.getLogTrace().indexOf(" ", startIndex);
-                        if (endIndex == -1) endIndex = log.getLogTrace().length();
-                        workOrderId = log.getLogTrace().substring(startIndex, endIndex).trim();
-                    }
-                    
-                    if (!logsByWorkOrder.containsKey(workOrderId)) {
-                        logsByWorkOrder.put(workOrderId, new ArrayList<>());
-                    }
-                    logsByWorkOrder.get(workOrderId).add(log);
+                if (!logsByRecord.containsKey(recordId)) {
+                    logsByRecord.put(recordId, new ArrayList<>());
                 }
-                
-                // Sort each group by timestamp
-                for (List<AgentLogDTO> workOrderLogs : logsByWorkOrder.values()) {
-                    workOrderLogs.sort((log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
-                }
-                
-                // Process each work order's logs with sequential timestamps to keep them together
-                Date now = dateUtils.getCurrentUTCDate();
-                for (String workOrderId : logsByWorkOrder.keySet()) {
-                    // Add a bigger gap between different work orders (100ms)
-                    now = new Date(now.getTime() + 100);
-                    
-                    List<AgentLogDTO> workOrderLogs = logsByWorkOrder.get(workOrderId);
-                    for (AgentLogDTO log : workOrderLogs) {
-                        // Add a small increment for each log within same work order (1ms)
-                        now = new Date(now.getTime() + 1);
-                        log.setLogDate(now);
-                        
-                        // Mark log with thread and work order ID for traceability
-                        if (log.getLogTrace() != null && !log.getLogTrace().contains(" [Thread-" + threadId + "]")) {
-                            log.setLogTrace(log.getLogTrace() + " [Thread-" + threadId + ", WO-" + workOrderId + "]");
-                        }
-                    }
-                }
-                
-                // Add all logs back to the main list after proper ordering
-                List<AgentLogDTO> orderedLogs = new ArrayList<>();
-                for (List<AgentLogDTO> workOrderLogs : logsByWorkOrder.values()) {
-                    orderedLogs.addAll(workOrderLogs);
-                }
-                
-                // Double check the final ordering by timestamp
-                orderedLogs.sort((log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
-                interfaceAgentLogDTO.getLogs().addAll(orderedLogs);
+                logsByRecord.get(recordId).add(log);
             }
+            
+            // Sort each group by timestamp
+            for (List<AgentLogDTO> recordLogs : logsByRecord.values()) {
+                recordLogs.sort((log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
+            }
+            
+            // Process each record's logs with sequential timestamps to keep them together
+            Date now = dateUtils.getCurrentUTCDate();
+            for (String recordId : logsByRecord.keySet()) {
+                // Add a bigger gap between different records (100ms)
+                now = new Date(now.getTime() + 100);
+                
+                List<AgentLogDTO> recordLogs = logsByRecord.get(recordId);
+                for (AgentLogDTO log : recordLogs) {
+                    // Add a small increment for each log within same record (1ms)
+                    now = new Date(now.getTime() + 1);
+                    log.setLogDate(now);
+                    
+                    // Mark log with thread and record ID for traceability
+                    if (log.getLogTrace() != null && !log.getLogTrace().contains(" [Thread-" + threadId + "]")) {
+                        log.setLogTrace(log.getLogTrace() + " [Thread-" + threadId + ", " + agentName + "-" + recordId + "]");
+                    }
+                }
+            }
+            
+            // Add all logs back to the main list after proper ordering
+            List<AgentLogDTO> orderedLogs = new ArrayList<>();
+            for (List<AgentLogDTO> recordLogs : logsByRecord.values()) {
+                orderedLogs.addAll(recordLogs);
+            }
+            
+            // Double-check the final ordering by timestamp
+            orderedLogs.sort((log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
+            interfaceAgentLogDTO.getLogs().addAll(orderedLogs);
+        }
+    }
+    
+    /**
+     * Extracts record ID from log trace for grouping purposes. Supports multiple record types
+     * including work orders, commodities, item masters, etc.
+     * 
+     * @param log The log entry to extract record ID from
+     * @return The record ID, or "unknown" if not found
+     */
+    /**
+     * Retrieves GItemMaster and GItemMasterExt data using caching for performance optimization.
+     * This method can be used by any agent that needs item master data (work orders, commodities, etc.).
+     * 
+     * @param partNumber The part number to fetch data for
+     * @param businessUnit The business unit context
+     * @param businessUnitList List of related business units
+     * @param itemMasterCache Cache for GItemMaster objects
+     * @param itemMasterExtCache Cache for GItemMasterExt objects
+     * @param cacheHits Counter for cache hits
+     * @param cacheMisses Counter for cache misses
+     * @return Pair containing GItemMaster and GItemMasterExt objects
+     */
+    private Pair<GItemMaster, GItemMasterExt> getOrFetchItemMasterData(
+            String partNumber, String businessUnit, List<String> businessUnitList,
+            ConcurrentHashMap<String, GItemMaster> itemMasterCache,
+            ConcurrentHashMap<String, GItemMasterExt> itemMasterExtCache,
+            AtomicInteger cacheHits, AtomicInteger cacheMisses) {
+        
+        // Use cached GItemMaster if available or fetch and cache it
+        String partNumberKey = partNumber + "_" + businessUnit;
+        boolean cacheContainsKey = itemMasterCache.containsKey(partNumberKey);
+        
+        // Count cache hit if it's already in the cache
+        if (cacheContainsKey) {
+            cacheHits.incrementAndGet();
+        }
+        
+        // Create final copy of flag for lambda
+        final boolean finalCacheContainsKey = cacheContainsKey;
+        
+        GItemMaster gItemMaster = itemMasterCache.computeIfAbsent(partNumberKey, key -> {
+            // Count cache miss
+            if (!finalCacheContainsKey) {
+                cacheMisses.incrementAndGet();
+            }
+            try {
+                return stgWorkOrderDAO.getRouteInfo(partNumber, businessUnit, businessUnitList);
+            } catch (Exception e) {
+                logger.error("Error fetching GItemMaster for part number: " + partNumber, e);
+                return null;
+            }
+        });
+        
+        // Use cached GItemMasterExt if available or fetch and cache it
+        GItemMasterExt gItemMasterExt = new GItemMasterExt();
+        if (gItemMaster != null) {
+            String extKey = partNumber + "_" + gItemMaster.getBusinessUnit();
+            boolean extCacheContainsKey = itemMasterExtCache.containsKey(extKey);
+            
+            // Count cache hit if it's already in the cache
+            if (extCacheContainsKey) {
+                cacheHits.incrementAndGet();
+            }
+            
+            // Create final copy of flag for lambda
+            final boolean finalExtCacheContainsKey = extCacheContainsKey;
+            
+            gItemMasterExt = itemMasterExtCache.computeIfAbsent(extKey, key -> {
+                // Count cache miss
+                if (!finalExtCacheContainsKey) {
+                    cacheMisses.incrementAndGet();
+                }
+                try {
+                    return itemDAO.getItemMasterExt(partNumber, gItemMaster.getBusinessUnit());
+                } catch (Exception e) {
+                    logger.error("Error fetching GItemMasterExt for part number: " + partNumber, e);
+                    return new GItemMasterExt(); // Return empty object on error
+                }
+            });
+        }
+        
+        return new Pair<>(gItemMaster, gItemMasterExt);
+    }
+
+    /**
+     * Extracts record ID from log trace for grouping purposes based on the specific agent type.
+     * Each agent type only checks for patterns relevant to its processing domain.
+     * 
+     * @param log The log entry to extract record ID from
+     * @param agentName The name of the agent (e.g., "WorkOrder", "Commodity", "ItemMaster")
+     * @return The record ID, or "unknown" if not found
+     */
+    private String extractRecordIdFromLog(AgentLogDTO log, String agentName) {
+        String recordId = "unknown";
+        if (log.getLogTrace() == null || agentName == null) {
+            return recordId;
+        }
+        
+        // Define agent-specific patterns
+        List<String> patterns = getPatternsByAgentName(agentName);
+        
+        for (String pattern : patterns) {
+            if (log.getLogTrace().contains(pattern)) {
+                // Extract record ID from log trace
+                int startIndex = log.getLogTrace().indexOf(pattern) + pattern.length();
+                int endIndex = log.getLogTrace().indexOf(" ", startIndex);
+                if (endIndex == -1) endIndex = log.getLogTrace().length();
+                recordId = log.getLogTrace().substring(startIndex, endIndex).trim();
+                break;
+            }
+        }
+        
+        return recordId;
+    }
+    
+    /**
+     * Returns the log patterns specific to each agent type.
+     * This allows agents to only process patterns relevant to their domain.
+     * 
+     * @param agentName The name of the agent
+     * @return List of patterns to check for the given agent
+     */
+    private List<String> getPatternsByAgentName(String agentName) {
+        switch (agentName) {
+            case "WorkOrder":
+                return List.of("Work Order record - workOrder:");
+            default:
+                // Generic fallback pattern for any unspecified agent
+                return List.of("record - ");
         }
     }
 
@@ -3229,7 +3316,8 @@ public class InterfaceToTipQaDataService {
             // Using ConcurrentHashMap for better thread safety with concurrent access
             Map<String, List<StgWorkOrder>> workOrdersGroupedByPartNumber = getMappedWorkOrderListConcurrent(stgWorkOrders);
 
-            try (ExecutorService executorService = Executors.newFixedThreadPool(poolSize)) {
+            ExecutorService executorService = Executors.newFixedThreadPool(poolSize);
+            try {
                 // List to hold the tasks
                 List<Callable<Void>> tasks = new ArrayList<>();
 
@@ -3545,7 +3633,7 @@ public class InterfaceToTipQaDataService {
                 msg, logs);
     }
 
-    private void processWoRountingRelation(GWorkOrders gWorkOrder, GItemMaster gItemMaster, GItemMasterExt gItemMasterExt, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    private void processWoRoutingRelation(GWorkOrders gWorkOrder, GItemMaster gItemMaster, GItemMasterExt gItemMasterExt, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         if (gItemMaster == null || gItemMasterExt == null) {
             String msg = "Work Order Routing Error: Could not find Item Master record";
             makeLogForWoRoutingRelation(agentInfo, logId , logs, msg);
