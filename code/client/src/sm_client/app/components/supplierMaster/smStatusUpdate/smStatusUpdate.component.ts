@@ -186,20 +186,38 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         gridConfig.columns = this.smStatusUpdateService.getSupplierStatusGridColumns(this.vari[0], this.statusCodes);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "allowUpdating": this.isGridEditable.bind(this),
+            "selectTextOnEditStart": true,
+            "startEditAction": "click"
         };
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onEditorPreparing', e);
-            if (e.parentType == "dataRow") {
+            // Only make non-supplier status and non-creason fields readonly
+            if (e.parentType == "dataRow" && e.dataField !== "supplierStatus" && e.dataField !== "creason") {
                 e.editorOptions.disabled = !e.row.isNewRow;
             }
+
+            // Set up special handling for supplierStatus field
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     this.onStatusCodeChange(args.value);
                 };
             }
+
+            // Mark data as edited when any field changes
+            if (e.parentType === "dataRow") {
+                const originalOnValueChanged = e.editorOptions.onValueChanged;
+                e.editorOptions.onValueChanged = (args) => {
+                    if (originalOnValueChanged) {
+                        originalOnValueChanged(args);
+                    }
+                    $log.info('value changed', args);
+                    this.domain.dataEdited = true;
+                };
+            }
         };
+
         gridConfig.onInitNewRow = (e: InitNewRowEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onInitNewRow', e);
             e.data.loginid = this.userData.loginId;
@@ -210,12 +228,14 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                 e.data.siteCode = this.domain.getCurrentSiteCode();
             }
         };
+
         gridConfig.onRowInserting = (e: RowInsertingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onRowInserting', e);
             let defer = $.Deferred();
             this.validateNewStatus(e.data, defer);
             e.cancel = defer.promise();
         };
+
         gridConfig.onRowInserted = (e: RowInsertedEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onRowInserted', e);
             this.statusToBeSaved = e.data;
@@ -242,11 +262,15 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     onStatusCodeChange(val: string): void {
         let dataGrid: dxDataGrid = this.smSupStatusGrid.getGridInstance();
+        const focusedRowKey = dataGrid.option("focusedRowKey");
+        const rowIndex = dataGrid.getRowIndexByKey(focusedRowKey);
+
         for (let statusCode of this.statusCodes) {
             if (statusCode.supplierStatus == val) {
-                dataGrid.cellValue(0, "supplierStatus", statusCode.supplierStatus);
-                dataGrid.cellValue(0, "newStatus", statusCode.statusCode);
-                dataGrid.cellValue(0, "statusDescription", statusCode.statusDesc);
+                dataGrid.cellValue(rowIndex !== -1 ? rowIndex : 0, "supplierStatus", statusCode.supplierStatus);
+                dataGrid.cellValue(rowIndex !== -1 ? rowIndex : 0, "newStatus", statusCode.statusCode);
+                dataGrid.cellValue(rowIndex !== -1 ? rowIndex : 0, "statusDescription", statusCode.statusDesc);
+                this.domain.dataEdited = true;
                 break;
             }
         }
@@ -261,11 +285,14 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     saveSupplierStatus(rowData?: SupplierStatusDTO): void {
         $log.info("rowData: " + rowData);
         this.smSupStatusGrid.getGridInstance().saveEditData().then(() => {
-            if (rowData) {
+            // Just use the provided rowData since we've refactored the editing approach
+            const editedRow = rowData;
+
+            if (editedRow) {
                 if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
-                    rowData.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                    editedRow.siteCode = this.userData.businessUnitObj.defaultSiteCode;
                 } else {
-                   rowData.siteCode = this.domain.getCurrentSiteCode();
+                   editedRow.siteCode = this.domain.getCurrentSiteCode();
                 }
                 let request: SupplierStatusUpdateRequestDTO = {
                     "loginId":                     this.userData.loginId,
@@ -275,7 +302,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     "siteCode":                    this.domain.getCurrentSiteCode(),
                     "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
                     "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
-                    "supplierStatus":              rowData
+                    "supplierStatus":              editedRow
                 };
                 return this.smStatusUpdateService.saveSupplierStatus(request, true).subscribe(data => {
                     $log.info('Received: ', data);
@@ -286,8 +313,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                             this.domain.dataEdited = false;
                         }
                     } else {
-                        let index: number = this.smSupplierStatusGridData.indexOf(rowData);
-                        this.smSupplierStatusGridData[index] = rowData;
+                        let index: number = this.smSupplierStatusGridData.indexOf(editedRow);
+                        this.smSupplierStatusGridData[index] = editedRow;
                         this.domain.dataEdited = false;
                         this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
                     }
