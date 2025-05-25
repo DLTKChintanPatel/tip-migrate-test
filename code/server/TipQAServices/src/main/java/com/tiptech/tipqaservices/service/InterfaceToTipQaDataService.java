@@ -1193,14 +1193,18 @@ public class InterfaceToTipQaDataService {
                 String partNumberKey = stgWorkOrder.getPartNumber() + "_" + businessUnit;
                 boolean cacheContainsKey = itemMasterCache.containsKey(partNumberKey);
                 // Count cache hit if it's already in the cache
-                if (cacheContainsKey) cacheHits.incrementAndGet();
+                if (cacheContainsKey) {
+                    cacheHits.incrementAndGet();
+                }
                 
                 // Create final copy of flag for lambda
                 final boolean finalCacheContainsKey = cacheContainsKey;
                 
                 GItemMaster gItemMaster = itemMasterCache.computeIfAbsent(partNumberKey, key -> {
                     // Count cache miss
-                    if (!finalCacheContainsKey) cacheMisses.incrementAndGet();
+                    if (!finalCacheContainsKey) {
+                        cacheMisses.incrementAndGet();
+                    }
                     try {
                         return stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
                     } catch (Exception e) {
@@ -1215,14 +1219,19 @@ public class InterfaceToTipQaDataService {
                     String extKey = stgWorkOrder.getPartNumber() + "_" + gItemMaster.getBusinessUnit();
                     boolean extCacheContainsKey = itemMasterExtCache.containsKey(extKey);
                     // Count cache hit if it's already in the cache
-                    if (extCacheContainsKey) cacheHits.incrementAndGet();
+                    if (extCacheContainsKey) {
+                        cacheHits.incrementAndGet();
+                    }
+
                     
                     // Create final copy of flag for lambda
                     final boolean finalExtCacheContainsKey = extCacheContainsKey;
                     
                     gItemMasterExt = itemMasterExtCache.computeIfAbsent(extKey, key -> {
                         // Count cache miss
-                        if (!finalExtCacheContainsKey) cacheMisses.incrementAndGet();
+                        if (!finalExtCacheContainsKey) {
+                            cacheMisses.incrementAndGet();
+                        }
                         try {
                             return itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(), gItemMaster.getBusinessUnit());
                         } catch (Exception e) {
@@ -1289,7 +1298,7 @@ public class InterfaceToTipQaDataService {
                 responseStgWorkOrder = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs);
                 if (responseStgWorkOrder && hasSavedWorkOrder) {
                     // Using ConcurrentLinkedQueue - no need for synchronization
-                stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
+                    stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
                 }
             } else {
                 stgWorkOrder.setrStatus("E");
@@ -1331,7 +1340,7 @@ public class InterfaceToTipQaDataService {
                 
                 // Sort each group by timestamp
                 for (List<AgentLogDTO> workOrderLogs : logsByWorkOrder.values()) {
-                    Collections.sort(workOrderLogs, (log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
+                    workOrderLogs.sort((log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
                 }
                 
                 // Process each work order's logs with sequential timestamps to keep them together
@@ -1360,7 +1369,7 @@ public class InterfaceToTipQaDataService {
                 }
                 
                 // Double check the final ordering by timestamp
-                Collections.sort(orderedLogs, (log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
+                orderedLogs.sort((log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
                 interfaceAgentLogDTO.getLogs().addAll(orderedLogs);
             }
         }
@@ -3188,86 +3197,87 @@ public class InterfaceToTipQaDataService {
 
             // Use the previously fetched businessUnitObject
             List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(businessUnit);
-            
+
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             // Using concurrent collections for better thread safety and performance
             ConcurrentLinkedQueue<Pair<StgWorkOrder, Boolean>> stgWorkOrdersPairForSn = new ConcurrentLinkedQueue<>();
             ConcurrentLinkedQueue<String> workOrderUpdateList = new ConcurrentLinkedQueue<>();
             ConcurrentLinkedQueue<String> qtyUpdatedWoList = new ConcurrentLinkedQueue<>();
-            
+
             // Cache for GItemMaster and GItemMasterExt to reduce database hits
             ConcurrentHashMap<String, GItemMaster> itemMasterCache = new ConcurrentHashMap<>();
             ConcurrentHashMap<String, GItemMasterExt> itemMasterExtCache = new ConcurrentHashMap<>();
-            
+
             // Performance counters for cache stats
             AtomicInteger cacheHits = new AtomicInteger(0);
             AtomicInteger cacheMisses = new AtomicInteger(0);
             AtomicBoolean hasErrors = new AtomicBoolean(false);
             AtomicInteger processedCount = new AtomicInteger(0);
-            
+
             if (stgWorkOrders != null) {
                 agentRecordProcessCount = stgWorkOrders.size();
             }
 
             // Create a thread pool with configurable size
-            int poolSize = Integer.parseInt(isNullorEmpty(PropertyUtil.getSystemPropertiesValue("WORKORDER_MAX_THREAD_POOL_SIZE")) ?
-                    "10" : PropertyUtil.getSystemPropertiesValue("WORKORDER_MAX_THREAD_POOL_SIZE"));
+            int poolSize = Integer.parseInt(isNullorEmpty(PropertyUtil.getSystemPropertiesValue("WORK_ORDER_MAX_THREAD_POOL_SIZE")) ?
+                    "10" : PropertyUtil.getSystemPropertiesValue("WORK_ORDER_MAX_THREAD_POOL_SIZE"));
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                 poolSize = Integer.min(5, poolSize);
             }
-            ExecutorService executorService = Executors.newFixedThreadPool(poolSize);
-            
+
             // Group work orders by part number for batch processing
             // Using ConcurrentHashMap for better thread safety with concurrent access
             Map<String, List<StgWorkOrder>> workOrdersGroupedByPartNumber = getMappedWorkOrderListConcurrent(stgWorkOrders);
-            
-            // List to hold the tasks
-            List<Callable<Void>> tasks = new ArrayList<>();
-            
-            for (Map.Entry<String, List<StgWorkOrder>> entry : workOrdersGroupedByPartNumber.entrySet()) {
-                List<StgWorkOrder> workOrderBatch = entry.getValue();
-                if (AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
+
+            try (ExecutorService executorService = Executors.newFixedThreadPool(poolSize)) {
+                // List to hold the tasks
+                List<Callable<Void>> tasks = new ArrayList<>();
+
+                for (Map.Entry<String, List<StgWorkOrder>> entry : workOrdersGroupedByPartNumber.entrySet()) {
+                    List<StgWorkOrder> workOrderBatch = entry.getValue();
+                    if (AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+
+                    tasks.add(() -> {
+                        processStgWorkOrderTask(workOrderBatch, interfaceAgentLogDTO, hasErrors, processedCount,
+                                workOrderUpdateList, qtyUpdatedWoList, stgWorkOrdersPairForSn,
+                                itemMasterCache, itemMasterExtCache, cacheHits, cacheMisses,
+                                businessUnitObject, businessUnitList);
+                        return null;
+                    });
                 }
-                
-                tasks.add(() -> {
-                    processStgWorkOrderTask(workOrderBatch, interfaceAgentLogDTO, hasErrors, processedCount, 
-                            workOrderUpdateList, qtyUpdatedWoList, stgWorkOrdersPairForSn,
-                            itemMasterCache, itemMasterExtCache, cacheHits, cacheMisses,
-                            businessUnitObject, businessUnitList);
-                    return null;
-                });
-            }
-            
-            // Execute all tasks and wait for completion
-            List<Future<Void>> futures = executorService.invokeAll(tasks);
-            
-            // Check for exceptions in the futures
-            for (Future<Void> future : futures) {
-                try {
+
+                // Execute all tasks and wait for completion
+                List<Future<Void>> futures = executorService.invokeAll(tasks);
+
+                // Check for exceptions in the futures
+                for (Future<Void> future : futures) {
                     // get() will throw an ExecutionException if the task threw an exception
                     future.get();
-                } catch (Exception e) {
-                    hasErrors.set(true);
-                    logger.error("Error in work order processing task: " + e.getMessage(), e);
-                    logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentWorkOrder Task Exception", 
-                            "Work Order processing task", interfaceAgentLogDTO);
                 }
-            }
-            
-            response = !hasErrors.get();
 
-            if (!qtyUpdatedWoList.isEmpty()) {
-                // Convert ConcurrentLinkedQueue to List for compatibility with existing method
-                gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(new ArrayList<>(qtyUpdatedWoList), businessUnit);
+                response = !hasErrors.get();
+
+                if (!qtyUpdatedWoList.isEmpty()) {
+                    // Convert ConcurrentLinkedQueue to List for compatibility with existing method
+                    gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(new ArrayList<>(qtyUpdatedWoList), businessUnit);
+                }
+
+                executorService.shutdown();
+            } catch (Exception ex) {
+                logger.error("Error in work order processing task: " + ex.getMessage(), ex);
+                logExceptionForAgent(ex, "InterfaceToTipQaDataService.processAgentWorkOrder Task Exception",
+                        "Work Order processing task", interfaceAgentLogDTO);
+            } finally {
+                // Log cache performance statistics
+                logger.info("Item master cache performance - Size: " + itemMasterCache.size() +
+                        ", Total lookups: " + (cacheHits.get() + cacheMisses.get()) +
+                        ", Hit ratio: " + (cacheHits.get() > 0 ?
+                        (double) cacheHits.get() / (cacheHits.get() + cacheMisses.get()) * 100 + "%" : "0%"));
             }
-            
-            // Log cache performance statistics
-            logger.info("Item master cache performance - Size: " + itemMasterCache.size() + 
-                      ", Total lookups: " + (cacheHits.get() + cacheMisses.get()) + 
-                      ", Hit ratio: " + (cacheHits.get() > 0 ? 
-                         (double)cacheHits.get() / (cacheHits.get() + cacheMisses.get()) * 100 + "%" : "0%"));
-            
+
+
             // WO Customer
             boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions, deltekToQAOptions);
             if (shouldProcessWoCustomer) {
@@ -3291,7 +3301,7 @@ public class InterfaceToTipQaDataService {
             if (shouldProcessWoOperations) {
                 processSubAgentOperations(interfaceAgentLogDTO);
             }
-            
+
             // process Work Oder Sn
             if (stgWorkOrdersPairForSn.size() > 0 && ((agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderSNAssign == true) || agentInfo.getMrpType().equals(
@@ -3320,9 +3330,9 @@ public class InterfaceToTipQaDataService {
                 response = processSubAgentWOPickList(businessUnitObject, interfaceAgentLogDTO);
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentWorkOrder", uniqueIdentifier, interfaceAgentLogDTO);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            logExceptionForAgent(ex, "InterfaceToTipQaDataService.processAgentWorkOrder", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
             // Record timing information
             long executionTime = System.currentTimeMillis() - startTime;
