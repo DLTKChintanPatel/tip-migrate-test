@@ -57,6 +57,12 @@ export class ByPartNumberService {
                 "caption":   lang.RI_DELIVERY_RATING,
             },
             {
+				"id":	'byPartNumberGrid63',
+                "alignment": 'center',
+                "dataField": 'riQualityActivity',
+                "caption":   lang.QUALITY_ACTIVITY,
+            },
+            {
 				"id":	'byPartNumberGrid8',
                 "alignment": 'center',
                 "dataField": 'riQuality',

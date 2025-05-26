@@ -317,12 +317,20 @@
                            (focus)="helpModalListener(vari[0].PURCHASING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:16')">
                 </div>
                 <div class="col-sm-7"><label for="deliveryActivity"
-                                             style="float:right">{{vari[0].RECEIVING_ACTIVITY}}</label></div>
+                                             style="float:right">{{vari[0].RI_ACTIVITY}}</label></div>
                 <div class="col-sm-5">
-                    <input type="text" size="7" class="form-control input-sm" id="deliveryActivity" readonly
-                           value={{domain.riDelivery?.activeAbbr}} name="deliveryActivity"
+                    <input type="text" size="7" class="form-control input-sm" id="riActivity" readonly
+                           value={{domain.riDelivery?.activeAbbr}} name="riActivity"
                            autocomplete="off"
-                           (focus)="helpModalListener(vari[0].RECEIVING_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:17')">
+                           (focus)="helpModalListener(vari[0].RI_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:17')">
+                </div>
+                <div class="col-sm-7"><label for="qualityActivity"
+                                             style="float:right">{{vari[0].QUALITY_ACTIVITY}}</label></div>
+                <div class="col-sm-5">
+                    <input type="text" size="7" class="form-control input-sm" id="riQualityActivity" readonly
+                           value={{domain.riQuality?.activeAbbr}} name="riQualityActivity"
+                           autocomplete="off"
+                           (focus)="helpModalListener(vari[0].QUALITY_ACTIVITY, 'Current_Monthly_Activity', '6d0a14e105fe3e6558113ef9bf32685cb218b8b1411fb518d3072f4e4df763f6:19')">
                 </div>
                 <div class="col-sm-7"><label for="ncActivity"
                                              style="float:right">{{vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>

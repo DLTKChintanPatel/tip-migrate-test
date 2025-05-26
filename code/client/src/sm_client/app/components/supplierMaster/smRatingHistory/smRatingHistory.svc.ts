@@ -40,6 +40,12 @@ export class SmRatingHistoryService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'riQualityActivity',
+                "caption":   lang['QUALITY_ACTIVITY'],
+                "minWidth":  100
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'ncActivity',
                 "caption":   lang['NC_ACTIVITY'],
                 "minWidth":  100

@@ -63,6 +63,12 @@ export class ByCommodityCodeService {
                 "caption":   lang.RI_DELIVERY_RATING,
             },
             {
+				"id":	'byCommodityCodeGrid64',
+                "alignment": 'center',
+                "dataField": 'riQualityActivity',
+                "caption":   lang.QUALITY_ACTIVITY,
+            },
+            {
 				"id":	'byCommodityCodeGrid9',
                 "alignment": 'center',
                 "dataField": 'riQuality',
