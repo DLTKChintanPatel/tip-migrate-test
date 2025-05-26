@@ -392,6 +392,17 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                 "bindValue":      "riActivity",
             },
             {
+                "id":             "riQualityActivity",
+                "elementType":    "input",
+                "displayLabelID": "QUALITY_ACTIVITY",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource": this.currentRating,
+                "bindValue":      "riQualityActivity",
+            },
+            {
                 "id":             "ncActivity",
                 "elementType":    "input",
                 "displayLabelID": "NC_ACTIVITY",
