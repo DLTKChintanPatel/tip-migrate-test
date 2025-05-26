@@ -1035,10 +1035,10 @@ public class LookupService {
         return response;
     }
 
-    public FindFormReceiverResponseDTO getReceiverListListWithPagination(FindFormReceiverRequestDTO req) {
+    public FindFormReceiverResponseDTO getReceiverListWithPagination(FindFormReceiverRequestDTO req) {
         FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        Map<Long, List<RiRecord>> resultMap = riRecordDAO.getReceiverListListWithPagination(req, businessUnits, req.getLoadOptions(), req.getExportingData());
+        Map<Long, List<RiRecord>> resultMap = riRecordDAO.getReceiverListWithPagination(req, businessUnits, req.getLoadOptions(), req.getExportingData());
         List<RiRecord> resultList = new ArrayList<>();
         Long totalCount = 0L;
         if(!resultMap.isEmpty()){
