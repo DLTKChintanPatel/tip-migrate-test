@@ -16,7 +16,7 @@ public class CustomSaml2AuthenticationRequestRepository implements Saml2Authenti
 
     @Override
     public AbstractSaml2AuthenticationRequest loadAuthenticationRequest(HttpServletRequest request) {
-        return this.cache.get(valueFromCooke(request), AbstractSaml2AuthenticationRequest.class);
+        return this.cache.get(getValueFromCookie(request), AbstractSaml2AuthenticationRequest.class);
     }
 
     @Override
@@ -35,7 +35,7 @@ public class CustomSaml2AuthenticationRequestRepository implements Saml2Authenti
     @Override
     public AbstractSaml2AuthenticationRequest removeAuthenticationRequest(HttpServletRequest request, HttpServletResponse response) {
 
-        String sessionId = valueFromCooke(request);
+        String sessionId = getValueFromCookie(request);
         AbstractSaml2AuthenticationRequest authenticationRequest = this.cache.get(sessionId, AbstractSaml2AuthenticationRequest.class);
         if (authenticationRequest == null) {
             return null;
@@ -50,8 +50,8 @@ public class CustomSaml2AuthenticationRequestRepository implements Saml2Authenti
         return authenticationRequest;
     }
 
-    public String valueFromCooke(HttpServletRequest request) {
-        Cookie[] cookies = request.getCookies();
+    public String getValueFromCookie(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies() != null ? request.getCookies() : new Cookie[0];
         for(Cookie cookie : cookies) {
             if(cookie.getName().equals(SAML_COOKIE_NAME)) {
                 return cookie.getValue();
