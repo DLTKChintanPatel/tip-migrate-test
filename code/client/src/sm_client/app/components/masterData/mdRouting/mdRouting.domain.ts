@@ -3,12 +3,20 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
-export type MdRoutingDomainEventType = "ROUTING_CHANGED" | "ROUTING_CHANGED_AND_GRID_UPDATED" | "ROUTING_CREATE" | "ROUTING_SAVE";
+import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { MODULE_NAME } from '../../common/enums-angular';
+export type MdRoutingDomainEventType = "ROUTING_CHANGED" | 
+    "ROUTING_CHANGED_AND_GRID_UPDATED" | 
+    "ROUTING_CREATE" |
+    "ROUTING_SAVE"|
+    'SET_SCREEN_VIEW_ONLY' | 
+    'REFRESH_RECORD' | 
+    'RECORD_REFRESHED';
 
 @Injectable({
     providedIn: 'root',
 })
-export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType, any> implements DomainInterface{
+export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType, any> implements DomainInterface, RecordLock{
     mapSource: any;
     memoMap: Map<any, any>;
     screenIsViewOnly: boolean;
@@ -30,6 +38,12 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     isNew: boolean;
     userData: any;
     businessUnit: string;
+    lockedSn: number;
+    recordLockStatusMessage: string;
+    lockedByOther: boolean;
+    topicSubscribers: any[] = [];
+    readonly recordLockModuleCode: string = MODULE_NAME.RO;
+    usingChildren: boolean;
 
     constructor () {
         super();
@@ -50,6 +64,8 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
         this.allowedOpMethods = [ "I", "S" ];
         this.routingData = {};
         this.emptyHeader();
+        this.lockedSn = 0;
+        this.usingChildren = false;
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -81,4 +97,17 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
     //  ie. caRecord, caTypeObject, various CALines, isCaEditing, isCaCreating, etc
 
+
+    setScreenReadOnly(): void {
+        this.dispatchEvent('SET_SCREEN_VIEW_ONLY');
+    }
+
+    resetEditFlags(): void {
+        this.newRecord = false;
+        this.recordEdited = false;
+    }
+
+    refreshSelectedRecord(): void {
+        this.dispatchEvent('REFRESH_RECORD');
+    }
 }

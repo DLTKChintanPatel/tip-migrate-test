@@ -22,21 +22,19 @@ export class OperationCodeCommonController extends  BaseComponentController  {
     domain: OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, operationcodedomain: OperationCodeDomain,  
-        tipSharedService: TipSharedService)
-        {
-            super(name, angularDataService, uiRouter, operationcodedomain, tipSharedService);
-            this.tipSharedService = tipSharedService;
-            this.domain = operationcodedomain;
-            this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-            this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
-            
-    
-            this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
-                console.log('Record Refreshed');
-                this.refreshInstructionRecord();
-            });
-        }
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, operationcodedomain: OperationCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, operationcodedomain, tipSharedService);
+        this.tipSharedService = tipSharedService;
+        this.domain = operationcodedomain;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
+        
+
+        this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
+            console.log('Record Refreshed');
+            this.refreshInstructionRecord();
+        });
+    }
 
   
     viewOnlyCheckForMfgPlan() {
