@@ -600,6 +600,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
                 }
             }
+            this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
@@ -611,7 +612,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         gridConfig.onSelectionChanged = (e) => {
             if(this.isGridContentReadyExecuted) {
                 superOnSelectionChanged(e);
-                this.domain.allSelectedListRows = e.selectedRowsData;
             }
         };
 
@@ -860,7 +860,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     clearGridSelection() {
         this.domain.currentRIIndex = -1;
         this.domain.currentSelectedRI = {};
-        this.domain.allSelectedListRows = [];
+        this.domain.gridStateInfo.allSelectedRows = [];
         this.domain.modifiedRiIdentRec = {};
         this.domain.modifiedRiIdentRec.riRecord = {};
         let dataGrid = this.dataGrid.getGridInstance();
