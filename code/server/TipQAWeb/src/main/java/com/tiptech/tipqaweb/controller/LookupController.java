@@ -768,7 +768,24 @@ public class LookupController {
         //this end-point is being called from tip-receiver-find-form
         try {
             if (req != null && req.validate()) {
-                response = lookupService.getReceiverListListWithPagination(req);
+                response = lookupService.getReceiverList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormReceiverResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/getReceiverListWithPagination", method = RequestMethod.PUT)
+    public FindFormReceiverResponseDTO getReceiverListWithPagination(@RequestBody FindFormReceiverRequestDTO req) {
+        FindFormReceiverResponseDTO response = null;
+        //this end-point is being called from tip-receiver-find-form
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getReceiverListWithPagination(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
