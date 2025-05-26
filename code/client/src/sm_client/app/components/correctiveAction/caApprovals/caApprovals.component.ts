@@ -807,8 +807,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 								this.showMarkAsApprovedMessage(markAsApprovalMsg);
                             }
                         } else {
+                            hideModal('#changeApprovalModel');
+                            this.warningMessage = "Please enter a valid Login ID and Password Combination before continuing";
+                            this.showCaApprovalsWarning(this.warningMessage);
                             this.apprModelClear();
-                            showModal('#changeApprovalModel');
                         }
                     }
                 } );
