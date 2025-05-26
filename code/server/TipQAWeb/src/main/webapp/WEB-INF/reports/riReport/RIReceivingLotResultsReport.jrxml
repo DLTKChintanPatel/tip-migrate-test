@@ -33,19 +33,19 @@
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="553" height="260" uuid="bcf82082-979c-42b6-a497-b2cd78dfafa0"/>
 			</rectangle>
 			<rectangle>
-				<reportElement x="12" y="59" width="171" height="198" uuid="3e3b24db-0473-4ce3-9d8e-c0528d7f106a"/>
+				<reportElement x="5" y="59" width="178" height="198" uuid="3e3b24db-0473-4ce3-9d8e-c0528d7f106a"/>
 			</rectangle>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="189" y="4" width="160" height="17" backcolor="#A1A1A1" uuid="1ddf4a27-dba4-405a-961c-2ce27921a88c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="13" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="13" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Receiving Lot Results"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="139" y="103" width="128" height="19" uuid="7e2b3444-b16b-4ac2-90e7-b753323a5f22"/>
+				<reportElement positionType="Float" x="179" y="103" width="88" height="19" uuid="7e2b3444-b16b-4ac2-90e7-b753323a5f22"/>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -59,7 +59,7 @@
 				<textFieldExpression><![CDATA["Date Inspected"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="139" y="122" width="130" height="19" uuid="b478c31a-5c3a-43b2-b294-da012cce1217"/>
+				<reportElement positionType="Float" x="179" y="122" width="90" height="19" uuid="b478c31a-5c3a-43b2-b294-da012cce1217"/>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -213,16 +213,16 @@
 				<textFieldExpression><![CDATA["Quantity Stocked"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="19" y="60" width="160" height="16" backcolor="#A1A1A1" uuid="e5f8c49e-9bb5-4616-927f-c6abf839c624"/>
+				<reportElement positionType="Float" mode="Opaque" x="10" y="60" width="169" height="16" backcolor="#A1A1A1" uuid="e5f8c49e-9bb5-4616-927f-c6abf839c624"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Disposition Quantities"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="370" y="60" width="160" height="16" backcolor="#A1A1A1" uuid="c00fa651-81e4-46e0-b8da-3a1a02e72a08"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Nonconformance Information"]]></textFieldExpression>
 			</textField>
@@ -254,15 +254,15 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Additional Changes"]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="272" y="103" width="74" height="19" uuid="ac89c1df-c091-4802-8f35-cb96ae5a6e28"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="272" y="103" width="74" height="19" uuid="ac89c1df-c091-4802-8f35-cb96ae5a6e28"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{dateInsp}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="272" y="122" width="75" height="19" uuid="0950a323-41c7-4336-81b0-8940e028fc45"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="272" y="122" width="75" height="19" uuid="0950a323-41c7-4336-81b0-8940e028fc45"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
@@ -355,7 +355,7 @@
 				<subreportExpression><![CDATA["RINcReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
-				<reportElement positionType="Float" x="192" y="240" width="134" height="19" uuid="9db5cf30-2fe1-4eef-ae3c-7ffe8b4243c2"/>
+				<reportElement positionType="Float" x="183" y="240" width="111" height="19" uuid="9db5cf30-2fe1-4eef-ae3c-7ffe8b4243c2"/>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -369,7 +369,7 @@
 				<textFieldExpression><![CDATA["Alternate Rejection Document"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="330" y="240" width="126" height="19" uuid="238e803b-1952-43f1-a1a0-de4f0068742f">
+				<reportElement stretchType="RelativeToTallestObject" x="300" y="240" width="156" height="19" uuid="238e803b-1952-43f1-a1a0-de4f0068742f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="local_mesure_unitwidth" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
