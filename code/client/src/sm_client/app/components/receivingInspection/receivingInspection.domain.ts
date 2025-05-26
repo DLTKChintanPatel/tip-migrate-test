@@ -114,7 +114,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     associatedSubtiersIndices: any[];
     qfQuery: QueryBuilderQueryType;
     userData: any;
-    allSelectedListRows: any[];
     tipEmailReportComponent: TipEmailReportComponent;
 
     // non-traceable Result
@@ -475,6 +474,10 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 
     getSelectedListRow(): any {
             return this.currentSelectedRI;
+    }
+
+    getAllSelectedListRows(): any[] {
+        return super.getAllSelectedListRows();
     }
 }
 
