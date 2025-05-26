@@ -43,7 +43,7 @@ export class BySupplierService {
 				"id":	'bySupplierGrid5',
                 "alignment": 'center',
                 "dataField": 'riActivity',
-                "caption":   lang.RI_ACTIVITY,
+                "caption":   lang.DELIVERY_ACTIVITY,
             },
             {
 				"id":	'bySupplierGrid6',

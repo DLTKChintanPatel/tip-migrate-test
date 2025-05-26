@@ -383,7 +383,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
             {
                 "id":             "riActivity",
                 "elementType":    "input",
-                "displayLabelID": "RI_ACTIVITY",
+                "displayLabelID": "DELIVERY_ACTIVITY",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
