@@ -120,6 +120,7 @@ import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.service.QueryService.logger;
 import static java.util.Objects.isNull;
+import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 
 /**
  *
@@ -1821,11 +1822,19 @@ public class DashboardService {
     @Transactional
     public TestQueryResponseDTO testFreeFormQuery(TestQueryRequestDTO request){
         TestQueryResponseDTO response = new TestQueryResponseDTO();
+        
+        // Validate the SQL query for security
+        SqlSecurityUtil.ValidationResult validationResult = SqlSecurityUtil.validateSelectQuery(request.getQuerySQL());
+        if (!validationResult.isValid()) {
+            response.setMessage(validationResult.getMessage());
+            return response;
+        }
+        
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
-            NativeQuery query = session.createNativeQuery(request.getQuerySQL());
+            NativeQuery query = session.createNativeQuery(validationResult.getSanitizedQuery());
             long queryResult = ((Number) query.uniqueResult()).longValue();
             tx.commit();
             response.setQueryResult((int) queryResult);
