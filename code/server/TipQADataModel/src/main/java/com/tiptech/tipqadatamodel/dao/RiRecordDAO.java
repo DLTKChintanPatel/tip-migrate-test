@@ -411,7 +411,7 @@ public class RiRecordDAO extends BaseDAO{
             session.save(riRecordAudit);
     }
 
-    public void appeandColumnName(StringBuilder sql) {
+    public void appendRiRecordColumnNameForSqlSelect(StringBuilder sql) {
         sql.append("RI_RECORD.RISN, ");
         sql.append("RI_RECORD.RECEIVER_NUM, ");
         sql.append("RI_RECORD.PART_NUMBER, ");
@@ -539,7 +539,7 @@ public class RiRecordDAO extends BaseDAO{
         sql.append("RI_RECORD.RECEIPT_NUM ");
     }
 
-    public  Map<Long, List<RiRecord>> getReceiverListListWithPagination(FindFormReceiverRequestDTO req, List<String> businessUnits,
+    public  Map<Long, List<RiRecord>> getReceiverListWithPagination(FindFormReceiverRequestDTO req, List<String> businessUnits,
                                                                         Map<String, String>loadOptions, Boolean exportingData) {
         String receiverNumber = req.getReceiverNumber();
         Long skipRows = 0L;
@@ -563,7 +563,7 @@ public class RiRecordDAO extends BaseDAO{
         }
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT \n");
-        appeandColumnName(sql);
+        appendRiRecordColumnNameForSqlSelect(sql);
         sql.append(", COUNT(*) OVER () AS totalCount FROM RI_RECORD " + getNolockString() + "\n");
         sql.append("WHERE\n");
         sql.append("    BUSINESS_UNIT IN (:businessUnit)\n");
