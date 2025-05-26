@@ -11,7 +11,7 @@
         <div class="row equal-margin">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari && vari[0] && vari[0].DESCRIPTION || DESCRIPTION_LABEL}}</label>
-                <input id="actionCodeDesc" type="text" class="form-control" maxlength="40" [(ngModel)]="record.actionCodeDesc" [disabled]='readOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == "I")'
+                <input id="actionCodeDesc" type="text" class="form-control" maxlength="40" [(ngModel)]="record.actionCodeDesc" [disabled]='readOnly || (domain?.currentSelectedRecord && domain.currentSelectedRecord.RStatus == "I")'
                 (ngModelChange)="codeMaintenanceFormViewComponent && codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off"  name="none" (focus)="vari && vari[0] && helpModalListener(vari[0].DESCRIPTION, 'Description', '6e8cf308d6d39e6633eec7bc4c063814ec2e85ebbc06e29c99bf711f8ccfcc6a:1')" />
             </div>
         </div>
