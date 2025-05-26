@@ -408,7 +408,15 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     performReceiverNumberQuery(params: FindFormReceiverRequestDTO) {
+<<<<<<< HEAD
 		return firstValueFrom(this.angularDataService.findReceiverList(params)).then((data) => {
+=======
+<<<<<<< Updated upstream
+		firstValueFrom(this.angularDataService.findReceiverList(params)).then((data) => {
+=======
+		return firstValueFrom(this.angularDataService.getReceiverListWithPagination(params)).then((data) => {
+>>>>>>> Stashed changes
+>>>>>>> development/enosis/diganta/2243958-pagination-receiver-find-form-server
 			if (data.message) {
 				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
 				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
