@@ -8802,7 +8802,7 @@ RISN=RISN
 RISRCRESULTAUDIT=Src Results
 RITRANSACTHIST=RI Transact
 RI_=RI
-RI_ACTIVITY=Delivery Activity
+RI_ACTIVITY=RI Activity
 RI_COMMENTS=Comments
 RI_COMMON_CRITERIA_HISTORY=RI Common Criteria History
 RI_COMMON_CRIT_NOT_FOUND=Common Criteria you are trying to update not found in the database.
@@ -12301,3 +12301,4 @@ SHELF_LIFE_WIP_EXPIRED = The Inventory Item Number Shelf Life WIP Expiration Dat
 THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES = The Remaining Cooler Minutes (%1%) is less than the Cooler Life Warning Minutes (%2%).
 CLAUSE_CODE = Clause Code
 SUBST_PART_REV_REQUIRED = Please enter a Substitute Part Revision before continuingLOCAL_TIME=local time
+DELIVERY_ACTIVITY=Delivery Activity

@@ -54,7 +54,7 @@ export class ByCommodityCodeService {
 				"id":	'byCommodityCodeGrid7',
                 "alignment": 'center',
                 "dataField": 'riActivity',
-                "caption":   lang.RI_ACTIVITY,
+                "caption":   lang.DELIVERY_ACTIVITY,
             },
             {
 				"id":	'byCommodityCodeGrid8',
