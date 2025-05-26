@@ -18,12 +18,13 @@ import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { MdRoutingCommonController } from './mdRoutingCommon.controller';
 
 @Component({
     selector: 'md-routing',
     templateUrl: './mdRouting.html',
 })
-export class MdRoutingComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;
     mdRoutingService: MdRoutingService;
     angularDataService: AngularDataService;
@@ -453,6 +454,9 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.warningMessage = this.vari[0].REACTIVATE_ROUTING;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (this.domain.selectedRouting.grouteCodePk > 0) {
+                    this.lockRecord(this.domain.selectedRouting.grouteCodePk, this.domain);
+                }
                 this.reactivateRouting();
             } 
         });
@@ -473,6 +477,9 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
                     //angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
                     this.removeFromGrid();
+                }
+                if (this.domain.selectedRouting.grouteCodePk > 0) {
+                    this.lockRecord(this.domain.selectedRouting.grouteCodePk, this.domain);
                 }
             });
     }
@@ -506,6 +513,9 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
         this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         this.getRouteCodeData(this.domain.selectedRouting);
         hideModal("#copyRouteCodeModal");
+        if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+            this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+        }
     }
 
     openAuditHistory() {

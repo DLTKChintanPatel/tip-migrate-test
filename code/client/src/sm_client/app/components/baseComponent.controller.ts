@@ -2137,6 +2137,14 @@ class BaseComponentController {
         notificationService.unsubscribe(domain.recordLockModuleCode + sn + this.userData.businessUnit, this);
     }
 
+    resetRecordSubscription(prevSn: number, sn: number, notificationService: NotificationService, domain: any): void {
+        if (prevSn > 0 && sn > 0) {
+            this.unlockRecord(prevSn, domain);
+            this.unsubscribeRecord(prevSn, notificationService , domain);
+            this.manageSubscription(domain.recordLockModuleCode + sn + this.userData.businessUnit, this, domain.topicSubscribers, notificationService);
+        }
+    }
+
     checkRecordLockStatusbyDomain(sn: number, domain: any): Promise<RecordLockStatusDTO> {
         let previouslock = lodash.cloneDeep(domain.lockedByOther);
         domain.lockedByOther = false;
