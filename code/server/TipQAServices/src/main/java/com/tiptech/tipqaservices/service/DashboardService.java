@@ -1784,15 +1784,17 @@ public class DashboardService {
             }
         }
 
-        result.removeIf(r ->
-                acIdsBums.stream()
-                        .anyMatch(a ->
-                                a.getBusinessUnit().equals(r.getBusinessUnit()) &&
-                                        a.getLoginid().equals(r.getLoginid()) &&
-                                        ("F".equals(a.getAllowBuAccess()) || "I".equals(a.getRStatus()))
-                        ) &&
-                        r.hasAnyNonZeroCount() == false
-        );
+        if (req.isViewSupervised()) {
+            result.removeIf(r ->
+                    acIdsBums.stream()
+                            .anyMatch(a ->
+                                    a.getBusinessUnit().equals(r.getBusinessUnit()) &&
+                                            a.getLoginid().equals(r.getLoginid()) &&
+                                            ("F".equals(a.getAllowBuAccess()) || "I".equals(a.getRStatus()))
+                            ) &&
+                            !r.hasAnyNonZeroCount()
+            );
+        }
 
 
 
