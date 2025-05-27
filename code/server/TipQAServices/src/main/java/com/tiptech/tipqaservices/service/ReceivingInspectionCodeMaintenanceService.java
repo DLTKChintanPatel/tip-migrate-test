@@ -1867,42 +1867,47 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception, Throwable  {
-
-        List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        //ReceivingInspectionRecordReportDTO scheduleData = new ReceivingInspectionRecordReportDTO();
-        scheduleData = fillRi(request);
-        BigDecimal risn=null;
-        String receiverNu=null;
-        Map parameters = new HashMap();
-        if(!scheduleData.isEmpty())
-        {
-         timeZoneConvertService.convertTimeZoneForRiRecordDTO(scheduleData);
-         risn = scheduleData.get(0).getRisn();
-         receiverNu = scheduleData.get(0).getReceiverNum();
-        parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
-        parameters.put("businessUnit", scheduleData.get(0).getBusinessUnit());
-        parameters.put("qtyOpen", scheduleData.get(0).getQtyOpen());
-        parameters.put("qtyAccepted", scheduleData.get(0).getQtyAccepted());
-        parameters.put("qtyRejected", scheduleData.get(0).getQtyRejected());
-        parameters.put("qtyScrap", scheduleData.get(0).getQtyScrap());
-        parameters.put("qtyMrb", scheduleData.get(0).getQtyMrb());
-        parameters.put("inspBy", scheduleData.get(0).getInspBy());
-        parameters.put("qtyDestroyed", scheduleData.get(0).getQtyDestroyed());
-        parameters.put("qtyStocked", scheduleData.get(0).getQtyStocked());
-        parameters.put("additionalChanges", scheduleData.get(0).getAdditionalChanges());
-        parameters.put("countryOfMelt", scheduleData.get(0).getCountryOfMelt());
-        parameters.put("country", scheduleData.get(0).getCountry());
-        parameters.put("dateCompleted", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateCompleted(), buTimeZoneId));
-        parameters.put("dateInsp", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateInsp(), buTimeZoneId));
-        parameters.put("received", scheduleData.get(0).getLotQty());
-        parameters.put("ardNumber", scheduleData.get(0).getArdNumber());
-        parameters.put("finalQry", scheduleData.get(0).getFinalQry());
-        parameters.put("inspByFullName", accessControlDAO.getLoginIdFullName(scheduleData.get(0).getInspBy()));
-        parameters.put("purchasingUom", scheduleData.get(0).getPurchasingUom());
-        scheduleData.get(0).setWhoModified(scheduleData.get(0).getWhoModified() + "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getWhoModified()));
-        scheduleData.get(0).setWhoModified(scheduleData.get(0).getStartedBy()+ "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getStartedBy()));
+        List<ReceivingInspectionRecordReportDTO> scheduleData = fillRi(request);
+        BigDecimal risn = null;
+        String receiverNu = null;
+        Map<String, Object> parameters = new HashMap<>();
+        if(!scheduleData.isEmpty()) {
+            timeZoneConvertService.convertTimeZoneForRiRecordDTO(scheduleData);
+            risn = scheduleData.get(0).getRisn();
+            receiverNu = scheduleData.get(0).getReceiverNum();
+            parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
+            parameters.put("businessUnit", scheduleData.get(0).getBusinessUnit());
+            parameters.put("qtyOpen", scheduleData.get(0).getQtyOpen());
+            parameters.put("qtyAccepted", scheduleData.get(0).getQtyAccepted());
+            parameters.put("qtyRejected", scheduleData.get(0).getQtyRejected());
+            parameters.put("qtyScrap", scheduleData.get(0).getQtyScrap());
+            parameters.put("qtyMrb", scheduleData.get(0).getQtyMrb());
+            parameters.put("inspBy", scheduleData.get(0).getInspBy());
+            parameters.put("qtyDestroyed", scheduleData.get(0).getQtyDestroyed());
+            parameters.put("qtyStocked", scheduleData.get(0).getQtyStocked());
+            parameters.put("additionalChanges", scheduleData.get(0).getAdditionalChanges());
+            parameters.put("countryOfMelt", scheduleData.get(0).getCountryOfMelt());
+            parameters.put("country", scheduleData.get(0).getCountry());
+            parameters.put("dateCompleted", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateCompleted(), buTimeZoneId));
+            parameters.put("dateInsp", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateInsp(), buTimeZoneId));
+            parameters.put("received", scheduleData.get(0).getLotQty());
+            parameters.put("ardNumber", scheduleData.get(0).getArdNumber());
+            parameters.put("finalQry", scheduleData.get(0).getFinalQry());
+            parameters.put("inspByFullName", accessControlDAO.getLoginIdFullName(scheduleData.get(0).getInspBy()));
+            String uom = null;
+            if("DELTEK".equalsIgnoreCase(scheduleData.get(0).getHostMrpType())) {
+                uom = scheduleData.get(0).getInventoryUom();
+            } else {
+                uom = scheduleData.get(0).getPurchasingUom();
+            }
+            if(StringHelper.isNullorEmpty(uom)) {
+                uom = scheduleData.get(0).getUnitOfMeasure();
+            }
+            parameters.put("purchasingUom", uom);
+            scheduleData.get(0).setWhoModified(scheduleData.get(0).getWhoModified() + "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getWhoModified()));
+            scheduleData.get(0).setWhoModified(scheduleData.get(0).getStartedBy()+ "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getStartedBy()));
         }
         JRBeanCollectionDataSource scheduleDataSource = new JRBeanCollectionDataSource(scheduleData);
 
