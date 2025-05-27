@@ -2897,6 +2897,7 @@ public class AccessControlDAO extends BaseDAO {
             loginIdDTO.setBusinessUnit((String) object[2]);
             loginIdDTO.setRStatus((String) object[3]);
             loginIdDTO.setAllowBuAccess((String) object[4]);
+            result.add(loginIdDTO);
         }
 
         return result;
