@@ -193,6 +193,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -334,6 +335,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private DashboardService dashboardService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -2962,6 +2966,9 @@ public class ManufacturingPlanService {
                 response.setStepsChangedUnderLatestChangeEvent(updatedParentOpSteps);
                 List<GWorkOrders> updatedChildWorkOrders = processChildWorkOrdersToApproved(parentWorkOrder);
                 response.setUpdatedChildWorkOrders(updatedChildWorkOrders);
+                if ("APPROVED".equals(parentWorkOrder.getPlanApprovalStatus()) && "workInstruction".equals(req.getScreenName())) {
+                    increaseAndDecreaseWorkOrderCallBoardCount(parentWorkOrder);
+                }
             }
             //send email notification to the plan approval groups
             if("PLAN HEADER".equals(planItemType) && isTransactionCompleted) {
@@ -6016,6 +6023,151 @@ public class ManufacturingPlanService {
                 }
             }
         }
+    }
+
+    /**
+     * 1. Find out all the Operation Steps of current revision of Work Order
+     * 2. Find out all the Operation Steps of the last Approved Work Order
+     * 3. From above lists filter the new added/removed Inspection Type Operation Steps
+     * 4. Newly added Inspection Type Operation Steps will be used to check and increment the call board count
+     * 5. Decrease call board count based on the removed Inspection Type Operation Steps
+     */
+    public void increaseAndDecreaseWorkOrderCallBoardCount(GWorkOrders gWorkOrders) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(gWorkOrders.getBusinessUnit());
+        List<WoOpStepResultDTO> opStepsOfLastApprovedWorkOrder = getOpStepsOfLastApprovedWorkOrder(gWorkOrders, businessUnitList);
+        List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit(),
+                businessUnitList, gWorkOrders.getRouteRev());
+        checkAndIncreaseWorkOrderCallBoardCount(opStepsOfLastApprovedWorkOrder, opStepsOfCurrentWorkOrder);
+        checkAndDecreaseWordOrderCallBoardCount(opStepsOfLastApprovedWorkOrder, opStepsOfCurrentWorkOrder);
+    }
+
+    public void checkAndIncreaseWorkOrderCallBoardCount(List<WoOpStepResultDTO> opStepsOfLastApprovedWorkOrder, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder) {
+        List<WoOpStepResultDTO> newAddedInspectionOpSteps = findOpStepsDifference(opStepsOfCurrentWorkOrder, opStepsOfLastApprovedWorkOrder);
+        if (!newAddedInspectionOpSteps.isEmpty()) {
+            List<WoOpStepResultDTO> eligibleOpStepsForCallBoardIncrement = checkAndGetOpStepListForCallBoardIncrement(newAddedInspectionOpSteps, opStepsOfCurrentWorkOrder);
+            for (WoOpStepResultDTO opStep : eligibleOpStepsForCallBoardIncrement) {
+                dashboardService.increaseCallBoardCount(opStep);
+            }
+        }
+    }
+
+    public void checkAndDecreaseWordOrderCallBoardCount(List<WoOpStepResultDTO> opStepsOfLastApprovedWorkOrder, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder) {
+        List<WoOpStepResultDTO> removedInspectionOpSteps = findOpStepsDifference(opStepsOfLastApprovedWorkOrder, opStepsOfCurrentWorkOrder);
+        if (!removedInspectionOpSteps.isEmpty()) {
+            List<WoOpStepResultDTO> followingInspectionOpSteps = getFollowingInspectionStepsAfterRemoval(removedInspectionOpSteps, opStepsOfCurrentWorkOrder);
+            validateAndRemoveInvalidCallBoardSteps(followingInspectionOpSteps, opStepsOfCurrentWorkOrder, removedInspectionOpSteps);
+        }
+    }
+
+    private List<WoOpStepResultDTO> getOpStepsOfLastApprovedWorkOrder(GWorkOrders gWorkOrders, List<String> businessUnitList) {
+        List<GWorkOrdersAudit> approvedWorkOrderAudits = workOrderDAO.getApprovedWorkOrdersAudits(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit());
+        if (approvedWorkOrderAudits.isEmpty() || approvedWorkOrderAudits.size() < 2) {
+            return new ArrayList<>();
+        }
+        long routeRevOfLastApprovedWorkOrder = approvedWorkOrderAudits.get(1).getRouteRev();
+        return workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit(), businessUnitList, routeRevOfLastApprovedWorkOrder);
+    }
+
+    public List<WoOpStepResultDTO> checkAndGetOpStepListForCallBoardIncrement(List<WoOpStepResultDTO> newAddedInspectionOpSteps, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder) {
+        List<WoOpStepResultDTO> result = new ArrayList<>();
+        for (WoOpStepResultDTO newOpStep : newAddedInspectionOpSteps) {
+            if (!isInspectionOpStep(newOpStep.getLaunchExternalType()) || "C".equals(newOpStep.getOperationStatus())) {
+                continue;
+            }
+            boolean isValidForBoardCount = isInspectionOpStepEligibleForCallBoardIncrement(opStepsOfCurrentWorkOrder, newOpStep);
+
+            if (isValidForBoardCount) {
+                result.add(newOpStep);
+            }
+        }
+        return result;
+    }
+
+    public boolean isInspectionOpStepEligibleForCallBoardIncrement(List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder, WoOpStepResultDTO inspectionOpStep) {
+
+        // Find index of current step
+        int currentIndex = -1;
+        for (int i = 0; i < opStepsOfCurrentWorkOrder.size(); i++) {
+            WoOpStepResultDTO opStepResultDTO = opStepsOfCurrentWorkOrder.get(i);
+            if (opStepResultDTO.getStepOrder() == inspectionOpStep.getStepOrder()
+                    && opStepResultDTO.getStepOrderSub() == inspectionOpStep.getStepOrderSub()
+                    && opStepResultDTO.getOperationCode().equals(inspectionOpStep.getOperationCode())) {
+                currentIndex = i;
+                break;
+            }
+        }
+
+        // Find the previous Inspection Step index
+        int prevIndex = -1;
+        for (int i = currentIndex - 1; i >= 0; i--) {
+            if (isInspectionOpStep(opStepsOfCurrentWorkOrder.get(i).getLaunchExternalType())) {
+                prevIndex = i;
+                break;
+            }
+        }
+
+        // Check in between
+        boolean isValid = true;
+        for (int i = prevIndex + 1; i < currentIndex; i++) {
+            WoOpStepResultDTO opStepResultDTO = opStepsOfCurrentWorkOrder.get(i);
+            String opType = opStepResultDTO.getLaunchExternalType();
+            if (("N".equals(opType) || "P".equals(opType)) && !"C".equals(opStepResultDTO.getOperationStatus())) {
+                isValid = false;
+                break;
+            }
+        }
+        // If two consecutive Inspection Type Steps
+        if (prevIndex > 0 && (prevIndex + 1 == currentIndex)) {
+            String opType = opStepsOfCurrentWorkOrder.get(prevIndex).getLaunchExternalType();
+            if (isInspectionOpStep(opType) && !"C".equals(opStepsOfCurrentWorkOrder.get(prevIndex).getOperationStatus())) {
+                isValid = false;
+            }
+        }
+        return isValid;
+    }
+
+    public boolean isInspectionOpStep(String launchExternalType) {
+        return "I".equals(launchExternalType) || "S".equals(launchExternalType);
+    }
+
+
+    public void validateAndRemoveInvalidCallBoardSteps(List<WoOpStepResultDTO> inspectionTypeOpSteps, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder, List<WoOpStepResultDTO> removedInspectionSteps) {
+        for (WoOpStepResultDTO step : inspectionTypeOpSteps) {
+            boolean isValidForBoardCount = isInspectionOpStepEligibleForCallBoardIncrement(opStepsOfCurrentWorkOrder, step);
+            if (!isValidForBoardCount) {
+                removedInspectionSteps.add(step);
+            }
+        }
+
+        for (WoOpStepResultDTO step : removedInspectionSteps) {
+            dashboardService.decreaseCallBoardCount(step.getWorkOrder(), step.getBusinessUnit(), step.getStepOrder(), step.getStepOrderSub());
+        }
+    }
+
+    public List<WoOpStepResultDTO> findOpStepsDifference(List<WoOpStepResultDTO> opStepList1, List<WoOpStepResultDTO> opStepList2) {
+        return opStepList1.stream()
+                .filter(step1 -> opStepList2.stream().noneMatch(step2 ->
+                        step1.getStepOrder() == step2.getStepOrder()
+                                && step1.getStepOrderSub() == step2.getStepOrderSub())
+                        && isInspectionOpStep(step1.getLaunchExternalType()))
+                .toList();
+    }
+
+    public List<WoOpStepResultDTO> getFollowingInspectionStepsAfterRemoval(List<WoOpStepResultDTO> removedInspectionSteps, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder) {
+        Set<WoOpStepResultDTO> followingInspectionSteps = new LinkedHashSet<>();
+        for (WoOpStepResultDTO removedStep : removedInspectionSteps) {
+            for (WoOpStepResultDTO currentStep : opStepsOfCurrentWorkOrder) {
+                if (isInspectionOpStep(currentStep.getLaunchExternalType())
+                        && (removedStep.getStepOrder() < currentStep.getStepOrder() ||
+                        (removedStep.getStepOrder() == currentStep.getStepOrder()
+                                && removedStep.getStepOrderSub() < currentStep.getStepOrderSub())))
+                {
+                    followingInspectionSteps.add(currentStep);
+                    break;
+                }
+            }
+        }
+        return new ArrayList<>(followingInspectionSteps);
     }
 }
 

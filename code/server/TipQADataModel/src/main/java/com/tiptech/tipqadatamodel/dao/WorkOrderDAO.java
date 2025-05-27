@@ -4211,4 +4211,16 @@ public class WorkOrderDAO extends BaseDAO {
         }
         return queryList(GWorkOrders.class, conditions);
     }
+
+    public List<GWorkOrdersAudit> getApprovedWorkOrdersAudits(String workOrder, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planApprovalStatus", "APPROVED"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "workOrderRevision"));
+        return queryList(GWorkOrdersAudit.class, conditions, orders);
+    }
 }
