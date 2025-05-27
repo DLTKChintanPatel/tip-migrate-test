@@ -347,13 +347,14 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     textBoxValueChanged(e: any) {
-       let key = e.element.id;
-       if(this.domain.currentBusinessUnitDetail[key] == e.value) {
-          this.allowEditMode = false;
-       }else{
-        this.allowEditMode = true;
-        this.domain.isEditMode = true;
-        this.domain.loginIdDataModified = true;
-       }
+        if(e.event){
+            this.currentBusinessUnitChanged();
+        }
     }
+
+    currentBusinessUnitChanged(){
+        this.domain.currentBusinessUnitDataModified = true;
+        this.dataModified();
+    }
+
 }

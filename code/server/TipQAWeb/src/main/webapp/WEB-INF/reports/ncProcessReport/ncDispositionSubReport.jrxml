@@ -7,6 +7,7 @@
 	<property name="ireport.y" value="110"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<style name="table">
 		<box>
 			<pen lineWidth="1.0" lineColor="#000000"/>
@@ -88,43 +89,53 @@
 	<detail>
 		<band height="62" splitType="Stretch">
 			<staticText>
-				<reportElement x="52" y="21" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
+				<reportElement x="10" y="15" width="121" height="20" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="75" y="45" width="56" height="14" uuid="5d9bc3e1-5add-492b-80b2-bfa92d640482"/>
+				<reportElement x="10" y="35" width="122" height="24" uuid="5d9bc3e1-5add-492b-80b2-bfa92d640482"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Quantity]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="339" y="21" width="56" height="14" uuid="20e734a4-45fe-4faa-8392-bfa7ad52ef20"/>
+				<reportElement x="339" y="15" width="56" height="20" uuid="20e734a4-45fe-4faa-8392-bfa7ad52ef20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Revision]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="320" y="45" width="75" height="14" uuid="a90f22c5-b118-4bcc-9d50-3f27477bea23"/>
+				<reportElement x="320" y="35" width="75" height="24" uuid="a90f22c5-b118-4bcc-9d50-3f27477bea23"/>
+				<textElement verticalAlignment="Middle"/>
 				<text><![CDATA[Cost of Quality]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="144" y="21" width="176" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
+				<reportElement x="144" y="15" width="176" height="20" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
 					<printWhenExpression><![CDATA[new Boolean($F{dateRev}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{dateRev}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="144" y="45" width="153" height="14" uuid="6753edcf-c39e-4680-8e5b-b7767611920d">
+				<reportElement x="144" y="35" width="153" height="24" uuid="6753edcf-c39e-4680-8e5b-b7767611920d">
 					<printWhenExpression><![CDATA[new Boolean($F{quantity}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="405" y="21" width="145" height="14" uuid="7fdd677a-7675-4e1d-87db-768bde66592d">
+				<reportElement x="405" y="15" width="145" height="20" uuid="7fdd677a-7675-4e1d-87db-768bde66592d">
 					<printWhenExpression><![CDATA[new Boolean($F{revision}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="405" y="45" width="145" height="14" uuid="00551305-4a21-4289-a759-04ebdab34bd3">
+				<reportElement x="405" y="35" width="145" height="24" uuid="00551305-4a21-4289-a759-04ebdab34bd3">
 					<printWhenExpression><![CDATA[new Boolean($F{costOfQuality}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{costOfQuality}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -135,7 +146,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="36" y="-5" width="514" height="20" backcolor="#CCCCCC" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
 			</textField>
@@ -143,97 +154,111 @@
 		<band height="28" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean($F{dispositionCode}!= null && !$F{dispositionCode}.trim().isEmpty())]]></printWhenExpression>
 			<staticText>
-				<reportElement x="52" y="0" width="79" height="14" uuid="737b09ba-21e7-4794-b883-a9610ff7ff71">
+				<reportElement x="10" y="0" width="121" height="28" uuid="737b09ba-21e7-4794-b883-a9610ff7ff71">
 					<printWhenExpression><![CDATA[$F{showDisp}]]></printWhenExpression>
 				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Disposition Code]]></text>
 			</staticText>
 			<textField>
-				<reportElement style="table_TH" x="144" y="0" width="92" height="14" uuid="e477c391-235b-4035-bf23-a0c01800f50d">
+				<reportElement style="table_TH" x="144" y="0" width="92" height="28" uuid="e477c391-235b-4035-bf23-a0c01800f50d">
 					<printWhenExpression><![CDATA[$F{showDisp}]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{dispositionCode}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="248" y="0" width="302" height="14" uuid="5df363da-1f4a-44d1-878e-039b4f8989fd">
+				<reportElement stretchType="ElementGroupHeight" x="248" y="0" width="302" height="28" uuid="5df363da-1f4a-44d1-878e-039b4f8989fd">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{dispositionDesc}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="28">
 			<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null && !$F{causeCode}.trim().isEmpty())]]></printWhenExpression>
 			<textField isBlankWhenNull="true">
-				<reportElement x="144" y="0" width="93" height="14" uuid="c73648bc-9c97-4405-8d3c-23e338f56a52">
+				<reportElement x="144" y="0" width="93" height="28" uuid="c73648bc-9c97-4405-8d3c-23e338f56a52">
 					<printWhenExpression><![CDATA[$F{showCauseCode}]]></printWhenExpression>
 				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{causeCode}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="75" y="0" width="56" height="14" uuid="51fdccae-7492-45d4-b1bc-d0dde473c00e">
+				<reportElement x="10" y="0" width="120" height="28" uuid="51fdccae-7492-45d4-b1bc-d0dde473c00e">
 					<printWhenExpression><![CDATA[$F{showCauseCode}]]></printWhenExpression>
 				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Cause Code]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="248" y="0" width="302" height="14" uuid="6fc893b1-7a9a-4b8a-9a26-491b2dc26e44">
+				<reportElement x="248" y="0" width="302" height="28" uuid="6fc893b1-7a9a-4b8a-9a26-491b2dc26e44">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{causeCodeDesc}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="28">
 			<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null && !$F{revisedBy}.trim().isEmpty())]]></printWhenExpression>
 			<textField>
-				<reportElement x="144" y="0" width="406" height="14" uuid="291703f1-648c-445b-9481-aca43fe8844f">
+				<reportElement x="144" y="0" width="406" height="28" uuid="291703f1-648c-445b-9481-aca43fe8844f">
 					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{revisedBy}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="75" y="0" width="56" height="14" uuid="fab9a4db-a33b-4a15-866b-948413b25227"/>
+				<reportElement x="10" y="0" width="120" height="28" uuid="fab9a4db-a33b-4a15-866b-948413b25227"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 		</band>
 		<band height="28">
 			<printWhenExpression><![CDATA[new Boolean($F{routeCode}!= null && !$F{routeCode}.trim().isEmpty())]]></printWhenExpression>
 			<textField>
-				<reportElement x="144" y="0" width="406" height="14" uuid="8ff7e8fe-7caa-4b00-8092-b3225e331d2f">
+				<reportElement x="144" y="0" width="406" height="28" uuid="8ff7e8fe-7caa-4b00-8092-b3225e331d2f">
 					<printWhenExpression><![CDATA[new Boolean($F{routeCode}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{routeCode}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="75" y="0" width="56" height="14" uuid="a84f70e4-7ea3-44dc-a574-eee1b269fc42"/>
+				<reportElement x="10" y="0" width="120" height="28" uuid="a84f70e4-7ea3-44dc-a574-eee1b269fc42"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Route Code]]></text>
 			</staticText>
 		</band>
 		<band height="28">
 			<printWhenExpression><![CDATA[new Boolean($F{detailTaskPlan}!= null && !$F{detailTaskPlan}.trim().isEmpty())]]></printWhenExpression>
 			<staticText>
-				<reportElement x="-1" y="0" width="238" height="14" uuid="86429bca-d3d2-42fe-bc3e-6ffbfe1d6147"/>
+				<reportElement x="10" y="0" width="226" height="28" uuid="86429bca-d3d2-42fe-bc3e-6ffbfe1d6147"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Detail Task Planning Required for this Line Item?]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="248" y="0" width="302" height="14" uuid="b015cfcf-8eff-497d-a89f-07ef3a709a2e">
+				<reportElement x="248" y="0" width="302" height="28" uuid="b015cfcf-8eff-497d-a89f-07ef3a709a2e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{detailTaskPlan}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{detailTaskPlan}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="28">
 			<printWhenExpression><![CDATA[new Boolean($F{subTierSupplier}!= null && !$F{subTierSupplier}.trim().isEmpty())]]></printWhenExpression>
 			<staticText>
-				<reportElement x="42" y="0" width="90" height="14" uuid="4287d13c-84af-4b76-882d-33771c6b1d34"/>
+				<reportElement x="10" y="0" width="120" height="28" uuid="4287d13c-84af-4b76-882d-33771c6b1d34"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<text><![CDATA[Sub Tier Supplier]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="143" y="0" width="305" height="14" uuid="cf9f3d78-37e5-482b-9843-98e8173bc748">
+				<reportElement x="143" y="0" width="407" height="28" uuid="cf9f3d78-37e5-482b-9843-98e8173bc748">
 					<printWhenExpression><![CDATA[new Boolean($F{subTierSupplier}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{subTierSupplier}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -297,7 +322,7 @@
 				<text><![CDATA[Attachments]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="-5" y="18" width="555" height="22" uuid="b26d1f1e-7b36-4918-b866-03b8283ca28a">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-5" y="18" width="555" height="22" uuid="b26d1f1e-7b36-4918-b866-03b8283ca28a">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null)]]></printWhenExpression>
@@ -314,7 +339,7 @@
 				<text><![CDATA[Investigation]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="-5" y="18" width="555" height="46" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-5" y="18" width="555" height="46" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{investigation}!= null)]]></printWhenExpression>
@@ -333,7 +358,7 @@
 				<text><![CDATA[Investigation Attachments]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="-5" y="18" width="555" height="22" uuid="b26d1f1e-7b36-4918-b866-03b8283ca28a">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-5" y="18" width="555" height="22" uuid="b26d1f1e-7b36-4918-b866-03b8283ca28a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{investigationAttachment}!= null)]]></printWhenExpression>
@@ -357,7 +382,7 @@
 				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="-5" y="19" width="555" height="22" uuid="7165d825-672e-4609-80be-a6bb631b63ef">
+				<reportElement stretchType="ElementGroupHeight" x="-5" y="19" width="555" height="22" uuid="7165d825-672e-4609-80be-a6bb631b63ef">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
 				</reportElement>
@@ -750,7 +775,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["NC Conclusion Popup"]]></textFieldExpression>
 			</textField>
@@ -778,7 +803,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement rotation="None">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Component Failure Information"]]></textFieldExpression>
 			</textField>
@@ -835,7 +860,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["NC Customer Interface Popup (2)"]]></textFieldExpression>
 			</textField>
@@ -890,7 +915,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement rotation="None">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Failure Level Popup"]]></textFieldExpression>
 			</textField>

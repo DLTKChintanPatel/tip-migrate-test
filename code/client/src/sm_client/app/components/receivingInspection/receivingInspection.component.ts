@@ -1615,7 +1615,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             'printBarcodeForEachSN':      false,
             'showSqlQueryOnReport':       false
         };
-        //.element('#RiProcessReportModal').modal('show');
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
     }
 
