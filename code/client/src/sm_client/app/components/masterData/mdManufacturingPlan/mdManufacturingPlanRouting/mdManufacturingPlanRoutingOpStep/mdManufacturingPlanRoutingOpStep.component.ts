@@ -429,7 +429,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         this.newRec = this.selectedStepIndex;
                         this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                         this.mdManufactruingPlanRoutingComponent.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
-                        this.resetRecordSubscription( this.domain.oldRouteCode.grouteCodePk, this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.domain);
+                        this.resetRecordSubscription( this.domain.oldRouteCode.grouteCodePk, this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
                 });
         }
