@@ -238,6 +238,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
@@ -245,6 +246,7 @@ import java.util.zip.ZipOutputStream;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
+import net.coobird.thumbnailator.Thumbnails;
 
 @Service(value = "WorkOrderService")
 @Scope("singleton")
@@ -3565,13 +3567,28 @@ public class WorkOrderService {
     /// Currently, visible attachment only covers images
     public List<BufferedImage> prepareVisibleAttachments(List<AttachmentResponseDTO> visibleAttachmentsList) throws IOException, SQLException {
         /// prepare / convert visible attachments list from byte[] to buffered image for report
-        List<BufferedImage> bufferedImageOfVisibleAttachmentList = new ArrayList<>();
-        for (AttachmentResponseDTO visibleAttachment : visibleAttachmentsList) {
-            InputStream inputStream = new ByteArrayInputStream(visibleAttachment.getAttachment());
-            BufferedImage bufferedImage = ImageIO.read(inputStream);
-            bufferedImageOfVisibleAttachmentList.add(bufferedImage);
-        }
-        return bufferedImageOfVisibleAttachmentList;
+        final int JASPER_MAX_WIDTH = 750;   // Slightly less than report width
+        final int JASPER_MAX_HEIGHT = 30;  // Reasonable height for report
+
+        return visibleAttachmentsList.stream()
+                .map(attachment -> {
+                    try {
+                        InputStream inputStream = new ByteArrayInputStream(attachment.getAttachment());
+                        BufferedImage originalImage = ImageIO.read(inputStream);
+
+                        if (originalImage == null) return null;
+
+                        // Pre-scale for JasperReports
+                        return Thumbnails.of(originalImage)
+                                .size(JASPER_MAX_WIDTH, JASPER_MAX_HEIGHT)
+                                .asBufferedImage();
+
+                    } catch (Exception e) {
+                        return null;
+                    }
+                })
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
     }
 
     public BigDecimal getWorkOrderStepQty(GWorkOrders workOrder, String stepOrder, String stepOrderSub, String operationCode) {
