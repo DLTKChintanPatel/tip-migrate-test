@@ -1415,7 +1415,7 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public Map<Long, List<ReceivingInspectionRecordDTO>> queryRiListPagination(List<String> buList, QueryOptionsDTO qOptions, String def1, String def2, String customer, String rStatus,
-                                                                  Map<String, String> loadOptions, Boolean exportingData, String loginId) {
+                                                                  Map<String, String> loadOptions, Boolean exportingData, String loginId, String skippable) {
         Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = new HashMap<>();
         Session session = sessionFactory.getCurrentSession();
         Long skipRows = 0L;
@@ -1478,14 +1478,21 @@ public class ReceivingDAO extends BaseDAO {
             finalRiListCTE = deduplicatedRiListCTE;
         }
 
+        if(skippable != null) {
+            CteQueryResponseDTO skippableFilteredRiListCTE = getRiListAfterSkippableFilteringCTE("SkippableFilteredRIListCTE", lockString, finalRiListCTE.getCteName(), skippable);
+            sql.append(skippableFilteredRiListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            finalRiListCTE = skippableFilteredRiListCTE;
+        }
 
 
 
 
-        CteQueryResponseDTO exportUnrestrictedInspectionListCte = getRiListAfterFilteringExportUnrestrictedCTE(lockString, initialInspectionListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
+
+        CteQueryResponseDTO exportUnrestrictedInspectionListCte = getRiListAfterFilteringExportUnrestrictedCTE(lockString, finalRiListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                 securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
 
         sql.append(exportUnrestrictedInspectionListCte.getQueryString() + NEW_LINE_SEPARATOR);
+        finalRiListCTE = exportUnrestrictedInspectionListCte;
 
         final String queryAlias = "PR";
         sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalRiListCTE.getCteName(), queryAlias));
@@ -1677,6 +1684,74 @@ public class ReceivingDAO extends BaseDAO {
         response.setCteName(cteName);
         response.setQueryString(sql.toString());
         return response;
+    }
+
+    /**
+     * Creates a CTE that filters RI records based on calculated skippable status.
+     * 
+     * This method implements the same skippable calculation logic as found in the arrayToRiRecord method
+     * (lines 1990-2025) but performs the filtering at the database level for better performance.
+     * 
+     * Skippable Logic Summary:
+     * - Only records with inspection status 'W' (Waiting) can be skippable
+     * - Record must have USE_AS_SKIP_LOT = 'T' 
+     * - Must meet ALL three criteria:
+     *   1. Skip Frequency: Either no lots skipped yet with frequency set, or current skipped < required frequency
+     *   2. Qualification: Either qual lots completed >= required, or no qualification requirements
+     *   3. Time Override: Either no time limits set, or current date minus override days < last inspection
+     * 
+     * @param cteName The name for this CTE
+     * @param lockString Database lock hint (unused in this CTE but kept for consistency)
+     * @param sourceCte The name of the source CTE to filter from
+     * @param skippable The skippable value to filter by ('T' for skippable, 'F' for non-skippable)
+     * @return CteQueryResponseDTO containing the CTE name and SQL query string
+     */
+    public CteQueryResponseDTO getRiListAfterSkippableFilteringCTE(String cteName, String lockString, String sourceCte, String skippable) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" ").append(cteName).append(" AS ( \n");
+        sql.append("    SELECT * \n");
+        sql.append("    FROM ").append(sourceCte).append(" t ").append(lockString).append(" \n");
+        sql.append("    WHERE ( \n");
+        
+        // Calculate skippable flag based on inspection skip lot logic
+        // This mirrors the logic from arrayToRiRecord method (lines 1990-2025)
+        sql.append("        CASE \n");
+        sql.append("            WHEN t.INSP_STATUS = 'W' THEN \n");
+        sql.append("                CASE \n");
+        sql.append("                    WHEN t.USE_AS_SKIP_LOT = 'T' AND \n");
+        
+        // CONDITION 1: Skip frequency criteria
+        sql.append("                         ((COALESCE(t.LOTS_SKIPPED, 0) = 0 AND COALESCE(t.SKIP_FREQUENCY, 0) > 0) \n");
+        sql.append("                          OR (t.LOTS_SKIPPED IS NOT NULL AND t.SKIP_FREQUENCY IS NOT NULL AND t.LOTS_SKIPPED < t.SKIP_FREQUENCY)) AND \n");
+        
+        // CONDITION 2: Qualification requirements  
+        sql.append("                         ((t.QUAL_LOTS_COMPL IS NOT NULL AND t.QUAL_LOTS_REQ IS NOT NULL AND t.QUAL_LOTS_COMPL >= t.QUAL_LOTS_REQ) \n");
+        sql.append("                          OR (t.QUAL_LOTS_COMPL IS NULL AND (t.QUAL_LOTS_REQ IS NULL OR t.QUAL_LOTS_REQ = 0))) AND \n");
+        
+        // CONDITION 3: Time-based override criteria
+        sql.append("                         ((t.LAST_INSPECTION IS NULL OR t.OVERRIDE_DAYS IS NULL OR \n");
+        
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            // For SQL Server: use DATEADD to subtract override days from current date
+            sql.append("                           DATEADD(day, -t.OVERRIDE_DAYS, GETDATE()) < t.LAST_INSPECTION)) \n");
+        } else {
+            // For Oracle: use SYSDATE arithmetic to subtract override days
+            sql.append("                           SYSDATE - t.OVERRIDE_DAYS < t.LAST_INSPECTION)) \n");
+        }
+        
+        // Return 'T' if all conditions are met, 'F' otherwise
+        sql.append("                    THEN 'T' \n");
+        sql.append("                    ELSE 'F' \n");
+        sql.append("                END \n");
+        // Non-waiting records are never skippable
+        sql.append("            ELSE 'F' \n");
+        sql.append("        END \n");
+        
+        // Filter to only return records matching the requested skippable status
+        sql.append("    ) = '").append(skippable).append("' \n");
+        sql.append(") \n");
+
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
     private void riSelect(StringBuilder sql){
