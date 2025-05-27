@@ -191,11 +191,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType == "dataRow") {
-                if(e.row.data.cdatetime) {
-                    e.editorOptions.disabled = true;
-                } else {
-                    e.editorOptions.disabled = false;
-                }
+                e.editorOptions.disabled = e.row.data.cdatetime ? true : false;
             }
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = (args) => {
