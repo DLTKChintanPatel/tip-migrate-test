@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
@@ -11,13 +11,12 @@ import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'action-form-view',
     templateUrl: './actionFormView.html'
 })
-export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;
     angularDataService: AngularDataService;
     domain: ActionDomain;
@@ -27,14 +26,6 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
     record: any;
     vari: any[];
     readOnly: boolean;
-
-    // Action form field labels - default values
-    ACTION_CODE_LABEL = 'Action Code';
-    DESCRIPTION_LABEL = 'Description';
-    REPLACEMENT_ACTION_LABEL = 'Replacement Action';
-    BUSINESS_UNIT_LABEL = 'Business Unit';
-    REVISED_BY_LABEL = 'Revised By';
-    DATE_REVISED_LABEL = 'Date Revised';
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
@@ -47,40 +38,11 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
         this.domain = actionDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        
-        // Initialize language object
-        this.vari = this.angularDataService.returnLanguage();
         this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
-        
-        // Always load the language settings
-        this.vari = this.angularDataService.returnLanguage();
-        
-        // Subscribe to domain events
-        this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            // When creating a new record, we want to ensure the language object is available
-            this.vari = this.angularDataService.returnLanguage();
-            
-            // Initialize a new record with the current user data
-            this.record = this.domain.getNewRecord(this.userData);
-            
-            // Force component readOnly state to be set correctly for new records
-            this.recordChanged(this.record);
-        });
-    }
-    
-    ngAfterViewInit(): void {
-        // If we need to initialize a new record at startup, do it here
-        if (this.domain && this.domain.isNewRecord()) {
-            // Use a timeout to ensure the view is ready
-            setTimeout(() => {
-                this.record = this.domain.getNewRecord(this.userData);
-                this.recordChanged(this.record);
-            }, 0);
-        }
     }
 
     ngOnDestroy(): void {
@@ -154,18 +116,11 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
         return true;
     }
 
-
     recordChanged(record: any) {
         this.record = record;
-
-        // Initialize default field values for new records if missing
-        if (this.domain.isNewRecord() && objectIsEmpty(record)) {
-            this.record = this.domain.getNewRecord(this.userData);
-        }
-
         this.readOnly = 
             this.domain.isViewOnly() 
             || (objectIsEmpty(record) && !this.domain.isNewRecord())
-            || (record.businessUnit && record.businessUnit != this.userData.businessUnit);
+            || record.businessUnit != this.userData.businessUnit;
     }
 }
