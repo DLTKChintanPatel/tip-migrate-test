@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -44,7 +43,12 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.HashMap;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -411,6 +415,16 @@ public class RiRecordDAO extends BaseDAO{
             session.save(riRecordAudit);
     }
 
+    public void appendSortOptionForSqlSelect(StringBuilder sql, ArrayList<Pair<String, String>> sortOptions) {
+        for (int i = 0; i< sortOptions.size(); i++) {
+            String sortSelector = sortOptions.get(i).getLeft();
+            String sortOrder = sortOptions.get(i).getRight();
+            Map<String, String> columnInfo = ReceiverNumberFindFromColumns.getMappedColumn(sortSelector);
+            sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "RI_RECORD", i == 0));
+            sql.append("\n");
+        }
+    }
+
     public void appendRiRecordColumnNameForSqlSelect(StringBuilder sql) {
         sql.append("RI_RECORD.RISN, ");
         sql.append("RI_RECORD.RECEIVER_NUM, ");
@@ -691,13 +705,7 @@ public class RiRecordDAO extends BaseDAO{
         if(isListNullOrEmpty(sortOptions)) {
             sql.append("ORDER BY RI_RECORD_PK DESC \n");
         } else {
-            for (int i = 0; i< sortOptions.size(); i++) {
-                String sortSelector = sortOptions.get(i).getLeft();
-                String sortOrder = sortOptions.get(i).getRight();
-                Map<String, String> columnInfo = ReceiverNumberFindFromColumns.getMappedColumn(sortSelector);
-                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "RI_RECORD", i == 0));
-                sql.append("\n");
-            }
+            appendSortOptionForSqlSelect(sql, sortOptions);
         }
         if(exportingData != null && !exportingData) {
             paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
