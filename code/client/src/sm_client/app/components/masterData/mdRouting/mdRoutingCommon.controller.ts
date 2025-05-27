@@ -1,14 +1,11 @@
 'use strict';
 import $log from 'hlog';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
 
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { map } from 'rxjs/operators';
 import { MdRoutingDomain } from './mdRouting.domain';
 

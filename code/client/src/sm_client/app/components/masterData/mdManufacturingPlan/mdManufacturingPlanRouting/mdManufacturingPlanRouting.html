@@ -23,6 +23,18 @@
         </div>
         <div class="col-md-2">
             <div class="pull-right">
+                <button id='lockRecordBtn' 
+                class="btn btn-primary" attr.title="{{mfgRoutingDomain.recordLockStatusMessage}}" 
+                [hidden]="mfgRoutingDomain.lockedSn == 0 && !mfgRoutingDomain.lockedByOther || planAccessType != 'E'" 
+                [disabled] = "isNullOrEmpty(domain.routingData)">
+                    <i class="fa fa-lock fa-lg"></i>
+            </button>
+            <button id='lockRecordBtn' 
+                class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+                [hidden]="(mfgRoutingDomain.lockedSn != 0 || mfgRoutingDomain.lockedByOther) && planAccessType == 'E'" 
+                [disabled] = "isNullOrEmpty(domain.routingData)">
+                    <i class="fa fa-unlock fa-lg"></i>
+            </button> 
                 <button id='mdManufacturingPlanRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>

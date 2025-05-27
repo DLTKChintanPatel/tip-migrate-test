@@ -399,6 +399,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.lockRecord(this.specInstSn, this.parentVm.domain);
         } else if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.OP) {
             this.lockRecord(this.parentObject.goperationPk, this.parentVm.domain);
+        } else if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.RO) {
+            this.lockRecord(this.parentObject.grouteCodePk, this.parentVm.mfgRoutingDomain);
         }
     }
 
@@ -407,6 +409,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.unlockRecord(this.specInstSn, this.parentVm.domain);
         } else if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.OP) {
             this.unlockRecord(this.parentObject.goperationPk, this.parentVm.domain);
+        } else if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.RO) {
+            this.unlockRecord(this.parentObject.grouteCodePk, this.parentVm.mfgRoutingDomain);
         }
     }
 
