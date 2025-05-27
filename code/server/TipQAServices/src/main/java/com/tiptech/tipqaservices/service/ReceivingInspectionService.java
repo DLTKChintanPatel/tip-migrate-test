@@ -1400,7 +1400,8 @@ public class ReceivingInspectionService {
                 req.getrStatus(),
                 req.getLoadOptions(),
                 req.getExportingData(),
-                userInfo.getLoginId()
+                userInfo.getLoginId(),
+                skippable
 
         );
         // clear duplicates
