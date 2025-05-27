@@ -3032,6 +3032,9 @@ public class InterfaceToTipQaDataService {
                     if (responseStgWorkOrder && hasSavedWorkOrder) {
                         stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
                     }
+                    if (hasSavedWorkOrder) {
+                        decreaseWorkOrderCallBoardCount(workOrder);
+                    }
                 } else {
                     stgWorkOrder.setrStatus("E");
                     ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
@@ -11357,5 +11360,11 @@ stgSpecificCriteria.getSiteCode() : null,
             recordStatus = "Skipped, No Change";
         }
         return recordStatus;
+    }
+
+    private void decreaseWorkOrderCallBoardCount(GWorkOrders workOrder) {
+        if ("CMP".equals(workOrder.getWorkOrderStatus()) || "CLS".equals(workOrder.getWorkOrderStatus())) {
+            dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        }
     }
 }

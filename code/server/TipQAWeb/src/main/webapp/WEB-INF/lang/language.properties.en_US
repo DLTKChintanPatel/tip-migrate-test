@@ -12301,4 +12301,6 @@ SHELF_LIFE_WIP_EXPIRED = The Inventory Item Number Shelf Life WIP Expiration Dat
 THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES = The Remaining Cooler Minutes (%1%) is less than the Cooler Life Warning Minutes (%2%).
 CLAUSE_CODE = Clause Code
 SUBST_PART_REV_REQUIRED = Please enter a Substitute Part Revision before continuingLOCAL_TIME=local time
+LOCAL_TIME=local time
+THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS = The deletion/removal of the valid Approval Group shall remove all associated Work Order Callboard Records. Do you wish to continue?
 DELIVERY_ACTIVITY=Delivery Activity
