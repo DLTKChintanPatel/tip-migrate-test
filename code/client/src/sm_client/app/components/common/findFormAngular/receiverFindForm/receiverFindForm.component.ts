@@ -408,11 +408,7 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     performReceiverNumberQuery(params: FindFormReceiverRequestDTO) {
-<<<<<<< Updated upstream
-		firstValueFrom(this.angularDataService.findReceiverList(params)).then((data) => {
-=======
 		return firstValueFrom(this.angularDataService.getReceiverListWithPagination(params)).then((data) => {
->>>>>>> Stashed changes
 			if (data.message) {
 				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
 				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
