@@ -26,10 +26,13 @@
             <span style="white-space:nowrap; display:inline-block" class="pull-right" style="padding-bottom: 10px">
                 <button id='supplierMasterButton5' class="btn btn-md btn-sm btn-primary" *ngIf="domain.doneReturn" [disabled]="domain.dataEdited" (click)="goDone()"> {{ vari[0].DONE }}</button>
                 <button id='supplierMasterButton6' class="btn btn-default" attr.title="{{vari[0].AUDIT_TRAIL}}"  (click)="openAuditTrail()" [disabled]="isAuditHistoryDisabled()"><i class="fa fa-history"></i></button>
-                <button id='supplierMasterButton7' class="btn btn-default" attr.title="{{vari[0].FIRST_SUPPLIER}}" [disabled]="domain.dataEdited || !hasPrevSup()" (click)="moveToFirstSupplier()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='supplierMasterButton8' class="btn btn-default" attr.title="{{vari[0].PREVIOUS_SUPPLIER}}" [disabled]="domain.dataEdited || !hasPrevSup()" (click)="moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                <button id='supplierMasterButton9' class="btn btn-default" attr.title="{{vari[0].NEXT_SUPPLIER}}" [disabled]="domain.dataEdited || !hasNextSup()" (click)="moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                <button id='supplierMasterButton10' class="btn btn-default" attr.title="{{vari[0].LAST_SUPPLIER}}" [disabled]="domain.dataEdited || !hasNextSup()" (click)="moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
+                    [lang]="vari[0]"
+                    [currentGridState]="domain.gridStateInfo"
+                    [allowPrevious]="!domain.dataEdited"
+                    [allowNext]="!domain.dataEdited"
+                    (onNavigation)="setDataOnNavigation($event)">
+                </tip-nav-bar>
                 <button id='supplierMasterButton11' class="btn btn-primary" type="button" name="button" [hidden]="!viewReactivateButton()"  [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.accessMap.qic == 'V'" (click)="reactivateSupplier()">{{vari[0].REACTIVATE}}</button>
                 <button id='supplierMasterButton12' class="btn btn-default" attr.title="{{vari[0].CREATE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.dataEdited || domain.accessMap.qic == 'V'" (click)="createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
                 <button id='supplierMasterButton13' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E'  || domain.dataEdited || domain.currentSupplier == null || domain.viewOnly || domain.currentSupplier?.businessUnit != userData.businessUnit || domain.accessMap.qic == 'V'" [hidden]="domain.currentSupplier?.rStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
