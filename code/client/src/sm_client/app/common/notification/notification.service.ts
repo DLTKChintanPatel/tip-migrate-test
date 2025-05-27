@@ -13,7 +13,12 @@ export class NotificationService implements OnDestroy {
     connected: boolean;
     // Array to track all subscribers for proper cleanup
     TopicSubscibers: any;
-
+    private readonly mfgRoutingRoutes = [
+        'MdManufacturingPlanRoutingRoute',
+        'MdManufacturingPlanRoutingOpStep',
+        'MdManufacturingPlanRoutingApprovals',
+        'mdManufacturingPlanRouting'
+    ];
     constructor() {
         let host = window.location.host;
         host = environment.production ? host: 'localhost:8080';
@@ -74,9 +79,10 @@ export class NotificationService implements OnDestroy {
     }
 
     topicSubscribe(topic, scope) {
+        const domain = this.getDomainForScope(scope);
         let subscriptionId = this.ws.subscribe(`/topics/${topic}`, (data) => {
             console.log("Websocket: subscribed");
-            scope.onNotificationArrived(JSON.parse(data.body), topic, scope.domain);
+            scope.onNotificationArrived(JSON.parse(data.body), topic, domain);
         });
         let sub = this.getSubscription(topic, scope);
         if (sub) {
@@ -112,6 +118,13 @@ export class NotificationService implements OnDestroy {
                 }
             }
         }
+    }
+
+    getDomainForScope(scope: any): any {
+        if (this.mfgRoutingRoutes.includes(scope.name)) {
+            return scope.mfgRoutingDomain;
+        }
+        return scope.domain;
     }
     
     // MEMORY LEAK FIX: Implement unsubscribeAll method for component cleanup
