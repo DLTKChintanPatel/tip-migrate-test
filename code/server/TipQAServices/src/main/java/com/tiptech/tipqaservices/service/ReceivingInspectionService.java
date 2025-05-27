@@ -1391,7 +1391,6 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        //List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
         Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = receivingDAO.queryRiListPagination(
                 buList,
                 qOptions,
