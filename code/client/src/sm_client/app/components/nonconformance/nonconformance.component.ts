@@ -3309,10 +3309,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
          }
     }
 
-    hidden(): boolean {
-       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.nonconformance.nclist';
-	}
-
     promptUserForTaskPlanCopy(selected: any, newNcQty: number, isLetterSplit: boolean): void {
         // prompt user for task planning copy based on nc type setup
         this.domain.copyNcTaskPlan = false;

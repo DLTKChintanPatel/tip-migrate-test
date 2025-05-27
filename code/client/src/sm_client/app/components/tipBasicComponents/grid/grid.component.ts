@@ -1,7 +1,7 @@
-import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject } from '@angular/core';
 import lodash from 'lodash';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { TipGridConfigPreparationParams, TipGridConfig, TipGridRowCickTrackerType, TipPaginatedGridStateInfo, TipPaginatedGridRowMetaData } from './grid.types';
+import { TipGridConfigPreparationParams, TipGridConfig, TipGridRowCickTrackerType, TipPaginatedGridStateInfo, TipPaginatedGridRowMetaData, TipPaginationQueryFunction } from './grid.types';
 import { GridHelper } from './gridHelper.util';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxDateBox from 'devextreme/ui/date_box';
@@ -16,6 +16,8 @@ import $log from 'hlog'
 import { isSubset, listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { QueryBuilderQueryType } from '../query-builder/query-builder.types';
 import CustomStore from 'devextreme/data/custom_store';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export type TipGridDxTemplates = {
 	templateName: string,
@@ -46,6 +48,7 @@ export class GridComponent implements OnInit, OnChanges {
 	onHeaderSelectionChangedFunc?: Function;
 	performTaskAfterQueryFunc?: Function;
 	selectionOnGoing: boolean = false;
+	readonly messageDialogBoxService = inject(MessageDialogBoxService);
 
 	constructor() {}
 
@@ -315,7 +318,17 @@ export class GridComponent implements OnInit, OnChanges {
 			},
 		}
 
-		config.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
+		config.onExporting = (e) => {
+			if (!e.component.getVisibleRows()?.length) {
+				this.messageDialogBoxService.show("NO_DATA_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
+				e.cancel = true;
+			} else if (e.selectedRowsOnly && !e.component.getSelectedRowKeys?.length) {
+				this.messageDialogBoxService.show("RECORD_SELECTION_REQUIRED_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
+				e.cancel = true;
+			} else {
+				GridHelper.handleExporting(e, (value) => this.isExporting = value);
+			}
+		}
 
 		if (isMultiSelect) {
 			config.selection = {
@@ -360,7 +373,8 @@ export class GridComponent implements OnInit, OnChanges {
 		this.updateGridCurrentStateMetaData(dataGrid);
 
 		if (this.currentGridState.isGridRowDeletionPerformed) {
-			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
+			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
+				&& this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex)?.length) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
 				this.currentGridState.isGridRowDeletionPerformed = false;
@@ -371,7 +385,8 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 		
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.selectedHeaderRow) {
-			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex) {
+			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
+				&& this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex)?.length) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
 			} else {
 				this.currentGridState.listQueryInitiated = false;
@@ -448,7 +463,7 @@ export class GridComponent implements OnInit, OnChanges {
 				rowData: e.data
 			}
 
-			if (this.rowClickTracker && this.rowClickTracker.clickTimerId && this.rowClickTracker.lastRowClickedId === e.key) {
+			if (this.rowClickTracker?.clickTimerId && this.rowClickTracker.lastRowClickedId === e.key) {
 				clearTimeout(this.rowClickTracker.clickTimerId);
 				this.rowClickTracker = {};
 				if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -548,6 +563,9 @@ export class GridComponent implements OnInit, OnChanges {
 
 		if (listNullOrEmpty(this.currentGridState.allSelectedRows)) {
 			const newRowIndex = deletedRow.rowIndex > 0 ? deletedRow.rowIndex - 1 : 0; 
+			if (!pageData.get(deletedRow.pageIndex)?.length) {
+				return;
+			}
 			const recordToBeSelected = pageData.get(deletedRow.pageIndex)[newRowIndex];
 			const recMetaData: TipPaginatedGridRowMetaData = {
 				rowKey: recordToBeSelected[this.currentGridState.rowKeyProperty],
@@ -735,7 +753,7 @@ export class GridComponent implements OnInit, OnChanges {
 		return dataGrid.getRowIndexByKey(focusedRowData);
 	}
 
-	setupCustomStoreForQuery(key: string, params: QueryBuilderQueryType, queryFunc: Function): CustomStore {
+	setupCustomStoreForQuery(key: string, params: QueryBuilderQueryType, queryFunc: TipPaginationQueryFunction): CustomStore {
 		if (this.gridHelper && (!this.currentGridState || (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad))) {
 			sessionStorage.removeItem(this.gridHelper.genericConfigName);
 		}

@@ -5,6 +5,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public enum SmRecordColumns {
+    // supplierStatus and mrp_Status fields are not included here as they can be set conditionally from either G_VENDOR or SR_STAT_CHANGE tables.
+    // These two fields are handled separately via modifyFilterString and modifySortQueryString functions.
     supplier (Map.of("dbName", "G_VENDOR", "columnName1", "V_NUMBER")),
     siteCode (Map.of("dbName", "G_VENDOR_SITES", "columnName1", "SITE_CODE")),
     supplierName (Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME")),
