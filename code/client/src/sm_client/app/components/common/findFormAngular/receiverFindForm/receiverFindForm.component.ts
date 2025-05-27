@@ -35,7 +35,7 @@ export class ReceiverFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldownComponent : TipInfoDrilldownComponent;
     receiverFindFormCustomStore: CustomStore;
-    
+
     parentScope?: any;
     isSupplierReadOnly: boolean;
     isDataCompletedCheckDisabled: boolean;
@@ -278,7 +278,7 @@ export class ReceiverFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = this.getCustomStoreForReceiverNumberQuery(params);
         this.findFormComponent.navigateToListTab();
-            
+
     }
 
     receiverGridClickOK() {
@@ -408,15 +408,7 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     performReceiverNumberQuery(params: FindFormReceiverRequestDTO) {
-<<<<<<< HEAD
-		return firstValueFrom(this.angularDataService.findReceiverList(params)).then((data) => {
-=======
-<<<<<<< Updated upstream
-		firstValueFrom(this.angularDataService.findReceiverList(params)).then((data) => {
-=======
 		return firstValueFrom(this.angularDataService.getReceiverListWithPagination(params)).then((data) => {
->>>>>>> Stashed changes
->>>>>>> development/enosis/diganta/2243958-pagination-receiver-find-form-server
 			if (data.message) {
 				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
 				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -426,14 +418,14 @@ export class ReceiverFindFormComponent implements OnInit {
 				"data":       data.receiverList,
 				"totalCount": data.totalCount
 			});
-			
+
 		}).catch(err => {
 			console.log(err);
 			return Promise.resolve({
 				"data":       [],
 				"totalCount": 0
 			});
-		});  
+		});
 	}
 }
 
