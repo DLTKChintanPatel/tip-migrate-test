@@ -776,7 +776,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     changeAppr(): void {
         if ( !this.ApprUserName && !this.ApprPassword ) {
 			hideModal('#changeApprovalModel');
-            this.warningMessage = "Please enter a valid login and Password combination before continuing.";
+            this.warningMessage = this.vari[0].INVALID_LOGIN_CREDENTIAL;
 			this.showCaApprovalsWarning(this.warningMessage);
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
@@ -808,8 +808,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                             }
                         } else {
                             hideModal('#changeApprovalModel');
-                            this.warningMessage = "Please enter a valid Login ID and Password Combination before continuing";
-                            this.showCaApprovalsWarning(this.warningMessage);
+                            this.warningMessage = this.vari[0].INVALID_LOGIN_CREDENTIAL;
+							this.showCaApprovalsWarning(this.warningMessage);
                             this.apprModelClear();
                         }
                     }
