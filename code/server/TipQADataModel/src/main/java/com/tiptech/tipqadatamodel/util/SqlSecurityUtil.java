@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -34,10 +35,10 @@ public class SqlSecurityUtil {
      * @param querySQL the SQL query to validate
      * @return ValidationResult containing validation status and sanitized query
      */
-    public static ValidationResult validateSelectQuery(String querySQL) {
+    public static SqlValidationResult validateSelectQuery(String querySQL) {
         if (querySQL == null || querySQL.trim().isEmpty()) {
             logger.warn("Empty or null SQL query provided");
-            return new ValidationResult(false, "Query cannot be empty", null);
+            return new SqlValidationResult(false, "Query cannot be empty", null);
         }
         
         String trimmedQuery = querySQL.trim();
@@ -46,37 +47,37 @@ public class SqlSecurityUtil {
         // Only allow SELECT statements
         if (!lowerCaseQuery.startsWith("select")) {
             logger.warn("Non-SELECT query attempted: {}", lowerCaseQuery.substring(0, Math.min(50, lowerCaseQuery.length())));
-            return new ValidationResult(false, "Only SELECT queries are allowed", null);
+            return new SqlValidationResult(false, "Only SELECT queries are allowed", null);
         }
         
         // Check for forbidden keywords
         for (String keyword : FORBIDDEN_KEYWORDS) {
             if (lowerCaseQuery.contains(keyword)) {
                 logger.warn("Forbidden keyword '{}' found in query", keyword);
-                return new ValidationResult(false, "Query contains forbidden keyword: " + keyword, null);
+                return new SqlValidationResult(false, "Query contains forbidden keyword: " + keyword, null);
             }
         }
         
         // Block multiple statements (semicolon followed by non-whitespace)
         if (lowerCaseQuery.matches(".*;\\s*\\w+.*")) {
             logger.warn("Multiple statements detected in query");
-            return new ValidationResult(false, "Multiple statements are not allowed", null);
+            return new SqlValidationResult(false, "Multiple statements are not allowed", null);
         }
         
         // Block common SQL injection patterns
         if (containsSqlInjectionPatterns(lowerCaseQuery)) {
             logger.warn("SQL injection pattern detected in query");
-            return new ValidationResult(false, "Query contains potentially malicious patterns", null);
+            return new SqlValidationResult(false, "Query contains potentially malicious patterns", null);
         }
         
         // Additional validation for dangerous string manipulations
         if (containsDangerousStringPatterns(lowerCaseQuery)) {
             logger.warn("Dangerous string pattern detected in query");
-            return new ValidationResult(false, "Query contains dangerous string patterns", null);
+            return new SqlValidationResult(false, "Query contains dangerous string patterns", null);
         }
         
         logger.debug("Query validation successful");
-        return new ValidationResult(true, "Query is valid", trimmedQuery);
+        return new SqlValidationResult(true, "Query is valid", trimmedQuery);
     }
     
     /**
@@ -104,32 +105,5 @@ public class SqlSecurityUtil {
                query.matches(".*0x[0-9a-f]+.*") ||
                query.contains("cast(") ||
                query.contains("convert(");
-    }
-    
-    /**
-     * Result class for validation operations
-     */
-    public static class ValidationResult {
-        private final boolean valid;
-        private final String message;
-        private final String sanitizedQuery;
-        
-        public ValidationResult(boolean valid, String message, String sanitizedQuery) {
-            this.valid = valid;
-            this.message = message;
-            this.sanitizedQuery = sanitizedQuery;
-        }
-        
-        public boolean isValid() {
-            return valid;
-        }
-        
-        public String getMessage() {
-            return message;
-        }
-        
-        public String getSanitizedQuery() {
-            return sanitizedQuery;
-        }
     }
 }
