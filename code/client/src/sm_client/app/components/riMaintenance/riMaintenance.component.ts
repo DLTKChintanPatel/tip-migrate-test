@@ -383,12 +383,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.domain.queryCheckBoxData.completedSourceInspection = false;
     }
 
-    openSourceCreateForm() {
-        this.sourceCreateModal.loadComponent().then(element => {
-            element.openSourceCreateModal();
-        })
-    }
-
     setEditorConfigDocRev(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 450;

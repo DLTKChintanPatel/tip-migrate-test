@@ -124,7 +124,7 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
         if (this.domain.currentBuRecord) {
             if (this.domain.currentBuRecord.buIsMasterBu && this.domain.currentBuRecord.buIsMasterBu == "T") {
                 this.currentBuType = "MASTER";
-            } else if (this.domain.currentBuRecord.parentBu && this.domain.currentBuRecord.parentBu != null && this.domain.currentBuRecord.parentBu != "") {
+            } else if (this.domain.currentBuRecord.parentBu && this.domain.currentBuRecord.parentBu != null && this.domain.currentBuRecord.parentBu != "" && this.domain.currentBuRecord.parentBu != this.domain.currentBuRecord.businessUnit) {
                 this.currentBuType = "CHILD";
             } else {
                 this.currentBuType = "STANDALONE";

@@ -3032,6 +3032,9 @@ public class InterfaceToTipQaDataService {
                     if (responseStgWorkOrder && hasSavedWorkOrder) {
                         stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
                     }
+                    if (hasSavedWorkOrder) {
+                        decreaseWorkOrderCallBoardCount(workOrder);
+                    }
                 } else {
                     stgWorkOrder.setrStatus("E");
                     ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
@@ -7478,10 +7481,6 @@ public class InterfaceToTipQaDataService {
         if(itemMaster != null) {
             defaultReceiverData.put("partGroup", itemMaster.getPartGroup());
         }
-
-        if("T".equals(riSetup.getIgnorePartRev())) {
-            defaultReceiverData.put("partRev", riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
-        }
         return defaultReceiverData;
     }
 
@@ -7507,10 +7506,6 @@ public class InterfaceToTipQaDataService {
 
         if(isNullorEmpty(riRecord.getPartGroup())) {
             riRecord.setPartGroup(defaultReceiverValues.get("partGroup"));
-        }
-
-        if(isNullorEmpty(riRecord.getPartRevision())) {
-            riRecord.setPartRevision(defaultReceiverValues.get("partRev"));
         }
     }
     private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {
@@ -11365,5 +11360,11 @@ stgSpecificCriteria.getSiteCode() : null,
             recordStatus = "Skipped, No Change";
         }
         return recordStatus;
+    }
+
+    private void decreaseWorkOrderCallBoardCount(GWorkOrders workOrder) {
+        if ("CMP".equals(workOrder.getWorkOrderStatus()) || "CLS".equals(workOrder.getWorkOrderStatus())) {
+            dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        }
     }
 }

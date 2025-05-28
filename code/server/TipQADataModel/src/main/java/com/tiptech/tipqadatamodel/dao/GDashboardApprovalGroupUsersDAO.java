@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1229,6 +1230,15 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return gWorkOrderCallBoardList;
     }
 
+    @Transactional
+    public List<GWorkOrderCallBoard> getActiveCallBoardRecordsByApprovalGroup(String approvalGrp, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGrp));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        List<GWorkOrderCallBoard> gWorkOrderCallBoardList = queryList(GWorkOrderCallBoard.class, conditions);
+        return gWorkOrderCallBoardList;
+    }
 
     public Map<String, DashboardCallBoardCountDTO> getApprovalGroupCallBoardCount(Session session, List<String> approvalGroups,
                                                                            String businessUnit) {

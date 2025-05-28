@@ -95,6 +95,7 @@ import static java.util.Objects.isNull;
 public class QueryService {
 
     final static Logger logger = LogManager.getLogger(QueryService.class);
+    private static final String HOST_LAST_IMPORT_DATE = "HOST_LAST_IMPORT_DATE";
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -823,7 +824,7 @@ public class QueryService {
         StringBuilder newCrit = new StringBuilder(200);
         newCrit.append(" ").append(isFirst ? "" : relation).append(" ");
 
-        varCnt = buildCriteriaString(colName, op, value, template, newCrit, varCnt, dates, key, today, newSelect);
+        varCnt = buildCriteriaString(colName, op, value, template, newCrit, varCnt, dates, key, today, newSelect, dto);
 
         newCrit.append(" ");
         criteria.add(newCrit.toString());
@@ -901,6 +902,9 @@ public class QueryService {
 
         Map<String, Date> dates = result.getDates();
         for(String key : dates.keySet()) {
+            if (result.shouldSkipUtcConversion(key)) {
+                continue;
+            }
             String buTimeZoneId = businessUnitDAO.getBuTimeZone(userInfo.getBusinessUnit());
             Date utcDate = dateUtils.convertToTimeZone(dates.get(key), buTimeZoneId, "UTC");
             dates.put(key, utcDate);
@@ -1597,11 +1601,11 @@ public class QueryService {
     }
 
     public int buildCriteriaString(String colName, QOperation op, List values, String template, StringBuilder crit) throws Exception {
-        return buildCriteriaString(colName, op, values, template, crit, 0, null, null, null, null);
+        return buildCriteriaString(colName, op, values, template, crit, 0, null, null, null, null, null);
     }
 
     private int buildCriteriaString(String colName, QOperation op, List values, String template, StringBuilder crit, int varCnt,
-                                      Map<String, Date> dates, String key, Date today, SelectDTO newSelect ) throws Exception {
+                                      Map<String, Date> dates, String key, Date today, SelectDTO newSelect, QueryOptionsDTO dto ) throws Exception {
         String opGroup = op.getqOpGroupName();
 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && values != null
@@ -1647,6 +1651,7 @@ public class QueryService {
                             case 1:
                                 temp = dateres.get(0);
                             default:
+                                checkAndAddSkipUtcConversionKeys(colName, dto, temp, temp2);
                                 break;
                         }
 
@@ -1685,5 +1690,24 @@ public class QueryService {
             sortedQfields.forEach(qField -> sortedQFieldList.add(qField));
         });
         return sortedQFieldList;
+    }
+
+    private void checkAndAddSkipUtcConversionKeys(String colName, QueryOptionsDTO dto, String temp, String temp2) {
+        if (isNull(dto)) {
+            return;
+        }
+
+        String[] colValues = colName.split("[.]");
+        if (colValues.length == 2 && HOST_LAST_IMPORT_DATE.equals(colValues[1])) {
+            if (!isNull(temp) && !temp.isEmpty()) {
+                String keyName = temp.startsWith(":") ? temp.substring(1) : temp;
+                dto.addSkipUtcConversionKey(keyName);
+            }
+
+            if (!isNull(temp2) && !temp2.isEmpty()) {
+                String keyName = temp2.startsWith(":") ? temp2.substring(1) : temp2;
+                dto.addSkipUtcConversionKey(keyName);
+            }
+        }
     }
 }

@@ -9,8 +9,8 @@ import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/g
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
-import { RiMasterRelationFormView } from './riMasterRelationSkipLot.component';
-import { riMasterRelationFormViewState } from './riMasterRelationSkipLot.state';
+import { RiMasterRelationSkipLot } from './riMasterRelationSkipLot.component';
+import { riMasterRelationSkipLotState } from './riMasterRelationSkipLot.state';
 
 @NgModule({
     imports: [
@@ -24,13 +24,13 @@ import { riMasterRelationFormViewState } from './riMasterRelationSkipLot.state';
         TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
-                riMasterRelationFormViewState
+                riMasterRelationSkipLotState
             ]
         }),
         TipInfoDrilldownModule
     ],
-    declarations: [RiMasterRelationFormView],
+    declarations: [RiMasterRelationSkipLot],
 })
-class RiMasterRelationFormViewModule { }
+class RiMasterRelationSkipLotModule { }
 
-export { RiMasterRelationFormViewModule };
+export { RiMasterRelationSkipLotModule };

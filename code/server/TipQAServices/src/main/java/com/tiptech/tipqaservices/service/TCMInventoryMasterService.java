@@ -2260,9 +2260,9 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getManufactureDate())) {
             inventory.setManufactureDate(req.getManufactureDate());
-            if (!isNullorEmpty(inventory.getPartNumber())) {
+            if (!isNullorEmpty(inventory.getPartNumber()) && !isNull(req.getManufactureDateToCalculateShelfExpDate()) && isNull(req.getNewShelfLifeExpirationDate())) {
                 TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
-                calculateExpirationDates(inventory, partData);
+                calculateExpirationDates(req.getManufactureDateToCalculateShelfExpDate(), inventory, partData);
             }
         }
 
@@ -2308,9 +2308,9 @@ public class TCMInventoryMasterService {
         }
     }
 
-    private void calculateExpirationDates(TcmInventory inventory, TCMInventoryPartResponseDTO partData) {
+    private void calculateExpirationDates(Date manufactureDateForShelfExpCalc, TcmInventory inventory, TCMInventoryPartResponseDTO partData) {
         Calendar manufactureDate = Calendar.getInstance();
-        manufactureDate.setTime(inventory.getManufactureDate());
+        manufactureDate.setTime(manufactureDateForShelfExpCalc);
         if(!isNull(partData.getShelfLife())) {
             Calendar shelfLifeExpDate = (Calendar) manufactureDate.clone();
             shelfLifeExpDate.add(Calendar.DAY_OF_MONTH, (int)partData.getShelfLife());
@@ -2382,6 +2382,8 @@ public class TCMInventoryMasterService {
         respObj.setRequalificationPerformed(inventory.getRequalificationPerformed());
         respObj.setPreReleaseNumber(inventory.getPreReleaseNumber());
         respObj.setRemainingContainerQty(inventory.getRemainingContainerQty());
+        respObj.setDateOfInvManRecShi(inventory.getManufactureDate());
+        respObj.setShelfLifeCalcDateType(inventory.getShelfLifeCalcDateType());
     }
 
     public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
