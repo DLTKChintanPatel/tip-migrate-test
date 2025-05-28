@@ -1499,7 +1499,7 @@ public class DMDocumentService {
         return setDmEscDate(status, dmTypeCode, businessUnit, null);
     }
 
-     public Date setDmEscDate(String status, String dmTypeCode, String businessUnit, DmDocument dmDocument) throws SQLException{
+     public Date setDmEscDate(String status, String dmTypeCode, String businessUnit, Date docReviewDate) throws SQLException{
         Integer escDelay = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
         DmType dmType = dmDocumentDAO.getDmType(dmTypeCode, businessUnits);
@@ -1524,9 +1524,7 @@ public class DMDocumentService {
                 if (dmType.getEscNotifyRel() != null) {
                     escDelay = dmType.getEscNotifyRel();
                 }
-                if(!isNull(dmDocument) && !isNull(dmDocument.getDocReviewDate())) {
-                    escDate = dmDocument.getDocReviewDate();
-                }
+                escDate = !isNull(docReviewDate) ? escDate : null;
                 break;
             default:
                 escDelay = 0;
@@ -2083,7 +2081,7 @@ public class DMDocumentService {
                         dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(),
                                 dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
                     }
-                    dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit(), dmDocument));
+                    dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit(), dmDocument.getDocReviewDate()));
                     //updates current and saves current into hist
                     dmDocumentDAO.saveDmDocument(dmDocument);
                     logger.info("Release Save DM Document Start");
@@ -2265,7 +2263,7 @@ public class DMDocumentService {
                 
                 dmDocument.setDmStatus("REL");
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
-                dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit(), dmDocument));
+                dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit(), dmDocument.getDocReviewDate()));
                 if(dmType.getAssignAuthOwner().equals("O")){
                     dmDocument.setWhoResp(dmDocument.getOwner());
                 } else {
@@ -3317,7 +3315,7 @@ public class DMDocumentService {
                 break;
             case "REL":
                 dmDocument.setDmStatus("REL");
-                dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit(), dmDocument));
+                dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit(), dmDocument.getDocReviewDate()));
                 break;
             case "OBS":
                 dmDocument.setDmStatus("WE");
