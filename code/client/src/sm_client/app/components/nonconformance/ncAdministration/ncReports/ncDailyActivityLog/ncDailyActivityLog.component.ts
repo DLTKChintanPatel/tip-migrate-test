@@ -24,6 +24,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { NcDailyActivityLogService } from './ncDailyActivityLog.service';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 
 @Component({
@@ -118,6 +119,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     }
 
     downloadReport() {
+        fillUpFromToDatesIfNull(this.record, "dateFrom", "dateTo");
         if (this.record.dateFrom && this.record.dateTo && !this.isValid(this.record)) {
             this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, MESSAGE_DIALOG_BOX.OK);
             return ;
