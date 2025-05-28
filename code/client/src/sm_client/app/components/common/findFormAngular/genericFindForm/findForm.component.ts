@@ -141,7 +141,7 @@ export class FindFormComponent implements AfterViewInit {
 
 			dataGrid.getGridInstance().option("onRowClick", (e) => {
 				let dataGrid = this.findFormService.getGridInstance().getGridInstance();
-				if (dataGrid) {
+				if (dataGrid && !e.event.ctrlKey) {
 					if (!isNullOrEmpty(rowSelectionKey)) {
 						dataGrid.selectRows([ e.data[rowSelectionKey] ], false);
 					} else {
