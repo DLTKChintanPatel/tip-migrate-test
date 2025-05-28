@@ -2447,4 +2447,27 @@ export class NonconformanceCommonController extends BaseComponentController {
     updateUiElementDataSource(): void {
         uiLayoutUtils.bindDataSourceToAllUiElements(this.combinedArrayOfAllSection, this);
     }
+
+    setReadOnlyFlagForSupplierRestrictedUser(): Promise<void> {
+        this.domain.readOnlyForSupplierRestrictedUser = false;
+        return new Promise((resolve, reject) => {
+            if (this.domain.ncData.ncRecord && this.userData.restrictSupplier) {
+                this.isValidUserForSupplierSite(this.domain.ncData.ncRecord.ncSupplier, this.domain.ncData.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                    this.domain.ncData.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                    if (!isValid) {
+                        this.domain.readOnlyForSupplierRestrictedUser = true;
+                    }
+                    resolve();
+                });
+            } else {
+                resolve();
+            }
+        });
+    }
+
+    ncRecordChangedEvent(): void {
+        this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+    }
 }

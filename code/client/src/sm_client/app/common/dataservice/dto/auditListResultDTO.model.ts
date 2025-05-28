@@ -2,9 +2,9 @@ import { CustomDataDTO } from '../dto/customDataDTO.model';
 export interface AuditListResultDTO {
     amsn?: number;
     auditType?: string;
-    scheduledDate?: string;
-    dateStarted?: string;
-    dateCompleted?: string;
+    scheduledDate?: string | Date;
+    dateStarted?: string | Date;
+    dateCompleted?: string | Date;
     auditStatus?: string;
     supplier?: string;
     supplierName?: string;
@@ -31,12 +31,12 @@ export interface AuditListResultDTO {
     scheduleComments?: string;
     auditApproved?: string;
     whoApproved?: string;
-    dateApproved?: string;
+    dateApproved?: string | Date;
     contract?: string;
     priorityRating?: string;
     isAuditViewOnly?: boolean;
     additionalFields?: CustomDataDTO[];
-    dateModified?: string;
+    dateModified?: string | Date;
     whoModified?: string;
     pcntPassed?: number;
     totalPassed?: number;

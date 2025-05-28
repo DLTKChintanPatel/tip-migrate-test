@@ -804,6 +804,31 @@ public class LookupService {
         response.setPoLineItemList(poLineItem);
         return response;
     }
+    
+    public FindFormPoListResponseDTO getPoNumberPerModuleWithPagination(FindFormPoListRequestDTO req) {
+        FindFormPoListResponseDTO response = new FindFormPoListResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        Map<Long, List<RiPoLineItemDTO>> resultMap = poLineItemDAO.getPoNumberPerModuleWithPagination(businessUnits, req, activeBySiteCode);
+        
+        Long totalCount = 0L;
+        List<RiPoLineItemDTO> poLineItemList = new ArrayList<>();
+        
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<RiPoLineItemDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            poLineItemList = entry.getValue();
+        }
+
+        response.setPoLineItemList(poLineItemList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
+        
+        return response;
+    }
 
     public FindFormLoginIdResponseDTO getLoginIdList(FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
@@ -1535,14 +1560,14 @@ public class LookupService {
 
     public FindFormAssetNumberResponseDTO validateToolNumber(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getToolNum(), request.getBusinessUnit(), request.getGtype(), request.getStockRoom());
         if(!isNull(gtMaster) && request.getStatusList().contains(gtMaster.getGtStatusCode())){
             List<GtMaster> gtMasterList = new ArrayList<>();
             gtMasterList.add(gtMaster);
             response.setGtMasterList(gtMasterList);
         }
         else{
-            response.setMessage("PLEASE_ENTER_VALID_TOOL_NUMBER");
+            response.setMessage("PLEASE_ENTER_VALID_ASSET_NUMBER_FOR_THIS_ASSET_TYPE_STOCK_ROOM_COMBINATION");
         }
         return response;
     }

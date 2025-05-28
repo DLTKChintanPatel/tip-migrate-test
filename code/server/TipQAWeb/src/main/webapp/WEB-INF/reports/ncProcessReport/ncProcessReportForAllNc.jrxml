@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="template_Table" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1a0aa80b-dc07-4dca-bdbc-aa78eeb0d12b">
 	<property name="ireport.zoom" value="0.7513148009015783"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
 		<box>
 			<pen lineWidth="0.5" lineColor="#000000"/>
@@ -53,14 +55,14 @@
 	<pageHeader>
 		<band height="50">
 			<staticText>
-				<reportElement mode="Opaque" x="130" y="0" width="508" height="24" backcolor="#A1A1A1" uuid="dae7b914-7d8c-429f-8f9f-bfcb95e8e4e5"/>
+				<reportElement mode="Opaque" x="130" y="0" width="508" height="32" backcolor="#A1A1A1" uuid="dae7b914-7d8c-429f-8f9f-bfcb95e8e4e5"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
-					<font size="19" isBold="false"/>
+					<font size="18" isBold="false"/>
 				</textElement>
 				<text><![CDATA[NC Process Listing]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="24" width="752" height="1" uuid="4c30d21e-cacd-4056-9bc0-d6f7700ceb99"/>
+				<reportElement x="0" y="32" width="752" height="1" uuid="4c30d21e-cacd-4056-9bc0-d6f7700ceb99"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
@@ -206,7 +208,7 @@
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 								<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="103" height="30" uuid="a3b3ae71-6012-46c7-a3df-eac026bc7a14"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10"/>
@@ -288,7 +290,7 @@
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="33" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="33" width="179" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<line>

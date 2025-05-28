@@ -4472,6 +4472,11 @@ export class AngularDataService {
         return this.doPut<SfeFindWorkOrderListResponseDTO>('sf/findWorkOrderList', params).pipe(map(response => response.body));
     }
 
+    getWorkOrderListWithPagination(params: SfeFindWorkOrderListRequestDTO) {
+        return this.doPut<SfeFindWorkOrderListResponseDTO>('sf/workOrderListWithPagination', params).pipe(map(response => response.body));
+    }
+
+
     getWorkOrderTypeListFindForm(params: WorkOrderTypeListRequestDTO) {
         return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params).pipe(map(response => response.body));
     }
@@ -4514,6 +4519,10 @@ export class AngularDataService {
 
     getPoNumberList(params: FindFormPoListRequestDTO) {
         return this.doPut<FindFormPoListResponseDTO>('find/getPoNumberPerModule', params).pipe(map(response => response.body));
+    }
+    
+    getPoNumberListWithPagination(params: FindFormPoListRequestDTO) {
+        return this.doPut<FindFormPoListResponseDTO>('find/getPoNumberPerModuleWithPagination', params).pipe(map(response => response.body));
     }
 
     getStandardTextListForCa(params: StandardTextListRequestDTO) {
@@ -10002,10 +10011,6 @@ export class AngularDataService {
 
     updateSaveAmTypeRecord(params: AmTypeUpdateSaveRequestDTO) {
         return this.doPut<AmTypeUpdateSaveResponseDTO>('audit/updateSaveAmTypeRecord', params);
-    }
-
-    getFactoryCodeList(params: FactoryCodeListRequestDTO) {
-        return this.doPut<FactoryCodeListResponseDTO>('find/getFactoryCodesBasedOnModule', params);
     }
 
     queryAuditList(params: QueryRequestDTO) {

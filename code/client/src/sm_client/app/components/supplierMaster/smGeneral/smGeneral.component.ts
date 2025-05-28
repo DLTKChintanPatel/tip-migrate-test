@@ -578,7 +578,19 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "drawRedBorder":  false,
                 "dataSource":     this.smRecord,
                 "bindValue":      "supplierStatus",
-            }
+            },
+            {
+                "id":             "hostLastImportDate",
+                "elementType":    "date",
+                "displayLabelID": "HOST_LAST_IMPORT_DATE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.smRecord,
+                "bindValue":      "hostLastImportDate",
+                "helpdoc_key":    "DATE_LAST_LOGGED_IN "
+            },
         ];
         this.quantityView = [
             {

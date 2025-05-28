@@ -1747,13 +1747,10 @@ public class AccessControlDAO extends BaseDAO {
     public List<String> getSupervisedLogins(Session session, String loginId) {
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT bum.LOGINID \n");
-        sql.append(" FROM AC_IDS_BUM bum").append(getNolockString()).append("\n");
-        sql.append(" JOIN AC_IDS ids").append(getNolockString()).append("\n");
-        sql.append(" ON bum.LOGINID = ids.LOGINID\n");
-        sql.append(" WHERE (bum.SUPERVISOR = :loginid) ");
-        sql.append(" AND (bum.ALLOW_BU_ACCESS = 'T') ");
-        sql.append(" AND (ids.R_STATUS = 'A') ");
+        sql.append(" SELECT LOGINID \n");
+        sql.append(" FROM AC_IDS_BUM").append(getNolockString()).append("\n");
+        sql.append(" WHERE (SUPERVISOR = :loginid) ");
+        sql.append(" AND (ALLOW_BU_ACCESS = 'T') ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -2876,6 +2873,34 @@ public class AccessControlDAO extends BaseDAO {
 
         return acIdsBum;
 
+    }
+
+    public List<LoginIdDTO> getLoginIdDetails(List<String> loginIds) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.R_STATUS, AC_IDS_BUM.ALLOW_BU_ACCESS")
+                .append(" FROM AC_IDS ")
+                .append(" JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
+                .append(" WHERE AC_IDS.LOGINID IN (:loginIds) ");
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("loginIds", loginIds);
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdDTO> result = new ArrayList<>();
+        for( Object[] object: resultList) {
+            LoginIdDTO loginIdDTO = new LoginIdDTO();
+            loginIdDTO.setAcIdsPk(((Number) object[0]).longValue());
+            loginIdDTO.setLoginid((String) object[1]);
+            loginIdDTO.setBusinessUnit((String) object[2]);
+            loginIdDTO.setRStatus((String) object[3]);
+            loginIdDTO.setAllowBuAccess((String) object[4]);
+            result.add(loginIdDTO);
+        }
+
+        return result;
     }
 
 }
