@@ -43,6 +43,7 @@ import { PartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/p
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
+import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 
 @Component({
     selector: 'fme-identification',
@@ -1844,14 +1845,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             });
     }
 
-    poValidationSuccess(data: any) {
-        if (data.supplier) {
-            this.fmeRecord.fmeSupplier = data.supplier;
-        }
-        if (data.siteCode) {
-            this.fmeRecord.siteCode = data.siteCode;
-            this.updateSiteCode(false);
-        }
+    poValidationSuccess(data: PartNumberResponseDTO) {
+        this.fmeRecord.fmeSupplier = data.supplier;
+        this.fmeRecord.siteCode = data.siteCode;
+        this.updateSiteCode(false);
         this.setSupplierAndSiteCodeReadOnly();
         if (data.partNumber && data.partNumber !== this.fmeRecord.fmePn) {
             this.fmeRecord.fmePn = data.partNumber;
