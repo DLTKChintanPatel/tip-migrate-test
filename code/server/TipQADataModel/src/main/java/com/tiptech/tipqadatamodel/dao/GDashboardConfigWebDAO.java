@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDashboardConfigListForCreateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -83,10 +84,10 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         //TODO confirm after implementing createQuery. Might need changes.
         
         // Validate SQL query for security before updating
-        SqlSecurityUtil.ValidationResult validationResult = SqlSecurityUtil.validateSelectQuery(request.getSqlQuery());
-        if (!validationResult.isValid()) {
-            LOGGER.warn("Invalid SQL query rejected during update: {}", validationResult.getMessage());
-            throw new IllegalArgumentException("Invalid SQL query: " + validationResult.getMessage());
+        SqlValidationResult sqlValidationResult= SqlSecurityUtil.validateSelectQuery(request.getSqlQuery());
+        if (!sqlValidationResult.isValid()) {
+            LOGGER.warn("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+            throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -95,7 +96,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         sql.append("SET QUERY = :query ");
         sql.append("WHERE G_DASHBOARD_CONFIG_WEB_PK = :gDashboardConfigWebPk ");
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("query", validationResult.getSanitizedQuery());
+        query.setParameter("query", sqlValidationResult.getSanitizedQuery());
         return query.executeUpdate() > 0;
     }
 
@@ -147,14 +148,14 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
     public List<Object[]> executeQuery(String queryStr, QueryOptionsDTO qOptions) {
         // Validate SQL query for security before execution
-        SqlSecurityUtil.ValidationResult validationResult = SqlSecurityUtil.validateSelectQuery(queryStr);
-        if (!validationResult.isValid()) {
-            LOGGER.warn("Invalid SQL query rejected during execution: {}", validationResult.getMessage());
-            throw new IllegalArgumentException("Invalid SQL query: " + validationResult.getMessage());
+        SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(queryStr);
+        if (!sqlValidationResult.isValid()) {
+            LOGGER.warn("Invalid SQL query rejected during execution: {}", sqlValidationResult.getMessage());
+            throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
         }
         
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(validationResult.getSanitizedQuery());
+        NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
         if (!isNull(qOptions)) {
             Map<String, List> vars = qOptions.getLists();
             for (String key : vars.keySet()) {
@@ -290,13 +291,13 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         }
         }else{
             // Validate SQL query for security before storing
-            SqlSecurityUtil.ValidationResult validationResult = SqlSecurityUtil.validateSelectQuery(query.getSqlQuery());
-            if (!validationResult.isValid()) {
-                LOGGER.warn("Invalid SQL query rejected during save: {}", validationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + validationResult.getMessage());
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(query.getSqlQuery());
+            if (!sqlValidationResult.isValid()) {
+                LOGGER.warn("Invalid SQL query rejected during save: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
             gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
-                    .createClob(validationResult.getSanitizedQuery()));
+                    .createClob(sqlValidationResult.getSanitizedQuery()));
             gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
         }
         try {
@@ -361,13 +362,13 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         }
         }else{
             // Validate SQL query for security before updating
-            SqlSecurityUtil.ValidationResult validationResult = SqlSecurityUtil.validateSelectQuery(query.getSqlQuery());
-            if (!validationResult.isValid()) {
-                LOGGER.warn("Invalid SQL query rejected during update: {}", validationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + validationResult.getMessage());
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(query.getSqlQuery());
+            if (!sqlValidationResult.isValid()) {
+                LOGGER.warn("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
             gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
-                    .createClob(validationResult.getSanitizedQuery()));
+                    .createClob(sqlValidationResult.getSanitizedQuery()));
             gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
         }
 

@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SaveChartOrdersInGDashboardUserWebRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DrillDownData;
@@ -1824,9 +1825,9 @@ public class DashboardService {
         TestQueryResponseDTO response = new TestQueryResponseDTO();
         
         // Validate the SQL query for security
-        SqlSecurityUtil.ValidationResult validationResult = SqlSecurityUtil.validateSelectQuery(request.getQuerySQL());
-        if (!validationResult.isValid()) {
-            response.setMessage(validationResult.getMessage());
+        SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(request.getQuerySQL());
+        if (!sqlValidationResult.isValid()) {
+            response.setMessage(sqlValidationResult.getMessage());
             return response;
         }
         
@@ -1834,7 +1835,7 @@ public class DashboardService {
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
-            NativeQuery query = session.createNativeQuery(validationResult.getSanitizedQuery());
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
             long queryResult = ((Number) query.uniqueResult()).longValue();
             tx.commit();
             response.setQueryResult((int) queryResult);
