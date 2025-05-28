@@ -794,6 +794,37 @@ public class LookupService {
         return response;
     }
 
+    public FindFormProjectListResponseDTO getProjectCodesPerModuleWithPagination(FindFormProjectListRequestDTO req) {
+        FindFormProjectListResponseDTO response = new FindFormProjectListResponseDTO();
+        Map<String, String> loadOptions = req.getLoadOptions();
+        int skip = 0;
+        int take = Integer.MAX_VALUE;
+        boolean requireTotalCount = false;
+
+        if (loadOptions != null) {
+            if (loadOptions.containsKey("skip")) {
+                skip = Integer.parseInt(loadOptions.get("skip"));
+            }
+            if (loadOptions.containsKey("take")) {
+                take = Integer.parseInt(loadOptions.get("take"));
+            }
+            if (loadOptions.containsKey("requireTotalCount")) {
+                requireTotalCount = Boolean.parseBoolean(loadOptions.get("requireTotalCount"));
+            }
+        }
+        req.setSkipRows((long) skip);
+        req.setTakeRows((long) take);
+        req.setRequireTotalCount(requireTotalCount);
+        AcIdsBum aRecord = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        FindFormProjectListResponseDTO result = projectDAO.getProjectCodesPerModuleWithPagination(businessUnits, req, userInfo.getLoginId(), aRecord.getProjectAccess());
+        response.setProjectList(result.getProjectList());
+         if (requireTotalCount) {
+            response.setTotalCount(result.getTotalCount());
+        }
+        return response;
+    }
+
     public FindFormPoListResponseDTO getPoNumberPerModule(FindFormPoListRequestDTO req) {
         FindFormPoListResponseDTO response = new FindFormPoListResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());

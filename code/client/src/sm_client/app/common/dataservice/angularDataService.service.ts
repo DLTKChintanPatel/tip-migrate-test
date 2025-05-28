@@ -4230,6 +4230,10 @@ export class AngularDataService {
         return this.doPut<FindFormProjectListResponseDTO>('find/getProjectCodesPerModule', params).pipe(map(response => response.body));
     }
 
+    getProjectListWithPagination(params: FindFormProjectListRequestDTO) {
+        return this.doPut<FindFormProjectListResponseDTO>('find/getProjectCodesPerModuleWithPagination', params).pipe(map(response => response.body));
+    }
+
     findCountryCodeList(params: FindFormCountryCodeListRequestDTO) {
         return this.doPut<FindFormCountryCodeListResponseDTO>('find/countryCode', params).pipe(map(response => response.body));
     }
