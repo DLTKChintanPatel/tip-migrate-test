@@ -303,7 +303,14 @@ public class RiskManagementDAO extends BaseDAO {
         if(!isNullorEmpty(response.getCustomerNumber())) {
             List<String> businessUnitList = businessUnitDAO.getBusinessUnitList( businessUnit );
             GCustomer gCustomer = customerDAO.getCustomerRecord(response.getCustomerNumber(), businessUnitList);
-            response.setCustomerName(gCustomer.getCustomerName());
+            if(gCustomer != null) {
+                response.setCustomerName(gCustomer.getCustomerName());
+            } else {
+                // Customer not found in Customer Master - set a default or empty value
+                response.setCustomerName("Customer not found: " + response.getCustomerNumber());
+                logger.warn("Customer number '{}' not found in Customer Master for RSK record RSKSN: {}, Business Unit: {}", 
+                           response.getCustomerNumber(), rsksn, businessUnit);
+            }
         }
 
         if(response != null) {
