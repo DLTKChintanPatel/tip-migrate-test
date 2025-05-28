@@ -703,13 +703,10 @@ public class SupplierPerformanceService {
 
             if (!isNull(riDeliveryRating)) {
                 srVendorRateActivity.setRiActivity(riDeliveryRating.getActivity().getValue());
+            }
 
-                /* RI Delivery Activity takes precedence over Quality */
-                if (!isNull(riQualityRating)) {
-                    if (riDeliveryRating.getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) { //NOPMD
-                        srVendorRateActivity.setRiActivity(riQualityRating.getActivity().getValue());
-                    }
-                }
+            if(!isNull(riQualityRating)) {
+                srVendorRateActivity.setRiQualityActivity(riQualityRating.getActivity().getValue());
             }
 
             if (!isNull(poDeliveryRating)) {
