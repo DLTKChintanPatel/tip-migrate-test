@@ -16,6 +16,7 @@ import moment from 'moment';
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
 import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
     selector: 'tm-skills-expiration',
@@ -133,6 +134,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "dateSkillExpiresFrom", "dateSkillExpiresTo");
         if (this.record.dateSkillExpiresFrom && this.record.dateSkillExpiresTo && !this.isValid(this.record)) {
             this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -147,6 +149,6 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     }
 
     downloadDisable() {
-        return this.screenIsViewOnly || !this.record.dateSkillExpiresFrom || !this.record.dateSkillExpiresTo;
+        return this.screenIsViewOnly;
     }
 }
