@@ -12304,3 +12304,4 @@ SUBST_PART_REV_REQUIRED = Please enter a Substitute Part Revision before continu
 LOCAL_TIME=local time
 THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS = The deletion/removal of the valid Approval Group shall remove all associated Work Order Callboard Records. Do you wish to continue?
 DELIVERY_ACTIVITY=Delivery Activity
+LICENSE_COUNT_EXCEEDED_YES_NO="The number of licensed users has been exceeded. Please contact your Administrator as needed. Do you want to continue with the login?"
