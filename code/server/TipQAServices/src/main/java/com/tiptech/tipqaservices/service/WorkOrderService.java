@@ -3569,8 +3569,9 @@ public class WorkOrderService {
         /// prepare / convert visible attachments list from byte[] to buffered image for report
         final int JASPER_MAX_WIDTH = 750;   // Slightly less than report width
         final int JASPER_MAX_HEIGHT = 30;  // Reasonable height for report
+        final int LARGE_IMAGE_THRESHOLD = 5 * 1024 * 1024; // 5MB threshold for garbage collection
 
-        return visibleAttachmentsList.stream()
+        List<BufferedImage> results = visibleAttachmentsList.stream()
                 .map(attachment -> {
                     try {
                         InputStream inputStream = new ByteArrayInputStream(attachment.getAttachment());
@@ -3589,7 +3590,18 @@ public class WorkOrderService {
                 })
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
+
+        // Explicitly call garbage collection after processing large images
+        boolean hasLargeImages = visibleAttachmentsList.stream()
+                .anyMatch(attachment -> attachment.getAttachment().length > LARGE_IMAGE_THRESHOLD);
+        
+        if (hasLargeImages) {
+            System.gc();
+        }
+        
+        return results;
     }
+
 
     public BigDecimal getWorkOrderStepQty(GWorkOrders workOrder, String stepOrder, String stepOrderSub, String operationCode) {
         GWorkOrderOperationSteps step = null;
