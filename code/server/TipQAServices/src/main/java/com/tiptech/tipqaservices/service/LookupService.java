@@ -817,8 +817,8 @@ public class LookupService {
         req.setRequireTotalCount(requireTotalCount);
         AcIdsBum aRecord = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        ProjectDAO.ProjectPaginationResult result = projectDAO.getProjectCodesPerModuleWithPagination(businessUnits, req, userInfo.getLoginId(), aRecord.getProjectAccess());
-        response.setProjectList(result.getProjects());
+        FindFormProjectListResponseDTO result = projectDAO.getProjectCodesPerModuleWithPagination(businessUnits, req, userInfo.getLoginId(), aRecord.getProjectAccess());
+        response.setProjectList(result.getProjectList());
          if (requireTotalCount) {
             response.setTotalCount(result.getTotalCount());
         }

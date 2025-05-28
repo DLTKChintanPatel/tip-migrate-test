@@ -7,16 +7,21 @@
 package com.tiptech.tipqadatamodel.dao;
 
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
+
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -28,6 +33,10 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.persistence.criteria.*;
+import com.tiptech.tipqadatamodel.util.Pair;
+
+import java.util.stream.Collectors;
+import java.util.ArrayList;
 
 /**
  *
@@ -38,214 +47,54 @@ import jakarta.persistence.criteria.*;
 @Transactional
 public class ProjectDAO extends BaseDAO {
 
-    public class ProjectPaginationResult {
-        private List<GProject> projects;
-        private Long totalCount;
-
-        public List<GProject> getProjects() {
-            return projects;
-        }
-
-        public void setProjects(List<GProject> projects) {
-            this.projects = projects;
-        }
-
-        public Long getTotalCount() {
-            return totalCount;
-        }
-
-        public void setTotalCount(Long totalCount) {
-            this.totalCount = totalCount;
-        }
-    }
 
     @Autowired
     private ProjectAccess projectAccess;
 
-    private void applyJsonFilter(StringBuilder sqlBuilder, String filterJson) {
-        if (filterJson == null || filterJson.isEmpty()) {
-            return;
+    @Autowired
+    private PaginationUtilDAO paginationUtilDAO; // *** NEW: Add this dependency ***
+
+    // *** NEW: Internal enum for column mapping (similar to ItemDAO.ItemMasterListColumns) ***
+    private static enum ProjectFindFromColumns {
+        contract(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT")),
+        project(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT")),
+        dateModified(Map.of("dbName", "G_PROJECT", "columnName1", "DATE_MODIFIED")),
+        businessUnit(Map.of("dbName", "G_PROJECT", "columnName1", "BUSINESS_UNIT")),
+        priorityRating(Map.of("dbName", "G_PROJECT", "columnName1", "PRIORITY_RATING")),
+        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC")),
+        appliesToFracas(Map.of("dbName", "G_PROJECT", "columnName1", "APPLIES_TO_FRACAS")),
+        contractType(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT_TYPE")),
+        rStatus(Map.of("dbName", "G_PROJECT", "columnName1", "R_STATUS")),
+        programCode(Map.of("dbName", "G_PROJECT", "columnName1", "PROGRAM_CODE"));
+
+        private Map<String, String> projectListColumnIndicator;
+
+        private ProjectFindFromColumns(Map<String, String> projectListColumnIndicator) {
+            this.projectListColumnIndicator = projectListColumnIndicator;
         }
 
-        try {
-            filterJson = filterJson.replace("\\\"", "\"").replace("\\n", "");
+        public Map<String, String> getProjectListColumnIndicator() {
+            return projectListColumnIndicator;
+        }
 
-            if (filterJson.contains("\"and\"") || filterJson.contains("\"or\"")) {
-                boolean isAnd = filterJson.contains("\"and\"");
-                String logicalOp = isAnd ? " AND " : " OR ";
-
-                sqlBuilder.append("AND (");
-                boolean firstCondition = true;
-
-                // Simple case for direct equals
-                if (filterJson.startsWith("[\"contract\",\"=\"")) {
-                    // Handle direct filter with hard-coded fields
-                    Pattern simplePattern = Pattern.compile("\\[\"([^\"]+)\",\"([^\"]+)\",\"([^\"]+)\"\\]");
-                    Matcher simpleMatcher = simplePattern.matcher(filterJson);
-
-                    if (simpleMatcher.find()) {
-                        String field = simpleMatcher.group(1);
-                        String operator = simpleMatcher.group(2);
-                        String value = simpleMatcher.group(3);
-
-                        String dbField = mapFieldToDbColumn(field);;
-                        String sqlOp = getSqlOperator(operator, value);
-
-                        sqlBuilder.append(dbField).append(sqlOp);
-                    }
-                }
-                // Handle the specific format with escaped quotes
-                else if (filterJson.contains("\\\"contract\\\"") || filterJson.contains("\\\"project\\\"")) {
-                    // First condition pattern (with escaped quotes)
-                    Pattern firstCondPattern = Pattern.compile("\\[\\\\\"([^\\\\\"]+)\\\\\",\\\\\"([^\\\\\"]+)\\\\\",\\\\\"([^\\\\\"]+)\\\\\"\\]");
-                    Matcher firstCondMatcher = firstCondPattern.matcher(filterJson);
-
-                    if (firstCondMatcher.find()) {
-                        String field1 = firstCondMatcher.group(1);
-                        String operator1 = firstCondMatcher.group(2);
-                        String value1 = firstCondMatcher.group(3);
-
-                        String dbField1 = field1.toUpperCase();
-                        String sqlOp1 = getSqlOperator(operator1, value1);
-
-                        sqlBuilder.append(dbField1).append(sqlOp1);
-                        firstCondition = false;
-
-                        // Second condition pattern after "and" or "or" (with escaped quotes)
-                        Pattern secondCondPattern =
-                                Pattern.compile("\\\\\"(and|or)\\\\\"\\\\,\\\\[\\\\\"([^\\\\\"]+)\\\\\",\\\\\"([^\\\\\"]+)\\\\\",\\\\\"([^\\\\\"]+)\\\\\"\\]");
-                        Matcher secondCondMatcher = secondCondPattern.matcher(filterJson);
-
-                        if (secondCondMatcher.find()) {
-                            String field2 = secondCondMatcher.group(2);
-                            String operator2 = secondCondMatcher.group(3);
-                            String value2 = secondCondMatcher.group(4);
-
-                            sqlBuilder.append(logicalOp);
-
-                            String dbField2 = field2.toUpperCase();
-                            String sqlOp2 = getSqlOperator(operator2, value2);
-
-                            sqlBuilder.append(dbField2).append(sqlOp2);
-                        }
-                    }
-                }
-                // Regular quotes format
-                else {
-                    Pattern condPattern = Pattern.compile("\\[\\[\"([^\"]+)\",\"([^\"]+)\",\"([^\"]+)\"\\]\\]");
-                    Matcher condMatcher = condPattern.matcher(filterJson);
-
-                    if (condMatcher.find()) {
-                        String field1 = condMatcher.group(1);
-                        String operator1 = condMatcher.group(2);
-                        String value1 = condMatcher.group(3);
-
-                        String dbField1 = field1.toUpperCase();
-                        String sqlOp1 = getSqlOperator(operator1, value1);
-
-                        sqlBuilder.append(dbField1).append(sqlOp1);
-                        firstCondition = false;
-
-                        Pattern secondCondPattern = Pattern.compile("\"(and|or)\"\\,\\[\"([^\"]+)\",\"([^\"]+)\",\"([^\"]+)\"\\]");
-                        Matcher secondCondMatcher = secondCondPattern.matcher(filterJson);
-
-                        if (secondCondMatcher.find()) {
-                            String field2 = secondCondMatcher.group(2);
-                            String operator2 = secondCondMatcher.group(3);
-                            String value2 = secondCondMatcher.group(4);
-
-                            sqlBuilder.append(logicalOp);
-
-                            String dbField2 = field2.toUpperCase();
-                            String sqlOp2 = getSqlOperator(operator2, value2);
-
-                            sqlBuilder.append(dbField2).append(sqlOp2);
-                        }
-                    } else {
-                        // Fallback parsing for other formats
-                        String[] parts = filterJson.split(isAnd ? "\"and\"" : "\"or\"");
-
-                        for (String part : parts) {
-                            part = part.trim();
-                            if (part.isEmpty() || !part.contains("[")) continue;
-
-                            if (!firstCondition) {
-                                sqlBuilder.append(logicalOp);
-                            }
-
-                            // Extract field, operator, value
-                            Pattern partPattern = Pattern.compile("\\[\"([^\"]+)\",\"([^\"]+)\",\"([^\"]+)\"\\]");
-                            Matcher partMatcher = partPattern.matcher(part);
-
-                            if (partMatcher.find()) {
-                                String field = partMatcher.group(1);
-                                String operator = partMatcher.group(2);
-                                String value = partMatcher.group(3);
-
-                                String dbField = mapFieldToDbColumn(field);;
-                                String sqlOp = getSqlOperator(operator, value);
-
-                                sqlBuilder.append(dbField).append(sqlOp);
-                                firstCondition = false;
-                            }
-                        }
-                    }
-                }
-
-                sqlBuilder.append(")");
-            } else if (filterJson.contains("\"!\"") && filterJson.contains("<>")) {
-                Pattern negPattern = Pattern.compile("\\[\"!\"\\,\\[\"([^\"]+)\",\"<>\",\"([^\"]+)\"\\]\\]");
-                Matcher negMatcher = negPattern.matcher(filterJson);
-
-                if (negMatcher.find()) {
-                    String field = negMatcher.group(1);
-                    String value = negMatcher.group(2);
-
-                    String dbField = mapFieldToDbColumn(field);;
-                    sqlBuilder.append("AND ").append(dbField).append(" = '").append(value.replace("'", "''")).append("' ");
-                }
-            } else if (filterJson.startsWith("[") && filterJson.contains(",")) {
-                Pattern simplePattern = Pattern.compile("\\[\"([^\"]+)\",\"([^\"]+)\",\"([^\"]+)\"\\]");
-                Matcher simpleMatcher = simplePattern.matcher(filterJson);
-
-                if (simpleMatcher.find()) {
-                    String field = simpleMatcher.group(1);
-                    String operator = simpleMatcher.group(2);
-                    String value = simpleMatcher.group(3);
-
-                    String dbField = mapFieldToDbColumn(field);
-                    String sqlOp = getSqlOperator(operator, value);
-
-                    sqlBuilder.append("AND ").append(dbField).append(sqlOp);
+        public static Map<String, String> getMappedColumn(String key) {
+            for (ProjectFindFromColumns mapper : ProjectFindFromColumns.values()) {
+                if (mapper.name().equalsIgnoreCase(key)) {
+                    return mapper.getProjectListColumnIndicator();
                 }
             }
-        } catch (Exception e) {
-            System.err.println("Error parsing filter: " + e.getMessage());
-            e.printStackTrace();
+            return null;
+        }
+
+        public static Map<String, Map<String, String>> toMap() {
+            return Arrays.stream(values())
+                    .collect(Collectors.toMap(
+                            Enum::name,
+                            ProjectFindFromColumns::getProjectListColumnIndicator
+                    ));
         }
     }
 
-    /**
-     * Get SQL operator based on filter operator and value
-     */
-    private String getSqlOperator(String operator, String value) {
-        value = value.replace("'", "''");
-
-        if ("=".equals(operator)) {
-            return " = '" + value + "' ";
-        } else if ("<>".equals(operator)) {
-            return " <> '" + value + "' ";
-        } else if ("contains".equals(operator)) {
-            return " LIKE '%" + value + "%' ";
-        }  else if ("notcontains".equals(operator)) {
-            return " NOT LIKE '%" + value + "%' ";
-        } else if ("startswith".equals(operator)) {
-            return " LIKE '" + value + "%' ";
-        } else if ("endswith".equals(operator)) {
-            return " LIKE '%" + value + "' ";
-        }
-        return " = '" + value + "' ";
-    }
 
     public GProject getContract(String aContract, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
@@ -517,95 +366,137 @@ public class ProjectDAO extends BaseDAO {
         return contractCodes;
     }
 
-    public ProjectPaginationResult getProjectCodesPerModuleWithPagination(List<String> businessUnitList,
+    public FindFormProjectListResponseDTO getProjectCodesPerModuleWithPagination(List<String> businessUnitList,
                                                                           FindFormProjectListRequestDTO req,
                                                                           String loginId,
                                                                           String projectAccess) {
         Session session = sessionFactory.getCurrentSession();
-        ProjectPaginationResult result = new ProjectPaginationResult();
+        FindFormProjectListResponseDTO result = new FindFormProjectListResponseDTO();
 
-        // Build the main query
+
+        // *** NEW: Initialize like ItemDAO ***
+        ObjectMapper objectMapper = new ObjectMapper();
+        String lockString = "";
+        String currentDate = "";
+        Map<String, String> loadOptions = req.getLoadOptions();
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
+
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+
+        // *** NEW: Handle filtering and sorting ***
+        String filterString = "";
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+
+        // *** NEW: Use custom filter parsing instead of PaginationUtilsDAO ***
+        if (loadOptions.containsKey("filter")) {
+            try {
+                String filterOptions = loadOptions.get("filter");
+                System.out.println("DEBUG: Raw filter JSON: " + filterOptions);
+
+                JsonNode filterNode = objectMapper.readTree(filterOptions);
+                System.out.println("DEBUG: Parsed JSON node: " + filterNode);
+
+                filterString = parseFilterOptionsToSqlString(filterNode);
+                System.out.println("DEBUG: Generated filter SQL: " + filterString);
+            } catch (Exception e) {
+                System.err.println("Error parsing filter: " + e.getMessage());
+                e.printStackTrace();
+                filterString = ""; // Clear on error
+            }
+        }
+
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT G_PROJECT.* FROM G_PROJECT WHERE BUSINESS_UNIT IN (:businessUnitList) AND R_STATUS = 'A' ");
+        sql.append("SELECT GP.* FROM G_PROJECT GP " + lockString + " WHERE GP.BUSINESS_UNIT IN (:businessUnitList) AND GP.R_STATUS = 'A' ");
 
         //CODE ADDED FOR CHECKING CONTRACT NULL
         if (req.isFromContractFindForm()) {
-            sql.append("AND CONTRACT IS NOT NULL ");
+            sql.append("AND GP.CONTRACT IS NOT NULL ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("AND TRIM(CONTRACT) IS NOT NULL AND TRIM(CONTRACT) <> '' ");
+                sql.append("AND TRIM(GP.CONTRACT) IS NOT NULL AND TRIM(GP.CONTRACT) <> '' ");
             } else {
-                sql.append("AND CONTRACT <> '' ");
+                sql.append("AND GP.CONTRACT <> '' ");
             }
         }
 
 
-        //CODE ADDED FOR APPLYING FILTER IN CONTRACT TO MAIN QUERY
-        if (req.getLoadOptions() != null && req.getLoadOptions().get("filter") != null) {
-            try {
-                String filterJson = req.getLoadOptions().get("filter");
-                System.out.println("Filter JSON: " + filterJson);
-
-                // NEW CODE - REPLACES THE OLD FILTER HANDLING
-                applyJsonFilter(sql, filterJson);
-
-            } catch (Exception e) {
-                // Log error but continue with query
-                System.err.println("Error parsing filter: " + e.getMessage());
-                e.printStackTrace();
-            }
+        // *** NEW: Apply parsed filter (REPLACES applyJsonFilter call) ***
+        if (!filterString.isEmpty()) {
+            sql.append(" AND (");
+            sql.append(filterString);
+            sql.append(") ");
         }
 
         // Add all filtering conditions
         if(!isNullorEmpty(req.getProject())) {
             if(req.getProject().contains("%") || req.getProject().contains("_")) {
-                sql.append("AND PROJECT LIKE :project ");
+                sql.append("AND GP.PROJECT LIKE :project ");
             } else {
-                sql.append("AND PROJECT = :project ");
+                sql.append("AND GP.PROJECT = :project ");
             }
         }
 
         if(!isNullorEmpty(req.getContract())) {
             if(req.getContract().contains("%") || req.getContract().contains("_")) {
-                sql.append("AND CONTRACT LIKE :contract ");
+                sql.append("AND GP.CONTRACT LIKE :contract ");
             } else {
-                sql.append("AND CONTRACT = :contract ");
+                sql.append("AND GP.CONTRACT = :contract ");
             }
         }
 
         if(!isNullorEmpty(req.getPriorityRating())) {
             if(req.getPriorityRating().contains("%") || req.getPriorityRating().contains("_")) {
-                sql.append("AND PRIORITY_RATING LIKE :priorityRating ");
+                sql.append("AND GP.PRIORITY_RATING LIKE :priorityRating ");
             } else {
-                sql.append("AND PRIORITY_RATING = :priorityRating ");
+                sql.append("AND GP.PRIORITY_RATING = :priorityRating ");
             }
         }
 
         if(!isNullorEmpty(req.getDescription())) {
             if(req.getDescription().contains("%") || req.getDescription().contains("_")) {
-                sql.append("AND PROJECT_DESC LIKE :description ");
+                sql.append("AND GP.PROJECT_DESC LIKE :description ");
             } else {
-                sql.append("AND PROJECT_DESC = :description ");
+                sql.append("AND GP.PROJECT_DESC = :description ");
             }
         }
 
         if(!isNullorEmpty(req.getAppliesToFracas())) {
             if(req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")) {
-                sql.append("AND APPLIES_TO_FRACAS LIKE :appliesToFracas ");
+                sql.append("AND GP.APPLIES_TO_FRACAS LIKE :appliesToFracas ");
             } else {
-                sql.append("AND APPLIES_TO_FRACAS = :appliesToFracas ");
+                sql.append("AND GP.APPLIES_TO_FRACAS = :appliesToFracas ");
             }
         }
 
         if(!isNullorEmpty(req.getContractType())) {
             if(req.getContractType().contains("%") || req.getContractType().contains("_")) {
-                sql.append("AND CONTRACT_TYPE LIKE :contractType ");
+                sql.append("AND GP.CONTRACT_TYPE LIKE :contractType ");
             } else {
-                sql.append("AND CONTRACT_TYPE = :contractType ");
+                sql.append("AND GP.CONTRACT_TYPE = :contractType ");
             }
         }
 
         if("T".equals(req.getUseProgramToProject())) {
-            sql.append("AND PROJECT IN (SELECT DISTINCT project FROM G_PROGRAM_PROJECT_REL WHERE BUSINESS_UNIT IN (:businessUnitList) ");
+            sql.append("AND GP.PROJECT IN (SELECT DISTINCT project FROM G_PROGRAM_PROJECT_REL " + lockString + " WHERE BUSINESS_UNIT IN (:businessUnitList) ");
             if(!isNullorEmpty(req.getProgramCode())) {
                 if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
                     sql.append("AND PROGRAM_CODE LIKE :programCode ");
@@ -618,9 +509,9 @@ public class ProjectDAO extends BaseDAO {
 
         if(!isNullorEmpty(loginId) && !isNullorEmpty(projectAccess)) {
             if("D".equals(projectAccess)) {
-                sql.append("AND PROJECT NOT IN (SELECT DISTINCT project FROM G_PROJECT_ID_REL WHERE BUSINESS_UNIT IN (:businessUnitList) AND LOGINID = :loginId) ");
+                sql.append("AND GP.PROJECT NOT IN (SELECT DISTINCT project FROM G_PROJECT_ID_REL " + lockString + " WHERE BUSINESS_UNIT IN (:businessUnitList) AND LOGINID = :loginId) ");
             } else if("A".equals(projectAccess)) {
-                sql.append("AND PROJECT IN (SELECT DISTINCT project FROM G_PROJECT_ID_REL WHERE BUSINESS_UNIT IN (:businessUnitList) AND LOGINID = :loginId) ");
+                sql.append("AND GP.PROJECT IN (SELECT DISTINCT project FROM G_PROJECT_ID_REL " + lockString + " WHERE BUSINESS_UNIT IN (:businessUnitList) AND LOGINID = :loginId) ");
             }
         }
 
@@ -629,50 +520,33 @@ public class ProjectDAO extends BaseDAO {
         // Add ORDER BY to the main query only
         String mainSql = sql.toString() + " ORDER BY PROJECT ASC";
 
-        //CODE ADDED FOR SORTING IN CONTRACT
-        String defaultOrderBy = " ORDER BY DATE_MODIFIED DESC"; // Newest to oldest by default
 
-        if (req.getLoadOptions() != null && req.getLoadOptions().get("sort") != null) {
-            String sortJson = req.getLoadOptions().get("sort");
-            try {
-                StringBuilder orderByClause = new StringBuilder(" ORDER BY ");
-                boolean firstSortField = true;
-
-                sortJson = sortJson.replace("\\\"", "\"");
-
-                if (sortJson.startsWith("[") && sortJson.endsWith("]")) {
-                    if (sortJson.contains("\"selector\"")) {
-                        int selectorStart = sortJson.indexOf("\"selector\":\"") + 12;
-                        int selectorEnd = sortJson.indexOf("\"", selectorStart);
-                        String field = sortJson.substring(selectorStart, selectorEnd);
-
-                        boolean isDescending = sortJson.contains("\"desc\":true");
-
-                        String dbField = mapFieldToDbColumn(field);
-
-                        if (!firstSortField) {
-                            orderByClause.append(", ");
-                        }
-                        orderByClause.append(dbField).append(isDescending ? " DESC" : " ASC");
-                        firstSortField = false;
-                    }
-                }
-
-                if (!firstSortField) {
-                    mainSql = sql.toString() + orderByClause.toString();
-                } else {
-                    mainSql = sql.toString() + defaultOrderBy;
-                }
-            } catch (Exception e) {
-                mainSql = sql.toString() + defaultOrderBy;
-                System.err.println("Error parsing sort parameter: " + e.getMessage());
-                e.printStackTrace();
-            }
+        // *** NEW: Apply dynamic filter (after all business conditions) ***
+        if(!isNullorEmpty(filterString)) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+        // *** NEW: Apply sorting using PaginationUtilsDAO (REPLACES 50+ lines of manual sorting logic) ***
+        String mainSql1;
+        if(isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY GP.DATE_MODIFIED DESC \n"); // Default sort
         } else {
-            mainSql = sql.toString() + defaultOrderBy;
+            for (int i = 0; i < sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = ProjectFindFromColumns.getMappedColumn(sortSelector); // *** NEW: Use internal enum ***
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "GP", i == 0));
+                sql.append("\n");
+            }
         }
 
-        NativeQuery<GProject> query = session.createNativeQuery(mainSql, GProject.class);
+        // *** NEW: Apply pagination like ItemDAO ***
+        if (req.getLoadOptions() != null && !req.getLoadOptions().containsKey("export")) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+        NativeQuery<GProject> query = session.createNativeQuery(sql.toString(), GProject.class);
 
         // Set parameters for main query
         query.setParameterList("businessUnitList", businessUnitList);
@@ -712,104 +586,87 @@ public class ProjectDAO extends BaseDAO {
             query.setParameter("loginId", loginId);
         }
 
-        // Apply pagination
-        if(req.getSkipRows() != null) {
-            query.setFirstResult(req.getSkipRows().intValue());
-        }
-
-        if(req.getTakeRows() != null) {
-            query.setMaxResults(req.getTakeRows().intValue());
+        // *** NEW: Set pagination parameters ***
+        if (req.getLoadOptions() != null && !req.getLoadOptions().containsKey("export")) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
         }
 
         // Execute the main query
         List<GProject> projects = query.getResultList();
-        result.setProjects(projects);
+        result.setProjectList(projects);
 
         // Only execute count query if needed
         if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
             // Instead of using a subquery, use a completely separate count query with the same WHERE clause
             // For SQL Server, we need to avoid the ORDER BY in a subquery
             StringBuilder countSqlBuilder = new StringBuilder(512);
-            countSqlBuilder.append("SELECT COUNT(*) FROM G_PROJECT WHERE BUSINESS_UNIT IN (:businessUnitList) AND R_STATUS = 'A' ");
+            countSqlBuilder.append("SELECT COUNT(*) FROM G_PROJECT GP " + lockString + " WHERE GP.BUSINESS_UNIT IN (:businessUnitList) AND GP.R_STATUS = 'A' ");
 
             // IMPORTANT: Add the same contract filter for the count query when fromContractFindForm is true--CODE ADDED FOR TOTALCOUNT OF CONTRACT
             if (req.isFromContractFindForm()) {
-                countSqlBuilder.append("AND CONTRACT IS NOT NULL ");
+                countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL ");
                 if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    countSqlBuilder.append("AND TRIM(CONTRACT) IS NOT NULL AND TRIM(CONTRACT) <> '' ");
+                    countSqlBuilder.append("AND TRIM(GP.CONTRACT) IS NOT NULL AND TRIM(GP.CONTRACT) <> '' ");
                 } else {
-                    countSqlBuilder.append("AND CONTRACT <> '' ");
-                }
-            }
-
-            //CODE ADDED FOR APPLYING FILTER IN CONTRACT
-            if (req.getLoadOptions() != null && req.getLoadOptions().get("filter") != null) {
-                try {
-                    String filterJson = req.getLoadOptions().get("filter");
-                    System.out.println("Filter JSON in count query: " + filterJson);
-
-                    // NEW CODE - REPLACES THE OLD FILTER HANDLING
-                    applyJsonFilter(countSqlBuilder, filterJson);
-
-                } catch (Exception e) {
-                    // Log error but continue with query
-                    System.err.println("Error parsing filter in count query: " + e.getMessage());
-                    e.printStackTrace();
+                    countSqlBuilder.append("AND GP.CONTRACT <> '' ");
                 }
             }
 
             // Add all the same conditions again
             if(!isNullorEmpty(req.getProject())) {
                 if(req.getProject().contains("%") || req.getProject().contains("_")) {
-                    countSqlBuilder.append("AND PROJECT LIKE :project ");
+                    countSqlBuilder.append("AND GP.PROJECT LIKE :project ");
                 } else {
-                    countSqlBuilder.append("AND PROJECT = :project ");
+                    countSqlBuilder.append("AND GP.PROJECT = :project ");
                 }
             }
 
             // Add all other conditions the same as the main query but without ORDER BY
             if(!isNullorEmpty(req.getContract())) {
                 if(req.getContract().contains("%") || req.getContract().contains("_")) {
-                    countSqlBuilder.append("AND CONTRACT LIKE :contract ");
+                    countSqlBuilder.append("AND GP.CONTRACT LIKE :contract ");
                 } else {
-                    countSqlBuilder.append("AND CONTRACT = :contract ");
+                    countSqlBuilder.append("AND GP.CONTRACT = :contract ");
                 }
             }
 
             if(!isNullorEmpty(req.getPriorityRating())) {
                 if(req.getPriorityRating().contains("%") || req.getPriorityRating().contains("_")) {
-                    countSqlBuilder.append("AND PRIORITY_RATING LIKE :priorityRating ");
+                    countSqlBuilder.append("AND GP.PRIORITY_RATING LIKE :priorityRating ");
                 } else {
-                    countSqlBuilder.append("AND PRIORITY_RATING = :priorityRating ");
+                    countSqlBuilder.append("AND GP.PRIORITY_RATING = :priorityRating ");
                 }
             }
 
             if(!isNullorEmpty(req.getDescription())) {
                 if(req.getDescription().contains("%") || req.getDescription().contains("_")) {
-                    countSqlBuilder.append("AND PROJECT_DESC LIKE :description ");
+                    countSqlBuilder.append("AND GP.PROJECT_DESC LIKE :description ");
                 } else {
-                    countSqlBuilder.append("AND PROJECT_DESC = :description ");
+                    countSqlBuilder.append("AND GP.PROJECT_DESC = :description ");
                 }
             }
 
             if(!isNullorEmpty(req.getAppliesToFracas())) {
                 if(req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")) {
-                    countSqlBuilder.append("AND APPLIES_TO_FRACAS LIKE :appliesToFracas ");
+                    countSqlBuilder.append("AND GP.APPLIES_TO_FRACAS LIKE :appliesToFracas ");
                 } else {
-                    countSqlBuilder.append("AND APPLIES_TO_FRACAS = :appliesToFracas ");
+                    countSqlBuilder.append("AND GP.APPLIES_TO_FRACAS = :appliesToFracas ");
                 }
             }
 
             if(!isNullorEmpty(req.getContractType())) {
                 if(req.getContractType().contains("%") || req.getContractType().contains("_")) {
-                    countSqlBuilder.append("AND CONTRACT_TYPE LIKE :contractType ");
+                    countSqlBuilder.append("AND GP.CONTRACT_TYPE LIKE :contractType ");
                 } else {
-                    countSqlBuilder.append("AND CONTRACT_TYPE = :contractType ");
+                    countSqlBuilder.append("AND GP.CONTRACT_TYPE = :contractType ");
                 }
             }
 
             if("T".equals(req.getUseProgramToProject())) {
-                countSqlBuilder.append("AND PROJECT IN (SELECT DISTINCT project FROM G_PROGRAM_PROJECT_REL WHERE BUSINESS_UNIT IN (:businessUnitList) ");
+                countSqlBuilder.append("AND GP.PROJECT IN (SELECT DISTINCT project FROM G_PROGRAM_PROJECT_REL " + lockString + " WHERE BUSINESS_UNIT IN (:businessUnitList) ");
                 if(!isNullorEmpty(req.getProgramCode())) {
                     if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
                         countSqlBuilder.append("AND PROGRAM_CODE LIKE :programCode ");
@@ -822,10 +679,17 @@ public class ProjectDAO extends BaseDAO {
 
             if(!isNullorEmpty(loginId) && !isNullorEmpty(projectAccess)) {
                 if("D".equals(projectAccess)) {
-                    countSqlBuilder.append("AND PROJECT NOT IN (SELECT DISTINCT project FROM G_PROJECT_ID_REL WHERE BUSINESS_UNIT IN (:businessUnitList) AND LOGINID = :loginId) ");
+                    countSqlBuilder.append("AND GP.PROJECT NOT IN (SELECT DISTINCT project FROM G_PROJECT_ID_REL " + lockString + " WHERE BUSINESS_UNIT IN (:businessUnitList) AND LOGINID = :loginId) ");
                 } else if("A".equals(projectAccess)) {
-                    countSqlBuilder.append("AND PROJECT IN (SELECT DISTINCT project FROM G_PROJECT_ID_REL WHERE BUSINESS_UNIT IN (:businessUnitList) AND LOGINID = :loginId) ");
+                    countSqlBuilder.append("AND GP.PROJECT IN (SELECT DISTINCT project FROM G_PROJECT_ID_REL " + lockString + " WHERE BUSINESS_UNIT IN (:businessUnitList) AND LOGINID = :loginId) ");
                 }
+            }
+
+            // *** NEW: Apply same dynamic filter to count query ***
+            if(!isNullorEmpty(filterString)) {
+                countSqlBuilder.append(" AND ( \n");
+                countSqlBuilder.append(filterString);
+                countSqlBuilder.append(" )\n");
             }
 
             String countSql = countSqlBuilder.toString();
@@ -886,27 +750,181 @@ public class ProjectDAO extends BaseDAO {
         return result;
     }
 
-    private String mapFieldToDbColumn(String fieldName) {
-        switch (fieldName) {
-            case "dateModified":
-                return "DATE_MODIFIED";
-            case "contract":
-                return "CONTRACT";
-            case "project":
-                return "PROJECT";
-            case "businessUnit":
-                return "BUSINESS_UNIT";
-            case "priorityRating":
-                return "PRIORITY_RATING";
-            case "projectDesc":
-                return "PROJECT_DESC";
-            case "appliesToFracas":
-                return "APPLIES_TO_FRACAS";
-            case "contractType":
-                return "CONTRACT_TYPE";
-            default:
-                return fieldName.toUpperCase();
+    // Custom method to parse filter options to SQL string
+    private String parseFilterOptionsToSqlString(JsonNode filterNode) {
+        if (filterNode == null) {
+            return "";
         }
+
+        StringBuilder filterSql = new StringBuilder();
+
+        try {
+            // Check if it's an array with complex logical conditions like [condition1, "or", condition2]
+            if (filterNode.isArray() && filterNode.size() >= 3) {
+                // Check if the second element is a logical operator ("and" or "or")
+                if (filterNode.get(1).isTextual() &&
+                        (filterNode.get(1).asText().equalsIgnoreCase("and") ||
+                                filterNode.get(1).asText().equalsIgnoreCase("or"))) {
+
+                    String logicalOperator = filterNode.get(1).asText().toUpperCase();
+
+                    // First element is a condition
+                    JsonNode firstCondition = filterNode.get(0);
+                    String firstSql = parseConditionNode(firstCondition);
+
+                    // Third element is another condition
+                    JsonNode secondCondition = filterNode.get(2);
+                    String secondSql = parseConditionNode(secondCondition);
+
+                    if (!isNullorEmpty(firstSql) && !isNullorEmpty(secondSql)) {
+                        filterSql.append("(").append(firstSql).append(" ").append(logicalOperator).append(" ").append(secondSql).append(")");
+                    }
+                }
+                // Check if it's a simple filter condition like [field,op,value]
+                else if (filterNode.get(0).isTextual()) {
+                    String field = filterNode.get(0).asText();
+                    String operation = filterNode.get(1).asText();
+                    String value = filterNode.get(2).asText();
+
+                    String mappedField = mapProjectFieldToColumn(field); // *** NEW: Use project-specific mapping ***
+                    filterSql.append(buildFilterCondition(mappedField, operation, value));
+                }
+            }
+            // Check if it's a double-nested array like [[field,op,value]]
+            else if (filterNode.isArray() && filterNode.size() == 1 && filterNode.get(0).isArray()) {
+                JsonNode innerFilter = filterNode.get(0);
+                String innerSql = parseFilterOptionsToSqlString(innerFilter);
+                if (!isNullorEmpty(innerSql)) {
+                    filterSql.append(innerSql);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Error parsing filter node: " + e.getMessage());
+            e.printStackTrace();
+            return "";
+        }
+
+        return filterSql.toString();
+    }
+
+    // Helper method to parse a condition node
+    private String parseConditionNode(JsonNode conditionNode) {
+        if (conditionNode == null) {
+            return "";
+        }
+
+        // If it's already an array filter condition
+        if (conditionNode.isArray()) {
+            // If it's a simple condition [field, op, value]
+            if (conditionNode.size() >= 3 && conditionNode.get(0).isTextual()) {
+                String field = conditionNode.get(0).asText();
+                String operation = conditionNode.get(1).asText();
+                String value = conditionNode.get(2).asText();
+
+                String mappedField = mapProjectFieldToColumn(field); // *** NEW: Use project-specific mapping ***
+                return buildFilterCondition(mappedField, operation, value);
+            }
+            // If it's a complex nested condition, recursively parse it
+            else {
+                return parseFilterOptionsToSqlString(conditionNode);
+            }
+        }
+
+        // If it's another type of condition (object with selector/operation)
+        return parseFilterOptionsToSqlString(conditionNode);
+    }
+
+    // *** NEW: Project-specific field mapping ***
+    private String mapProjectFieldToColumn(String field) {
+        switch (field.toLowerCase()) {
+            case "project":
+                return "GP.PROJECT";
+            case "contract":
+                return "GP.CONTRACT";
+            case "projectdesc":
+                return "GP.PROJECT_DESC";
+            case "priorityrating":
+                return "GP.PRIORITY_RATING";
+            case "appliestofracas":
+                return "GP.APPLIES_TO_FRACAS";
+            case "contracttype":
+                return "GP.CONTRACT_TYPE";
+            case "businessunit":
+                return "GP.BUSINESS_UNIT";
+            case "datemodified":
+                return "GP.DATE_MODIFIED";
+            default:
+                return "GP." + field.toUpperCase();
+        }
+    }
+
+    // Helper method to build filter condition
+    private String buildFilterCondition(String field, String operation, String value) {
+        StringBuilder condition = new StringBuilder();
+
+        // Escape any special characters in the value to prevent SQL injection
+        value = escapeValue(value);
+
+        switch (operation.toLowerCase()) {
+            case "contains":
+                condition.append(field).append(" LIKE '%").append(value).append("%'");
+                break;
+            case "notcontains":
+                condition.append(field).append(" NOT LIKE '%").append(value).append("%'");
+                break;
+            case "startswith":
+                condition.append(field).append(" LIKE '").append(value).append("%'");
+                break;
+            case "endswith":
+                condition.append(field).append(" LIKE '%").append(value).append("'");
+                break;
+            case "=":
+            case "equals":
+                condition.append(field).append(" = '").append(value).append("'");
+                break;
+            case "<>":
+            case "!=":
+            case "notequals":
+                condition.append(field).append(" <> '").append(value).append("'");
+                break;
+            case ">":
+            case "greaterthan":
+                condition.append(field).append(" > '").append(value).append("'");
+                break;
+            case ">=":
+            case "greaterthanorequal":
+                condition.append(field).append(" >= '").append(value).append("'");
+                break;
+            case "<":
+            case "lessthan":
+                condition.append(field).append(" < '").append(value).append("'");
+                break;
+            case "<=":
+            case "lessthanorequal":
+                condition.append(field).append(" <= '").append(value).append("'");
+                break;
+            case "isblank":
+                condition.append("(").append(field).append(" IS NULL OR ").append(field).append(" = '')");
+                break;
+            case "isnotblank":
+                condition.append("(").append(field).append(" IS NOT NULL AND ").append(field).append(" <> '')");
+                break;
+            default:
+                System.err.println("Unsupported filter operation: " + operation);
+                return "";
+        }
+
+        return condition.toString();
+    }
+
+    // Helper method to escape value for SQL
+    private String escapeValue(String value) {
+        if (value == null) {
+            return "";
+        }
+
+        // Replace single quotes with two single quotes (SQL standard escaping)
+        return value.replace("'", "''");
     }
 
     
