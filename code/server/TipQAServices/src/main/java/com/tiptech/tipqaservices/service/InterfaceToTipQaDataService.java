@@ -61,6 +61,7 @@ import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
@@ -101,6 +102,7 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -6069,6 +6071,17 @@ public class InterfaceToTipQaDataService {
                             are changed
                         */
                         if (shouldUpdateRouting(newRecord, stgRouting, gRouting, agentInfo)) {
+                            if (!newRecord) {
+                                RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gRouting.getGRouteCodePk(),
+                                        "RO", businessUnit);
+                                if (recordLockStatus.isIsLocked()) {
+                                    Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
+                                    String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
+                                    String lockMessage = "Cannot update Routing "+ gRouting.getRouteCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
+                                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
+                                    continue;
+                                }
+                            }
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
                                 gRouting.setPlanApprovalStatus("APPROVED");
@@ -6299,9 +6312,6 @@ public class InterfaceToTipQaDataService {
                     break;
                 }
 
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 uniqueIdentifier = "Operation record - Operation Code: " + stgOperation.getOperationCode() + ", Operation Id: " + stgOperation.getOperationId();
 
                 String errorMessage = null;
@@ -6309,6 +6319,17 @@ public class InterfaceToTipQaDataService {
                 GOperation gOperation = stgOperationDAO.getGOperation(stgOperation.getOperationCode(), businessUnits, businessUnit, true);
                 GOperationExt gOperationExt = gOperationDAO.getGRoutingExt(gOperation);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
+                if (!newRecord && EnumTypes.BACKGROUND_AGENT.OPERATION.getValue().equals(agentInfo.getAgentType())) {
+                    RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gOperation.getGOperationPk(),
+                            "OP", businessUnit);
+                    if (recordLockStatus.isIsLocked()) {
+                        Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
+                        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
+                        String lockMessage = "Cannot update Operation Code "+ gOperation.getOperationCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
+                        continue;
+                    }
+                }
                 if ("A".equals(gOperation.getRStatus())) {
                     if ("D".equals(stgOperation.getTransType()) && !newRecord) {
                         gOperation.setRStatus("I");
