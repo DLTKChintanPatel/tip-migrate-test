@@ -103,7 +103,18 @@ License: You must have a valid license purchased only from themeforest(the above
 					<div id="loginForm" class="container">
 						<div class="row">
 							<div class="col-sm-3" style="padding: 0; color: red;">
-								<div id ="login_error" class="error pull-right"></div>
+								<div class="modal" id="login_error_modal" tabindex="-1" role="dialog" aria-labelledby="login Error" style="display: none; position: absolute; top: 0; right: 0; bottom: auto; left: auto; width: 350px;">
+									<div class="modal-dialog" role="document" style="margin: 0; width: 100%;">
+										<div class="modal-content">
+											<div class="modal-body" style="white-space:pre-line;">
+												
+											</div>
+											<div class="modal-footer" style="padding: 10px;">
+												<button id="inlineYesBtn" type="button" onclick="licenseModalOkClicked()" class="btn btn-primary btn-sm rounded-lg" >OK</button>
+											</div>
+										</div>
+									</div>
+								</div>
 							</div>
 							<div class="col-sm-5 login-form" >
 								<label style="color: white;">USER ID</label>
@@ -178,6 +189,11 @@ License: You must have a valid license purchased only from themeforest(the above
         <script src="./assets/layouts/layout/scripts/demo.min.js" type="text/javascript"></script>
 		<script type="text/javascript" src="clock_assets/flipclock.js"></script> -->
 		<script>
+			const LICENSE_COUNT_EXEEDED = "The number of licensed users has been exceeded. Please contact your Administrator";
+			const errorMessages = {
+				"User Count Exceeded": LICENSE_COUNT_EXEEDED,
+				"License Overage Count Exceeded": LICENSE_COUNT_EXEEDED
+			};
 			$(document).ready(function(){
 			var $loading = $('#loader').hide();
 
@@ -192,7 +208,7 @@ License: You must have a valid license purchased only from themeforest(the above
 			});
 
 			$("#loginForm").keydown(function(){
-				$("#login_error").hide();
+				$("#login_error_modal").hide();
 			});
 			$("#name").keyup(function() {
 			    $('#name-container').removeClass('warning');
@@ -229,19 +245,16 @@ License: You must have a valid license purchased only from themeforest(the above
 						},
 						beforeSend: function()
 							{
-							  if($("#loginid").val().trim() == '' && $("#pwd").val().trim() == ''){
-								$("#login_error").show();
-								$("#login_error").html("Invalid User ID or Password");
+							  if ($("#loginid").val().trim() == '' && $("#pwd").val().trim() == '') {
+								showLoginError("Invalid User ID or Password");
 								return false;
-							  }else if($("#loginid").val().trim() == ''){
-								$("#login_error").show();
-								$("#login_error").html("Invalid User ID or Password");
+							  } else if($("#loginid").val().trim() == '') {
+								showLoginError("Invalid User ID or Password");
 								return false;
-							  }else if($("#pwd").val().trim() == ''){
-								$("#login_error").show();
-								$("#login_error").html("Invalid User ID or Password");
+							  } else if ($("#pwd").val().trim() == '') {
+								showLoginError("Invalid User ID or Password");
 								return false;
-							  }else{
+							  } else {
 								console.log('Sending request to server...');
 							  }							  
 							},
@@ -253,7 +266,7 @@ License: You must have a valid license purchased only from themeforest(the above
 					.then(
 						function success(result) {
 						  sessionStorage.setItem("passphrase", result.passPhrase);
-						  if(result.messageType == 'INFO'){
+						  if (result.messageType == 'INFO') {
 								console.log('forcePasswordChange: ' + result.forcePasswordChange);
 								console.log('showDashboard: ' + result.showDashboard);
 								// window.location.replace("index.spa.html#!/app/transfer");
@@ -266,15 +279,17 @@ License: You must have a valid license purchased only from themeforest(the above
 									sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
 								}
 								window.location.replace(url.href);
-						  }else{
-								$("#login_error").show();
-								$("#login_error").html("Error: "+result.message);
+						  } else {
+							let warningMessage = result.message;
+							if (warningMessage) {
+								warningMessage = errorMessages[warningMessage] || warningMessage;
+							}
+							showLoginError(warningMessage);
 						  }
 						} , function failed(result) {
 							console.log('Response ',result);
 							if(result.statusText != 'canceled'){
-								$("#login_error").show();
-								$("#login_error").html("Error: "+result.statusText);
+								showLoginError("Error: "+result.statusText);
 								$("#loginid").trigger("focus");
 							}
 						}
@@ -330,6 +345,15 @@ License: You must have a valid license purchased only from themeforest(the above
 						
 					}
 				};
+			function showLoginError(message) {
+				$("#login_error_modal .modal-body").text(message);
+				$("#login_error_modal").show();
+			}
+
+			function licenseModalOkClicked() {
+				$("#login_error_modal").hide();
+			}
+
 
 
 		</script>
