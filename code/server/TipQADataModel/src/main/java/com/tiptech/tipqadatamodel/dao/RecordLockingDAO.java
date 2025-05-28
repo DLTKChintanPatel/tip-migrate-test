@@ -26,7 +26,7 @@ public class RecordLockingDAO extends BaseDAO{
 
     final static Logger logger = LogManager.getLogger(RecordLockingDAO.class);
 
-    public Object[] determineRecordLock(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+    public Object[] determineRecordLock(long lockSN, String moduleCode, String businessUnit) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT G.LOCK_BY, G.LOCK_DATE, (\n");
 
