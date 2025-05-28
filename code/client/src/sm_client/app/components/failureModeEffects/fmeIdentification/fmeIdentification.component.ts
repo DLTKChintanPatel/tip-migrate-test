@@ -39,9 +39,11 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { FmeTypeDomain } from '../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { PartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
+import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 
 @Component({
     selector: 'fme-identification',
@@ -65,6 +67,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     sortableOptionsStandardView: TipUiSortableOptions;
     focusId: string;
     isOwnerValid: boolean;
+    warningMessage: string;
+    originalPONumber: string;
+    originalPOLineNumber: number;
+    originalReleaseNumber: number;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -235,6 +241,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             }
             this.populateSupplierSiteCodes(this.lookUpUIElementById.has("fmeSupplier")
                 ? this.lookUpUIElementById.get("fmeSupplier").isReadOnly : false);
+            this.setSupplierAndSiteCodeReadOnlyBasedOnPO();
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
@@ -660,12 +667,17 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.fmeRecord.fmeLn = selectedRows[0].poLine;
             this.fmeRecord.releaseNum = selectedRows[0].releaseNum;
             this.fmeRecord.fmePn = selectedRows[0].partNumber;
+            this.fmeRecord.fmeSupplier = selectedRows[0].supplier;
+            this.fmeRecord.siteCode = selectedRows[0].siteCode;
+            this.updateSiteCode(false);
+            this.setSupplierAndSiteCodeReadOnly();
             this.loadPartNumberDetails(this.fmeRecord.fmePn);
             this.partNumberChanged();
             this.focusId = "fmePo";
             this.doFocus();
         }
     }
+
     openSupPartFindForm() {
         this.focusId = 'fmeSupPn';
         this.alternatePartFindForm.loadComponent().then(component => {
@@ -1062,6 +1074,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "fmePo",
                 "ngChangeEvent":           this.dataModified.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "ngClickEvent":            this.openPoNumberFindForm.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       true,
@@ -1082,6 +1096,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "fmeLn",
                 "ngChangeEvent":           this.dataModified.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
                 "minimum":                 0,
                 "maxlength":               10,
                 "isLockIconVisible":       true,
@@ -1100,7 +1116,9 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "isReadOnly":              false,
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "releaseNum",
-                "ngChangeEvent":       this.dataModified.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
                 "minimum":                 0,
                 "maxlength":               10,
                 "isLockIconVisible":       false,
@@ -1763,5 +1781,125 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     partNumberChanged(): void {
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
+    }
+
+    lookUpPODetails() {
+        if (this.isPoValuesUpdated()) {
+            if (this.validatePoValues()) {
+                this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getFmeType()?.poNumberValidate));
+            } else {
+                this.fmeRecord.fmeSupplier = "";
+                this.fmeRecord.siteCode = "";
+                this.updateSupplierAndSiteCodeStatus();
+            }
+        }
+    }
+
+    lookUpPODetailsBeforeUpdate() {
+        this.originalPONumber = this.fmeRecord.fmePo;
+        this.originalPOLineNumber = this.fmeRecord.fmeLn;
+        this.originalReleaseNumber = this.fmeRecord.releaseNum;
+    }
+
+    loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
+        let params: PartNumberRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "poNumber": (this.fmeRecord.fmePo).toUpperCase(),
+            "poLine": this.fmeRecord.fmeLn,
+            "releaseNum": this.fmeRecord.releaseNum
+        };
+
+        this.fmeIdentificationService.validatePO(params)
+            .subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    if (shouldDisplayValidation) {  
+                        if (message.indexOf("exception") >= 0) {
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.poValidationFailure();
+                        } else {
+                            this.clearSupplierAndSiteCode();
+                            
+                            if (this.domain.getFmeType()?.poNumberValidate === 'L') {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            this.poValidationSuccess(data);
+                                        } else {
+                                            this.poValidationFailure();
+                                        }
+                                    });
+                            } else {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.poValidationFailure();
+                            }
+                        }
+                    } else {
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    this.poValidationSuccess(data);
+                }
+            });
+    }
+
+    poValidationSuccess(data: PartNumberResponseDTO) {
+        this.fmeRecord.fmeSupplier = data.supplier;
+        this.fmeRecord.siteCode = data.siteCode;
+        this.updateSiteCode(false);
+        this.setSupplierAndSiteCodeReadOnly();
+        if (data.partNumber && data.partNumber !== this.fmeRecord.fmePn) {
+            this.fmeRecord.fmePn = data.partNumber;
+            this.loadPartNumberDetails(this.fmeRecord.fmePn);
+            this.partNumberChanged();
+        }
+    }
+
+    poValidationFailure(): void {
+        this.clearSupplierAndSiteCode();
+    }
+
+    clearSupplierAndSiteCode() {
+        this.fmeRecord.fmeSupplier = "";
+        this.fmeRecord.siteCode = "";
+        this.updateSupplierAndSiteCodeStatus();
+    }
+
+    setSupplierAndSiteCodeReadOnly() {
+        if (this.validatePoValues()) {
+            if (this.lookUpUIElementById.has("fmeSupplier")) {
+                this.lookUpUIElementById.get("fmeSupplier").isReadOnly = true;
+            }
+            if (this.lookUpUIElementById.has("siteCode")) {
+                this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+            }
+        }
+    }
+
+    updateSupplierAndSiteCodeStatus() {
+        if (this.lookUpUIElementById.has("fmeSupplier")) {
+            this.lookUpUIElementById.get("fmeSupplier").isReadOnly = this.readOnlyBasedOnSupplier("fmeSupplier") || this.isIdentificationViewOnly();
+        }
+        if (this.lookUpUIElementById.has("siteCode")) {
+            this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode") || this.isIdentificationViewOnly();
+        }
+    }
+
+    setSupplierAndSiteCodeReadOnlyBasedOnPO() {
+        if (this.validatePoValues()) {
+            this.setSupplierAndSiteCodeReadOnly();
+        } else {
+            this.updateSupplierAndSiteCodeStatus();
+        }
+    }
+
+    validatePoValues(): boolean {
+        return (this.fmeRecord?.fmePo && this.fmeRecord.fmeLn != null && this.fmeRecord.releaseNum != null);
+    }
+
+    isPoValuesUpdated(): boolean {
+        return (this.fmeRecord.fmePo != this.originalPONumber || this.fmeRecord.fmeLn != this.originalPOLineNumber || this.fmeRecord.releaseNum != this.originalReleaseNumber);
     }
 }
