@@ -104,9 +104,6 @@ export class FindFormGridUtils {
                 this.lastRowCLickedId = e.rowIndex;
             };
         }
-        gridConfig.onSelectionChanged = (e) => {
-			console.log(e);
-		};
     }
 
     getDefaultFindFormGridConfig (gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function) {
