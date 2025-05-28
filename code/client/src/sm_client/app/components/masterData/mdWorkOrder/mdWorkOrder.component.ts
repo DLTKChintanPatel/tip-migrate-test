@@ -95,88 +95,48 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     navigateToWorkOrderTab(): void {
         this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdworkorder.workorder');
     }
-
-    //navigation
-    prevRecord(): void {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentWoRecordIndex > 0) {
-            this.domain.currentWoRecordIndex--;
-            this.selectWoGridRow(this.domain.currentWoRecordIndex);
+    isHidden(){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.wolist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.woquery'){
+            return true;
+        }else{
+            return false;
         }
     }
-
-    nextRecord(): void {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentWoRecordIndex < this.domain.currentGridResults.length - 1) {
-            this.domain.currentWoRecordIndex++;
-            this.selectWoGridRow(this.domain.currentWoRecordIndex);
+    navigationClicked(data): void {
+        this.selectGridRow(data)
+    }
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            // this.unlockNc(this.domain.ncData.ncsn);
+            this.domain.currentWoRecordIndex = data.index;
+            this.setCurrentRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('wolist')) {
+                this.domain.dispatchEvent("WO_RECORD_CHANGED");
+            }
         }
     }
-
-    firstRecord(): void {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.domain.currentWoRecordIndex = 0;
-            this.selectWoGridRow(this.domain.currentWoRecordIndex);
-        }
-    }
-
-    lastRecord(): void {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.domain.currentWoRecordIndex = this.domain.currentGridResults.length - 1;
-            this.selectWoGridRow(this.domain.currentWoRecordIndex);
-        }
-    }
-
-    allowFirst(): boolean {
-        let result = (this.domain.currentWoRecordIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
-    }
-
     allowPrev(): boolean {
-        let result = (this.domain.currentWoRecordIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+        return !this.domain.recordEdited
     }
 
     allowNext(): boolean {
-        let result = false;
-        if (this.domain.currentGridResults) {
-            result = (this.domain.currentWoRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast(): boolean {
-        let result = false;
-        if (this.domain.currentGridResults) {
-            result = (this.domain.currentWoRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+         return !this.domain.recordEdited
+    //   if (!this.domain.currentGridResults || this.domain.recordEdited) {
+    //       return false;
+    //   }
+    //   return this.domain.gridStateInfo.selectedHeaderRowIndex < (this.domain.currentGridResults.length - 1);
     }
 
     allowCreate(): boolean {
-        let result = true;
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+        return !this.domain.recordEdited;
     }
 
     allowDelete(): boolean {
-        let result = true;
-        if (this.domain.recordEdited == true || !this.domain.currentGridResults || this.domain.currentGridResults.length == 0 || !this.domain.selectedListRow) {
-            result = false;
-        }
-        return result;
+             return !this.domain.recordEdited &&
+             this.domain.currentGridResults &&
+             this.domain.currentGridResults.length > 0 &&
+             this.domain.selectedListRow &&
+             Object.keys(this.domain.selectedListRow).length > 0;
     }
 
     allowCopy(): boolean {
@@ -222,7 +182,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                             this.domain.currentWoRecordIndex--;
                         }
 
-                        this.selectWoGridRow(this.domain.currentWoRecordIndex);
+                        //this.selectWoGridRow(this.domain.currentWoRecordIndex);
 
                         this.navigateToListTab();
                     }
@@ -365,17 +325,17 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
 
-    selectWoGridRow(index: number): void {
-        if (index > -1) {
-            this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.domain.currentWoRecordIndex);
-        } else {
-            this.domain.selectedListRow = {};
-        }
-    }
+    // selectWoGridRow(index: number): void {
+    //     if (index > -1) {
+    //         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.domain.currentWoRecordIndex);
+    //     } else {
+    //         this.domain.selectedListRow = {};
+    //     }
+    // }
 
-    setCurrentRecord(rowData: WorkOrderQueryResultMod, rowIndex: number): void {
+    setCurrentRecord(rowData: WorkOrderQueryResultMod): void {
         $log.info("setSelectedWorkOrderData");
-        this.domain.currentWoRecordIndex = rowIndex;
+        //this.domain.currentWoRecordIndex = rowIndex;
         this.domain.selectedListRow = rowData;
         this.domain.setSelectedListRow(rowData);
         this.domain.dispatchEvent('WO_RECORD_CHANGED');
