@@ -1609,11 +1609,11 @@ public class SupplierMasterService {
         //Insert record in SR_STAT_CHANGE
         SupplierStatusDTO supplierStatusDto = req.getSupplierStatus();
         SrStatChange supplierStatus = new SrStatChange();
+        supplierStatusDto.setVNumber( req.getSupplierNumber() );
+        supplierStatusDto.setCDatetime( dateUtils.getCurrentUTCDate() );
+        supplierStatusDto.setLoginid( req.getLoginId() );
+        supplierStatusDto.setSiteCode( req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
         BeanUtils.copyProperties( supplierStatusDto, supplierStatus, PropertyHelper.getNullPropertyNames(supplierStatusDto));
-        supplierStatus.setVNumber( req.getSupplierNumber() );
-        supplierStatus.setCDatetime( dateUtils.getCurrentUTCDate() );
-        supplierStatus.setLoginid( req.getLoginId() );
-        supplierStatus.setSiteCode( req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(supplierStatus.getVNumber(), supplierStatus.getBusinessUnit());
         Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus, latestSupplierRevision);
 
@@ -1633,10 +1633,15 @@ public class SupplierMasterService {
         if ( success ) {
             this.updateGHostVendorStatus( supplierStatus, supplierStatusDto, req, vendor );
         }
+        supplierStatusDto.setVNumber( req.getSupplierNumber() );
+        supplierStatusDto.setCDatetime( dateUtils.getCurrentUTCDate() );
+        supplierStatusDto.setLoginid( req.getLoginId() );
+        List<SupplierStatusDTO> supplierStatusDtoList = new ArrayList<>();
+        supplierStatusDtoList.add(supplierStatusDto);
 
-//        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        //return getSupplierStatusList(req);
-        return new SupplierStatusListResponseDTO();
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        response.setSupplierStatusList( supplierStatusDtoList );
+        return response;
     }
 
     private void updateGHostVendorStatus ( SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor ) throws SQLException {
