@@ -223,22 +223,25 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     e.editorOptions.maxLength = 255;
                 }
                 let findFormAndSelectDataFields = [
-                    "severity", "occurrence", "detection", "reEvalSeverity", "reEvalOccurrence", 
-                    "reEvalDetection"
+                    "severity", "occurrence", "detection"
                 ];
+                let reEvalFields = ["reEvalSeverity", "reEvalOccurrence", "reEvalDetection"];
                 let textBoxAndDateDataFields = [
                     "item", "functions", "requirements", "effects", "causes", "action", 
                     "dateActionDue", "dateExtended", "klass"
                 ];
-                if([...findFormAndSelectDataFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
+                if([...findFormAndSelectDataFields, ...reEvalFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data[e.dataField] = args.value;
                         this.lockFmeRecord(this.fmeRecord.fmesn);
                         this.isModified = true;
                         e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
                         e.setValue(args.value);
-                        if(textBoxAndDateDataFields.indexOf(e.dataField) == -1) {
+                        if(findFormAndSelectDataFields.indexOf(e.dataField) != -1) {
                             this.updateRpn(e.row.data);
+                        }
+                        if (reEvalFields.indexOf(e.dataField) != -1) {
+                            this.updateReEvalRpn(e.row.data);
                         }
                         if (e.dataField == "dateActionDue" && !this.isScreenReadOnly() && 
                             e.row.data.dateActionDue && this.domain.getFmeType() && 
