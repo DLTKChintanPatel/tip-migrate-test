@@ -329,7 +329,7 @@
                                         <label>
                                             {{vari[0].INCLUDE_RATING_HISTORY}}
                                             <input id='includeRatingHistory' type="checkbox" [(ngModel)]="processReport.includeRatingHistory"
-                                                [disabled]="processReport.reportOption == 'listOfAllSm'"/>
+                                                [disabled]="isIncludeRatingHistoryDisabled()"/>
                                         </label>
                                     </div>
                                 </div>
