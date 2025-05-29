@@ -215,7 +215,7 @@ public class DynamicReportService {
             Integer totalBandWidth = reportRequest.getTotalBandWidth() != null ? reportRequest.getTotalBandWidth() : 700;
             calculateColumnWidths(columns, totalBandWidth);
 
-            Style columnStyle = createColumnStyle();
+            Style defauleColumnStyle = createDefauleColumnStyle();
 
             for (int i = 0; i < columns.size(); i++) {
                 DynamicReportColumnDTO column = columns.get(i);
@@ -224,7 +224,7 @@ public class DynamicReportService {
                 }
                 
                 HorizontalTextAlign alignment = getAlignment(column.getAlignment());
-                Style cellStyle = createCellStyle(columnStyle, alignment);
+                Style cellStyle = createCellStyle(defauleColumnStyle, alignment);
                 
                 // Create the data column with border under header
                 AbstractColumn columnBuilder = ColumnBuilder.getNew()
@@ -232,7 +232,7 @@ public class DynamicReportService {
                         .setTitle(column.getColumnHeader())
                         .setWidth(column.getColumnWidth())
                         .setStyle(cellStyle)
-                        .setHeaderStyle(createHeaderStyleWithBorder())
+                        .setHeaderStyle(createHeaderStyle())
                         .build();
                 reportBuilder.addColumn(columnBuilder);
                 
@@ -242,8 +242,8 @@ public class DynamicReportService {
                             .setColumnProperty("separator_" + i, String.class.getName())
                             .setTitle("") // Empty title
                             .setWidth(SEPARATOR_COLUMN_WIDTH) // Small width for separator
-                            .setStyle(columnStyle)
-                            .setHeaderStyle(columnStyle)
+                            .setStyle(defauleColumnStyle)
+                            .setHeaderStyle(defauleColumnStyle)
                             .build();
                     reportBuilder.addColumn(separatorColumn);
                 }
@@ -298,7 +298,7 @@ public class DynamicReportService {
         }
     }
 
-    private Style createColumnStyle() {
+    private Style createDefauleColumnStyle() {
         Style style = new Style();
         style.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
         style.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
@@ -306,8 +306,11 @@ public class DynamicReportService {
         return style;
     }
     
-    private Style createHeaderStyleWithBorder() {
-        Style style = createColumnStyle();
+    private Style createHeaderStyle() {
+        Style style = new Style();
+        style.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
+        style.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
+        style.setFont(new Font(10, "SansSerif", true, false, false));
         style.setBorderBottom(Border.PEN_1_POINT()); // Line under data column headers
         return style;
     }
