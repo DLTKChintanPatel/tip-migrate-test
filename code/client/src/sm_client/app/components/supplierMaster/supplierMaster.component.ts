@@ -26,7 +26,9 @@ type ProcessReportOption = {
 
 enum reportOptionEnum {
     SELECTED_CUR_SM = 'selectedCurSm',
+    ALL_SELECTED_SM = 'allSelectedSm',
     ALL_SM_IN_CQ = 'allSmInCq',
+    LIST_OF_ALL_SM = 'listOfAllSm',
 }
 
 @Component({
@@ -226,12 +228,16 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     validateRequestData(): boolean {
-        let isValid = true;
-        if (!this.domain.currentSupplier.supplier || !this.userData.businessUnit) {
-            $log.info("Select Supplier Master before continue.");
-            isValid = false;
+        if (this.domain.currentSupplier.supplier && this.processReport.reportOption == reportOptionEnum.SELECTED_CUR_SM) {
+            return true;
+        } else if (!this.domain.gridStateInfo?.totalCount) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (!this.domain.getAllSelectedListRows()?.length && this.processReport.reportOption == reportOptionEnum.ALL_SELECTED_SM) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
         }
-        return isValid;
+        return true;
     }
 
     async prepParamsForReport(): Promise<GVendorRequestDTO> {
@@ -243,6 +249,21 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (params.reportOption == reportOptionEnum.ALL_SM_IN_CQ) {
             const supplierList = await this.loadListForReportDownload();
             params.vnumberList = [...new Set(supplierList.map(s => s.supplier))];
+        } else if (params.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
+            const supplierList = await this.loadListForReportDownload();
+            const smDetailList = [...new Set(supplierList.map(s => ({
+                supplier:       s.supplier,
+                supplierName:   s.supplierName,
+                supplierStatus: s.supplierStatus,
+                siteCode:       s.siteCode,
+                quality3Month:  s.quality3Month,
+                delivery3Month: s.delivery3Month,
+                lastReceipt:    s.lastReceipt
+            })))];
+            params.smListJson = JSON.stringify(smDetailList);
+        } else if (params.reportOption == reportOptionEnum.ALL_SELECTED_SM) {
+            const selectedRows = this.domain.getAllSelectedListRows();
+            params.vnumberList = [...new Set(selectedRows.map(s => s.supplier))];
         } else {
             params.vnumberList = [];
             if (this.domain.currentSupplier.supplier) {
@@ -263,5 +284,19 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     allowPrintReport(): boolean {
        return !!this.domain.currentSupplier;
+    }
+
+    reportOptionChanged(): void {
+        if (this.isIncludeAllInOneReportDisabled()) {
+            this.processReport.includeAllInOneReport = false;
+        }
+        if (this.processReport.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
+            this.processReport.includeRatingHistory = false;
+        }
+    }
+
+    isIncludeAllInOneReportDisabled() {
+        return this.processReport.reportOption != reportOptionEnum.ALL_SM_IN_CQ &&
+            this.processReport.reportOption != reportOptionEnum.ALL_SELECTED_SM;
     }
 }

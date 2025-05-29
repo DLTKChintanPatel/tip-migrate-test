@@ -122,8 +122,8 @@ code/client/src/sm_client/devextreme-license.ts
 
 # Claude Code Review files
 /.hooks/
-/.claude-code/
+**/.claude-code/
 /install-windows-hooks*.ps1
-code/CLAUDE.md
-code/.claude/* 
-code/.mcp.json
+**/CLAUDE.md
+**/.claude
+**/.mcp.json

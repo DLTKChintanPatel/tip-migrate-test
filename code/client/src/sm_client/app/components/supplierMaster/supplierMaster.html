@@ -285,14 +285,38 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='selectedCurSm' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurSm"/>
-                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_SM_RECORD}}</label>
+                                    <label>
+                                        <input id='selectedCurSm' type="radio" value="selectedCurSm" name="reportOption"
+                                            [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
+                                        {{vari[0].PRINT_CURRENTLY_SELECTED_SM_RECORD}}
+                                    </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='allSmInCq' type="radio" [(ngModel)]="processReport.reportOption" value="allSmInCq"/>
-                                    <label>{{vari[0].PRINT_ALL_SM_RECORDS_IN_THE_CURRENT_QUERY}}</label>
+                                    <label>
+                                        <input id='allSelectedSm' type="radio" value="allSelectedSm" name="reportOption"
+                                            [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
+                                        {{vari[0].PRINT_SELECTED_SM_RECORDS}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id='allSmInCq' type="radio" value="allSmInCq" name="reportOption"
+                                            [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
+                                        {{vari[0].PRINT_ALL_SM_RECORDS_IN_THE_CURRENT_QUERY}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id='listOfAllSm' type="radio" value="listOfAllSm" name="reportOption"
+                                            [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
+                                        {{vari[0].PRINT_LIST_OF_ALL_SM_RECORDS_IN_CURRENT_QUERY}}
+                                    </label>
                                 </div>
                             </div>
                         </fieldset>
@@ -302,16 +326,22 @@
                             <div class="row"> 
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vari[0].INCLUDE_RATING_HISTORY}}</label>
-                                        <input id='includeRatingHistory' type="checkbox" [(ngModel)]="processReport.includeRatingHistory"/>
+                                        <label>
+                                            {{vari[0].INCLUDE_RATING_HISTORY}}
+                                            <input id='includeRatingHistory' type="checkbox" [(ngModel)]="processReport.includeRatingHistory"
+                                                [disabled]="processReport.reportOption == 'listOfAllSm'"/>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vari[0].INCLUDE_ALL_AS_ONE_REPORT}}</label>
-                                        <input id='includeAllInOneReport' type="checkbox" [(ngModel)]="processReport.includeAllInOneReport"/>
+                                        <label>
+                                            {{vari[0].INCLUDE_ALL_AS_ONE_REPORT}}
+                                            <input id='includeAllInOneReport' type="checkbox" [(ngModel)]="processReport.includeAllInOneReport"
+                                                [disabled]="isIncludeAllInOneReportDisabled()"/>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
