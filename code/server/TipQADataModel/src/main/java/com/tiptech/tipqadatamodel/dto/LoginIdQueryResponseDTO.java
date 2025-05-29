@@ -6,6 +6,7 @@ import java.util.List;
 
 public class LoginIdQueryResponseDTO extends BaseDTO {
     private List<LoginIdDTO> loginIdList;
+    private Long totalCount;
 
     public void setLoginIdList(List<LoginIdDTO> loginIdList) {
         this.loginIdList = loginIdList;
@@ -13,5 +14,13 @@ public class LoginIdQueryResponseDTO extends BaseDTO {
 
     public List<LoginIdDTO> getLoginIdList() {
         return loginIdList;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 }

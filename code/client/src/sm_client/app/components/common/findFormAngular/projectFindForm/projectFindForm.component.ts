@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -10,6 +10,8 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { GProject } from "../../../../common/dataservice/domain/gProject.model";
 import {FindFormProjectListRequestDTO} from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import CustomStore from 'devextreme/data/custom_store';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'tip-project-find-form',
@@ -28,7 +30,10 @@ export class ProjectFindFormComponent implements OnInit {
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-
+    auxillaryDataLoaded = false;
+    projectFindFormCustomStore: CustomStore;
+    isExporting: boolean = false;
+    private readonly FIND_FORM_GRID_ROW_KEY: string = "project";
     additionalParams: any;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -40,17 +45,38 @@ export class ProjectFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.prepareGridInfo()
+
     }
 
     prepareGridInfo() {
 		let gridContainer = 'projectFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridContainer": gridContainer,
+            "gridConfig": this.getGridConfig(gridContainer),
+            "gridData": this.projectFindFormCustomStore
         }
     }
+
+    getGridConfig(gridContainer: string): TipGridConfig<GProject> {
+          const gridConfig = new FindFormGridUtils()
+              .getDefaultGridConfigWithPagination(
+                  this.prepareGetGridConfigParams(gridContainer),
+                  this.getGridColumns(),
+                  this.multiSelect,
+                  this.clickProjectOkFunction.bind(this)
+              );
+
+          return gridConfig;
+    }
+
+     prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
+          return {
+              "isListGrid": false,
+              "dataSource": this.projectFindFormCustomStore,
+              "gridContainer": gridContainer,
+              "performTaskAfterQueryFunc": () => {}
+          } as TipGridConfigPreparationParams;
+      }
 
     getGridColumns() {
         let columns: TipGridColumn[] = [
@@ -95,9 +121,15 @@ export class ProjectFindFormComponent implements OnInit {
     }
 
     queryFindFormData() {
-        this.gridInfo.gridData = [];
+        const params = this.getFindProjectQueryParams();
+          this.gridInfo.gridData = this.getCustomStoreForProjectQuery(params);
+          this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
+          this.findFormComponent.navigateToListTab();
+    }
 
-        let params : FindFormProjectListRequestDTO = {
+    getFindProjectQueryParams(): FindFormProjectListRequestDTO 
+    {
+          const params: FindFormProjectListRequestDTO = {
             "project":             this.findFormData.project,
             "description":         this.findFormData.description,
             "businessUnit":        this.userData.businessUnit,
@@ -107,18 +139,51 @@ export class ProjectFindFormComponent implements OnInit {
             "contractType":        this.findFormData.contractType,
             "useProgramToProject": (this.additionalParams?.useProgramToProject == "T") ? "T" : "F",
             "programCode":         (this.additionalParams?.programCode) ? this.additionalParams.programCode : "",
-        };
+            "exportingData": this.isExporting
+          };
 
-        this.angularDataService.getProjectList(params).subscribe(data => {
-            if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridInfo.gridData = data.projectList;
-                this.findFormComponent.navigateToListTab();
-            }
-        });
-    }
+          return params;
+      }
+
+      getCustomStoreForProjectQuery(params: FindFormProjectListRequestDTO): CustomStore {
+          const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(
+              this.FIND_FORM_GRID_ROW_KEY,
+              params,
+              (params) => this.performProjectQuery(params)
+          );
+
+          return customStore;
+      }
+
+      performProjectQuery(params: FindFormProjectListRequestDTO) {
+          return firstValueFrom(this.angularDataService.getProjectListWithPagination(params)).then((data) => {
+              if (data.message) {
+                  let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                  this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+              }
+
+              return Promise.resolve({
+                  "data": data.projectList || [],
+                  "totalCount": data.totalCount || 0
+              });
+          }).catch(err => {
+              this.messageDialogBoxService.show(err, new Enums().MESSAGE_DIALOG_BOX.OK);
+              return Promise.resolve({
+                  "data": [],
+                  "totalCount": 0
+              });
+          });
+      }
+
+    clickProjectOkFunction() {
+          this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+          this.findFormComponent.hideFindForm();
+      }
+
+    projectGridClickCancel() {
+          this.onCancelClicked.emit();
+          this.findFormComponent.hideFindForm();
+      }
 
     clickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
@@ -143,7 +208,7 @@ export class ProjectFindFormComponent implements OnInit {
     }
 
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return !this.gridInfo?.gridData;
     }
 
     checkBoxToggled(event : any) : void {

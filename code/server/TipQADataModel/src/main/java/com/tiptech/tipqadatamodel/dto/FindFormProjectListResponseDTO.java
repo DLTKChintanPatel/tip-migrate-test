@@ -16,6 +16,15 @@ public class FindFormProjectListResponseDTO extends BaseDTO{
     
     private List<GProject> projectList;
 
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
+
+    private Long totalCount;
     public List<GProject> getProjectList() {
         return projectList;
     }
