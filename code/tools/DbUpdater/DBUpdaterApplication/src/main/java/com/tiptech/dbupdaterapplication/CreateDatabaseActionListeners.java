@@ -2,6 +2,7 @@
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
+import com.tiptech.dbupdaterapplication.util.SqlSecurityUtil;
 import com.tiptech.tipqadatamodel.domain.DomainBase;
 import org.hibernate.SessionFactory;
 import org.w3c.dom.Document;
@@ -356,122 +357,36 @@ public class CreateDatabaseActionListeners implements ActionListener {
     }
 
     private String userSqlForMsSql(String username, String password) {
-        validateUsername(username);
-        validatePassword(password);
+        SqlSecurityUtil.validateUsername(username);
+        SqlSecurityUtil.validatePassword(password);
         
         StringBuilder userSQL = new StringBuilder(1024);
         userSQL.append("CREATE LOGIN ");
-        userSQL.append(escapeSqlIdentifier(username));
+        userSQL.append(SqlSecurityUtil.escapeSqlIdentifier(username));
         userSQL.append(" WITH PASSWORD = '");
-        userSQL.append(escapeSqlString(password));
+        userSQL.append(SqlSecurityUtil.escapeSqlString(password));
         userSQL.append("'");
         userSQL.append(", CHECK_EXPIRATION=OFF, CHECK_POLICY=OFF");
         userSQL.append("\n\n");
         userSQL.append("CREATE USER ");
-        userSQL.append(escapeSqlIdentifier(username));
+        userSQL.append(SqlSecurityUtil.escapeSqlIdentifier(username));
         userSQL.append(" FOR LOGIN ");
-        userSQL.append(escapeSqlIdentifier(username));
+        userSQL.append(SqlSecurityUtil.escapeSqlIdentifier(username));
         userSQL.append("\n\nEXEC sp_addrolemember N'db_owner', N'");
-        userSQL.append(escapeSqlString(username));
+        userSQL.append(SqlSecurityUtil.escapeSqlString(username));
         userSQL.append("'");
         return  userSQL.toString();
     }
 
-    private void validateUsername(String username) {
-        if (username == null || username.trim().isEmpty()) {
-            throw new IllegalArgumentException("Username cannot be null or empty");
-        }
-        
-        String trimmedUsername = username.trim();
-        
-        // Check length constraints (SQL Server identifier limits)
-        if (trimmedUsername.length() < 1 || trimmedUsername.length() > 128) {
-            throw new IllegalArgumentException("Username must be between 1 and 128 characters");
-        }
-        
-        // Check for valid characters: letters, digits, underscore, at sign, number sign, dollar sign
-        // First character must be letter, underscore, at sign, or number sign
-        if (!trimmedUsername.matches("^[a-zA-Z_@#][a-zA-Z0-9_@#$]*$")) {
-            throw new IllegalArgumentException("Username contains invalid characters. Only letters, digits, underscore, @, #, and $ are allowed. Must start with letter, underscore, @, or #");
-        }
-        
-        // Check for SQL Server reserved words and dangerous patterns
-        String upperUsername = trimmedUsername.toUpperCase();
-        String[] reservedWords = {
-            "SELECT", "INSERT", "UPDATE", "DELETE", "DROP", "CREATE", "ALTER", "EXEC", "EXECUTE",
-            "UNION", "OR", "AND", "XP_CMDSHELL", "SP_", "XP_", "OPENROWSET", "BULK"
-        };
-        
-        for (String reserved : reservedWords) {
-            if (upperUsername.contains(reserved)) {
-                throw new IllegalArgumentException("Username contains reserved SQL keywords or dangerous patterns");
-            }
-        }
-        
-        // Check for dangerous characters that could be used in injection
-        if (trimmedUsername.contains("'") || trimmedUsername.contains("\"") || 
-            trimmedUsername.contains(";") || trimmedUsername.contains("--") ||
-            trimmedUsername.contains("/*") || trimmedUsername.contains("*/") ||
-            trimmedUsername.contains("\\") || trimmedUsername.contains("[") ||
-            trimmedUsername.contains("]")) {
-            throw new IllegalArgumentException("Username contains dangerous characters");
-        }
-    }
-
-    private void validatePassword(String password) {
-        if (password == null || password.isEmpty()) {
-            throw new IllegalArgumentException("Password cannot be null or empty");
-        }
-        
-        // Check length constraints
-        if (password.length() < 8 || password.length() > 128) {
-            throw new IllegalArgumentException("Password must be between 8 and 128 characters");
-        }
-        
-        // Check for dangerous characters that could break SQL syntax
-        if (password.contains("'")) {
-            throw new IllegalArgumentException("Password cannot contain single quotes");
-        }
-        
-        // Check for SQL injection patterns
-        String upperPassword = password.toUpperCase();
-        String[] dangerousPatterns = {
-            "';", "--", "/*", "*/", "XP_CMDSHELL", "SP_CONFIGURE", 
-            "OPENROWSET", "BULK", "EXEC", "EXECUTE"
-        };
-        
-        for (String pattern : dangerousPatterns) {
-            if (upperPassword.contains(pattern)) {
-                throw new IllegalArgumentException("Password contains dangerous SQL patterns");
-            }
-        }
-        
-        // Ensure password contains only printable ASCII characters (excluding single quote)
-        if (!password.matches("^[\\x20-\\x7E&&[^']]*$")) {
-            throw new IllegalArgumentException("Password contains invalid characters. Only printable ASCII characters (except single quote) are allowed");
-        }
-    }
-
-    private String escapeSqlIdentifier(String identifier) {
-        // SQL Server identifier escaping using square brackets
-        // Double any existing closing brackets
-        return "[" + identifier.replace("]", "]]") + "]";
-    }
-
-    private String escapeSqlString(String value) {
-        // Escape single quotes by doubling them
-        return value.replace("'", "''");
-    }
-
     private String userSqlForOracle(String username, String password) {
-        validateUsername(username);
-        validatePassword(password);
-        
+        SqlSecurityUtil.validateUsername(username);
+        SqlSecurityUtil.validatePassword(password);
+
         StringBuilder sql = new StringBuilder(1024);
         sql.append("CREATE USER ");
-        sql.append(escapeOracleIdentifier(username));
+        sql.append(SqlSecurityUtil.escapeOracleIdentifier(username));
         sql.append(" IDENTIFIED BY \"");
-        sql.append(escapeOracleString(password));
+        sql.append(SqlSecurityUtil.escapeOracleString(password));
         sql.append("\"");
         sql.append(" profile DEFAULT ");
         sql.append(" account unlock ");
@@ -479,15 +394,10 @@ public class CreateDatabaseActionListeners implements ActionListener {
         return  sql.toString();
     }
 
-    private String escapeOracleIdentifier(String identifier) {
-        // Oracle identifier escaping using double quotes
-        return "\"" + identifier.replace("\"", "\"\"") + "\"";
-    }
 
-    private String escapeOracleString(String value) {
-        // For Oracle, escape double quotes in password strings
-        return value.replace("\"", "\"\"");
-    }
+
+
+
 
     private void showError(String errorMessage) {
         JOptionPane.showMessageDialog(createNewDatabaseGUI,

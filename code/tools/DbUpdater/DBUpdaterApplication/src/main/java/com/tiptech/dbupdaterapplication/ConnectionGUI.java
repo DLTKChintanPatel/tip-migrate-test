@@ -1,5 +1,6 @@
 package com.tiptech.dbupdaterapplication;
 
+import com.tiptech.dbupdaterapplication.util.SqlSecurityUtil;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -159,8 +160,17 @@ public class ConnectionGUI extends JFrame {
                 testConnectionStatus.setText("");
                 try {
 
-                    ConnectionSettings connectionSettings = new ConnectionSettings(hostName.getText(),dbaUsername.getText(),
-                            String.valueOf(dbaPasswordField.getPassword()),databaseName.getText(), String.valueOf(databaseType.getSelectedItem()));
+                    // Validate and sanitize input before creating connection
+                    String sanitizedHostName = SqlSecurityUtil.validateAndSanitizeHostName(hostName.getText());
+                    String sanitizedUsername = dbaUsername.getText().trim();
+                    SqlSecurityUtil.validateUsername(sanitizedUsername);
+                    String sanitizedPassword = String.valueOf(dbaPasswordField.getPassword());
+                    SqlSecurityUtil.validatePassword(sanitizedPassword);
+                    String sanitizedDatabaseName = SqlSecurityUtil.validateAndSanitizeDatabaseName(databaseName.getText());
+                    String sanitizedDatabaseType = SqlSecurityUtil.validateDatabaseType(String.valueOf(databaseType.getSelectedItem()));
+                    
+                    ConnectionSettings connectionSettings = new ConnectionSettings(sanitizedHostName, sanitizedUsername,
+                            sanitizedPassword, sanitizedDatabaseName, sanitizedDatabaseType);
                     if(isNewDatabase) {
                         connectionSettings.setDatabaseName(null);
                     }
@@ -257,4 +267,5 @@ public class ConnectionGUI extends JFrame {
                 databaseType.getSelectedIndex() == 0 ? Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue() :
                         Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
     }
+
 }
