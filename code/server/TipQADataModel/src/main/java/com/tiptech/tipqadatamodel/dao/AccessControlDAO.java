@@ -1,6 +1,8 @@
 // LINT_TAG 49FFADBCCA67410B5777AED9F586A002D451F233F9240CF76908428FBDB7788
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
@@ -53,7 +55,9 @@ import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -69,12 +73,11 @@ import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Order;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
+
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.denull;
@@ -94,6 +97,9 @@ public class AccessControlDAO extends BaseDAO {
     @Autowired
     BusinessUnitDAO businessUnitDAO;
 
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
+
     private final class IS_DEFAULT {
         public static final String TRUE = "T";
         public static final String FALSE = "F";
@@ -104,7 +110,78 @@ public class AccessControlDAO extends BaseDAO {
         public static final String REMOVED = "REMOVED";
         public static final String MODIFIED = "MODIFIED";
     }
+    private static enum LoginIdListColumns {
+        loginId(Map.of("dbName", "AC_IDS", "columnName1", "LOGINID")),
+        businessUnit(Map.of("dbName", "AC_IDS_BUM", "columnName1", "BUSINESS_UNIT")),
+        firstName(Map.of("dbName", "AC_IDS", "columnName1", "FIRSTNAME")),
+        lastName(Map.of("dbName", "AC_IDS", "columnName1", "LASTNAME")),
+        dfltBusinessUnit(Map.of("dbName", "AC_IDS", "columnName1", "DFLT_BUSINESS_UNIT")),
+        departmentNum(Map.of("dbName", "AC_IDS_BUM", "columnName1", "DEPT_NUM")),
+        supervisor(Map.of("dbName", "AC_IDS_BUM", "columnName1", "SUPERVISOR")),
+        inspStampId(Map.of("dbName", "AC_IDS", "columnName1", "INSP_STAMP_ID")),
+        restrictAccessToCustomer(Map.of("dbName", "AC_IDS_BUM", "columnName1", "RESTRICT_CUSTOMER")),
+        customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
+        lastLoggedInDate(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGGED_IN_DATE")),
+        failedLogins(Map.of("dbName", "AC_IDS", "columnName1", "FAILED_LOGINS")),
+        forceChangeNextLogin(Map.of("dbName", "AC_IDS", "columnName1", "CHG_PW_NEXT_LOGIN")),
+        partBuyer(Map.of("dbName", "AC_IDS", "columnName1", "PART_BUYER")),
+        partPlanner(Map.of("dbName", "AC_IDS", "columnName1", "PART_PLANNER")),
+        loginIdAlias(Map.of("dbName", "AC_IDS", "columnName1", "LOGINID_ALIAS")),
+        personnelId(Map.of("dbName", "AC_IDS", "columnName1", "PERSONNEL_ID")),
+        workShift(Map.of("dbName", "AC_IDS_BUM", "columnName1", "WORK_SHIFT")),
+        showPartCost(Map.of("dbName", "AC_IDS_BUM", "columnName1", "SHOW_PART_COST")),
+        printPartCost(Map.of("dbName", "AC_IDS_BUM", "columnName1", "PRINT_PART_COST")),
+        rStatus(Map.of("dbName", "AC_IDS", "columnName1", "R_STATUS")),
+        email(Map.of("dbName", "AC_IDS", "columnName1", "EMAIL")),
+        phone(Map.of("dbName", "AC_IDS", "columnName1", "PHONE")),
+        lastLogon(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGON")),
+        passwordDate(Map.of("dbName", "AC_IDS", "columnName1", "PASSWORD_DATE")),
+        expiryDate(Map.of("dbName", "AC_IDS", "columnName1", "EXPIRY_DATE")),
+        empId(Map.of("dbName", "TM_PERSONNEL", "columnName1", "EMPID"));
 
+        private Map<String, String> loginIdListColumnIndicator;
+
+        private LoginIdListColumns(Map<String, String> loginIdListColumnIndicator) {
+            this.loginIdListColumnIndicator = loginIdListColumnIndicator;
+        }
+
+        public Map<String, String> getLoginIdListColumnIndicator() {
+            return loginIdListColumnIndicator;
+        }
+
+        public static String getMappedColumnSql(String key) {
+            // First try direct match
+            for (LoginIdListColumns mapper : LoginIdListColumns.values()) {
+                if (mapper.name().equalsIgnoreCase(key)) {
+                    Map<String, String> columnInfo = mapper.getLoginIdListColumnIndicator();
+                    return columnInfo.get("dbName") + "." + columnInfo.get("columnName1");
+                }
+            }
+
+            // Try with camelCase to snake_case conversion
+            String snakeCaseKey = camelToSnake(key);
+            for (LoginIdListColumns mapper : LoginIdListColumns.values()) {
+                if (camelToSnake(mapper.name()).equalsIgnoreCase(snakeCaseKey)) {
+                    Map<String, String> columnInfo = mapper.getLoginIdListColumnIndicator();
+                    return columnInfo.get("dbName") + "." + columnInfo.get("columnName1");
+                }
+            }
+
+            // Default fallback
+            logger.warn("No column mapping found for field: " + key + ". Using default.");
+            return "AC_IDS." + key.toUpperCase();
+        }
+
+        // Helper method to convert camelCase to snake_case
+        private static String camelToSnake(String str) {
+            // Regular Expression
+            String regex = "([a-z])([A-Z]+)";
+            // Replacement string
+            String replacement = "$1_$2";
+            // Replace the pattern and convert to lowercase
+            return str.replaceAll(regex, replacement).toLowerCase();
+        }
+    }
     public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request, int limit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
@@ -329,7 +406,1051 @@ public class AccessControlDAO extends BaseDAO {
 
         return response;
     }
+//new enhance code
+public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(LoginIdQueryRequestDTO request) {
+    Map<Long, List<LoginIdDTO>> result = new HashMap<>();
+    List<LoginIdDTO> loginIdDTOs = new ArrayList<>();
+    Long totalCount = 0L;
 
+    try {
+        StringBuilder sql = new StringBuilder(2048);
+        ObjectMapper objectMapper = new ObjectMapper();
+        String lockString = "";
+        String filterString = "";
+        String currentDate = "";
+
+        Map<String, String> loadOptions = request.getLoadOptions();
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
+
+        // Get pagination parameters from loadOptions
+        Long skipRows = Long.parseLong(loadOptions.getOrDefault("skip", "0"));
+        Long takeRows = Long.parseLong(loadOptions.getOrDefault("take", "20"));
+        boolean requireTotalCount = Boolean.parseBoolean(loadOptions.getOrDefault("requireTotalCount", "false"));
+        boolean usePagination = (loadOptions.containsKey("skip") || loadOptions.containsKey("take")) &&
+                (request.getExportingData() == null || !request.getExportingData());
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+
+        sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
+                        .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
+                                        .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT, ")
+                                                        .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST, AC_IDS.R_STATUS ")
+                                                        .append(" FROM AC_IDS ").append(lockString)
+                                                        .append(" LEFT OUTER JOIN AC_IDS_BUM ").append(lockString).append(" ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
+                                                        .append(" LEFT OUTER JOIN G_CUSTOMER ").append(lockString).append(" ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
+                                                        .append(" AND AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT")
+                                                        .append(" WHERE ")
+                                                        .append(" (1 = 1) ");
+
+        if (!isNullorEmpty(request.getSecurityGroupId())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL ").append(lockString).append(" WHERE (SECURITY_GROUP like:securityGroupId)");
+
+            if (isNullorEmpty(request.getAccesToBusinessUnit())) {
+                sql.append("))");
+            } else {
+                sql.append("  AND (BUSINESS_UNIT like :accesToBusinessUnit)))");
+            }
+        }
+
+        if (!isNullorEmpty(request.getCountryCodeId())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_COUNTRY_CODE_REL ").append(lockString).append(" WHERE (COUNTRY_CODE like:countryCodeId)))");
+        }
+
+        if (!isNullorEmpty(request.getProject())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM G_PROJECT_ID_REL ").append(lockString).append(" WHERE ");
+            if (request.getProject().contains("%") || request.getProject().contains("_")) {
+                sql.append("(PROJECT like :project)");
+            } else {
+                sql.append("(PROJECT = :project)");
+            }
+
+            if (isNullorEmpty(request.getAccesToBusinessUnit())) {
+                sql.append("))");
+            } else {
+                sql.append("  AND (BUSINESS_UNIT like :accesToBusinessUnit)))");
+            }
+        }
+
+        if (!isNullorEmpty(request.getSupplier())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL ").append(lockString).append(" WHERE (SUPPLIER_NUMBER like:supplier)))");
+        }
+
+        if (!isNullorEmpty(request.getSiteCode())) {
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL ").append(lockString).append(" WHERE (SITE_CODE like:siteCode)))");
+        }
+
+        if (!isNullorEmpty(request.getAccesToBusinessUnit())) {
+            sql.append(" AND (AC_IDS_BUM.BUSINESS_UNIT like :accesToBusinessUnit)");
+        }
+
+        if (!isNullorEmpty(request.getDfltBusinessUnit())) {
+            sql.append(" AND (AC_IDS.DFLT_BUSINESS_UNIT like :dfltBusinessUnit)");
+        }
+
+        if (!isNullorEmpty(request.getLoginid())) {
+            sql.append(" AND (AC_IDS.LOGINID like :loginid)");
+        }
+
+        if (!isNullorEmpty(request.getFirstname())) {
+            sql.append(" AND (UPPER(AC_IDS.FIRSTNAME) like UPPER(:firstname))");
+        }
+
+        if (!isNullorEmpty(request.getLastname())) {
+            sql.append(" AND (UPPER(AC_IDS.LASTNAME) like UPPER(:lastname))");
+        }
+
+        if (request.getDepartmentNumber() != null) {
+            sql.append(" AND (AC_IDS_BUM.DEPT_NUM like :departmentNumber)");
+        }
+
+        if (!isNullorEmpty(request.getSupervisorId())) {
+            sql.append(" AND (AC_IDS_BUM.SUPERVISOR like :supervisorId)");
+        }
+
+        if (!isNullorEmpty(request.getRestrictAccessToCustomer())) {
+            sql.append(" AND (AC_IDS_BUM.RESTRICT_CUSTOMER like :restrictAccessToCustomer)");
+        }
+
+        if (!isNullorEmpty(request.getInspStampId())) {
+            sql.append(" AND (AC_IDS.INSP_STAMP_ID like :inspStampId)");
+        }
+
+        if (!isNullorEmpty(request.getEmail())) {
+            sql.append(" AND (AC_IDS.EMAIL like :email)");
+        }
+
+        if (!isNullorEmpty(request.getLoginidAlias())) {
+            sql.append(" AND (AC_IDS.LOGINID_ALIAS like :loginidAlias)");
+        }
+
+        if (request.getLastLoggedInDateFrom() != null) {
+            sql.append(" AND (AC_IDS.LAST_LOGGED_IN_DATE >= :lastLoggedInDateFrom)");
+        }
+
+        if (request.getLastLoggedInDateTo() != null) {
+            sql.append(" AND (AC_IDS.LAST_LOGGED_IN_DATE < :lastLoggedInDateTo)");
+        }
+
+        if (request.getFailedLogins() != null) {
+            sql.append(" AND (AC_IDS.FAILED_LOGINS = :failedLogins)");
+        }
+
+        if (!isNullorEmpty(request.getPersonnelId())) {
+            sql.append(" AND (AC_IDS.PERSONNEL_ID like :personnelId)");
+        }
+
+        if (!isNullorEmpty(request.getrStatus())) {
+            sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
+        }
+
+        // TWJ-7626-Requirement-3
+        if (!isNullorEmpty(request.getrStatus()) && "A".equals(request.getrStatus()) && isNullorEmpty((request.getAccesToBusinessUnit()))) {
+            sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
+        }
+
+        // Add filter from loadOptions if present
+        if (loadOptions.containsKey("filter")) {
+            try {
+                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
+                filterString = parseFilterOptionsToSqlString(rootNode);
+                if (!isNullorEmpty(filterString)) {
+                    sql.append(" AND ").append(filterString);
+                }
+            } catch (IOException e) {
+                logger.error("Error parsing filter options", e);
+            }
+        }
+
+        // Save SQL without ORDER BY for count query
+        String sqlForCount = sql.toString();
+
+        // Add sorting
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+
+        if (!sortOptions.isEmpty()) {
+            sql.append(" ORDER BY ");
+            for (int i = 0; i < sortOptions.size(); i++) {
+                if (i > 0) {
+                    sql.append(", ");
+                }
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                String selectoString = LoginIdListColumns.getMappedColumnSql(sortSelector);
+                sql.append(selectoString).append(" ").append(sortOrder);
+            }
+        } else {
+            sql.append(" ORDER BY AC_IDS.AC_IDS_PK DESC");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        // Get total count if required - USING SQL WITHOUT ORDER BY
+        if (requireTotalCount && (request.getExportingData() == null || !request.getExportingData())) {
+            String countSql = "SELECT COUNT(*) FROM (" + sqlForCount + ") AS countQuery";
+            NativeQuery countQuery = session.createNativeQuery(countSql);
+
+            // Set all the parameters for the count query
+            setQueryParameters(countQuery, request);
+            totalCount = ((Number) countQuery.uniqueResult()).longValue();
+        }
+
+        // Apply SQL-level pagination if requested
+        if (usePagination && takeRows > 0) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" OFFSET ").append(skipRows).append(" ROWS FETCH NEXT ").append(takeRows).append(" ROWS ONLY");
+            } else {
+                // Oracle pagination
+                String baseSql = sql.toString();
+                sql = new StringBuilder("SELECT * FROM (SELECT ROWNUM AS RNUM, PAGED.* FROM (")
+                        .append(baseSql)
+                        .append(") PAGED WHERE ROWNUM <= ").append(skipRows + takeRows)
+                        .append(") WHERE RNUM > ").append(skipRows);
+            }
+        }
+        // Create and execute the final query
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        setQueryParameters(query, request);
+
+        List<Object[]> queryResult = query.list();
+        for (Object[] element : queryResult) {
+            LoginIdDTO record = new LoginIdDTO(element);
+            loginIdDTOs.add(record);
+        }
+        if (request.getExportingData() != null && request.getExportingData()) {
+            totalCount = (long) loginIdDTOs.size();
+        }
+    } catch (Exception e) {
+        logger.error("Error in getLoginIdListQueryResultWithPagination: ", e);
+    }
+
+    result.put(totalCount, loginIdDTOs);
+    return result;
+}
+
+    // Custom method to parse filter options to SQL string
+    private String parseFilterOptionsToSqlString(JsonNode filterNode) {
+        if (filterNode == null) {
+            return null;
+        }
+
+        StringBuilder filterSql = new StringBuilder();
+
+        try {
+            // Check if it's an array with complex logical conditions like [condition1, "or", condition2]
+            if (filterNode.isArray() && filterNode.size() >= 3) {
+                // Check if the second element is a logical operator ("and" or "or")
+                if (filterNode.get(1).isTextual() &&
+                        (filterNode.get(1).asText().equalsIgnoreCase("and") ||
+                                filterNode.get(1).asText().equalsIgnoreCase("or"))) {
+
+                    String logicalOperator = filterNode.get(1).asText().toUpperCase();
+
+                    // First element is a condition
+                    JsonNode firstCondition = filterNode.get(0);
+                    String firstSql = parseConditionNode(firstCondition);
+
+                    // Third element is another condition
+                    JsonNode secondCondition = filterNode.get(2);
+                    String secondSql = parseConditionNode(secondCondition);
+
+                    if (!isNullorEmpty(firstSql) && !isNullorEmpty(secondSql)) {
+                        filterSql.append("(").append(firstSql).append(" ").append(logicalOperator).append(" ").append(secondSql).append(")");
+                    }
+                }
+                // Check if it's a simple filter condition like [field,op,value]
+                else if (filterNode.get(0).isTextual()) {
+                    String field = filterNode.get(0).asText();
+                    String operation = filterNode.get(1).asText();
+                    String value = filterNode.get(2).asText();
+
+                    String mappedField = LoginIdListColumns.getMappedColumnSql(field);
+                    filterSql.append(buildFilterCondition(mappedField, operation, value));
+                }
+            }
+            // Check if it's a double-nested array like [[field,op,value]]
+            else if (filterNode.isArray() && filterNode.size() == 1 && filterNode.get(0).isArray()) {
+                JsonNode innerFilter = filterNode.get(0);
+                String innerSql = parseFilterOptionsToSqlString(innerFilter);
+                if (!isNullorEmpty(innerSql)) {
+                    filterSql.append(innerSql);
+                }
+            }
+            // Handle 'and' operator
+            else if (filterNode.has("and") && filterNode.get("and").isArray()) {
+                JsonNode andArray = filterNode.get("and");
+                filterSql.append("(");
+                for (int i = 0; i < andArray.size(); i++) {
+                    if (i > 0) {
+                        filterSql.append(" AND ");
+                    }
+                    String subFilter = parseFilterOptionsToSqlString(andArray.get(i));
+                    if (!isNullorEmpty(subFilter)) {
+                        filterSql.append(subFilter);
+                    }
+                }
+                filterSql.append(")");
+            }
+            // Handle 'or' operator
+            else if (filterNode.has("or") && filterNode.get("or").isArray()) {
+                JsonNode orArray = filterNode.get("or");
+                filterSql.append("(");
+                for (int i = 0; i < orArray.size(); i++) {
+                    if (i > 0) {
+                        filterSql.append(" OR ");
+                    }
+                    String subFilter = parseFilterOptionsToSqlString(orArray.get(i));
+                    if (!isNullorEmpty(subFilter)) {
+                        filterSql.append(subFilter);
+                    }
+                }
+                filterSql.append(")");
+            }
+            // Handle single filter with selector/operation/value
+            else if (filterNode.has("selector") && filterNode.has("operation")) {
+                String field = filterNode.get("selector").asText();
+                String operation = filterNode.get("operation").asText();
+                String value = "";
+
+                if (filterNode.has("value")) {
+                    value = filterNode.get("value").isNull() ? "" : filterNode.get("value").asText();
+                }
+
+                String mappedField = LoginIdListColumns.getMappedColumnSql(field);
+                filterSql.append(buildFilterCondition(mappedField, operation, value));
+            }
+        } catch (Exception e) {
+            logger.error("Error parsing filter node: " + e.getMessage(), e);
+            return null;
+        }
+
+        return filterSql.toString();
+    }
+
+    // Helper method to parse a condition node
+    private String parseConditionNode(JsonNode conditionNode) {
+        if (conditionNode == null) {
+            return null;
+        }
+
+        // If it's already an array filter condition
+        if (conditionNode.isArray()) {
+            // If it's a simple condition [field, op, value]
+            if (conditionNode.size() >= 3 && conditionNode.get(0).isTextual()) {
+                String field = conditionNode.get(0).asText();
+                String operation = conditionNode.get(1).asText();
+                String value = conditionNode.get(2).asText();
+
+                String mappedField = LoginIdListColumns.getMappedColumnSql(field);
+                return buildFilterCondition(mappedField, operation, value);
+            }
+            // If it's a complex nested condition, recursively parse it
+            else {
+                return parseFilterOptionsToSqlString(conditionNode);
+            }
+        }
+
+        // If it's another type of condition (object with selector/operation)
+        return parseFilterOptionsToSqlString(conditionNode);
+    }
+
+    // Helper method to build filter condition
+    private String buildFilterCondition(String field, String operation, String value) {
+        StringBuilder condition = new StringBuilder();
+
+        // Escape any special characters in the value to prevent SQL injection
+        value = escapeValue(value);
+
+        switch (operation.toLowerCase()) {
+            case "contains":
+                condition.append(field).append(" LIKE '%").append(value).append("%'");
+                break;
+            case "notcontains":
+                condition.append(field).append(" NOT LIKE '%").append(value).append("%'");
+                break;
+            case "startswith":
+                condition.append(field).append(" LIKE '").append(value).append("%'");
+                break;
+            case "endswith":
+                condition.append(field).append(" LIKE '%").append(value).append("'");
+                break;
+            case "=":
+            case "equals":
+                condition.append(field).append(" = '").append(value).append("'");
+                break;
+            case "<>":
+            case "!=":
+            case "notequals":
+                condition.append(field).append(" <> '").append(value).append("'");
+                break;
+            case ">":
+            case "greaterthan":
+                condition.append(field).append(" > '").append(value).append("'");
+                break;
+            case ">=":
+            case "greaterthanorequal":
+                condition.append(field).append(" >= '").append(value).append("'");
+                break;
+            case "<":
+            case "lessthan":
+                condition.append(field).append(" < '").append(value).append("'");
+                break;
+            case "<=":
+            case "lessthanorequal":
+                condition.append(field).append(" <= '").append(value).append("'");
+                break;
+            case "isblank":
+                condition.append("(").append(field).append(" IS NULL OR ").append(field).append(" = '')");
+                break;
+            case "isnotblank":
+                condition.append("(").append(field).append(" IS NOT NULL AND ").append(field).append(" <> '')");
+                break;
+            default:
+                logger.warn("Unsupported filter operation: " + operation);
+                return null;
+        }
+
+        return condition.toString();
+    }
+
+    // Helper method to escape value for SQL
+    private String escapeValue(String value) {
+        if (value == null) {
+            return "";
+        }
+
+        // Replace single quotes with two single quotes (SQL standard escaping)
+        return value.replace("'", "''");
+    }
+
+    // Helper method to set all query parameters
+    private void setQueryParameters(NativeQuery query, LoginIdQueryRequestDTO request) {
+        if (!isNullorEmpty(request.getrStatus())) {
+            query.setParameter("rStatus", request.getrStatus());
+        }
+
+        if (!isNullorEmpty(request.getSecurityGroupId())) {
+            query.setParameter("securityGroupId", request.getSecurityGroupId());
+        }
+
+        if (!isNullorEmpty(request.getAccesToBusinessUnit())) {
+            query.setParameter("accesToBusinessUnit", request.getAccesToBusinessUnit());
+        }
+
+        if (!isNullorEmpty(request.getCountryCodeId())) {
+            query.setParameter("countryCodeId", request.getCountryCodeId());
+        }
+
+        if (!isNullorEmpty(request.getProject())) {
+            query.setParameter("project", request.getProject());
+        }
+
+        if (!isNullorEmpty(request.getSupplier())) {
+            query.setParameter("supplier", request.getSupplier());
+        }
+
+        if (!isNullorEmpty(request.getSiteCode())) {
+            query.setParameter("siteCode", request.getSiteCode());
+        }
+
+        if (!isNullorEmpty(request.getDfltBusinessUnit())) {
+            query.setParameter("dfltBusinessUnit", request.getDfltBusinessUnit());
+        }
+
+        if (!isNullorEmpty(request.getLoginid())) {
+            query.setParameter("loginid", request.getLoginid());
+        }
+
+        if (!isNullorEmpty(request.getFirstname())) {
+            query.setParameter("firstname", request.getFirstname().trim());
+        }
+
+        if (!isNullorEmpty(request.getLastname())) {
+            query.setParameter("lastname", request.getLastname().trim());
+        }
+
+        if (!isNullorEmpty(request.getDepartmentNumber())) {
+            query.setParameter("departmentNumber", request.getDepartmentNumber());
+        }
+
+        if (!isNullorEmpty(request.getSupervisorId())) {
+            query.setParameter("supervisorId", request.getSupervisorId());
+        }
+
+        if (!isNullorEmpty(request.getRestrictAccessToCustomer())) {
+            query.setParameter("restrictAccessToCustomer", request.getRestrictAccessToCustomer());
+        }
+
+        if (!isNullorEmpty(request.getInspStampId())) {
+            query.setParameter("inspStampId", request.getInspStampId());
+        }
+
+        if (!isNullorEmpty(request.getEmail())) {
+            query.setParameter("email", request.getEmail());
+        }
+
+        if (!isNullorEmpty(request.getLoginidAlias())) {
+            query.setParameter("loginidAlias", request.getLoginidAlias());
+        }
+
+        if (request.getLastLoggedInDateFrom() != null) {
+            query.setParameter("lastLoggedInDateFrom", request.getLastLoggedInDateFrom());
+        }
+
+        if (request.getLastLoggedInDateTo() != null) {
+            query.setParameter("lastLoggedInDateTo", request.getLastLoggedInDateTo());
+        }
+
+        if (request.getFailedLogins() != null) {
+            query.setParameter("failedLogins", request.getFailedLogins());
+        }
+
+        if (!isNullorEmpty(request.getPersonnelId())) {
+            query.setParameter("personnelId", request.getPersonnelId());
+        }
+
+    }
+
+    //old working code,.
+//    public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(LoginIdQueryRequestDTO request) {
+//        Map<Long, List<LoginIdDTO>> result = new HashMap<>();
+//        Long totalCount = 0L;
+//
+//        // Get pagination parameters from loadOptions
+//        Map<String, String> loadOptions = request.getLoadOptions();
+//        Long skipRows = 0L;
+//        Long takeRows = 0L; // Default to no limit
+//        boolean requireTotalCount = false;
+//        boolean usePagination = false;
+//
+//        if (loadOptions != null) {
+//            // Check if pagination is explicitly requested
+//            if (loadOptions.containsKey("skip") || loadOptions.containsKey("take")) {
+//                usePagination = true;
+//                skipRows = Long.parseLong(loadOptions.getOrDefault("skip", "0"));
+//                takeRows = Long.parseLong(loadOptions.getOrDefault("take", "20"));
+//            }
+//            requireTotalCount = Boolean.parseBoolean(loadOptions.getOrDefault("requireTotalCount", "false"));
+//        }
+//
+//        StringBuilder sql = new StringBuilder(2048);
+//        sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
+//                        .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
+//                                        .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT, ")
+//                                                        .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST, AC_IDS.R_STATUS ")
+//                                                        .append(" FROM AC_IDS ")
+//                                                        .append(" LEFT OUTER JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
+//                                                        .append(" LEFT OUTER JOIN G_CUSTOMER ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
+//                                                        .append(" AND AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT")
+//                                                        .append(" WHERE ")
+//                                                        .append(" (1 = 1) ");
+//
+//        if(!isNullorEmpty(request.getSecurityGroupId())) {
+//            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP like :securityGroupId)");
+//
+//            if (isNullorEmpty(request.getAccesToBusinessUnit())) {
+//                sql.append("))");
+//            } else {
+//                sql.append("  AND (BUSINESS_UNIT like :accesToBusinessUnit)))");
+//            }
+//        }
+//
+//        if (!isNullorEmpty(request.getCountryCodeId())) {
+//            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_COUNTRY_CODE_REL WHERE (COUNTRY_CODE like :countryCodeId)))");
+//        }
+//
+//        if (!isNullorEmpty(request.getProject())) {
+//            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM G_PROJECT_ID_REL WHERE ");
+//            if(request.getProject().contains("%") || request.getProject().contains("_")){
+//                sql.append("(PROJECT like :project)");
+//            }
+//            else{
+//                sql.append("(PROJECT = :project)");
+//            }
+//
+//            if (isNullorEmpty(request.getAccesToBusinessUnit())) {
+//                sql.append("))");
+//            } else {
+//                sql.append("  AND (BUSINESS_UNIT like :accesToBusinessUnit)))");
+//            }
+//        }
+//
+//        if (!isNullorEmpty(request.getSupplier())) {
+//            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SUPPLIER_NUMBER like :supplier)))");
+//        }
+//
+//        if (!isNullorEmpty(request.getSiteCode())) {
+//            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SUPPLIER_REL WHERE (SITE_CODE like :siteCode)))");
+//        }
+//
+//        if (!isNullorEmpty(request.getAccesToBusinessUnit())) {
+//            sql.append(" AND (AC_IDS_BUM.BUSINESS_UNIT like :accesToBusinessUnit)");
+//        }
+//
+//        if (!isNullorEmpty(request.getDfltBusinessUnit())) {
+//            sql.append(" AND (AC_IDS.DFLT_BUSINESS_UNIT like :dfltBusinessUnit)");
+//        }
+//
+//        if (!isNullorEmpty(request.getLoginid())) {
+//            sql.append(" AND (AC_IDS.LOGINID like :loginid)");
+//        }
+//
+//        if (!isNullorEmpty(request.getFirstname())) {
+//            sql.append(" AND (UPPER(AC_IDS.FIRSTNAME) like UPPER(:firstname))");
+//        }
+//
+//        if (!isNullorEmpty(request.getLastname())) {
+//            sql.append(" AND (UPPER(AC_IDS.LASTNAME) like UPPER(:lastname))");
+//        }
+//
+//        if (request.getDepartmentNumber() != null) {
+//            sql.append(" AND (AC_IDS_BUM.DEPT_NUM like :departmentNumber)");
+//        }
+//
+//        if (!isNullorEmpty(request.getSupervisorId())) {
+//            sql.append(" AND (AC_IDS_BUM.SUPERVISOR like :supervisorId)");
+//        }
+//
+//        if (!isNullorEmpty(request.getRestrictAccessToCustomer())) {
+//            sql.append(" AND (AC_IDS_BUM.RESTRICT_CUSTOMER like :restrictAccessToCustomer)");
+//        }
+//
+//        if (!isNullorEmpty(request.getInspStampId())) {
+//            sql.append(" AND (AC_IDS.INSP_STAMP_ID like :inspStampId)");
+//        }
+//
+//        if (!isNullorEmpty(request.getEmail())) {
+//            sql.append(" AND (AC_IDS.EMAIL like :email)");
+//        }
+//
+//        if (!isNullorEmpty(request.getLoginidAlias())) {
+//            sql.append(" AND (AC_IDS.LOGINID_ALIAS like :loginidAlias)");
+//        }
+//
+//        if (request.getLastLoggedInDateFrom() != null) {
+//            sql.append(" AND (AC_IDS.LAST_LOGGED_IN_DATE >= :lastLoggedInDateFrom)");
+//        }
+//
+//        if (request.getLastLoggedInDateTo() != null) {
+//            sql.append(" AND (AC_IDS.LAST_LOGGED_IN_DATE < :lastLoggedInDateTo)");
+//        }
+//
+//        if (request.getFailedLogins() != null) {
+//            sql.append(" AND (AC_IDS.FAILED_LOGINS = :failedLogins)");
+//        }
+//
+//        if (!isNullorEmpty(request.getPersonnelId())) {
+//            sql.append(" AND (AC_IDS.PERSONNEL_ID like :personnelId)");
+//        }
+//
+//        if (!isNullorEmpty(request.getrStatus())) {
+//            sql.append(" AND (AC_IDS.R_STATUS = :rStatus)");
+//        }
+//        //TWJ-7626-Requirement-3
+//        if(!isNullorEmpty(request.getrStatus()) && "A".equals(request.getrStatus()) && isNullorEmpty((request.getAccesToBusinessUnit()))) {
+//            sql.append(" AND (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
+//        }
+//
+//        // Add filter from loadOptions if present
+//        if (loadOptions != null && loadOptions.containsKey("filter")) {
+//            try {
+//                String filterString = loadOptions.get("filter");
+//                logger.debug("Processing filter: " + filterString);
+//
+//                ObjectMapper objectMapper = new ObjectMapper();
+//                JsonNode filterNode = objectMapper.readTree(filterString);
+//
+//                // Handle different filter formats
+//                if (filterNode.isArray()) {
+//                    // Check if it's a double-nested array like [[field,op,value]]
+//                    if (filterNode.size() == 1 && filterNode.get(0).isArray() && filterNode.get(0).size() >= 3) {
+//                        logger.debug("Detected double-nested filter array format");
+//                        // Extract the inner array for processing
+//                        JsonNode innerFilter = filterNode.get(0);
+//                        String field = innerFilter.get(0).asText();
+//                        String operation = innerFilter.get(1).asText();
+//                        String value = innerFilter.get(2).asText();
+//
+//                        String filterCondition = buildFilterCondition(field, operation, value);
+//                        if (!isNullorEmpty(filterCondition)) {
+//                            sql.append(" AND ").append(filterCondition);
+//                            logger.debug("Applied filter condition: " + filterCondition);
+//                        }
+//                    }
+//                    // Check if it's a simple array like [field,op,value]
+//                    else if (filterNode.size() >= 3 && filterNode.get(0).isTextual()) {
+//                        logger.debug("Detected simple filter array format");
+//                        String field = filterNode.get(0).asText();
+//                        String operation = filterNode.get(1).asText();
+//                        String value = filterNode.get(2).asText();
+//
+//                        String filterCondition = buildFilterCondition(field, operation, value);
+//                        if (!isNullorEmpty(filterCondition)) {
+//                            sql.append(" AND ").append(filterCondition);
+//                            logger.debug("Applied filter condition: " + filterCondition);
+//                        }
+//                    }
+//                    // Handle complex filters with AND/OR
+//                    else if (filterNode.size() > 0 &&
+//                            (filterNode.get(0).asText().equals("and") || filterNode.get(0).asText().equals("or"))) {
+//                        logger.debug("Detected complex filter with AND/OR");
+//                        String filterCondition = parseComplexFilter(filterNode);
+//                        if (!isNullorEmpty(filterCondition)) {
+//                            sql.append(" AND ").append(filterCondition);
+//                            logger.debug("Applied complex filter condition: " + filterCondition);
+//                        }
+//                    } else {
+//                        logger.warn("Unrecognized filter format: " + filterString);
+//                    }
+//                } else {
+//                    logger.warn("Filter is not an array: " + filterString);
+//                }
+//            } catch (Exception e) {
+//                logger.error("Error parsing filter option: " + e.getMessage(), e);
+//            }
+//        }
+//
+//        // Save SQL without ORDER BY for count query
+//        String sqlForCount = sql.toString();
+//
+//        // Add sorting
+//        if (loadOptions != null && loadOptions.containsKey("sort")) {
+//            try {
+//                ObjectMapper objectMapper = new ObjectMapper();
+//                JsonNode sortNode = objectMapper.readTree(loadOptions.get("sort"));
+//                if (sortNode.isArray() && sortNode.size() > 0) {
+//                    sql.append(" ORDER BY ");
+//                    for (int i = 0; i < sortNode.size(); i++) {
+//                        if (i > 0) sql.append(", ");
+//                        String field = sortNode.get(i).get("selector").asText();
+//                        String direction = sortNode.get(i).get("desc").asBoolean() ? "DESC" : "ASC";
+//                        sql.append(field).append(" ").append(direction);
+//                    }
+//                } else {
+//                    sql.append(" ORDER BY AC_IDS.LOGINID");
+//                }
+//            } catch (Exception e) {
+//                logger.error("Error parsing sort options", e);
+//                sql.append(" ORDER BY AC_IDS.LOGINID");
+//            }
+//        } else {
+//            sql.append(" ORDER BY AC_IDS.LOGINID");
+//        }
+//
+//        Session session = sessionFactory.getCurrentSession();
+//
+//        // Get total count if required - USING SQL WITHOUT ORDER BY
+//        if (requireTotalCount) {
+//            String countSql = "SELECT COUNT(*) FROM (" + sqlForCount + ") AS countQuery";
+//            NativeQuery countQuery = session.createNativeQuery(countSql);
+//
+//            // Set all the parameters for the count query
+//            setQueryParameters(countQuery, request);
+//
+//            totalCount = ((Number) countQuery.uniqueResult()).longValue();
+//        }
+//
+//        // Only apply SQL-level pagination if pagination is explicitly requested
+//        if (usePagination && takeRows > 0) {
+//            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+//                sql.append(" OFFSET ").append(skipRows).append(" ROWS FETCH NEXT ").append(takeRows).append(" ROWS ONLY");
+//            } else {
+//                // Oracle pagination
+//                sql = new StringBuilder("SELECT * FROM (SELECT ROWNUM AS RNUM, PAGED.* FROM (")
+//                        .append(sql.toString())
+//                        .append(") PAGED WHERE ROWNUM <= ").append(skipRows + takeRows)
+//                        .append(") WHERE RNUM > ").append(skipRows);
+//            }
+//        }
+//
+//        // Create and execute the final query
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//        setQueryParameters(query, request);
+//
+//        List<Object[]> queryResult = query.list();
+//        List<LoginIdDTO> response = new ArrayList<>();
+//        for (Object[] element : queryResult) {
+//            LoginIdDTO record = new LoginIdDTO(element);
+//            response.add(record);
+//        }
+//
+//        result.put(totalCount, response);
+//        return result;
+//    }
+//
+//    // Helper method to build filter condition
+//    private String buildFilterCondition(String field, String operation, String value) {
+//        StringBuilder condition = new StringBuilder();
+//
+//        // Determine the correct table for the field
+//        String qualifiedField = qualifyColumnName(field);
+//
+//        // Check for special SQL characters in the value and escape them
+//        value = escapeStringForSql(value);
+//
+//        switch (operation.toLowerCase()) {
+//            case "contains":
+//                condition.append(qualifiedField).append(" LIKE '%").append(value).append("%'");
+//                break;
+//            case "notcontains":
+//                condition.append(qualifiedField).append(" NOT LIKE '%").append(value).append("%'");
+//                break;
+//            case "startswith":
+//                condition.append(qualifiedField).append(" LIKE '").append(value).append("%'");
+//                break;
+//            case "endswith":
+//                condition.append(qualifiedField).append(" LIKE '%").append(value).append("'");
+//                break;
+//            case "=":
+//            case "equals":
+//                condition.append(qualifiedField).append(" = '").append(value).append("'");
+//                break;
+//            case "<>":
+//            case "!=":
+//            case "notequals":
+//                condition.append(qualifiedField).append(" <> '").append(value).append("'");
+//                break;
+//            case ">":
+//            case "greaterthan":
+//                condition.append(qualifiedField).append(" > '").append(value).append("'");
+//                break;
+//            case ">=":
+//            case "greaterthanorequal":
+//                condition.append(qualifiedField).append(" >= '").append(value).append("'");
+//                break;
+//            case "<":
+//            case "lessthan":
+//                condition.append(qualifiedField).append(" < '").append(value).append("'");
+//                break;
+//            case "<=":
+//            case "lessthanorequal":
+//                condition.append(qualifiedField).append(" <= '").append(value).append("'");
+//                break;
+//            case "isblank":
+//                condition.append("(").append(qualifiedField).append(" IS NULL OR ").append(qualifiedField).append(" = '')");
+//                break;
+//            case "isnotblank":
+//                condition.append("(").append(qualifiedField).append(" IS NOT NULL AND ").append(qualifiedField).append(" <> '')");
+//                break;
+//            default:
+//                logger.warn("Unsupported filter operation: " + operation);
+//                return null;
+//        }
+//
+//        return condition.toString();
+//    }
+//
+//    // Helper method to escape string values for SQL to prevent SQL injection
+//    private String escapeStringForSql(String value) {
+//        if (value == null) {
+//            return "";
+//        }
+//
+//        // Replace single quotes with two single quotes (SQL standard escaping)
+//        return value.replace("'", "''");
+//    }
+//
+//    // Helper method to fully qualify column names to avoid ambiguity
+//    private String qualifyColumnName(String field) {
+//        // Add table prefix to known field names to avoid ambiguity
+//        switch (field.toLowerCase()) {
+//            case "loginid":
+//                return "AC_IDS.LOGINID";
+//            case "business_unit":
+//                return "AC_IDS_BUM.BUSINESS_UNIT";
+//            case "firstname":
+//                return "AC_IDS.FIRSTNAME";
+//            case "lastname":
+//                return "AC_IDS.LASTNAME";
+//            case "dflt_business_unit":
+//                return "AC_IDS.DFLT_BUSINESS_UNIT";
+//            case "dept_num":
+//                return "AC_IDS_BUM.DEPT_NUM";
+//            case "supervisor":
+//                return "AC_IDS_BUM.SUPERVISOR";
+//            case "insp_stamp_id":
+//                return "AC_IDS.INSP_STAMP_ID";
+//            case "restrict_customer":
+//                return "AC_IDS_BUM.RESTRICT_CUSTOMER";
+//            case "customer_name":
+//                return "G_CUSTOMER.CUSTOMER_NAME";
+//            case "last_logged_in_date":
+//                return "AC_IDS.LAST_LOGGED_IN_DATE";
+//            case "failed_logins":
+//                return "AC_IDS.FAILED_LOGINS";
+//            case "chg_pw_next_login":
+//                return "AC_IDS.CHG_PW_NEXT_LOGIN";
+//            case "part_buyer":
+//                return "AC_IDS.PART_BUYER";
+//            case "part_planner":
+//                return "AC_IDS.PART_PLANNER";
+//            case "loginid_alias":
+//                return "AC_IDS.LOGINID_ALIAS";
+//            case "personnel_id":
+//                return "AC_IDS.PERSONNEL_ID";
+//            case "work_shift":
+//                return "AC_IDS_BUM.WORK_SHIFT";
+//            case "show_part_cost":
+//                return "AC_IDS_BUM.SHOW_PART_COST";
+//            case "print_part_cost":
+//                return "AC_IDS_BUM.PRINT_PART_COST";
+//            case "r_status":
+//                return "AC_IDS.R_STATUS";
+//            case "email":
+//                return "AC_IDS.EMAIL";
+//            case "phone":
+//                return "AC_IDS.PHONE";
+//            case "last_logon":
+//                return "AC_IDS.LAST_LOGON";
+//            case "password_date":
+//                return "AC_IDS.PASSWORD_DATE";
+//            case "expiry_date":
+//                return "AC_IDS.EXPIRY_DATE";
+//            case "empid":
+//                return "TM_PERSONNEL.EMPID";
+//            default:
+//                // For fields not explicitly listed, default to AC_IDS table as a best guess
+//                logger.warn("Unrecognized field in filter: " + field + ". Defaulting to AC_IDS table.");
+//                return "AC_IDS." + field;
+//        }
+//    }
+//
+//    // Helper method to parse complex filters with AND/OR
+//    private String parseComplexFilter(JsonNode filterNode) {
+//        if (!filterNode.isArray() || filterNode.size() < 2) {
+//            return null;
+//        }
+//
+//        String operator = filterNode.get(0).asText().toLowerCase();
+//        StringBuilder result = new StringBuilder("(");
+//
+//        for (int i = 1; i < filterNode.size(); i++) {
+//            JsonNode condition = filterNode.get(i);
+//
+//            if (i > 1) {
+//                result.append(" ").append(operator.toUpperCase()).append(" ");
+//            }
+//
+//            if (condition.isArray() && condition.size() >= 3) {
+//                // Simple condition: ["field", "operation", "value"]
+//                String field = condition.get(0).asText();
+//                String operation = condition.get(1).asText();
+//                String value = condition.get(2).asText();
+//
+//                String filterCondition = buildFilterCondition(field, operation, value);
+//                if (!isNullorEmpty(filterCondition)) {
+//                    result.append(filterCondition);
+//                }
+//            }
+//            else if (condition.isArray() && condition.size() > 0 &&
+//                    (condition.get(0).asText().equals("and") || condition.get(0).asText().equals("or"))) {
+//                // Nested condition: ["and"|"or", [...], [...], ...]
+//                String nestedCondition = parseComplexFilter(condition);
+//                if (!isNullorEmpty(nestedCondition)) {
+//                    result.append(nestedCondition);
+//                }
+//            }
+//        }
+//
+//        result.append(")");
+//        return result.toString();
+//    }
+//
+//    // Helper method to set all query parameters
+//    private void setQueryParameters(NativeQuery query, LoginIdQueryRequestDTO request) {
+//        if (!isNullorEmpty(request.getrStatus())) {
+//            query.setParameter("rStatus", request.getrStatus());
+//        }
+//
+//        if (!isNullorEmpty(request.getSecurityGroupId())) {
+//            query.setParameter("securityGroupId", request.getSecurityGroupId());
+//        }
+//
+//        if (!isNullorEmpty(request.getAccesToBusinessUnit())) {
+//            query.setParameter("accesToBusinessUnit", request.getAccesToBusinessUnit());
+//        }
+//
+//        if (!isNullorEmpty(request.getCountryCodeId())) {
+//            query.setParameter("countryCodeId", request.getCountryCodeId());
+//        }
+//
+//        if (!isNullorEmpty(request.getProject())) {
+//            query.setParameter("project", request.getProject());
+//        }
+//
+//        if (!isNullorEmpty(request.getSupplier())) {
+//            query.setParameter("supplier", request.getSupplier());
+//        }
+//
+//        if (!isNullorEmpty(request.getSiteCode())) {
+//            query.setParameter("siteCode", request.getSiteCode());
+//        }
+//
+//        if (!isNullorEmpty(request.getDfltBusinessUnit())) {
+//            query.setParameter("dfltBusinessUnit", request.getDfltBusinessUnit());
+//        }
+//
+//        if (!isNullorEmpty(request.getLoginid())) {
+//            query.setParameter("loginid", request.getLoginid());
+//        }
+//
+//        if (!isNullorEmpty(request.getFirstname())) {
+//            query.setParameter("firstname", request.getFirstname().trim());
+//        }
+//
+//        if (!isNullorEmpty(request.getLastname())) {
+//            query.setParameter("lastname", request.getLastname().trim());
+//        }
+//
+//        if (!isNullorEmpty(request.getDepartmentNumber())) {
+//            query.setParameter("departmentNumber", request.getDepartmentNumber());
+//        }
+//
+//        if (!isNullorEmpty(request.getSupervisorId())) {
+//            query.setParameter("supervisorId", request.getSupervisorId());
+//        }
+//
+//        if (!isNullorEmpty(request.getRestrictAccessToCustomer())) {
+//            query.setParameter("restrictAccessToCustomer", request.getRestrictAccessToCustomer());
+//        }
+//
+//        if (!isNullorEmpty(request.getInspStampId())) {
+//            query.setParameter("inspStampId", request.getInspStampId());
+//        }
+//
+//        if (!isNullorEmpty(request.getEmail())) {
+//            query.setParameter("email", request.getEmail());
+//        }
+//
+//        if (!isNullorEmpty(request.getLoginidAlias())) {
+//            query.setParameter("loginidAlias", request.getLoginidAlias());
+//        }
+//
+//        if (request.getLastLoggedInDateFrom() != null) {
+//            query.setParameter("lastLoggedInDateFrom", request.getLastLoggedInDateFrom());
+//        }
+//
+//        if (request.getLastLoggedInDateTo() != null) {
+//            query.setParameter("lastLoggedInDateTo", request.getLastLoggedInDateTo());
+//        }
+//
+//        if (request.getFailedLogins() != null) {
+//            query.setParameter("failedLogins", request.getFailedLogins());
+//        }
+//
+//        if (!isNullorEmpty(request.getPersonnelId())) {
+//            query.setParameter("personnelId", request.getPersonnelId());
+//        }
+//    }
     public List<LoginIdSupplierAccessDTO> getLoginIdSupplierAccess(
             String loginid, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
