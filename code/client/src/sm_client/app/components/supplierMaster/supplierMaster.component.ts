@@ -290,13 +290,17 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (this.isIncludeAllInOneReportDisabled()) {
             this.processReport.includeAllInOneReport = false;
         }
-        if (this.processReport.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
+        if (this.isIncludeRatingHistoryDisabled()) {
             this.processReport.includeRatingHistory = false;
         }
     }
 
-    isIncludeAllInOneReportDisabled() {
-        return this.processReport.reportOption != reportOptionEnum.ALL_SM_IN_CQ &&
-            this.processReport.reportOption != reportOptionEnum.ALL_SELECTED_SM;
+    isIncludeAllInOneReportDisabled(): boolean {
+        return this.processReport.reportOption != reportOptionEnum.ALL_SM_IN_CQ 
+            && this.processReport.reportOption != reportOptionEnum.ALL_SELECTED_SM;
+    }
+
+    isIncludeRatingHistoryDisabled(): boolean {
+        return this.processReport.reportOption == reportOptionEnum.LIST_OF_ALL_SM;
     }
 }

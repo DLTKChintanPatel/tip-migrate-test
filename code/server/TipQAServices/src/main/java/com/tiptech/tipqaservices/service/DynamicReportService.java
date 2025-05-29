@@ -215,7 +215,7 @@ public class DynamicReportService {
             Integer totalBandWidth = reportRequest.getTotalBandWidth() != null ? reportRequest.getTotalBandWidth() : 700;
             calculateColumnWidths(columns, totalBandWidth);
 
-            Style defauleColumnStyle = createDefauleColumnStyle();
+            Style defaultColumnStyle = createDefaultColumnStyle();
 
             for (int i = 0; i < columns.size(); i++) {
                 DynamicReportColumnDTO column = columns.get(i);
@@ -224,7 +224,7 @@ public class DynamicReportService {
                 }
                 
                 HorizontalTextAlign alignment = getAlignment(column.getAlignment());
-                Style cellStyle = createCellStyle(defauleColumnStyle, alignment);
+                Style cellStyle = createCellStyle(defaultColumnStyle, alignment);
                 
                 // Create the data column with border under header
                 AbstractColumn columnBuilder = ColumnBuilder.getNew()
@@ -242,8 +242,8 @@ public class DynamicReportService {
                             .setColumnProperty("separator_" + i, String.class.getName())
                             .setTitle("") // Empty title
                             .setWidth(SEPARATOR_COLUMN_WIDTH) // Small width for separator
-                            .setStyle(defauleColumnStyle)
-                            .setHeaderStyle(defauleColumnStyle)
+                            .setStyle(defaultColumnStyle)
+                            .setHeaderStyle(defaultColumnStyle)
                             .build();
                     reportBuilder.addColumn(separatorColumn);
                 }
@@ -277,13 +277,13 @@ public class DynamicReportService {
             }
         }
 
-        int usableBandWidth = totalBandWidth - SEPARATOR_COLUMN_WIDTH * (visibleColumnCount - 1); // Subtract width for separators between columns
-
         if (!columnsWithoutWidth.isEmpty()) {
+            int usableBandWidth = totalBandWidth - SEPARATOR_COLUMN_WIDTH * (visibleColumnCount - 1); // Subtract width for separators between columns
             int remainingWidth = usableBandWidth - usedWidth;
             int autoWidth = remainingWidth / columnsWithoutWidth.size();
             
             if (autoWidth <= 0) {
+                // If the remaining width is not enough to distribute evenly among the columns, use the minimum width for all columns
                 autoWidth = usableBandWidth / visibleColumnCount;
                 for (DynamicReportColumnDTO column : columns) {
                     if (column.getVisible() == null || column.getVisible()) {
@@ -298,7 +298,7 @@ public class DynamicReportService {
         }
     }
 
-    private Style createDefauleColumnStyle() {
+    private Style createDefaultColumnStyle() {
         Style style = new Style();
         style.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
         style.setHorizontalTextAlign(HorizontalTextAlign.CENTER);

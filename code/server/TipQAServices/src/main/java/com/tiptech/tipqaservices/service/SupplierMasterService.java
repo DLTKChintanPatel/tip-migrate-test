@@ -2582,11 +2582,10 @@ public class SupplierMasterService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterReport" + File.separator + "supplierMaster.jasper";
-        
         if ("listOfAllSm".equals(request.getReportOption())) {
             response = this.generateDynamicSupplierListReport(request);
         } else if (("allSmInCq".equals(request.getReportOption()) || "allSelectedSm".equals(request.getReportOption()))
-                    && !request.isIncludeAllInOneReport()) {
+                && !request.isIncludeAllInOneReport()) {
             response = this.fillJasperReportForAllSupplier(compiledReportFilePath, request);
         } else {
             response = this.fillSupplierMasterReport(compiledReportFilePath, request);
@@ -2628,7 +2627,6 @@ public class SupplierMasterService {
     }
 
     private List<DynamicReportDataDTO> getReportData(String smListJson) throws JsonProcessingException {
-
         List<DynamicReportDataDTO> reportData = new ArrayList<>();
         ObjectMapper mapper = new ObjectMapper();
         List<SupplierListResultDTO> smDetailList = mapper.readValue(smListJson, new TypeReference<>() {});
