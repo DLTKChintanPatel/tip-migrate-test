@@ -25,10 +25,11 @@ export class FindFormGridUtils {
         }
     
         let superOnContentReady = gridConfig.onContentReady;
+        let isRowSelectionInitialized: boolean = false;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && e.component.option('selection.mode') !== 'multiple') {
+            if (keys.length == 0 && e.component.option('selection.mode') !== 'multiple' && !isRowSelectionInitialized) {
                 e.component.selectRowsByIndexes([0]);
                 if (onRowSelected) {
                     let rowdata = e.component.getSelectedRowsData()[0];
@@ -36,6 +37,7 @@ export class FindFormGridUtils {
                         onRowSelected(rowdata);
                     }
                 }
+                isRowSelectionInitialized = true;
             }
             let headerFilterView = (e.component as any).getView( "headerFilterView" );
             let restoreTabIndex = null
@@ -85,7 +87,7 @@ export class FindFormGridUtils {
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
                     // console.log('double');
-                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !e.event.ctrlKey) {
                         gridDoubleClickAction(e.component.getSelectedRowsData());
                     }
                 } else {

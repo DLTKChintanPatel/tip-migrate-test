@@ -191,62 +191,48 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType == "dataRow") {
-                e.editorOptions.disabled = !e.row.isNewRow;
+                e.editorOptions.disabled = e.row.data.cdatetime ? true : false;
             }
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
-                    this.onStatusCodeChange(args.value);
+                    this.onStatusCodeChange(args.value, e); 
                 };
             }
-        };
-        gridConfig.onInitNewRow = (e: InitNewRowEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
-            $log.info('onInitNewRow', e);
-            e.data.loginid = this.userData.loginId;
-            e.data.businessUnit = this.userData.businessUnit;
-            if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
-                e.data.siteCode = this.userData.businessUnitObj.defaultSiteCode;
-            } else {
-                e.data.siteCode = this.domain.getCurrentSiteCode();
+            if(e.dataField == "creason") {
+                e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
+                    e.row.data.creason = args.value;
+                };
             }
-        };
-        gridConfig.onRowInserting = (e: RowInsertingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
-            $log.info('onRowInserting', e);
-            let defer = $.Deferred();
-            this.validateNewStatus(e.data, defer);
-            e.cancel = defer.promise();
-        };
-        gridConfig.onRowInserted = (e: RowInsertedEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
-            $log.info('onRowInserted', e);
-            this.statusToBeSaved = e.data;
         };
         gridConfig.stateStoring = this.smSupStatusGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smSupStatusGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-    validateNewStatus(rowData: SupplierStatusDTO, defer): void {
+    validateNewStatus(rowData: SupplierStatusDTO): boolean {
         this.warningMessage = '';
         if (!rowData.supplierStatus) {
             this.warningMessage = this.vari[0].SUPPLIER_STATUS_BLANK_WARN;
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
         }
         if (!rowData.creason) {
             this.warningMessage = this.vari[0].REASON_STATUS_CHANGED_BLANK_WARN;
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
         }
-        if (this.warningMessage) {
-            defer.reject(this.warningMessage);
-        } else {
-            defer.resolve();
-        }
+        return true;
     }
 
-    onStatusCodeChange(val: string): void {
+    onStatusCodeChange(val: string, e: EditorPreparingEvent<SupplierStatusDTO, SupplierStatusDTO>): void {
         let dataGrid: dxDataGrid = this.smSupStatusGrid.getGridInstance();
         for (let statusCode of this.statusCodes) {
             if (statusCode.supplierStatus == val) {
-                dataGrid.cellValue(0, "supplierStatus", statusCode.supplierStatus);
-                dataGrid.cellValue(0, "newStatus", statusCode.statusCode);
-                dataGrid.cellValue(0, "statusDescription", statusCode.statusDesc);
+                e.row.data.supplierStatus = statusCode.supplierStatus;
+                e.row.data.newStatus = statusCode.statusCode;
+                e.row.data.statusDescription = statusCode.statusDesc;
                 break;
             }
         }
@@ -254,46 +240,63 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     clickAdd(): void {
         $log.info('clickAdd');
-        this.smSupStatusGrid.getGridInstance().addRow();
+        let newSupplierStatus = {
+            "loginId":                     this.userData.loginId,
+            "businessUnit":                this.userData.businessUnit,
+            "masterBusinessUnit":          "",
+            "supplierNumber":              "",
+            "siteCode":                    !this.userData.businessUnitObj.activateSupplierBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : this.domain.getCurrentSiteCode(),
+            "manageSupplierBySiteCode":    "",
+            "defaultBusinessUnitSiteCode": "",
+            "supplierStatus":              ""
+        };
+        this.smSupplierStatusGridData.push(newSupplierStatus);
+        this.statusToBeSaved = newSupplierStatus;
+        let index = this.smSupplierStatusGridData.length - 1;
+        let dataGrid = this.smSupStatusGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([index]);
         this.domain.dataEdited = true;
     }
 
     saveSupplierStatus(rowData?: SupplierStatusDTO): void {
         $log.info("rowData: " + rowData);
-        this.smSupStatusGrid.getGridInstance().saveEditData().then(() => {
-            if (rowData) {
-                if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
-                    rowData.siteCode = this.userData.businessUnitObj.defaultSiteCode;
-                } else {
-                   rowData.siteCode = this.domain.getCurrentSiteCode();
-                }
-                let request: SupplierStatusUpdateRequestDTO = {
-                    "loginId":                     this.userData.loginId,
-                    "businessUnit":                this.userData.businessUnit,
-                    "masterBusinessUnit":          this.userData.masterBusinessUnit,
-                    "supplierNumber":              this.suppliermasterSelectedRow.supplier,
-                    "siteCode":                    this.domain.getCurrentSiteCode(),
-                    "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
-                    "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
-                    "supplierStatus":              rowData
-                };
-                return this.smStatusUpdateService.saveSupplierStatus(request, true).subscribe(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                        if (data.messageType == 'INFO') {
-                            this.smSupplierStatusGridData = data.supplierStatusList;
-                            this.domain.dataEdited = false;
-                        }
+        if(this.validateNewStatus(rowData)) {
+
+            this.smSupStatusGrid.getGridInstance().saveEditData().then(() => {
+                if (rowData) {
+                    if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
+                        rowData.siteCode = this.userData.businessUnitObj.defaultSiteCode;
                     } else {
-                        let index: number = this.smSupplierStatusGridData.indexOf(rowData);
-                        this.smSupplierStatusGridData[index] = rowData;
-                        this.domain.dataEdited = false;
-                        this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
+                    rowData.siteCode = this.domain.getCurrentSiteCode();
                     }
-                });
-            }
-        });
+                    let request: SupplierStatusUpdateRequestDTO = {
+                        "loginId":                     this.userData.loginId,
+                        "businessUnit":                this.userData.businessUnit,
+                        "masterBusinessUnit":          this.userData.masterBusinessUnit,
+                        "supplierNumber":              this.suppliermasterSelectedRow.supplier,
+                        "siteCode":                    this.domain.getCurrentSiteCode(),
+                        "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+                        "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
+                        "supplierStatus":              rowData
+                    };
+                    return this.smStatusUpdateService.saveSupplierStatus(request, true).subscribe(data => {
+                        $log.info('Received: ', data);
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                            if (data.messageType == 'INFO') {
+                                this.smSupplierStatusGridData = data.supplierStatusList;
+                                this.domain.dataEdited = false;
+                            }
+                        } else {
+                            let index: number = this.smSupplierStatusGridData.indexOf(rowData);
+                            this.smSupplierStatusGridData[index] = data.supplierStatusList[0];
+                            this.domain.dataEdited = false;
+                            this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
+                        }
+                    });
+                }
+            });
+        }
     }
 
     drilldownRevisedBy(drilldownValue: string): void {
@@ -391,4 +394,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         }
         return true;
     }
+    addButtonDisable() {
+        return (this.isSmStatusUpdateViewOnly || this.domain.dataEdited);
+    }
+
 }

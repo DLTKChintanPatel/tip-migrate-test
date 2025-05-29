@@ -21,4 +21,5 @@ export interface LoginIdQueryRequestDTO {
     restrictAccessToCustomer?: string;
     project?: string;
     rStatus?: string;
+    loadOptions?: any;
 }
