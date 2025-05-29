@@ -249,7 +249,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.loadCriteriaFromDomain();
         }else if(this.domain.isInitiationStarted){
             this.setEditingStatus();
-            this.loadData();
+           // this.loadData();
         }
 
         if (!this.domain.riFirstArticle || this.domain.riFirstArticle.risn !== this.domain.currentSelectedRI.risn) {
@@ -302,7 +302,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     rows.push(this.domain.RICriteriaListData[i]);
                 }
             }
-            this.saveMultiRow( rows, true )
+            let self = this;
+            this.saveMultiRow( rows, true)
             .then(() => {
                 this.loadInspectionData();
             }, reason => {
@@ -503,7 +504,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.setEditingStatus();
             
             // If we're in initiation mode with "S" status, ensure criteria are editable
-            if (this.domain.isInitiationStarted && this.getInspStatus() == 'S') {
+            if ((this.domain.isInitiationStarted || this.domain.isPendingInitialization) && this.getInspStatus() == 'S') {
                 this.canEditCriteriaGridAndResults = true;
                 this.fieldReadOnly = false;
             }
@@ -515,6 +516,16 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.loadAuxillaryData().then(() => {
             this.domain.previewCriteria = false;
             this.domain.initiationCriteria = false;
+            
+            // Reset the pending initialization flag after criteria is successfully loaded
+            // This ensures we keep track of initialization state only until criteria is displayed
+            if (this.domain.isPendingInitialization && this.getInspStatus() == 'S') {
+                console.log("Criteria loaded successfully, resetting isPendingInitialization flag");
+                // We keep isInitiationCanceled=false here since this is a successful load
+                // isPendingInitialization will only be set to true again if cancellation happens
+                this.domain.isPendingInitialization = false;
+            }
+            
             setTimeout(() => {
                 this.loading = false;
             }, 300);
@@ -1619,6 +1630,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     // memo
     changedMemotext() {
         this.dataModified();
+        this.lastEditedRow = this.domain.selectedCriteria;
         this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
     }
 
@@ -2618,7 +2630,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean ): Promise<boolean> {
+    async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean): Promise<boolean> {
         if (!rowData?.length || this.lastEditedRow?.riResultPk != rowData[0].riResultPk) {
             return true;
         }

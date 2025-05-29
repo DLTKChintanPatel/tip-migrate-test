@@ -362,23 +362,34 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     cancelChanges() {
         // Call domain's cancel changes first
         this.domain.cancelChanges();
+        
         // If the record status was changed to "S" during initiation, revert it back to "W"
-        if (this.domain.isInitiationCanceled && 
+        // This is especially important when cancelling from any tab after initialization
+        if ((this.domain.isInitiationCanceled || 
+            (this.domain.modifiedRiIdentRec?.riRecord?.inspStatus === "S" && 
+            (this.domain.isPendingInitialization))) && 
             this.domain.modifiedRiIdentRec && 
-            this.domain.modifiedRiIdentRec.riRecord && 
-            this.domain.modifiedRiIdentRec.riRecord.inspStatus === "S") {
+            this.domain.modifiedRiIdentRec.riRecord) {
             
             console.log("Reverting status from S to W on cancel using riReverseRiRecord");
+            console.log("Cancel conditions: isInitiationCanceled=", this.domain.isInitiationCanceled, 
+                       "isPendingInitialization=", this.domain.isPendingInitialization, 
+                       "recordIsEdited=", this.domain.recordIsEdited,
+                       "inspStatus=", this.domain.modifiedRiIdentRec?.riRecord?.inspStatus);
             
             // Call the existing reverseRiRecord API
             let params = {
                 risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
+            
+            // Show loading or lock UI during the operation
+            this.domain.isScreenReadOnly = true;
             
             this.receivingInspectionService.riReverseRiRecord(params)
                 .subscribe(data => {
-                    // Update client-side status directly
+                    // Update client-side status directly in both places to ensure consistency
                     if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                         this.domain.modifiedRiIdentRec.riRecord.inspStatus = "W";
                     }
@@ -388,19 +399,20 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         this.domain.currentSelectedRI.inspStatus = "W";
                     }
                     
+                    if (this.domain.riIdentRec && this.domain.riIdentRec.riRecord) {
+                        this.domain.riIdentRec.riRecord.inspStatus = "W";
+                    }
+                    
                     // Reset UI state to match "W" status
                     this.domain.isScreenReadOnly = true; // Make fields read-only
                     this.domain.recordIsEdited = false;  // Hide save/cancel buttons
                     this.domain.originalCriteriaGridData = [];  // Clear criteria data
                     this.domain.RICriteriaListData = [];
                     
-                    // Notify components that the record has changed - this is the key!
-                    // This event will cause all components to refresh their state
+                    // Notify components that the record has changed
                     this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
                 });
         }
-
-        
         
         // Unlock the record
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
@@ -692,7 +704,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let params = {
             ...this.domain.initiationData,
             "serialList":               serialList,
-            "initialize":               true,
+            "initialize":               this.domain.isInitiationCompleting ? false : true,
             "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
             "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
@@ -704,6 +716,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             "commRefNum":               this.domain.modifiedRiIdentRec.riRecord?.commRefNum,
         };
         this.saveFunction = this.RIInitiationClickOK;
+        console.log("Here are the initiationData ====>", this.domain.initiationData);
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
             if (data.message) {
                 if (data.message == 'RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART') {
@@ -1036,6 +1049,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 if (data.riRecord.inspStatus === "S" && this.domain.isInitiationStarted) {
                     this.domain.isScreenReadOnly = false;
                     this.domain.setFlagChange(true); // Show save/cancel buttons
+                    this.domain.isPendingInitialization = true; // Track initialization state across tab navigation
                     // this.domain.previewCriteria = false;
                     // this.domain.isInitiationStarted = false;
                     // Notify UI that status has changed
@@ -1048,7 +1062,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
-                    } else  { //if(!this.domain.isInitiationStarted)
+                    } else if(!this.domain.isInitiationStarted) { 
                         this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
                     }
                 } else {

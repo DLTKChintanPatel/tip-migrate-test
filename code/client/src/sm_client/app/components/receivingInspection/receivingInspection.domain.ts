@@ -182,6 +182,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isInitiationStarted: boolean;
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
+    isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     gridSettings: any;
 
     constructor() {
@@ -287,6 +288,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+        this.isPendingInitialization = false;
     }
 
     clearQueryCheckBoxData() {
@@ -323,9 +325,12 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.clearIdentificationTab();
         this.clearCriteriaTab();
         this.clearResultsTab();
-        this.isInitiationCanceled = this.isInitiationStarted;
+        
+        // Handle both active initialization and pending initialization
+        this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
+        this.isPendingInitialization = false;
     }
 
     checkEditStatusForAllTab() {
@@ -463,6 +468,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+        this.isPendingInitialization = false;
     }
 
     getGridSetting() {
