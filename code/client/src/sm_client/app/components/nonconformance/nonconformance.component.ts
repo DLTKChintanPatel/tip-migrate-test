@@ -877,7 +877,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if(this.domain.childNcNotSaved) {
                     this.processNcToNxtState();
                 } else {
-                    this.navigateToPage('nclist');
+                    // Check if NC was created from another module (like IP Inspection) and navigate back appropriately
+                 
+                    if (this.domain.stateToReturn && this.domain.stateToReturn !== "app.nonconformance.nclist" && 
+                        objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) && 
+                        (isNullOrUndefined(this.domain.getNcData()?.ncRecord?.ncsn) || this.domain.getNcData()?.ncRecord?.ncsn < 1)) {
+                        // Navigate back to the originating module (like IP Inspection)
+                        let params = { "ncsn": null, "ncNumber": null, "ncStatus": null };
+                        let stateToGo = this.domain.stateToReturn;
+                        this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+                        this.domain.stateToReturn = null;
+                        this.domain.previousStateToReturn = null;
+                        this.domain.previousState = null;
+                        this.domain.siState = null;
+                    } else {
+                        this.navigateToPage('nclist');
+                    }
                 }
             }
         });
