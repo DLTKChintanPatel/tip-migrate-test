@@ -39,6 +39,11 @@ export class LoginIdService {
             map(response => response.body)
         );
     }
+    getLoginIdListQueryResult(params: LoginIdQueryRequestDTO) {
+        return this.angularDataService.getLoginIdListQueryResult(params).pipe(
+            map(response => response.body)
+        );
+    }
 
     getAcPwAdmin(params: pwAdminRequestDTO) {
         return this.angularDataService.getAcPwAdmin(params).pipe(
