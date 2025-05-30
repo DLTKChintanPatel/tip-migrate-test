@@ -587,6 +587,12 @@ public class InterfaceToTipQaDataService {
 
     public StgWorkOrderRouteHeader getWoRoutingHeader(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String workOrder,
                                           String businessUnit) {
+        return getWoRoutingHeader(agentInfo, logId, logs, workOrder, businessUnit, null);
+    }
+
+    // Overloaded method with groupingId for thread-safe logging
+    public StgWorkOrderRouteHeader getWoRoutingHeader(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String workOrder,
+                                          String businessUnit, Long groupingId) {
         StgWorkOrderRouteHeader routeHeader = null;
         try {
             List<StgWorkOrderRouteHeader> stgWoRoutingHeaderList =
@@ -600,7 +606,7 @@ public class InterfaceToTipQaDataService {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrder Exception while checking Routing Exist Or not: " + e.getMessage(),
-                    logs, stackTrace);
+                    logs, stackTrace, groupingId);
         }
 
         return routeHeader;
@@ -1134,6 +1140,9 @@ public class InterfaceToTipQaDataService {
         String businessUnit = agentInfo.getBusinessUnit();
         long logId = interfaceAgentLogDTO.getLogId();
         
+        // Get thread ID for grouping logs from this thread
+        Long threadId = Thread.currentThread().threadId();
+        
         // Use ConcurrentLinkedQueue for thread-safe log collection with precise timestamp ordering
         List<AgentLogDTO> threadLocalLogs = Collections.synchronizedList(new ArrayList<>());
         
@@ -1146,16 +1155,16 @@ public class InterfaceToTipQaDataService {
             
             String uniqueIdentifier = "Work Order record - workOrder: " + stgWorkOrder.getWorkOrder();
             
-            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, threadLocalLogs);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, threadLocalLogs, threadId);
             boolean hasSavedWorkOrder = false;
             boolean responseStgWorkOrder = false;
             GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
             Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
             
             if (!newRecord && skipProcessOfWipOrCmpWO(stgWorkOrder.getWorkOrderStatus(), workOrder.getWorkOrderStatus(), businessUnitObject)) {
-                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus()), threadLocalLogs);
+                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus()), threadLocalLogs, threadId);
                 stgWorkOrder.setrStatus("C");
-                stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs);
+                stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs, threadId);
                 continue;
             }
             
@@ -1180,7 +1189,7 @@ public class InterfaceToTipQaDataService {
                 }
                 
                 StgWorkOrderRouteHeader routeHeader = getWoRoutingHeader(agentInfo, logId, threadLocalLogs, stgWorkOrder.getWorkOrder(),
-                        businessUnit);
+                        businessUnit, threadId);
                 boolean routingExists = routeHeader != null;
                 // Get cached or fetch GItemMaster and GItemMasterExt
                 Pair<GItemMaster, GItemMasterExt> itemMasterPair = getOrFetchItemMasterData(
@@ -1212,24 +1221,24 @@ public class InterfaceToTipQaDataService {
                     }
                 } else {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                            "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), threadLocalLogs);
+                            "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), threadLocalLogs, threadId);
                 }
                 
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), threadLocalLogs);
+                        "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), threadLocalLogs, threadId);
                 
                 evaluateManufacture(workOrder, gItemMaster, gItemMasterExt);
                 
                 try {
                     if (!newRecord && shouldRunWoRoutingForMfg(workOrder, gItemMaster, routeHeader, false, agentInfo, logId)) {
-                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIdentifier + " Updating Route Rev", threadLocalLogs);
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIdentifier + " Updating Route Rev", threadLocalLogs, threadId);
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                         gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(),
                                 workOrder.getBusinessUnit(), workOrder.getRouteRev());
                     }
                     workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
                     if (!routingExists && newRecord) {
-                        processWoRoutingRelation(workOrder, gItemMaster, gItemMasterExt, agentInfo, logId, threadLocalLogs);
+                        processWoRoutingRelation(workOrder, gItemMaster, gItemMasterExt, agentInfo, logId, threadLocalLogs, threadId);
                     }
                     workOrderDAO.saveGWorkOrders(workOrder);
                     stgWorkOrder.setrStatus("C");
@@ -1244,7 +1253,7 @@ public class InterfaceToTipQaDataService {
                     hasErrors.set(true);
                 }
                 
-                responseStgWorkOrder = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs);
+                responseStgWorkOrder = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs, threadId);
                 if (responseStgWorkOrder && hasSavedWorkOrder) {
                     // Using ConcurrentLinkedQueue - no need for synchronization
                     stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
@@ -1256,82 +1265,21 @@ public class InterfaceToTipQaDataService {
                         "it no longer being active in the system.", stgWorkOrder);
                 interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier,
                         interfaceAgentLogDTO.getAgentNotifications());
-                stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs);
+                stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, threadLocalLogs, threadId);
             }
             
             processedCount.incrementAndGet();
         }
         
-        // Process and add thread-local logs to the main log collection
-        processAndAddThreadLocalLogs(threadLocalLogs, interfaceAgentLogDTO, "WorkOrder");
+        // Add thread-local logs to the main log collection
+        // GROUPING_ID is already set when logs were created via addNextAgentLog
+        if (threadLocalLogs != null && !threadLocalLogs.isEmpty()) {
+            synchronized (interfaceAgentLogDTO.getLogs()) {
+                interfaceAgentLogDTO.getLogs().addAll(threadLocalLogs);
+            }
+        }
     }
 
-    /**
-     * Processes thread-local logs with precise timestamp ordering to prevent intermixing between threads
-     * and keeps logs for each record grouped together. This method can be used by any agent that
-     * collects logs in a thread-local manner (work orders, commodities, item masters, etc.).
-     * 
-     * @param threadLocalLogs List of logs collected during thread execution
-     * @param interfaceAgentLogDTO The main log DTO to add processed logs to
-     * @param agentName The agent name where this function is being called so that logs can be modified conditionally
-     */
-    private void processAndAddThreadLocalLogs(List<AgentLogDTO> threadLocalLogs, InterfaceAgentLogDTO interfaceAgentLogDTO,
-                                              String agentName) {
-        if (threadLocalLogs == null || threadLocalLogs.isEmpty()) {
-            return;
-        }
-        
-        synchronized (interfaceAgentLogDTO.getLogs()) {
-            // Get thread ID to ensure unique log entries from different threads
-            long threadId = Thread.currentThread().getId();
-            
-            // Group logs by record to keep them together when fetched
-            Map<String, List<AgentLogDTO>> logsByRecord = new HashMap<>();
-            for (AgentLogDTO log : threadLocalLogs) {
-                String recordId = extractRecordIdFromLog(log, agentName);
-                
-                if (!logsByRecord.containsKey(recordId)) {
-                    logsByRecord.put(recordId, new ArrayList<>());
-                }
-                logsByRecord.get(recordId).add(log);
-            }
-            
-            // Sort each group by timestamp
-            for (List<AgentLogDTO> recordLogs : logsByRecord.values()) {
-                recordLogs.sort((log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
-            }
-            
-            // Process each record's logs with sequential timestamps to keep them together
-            Date now = dateUtils.getCurrentUTCDate();
-            for (String recordId : logsByRecord.keySet()) {
-                // Add a bigger gap between different records (100ms)
-                now = new Date(now.getTime() + 100);
-                
-                List<AgentLogDTO> recordLogs = logsByRecord.get(recordId);
-                for (AgentLogDTO log : recordLogs) {
-                    // Add a small increment for each log within same record (1ms)
-                    now = new Date(now.getTime() + 1);
-                    log.setLogDate(now);
-                    
-                    // Mark log with thread and record ID for traceability
-                    if (log.getLogTrace() != null && !log.getLogTrace().contains(" [Thread-" + threadId + "]")) {
-                        log.setLogTrace(log.getLogTrace() + " [Thread-" + threadId + ", " + agentName + "-" + recordId + "]");
-                    }
-                }
-            }
-            
-            // Add all logs back to the main list after proper ordering
-            List<AgentLogDTO> orderedLogs = new ArrayList<>();
-            for (List<AgentLogDTO> recordLogs : logsByRecord.values()) {
-                orderedLogs.addAll(recordLogs);
-            }
-            
-            // Double-check the final ordering by timestamp
-            orderedLogs.sort((log1, log2) -> log1.getLogDate().compareTo(log2.getLogDate()));
-            interfaceAgentLogDTO.getLogs().addAll(orderedLogs);
-        }
-    }
-    
     /**
      * Extracts record ID from log trace for grouping purposes. Supports multiple record types
      * including work orders, commodities, item masters, etc.
@@ -3629,14 +3577,24 @@ public class InterfaceToTipQaDataService {
     }
 
     private void makeLogForWoRoutingRelation(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String msg) {
+        makeLogForWoRoutingRelation(agentInfo, logId, logs, msg, null);
+    }
+
+    // Overloaded method with groupingId for thread-safe logging
+    private void makeLogForWoRoutingRelation(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String msg, Long groupingId) {
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                msg, logs);
+                msg, logs, groupingId);
     }
 
     private void processWoRoutingRelation(GWorkOrders gWorkOrder, GItemMaster gItemMaster, GItemMasterExt gItemMasterExt, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        processWoRoutingRelation(gWorkOrder, gItemMaster, gItemMasterExt, agentInfo, logId, logs, null);
+    }
+
+    // Overloaded method with groupingId for thread-safe logging
+    private void processWoRoutingRelation(GWorkOrders gWorkOrder, GItemMaster gItemMaster, GItemMasterExt gItemMasterExt, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, Long groupingId) throws Exception {
         if (gItemMaster == null || gItemMasterExt == null) {
             String msg = "Work Order Routing Error: Could not find Item Master record";
-            makeLogForWoRoutingRelation(agentInfo, logId , logs, msg);
+            makeLogForWoRoutingRelation(agentInfo, logId , logs, msg, groupingId);
             return;
         }
         if(!"F".equals(gItemMasterExt.getManufacturingPlanRequired())){
@@ -3647,7 +3605,7 @@ public class InterfaceToTipQaDataService {
             //related Part number does not have routing.
             String msg = "No Route Code (" + gItemMaster.getRouteCodeSn() + ") associated to the Part Number(" +
                     gWorkOrder.getPartNumber() + ") and not sent from host. Work Order (" + gWorkOrder.getWorkOrder() + ") processed with no Routing";
-            makeLogForWoRoutingRelation(agentInfo, logId, logs, msg);
+            makeLogForWoRoutingRelation(agentInfo, logId, logs, msg, groupingId);
             return;
         }
         RoutingListDTO routeCode = workOrderService.getSingleRouteCodeForWoOpRelation(gItemMaster);
@@ -3655,18 +3613,18 @@ public class InterfaceToTipQaDataService {
             //Routing  not found in db
             String msg = "Route Code (" + gItemMaster.getRouteCodeSn() +
                     ") associated to the Part Number(" + gWorkOrder.getPartNumber() + ") cannot be found. Work Order (" + gWorkOrder.getWorkOrder() + ") processed with no Routing";
-            makeLogForWoRoutingRelation(agentInfo, logId, logs, msg);
+            makeLogForWoRoutingRelation(agentInfo, logId, logs, msg, groupingId);
             return;
         }
         String msg = "Route Code (" + gItemMaster.getRouteCodeSn() + ") associated to the Part Number(" +
                 gWorkOrder.getPartNumber() + ") started to apply to Work Order (" + gWorkOrder.getWorkOrder() + ")";
-        makeLogForWoRoutingRelation(agentInfo, logId, logs, msg);
+        makeLogForWoRoutingRelation(agentInfo, logId, logs, msg, groupingId);
 
         createWORoutingAndOperationSteps(gWorkOrder, routeCode);
 
         msg = "Route Code (" + gItemMaster.getRouteCodeSn() + ") associated to the Part Number(" +
                 gWorkOrder.getPartNumber() + ") has been applied to Work Order (" + gWorkOrder.getWorkOrder() + ")";
-        makeLogForWoRoutingRelation(agentInfo, logId, logs, msg);
+        makeLogForWoRoutingRelation(agentInfo, logId, logs, msg, groupingId);
     }
 
     public void createWORoutingAndOperationSteps(GWorkOrders gWorkOrder,  RoutingListDTO routeCode) throws Exception {

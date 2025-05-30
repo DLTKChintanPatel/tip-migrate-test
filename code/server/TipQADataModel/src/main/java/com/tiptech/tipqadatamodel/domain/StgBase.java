@@ -145,6 +145,10 @@ public class StgBase extends DomainBase {
             AgentLogDTO agentLogDto = new AgentLogDTO(classValidationDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "StgBase.validateAllStringColumns Exception: " + ex.getMessage(), classValidationDTO.getCurrentTime());
             agentLogDto.setAgentInfo(classValidationDTO.getAgentInfo());
+            // Set groupingId if provided for thread-based ordering
+            if (classValidationDTO.getGroupingId() != null) {
+                agentLogDto.setGroupingId(classValidationDTO.getGroupingId());
+            }
             classValidationDTO.getLogs().add(agentLogDto);
 
             logger.error("StgBase.validateAllStringColumns Exception ", ex);

@@ -35,6 +35,7 @@ public class AgentLogDTO extends BaseDTO {
     private String logTrace;
     private long logIdForEachRun;
     private String logTraceDetailed;
+    private Long groupingId;
 
     public String getLogTraceDetailed() {
         return logTraceDetailed;
@@ -109,6 +110,7 @@ public class AgentLogDTO extends BaseDTO {
         String lTrace = (String)queryResult[7];
         this.logTrace = (!StringHelper.isNullorEmpty(lTrace) && (lTrace.length() > 255)) ? lTrace.substring(0, 254) : lTrace;
         this.logIdForEachRun = (queryResult[8] == null ? 0: ((BigDecimal)queryResult[8]).longValue());
+        this.groupingId = (queryResult[9] == null ? null: ((BigDecimal)queryResult[9]).longValue());
     }
 
     public void setAgentInfo(AgentInfoDTO agentInfo) {
@@ -192,11 +194,19 @@ public class AgentLogDTO extends BaseDTO {
         this.logIdForEachRun = logIdForEachRun;
     }
 
+    public Long getGroupingId() {
+        return groupingId;
+    }
+
+    public void setGroupingId(Long groupingId) {
+        this.groupingId = groupingId;
+    }
+
     @Override
     public String toString() {
         return "AgentLogDTO{" + "logId=" + logId + ", serviceType=" + serviceType + ", processType=" + processType + ", " +
                 "agentType=" + agentType + ", businessUnit=" + businessUnit + ", logDate=" + logDate + ", logLevel=" +
-                logLevel + ", logTrace=" + logTrace + ", logIdForEachRun=" + logIdForEachRun + '}';
+                logLevel + ", logTrace=" + logTrace + ", logIdForEachRun=" + logIdForEachRun + ", groupingId=" + groupingId + '}';
     }
 
 }

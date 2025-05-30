@@ -54,7 +54,7 @@ public class AgentLogDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select LOG_ID, SERVICE_TYPE, PROCESS_TYPE, AGENT_TYPE, BUSINESS_UNIT, ");
-        sql.append("LOG_DATE, LOG_LEVEL, LOG_TRACE, LOG_ID_FOR_EACH_RUN ");
+        sql.append("LOG_DATE, LOG_LEVEL, LOG_TRACE, LOG_ID_FOR_EACH_RUN, GROUPING_ID ");
 		sql.append("from G_AGENT_LOG ");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append(" WITH(NOLOCK) ");
@@ -63,7 +63,7 @@ public class AgentLogDAO extends BaseDAO {
 		sql.append("  and SERVICE_TYPE = :serviceType ");
 		sql.append("  and PROCESS_TYPE = :processType ");
 		sql.append("  and AGENT_TYPE = :agentType ");
-		sql.append(" order by LOG_ID_FOR_EACH_RUN DESC, LOG_DATE DESC ");
+		sql.append(" order by LOG_ID_FOR_EACH_RUN DESC, LOG_DATE DESC, GROUPING_ID DESC ");
         if(skipRows == null) {
             skipRows = 0L;
         }
@@ -212,14 +212,14 @@ public class AgentLogDAO extends BaseDAO {
 
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select LOG_ID, SERVICE_TYPE, PROCESS_TYPE, AGENT_TYPE, BUSINESS_UNIT, ");
-        sql.append("LOG_DATE, LOG_LEVEL, LOG_TRACE, LOG_ID_FOR_EACH_RUN ");
+        sql.append("LOG_DATE, LOG_LEVEL, LOG_TRACE, LOG_ID_FOR_EACH_RUN, GROUPING_ID ");
 		sql.append("from G_AGENT_LOG ");
 		sql.append("where BUSINESS_UNIT = :businessUnit ");
 		sql.append("  and SERVICE_TYPE = :serviceType ");
 		sql.append("  and PROCESS_TYPE = :processType ");
 		sql.append("  and AGENT_TYPE = :agentType ");
 		sql.append("  and AGENT_LOG_DETAIL_ID > :lastLogId ");
-		sql.append(" order by LOG_ID_FOR_EACH_RUN DESC, LOG_ID DESC, LOG_DATE DESC ");
+		sql.append(" order by LOG_ID_FOR_EACH_RUN DESC, LOG_ID DESC, LOG_DATE DESC, GROUPING_ID DESC ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

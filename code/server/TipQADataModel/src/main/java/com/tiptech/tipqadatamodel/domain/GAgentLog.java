@@ -30,6 +30,8 @@ public class GAgentLog extends DomainBase {
 
     private String businessUnit;
 
+    private Long groupingId;
+
 
 
     public long getLogId() {
@@ -104,6 +106,14 @@ public class GAgentLog extends DomainBase {
         this.logIdForEachRun = logIdForEachRun;
     }
 
+    public Long getGroupingId() {
+        return groupingId;
+    }
+
+    public void setGroupingId(Long groupingId) {
+        this.groupingId = groupingId;
+    }
+
     @Override
     public String toString() {
         return "GAgentLog{" +
@@ -116,6 +126,7 @@ public class GAgentLog extends DomainBase {
                 ", agentType='" + agentType + '\'' +
                 ", businessUnit='" + businessUnit + '\'' +
                 ", logIdForEachRun=" + logIdForEachRun +
+                ", groupingId=" + groupingId +
                 '}';
     }
 }

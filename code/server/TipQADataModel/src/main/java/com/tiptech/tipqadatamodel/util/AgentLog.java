@@ -347,7 +347,18 @@ public class AgentLog {
         return addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), logLevel, logTrace, logDTO.getLogs());
     }
 
+    // Overloaded method with groupingId for thread-safe logging
+    public Boolean addNextAgentLog(InterfaceAgentLogDTO logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, Long groupingId) throws Exception {
+        return addNextAgentLog(logDTO.getAgentInfo(), logDTO.getLogId(), logLevel, logTrace, logDTO.getLogs(), groupingId);
+    }
+
     public Boolean addNextAgentLog(AgentInfoDTO agentInfo, long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
+        // Delegate to overloaded method with null groupingId for backward compatibility
+        return addNextAgentLog(agentInfo, logId, logLevel, logTrace, logs, (Long)null);
+    }
+
+    // Overloaded method with groupingId for thread-safe logging
+    public Boolean addNextAgentLog(AgentInfoDTO agentInfo, long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs, Long groupingId){
         /// Updated AgentLogDetails for filtering according to log level.
         Boolean response = true;
         BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
@@ -356,6 +367,10 @@ public class AgentLog {
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
                 AgentLogDTO agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate());
                 agentLog.setAgentInfo(agentInfo);
+                // Set groupingId if provided for thread-based ordering
+                if (groupingId != null) {
+                    agentLog.setGroupingId(groupingId);
+                }
                 logs.add(agentLog);
             }
             if(logs.size()>100){
@@ -369,21 +384,30 @@ public class AgentLog {
     }
 
     public Boolean addNextAgentLog(AgentInfoDTO agentInfo, long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs, String logTraceDetailed){
+        // Delegate to overloaded method with null groupingId for backward compatibility
+        return addNextAgentLog(agentInfo, logId, logLevel, logTrace, logs, logTraceDetailed, (Long)null);
+    }
+
+    // Overloaded method with groupingId for thread-safe logging with detailed trace
+    public Boolean addNextAgentLog(AgentInfoDTO agentInfo, long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs, String logTraceDetailed, Long groupingId){
         /// Updated AgentLogDetails for DetailedLogTrace
         Boolean response = true;
         BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
 
         try {
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
+                AgentLogDTO agentLog;
                 if("".equals(logTraceDetailed)){
-                    AgentLogDTO agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(), logTrace);
-                    agentLog.setAgentInfo(agentInfo);
-                    logs.add(agentLog);
+                    agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(), logTrace);
                 } else{
-                    AgentLogDTO agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(), logTraceDetailed);
-                    agentLog.setAgentInfo(agentInfo);
-                    logs.add(agentLog);
+                    agentLog = new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(), logTraceDetailed);
                 }
+                agentLog.setAgentInfo(agentInfo);
+                // Set groupingId if provided for thread-based ordering
+                if (groupingId != null) {
+                    agentLog.setGroupingId(groupingId);
+                }
+                logs.add(agentLog);
             }
             if(logs.size()>100){
                pushAgentLog(logs, true);

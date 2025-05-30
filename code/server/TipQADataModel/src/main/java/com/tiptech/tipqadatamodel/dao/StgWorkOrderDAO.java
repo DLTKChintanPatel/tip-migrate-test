@@ -188,6 +188,11 @@ public class StgWorkOrderDAO extends BaseDAO{
     }
 
     public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
+        return saveWorkOrder(workOrder, isNewRecord, logId, agentInfo, logs, null);
+    }
+
+    // Overloaded method with groupingId for thread-safe logging
+    public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, Long groupingId) throws Exception{
         Boolean response = false;
         Transaction tx = null;
         logger.info("Before Session");
@@ -195,7 +200,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         logger.info("After Session");
         try {
             logger.info("Before Validate WorkOrder");
-            validateWorkOrder(workOrder, logId, agentInfo, logs);
+            validateWorkOrder(workOrder, logId, agentInfo, logs, groupingId);
             logger.info("After Validate WorkOrder");
             if (workOrder.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
@@ -213,9 +218,9 @@ public class StgWorkOrderDAO extends BaseDAO{
                 }
                 tx.commit();
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved work order: " + workOrder.getWorkOrder(), logs);
+                        "Saved work order: " + workOrder.getWorkOrder(), logs, groupingId);
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Record Detail: " + workOrder, logs);
+                        "Saved Record Detail: " + workOrder, logs, groupingId);
             }
             response = true;
         }
@@ -366,8 +371,14 @@ public class StgWorkOrderDAO extends BaseDAO{
     }
 
     private void validateWorkOrder (StgWorkOrder stgWorkOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
+        validateWorkOrder(stgWorkOrder, logId, agentInfo, logs, null);
+    }
+
+    // Overloaded method with groupingId for thread-safe logging
+    private void validateWorkOrder (StgWorkOrder stgWorkOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs, Long groupingId) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrder, logId, agentInfo, currentTime, logs);
+        validationDto.setGroupingId(groupingId);
         stgWorkOrder.validateAllStringColumns(validationDto);
     }
 

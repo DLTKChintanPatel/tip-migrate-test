@@ -58,6 +58,12 @@
             </column>
         </property>
 
+        <property name="groupingId" type="long">
+            <column precision="19" scale="0" name="GROUPING_ID" not-null="false">
+                <comment>Thread ID or sequence number for grouping logs to maintain order and prevent intermixing between concurrent processes</comment>
+            </column>
+        </property>
+
     </class>
 
     <database-object>

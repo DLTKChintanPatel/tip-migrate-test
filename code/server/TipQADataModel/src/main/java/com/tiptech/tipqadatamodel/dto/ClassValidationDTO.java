@@ -15,6 +15,7 @@ public class ClassValidationDTO {
     List<AgentLogDTO> logs;
     List<String> propertiesToSkip;
     List<String> notNullProperties;
+    Long groupingId;
 
     public ClassValidationDTO(Object object, long logId, AgentInfoDTO agentInfo, Date currentTime,
                               List<AgentLogDTO> logs, List<String> propertiesToSkip, List<String> notNullProperties){
@@ -95,5 +96,13 @@ public class ClassValidationDTO {
 
     public void setNotNullProperties(List<String> notNullProperties) {
         this.notNullProperties = notNullProperties;
+    }
+
+    public Long getGroupingId() {
+        return groupingId;
+    }
+
+    public void setGroupingId(Long groupingId) {
+        this.groupingId = groupingId;
     }
 }
