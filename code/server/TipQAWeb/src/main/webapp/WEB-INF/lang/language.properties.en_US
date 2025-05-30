@@ -12302,3 +12302,4 @@ THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES = The R
 CLAUSE_CODE = Clause Code
 SUBST_PART_REV_REQUIRED = Please enter a Substitute Part Revision before continuingLOCAL_TIME=local time
 PLANNED_END_DATE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_PLANNED_START_DATE=Planned End Date must be greater than or equal to Planned Start Date.
+INVALID_LOGIN_CREDENTIAL = Please enter a valid Login ID and Password Combination before continuing
