@@ -1827,7 +1827,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     updateSupplierAndSiteCodeStatus() {
         if (this.lookUpUIElementById.has("apqSupplier")) {
-            this.lookUpUIElementById.get("apqSupplier").isReadOnly = this.readOnlyBasedOnSupplier("fmeSupplier") || this.isIdentificationViewOnly();
+            this.lookUpUIElementById.get("apqSupplier").isReadOnly = this.readOnlyBasedOnSupplier("apqSupplier") || this.isIdentificationViewOnly();
         }
         if (this.lookUpUIElementById.has("siteCode")) {
             this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode") || this.isIdentificationViewOnly();
