@@ -39,6 +39,8 @@ import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSe
 import { map } from "rxjs/operators";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
+import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: string[],
     siteCodeList?: string[],
@@ -63,6 +65,10 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     cmRecord: CmIdentificationCmRecord;
     receiving: boolean;
     updating: boolean;
+    warningMessage: string;
+    originalPONumber: string;
+    originalPOLineNumber: number;
+    originalReleaseNumber: number;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -1104,6 +1110,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "bindValue":               "cmPo",
                 "ngChangeEvent":           this.tipUiDataModified.bind(this),
                 "ngClickEvent":            this.openPoNumberFindForm.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1124,6 +1132,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "dataSource":              this.cmRecord,
                 "bindValue":               "cmLn",
                 "ngChangeEvent":           this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1144,6 +1154,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "dataSource":              this.cmRecord,
                 "bindValue":               "releaseNum",
                 "ngChangeEvent":           this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "minimum":                 0,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1866,5 +1878,133 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     partNumberChanged(): void {
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
+    }
+
+    lookUpPODetails() {
+        if (this.isPoValuesUpdated()) {
+            if (this.validatePoValues()) {
+                this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getCmType()?.poNumberValidate));
+            } else {
+                this.cmRecord.cmSupplier = "";
+                this.cmRecord.siteCode = "";
+                this.updateSupplierAndSiteCodeStatus();
+            }
+        }
+    }
+
+    isPoValuesUpdated(): boolean {
+        return (this.cmRecord.cmPo != this.originalPONumber || this.cmRecord.cmLn != this.originalPOLineNumber || this.cmRecord.releaseNum != this.originalReleaseNumber);
+    }
+
+    validatePoValues(): boolean {
+        return (this.cmRecord?.cmPo && this.cmRecord.cmLn != null && this.cmRecord.releaseNum != null);
+    }
+
+    loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
+        let params: PartNumberRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "poNumber": (this.cmRecord.cmPo).toUpperCase(),
+            "poLine": this.cmRecord.cmLn,
+            "releaseNum": this.cmRecord.releaseNum
+        };
+
+        this.changeManagementService.validatePO(params)
+            .subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    if (shouldDisplayValidation) {  
+                        if (message.indexOf("exception") >= 0) {
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.poValidationFailure();
+                        } else {
+                            this.clearPartNumberAndRelatedFields();
+                            
+                            if (this.domain.getCmType()?.poNumberValidate === 'L') {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            this.poValidationSuccess(data);
+                                        } else {
+                                            this.poValidationFailure();
+                                        }
+                                    });
+                            } else {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.poValidationFailure();
+                            }
+                        }
+                    } else {
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    this.poValidationSuccess(data);
+                }
+            });
+    }
+
+    poValidationFailure(): void {
+        this.clearSupplierAndSiteCode();
+    }
+
+    clearSupplierAndSiteCode() {
+        this.cmRecord.cmSupplier = "";
+        this.cmRecord.siteCode = "";
+        this.updateSupplierAndSiteCodeStatus();
+    }
+
+    updateSupplierAndSiteCodeStatus() {
+        if (this.lookUpUIElementById.has("cmSupplier")) {
+            this.lookUpUIElementById.get("cmSupplier").isReadOnly = this.readOnlyBasedOnSupplier("cmSupplier") || this.isIdentificationViewOnly();
+        }
+        if (this.lookUpUIElementById.has("siteCode")) {
+            this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode") || this.isIdentificationViewOnly();
+        }
+    }
+
+    poValidationSuccess(data: PartNumberResponseDTO) {
+        this.cmRecord.cmSupplier = data.supplier;
+        this.cmRecord.siteCode = data.siteCode;
+        this.updateSiteCode(false);
+        this.setSupplierAndSiteCodeReadOnly();
+        if (data.partNumber && data.partNumber !== this.cmRecord.cmPn) {
+            this.cmRecord.cmPn = data.partNumber;
+            this.loadPartNumberDetails(this.cmRecord.cmPn);
+            this.partNumberChanged();
+        }
+    }
+
+    setSupplierAndSiteCodeReadOnly() {
+        if (this.validatePoValues()) {
+            if (this.lookUpUIElementById.has("cmSupplier")) {
+                this.lookUpUIElementById.get("cmSupplier").isReadOnly = true;
+            }
+            if (this.lookUpUIElementById.has("siteCode")) {
+                this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+            }
+        }
+    }
+
+    clearPartNumberAndRelatedFields() {
+        this.cmRecord.cmPn = "";
+        this.cmRecord.partDescription = "";
+        this.cmRecord.mfgPartNumber = "";
+        this.cmRecord.cmCommodity = "";
+        this.cmRecord.cmPnRev = "";
+        this.cmRecord.cmMslLevel = "";
+        this.cmRecord.cmBuyer = "";
+        this.cmRecord.cmModelNumber = "";
+        this.cmRecord.cmPartCriticality = "";
+        this.cmRecord.cmDrawNum = "";
+        this.cmRecord.cmSupplier = "";
+        this.cmRecord.siteCode = "";
+        this.updateSupplierAndSiteCodeStatus();
+    }
+
+    lookUpPODetailsBeforeUpdate() {
+        this.originalPONumber = this.cmRecord.cmPo;
+        this.originalPOLineNumber = this.cmRecord.cmLn;
+        this.originalReleaseNumber = this.cmRecord.releaseNum;
     }
 }
