@@ -29,7 +29,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { ColumnEditCellTemplateData, RowDraggingReorderEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import { ColumnEditCellTemplateData, RowDraggingReorderEvent, RowUpdatedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -96,6 +96,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navigatingBackToProcessing: boolean;
     taskPlanGridDataCopy: CmTaskPlanDTO[];
 	isGridRowForceSelected: boolean;
+    previousSelectedKeys: any[];
+    islastSelectedTypeOpen: boolean;
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -185,7 +187,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         this.taskDescriptionComment = {
             "id":            "taTask",
-            "isReadOnly":    this.isScreenViewOnly,
+            "isReadOnly":    this.isSelectedTaskViewOnly(),
             "dataSource":    this,
             "bindValue":     "taskDescText",
             "ngChangeEvent": this.updateTaskDescriptionText
@@ -193,7 +195,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         this.taskResultsComment = {
             "id":            "taFollow",
-            "isReadOnly":    this.isScreenViewOnly,
+            "isReadOnly":    this.isSelectedTaskViewOnly(),
             "dataSource":    this,
             "bindValue":     "taskResultsText",
             "ngChangeEvent": this.updateTaskResultsText
@@ -265,6 +267,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
+            if (e.data && this.isTaskCompleted(e.data)) {
+                e.cancel = true;
+                return;
+            }
             let currentRow: number = e.component.getRowIndexByKey(e.key);
             console.log("onEditingStart: ", currentRow, this.selectedCmTaskPlanRowIndex);
             if ( this.selectedCmTaskPlanRowIndex !== currentRow ) {
@@ -292,6 +298,14 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
+            let result = GridHelper.handleMutualExclusiveSelection(
+                e,
+                (row) => this.isTaskCompleted(row),
+                this.islastSelectedTypeOpen,
+            );
+            this.islastSelectedTypeOpen = result.lastSelectedType;
+            this.previousSelectedKeys = result.previousKeys;
+
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowsData[0]);
                 console.log("Selection Changed: ", currentRow, this.selectedCmTaskPlanRowIndex);
@@ -332,14 +346,22 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             $(e.rowElement).addClass( 'myRow' ).data( 'keyValue', e.key );
         };
 
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data" && e.data) {
+                this.addRemoveReadOnlyToCellTemplate(e);
+                let currentSelectedRows = this.getSelectedRowsData();
+                GridHelper.disableCheckboxes(
+                    e,
+                    currentSelectedRows,
+                    (row) => this.isTaskCompleted(row)
+                );
+            }
+        }
+
         gridConfig.onCellClick = (e) => {
             if (e.data) {
                 $log.info( 'onCellClick', e );
-                if (this.domain.cmData.cmType.editTaskPlanDateComplete == 'T') {
-                    e.component.columnOption("dateCompleted", "allowEditing", true);
-                } else {
-                    e.component.columnOption("dateCompleted", "allowEditing", false);
-                }
+                this.addRemoveReadOnlyToCellTemplate(e);
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
                     e.component.selectRowsByIndexes([e.rowIndex]);
                 }
@@ -421,21 +443,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             this.cmTaskPlanGridData.splice(selectedRowIndex, 1);
         });
         this.triggerTaskPlanSave();
-    }
-
-    clickComplete(): void {
-        let row: CmTaskPlanDTO = this.getSelectedRow();
-        if (row) {
-            let msg: string = row.taskComplete == 'F' ? 'COMPLETE_TASK_CONFIRM' : 'REOPEN_TASK_CONFIRM';
-            this.showMessageBox(msg, MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.lockCmRecord(this.cmRecord.cmsn);
-                    row.taskReopening = row.taskComplete;
-                    row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-                    this.triggerTaskPlanSave();
-                }
-            });
-        }
     }
 
     triggerTaskPlanSave(isSaveButtonClicked: boolean = false): Promise<boolean> {
@@ -581,7 +588,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        editorConfig.readOnly = this.isScreenViewOnly;
+        editorConfig.readOnly = this.isSelectedTaskViewOnly();
         setHtmlConfigToComponent(this.taskDescriptionComponent, editorConfig);
     }
 
@@ -609,7 +616,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        editorConfig.readOnly = this.isScreenViewOnly;
+        editorConfig.readOnly = this.isSelectedTaskViewOnly();
         setHtmlConfigToComponent(this.taskResultComponent, editorConfig);
     }
 
@@ -626,7 +633,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     // Attachment Bars Section
     initAttachmentBars(): void {
         this.taskDescriptionAttachSettings = {
-            "isViewOnly":          (this.isScreenViewOnly) ? true : false,
+            "isViewOnly":          this.isSelectedTaskViewOnly(),
             "moduleType":          "CM",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -638,7 +645,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         this.taskResultsAttachSettings = {
-            "isViewOnly":          (this.isScreenViewOnly) ? true : false,
+            "isViewOnly":          this.isSelectedTaskViewOnly(),
             "moduleType":          "CM",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1012,7 +1019,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     navBackToCmProcessing(): void {
         this.navigatingBackToProcessing = true;
-        this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {
+        this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {//TODO
             this.uiRouter.stateService.go('app.changemanagement.cmprocessing');
         });
     }
@@ -1069,6 +1076,10 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 }
                 this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
                 this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
+                this.taskDescriptionAttachSettings.isViewOnly = this.isTaskViewOnly(row);
+                this.taskResultsAttachSettings.isViewOnly = this.isTaskViewOnly(row);
+                this.taskDescriptionComment.isReadOnly = this.isTaskViewOnly(row);
+                this.taskResultsComment.isReadOnly = this.isTaskViewOnly(row);
                 return;
             }
         }
@@ -1223,23 +1234,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         }, 100);
     }
 
-    completeDisabled(): boolean {
-        if (this.isScreenViewOnly) {
-            return true;
-        }
-        let dataGrid = this.cmTaskPlanGrid?.getGridInstance();
-        if (dataGrid) {
-            let rows = dataGrid.getSelectedRowsData();
-            if (rows.length != 1) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    }
-
     clearGridSelection(gridComponent: GridComponent): void {
         let dataGrid = gridComponent.getGridInstance();
         if (dataGrid) {
@@ -1318,5 +1312,103 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 break;
         }
         return true;
+    }
+
+    addRemoveReadOnlyToCellTemplate(e) {
+        if (this.domain.cmData.cmType.editTaskPlanDateComplete == 'T') {
+            e.component.columnOption("dateCompleted", "allowEditing", true);
+        } else {
+            e.component.columnOption("dateCompleted", "allowEditing", false);
+        }
+        let editableColumns: string[] = [
+            'taskCode', 'percentComplete', 'taskSequence', 'assignTo',
+            'daysRequired', 'dateActionDue', 'dateExtended'
+        ];
+        if(this.domain.cmData.cmType.editTaskPlanDateComplete == 'T') {
+            editableColumns.push('dateCompleted');
+        }
+        GridHelper.addRemoveReadOnly(e, editableColumns, (data) => this.isTaskCompleted(data));
+    }
+
+    getSelectedRowsData(): CmTaskPlanDTO[] {
+        let dataGrid = this.cmTaskPlanGrid?.getGridInstance();
+        if (dataGrid) {
+            let selectedRows = dataGrid.getSelectedRowsData();
+            return selectedRows;
+        }
+        return [];
+    }
+
+    clickComplete(): void {
+        let dataGrid = this.cmTaskPlanGrid.getGridInstance();
+        let selectedRows: CmTaskPlanDTO[] = dataGrid.getSelectedRowsData();
+        if (selectedRows.length === 0) {
+            return;
+        }
+        let allCompleted = selectedRows.every(row => row.taskComplete === 'T');
+        let allOpen = selectedRows.every(row => row.taskComplete !== 'T');
+        if (!(allCompleted || allOpen)) {
+            return;
+        }
+        let msg: string = allOpen ? 'COMPLETE_TASK_CONFIRM' : 'REOPEN_TASK_CONFIRM';
+        this.showMessageBox(msg, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
+                this.lockCmRecord(this.cmRecord.cmsn);
+                selectedRows.forEach(row => {
+                    row.taskReopening = row.taskComplete;
+                    row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
+                });
+                this.triggerTaskPlanSave();
+            }
+        });
+    }
+
+    completeDisabled(): boolean {
+        if (this.isScreenViewOnly) {
+            return true;
+        }
+        let rows: CmTaskPlanDTO[] = this.getSelectedRowsData();
+        if (rows.length === 0) {
+            return true;
+        }
+        let allCompleted = rows.every(row => row.taskComplete === 'T');
+        let allOpen = rows.every(row => row.taskComplete !== 'T');
+        return !(allCompleted || allOpen);
+    }
+
+    deleteDisabled(): boolean {
+        if (this.isScreenViewOnly) {
+            return true;
+        }
+        let selectedRows: CmTaskPlanDTO[] = this.getSelectedRowsData();
+        if (selectedRows.length === 0) {
+            return true;
+        }
+        let allOpen = selectedRows.every(row => row.taskComplete !== 'T');
+        return !allOpen;
+    }
+
+    isTaskCompleted(row: CmTaskPlanDTO): boolean {
+        return row?.taskComplete === 'T';
+    }
+
+    isSelectedTaskCompleted(): boolean {
+        let selectedRowsData: CmTaskPlanDTO[] = this.getSelectedRowsData();
+        if (selectedRowsData.length === 0) {
+            return false;
+        }
+        return this.isTaskCompleted(selectedRowsData[0]);
+    }
+
+    isTaskViewOnly(row: CmTaskPlanDTO): boolean {
+        return this.isScreenViewOnly || this.isTaskCompleted(row);
+    }
+    
+    isSelectedTaskViewOnly(): boolean {
+        return this.isScreenViewOnly || this.isSelectedTaskCompleted();
+    }
+
+    isTaskEditable(row: CmTaskPlanDTO): boolean {
+        return !this.isScreenReadOnly() && !this.isTaskCompleted(row);
     }
 }
