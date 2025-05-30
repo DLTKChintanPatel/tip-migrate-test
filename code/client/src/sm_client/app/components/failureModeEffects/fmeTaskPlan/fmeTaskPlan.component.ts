@@ -239,10 +239,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         e.setValue(args.value);
                         if(findFormAndSelectDataFields.indexOf(e.dataField) != -1) {
                             this.updateRpn(e.row.data);
+                            e.component.cellValue(e.row.rowIndex, 'rpn', e.row.data.rpn);
+                            e.component.cellValue(e.row.rowIndex, 'caRequired', e.row.data.caRequired);
                         }
                         if (reEvalFields.indexOf(e.dataField) != -1) {
                             this.updateReEvalRpn(e.row.data);
+                            e.component.cellValue(e.row.rowIndex, 'reEvalRpn', e.row.data.reEvalRpn);
                         }
+                        
                         if (e.dataField == "dateActionDue" && !this.isScreenReadOnly() && 
                             e.row.data.dateActionDue && this.domain.getFmeType() && 
                             this.domain.getFmeType().reqTaskActionDueDate == 'T' && !args.value) {
