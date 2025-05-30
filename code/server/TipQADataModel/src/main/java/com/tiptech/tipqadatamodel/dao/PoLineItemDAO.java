@@ -182,7 +182,7 @@ public class PoLineItemDAO extends BaseDAO{
         // Add pagination result query with count
         sql.append("PR AS (\n");
         sql.append("    SELECT\n");
-        sql.append("        *,\n");
+        sql.append("        PO.*,\n");
         sql.append("        COUNT(*) OVER() AS TOTAL_COUNT\n");
         sql.append("    FROM PO\n");
         sql.append(")\n");

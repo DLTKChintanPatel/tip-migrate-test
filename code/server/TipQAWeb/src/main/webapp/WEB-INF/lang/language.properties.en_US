@@ -2996,7 +2996,7 @@ DELETE_FAILED=Record deletion failed.
 DELETE_GRID_CONFIG=Delete Grid Configuration
 DELETE_INSERTED=Delete Inserted
 DELETE_INTERFACE_PROFILE_WARN_MSG=Delete Interface Profile %1%?
-DELETE_LETTER=Delete Letter
+DELETE_LETTER=Delete Letter %1%?
 DELETE_LL_RECORDS_CONFIRM=Are you sure you wish to delete the selected lower level records?
 DELETE_QUERY_MODAL_DESC=Are you sure you want to delete the selected query?
 DELETE_QUERY_MODAL_TITLE=Delete Query
@@ -12301,3 +12301,8 @@ SHELF_LIFE_WIP_EXPIRED = The Inventory Item Number Shelf Life WIP Expiration Dat
 THE_REMAINING_COOLER_MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES = The Remaining Cooler Minutes (%1%) is less than the Cooler Life Warning Minutes (%2%).
 CLAUSE_CODE = Clause Code
 SUBST_PART_REV_REQUIRED = Please enter a Substitute Part Revision before continuingLOCAL_TIME=local time
+LOCAL_TIME=local time
+THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS = The deletion/removal of the valid Approval Group shall remove all associated Work Order Callboard Records. Do you wish to continue?
+DELIVERY_ACTIVITY=Delivery Activity
+REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER=Requested file cannot be generated as no Record(s) exist in the Header/List
+DELETE_THE_NEXT_LETTER_BEFORE_CURRENT_LETTER_CA = You must delete the higher letter(s) first before you can delete this.

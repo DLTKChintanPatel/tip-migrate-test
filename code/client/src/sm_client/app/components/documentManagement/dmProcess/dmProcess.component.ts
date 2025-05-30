@@ -202,6 +202,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.dmTypeListGridData = [];
         let params: DmTypeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
+            "allowQueryLbu":"F",
         };
 
         this.dmProcessService.getDmTypeDocumentList(params).subscribe(data =>{

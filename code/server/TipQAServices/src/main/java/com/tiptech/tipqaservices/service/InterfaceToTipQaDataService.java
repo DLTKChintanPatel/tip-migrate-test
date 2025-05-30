@@ -3209,6 +3209,223 @@ public class InterfaceToTipQaDataService {
                 "Update is Suppressed via Interface setup parameters, please review with your administrator.";
     }
 
+//    public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+//        Boolean response = false;
+//        Boolean routingExists = false;
+//        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+//        String businessUnit = agentInfo.getBusinessUnit();
+//        long logId = interfaceAgentLogDTO.getLogId();
+//        GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
+//        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+//        int agentRecordProcessCount = 0;
+//        String uniqueIdentifier = "";
+//
+//        try {
+//            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+//                    "Started Work Order");
+//
+//            OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+//            DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+//            HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
+//            SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
+//            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+//
+//            List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
+//            List<Pair<StgWorkOrder,Boolean>> stgWorkOrdersPairForSn = new ArrayList<>();
+//            List<String> workOrderUpdateList = new ArrayList<>();
+//            List<String> qtyUpdatedWoList = new ArrayList<>();
+//            if(stgWorkOrders != null) {
+//                agentRecordProcessCount = stgWorkOrders.size();
+//            }
+//            List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+//            for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
+//                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+//                    break;
+//                }
+//                uniqueIdentifier = "Work Order record - workOrder: " + stgWorkOrder.getWorkOrder();
+//
+//                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
+//                boolean hasSavedWorkOrder = false;
+//                boolean responseStgWorkOrder = false;
+//                GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
+//                Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
+//                if(!newRecord && skipProcessOfWipOrCmpWO(stgWorkOrder.getWorkOrderStatus(), workOrder.getWorkOrderStatus(), businessUnitObject)) {
+//                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus()), logs);
+//                    stgWorkOrder.setrStatus("C");
+//                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
+//                    continue;
+//                }
+//                if(!newRecord && !(workOrder.getOrderQty().equals(stgWorkOrder.getOrderQty()))) {
+//                    qtyUpdatedWoList.add(stgWorkOrder.getWorkOrder());
+//                }
+//                if (!newRecord) {
+//                    workOrderUpdateList.add(workOrder.getWorkOrder());
+//                }
+//                if ("A".equals(workOrder.getRStatus())) {
+//                    /** transType -
+//                     A=Add
+//                     U=Update - If the record does not exist, then it will act as an "A" (add).
+//                     D=Delete
+//                     */
+//                    if ("D".equals(stgWorkOrder.getTransType()) && !newRecord) {
+//                        workOrder.setRStatus("I");  //Inactivate the Work Order in main table
+//                    }
+//                    StgWorkOrderRouteHeader routeHeader = getWoRoutingHeader(agentInfo, logId, logs, stgWorkOrder.getWorkOrder(),
+//                            businessUnit);
+//                    routingExists = routeHeader != null;
+//                    GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit, businessUnitList);
+//                    GItemMasterExt gItemMasterExt = new GItemMasterExt();
+//                    if (gItemMaster != null) {
+//                        gItemMasterExt = itemDAO.getItemMasterExt(stgWorkOrder.getPartNumber(),gItemMaster.getBusinessUnit());
+//                    }
+//
+//                    //  boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
+//                    if (!routingExists && stgWorkOrder.getPartNumber() != null && gItemMaster != null) {
+//                        //  Long routeRev = stgWorkOrderDAO.getTemplateRouteRev(routingInfo.getRouteCodeSn(),
+//                        //  businessUnit);
+//
+//                        // workOrder.setTemplateRouteCodeUsed(routingInfo.getRouteCodeSn());
+//                        workOrder.setSnPattern(gItemMaster.getPatternNumber());
+//                        //  workOrder.setTemplateRouteRevUsed(routeRev);
+//                    }
+//
+//                    populateGWorkOrderFromStage(workOrder, stgWorkOrder, newRecord, logId, agentInfo);
+//                    long routeHeaderRouteNumber = getRouteNumberOrDefault(routeHeader);
+//                    if (routeHeaderRouteNumber > 1) {
+//                        workOrder.setRouteNumber(routeHeaderRouteNumber);
+//                    }
+//                    if (workOrder.getRouteNumber() == 0) {
+//                        workOrder.setRouteNumber(1);
+//                    }
+//                    List<String> busList = new ArrayList();
+//                    busList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
+//
+//                    String warehouse = stgWorkOrder.getWarehouse();
+//                    if(!StringUtils.isBlank(warehouse)) {
+//                        Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(busList, warehouse );
+//                        if (!warehouseExists) {
+//                            addWarehouse(stgWorkOrder.getBusinessUnit(), warehouse, null, businessUnitObject);
+//                        }
+//                    } else {
+//                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+//                                "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), logs);
+//                    }
+//
+//                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+//                            "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), logs);
+//
+//                    evaluateManufacture(workOrder, gItemMaster, gItemMasterExt);
+//
+//                    try {
+//
+//                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, gItemMaster, routeHeader, false, agentInfo, logId)) {
+//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIdentifier + " Updating Route Rev", logs);
+//                            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+//                            //Setting the work order's route revision
+//                            gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(),
+//                                    workOrder.getBusinessUnit(), workOrder.getRouteRev());
+//                        }
+//                        workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
+//                        if(!routingExists && newRecord) {
+//                            processWoRountingRelation(workOrder, gItemMaster, gItemMasterExt, agentInfo, logId,  logs);
+//                        }
+//                        workOrderDAO.saveGWorkOrders(workOrder);
+//                        stgWorkOrder.setrStatus("C");
+//                        hasSavedWorkOrder = true;
+//                        ErrorHandler.handleError(ErrorHandler.getStat(true), null, stgWorkOrder);
+//                    } catch (Exception e) {
+//                        stgWorkOrder.setrStatus("E");
+//                        hasSavedWorkOrder = false;
+//                        logger.error(e);
+//                        ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrder);
+//                        interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+//                    }
+//
+//                    responseStgWorkOrder = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
+//                    if (responseStgWorkOrder && hasSavedWorkOrder) {
+//                        stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
+//                    }
+//                    if (hasSavedWorkOrder) {
+//                        decreaseWorkOrderCallBoardCount(workOrder);
+//                    }
+//                } else {
+//                    stgWorkOrder.setrStatus("E");
+//                    ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
+//                            + stgWorkOrder.getWorkOrder() + ") Unable to update record due to " +
+//                            "it no longer being active in the system.", stgWorkOrder);
+//                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrder, uniqueIdentifier,
+//                            interfaceAgentLogDTO.getAgentNotifications());
+//                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
+//                }
+//            }
+//            response = true;
+//
+//            if(!qtyUpdatedWoList.isEmpty()) {
+//                gWorkOrderOperationStepsDAO.updateTotalRunHoursForWoOpSteps(qtyUpdatedWoList, businessUnit);
+//            }
+//            // WO Customer
+//            boolean shouldProcessWoCustomer = shouldRunWoCustomer(agentInfo, oracleAgentOptions, sapOptions, deltekToQAOptions);
+//            if (shouldProcessWoCustomer) {
+//                response = processWorkOrderCustomerAgent(interfaceAgentLogDTO);
+//            }
+//
+//            // WO Routing
+//            boolean shouldProcessWoRouting = shouldRunWoRouting(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
+//            if (shouldProcessWoRouting) {
+//                response = processSubAgentWoOrderRouting(interfaceAgentLogDTO, workOrderUpdateList);
+//            }
+//
+//            boolean shouldProcessWoBom = shouldRunWoBom(agentInfo, oracleAgentOptions, hostToQaOptions, sapOptions, deltekToQAOptions, d365ToQAOptions);
+//            /*Work Order BOM*/
+//            if (shouldProcessWoBom) {
+////                response = processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
+//                response = processAgentBom(interfaceAgentLogDTO, true);
+//            }
+//
+//            // Wo Operations
+//            boolean shouldProcessWoOperations = shouldRunWoOperations(agentInfo, oracleAgentOptions, hostToQaOptions);
+//            if (shouldProcessWoOperations) {
+//                processSubAgentOperations(interfaceAgentLogDTO);
+//            }
+//            // process Work Oder Sn
+//            if (stgWorkOrdersPairForSn.size() > 0 && ((agentInfo.getMrpType().equals(
+//                    EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderSNAssign == true) || agentInfo.getMrpType().equals(
+//                    EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
+//                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))  ||
+//                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
+//                    || ((agentInfo.getMrpType().equals(
+//                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null && d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment))) {
+//                for (Pair<StgWorkOrder,Boolean> stgWorkOrderBooleanPair : stgWorkOrdersPairForSn) {
+//                    processSubAgentWoProcessSn(stgWorkOrderBooleanPair.getLeft(), stgWorkOrderBooleanPair.getRight(), interfaceAgentLogDTO);
+//                }
+//            } else if (stgWorkOrdersPairForSn.size() == 0 && ((agentInfo.getMrpType().equals(
+//                    EnumTypes.MRP_TYPE.DELTEK.getValue()) && deltekToQAOptions != null && deltekToQAOptions.activateWorkOrderSNAssign == true) || agentInfo.getMrpType().equals(
+//                    EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
+//                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true)) ||
+//                    EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())
+//                    || (agentInfo.getMrpType().equals(
+//                    EnumTypes.MRP_TYPE.D365.getValue()) && d365ToQAOptions != null &&
+//                    d365ToQAOptions.traceabilityAssignment != null && d365ToQAOptions.traceabilityAssignment)) {
+//                // Commented out this log as per discussion that we need to remove excessive logging
+////                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+////                        "0 Records have been processed by the Work Order SN Agent");
+//            }
+//
+//            // WO Pick List
+//            boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions, hostToQaOptions, sapOptions, d365ToQAOptions);
+//            if (shouldProcessPickList) {
+//                response = processSubAgentWOPickList(businessUnitObject, interfaceAgentLogDTO);
+//            }
+//
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentWorkOrder", uniqueIdentifier, interfaceAgentLogDTO);
+//        } finally {
+//            completeAgentLogForAgent("Work Order", agentRecordProcessCount, interfaceAgentLogDTO);
+//        }
+//        return response;
+//    }
+
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
