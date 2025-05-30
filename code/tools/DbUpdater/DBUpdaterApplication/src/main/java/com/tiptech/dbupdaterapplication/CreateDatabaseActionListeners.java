@@ -227,6 +227,18 @@ public class CreateDatabaseActionListeners implements ActionListener {
                         JOptionPane.WARNING_MESSAGE);
                 return;
             }
+            
+            try {
+                SqlSecurityUtil.validateAndSanitizeDatabaseName(databaseName);
+                SqlSecurityUtil.validateUsername(username);
+                SqlSecurityUtil.validatePassword(password);
+            } catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(createNewDatabaseGUI,
+                        "Validation Error: " + e.getMessage(),
+                        "Invalid Input",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
 
             if("mssql".equalsIgnoreCase(databaseType)) {
                 userSql = userSqlForMsSql(username, password);
