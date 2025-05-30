@@ -1133,7 +1133,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             return;
         }
         let params: FindFormPoListRequestDTO = {
-            "poNumber":      this.record.poNumber,
+            "poNumber":      this.record.poNumber.toUpperCase(),
             "releaseNumber": this.record.poReleaseNum as number,
             "poLineNumber":  this.record.poLine,
             "businessUnit":  this.userData.businessUnit,
