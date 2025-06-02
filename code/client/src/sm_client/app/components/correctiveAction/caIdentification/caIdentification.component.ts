@@ -169,6 +169,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	linkNcLetter: any;
 	currentDateExtended?: string;
 	linkedDocTempPk?: number = -1;
+	warningMessage: string;
+    originalPONumber: string;
+    originalPOLineNumber: number;
+    originalReleaseNumber: number;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -1854,6 +1858,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caPo",
                 "ngBlurEvent":        	   this.lookUpPO.bind(this),
+				"ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "ngChangeEvent":           this.updateReleaseNum.bind(this),
                 "ngClickEvent":        	   this.insertPoNumber.bind(this),
                 "maxlength":               20,
@@ -1876,6 +1881,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caLn",
                 "ngBlurEvent":         	   this.lookUpPO.bind(this),
+				"ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1895,6 +1901,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"dataSourceName":          "caRecord",
                 "bindValue":               "releaseNum",
                 "ngBlurEvent":         	   this.lookUpPO.bind(this),
+				"ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "ngChangeEvent":       	   this.dataModified.bind(this),
                 "minimum":                 0,
                 "isLockIconVisible":       false,
@@ -2960,6 +2967,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	lookUpPO() {
 		this.isPoValid = true;
 		if (!this.caData.caTypes || !this.caRecord || this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
+			this.caRecord.caSupplier = "";
+			this.caRecord.siteCode = "";
+			this.updateSupplierAndSiteCodeStatus();
 			return this.isPoValid;
 		}
 		console.log('ngblur');
@@ -3002,6 +3012,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					}
 					return data;
 				});
+		} else {
+			this.caRecord.caSupplier = "";
+			this.caRecord.siteCode = "";
+			this.updateSupplierAndSiteCodeStatus();
 		}
 	}
 
@@ -3045,7 +3059,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	insertPoNumber(): void {
 		this.poNumberFindForm.loadComponent().then(element => {
-			element.showFindForm(this, true);
+			element.showFindForm(this, false);
 		});
 	}
 
@@ -3068,6 +3082,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.siteCode = selectedRow[0].siteCode;
 			this.loadPartNumberDetails(this.caRecord.caPn);
 			this.updateSiteCode();
+			this.setSupplierAndSiteCodeReadOnly();
 			this.dataModified();
 			// this.focusId = "caPo";
 			// this.doFocus();
@@ -5344,4 +5359,39 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	getTempLinkedDocPk(): number {
 		return this.linkedDocTempPk--;
 	}
+
+	setSupplierAndSiteCodeReadOnly() {
+        if (this.validatePoValues()) {
+            if (this.lookUpUIElementById.has("caSupplier")) {
+                this.lookUpUIElementById.get("caSupplier").isReadOnly = true;
+            }
+            if (this.lookUpUIElementById.has("siteCode")) {
+                this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+            }
+        }
+    }
+
+	validatePoValues(): boolean {
+        return (this.caRecord?.caPo && this.caRecord.caLn != null && this.caRecord.releaseNum != null);
+    }
+
+	isPoValuesUpdated(): boolean {
+        return (this.caRecord?.caPo != this.originalPONumber || this.caRecord.caLn != this.originalPOLineNumber || this.caRecord.releaseNum != this.originalReleaseNumber);
+    }
+
+	lookUpPODetailsBeforeUpdate() {
+        this.originalPONumber = this.caRecord.caPo;
+        this.originalPOLineNumber = this.caRecord.caLn;
+        this.originalReleaseNumber = this.caRecord.releaseNum;
+    }
+
+	updateSupplierAndSiteCodeStatus() {
+        if (this.lookUpUIElementById.has("caSupplier")) {
+            this.lookUpUIElementById.get("caSupplier").isReadOnly = this.readOnlyBasedOnSupplier("caSupplier");
+        }
+        if (this.lookUpUIElementById.has("siteCode")) {
+            this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode");
+        }
+    }
+
 }
