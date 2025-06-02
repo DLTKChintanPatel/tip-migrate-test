@@ -10,7 +10,7 @@ import { ChangeManagementService } from "../changeManagement.svc";
 import { CmIdentificationService } from "./cmIdentification.svc";
 import $log from 'hlog';
 import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
@@ -237,6 +237,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 this.getDefaultContacts(this.cmRecord);
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.cmSupplier.isReadOnly", false));
+            this.setSupplierAndSiteCodeReadOnlyBasedOnPO();
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
@@ -683,6 +684,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.cmRecord.cmSupplier = selectedRow[0].supplier;
             this.cmRecord.siteCode = selectedRow[0].siteCode;
             this.updateSiteCode(false);
+            this.setSupplierAndSiteCodeReadOnly(true);
             this.loadPartNumberDetails(this.cmRecord.cmPn);
             this.partNumberChanged();
             this.focusId = "cmPo";
@@ -1967,7 +1969,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.cmRecord.cmSupplier = data.supplier;
         this.cmRecord.siteCode = data.siteCode;
         this.updateSiteCode(false);
-        this.setSupplierAndSiteCodeReadOnly();
+        this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier));
         if (data.partNumber && data.partNumber !== this.cmRecord.cmPn) {
             this.cmRecord.cmPn = data.partNumber;
             this.loadPartNumberDetails(this.cmRecord.cmPn);
@@ -1975,14 +1977,22 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    setSupplierAndSiteCodeReadOnly() {
+    setSupplierAndSiteCodeReadOnly(isFieldReadOnly: boolean) {
         if (this.validatePoValues()) {
             if (this.lookUpUIElementById.has("cmSupplier")) {
-                this.lookUpUIElementById.get("cmSupplier").isReadOnly = true;
+                this.lookUpUIElementById.get("cmSupplier").isReadOnly = isFieldReadOnly;
             }
             if (this.lookUpUIElementById.has("siteCode")) {
-                this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+                this.lookUpUIElementById.get("siteCode").isReadOnly = isFieldReadOnly;
             }
+        }
+    }
+
+    setSupplierAndSiteCodeReadOnlyBasedOnPO() {
+        if (this.validatePoValues()) {
+            this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier));
+        } else {
+            this.updateSupplierAndSiteCodeStatus();
         }
     }
 
