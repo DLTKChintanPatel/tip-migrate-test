@@ -368,7 +368,6 @@ public class LookupController {
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
-            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new GetContractListRequestDTO();
             response.setMessage(e.getMessage());
@@ -535,6 +534,22 @@ public class LookupController {
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getProjectCodesPerModule(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormProjectListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/getProjectCodesPerModuleWithPagination", method = RequestMethod.PUT)
+    public FindFormProjectListResponseDTO getProjectCodesPerModuleWithPagination(@RequestBody FindFormProjectListRequestDTO req) {
+        FindFormProjectListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getProjectCodesPerModuleWithPagination(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -769,6 +784,23 @@ public class LookupController {
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getReceiverList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormReceiverResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/getReceiverListWithPagination", method = RequestMethod.PUT)
+    public FindFormReceiverResponseDTO getReceiverListWithPagination(@RequestBody FindFormReceiverRequestDTO req) {
+        FindFormReceiverResponseDTO response = null;
+        //this end-point is being called from tip-receiver-find-form
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getReceiverListWithPagination(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

@@ -12617,6 +12617,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     attachmentGrp: savedLowerLevel.attachmentGrp,
                     moduleType:    this.lowerLevelAttachmentComponent.settings.moduleType,
                     businessUnit:  this.lowerLevelAttachmentComponent.settings.businessUnit,
+                    partAssetNum:  savedLowerLevel.llPartNumber,
+                    attachBarName: "Lower Level Comments",
                 });
             }
         }
