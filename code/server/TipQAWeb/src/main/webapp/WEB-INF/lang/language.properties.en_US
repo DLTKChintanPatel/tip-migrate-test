@@ -12306,3 +12306,4 @@ THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS = The deletion/
 DELIVERY_ACTIVITY=Delivery Activity
 REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER=Requested file cannot be generated as no Record(s) exist in the Header/List
 DELETE_THE_NEXT_LETTER_BEFORE_CURRENT_LETTER_CA = You must delete the higher letter(s) first before you can delete this.
+LICENSE_COUNT_EXCEEDED_YES_NO=The number of licensed users has been exceeded. Please contact your Administrator as needed. Do you want to continue with the login?

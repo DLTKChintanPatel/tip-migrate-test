@@ -1970,6 +1970,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         boolean retrieveRICriteria = true; // TODO: set value from request
         List<RICriteriaRecordDTO> measureList = null;
         List<RiReportCriteriaDTO> criteriaList = null;
+        RiSetup riSetup = riCriteriaDAO.getRiSetup(request.getBusinessUnit());
         if(retrieveRICriteria) {
             RICriteriaRequestDTO critReq = new RICriteriaRequestDTO();
 
@@ -1987,7 +1988,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                 criteriaList = new ArrayList<>();
                 Map<Long, RiReportCriteriaDTO> riResultPkMap = new HashMap<>();
                 Map<String, GOperationStatus> operationStatusMap = new HashMap<>();
-                RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
                 for(RICriteriaRecordDTO measure: measureList) {
 
                     if(!isNullorEmpty(measure.getOperationStatus())) {
@@ -2056,7 +2056,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         // Set Tool Number List
         List<RiReportToolNumberDTO> toolNumberList = null;
-        if (request.isIncludeToolNumbersList() && (request.getRisnList()).isEmpty() == false) {
+        if (request.isIncludeToolNumbersList() && !(request.getRisnList()).isEmpty()) {
             toolNumberList = receivingDAO.getToolNumberList((request.getRisnList()).get(0), buList);
         }
         List<List<RiReportToolNumberDTO> > toolData = new ArrayList<>();
@@ -2085,9 +2085,8 @@ public class ReceivingInspectionCodeMaintenanceService {
         JRBeanCollectionDataSource inspectorRemarksDataSource = new JRBeanCollectionDataSource(inspectorRemarksList);
 
         // Traceable Result: For traceable reports
-        List<ReceivingInspectionTraceableElementsReportDTO> tranData = new ArrayList<>();
-        tranData= fillTransReport(request, risn, receiverNu);
-        if(tranData.size()==0)
+        List<ReceivingInspectionTraceableElementsReportDTO> tranData = fillTransReport(request, risn, receiverNu);
+        if(tranData.isEmpty())
         {
             tranData.add(new ReceivingInspectionTraceableElementsReportDTO());
         }
@@ -2099,16 +2098,22 @@ public class ReceivingInspectionCodeMaintenanceService {
         receivingLotResultData.add(rSetObj);
         JRBeanCollectionDataSource receivingLotResultDataSource = new JRBeanCollectionDataSource(receivingLotResultData);
 
-        List<SrReceiver> srReceiverData = new ArrayList<>();
-        srReceiverData= fillSrReceiver(request, receiverNu);
+        List<SrReceiver> srReceiverData = fillSrReceiver(request, receiverNu);
         srReceiverData = timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
         JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
 
-        byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
+        byte[] companyLogoByteArray = userInfo.getReportHeaderImage();
         if(companyLogoByteArray != null){
             InputStream companyLogoStream = new ByteArrayInputStream(companyLogoByteArray);
             BufferedImage image = ImageIO.read(companyLogoStream);
             parameters.put("companyLogo", image);
+        }
+
+        if("T".equalsIgnoreCase(riSetup.getAddPageHeader()) && !isNull(riSetup.getPageHeaderMtsn())) {
+            parameters.put("reportSetupHeaderText", reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageHeaderMtsn()));
+        }
+        if("T".equalsIgnoreCase(riSetup.getAddPageFooter()) && !isNull(riSetup.getPageFooterMtsn())) {
+            parameters.put("reportSetupFooterText", reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageFooterMtsn()));
         }
 
         parameters.put("reportHeader", "Receiving Inspection");
