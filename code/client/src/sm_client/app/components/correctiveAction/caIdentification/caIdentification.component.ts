@@ -19,7 +19,7 @@ import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { isValueInList, listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
@@ -3042,9 +3042,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.caRecord.caSupplier = data.supplier;
 		this.caRecord.siteCode = data.siteCode;
 		this.updateSiteCode();
-		// data.siteCode? this.caRecord.siteCodeList = [data.siteCode] : [];
-		this.lookUpUIElementById.get("caSupplier").isReadOnly = true;
-		this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+		this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.caRecord.caSupplier));
 		this.isPoValid = true;
 	}
 
@@ -3082,7 +3080,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.siteCode = selectedRow[0].siteCode;
 			this.loadPartNumberDetails(this.caRecord.caPn);
 			this.updateSiteCode();
-			this.setSupplierAndSiteCodeReadOnly();
+			this.setSupplierAndSiteCodeReadOnly(true);
 			this.dataModified();
 			// this.focusId = "caPo";
 			// this.doFocus();
@@ -5360,13 +5358,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		return this.linkedDocTempPk--;
 	}
 
-	setSupplierAndSiteCodeReadOnly() {
+	setSupplierAndSiteCodeReadOnly(isFieldReadOnly: boolean) {
         if (this.validatePoValues()) {
             if (this.lookUpUIElementById.has("caSupplier")) {
-                this.lookUpUIElementById.get("caSupplier").isReadOnly = true;
+                this.lookUpUIElementById.get("caSupplier").isReadOnly = isFieldReadOnly;
             }
             if (this.lookUpUIElementById.has("siteCode")) {
-                this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+                this.lookUpUIElementById.get("siteCode").isReadOnly = isFieldReadOnly;
             }
         }
     }
@@ -5391,6 +5389,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         }
         if (this.lookUpUIElementById.has("siteCode")) {
             this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode");
+        }
+    }
+
+	setSupplierAndSiteCodeReadOnlyBasedOnPO() {
+        if (this.validatePoValues()) {
+            this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.caRecord.cmSupplier));
+        } else {
+            this.updateSupplierAndSiteCodeStatus();
         }
     }
 
