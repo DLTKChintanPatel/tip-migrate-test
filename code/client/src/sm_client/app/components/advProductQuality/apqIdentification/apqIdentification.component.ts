@@ -696,7 +696,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.apqRecord.apqSupplier = selectedRow[0].supplier;
             this.apqRecord.siteCode = selectedRow[0].siteCode;
             this.updateSiteCode(false);
-            this.setSupplierAndSiteCodeReadOnly();
+            this.setSupplierAndSiteCodeReadOnly(true);
             this.loadPartNumberDetails(this.apqRecord.apqPn);
             this.partNumberChanged();
             this.focusId = "apqPo";
@@ -1838,7 +1838,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.apqRecord.apqSupplier = data.supplier;
         this.apqRecord.siteCode = data.siteCode;
         this.updateSiteCode(false);
-        this.setSupplierAndSiteCodeReadOnly();
+        this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier));
         if (data.partNumber && data.partNumber !== this.apqRecord.apqPn) {
             this.apqRecord.apqPn = data.partNumber;
             this.loadPartNumberDetails(this.apqRecord.apqPn);
@@ -1846,20 +1846,20 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    setSupplierAndSiteCodeReadOnly() {
+    setSupplierAndSiteCodeReadOnly(isFieldReadOnly :  boolean) {
         if (this.validatePoValues()) {
             if (this.lookUpUIElementById.has("apqSupplier")) {
-                this.lookUpUIElementById.get("apqSupplier").isReadOnly = true;
+                this.lookUpUIElementById.get("apqSupplier").isReadOnly = isFieldReadOnly;
             }
             if (this.lookUpUIElementById.has("siteCode")) {
-                this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+                this.lookUpUIElementById.get("siteCode").isReadOnly = isFieldReadOnly;
             }
         }
     }
 
     setSupplierAndSiteCodeReadOnlyBasedOnPO() {
         if (this.validatePoValues()) {
-            this.setSupplierAndSiteCodeReadOnly();
+            this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier));
         } else {
             this.updateSupplierAndSiteCodeStatus();
         }
