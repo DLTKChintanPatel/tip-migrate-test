@@ -1,6 +1,7 @@
 // LINT_TAG 6606E1E76DCA067A8EF36CB809018AA838BCC6C8E00A63869132E730859B2D9
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
 import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
@@ -130,6 +131,51 @@ public class LoggedInUsersDAO extends BaseDAO {
 //                    request.setConnectTime((isLoginApi) ? date : duplicate.get(0).getConnectTime());
 //                }
 //            }
+            saveOrUpdate(request);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
+
+    public void saveOrUpdateGAudit(GAudit request, String client) {
+        Session session = sessionFactory.openSession();
+        try {
+            List<QueryCondition> conditions = new ArrayList<>();
+            Date date = dateUtils.getCurrentUTCDate();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "sessionName", request.getSessionName()));
+            GAudit response = querySingle(session, GAudit.class, conditions);
+
+            if (response == null) {
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                response = querySingle(session, GAudit.class, conditions);
+            }
+
+            if (response == null) {
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                List<GAudit> gAuditList = queryList(GAudit.class, conditions, session);
+                if (!gAuditList.isEmpty()) {
+                    response = gAuditList.get(0);
+                }
+            }
+
+            /*User already exists with same sessionId*/
+            if (response != null) {
+                request.setGAuditPk(response.getGAuditPk());
+                request.setMachine(client);
+                request.setLastPingTime(date);
+            } else {
+                request.setMachine(client);
+                request.setLastPingTime(date);
+            }
             saveOrUpdate(request);
         } catch (Exception e) {
             e.printStackTrace();
