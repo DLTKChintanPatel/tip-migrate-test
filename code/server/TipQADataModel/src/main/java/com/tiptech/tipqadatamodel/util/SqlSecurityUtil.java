@@ -155,4 +155,243 @@ public class SqlSecurityUtil {
                query.matches(".*cast\\s*\\(\\s*0x[0-9a-f]+.*") ||
                query.matches(".*convert\\s*\\(\\s*.*char.*0x[0-9a-f]+.*");
     }
+    
+    /**
+     * Validates and sanitizes database connection URLs to prevent Connection String Injection
+     * Based on analysis of the codebase, allows these database types:
+     * - Oracle: jdbc:oracle:thin:@host:port:sid or jdbc:oracle:thin:@//host:port/service
+     * - SQL Server: jdbc:sqlserver://host:port;databaseName=dbname
+     * - DDHybrid: jdbc:ddhybrid:host:port;database=dbname
+     * 
+     * @param dbConnUrl the database connection URL to validate
+     * @param dbType the database type (oracle, sqlserver, etc.)
+     * @return ValidationResult containing validation status and sanitized URL
+     */
+    public static SqlValidationResult validateConnectionUrl(String dbConnUrl, String dbType) {
+        if (dbConnUrl == null || dbConnUrl.trim().isEmpty()) {
+            logger.warn("Empty or null database connection URL provided");
+            return new SqlValidationResult(false, "Connection URL cannot be empty", null);
+        }
+        
+        // Check for dangerous characters and injection attempts FIRST (before trimming)
+        if (containsDangerousUrlCharacters(dbConnUrl)) {
+            logger.warn("Dangerous characters found in connection URL");
+            return new SqlValidationResult(false, "URL contains potentially dangerous characters", null);
+        }
+        
+        String trimmedUrl = dbConnUrl.trim();
+        String lowerCaseUrl = trimmedUrl.toLowerCase();
+        
+        // Check for basic JDBC URL format
+        if (!lowerCaseUrl.startsWith("jdbc:")) {
+            logger.warn("Invalid JDBC URL format: {}", lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length())));
+            return new SqlValidationResult(false, "URL must start with 'jdbc:'", null);
+        }
+        
+        // Validate based on database type and URL pattern
+        if (!isValidDatabaseUrlPattern(lowerCaseUrl, dbType)) {
+            logger.warn("Invalid URL pattern for database type {}: {}", dbType, lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length())));
+            return new SqlValidationResult(false, "Invalid URL pattern for specified database type", null);
+        }
+        
+        // Sanitize URL by removing potentially dangerous parameters
+        String sanitizedUrl = sanitizeConnectionUrlParameters(trimmedUrl);
+        
+        logger.debug("Connection URL validation successful");
+        return new SqlValidationResult(true, "Connection URL is valid", sanitizedUrl);
+    }
+    
+    /**
+     * Validates that the URL pattern matches the expected format for the database type
+     */
+    private static boolean isValidDatabaseUrlPattern(String url, String dbType) {
+        if (dbType == null) {
+            return false;
+        }
+        
+        String lowerDbType = dbType.toLowerCase();
+        
+        // First check if URL type matches database type
+        boolean urlContainsOracle = url.contains("oracle");
+        boolean urlContainsSqlServer = url.contains("sqlserver");
+        boolean urlContainsDdhybrid = url.contains("ddhybrid");
+        
+        // Validate database type consistency
+        switch (lowerDbType) {
+            case "oracle":
+                if (!urlContainsOracle) {
+                    return false;
+                }
+                // Oracle URL patterns: jdbc:oracle:thin:@host:port:sid or jdbc:oracle:thin:@//host:port/service
+                return url.matches("jdbc:oracle:thin:@[\\w\\.-]+:[0-9]+:[\\w\\.-]+") ||
+                       url.matches("jdbc:oracle:thin:@//[\\w\\.-]+:[0-9]+/[\\w\\.-]+") ||
+                       url.matches("jdbc:oracle:thin:@[\\w\\.-]+:[0-9]+/[\\w\\.-]+");
+                       
+            case "mssql":
+            case "sqlserver":
+                if (!urlContainsSqlServer) {
+                    return false;
+                }
+                // SQL Server URL pattern: jdbc:sqlserver://host:port;databaseName=dbname
+                return url.matches("jdbc:sqlserver://[\\w\\.-]+:[0-9]+;.*");
+                
+            case "ddhybrid":
+                if (!urlContainsDdhybrid) {
+                    return false;
+                }
+                // DDHybrid URL pattern: jdbc:ddhybrid:host:port;database=dbname
+                return url.matches("jdbc:ddhybrid:[\\w\\.-]+:[0-9]+;.*");
+                
+            default:
+                // For unknown database types, allow any valid JDBC URL
+                return true;
+        }
+    }
+    
+    /**
+     * Checks for dangerous characters that could be used for injection
+     */
+    private static boolean containsDangerousUrlCharacters(String url) {
+        String lowerUrl = url.toLowerCase();
+        
+        // Check for script injection attempts
+        if (url.matches(".*[<>\"'\\\\].*") ||
+            lowerUrl.contains("javascript:") ||
+            lowerUrl.contains("vbscript:") ||
+            lowerUrl.contains("data:") ||
+            lowerUrl.contains("file:")) {
+            logger.debug("Found script injection pattern in URL");
+            return true;
+        }
+        
+        // Check for control characters (including null character)
+        // Allow space (0x20) but block other control characters
+        for (int i = 0; i < url.length(); i++) {
+            char c = url.charAt(i);
+            if (c < 0x20 || c == 0x7F) {
+                logger.debug("Found control character at position {}: code {}", i, (int)c);
+                return true;
+            }
+        }
+        
+        // Check for SQL injection patterns in URL - look for semicolon followed by SQL keywords
+        if (lowerUrl.contains(";") && 
+            (lowerUrl.contains("drop") || lowerUrl.contains("delete") || lowerUrl.contains("insert") ||
+             lowerUrl.contains("update") || lowerUrl.contains("create") || lowerUrl.contains("alter") ||
+             lowerUrl.contains("exec") || lowerUrl.contains("execute"))) {
+            logger.debug("Found SQL injection pattern in URL");
+            return true;
+        }
+        
+        return false;
+    }
+    
+    /**
+     * Sanitizes connection URL by removing or encoding dangerous parameters
+     */
+    private static String sanitizeConnectionUrlParameters(String url) {
+        // Remove any potential script injection parameters
+        String sanitized = url.replaceAll("(?i)(javascript:|vbscript:|data:|file:)", "");
+        
+        // Remove control characters
+        sanitized = sanitized.replaceAll("[\\x00-\\x1F\\x7F]", "");
+        
+        // Validate and sanitize specific parameters that are commonly abused
+        sanitized = sanitized.replaceAll("(?i);\\s*(trustServerCertificate=false)", ";trustServerCertificate=false");
+        
+        // For SQL Server, ensure encrypt=false is properly set (as done in the original code)
+        if (sanitized.toLowerCase().contains("sqlserver") && !sanitized.toLowerCase().contains("encrypt=")) {
+            if (!sanitized.endsWith(";")) {
+                sanitized += ";";
+            }
+            sanitized += "encrypt=false";
+        }
+        
+        return sanitized;
+    }
+    
+    /**
+     * Validates and sanitizes HTTP/HTTPS service URLs (for REST APIs, web services, etc.)
+     * Different from database connection URLs - these are for web service endpoints
+     * 
+     * @param serviceUrl the HTTP/HTTPS service URL to validate
+     * @param serviceType the type of service (deltek, d365, etc.)
+     * @return ValidationResult containing validation status and sanitized URL
+     */
+    public static SqlValidationResult validateServiceUrl(String serviceUrl, String serviceType) {
+        if (serviceUrl == null || serviceUrl.trim().isEmpty()) {
+            logger.warn("Empty or null service URL provided");
+            return new SqlValidationResult(false, "Service URL cannot be empty", null);
+        }
+        
+        // Check for dangerous characters first
+        if (containsDangerousUrlCharacters(serviceUrl)) {
+            logger.warn("Dangerous characters found in service URL");
+            return new SqlValidationResult(false, "URL contains potentially dangerous characters", null);
+        }
+        
+        String trimmedUrl = serviceUrl.trim();
+        String lowerCaseUrl = trimmedUrl.toLowerCase();
+        
+        // Check for valid HTTP/HTTPS format
+        if (!lowerCaseUrl.startsWith("http://") && !lowerCaseUrl.startsWith("https://")) {
+            logger.warn("Invalid service URL format: {}", lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length())));
+            return new SqlValidationResult(false, "Service URL must start with 'http://' or 'https://'", null);
+        }
+        
+        // Validate URL pattern for known service types
+        if (!isValidServiceUrlPattern(lowerCaseUrl, serviceType)) {
+            logger.warn("Invalid service URL pattern for type {}: {}", serviceType, lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length())));
+            return new SqlValidationResult(false, "Invalid URL pattern for specified service type", null);
+        }
+        
+        // Sanitize URL
+        String sanitizedUrl = sanitizeServiceUrl(trimmedUrl);
+        
+        logger.debug("Service URL validation successful");
+        return new SqlValidationResult(true, "Service URL is valid", sanitizedUrl);
+    }
+    
+    /**
+     * Validates service URL patterns for different service types
+     */
+    private static boolean isValidServiceUrlPattern(String url, String serviceType) {
+        if (serviceType == null) {
+            return true; // Allow unknown service types
+        }
+        
+        String lowerServiceType = serviceType.toLowerCase();
+        
+        switch (lowerServiceType) {
+            case "deltek":
+                // Deltek cloud URLs typically contain deltek domains
+                return url.contains("deltek.com") || url.contains("axcloud.dynamics.com") || 
+                       url.matches("https?://[\\w\\.-]+:[0-9]+/?.*");
+            case "d365":
+                // D365 URLs typically contain microsoft/dynamics domains
+                return url.contains("dynamics.com") || url.contains("microsoft.com") ||
+                       url.matches("https?://[\\w\\.-]+:[0-9]+/?.*");
+            default:
+                // For unknown types, allow any valid HTTP/HTTPS URL
+                return url.matches("https?://[\\w\\.-]+(:[0-9]+)?/?.*");
+        }
+    }
+    
+    /**
+     * Sanitizes service URLs by removing dangerous content
+     */
+    private static String sanitizeServiceUrl(String url) {
+        // Remove any potential script injection
+        String sanitized = url.replaceAll("(?i)(javascript:|vbscript:|data:)", "");
+        
+        // Remove control characters
+        sanitized = sanitized.replaceAll("[\\u0000-\\u001F\\u007F]", "");
+        
+        // Ensure HTTPS for sensitive services (optional - you can enable this)
+        // if (sanitized.startsWith("http://") && shouldForceHttps(sanitized)) {
+        //     sanitized = sanitized.replace("http://", "https://");
+        // }
+        
+        return sanitized;
+    }
 }
