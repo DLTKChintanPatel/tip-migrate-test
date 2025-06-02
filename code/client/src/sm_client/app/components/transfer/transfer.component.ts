@@ -95,6 +95,9 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
         if(!isNullOrEmpty(overageCountExceededMessage)) {
             this.licenseWarningMessage = overageCountExceededMessage;
+            if (this.licenseWarningMessage === "User Count Exceeded") {
+                this.licenseWarningMessage = this.getVariMessage("LICENSE_COUNT_EXCEEDED_YES_NO");
+            }
             showModal('#licenseWarnOk');
             if(overageDelayInSeconds && overageDelayInSeconds > 0) {
                 this.shouldPreventGeneralWarnOk = true;
@@ -1295,16 +1298,22 @@ export class TransferComponent extends BaseComponentController implements OnInit
         this.infoDrillDown.showInfoDrilldown(caption, params);
     }
 
-    licenseWarnOkClicked(): void {
+    licenseWarnYesClicked(): void {
         if(!this.shouldPreventGeneralWarnOk) {
             hideModal('#licenseWarnOk');
             this.forceChangePasswordOrDoTransfer();
         }
     }
 
+    licenseWarnNoClicked(): void {
+        hideModal('#licenseWarnOk');
+        const baseUrl = window.location.origin;
+        window.location.href = `${baseUrl}/TipQAWeb/views/login.html`;
+    }
+
     licenseHandleKeydown(event): void {
         if (event.key === 'Escape') {
-          this.licenseWarnOkClicked();
+          this.licenseWarnYesClicked();
       }
     }
 
