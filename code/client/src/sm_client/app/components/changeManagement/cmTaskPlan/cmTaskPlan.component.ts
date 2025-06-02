@@ -29,7 +29,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { ColumnEditCellTemplateData, RowDraggingReorderEvent, RowUpdatedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import { ColumnEditCellTemplateData, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -96,7 +96,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navigatingBackToProcessing: boolean;
     taskPlanGridDataCopy: CmTaskPlanDTO[];
 	isGridRowForceSelected: boolean;
-    previousSelectedKeys: any[];
     islastSelectedTypeOpen: boolean;
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
@@ -298,13 +297,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
-            let result = GridHelper.handleMutualExclusiveSelection(
+            this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
                 e,
                 (row) => this.isTaskCompleted(row),
                 this.islastSelectedTypeOpen,
             );
-            this.islastSelectedTypeOpen = result.lastSelectedType;
-            this.previousSelectedKeys = result.previousKeys;
 
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowsData[0]);

@@ -377,17 +377,16 @@ export class GridHelper extends TipDxListHelper{
     }
 
     static handleMutualExclusiveSelection<T>(
-        e: any,
-        typeChecker: (item: T) => boolean,
-        lastSelectedType: boolean
-    ): { lastSelectedType: boolean, previousKeys: any[] } {
-
+        e: any, 
+        typeChecker: (item: T) => boolean, 
+        islastSelectedTypeA: boolean
+    ): boolean {
         if (e.selectedRowsData.length > 1) {
             let typeA = e.selectedRowsData.filter(row => typeChecker(row));
             let typeB = e.selectedRowsData.filter(row => !typeChecker(row));
 
             if (typeA.length > 0 && typeB.length > 0) {
-                if (lastSelectedType) {
+                if (islastSelectedTypeA) {
                     e.component.deselectRows(typeB);
                 } else {
                     e.component.deselectRows(typeA);
@@ -397,23 +396,18 @@ export class GridHelper extends TipDxListHelper{
             e.component.repaint();
         }
 
-        let updatedLastSelectedType = lastSelectedType;
-
         if (e.selectedRowsData.length > 0) {
             let typeA = e.selectedRowsData.filter(row => typeChecker(row));
             let typeB = e.selectedRowsData.filter(row => !typeChecker(row));
 
             if (typeA.length > 0 && typeB.length === 0) {
-                updatedLastSelectedType = true;
+                islastSelectedTypeA = true;
             } else if (typeB.length > 0 && typeA.length === 0) {
-                updatedLastSelectedType = false;
+                islastSelectedTypeA = false;
             }
         }
 
-        return {
-            lastSelectedType: updatedLastSelectedType,
-            previousKeys: e.component.getSelectedRowKeys()
-        };
+        return islastSelectedTypeA;
     }
 
     static disableCheckboxes(
