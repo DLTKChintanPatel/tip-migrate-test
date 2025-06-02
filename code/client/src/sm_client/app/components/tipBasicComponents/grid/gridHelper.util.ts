@@ -350,4 +350,87 @@ export class GridHelper extends TipDxListHelper{
         }
         return filter;
     }
+
+    static addRemoveReadOnly(e: any, editableColumns: string[], isReadOnlyCondition: (data: any) => boolean): void {
+        if (e.rowType !== "data" || !e.data || !e.column) {
+            return;
+        }
+        let isReadOnly: boolean = isReadOnlyCondition(e.data);
+        if (editableColumns.includes(e.column.dataField)) {
+            if (isReadOnly) {
+                e.cellElement.classList.add('readonly');
+            } else {
+                e.cellElement.classList.remove('readonly');
+            }
+        }
+    }
+
+    static handleMutualExclusiveSelection<T>(
+        e: any, 
+        typeChecker: (item: T) => boolean, 
+        islastSelectedTypeA: boolean
+    ): boolean {
+        if (e.selectedRowsData.length > 1) {
+            let typeA = e.selectedRowsData.filter(row => typeChecker(row));
+            let typeB = e.selectedRowsData.filter(row => !typeChecker(row));
+
+            if (typeA.length > 0 && typeB.length > 0) {
+                if (islastSelectedTypeA) {
+                    e.component.deselectRows(typeB);
+                } else {
+                    e.component.deselectRows(typeA);
+                }
+            }
+        } else if (e.selectedRowsData.length > 0) {
+            e.component.repaint();
+        }
+
+        if (e.selectedRowsData.length > 0) {
+            let typeA = e.selectedRowsData.filter(row => typeChecker(row));
+            let typeB = e.selectedRowsData.filter(row => !typeChecker(row));
+
+            if (typeA.length > 0 && typeB.length === 0) {
+                islastSelectedTypeA = true;
+            } else if (typeB.length > 0 && typeA.length === 0) {
+                islastSelectedTypeA = false;
+            }
+        }
+
+        return islastSelectedTypeA;
+    }
+
+    static disableCheckboxes(
+        e: any,
+        currentSelectedRows: any[],
+        typeChecker: (row: any) => boolean
+    ): void {
+        let hasTypeA = currentSelectedRows.some(row => !typeChecker(row));
+        if (e.column.type === "selection" && typeChecker(e.data) && hasTypeA) {
+            this.makeCheckBoxDisable(e);
+        }
+        let hasTypeB = currentSelectedRows.some(row => typeChecker(row));
+        if (e.column.type === "selection" && !typeChecker(e.data) && hasTypeB) {
+            this.makeCheckBoxDisable(e);
+        }
+    }
+
+    static makeCheckBoxDisable(e: any): void {
+        let checkbox = e.cellElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
+        if (checkbox) {
+            checkbox.disabled = true;
+            checkbox.style.opacity = '0.5';
+            checkbox.style.cursor = 'not-allowed';
+        }
+        e.cellElement.style.pointerEvents = 'none';
+        e.cellElement.style.opacity = '0.5';
+    }
+
+    static getEditableColumns(columns: any[]): string[] {
+        if (!columns || columns.length === 0) {
+            return [];
+        }
+        return columns
+            .filter(col => col?.allowEditing !== false && col?.dataField)
+            .map(col => col.dataField);
+    }
 }
