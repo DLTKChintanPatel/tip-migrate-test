@@ -97,6 +97,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     taskPlanGridDataCopy: CmTaskPlanDTO[];
 	isGridRowForceSelected: boolean;
     islastSelectedTypeOpen: boolean;
+    editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -345,7 +346,13 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data" && e.data) {
-                this.addRemoveReadOnlyToCellTemplate(e);
+                if (this.domain.cmData.cmType.editTaskPlanDateComplete == 'T') {
+                    e.component.columnOption("dateCompleted", "allowEditing", true);
+                } else {
+                    e.component.columnOption("dateCompleted", "allowEditing", false);
+                }
+                this.editableColumns = GridHelper.getEditableColumns(params.columns);
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
                 let currentSelectedRows = this.getSelectedRowsData();
                 GridHelper.disableCheckboxes(
                     e,
@@ -358,7 +365,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         gridConfig.onCellClick = (e) => {
             if (e.data) {
                 $log.info( 'onCellClick', e );
-                this.addRemoveReadOnlyToCellTemplate(e);
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
                     e.component.selectRowsByIndexes([e.rowIndex]);
                 }
@@ -1309,22 +1316,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 break;
         }
         return true;
-    }
-
-    addRemoveReadOnlyToCellTemplate(e) {
-        if (this.domain.cmData.cmType.editTaskPlanDateComplete == 'T') {
-            e.component.columnOption("dateCompleted", "allowEditing", true);
-        } else {
-            e.component.columnOption("dateCompleted", "allowEditing", false);
-        }
-        let editableColumns: string[] = [
-            'taskCode', 'percentComplete', 'taskSequence', 'assignTo',
-            'daysRequired', 'dateActionDue', 'dateExtended'
-        ];
-        if(this.domain.cmData.cmType.editTaskPlanDateComplete == 'T') {
-            editableColumns.push('dateCompleted');
-        }
-        GridHelper.addRemoveReadOnly(e, editableColumns, (data) => this.isTaskCompleted(data));
     }
 
     getSelectedRowsData(): CmTaskPlanDTO[] {
