@@ -974,7 +974,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 $log.info("leavingState=", transitionInfo.leavingState);
-                if(!this.domain.isInitiationStarted) {
+                if(!this.domain.isInitiationStarted || (transitionInfo.goingToState === 'app.receivinginspection.receivinginspectionlist')) {
                     if (this.checkLeavingStateToSaveModifiedData(transitionInfo.leavingState)) {
                         doLogout = false;
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
