@@ -147,6 +147,7 @@ public class LoggedInUsersDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
             conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
             conditions.add(new QueryCondition(ConditionType.EQ, "sessionName", request.getSessionName()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
             GAudit response = querySingle(session, GAudit.class, conditions);
 
             if (response == null) {
@@ -154,6 +155,7 @@ public class LoggedInUsersDAO extends BaseDAO {
                 conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
                 conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
                 conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
                 response = querySingle(session, GAudit.class, conditions);
             }
 
@@ -161,6 +163,7 @@ public class LoggedInUsersDAO extends BaseDAO {
                 conditions = new ArrayList<>();
                 conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
                 conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
                 List<GAudit> gAuditList = queryList(GAudit.class, conditions, session);
                 if (!gAuditList.isEmpty()) {
                     response = gAuditList.get(0);
@@ -175,6 +178,7 @@ public class LoggedInUsersDAO extends BaseDAO {
             } else {
                 request.setMachine(client);
                 request.setLastPingTime(date);
+                request.setIsLoggedIn("T");
             }
             saveOrUpdate(request);
         } catch (Exception e) {
