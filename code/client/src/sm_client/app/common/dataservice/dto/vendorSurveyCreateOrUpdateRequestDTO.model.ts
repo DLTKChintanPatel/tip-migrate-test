@@ -26,4 +26,6 @@ export interface VendorSurveyCreateOrUpdateRequestDTO {
     comments?: string;
     manageSupplierBySiteCode?: boolean;
     defaultBusinessUnitSiteCode?: string;
+    srCategory?: string;
+    acceptWarning?: boolean;
 }

@@ -1199,6 +1199,8 @@ public class SupplierMasterService {
         VendorSurveyCreateOrUpdateResponseDTO response = new VendorSurveyCreateOrUpdateResponseDTO();
         response.setIsSuccess( false );
 
+        SrSetup srSetup = srSetupDAO.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+
         boolean isSuccess = false;
         boolean canSave = false;
 
@@ -1218,6 +1220,14 @@ public class SupplierMasterService {
         } else if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
             smRecord = new GVendorSurvey();
             canSave = true;
+        }
+
+        String errorMsg = validateSurveyRecord(request, srSetup);
+        if (!isNullorEmpty(errorMsg)) {
+            response.setMessage(errorMsg);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
+            return response;
         }
 
         this.updateVendorSurveyMemoText( request );
@@ -1599,11 +1609,11 @@ public class SupplierMasterService {
         //Insert record in SR_STAT_CHANGE
         SupplierStatusDTO supplierStatusDto = req.getSupplierStatus();
         SrStatChange supplierStatus = new SrStatChange();
+        supplierStatusDto.setVNumber( req.getSupplierNumber() );
+        supplierStatusDto.setCDatetime( dateUtils.getCurrentUTCDate() );
+        supplierStatusDto.setLoginid( req.getLoginId() );
+        supplierStatusDto.setSiteCode( req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
         BeanUtils.copyProperties( supplierStatusDto, supplierStatus, PropertyHelper.getNullPropertyNames(supplierStatusDto));
-        supplierStatus.setVNumber( req.getSupplierNumber() );
-        supplierStatus.setCDatetime( dateUtils.getCurrentUTCDate() );
-        supplierStatus.setLoginid( req.getLoginId() );
-        supplierStatus.setSiteCode( req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(supplierStatus.getVNumber(), supplierStatus.getBusinessUnit());
         Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus, latestSupplierRevision);
 
@@ -1623,10 +1633,15 @@ public class SupplierMasterService {
         if ( success ) {
             this.updateGHostVendorStatus( supplierStatus, supplierStatusDto, req, vendor );
         }
+        supplierStatusDto.setVNumber( req.getSupplierNumber() );
+        supplierStatusDto.setCDatetime( dateUtils.getCurrentUTCDate() );
+        supplierStatusDto.setLoginid( req.getLoginId() );
+        List<SupplierStatusDTO> supplierStatusDtoList = new ArrayList<>();
+        supplierStatusDtoList.add(supplierStatusDto);
 
-//        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        //return getSupplierStatusList(req);
-        return new SupplierStatusListResponseDTO();
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        response.setSupplierStatusList( supplierStatusDtoList );
+        return response;
     }
 
     private void updateGHostVendorStatus ( SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor ) throws SQLException {
@@ -3014,6 +3029,28 @@ public class SupplierMasterService {
         resultPair = validationService.validateSupplier(request.getParentVNumber(), businessUnit, validationType);
         if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
             fails.put("parentSupplierID", validationType.getText());
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private String validateSurveyRecord(VendorSurveyCreateOrUpdateRequestDTO request, SrSetup srSetup) throws JsonProcessingException {
+        Map<String, String> fails = new HashMap<>();
+        String businessUnit = request.getBusinessUnit();
+        boolean userAcceptAllWarning = request.isAcceptWarning();
+        ResultAndMessage resultPair;
+        ValidationType validationType;
+
+
+        validationType = ValidationType.fromString(srSetup.getSurveyByValidate());
+        resultPair = validationService.validateSurveyBy(request.getSurveyBy(), businessUnit, validationType);
+        if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
+            fails.put("surveyBy", validationType.getText());
         }
 
         String tempMessage = "";
