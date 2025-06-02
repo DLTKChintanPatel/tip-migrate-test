@@ -51,6 +51,7 @@ import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetail
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 
 @Component({
     selector: 'traceable-result',
@@ -114,6 +115,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     sortableOptionsRIDrawer: any;
     sortableOptionsCriticalView: any;
     sortableOptionsQualityView: any;
+    countryFieldType: string;
     @ViewChild(RITraceability) set RITraceabilityInit(element: RITraceability) {
         this.riTraceabilityModal.componentSetter(element);
     }
@@ -167,6 +169,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormComponentInit(e: TipZoomMemoFormComponent) {
         this.zoomMemo.componentSetter(e);
+    }
+
+    countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
+    @ViewChild(CountryCodeFindFormComponent) set countryCodeFindFormInit(element: CountryCodeFindFormComponent) {
+        this.countryCodeFindForm.componentSetter(element);
     }
 
     @ViewChild("resultsCommentsTextEditor") resultsCommentsTextEditor: DxHtmlEditorComponent;
@@ -645,24 +652,26 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "ngChangeEvent":     this.valueChanged.bind(this),
         }, {
             "id":                "country",
-            "elementType":       "input",
+            "elementType":       this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T' ? "input" : "searchableinput",
             "displayLabelID":    "COUNTRY_OF_ORIGIN",
             "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "country",
-            "ngChangeEvent":    this.valueChanged.bind(this),
+            "ngChangeEvent":     this.valueChanged.bind(this),
+            "ngClickEvent":      this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T' ? null : this.openCountryCodeFindForm.bind(this, 'origin'),
         }, {
             "id":                "countryOfMelt",
-            "elementType":       "input",
+            "elementType":       this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T' ? "input" : "searchableinput",
             "displayLabelID":    "COUNTRY_OF_MELT",
             "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T',
             "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "countryOfMelt",
-            "ngChangeEvent":    this.valueChanged.bind(this),
+            "ngChangeEvent":     this.valueChanged.bind(this),
+            "ngClickEvent":      this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T' ? null : this.openCountryCodeFindForm.bind(this, 'melt'),
         },
         {
             "id":                "dateCompleted",
@@ -1794,6 +1803,33 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
 
         
+    }
+
+    /**
+     * Opens the country code find form
+     * @param type - The type of country field ('origin' or 'melt')
+     */
+    openCountryCodeFindForm(type: string) {
+        this.countryFieldType = type;
+        this.countryCodeFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    /**
+     * Handle the selection from the country code lookup
+     * @param event - The selected country code
+     */
+    countryCodeGridClickOK(event: any) {
+        if (event && event.length > 0) {
+            const selectedCountry = event[0];
+            if (this.countryFieldType === 'origin') {
+                this.domain.modifiedRiIdentRec.riRecord.country = selectedCountry.countryCode;
+            } else if (this.countryFieldType === 'melt') {
+                this.domain.modifiedRiIdentRec.riRecord.countryOfMelt = selectedCountry.countryCode;
+            }
+            this.valueChanged();
+        }
     }
 }
 

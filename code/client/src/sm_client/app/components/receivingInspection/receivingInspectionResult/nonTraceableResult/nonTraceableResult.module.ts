@@ -27,6 +27,7 @@ import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/link
 import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.module";
 import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.module";
 import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+import { CountryCodeFindFormModule } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
 
 
 @NgModule({
@@ -63,6 +64,7 @@ import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoText
     DataSegmentFindFormModule,
     SpcPastResultsDetailsModule,
     MemoTextFindFormModule,
+    CountryCodeFindFormModule,
   ],
   
   declarations: [NonTraceableResult]

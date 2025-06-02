@@ -29,6 +29,7 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.module";
+import { CountryCodeFindFormModule } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
 
 
 @NgModule({
@@ -60,6 +61,7 @@ import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/
         LinkedNcCreationPromptModule,
         TipZoomMemoFormModule,
         SpcPastResultsDetailsModule,
+        CountryCodeFindFormModule,
         UIRouterModule.forChild({
             states: [
                 TraceableResultState

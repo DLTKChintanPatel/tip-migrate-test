@@ -652,3 +652,6 @@
 </tip-info-drill-down>
 <tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-prompt>
 <tip-zoom-memo-form [lang]='vari[0]' *ngIf="zoomMemo.componentLoaded"></tip-zoom-memo-form>
+
+<!-- Add Country Code Find Form -->
+<tip-country-code-find-form [lang]="vari[0]" *ngIf="countryCodeFindForm.componentLoaded" (onOkClicked)="countryCodeGridClickOK($event)"></tip-country-code-find-form>
