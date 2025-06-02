@@ -365,17 +365,6 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    static makeCheckBoxDisable(e: any): void {
-        let checkbox = e.cellElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
-        if (checkbox) {
-            checkbox.disabled = true;
-            checkbox.style.opacity = '0.5';
-            checkbox.style.cursor = 'not-allowed';
-        }
-        e.cellElement.style.pointerEvents = 'none';
-        e.cellElement.style.opacity = '0.5';
-    }
-
     static handleMutualExclusiveSelection<T>(
         e: any, 
         typeChecker: (item: T) => boolean, 
@@ -423,5 +412,25 @@ export class GridHelper extends TipDxListHelper{
         if (e.column.type === "selection" && !typeChecker(e.data) && hasTypeB) {
             this.makeCheckBoxDisable(e);
         }
+    }
+
+    static makeCheckBoxDisable(e: any): void {
+        let checkbox = e.cellElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
+        if (checkbox) {
+            checkbox.disabled = true;
+            checkbox.style.opacity = '0.5';
+            checkbox.style.cursor = 'not-allowed';
+        }
+        e.cellElement.style.pointerEvents = 'none';
+        e.cellElement.style.opacity = '0.5';
+    }
+
+    static getEditableColumns(columns: any[]): string[] {
+        if (!columns || columns.length === 0) {
+            return [];
+        }
+        return columns
+            .filter(col => col?.allowEditing !== false && col?.dataField)
+            .map(col => col.dataField);
     }
 }
