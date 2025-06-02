@@ -384,6 +384,10 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.initializeRiIdentificationFields();
                 }
 
+                if (!data.riRecords || data.riRecords.length === 0) {
+                    this.domain.clear();
+                }
+
                 return Promise.resolve({
                     "data": data.riRecords ?? [],
                     "totalCount": data.totalCount ?? 0
