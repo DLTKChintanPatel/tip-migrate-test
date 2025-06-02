@@ -4030,11 +4030,20 @@ public class DMDocumentService {
             } else {
                 currentDmAttachList = new ArrayList<>();
             }
+            List<AttachmentResponseDTO> previousDmAttachList;
+            if ( dto.getPrevAttachGrp() > 0) {
+                AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO(dto.getModuleType(), "A",
+                        dto.getBusinessUnit(), dto.getPrevAttachGrp(), true);
+                previousDmAttachList = attachmentsDAO.getAttachmentList(session, attachmentRequestDTO);
+            } else {
+                previousDmAttachList = new ArrayList<>();
+            }
 
 //            If multiple DMs are removed before saving data, we cannot identify all removed attachments using the current attachmentGrp.
 //            To identify all removed attachments, we need to use the previous attachmentGrp.
+            List<DmWhereUsed> prevDmWhereUsedList = new ArrayList<>();
             if (dto.getPrevAttachGrp() > 0) {
-                List<DmWhereUsed> prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
+                prevDmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(0, dto.getPrevAttachGrp(),
                         dto.getModuleType(), dto.getBusinessUnit(), session);
                 List<DmWhereUsed> removedDmAttachList = prevDmWhereUsedList.stream().filter(prevDmWhereUsed ->
                                 currentDmAttachList.stream().noneMatch(att -> att.getAtSn() == prevDmWhereUsed.getAtSn())).toList();
@@ -4044,6 +4053,15 @@ public class DMDocumentService {
             }
 
             for (AttachmentResponseDTO att: currentDmAttachList) {
+                AttachmentResponseDTO prevAttach;
+                boolean isSaveUpdateRequired = false;
+                if (dto.getPrevAttachGrp() > 0) {
+                    isSaveUpdateRequired = previousDmAttachList.stream()
+                            .noneMatch(prevAtt -> prevAtt.getAtSn() == att.getAtSn() && prevAtt.getAtRev() == att.getAtRev());
+                    if (!isSaveUpdateRequired) {
+                        continue;
+                    }
+                }
                 List<DmWhereUsed> dmWhereUsedList = dmDocumentDAO.getDmWhereUsedList(att.getAtSn(), 0,
                         dto.getModuleType(), dto.getBusinessUnit(), session);
                 DmWhereUsed dmWhereUsed = new DmWhereUsed();
@@ -4052,6 +4070,7 @@ public class DMDocumentService {
                 }
                 PropertyHelper.copyProperties(dto, dmWhereUsed, new String[]{"dmWhereUsedPk"});
                 PropertyHelper.copyProperties(att, dmWhereUsed);
+
                 dmWhereUsed.setDateRevised(dateUtils.getCurrentUTCDate());
                 dmWhereUsed.setRevisedBy(userInfo.getLoginId());
                 dmWhereUsed.setLinked(att.getStoreDoc());
