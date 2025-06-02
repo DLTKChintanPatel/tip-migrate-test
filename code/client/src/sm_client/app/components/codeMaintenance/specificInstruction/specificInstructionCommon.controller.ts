@@ -12,6 +12,7 @@ import { map } from "rxjs/operators";
 import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
 import DataSource from "devextreme/data/data_source";
 import { SnSpecInstructions } from "src/sm_client/app/common/dataservice/domain/snSpecInstructions.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 
 export class SpecificInstructionCommonController extends BaseComponentController {
 
@@ -30,7 +31,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     mapSource: DataSource;
     
 
-    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService){
+    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
         super(name, angularDataService, uiRouter, specificInstructionDomain, tipSharedService);
         this.tipSharedService = tipSharedService;
         this.domain = specificInstructionDomain;
@@ -135,8 +136,8 @@ export class SpecificInstructionCommonController extends BaseComponentController
 
     setValuesOfSpecificInstruction(fromTabName: string, self: any, specificInstructionList: SnSpecInstructions[]) {
         this.domain.specificInstructionGridData = specificInstructionList? specificInstructionList : [];
+        this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData.length > 0? lodash.cloneDeep(this.domain.specificInstructionGridData[0]) : {};
         setTimeout(() => {
-            this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData.length > 0? lodash.cloneDeep(this.domain.specificInstructionGridData[0]) : {};
             if(fromTabName === "Details") {
                 this.setDataFieldsofDetailstab(self);
             }
@@ -302,7 +303,10 @@ export class SpecificInstructionCommonController extends BaseComponentController
         this.domain.createNewDisable = !this.canCreateSpecificInstruction();
     }
 
-    setRecord(record) {
+    setRecord(record, isFromQuery = false) {
+        if (this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn && !isFromQuery) {
+            this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
+        }
         this.domain.currentSelectedSpecificInstructionRecord = record;
         this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
         if (this.domain.syncOperationStepSelection) {
@@ -354,21 +358,6 @@ export class SpecificInstructionCommonController extends BaseComponentController
             return false;
         }
         return true;
-    }
-
-    dataModified() {
-        this.domain.isDataModified = true;
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = false;
-        // WR-2019-MFG-PLAN-0031.07
-        if (this.domain.currentSelectedSpecificInstructionRecord.planNumber && this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus == null
-             || this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus == undefined) {
-            this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus = "NEW";
-        }
-        if(this.domain.currentSelectedSpecificInstructionRecord.specInstSn) {
-            this.lockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain);
-        }
     }
 
     refreshInstructionRecord() {

@@ -384,12 +384,12 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.dateCompleted = null;
             this.whoCompleted = null;
             this.gaApprovalsService.readyForApproval(params).subscribe(data => {
+                this.unlockGenericRecord();
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.reload(data);
                 }
-                this.unlockGenericRecord();
             });
         }
     }

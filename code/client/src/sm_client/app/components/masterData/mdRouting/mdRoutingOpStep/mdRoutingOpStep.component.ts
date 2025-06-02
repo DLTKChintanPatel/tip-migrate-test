@@ -145,7 +145,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     dataGrid.selectRows(self.selectedStep, false );
                 }
                 self.opRecordedEdited = false;
-
+                self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -1250,6 +1250,9 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
                 }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+                    this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
+                }
                 break;
             case "tip:download":
                 doLogout = false;
@@ -1261,6 +1264,12 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;
+                if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
+                }
                 break;
         }
         return doLogout;

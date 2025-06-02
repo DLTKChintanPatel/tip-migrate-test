@@ -27,6 +27,7 @@ import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelpe
 import { SpecificInstructionCommonController } from './specificInstructionCommon.controller';
 import { SpecificInstructionListService } from './specificInstructionList/specificInstructionList.service';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 export interface StateInfoObjectType  {
 	state: any;
@@ -70,8 +71,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.operationFindFormComponent.componentSetter(element);
     }
   
-  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService ){
-        super("specificinstruction", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService);
+  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService){
+        super("specificinstruction", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService);
         this.domain = specificInstructionDomain;    
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.tipSharedService = tipSharedService;
@@ -313,9 +314,6 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 this.displayDetail = false;
             }
             this.domain.dispatchEvent("CANCEL_CHANGES");
-            if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
-                this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
-            }
         });
     
     }

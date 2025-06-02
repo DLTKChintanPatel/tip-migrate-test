@@ -147,7 +147,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
 
 constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
     private changeDetectorRef: ChangeDetectorRef, private sanitizer: DomSanitizer, public notificationService: NotificationService) {
-        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService);
+        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
         super.activate();
         let self = this;
         this.specificInstructionDetailsService = specificInstructionDetailsService;
@@ -211,6 +211,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
 
         this.subscribeToEventQueueService(this.domain, "SPECIFIC_INSTRUCTION_RECORD_CHANGED", () => {
+            if (self.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                self.lockStatusCheck(self.domain.currentSelectedSpecificInstructionRecord.specInstSn, self.notificationService, self.domain);
+            }
             self.initializeVariables();
         });
         
@@ -298,8 +301,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         } else {
             this.initializeVariables();
         }
-        if (this.domain.currentSelectedSpecificInstructionRecord && this.domain.currentSelectedSpecificInstructionRecord.specInstSn > 0) {
-            this.lockStatusCheck(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain)
+        if (this.specificInstructionRecord?.specInstSn > 0) {
+            this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
         }
     }
 
@@ -480,6 +483,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.isNew = false;
         if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = false;
+        }
+        if(this.specificInstructionRecord?.specInstSn) {
+            this.unlockRecord(this.specificInstructionRecord.specInstSn, this.domain)
         }
     }
 
@@ -1004,7 +1010,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         }
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
-                        this.domain.isNew = false;
                         this.domain.saveDataDisable = true;
                         this.domain.auditTrailDisable = false;
                         this.domain.isCopyHeaderDisable = true;
@@ -1024,9 +1029,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.isSpecficInstructionAddToPlan = false;
                         this.isSpecificInstructionCommentUpdated = false;
                         this.domain.cancelDataModified(this);
-                        if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                        if (this.domain.isNew) {
+                            this.lockStatusCheck(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                        } else {
                             this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
                         }
+                        this.domain.isNew = false;
                         this.updateDmWhereUsedList();
                     }
                 } );
@@ -2158,15 +2166,18 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
+                    this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
-                if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
-                    this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
-                }
-                if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn && this.notificationService) {
-                    this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                if(this.specificInstructionRecord?.specInstSn) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.specificInstructionRecord.specInstSn, this.domain);
+                    }
+                    this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
                 }
                 break;
         }
@@ -2424,6 +2435,21 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
         }
         return false;
+    }
+
+    dataModified() {
+        this.domain.isDataModified = true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.saveDataDisable = false;
+        // WR-2019-MFG-PLAN-0031.07
+        if (this.domain.currentSelectedSpecificInstructionRecord.planNumber && this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus == null
+                || this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus == undefined) {
+            this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus = "NEW";
+        }
+        if(this.specificInstructionRecord.specInstSn > 0) {
+            this.lockRecord(this.specificInstructionRecord.specInstSn, this.domain);
+        }
     }
 
 }   
