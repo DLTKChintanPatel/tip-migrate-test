@@ -1524,7 +1524,7 @@ public class DMDocumentService {
                 if (dmType.getEscNotifyRel() != null) {
                     escDelay = dmType.getEscNotifyRel();
                 }
-                escDate = !isNull(docReviewDate) ? escDate : null;
+                escDate = !isNull(docReviewDate) ? docReviewDate : null;
                 break;
             default:
                 escDelay = 0;
