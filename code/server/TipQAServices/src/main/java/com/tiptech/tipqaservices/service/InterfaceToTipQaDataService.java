@@ -1141,7 +1141,7 @@ public class InterfaceToTipQaDataService {
         long logId = interfaceAgentLogDTO.getLogId();
         
         // Get thread ID for grouping logs from this thread
-        Long threadId = Thread.currentThread().threadId();
+        Long threadId = Thread.currentThread().getId();
         
         // Use ConcurrentLinkedQueue for thread-safe log collection with precise timestamp ordering
         List<AgentLogDTO> threadLocalLogs = Collections.synchronizedList(new ArrayList<>());
