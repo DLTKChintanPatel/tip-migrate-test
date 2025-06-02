@@ -85,6 +85,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             }
             self.routeCode = self.domain.routingData.routeCode;
             self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
+            self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
@@ -262,12 +263,17 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+                    this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
                 if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
-                    this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+                    }
                     this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
                 }
                 break;

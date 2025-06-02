@@ -19,6 +19,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { MdRoutingCommonController } from './mdRoutingCommon.controller';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'md-routing',
@@ -51,7 +52,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     historyGridRouteHelper: GridHelper;
     historyGridOpStepHelper: GridHelper;
 
-    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
+    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService){
         super("mdRouting", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
    
         this.domain = mdRoutingDomain;
@@ -183,24 +184,28 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     //navigation
     prevRecord() {
         this.domain.selectedRoutingIndex--;
-        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
-        this.getRouteCodeData(this.domain.selectedRouting);
+        this.setRecord();
     }
 
     nextRecord() {
         this.domain.selectedRoutingIndex++;
-        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
-        this.getRouteCodeData(this.domain.selectedRouting);
+        this.setRecord();
     }
 
     firstRecord() {
         this.domain.selectedRoutingIndex = 0;
-        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
-        this.getRouteCodeData(this.domain.selectedRouting);
+        this.setRecord();
     }
 
     lastRecord() {
         this.domain.selectedRoutingIndex = this.domain.gridDataResults.length - 1;
+        this.setRecord();
+    }
+
+    setRecord(): void {
+        if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+            this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+        }
         this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         this.getRouteCodeData(this.domain.selectedRouting);
     }

@@ -13579,4 +13579,12 @@ saveOrUpdateAccessControlModule(params) {
     getCaTypesToGenerateCa(params: CaTypesRequestDTO): Observable<HttpResponse<CaTypesResponseDTO>> {
         return this.doPut<CaTypesResponseDTO>('ca/getCaTypesToGenerateCa', params);
     }
+
+    getPlanAssociatedLockedRecordsStatus(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<ManufacturingPlanResponseDTO>("gd/getPlanAssociatedLockedRecordsStatus", params);
+    }
+
+    getLatestManufacturingPlan(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/getLatestManufacturingPlan', params);
+    }
 }

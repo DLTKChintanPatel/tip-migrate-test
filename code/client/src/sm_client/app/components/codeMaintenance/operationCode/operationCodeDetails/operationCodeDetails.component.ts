@@ -160,6 +160,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self1.initializeVariables();
+            if (self1.domain?.currentSelectedOperationRecord?.goperationPk) {
+                self1.lockStatusCheck(self1.domain.currentSelectedOperationRecord.goperationPk, self1.notificationService, self1.domain);
+            }
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             self1.saveData();
@@ -217,7 +220,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
        
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
-            this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
+            this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
         }
     }
 
@@ -824,9 +827,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                            // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
-                            if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
-                                this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
-                            }
                             this.updateDmWhereUsedList();
                             this.operationRecord = data.operationRecord;
                             this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
@@ -839,6 +839,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                             this.domain.saveDataDisable = true;
                             this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
                             this.domain.createNewDisable = false;
+                            if (this.isNew) {
+                                this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                            } else {
+                                this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                            }
                             this.isNew = false;
                             this.updateIsApprovalStatus();
                             this.updateOperationRevisionForTemplates(this.operationRecord);
@@ -938,12 +943,21 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
-                  }
+                }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
                 this.saveData();
+                if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
         }
         return true;

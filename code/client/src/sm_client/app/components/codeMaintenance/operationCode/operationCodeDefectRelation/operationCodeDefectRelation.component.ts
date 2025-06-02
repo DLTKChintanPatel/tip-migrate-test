@@ -66,6 +66,9 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self_.initializeVariables();
             self_.loadDefectRelationList();
+            if (self_.domain?.currentSelectedOperationRecord?.goperationPk) {
+                self_.lockStatusCheck(self_.domain.currentSelectedOperationRecord.goperationPk, self_.notificationService, self_.domain);
+            }
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             self_.saveData();
@@ -328,12 +331,21 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
-                  }
+                }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
                 this.saveData();
+                if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
         }
         return true;

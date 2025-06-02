@@ -170,6 +170,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             } else {
                 self.screenIsViewOnly = true;
             }
+            if (self.domain?.currentSelectedOperationRecord?.goperationPk) {
+                self.lockStatusCheck(self.domain.currentSelectedOperationRecord.goperationPk, self.notificationService, self.domain);
+            }
         });
         
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -1318,10 +1321,19 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
+                if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
         }
         return true;

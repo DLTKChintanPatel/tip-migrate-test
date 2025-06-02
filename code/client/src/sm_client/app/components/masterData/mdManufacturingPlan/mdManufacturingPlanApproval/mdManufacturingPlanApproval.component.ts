@@ -23,12 +23,14 @@ import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GPlanAppr } from '../../../../common/dataservice/domain/gPlanAppr.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
 
 @Component({
 	selector: 'md-manufacturing-plan-approval',
     templateUrl: './mdManufacturingPlanApproval.html'
 })
-export class MdManufacturingPlanApprovalComponent extends BaseComponentController implements OnInit, OnDestroy{
+export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;
     gaApprovalsGridContainer: string;
     gaListConfigGenericName: string;
@@ -78,7 +80,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     updatecommentsAttachSettings: TipAttachmentSettings;
     originalCommentAttachmentGrpAppr: number;
        
-    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
         super("mdManufacturingPlanApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
@@ -94,6 +96,9 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.activate();
             this.loadGAApprovalsGrid();
+            if (this.domain?.currentSelectedRecord?.planNumber) {
+                this.lockStatusCheck(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+            }
         });
 
         if (this.objectIsEmpty(this.domain.sfeSetup)) {
@@ -102,12 +107,22 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
             this.sfeSetup = this.domain.sfeSetup;
         }
         
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.viewOnly = true;
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnInit() {
         super.onInit();
-        this.activate();
+        this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
+        this.domain.isScreenReadOnly = this.domain?.currentSelectedRecord?.rStatus == 'I' || this.planAccessType != 'E';
+        this.activate();
     }
 
     ngOnDestroy() {
@@ -115,6 +130,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     }
 
     ngAfterViewInit(): void {
+        this.getLatestManufacturingPlan();
         this.gaApprovalsGridHelper = new GridHelper(this.angularDataService, this.gaApprovalsGridContainer, this.gaListConfigGenericName, this.gaApprovalsGridComponent.getGridInstance()); 
         this.loadGAApprovalsGrid();
         this.setMemoTextModalEditorConfig();
@@ -174,6 +190,10 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
             this.selectedRowDataList = [];
             this.loadCommentMemoText();
             this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
+
+            if (this.domain.currentSelectedRecord.planNumber > 0) {
+                this.lockStatusCheck(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+            }
         }
     }
 
@@ -364,55 +384,65 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    readyForApproval() {
+    async readyForApproval() {
         let message = this.vari[0].SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                if (!this.validateOperationStepsList(this.domain.mfgPlanReportOpStepGridData) ) {
+        const response = await this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (!this.validateOperationStepsList(this.domain.mfgPlanReportOpStepGridData) ) {
+                return;
+            }
+            if (this.doOtherApprovalsHasStatus()) {
+                //checking lock status of plan associated records
+                let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.planNumber, this.planRevision, this.businessUnit);
+                if (isPlanAssociatedRecordLocked) {
                     return;
                 }
-                if (this.doOtherApprovalsHasStatus()) {
-                    let params = {
-                        "specInstSn":            this.specInstSn,
-                        "planItem":              this.planItem,
-                        "planNumber":            this.planNumber,
-                        "businessUnit":          this.businessUnit,
-                        "itemValue":             this.itemValue,
-                        "gPlanningApprovalType": this.planApprovalType,
-                        "planRevision":          this.planRevision,
-                    };
-                    this.mdManufacturingPlanApprovalService.readyForApproval(params).subscribe(data => {
-                        //console.log(data);
-                        if (data.message) {
-                            if (data.message === "OP_CODE_NOT_ADDED_TO_ROUTING") {
-                                this.generateOpCodeNotInRoutingMessage(data.message, data.opCodesNotInRouting);
-                            } else {
-                                this.showWarningMessage(data.message);
-                            }
-                            if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
-                                this.refreshParentData();
-                            }
-                        } else if (data.gPlanApprResponse && data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
-                            let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
-                            message = message.replace("%1%", data.workOrderList.join(','));
-                            this.showWarningMessage(message).then(res => {
-                                this.refreshParentData();
-                            });
+                if (this.checkForOutdatedPlanAndlockRecord()) {
+                    return;
+                }
+                let params = {
+                    "specInstSn":            this.specInstSn,
+                    "planItem":              this.planItem,
+                    "planNumber":            this.planNumber,
+                    "businessUnit":          this.businessUnit,
+                    "itemValue":             this.itemValue,
+                    "gPlanningApprovalType": this.planApprovalType,
+                    "planRevision":          this.planRevision,
+                };
+                this.mdManufacturingPlanApprovalService.readyForApproval(params).subscribe(data => {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                    if (data.message) {
+                        if (data.message === "OP_CODE_NOT_ADDED_TO_ROUTING") {
+                            this.generateOpCodeNotInRoutingMessage(data.message, data.opCodesNotInRouting);
                         } else {
+                            this.showWarningMessage(data.message);
+                        }
+                        if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
                             this.refreshParentData();
                         }
-                    });
-                } else {
-                    this.showWarningMessage("ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST");
-                }
+                    } else if (data.gPlanApprResponse && data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
+                        let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
+                        message = message.replace("%1%", data.workOrderList.join(','));
+                        this.showWarningMessage(message).then(res => {
+                            this.refreshParentData();
+                        });
+                    } else {
+                        this.refreshParentData();
+                    }
+                });
+            } else {
+                this.showWarningMessage("ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST");
             }
-        });
+        }
     }
 
     cancelPlanApproval () {
         let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_PLAN_APPROVAL');
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (this.checkForOutdatedPlanAndlockRecord()) {
+                    return;
+                }
                 let params  = {
                     "planItem":              this.planItem,
                     "itemValue":             this.itemValue,
@@ -423,6 +453,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
                     "gPlanningApprovalType": this.planApprovalType,
                 };
                 this.mdManufacturingPlanApprovalService.cancelPlanApproval(params).subscribe(data => {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -434,6 +465,9 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     }
 
     addRequirement() {
+        if (this.checkForOutdatedPlanAndlockRecord()) {
+            return;
+        }
         this.addApprovalGrp = true;
         this.reassigneeFindForm.showPersonApprovalFindForm();
     }
@@ -459,6 +493,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
        // angular.element('#findAssigneeModel').modal('hide');
         hideModal("#findAssigneeModel");
         this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params).subscribe(data => {
+            this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
             let message = data.message;
             if (message) {
                 this.showWarningMessage(message);
@@ -554,6 +589,9 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     }
 
     continueMarkApprovalAs(status) {
+        if (this.checkForOutdatedPlanAndlockRecord()) {
+            return;
+        }
         let params = {
             "planNumber":         this.planNumber,
             "planRevision":       this.planRevision,
@@ -562,6 +600,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
             "approvalList":       this.selectedRowDataList
         };
         this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params).subscribe(data => {
+            this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -611,6 +650,9 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     }
 
     addMemoText() {
+        if (this.checkForOutdatedPlanAndlockRecord()) {
+            return;
+        }
         this.setAttachmentBars();
         showModal("#approvalCommentsModel");
        // angular.element('#approvalCommentsModel').modal('show');
@@ -631,6 +673,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
 
             this.mdManufacturingPlanApprovalService.updateApprovalComment(params)
                 .subscribe(data => {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -666,6 +709,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         TipAttachmentBarComponent.cancelAttachmentBars([ this.updateCommentsAttachmentBar ]).then(() => {
             this.memoTextModal = this.memoText;
             this.setOrignalCommentAttachGrpApprOnCancel();
+            this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         });
     }
 
@@ -673,6 +717,11 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
         this.commentsAttachSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
         this.parentObject.attachGrpAppr = this.originalCommentAttachmentGrpAppr;
         this.updatecommentsAttachSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
+        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+    }
+
+    approvalGroupFindFormGridClickCancel(): void {
+        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
     }
 
     saveCommentAttachments(attachmentGrp) {
@@ -812,6 +861,28 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
 
     getApprovedBy(): String {
         return this.selectedRowDataList?.[this.currentSelectedIndex]?.approvedBy ?? "";
+    }
+
+    leanup(eventType, transitionInfo?) {
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
+                    this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+                }
+                break;
+        }
+        return true;
     }
 }
 
