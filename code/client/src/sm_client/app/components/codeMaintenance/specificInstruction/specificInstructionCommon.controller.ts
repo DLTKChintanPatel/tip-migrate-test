@@ -375,11 +375,11 @@ export class SpecificInstructionCommonController extends BaseComponentController
             } else {
                 if (data.specificInstructionList) {
                     this.domain.currentSelectedSpecificInstructionRecord = data.specificInstructionList[0];
-                    let rowIndex = this.domain.specificInstructionGridData.findIndex(rec => rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
+                    let rowIndex = this.domain.specificInstructionGridData.findIndex(rec => rec.specInstSn == this.domain.currentSelectedSpecificInstructionRecord.specInstSn);
                     if ( rowIndex > -1 ) {
                         this.domain.specificInstructionGridData[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord;
                     }
-                    rowIndex = this.domain.currentSpecificInstructionGridResults.findIndex(rec => rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
+                    rowIndex = this.domain.currentSpecificInstructionGridResults.findIndex(rec => rec.specInstSn == this.domain.currentSelectedSpecificInstructionRecord.specInstSn);
                     if ( rowIndex > -1 ) {
                         this.domain.currentSpecificInstructionGridResults[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord;
                     }

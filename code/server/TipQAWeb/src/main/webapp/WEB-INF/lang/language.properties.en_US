@@ -12303,5 +12303,5 @@ CLAUSE_CODE = Clause Code
 SUBST_PART_REV_REQUIRED = Please enter a Substitute Part Revision before continuingLOCAL_TIME=local time
 PLANNED_END_DATE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_PLANNED_START_DATE=Planned End Date must be greater than or equal to Planned Start Date.
 INVALID_LOGIN_CREDENTIAL = Please enter a valid Login ID and Password Combination before continuing
-MFG_PLAN_SAVED_PLAN_REVISION_MISMATCH_MESSAGE=The saved Plan Revision %1% is higher than the Plan Revision you are currently attempting to edit. Please review
+MFG_PLAN_SAVED_PLAN_REVISION_MISMATCH_MESSAGE=The saved Plan Revision %1% is %2% than the Plan Revision you are currently attempting to edit. Please review
 MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE=The Plan Approval Status %1% of the saved Plan Revision does not match the Plan you are attempting ot edit.  Please review

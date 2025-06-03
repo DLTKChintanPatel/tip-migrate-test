@@ -29,12 +29,12 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
     }
 
     recordChanged() {
-        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+        if (!this.domain.newRecord && this.hasPlanRevisionOrApprovalStatusChanged()) {
             this.cancelChanges();
             return;
         }
         this.domain.recordEdited = true;
-        if (this.domain?.currentSelectedRecord?.planNumber > 0) {
+        if (!this.domain.newRecord && this.domain?.currentSelectedRecord?.planNumber > 0) {
             this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         }
     }
@@ -68,34 +68,34 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         return false;
     }
 
-    getLatestManufacturingPlan(isRefreshRecord = false) {
+    async getLatestManufacturingPlan(isRefreshRecord = false) {
         let params: ManufacturingPlanRequestDTO = {
             planNumber: this.domain.currentSelectedRecord.planNumber,
             businessUnit: this.domain.currentSelectedRecord.businessUnit
         }
-        this.angularDataService.getLatestManufacturingPlan(params).pipe(map(response => response.body )).subscribe(data => {
-            if (data.message) {
-                $log.info('Unable to fetch manufacturing latest plan');
-            } else {
-                if (data.manufacturingPlan) {
-                    this.domain.latestManufacturingPlan = lodash.cloneDeep(data.manufacturingPlan);
-                    if (isRefreshRecord) {
-                        this.domain.currentSelectedRecord = data.manufacturingPlan;
-                        let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-                        if (index > -1) {
-                            this.domain.manufacturingPlanListGridData[index] = this.domain.currentSelectedRecord;
-                        }
-        
-                        index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-                        if (index > -1) {
-                            this.domain.manufacturingPlanListGridDataResult[index] = this.domain.currentSelectedRecord;
-                        }
-                        this.domain.currentRecordIndex = index;
-                        this.domain.dispatchEvent('RECORD_REFRESHED');
+        const response = await firstValueFrom(this.angularDataService.getLatestManufacturingPlan(params));
+        const data = response.body;
+        if (data.message) {
+            $log.info('Unable to fetch manufacturing latest plan');
+        } else {
+            if (data.manufacturingPlan) {
+                this.domain.latestManufacturingPlan = lodash.cloneDeep(data.manufacturingPlan);
+                if (isRefreshRecord) {
+                    this.domain.currentSelectedRecord = data.manufacturingPlan;
+                    let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+                    if (index > -1) {
+                        this.domain.manufacturingPlanListGridData[index] = this.domain.currentSelectedRecord;
                     }
+    
+                    index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+                    if (index > -1) {
+                        this.domain.manufacturingPlanListGridDataResult[index] = this.domain.currentSelectedRecord;
+                    }
+                    this.domain.currentRecordIndex = index;
+                    this.domain.dispatchEvent('RECORD_REFRESHED');
                 }
             }
-        })
+        }
     }
 
     hasPlanRevisionOrApprovalStatusChanged(): boolean {
@@ -105,11 +105,13 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         if (isObjectNullOrEmpty(latestPlan)) {
             return false;
         }
-
+        let higherOreLower = 'higher';
         if (latestPlan.planRevision !== currentRecord.planRevision) {
+            higherOreLower = latestPlan.planRevision > currentRecord.planRevision? 'higher': 'lower';
             this.showMismatchWarning(
                 "MFG_PLAN_SAVED_PLAN_REVISION_MISMATCH_MESSAGE",
-                latestPlan.planRevision
+                latestPlan.planRevision.toString(),
+                higherOreLower
             );
             return true;
         }
@@ -125,9 +127,10 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         return false;
     }
 
-    private showMismatchWarning(messageKey: string, valueToReplace: string): void {
+    private showMismatchWarning(messageKey: string, planRevisionOrStatus: string, higherOreLower: string = 'higher'): void {
         const rawMessage = this.getVariMessage(messageKey);
-        this.warningMessage = rawMessage.replace("%1%", valueToReplace);
+        this.warningMessage = rawMessage.replace("%1%", planRevisionOrStatus);
+        this.warningMessage = this.warningMessage.replace("%2%", higherOreLower);
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
