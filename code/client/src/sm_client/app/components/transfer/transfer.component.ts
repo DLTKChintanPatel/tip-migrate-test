@@ -1307,8 +1307,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
     licenseWarnNoClicked(): void {
         hideModal('#licenseWarnOk');
-        const baseUrl = window.location.origin;
-        window.location.href = `${baseUrl}/TipQAWeb/views/login.html`;
+        this.tipSharedService.appDomain.dispatchEvent("LOGOUT");
     }
 
     licenseHandleKeydown(event): void {
