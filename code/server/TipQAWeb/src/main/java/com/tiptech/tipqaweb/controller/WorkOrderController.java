@@ -282,6 +282,30 @@ public class WorkOrderController {
         return response;
     }
 
+    @RequestMapping(value = "/getWOQueryResultWithPagination", method = RequestMethod.PUT)
+    public WorkOrderQueryResponseDTO getWOQueryResultWithPagination(@RequestBody WorkOrderQueryRequestDTO request) {
+        WorkOrderQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmSfeWorkInstructions822", "SNfrmSnConfiguration5",
+                "SNfrmSnSetup482", "SFEfrmWorkOrderPriority822", "SFEfrmGWorkOrders822"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = workOrderService.getWOQueryResultWithPagination(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable th) {
+            response = new WorkOrderQueryResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(th.getMessage(), th);
+            String message = StringUtils.isNotEmpty(th.getMessage()) ? th.getMessage() : th.getClass().getName();
+            response.setMessage(message);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/saveOrUpdateWorkOrderData", method = RequestMethod.PUT)
     public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
         SaveWorkOrderResponseDTO response = null;

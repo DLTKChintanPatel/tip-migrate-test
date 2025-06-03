@@ -802,6 +802,50 @@ public class WorkOrderService {
         response.setWorkOrderQueryResult(workOrderQueryResult);
         return response;
     }
+    public WorkOrderQueryResponseDTO getWOQueryResultWithPagination(WorkOrderQueryRequestDTO req) throws Exception {
+        WorkOrderQueryResponseDTO response = new WorkOrderQueryResponseDTO();
+        String busUnit = req.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
+        List<String> allowedApprovalGroupsList = new ArrayList<>();
+        if(req.isIsFromDashboard() && !isNullorEmpty(req.getDashboardSelectedGroup())){
+            allowedApprovalGroupsList.add(req.getDashboardSelectedGroup());
+        } else {
+            allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        }
+
+        String projectAccessCondition = projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+
+        // Get work order query results with pagination
+        Map<Long, List<WorkOrderQueryResult>> resultMap = workOrderDAO.getWOQueryResultWithPagination(req, buList, allowedApprovalGroupsList,
+                req.isIgnoreWildCard(), projectAccessCondition);
+
+        // Extract total count and work order list from the result map
+        Long totalCount = 0L;
+        List<WorkOrderQueryResult> workOrderQueryResult = new ArrayList<>();
+
+        for (Map.Entry<Long, List<WorkOrderQueryResult>> entry : resultMap.entrySet()) {
+            totalCount = entry.getKey();
+            workOrderQueryResult = entry.getValue();
+            break;
+        }
+
+        // Set pagination info in response
+        response.setTotalCount(totalCount);
+        response.setWorkOrderQueryResult(workOrderQueryResult);
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+
+        // Check if results exceed maximum record count
+        if (totalCount > max && max > 0) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+
+        response.setWorkOrderQueryResult(workOrderQueryResult);
+        return response;
+    }
+
 
     public SaveWorkOrderResponseDTO updateWorkOrder(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();

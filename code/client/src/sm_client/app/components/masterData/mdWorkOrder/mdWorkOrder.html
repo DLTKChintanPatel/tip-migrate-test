@@ -16,19 +16,15 @@
         <label style="font-size: 18px;"> {{vari[0].WORK_ORDER}}</label>
     </div>
     <div class="col-sm-12 col-md-6 col-lg-6">
-        <div class="pull-right">
-            <button id='mdWorkOrderButton1' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()">
-                <i class="glyphicon glyphicon-step-backward noMargin"></i>
-            </button>
-            <button id='mdWorkOrderButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
-                <i class="glyphicon glyphicon-backward noMargin"></i>
-            </button>
-            <button id='mdWorkOrderButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
-                <i class="glyphicon glyphicon-forward noMargin"></i>
-            </button>
-            <button id='mdWorkOrderButton4' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()">
-                <i class="glyphicon glyphicon-step-forward noMargin"></i>
-            </button>
+        <div class="pull-right" id="navbar">
+
+        <tip-nav-bar *ngIf = "!isHidden()"
+                [lang]= "vari[0]"
+                [currentGridState] = "domain.gridStateInfo" 
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigationClicked($event)"
+        ></tip-nav-bar>
             <button id='mdWorkOrderButton5' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowCreate() || domain.screenIsViewOnly == true" [hidden]="!domain.active" (click)="createWorkOrder()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>

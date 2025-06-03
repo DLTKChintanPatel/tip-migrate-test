@@ -10168,6 +10168,10 @@ export class AngularDataService {
         return this.doPut<WorkOrderQueryResponseDTO>('getWOQueryResult', params);
     }
 
+    getWOQueryResultWithPagination(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<WorkOrderQueryResponseDTO>('getWOQueryResultWithPagination', params);
+    }
+
     getSfeWorkOrderPriorityList(params: BaseRequestDTO) {
         return this.doPut<GetSfeWorkOrderPriorityListResponseDTO>("getSfeWorkOrderPriorityList", params);
     }

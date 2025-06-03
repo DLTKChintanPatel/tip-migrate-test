@@ -9,6 +9,8 @@ import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/w
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
+import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
+import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 
 type ApprovalGroupEventType = "WORK_ORDER_CREATE"
                               | "WORK_ORDER_SAVE"
@@ -17,7 +19,7 @@ type ApprovalGroupEventType = "WORK_ORDER_CREATE"
 @Injectable({
     providedIn: 'root'
 })
-export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,any> implements DomainInterface {
+export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultMod,ApprovalGroupEventType> implements DomainInterface {
 
     mapSource: DataSource;
     woData: WoDataType;
@@ -47,6 +49,7 @@ export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,
     fracasIdentifierList: string[];
     gWarehouseList: string[];
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    query: QueryBuilderQueryType;
     
     constructor() {
         super();
@@ -112,6 +115,9 @@ export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,
     getWorkOrderNotesData (): WorkOrderNotesResponseDTO {
         return this.workOrderNotesData;
     }
+    initGridStateInfo() {
+		this.resetGridStateInfo("workOrder");
+	}
 
     clear (): void {
     
@@ -129,6 +135,7 @@ export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,
         this.loadPriorityList = true;
         this.allAttachmentBarComponents = [];
         this.workInstructions = {};
+        this.initGridStateInfo();
     }
 
 
