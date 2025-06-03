@@ -1836,7 +1836,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                                 this.poValidationFailure();
                             }
                         }
-                    } else {
+                    } else if (message != "PART_NOT_FOUND") {
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
