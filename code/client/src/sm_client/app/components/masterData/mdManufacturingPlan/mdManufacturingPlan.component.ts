@@ -219,6 +219,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
         this.domain.isScreenReadOnly = this.checkScreenReadOnly();
+        this.getLatestManufacturingPlan();
         this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
 
@@ -412,18 +413,27 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         );
     }
 
-    updatePlanClick() {
-        this.messageDialogBoxService.show(this.getVariMessage("YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"),
-            this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.updatePlanRevision().then(()=>{
-                    this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
-                });
+    async updatePlanClick() {
+        const result = await this.messageDialogBoxService.show(
+            this.getVariMessage(
+              "YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"
+            ),
+            this.enums.MESSAGE_DIALOG_BOX.YESNO
+        );
+        
+        if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            await this.getLatestManufacturingPlan();
+            if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+                return;
             }
-        });
+            this.updatePlanRevision().then(()=>{
+                this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+            });
+        }
     }
 
     updatePlanRevision() {
+        this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         let params = {
             "planNumber":   this.domain.currentSelectedRecord.planNumber,
             "planRevision": this.domain.currentSelectedRecord.planRevision,
@@ -431,12 +441,14 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         };
         return new Promise( resolve => { this.mdManufacturingPlanService.updateManufacturingPlanForMfg(params)
             .subscribe(data => {
+                this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
                     this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                     this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                     if (previousPlanIndex != -1) {
                         this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
@@ -458,19 +470,21 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             if (isPlanAssociatedRecordLocked) {
                 return;
             }
+            await this.getLatestManufacturingPlan();
             if (this.hasPlanRevisionOrApprovalStatusChanged()) {
                 return;
             }
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.clearFlags();
                 this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
-                
+                this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 let params = {
                     "manufacturingPlan": this.domain.currentSelectedRecord,
                     "businessUnit":      this.userData.businessUnit
                 };
 
                 this.mdManufacturingPlanService.cancelManufacturingPlanRevision(params).subscribe(data => {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                     if (data.message) {
                         this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -480,6 +494,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                         }
                         this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                         if (previousPlanIndex != -1) {
                             this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);

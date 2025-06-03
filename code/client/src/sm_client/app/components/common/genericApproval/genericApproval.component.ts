@@ -592,7 +592,14 @@ export class GenericApprovalComponent extends BaseComponentController implements
          this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
+    showWarningMessageAndUnlock(message: string): void {
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+			this.unlockGenericRecord();
+		});
+   }
+
     validateApproval(status: string): void {
+        this.lockGenericRecord();
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
@@ -602,7 +609,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.gaApprovalsService.validateApprovedGrp(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.showWarningMessage(data.message);
+                    this.showWarningMessageAndUnlock(data.message);
                 } else {
                     if (data.isValid == true) {
                         this.markApprovalAs(status);
@@ -612,7 +619,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             showModal("#changeApprovalModel");
                         } else {
                             let message = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.showWarningMessageAndUnlock(message);
                         }
                     }
                 }
@@ -658,11 +665,14 @@ export class GenericApprovalComponent extends BaseComponentController implements
         } else if (status == "N/A") {
             message = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
         }
+        this.lockGenericRecord();
         message = message.replace("%1%", this.selectedRowData.approvedBy);
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.continueMarkApprovalAs(status);
+                } else {
+                    this.unlockGenericRecord();
                 }
             });
 
@@ -670,7 +680,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     continueMarkApprovalAs(status: string): void {
-        this.lockGenericRecord();
         let params: CreateUpdatePlanApprovalRequestDTO = {
             "planNumber":         this.planNumber,
             "planRevision":       this.planRevision,
@@ -719,6 +728,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
+                            this.unlockGenericRecord();
                             this.changeAppr();
                         } else {
                             let message = this.getVariMessage(data.message);
@@ -732,6 +742,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                                 });
                         }
                     } else {
+                        this.unlockGenericRecord();
                         this.changeAppr();
                     }
                 });
@@ -748,7 +759,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 .subscribe( data => {
                     $log.info( 'Received: ', data );
                     if (data.message) {
-                        this.showWarningMessage(data.message);
+                        this.showWarningMessageAndUnlock(data.message);
                         this.apprModelClear();
                     } else {
                         if (data.isValid == true) {

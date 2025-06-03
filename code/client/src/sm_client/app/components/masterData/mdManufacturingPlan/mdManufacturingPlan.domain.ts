@@ -40,7 +40,7 @@ const AP = new WeakMap();
 export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturingPlanEventTypes, any> implements DomainInterface, RecordLock{
     
     currentSelectedRecord : any;
-    latestManufacturingPlan: GManufacturingPlan;
+    latestManufacturingPlan: ManufacturingPlanDTO;
     recordEdited: boolean;
     isScreenReadOnly: boolean;
     newRecord: boolean;

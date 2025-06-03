@@ -149,6 +149,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             } else if (data.gManufacturingPlan) {
                 lodash.merge(this.domain.currentSelectedRecordOriginalData, data.gManufacturingPlan);
                 lodash.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
+                this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
                 this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
             }
         });
@@ -400,6 +401,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 if (this.checkForOutdatedPlanAndlockRecord()) {
                     return;
                 }
+                this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 let params = {
                     "specInstSn":            this.specInstSn,
                     "planItem":              this.planItem,
@@ -443,6 +445,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 if (this.checkForOutdatedPlanAndlockRecord()) {
                     return;
                 }
+                this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 let params  = {
                     "planItem":              this.planItem,
                     "itemValue":             this.itemValue,
@@ -468,6 +471,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         if (this.checkForOutdatedPlanAndlockRecord()) {
             return;
         }
+        this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         this.addApprovalGrp = true;
         this.reassigneeFindForm.showPersonApprovalFindForm();
     }
@@ -513,6 +517,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             return;
         }
         this.currentSelectedIndex = index;
+        this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         let params = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
@@ -523,6 +528,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 } else {
                     if (data.isValid == true) {
                         this.validateApproval(status, this.currentSelectedIndex + 1);
@@ -552,6 +558,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 .subscribe(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
+                        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                         this.showWarningMessage(data.message);
                         this.apprModelClear();
                     } else {
@@ -577,6 +584,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         } else if (status == "N/A") {
             message = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
         }
+        this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         let uniqueResult = "";
         uniqueResult = [ ... new Set(this.selectedRowDataList.map(row => row.approvedBy)) ].join(',');
         message = message.replace("%1%", uniqueResult);
@@ -584,6 +592,8 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             .then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.continueMarkApprovalAs(status);
+                } else {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 }
             });
     }
