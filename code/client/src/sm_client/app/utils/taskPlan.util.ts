@@ -4,6 +4,7 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TaskPlanUtilParamsType } from "./utilTypes";
+import { GridHelper } from "../components/tipBasicComponents/grid/gridHelper.util";
 
 export default class TaskPlanUtil {
     constructor() {}
@@ -88,5 +89,33 @@ export default class TaskPlanUtil {
             }
         }
         return true;
+    }
+
+    static isDeleteDisabledForSingleSelection(dataGrid: any, isScreenViewOnly: boolean): boolean {
+        return isScreenViewOnly || this.isSelectedTaskCompleted(dataGrid);
+    }
+
+    static isTaskViewOnly<T extends { taskComplete?: string }>(row: T, isScreenViewOnly: boolean): boolean {
+        return isScreenViewOnly || this.isTaskCompleted(row);
+    }
+
+    static isSelectedTaskViewOnly(dataGrid: GridComponent, isScreenViewOnly: boolean): boolean {
+        return isScreenViewOnly || this.isSelectedTaskCompleted(dataGrid);
+    }
+
+    static isTaskEditable<T extends { taskComplete?: string }>(row: T, isScreenReadOnly: () => boolean): boolean {
+        return !isScreenReadOnly() && !this.isTaskCompleted(row);
+    }
+
+    static isSelectedTaskCompleted<T extends { taskComplete?: string }>(dataGrid: any): boolean {
+        let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
+        if (selectedRowsData.length === 0) {
+            return false;
+        }
+        return this.isTaskCompleted(selectedRowsData[0]);
+    }
+
+    static isTaskCompleted<T extends { taskComplete?: string }>(row: T): boolean {
+        return row?.taskComplete === 'T';
     }
 }

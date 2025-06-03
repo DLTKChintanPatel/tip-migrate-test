@@ -36,6 +36,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
 
 export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     maxRiskImpact?: string;
@@ -76,6 +77,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     dateExtendedRecordIndex: number;
     isRowFocusedAfterWarning: boolean;
+    editableColumns: string[] = [];
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -159,7 +161,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
         this.taskDescriptionComment = {
             "id":            "taTask",
-            "isReadOnly":    this.isScreenViewOnly,
+            "isReadOnly":    this.isSelectedTaskViewOnly(),
             "dataSource":    this,
             "bindValue":     "taskDescText",
             "ngChangeEvent": this.updateTaskDescriptionText
@@ -178,6 +180,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     getRskTaskPlanGridConfig(): TipGridConfig<RskTaskPlanDTO> {
         let gridConfig: TipGridConfig<RskTaskPlanDTO> = GridComponent.getGridDefaultConfig(this.rskTaskPlanGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.rskTaskPlanService.getRskTaskPlanGridColumns(this.vari[0], this);
+        this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit,
@@ -257,6 +260,10 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
 
+            if (e.data && this.isTaskCompleted(e.data)) {
+                e.cancel = true;
+                return;
+            }
             if (e.data) {
                 if (e.column.dataField == 'dateExtended' && !e.data.dateActionDue) {
                     e.cancel = true;
@@ -270,6 +277,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            this.taskDescriptionComment.isReadOnly = this.isSelectedTaskViewOnly();
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowKeys.length > 0) {
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
@@ -308,8 +316,17 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             this.lockRskRecord(this.rskRecord.rsksn);
         };
 
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data" && e.data) {
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+            }
+        };
+
         gridConfig.onCellClick = (e) => {
-            e.component.selectRowsByIndexes([e.rowIndex]);
+            if(e.data) {
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+                e.component.selectRowsByIndexes([e.rowIndex]);
+            }
         };
 
         gridConfig.customizeColumns = (columns) => {
@@ -1273,5 +1290,29 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 break;
         }
         return true;
+    }
+
+    deleteDisable(): boolean {
+        return TaskPlanUtil.isDeleteDisabledForSingleSelection(this.rskTaskPlanGrid, this.isScreenViewOnly);
+    }
+  
+    isTaskViewOnly(row: RskTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskViewOnly(row, this.isScreenViewOnly);
+    }
+  
+    isSelectedTaskViewOnly(): boolean {
+        return TaskPlanUtil.isSelectedTaskViewOnly(this.rskTaskPlanGrid, this.isScreenViewOnly);
+    }
+  
+    isTaskEditable(row: RskTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskEditable(row, () => this.isScreenReadOnly());
+    }
+  
+    isSelectedTaskCompleted(): boolean {
+        return TaskPlanUtil.isSelectedTaskCompleted<RskTaskPlanDTO>(this.rskTaskPlanGrid);
+    }
+  
+    isTaskCompleted(row: RskTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskCompleted(row);
     }
 }
