@@ -429,8 +429,30 @@ export class GridHelper extends TipDxListHelper{
         if (!columns || columns.length === 0) {
             return [];
         }
-        return columns
-            .filter(col => col?.allowEditing !== false && col?.dataField)
-            .map(col => col.dataField);
+        let result: string[] = [];
+        this.getNestedEditableColumns(columns, result);
+        return result;
+    }
+  
+    private static getNestedEditableColumns(columns: any[], result: string[]): void {
+        for (let col of columns) {
+            if (col.columns) {
+                this.getNestedEditableColumns(col.columns, result);
+            } else if (col?.allowEditing !== false && col?.dataField) {
+                result.push(col.dataField);
+            }
+        }
+    }
+
+    static getSelectedRowsData<T>(gridComponent: GridComponent): T[] {
+        if (!gridComponent) {
+            return [];
+        }
+        let dataGrid = gridComponent.getGridInstance?.();
+        if (dataGrid) {
+            let selectedRows = dataGrid.getSelectedRowsData();
+            return selectedRows || [];
+        }
+        return [];
     }
 }
