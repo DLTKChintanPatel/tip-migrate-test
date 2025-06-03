@@ -89,9 +89,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     massReverseEnable: boolean;
     pwAdminLoaded: Promise<boolean>;
 	ncListGridCustomStore: CustomStore;
-	isExporting: boolean = false;
-    lastSelectedRow: any;	
-	selectionUpdated: boolean = false;
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     needRefreshForFormatting: boolean;
 
@@ -174,18 +171,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.previousState = fromState;
 
 		this.domain.gridStateInfo.listQueryInitiated  = false;
-		this.selectionUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
         }
-
-		if(!isNullOrUndefined(this.domain.getSelectedListRow()) && !fromState.includes('nclist'))
-		{
-			this.lastSelectedRow = this.domain.getSelectedListRow();
-		}
 
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             let ncTypeCode = this.domain.ncData.ncType;

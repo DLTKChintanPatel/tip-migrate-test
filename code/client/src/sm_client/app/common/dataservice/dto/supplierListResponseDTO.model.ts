@@ -4,4 +4,5 @@ export interface SupplierListResponseDTO extends BaseDTO {
     supplierListResponseDTO?: SupplierListResultDTO[];
     businessUnit?: string;
     activateSupplierBySiteCode?: string;
+    totalCount?: number;
 }
