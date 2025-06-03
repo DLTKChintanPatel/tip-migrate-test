@@ -152,12 +152,12 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         super.setupDomainValues(rowData);
         super.setHeaderInfo(rowData);
         GridHelper.scrollToSelectedListRowStandard(this.getGridInstance(), rowData[this.domain.getKeyName()]);
-        if (navigateToPage) {
-            this.getSrSetupRecord(rowData).then(data => {
-                this.domain.setSrSetup(data);
+        this.getSrSetupRecord(rowData).then(data => {
+            this.domain.setSrSetup(data);
+            if (navigateToPage) {
                 this.navigateToFirstAvailable(rowData);
-            });
-        }
+            }
+        });
     }
     
     loadListGridBasedOnPreviousActions(): void {
