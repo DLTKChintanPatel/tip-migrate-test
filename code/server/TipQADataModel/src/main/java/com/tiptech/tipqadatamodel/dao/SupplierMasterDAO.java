@@ -221,10 +221,11 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append(" LEFT JOIN SR_VENDOR_RATE").append(getNolockString());
         sql.append(" ON SR_VENDOR_RATE.v_number = G_VENDOR.V_NUMBER  \n");
         sql.append(" and SR_VENDOR_RATE.business_unit = G_VENDOR.BUSINESS_UNIT  \n");
-        sql.append(" and SR_VENDOR_RATE.R_YR = (select MAX(R_YR) from SR_VENDOR_RATE \n")
-                .append("where v_number = SR_VENDOR_RATE.V_NUMBER and BUSINESS_UNIT = SR_VENDOR_RATE.BUSINESS_UNIT) \n");
-        sql.append(" and SR_VENDOR_RATE.R_MNT = (select MAX(R_MNT) from SR_VENDOR_RATE \n")
-                .append("where v_number = SR_VENDOR_RATE.V_NUMBER and BUSINESS_UNIT = SR_VENDOR_RATE.BUSINESS_UNIT and r_yr = SR_VENDOR_RATE.r_yr) \n");
+        sql.append(" and SR_VENDOR_RATE.R_YR = (select MAX(svr1.R_YR) from SR_VENDOR_RATE svr1 \n")
+                .append("where svr1.v_number = SR_VENDOR_RATE.V_NUMBER and svr1.BUSINESS_UNIT = SR_VENDOR_RATE.BUSINESS_UNIT) \n");
+        sql.append(" and SR_VENDOR_RATE.R_MNT = (select MAX(svr2.R_MNT) from SR_VENDOR_RATE svr2\n")
+                .append("where svr2.v_number = SR_VENDOR_RATE.V_NUMBER and svr2.BUSINESS_UNIT = SR_VENDOR_RATE.BUSINESS_UNIT \n")
+                .append("and svr2.r_yr = SR_VENDOR_RATE.r_yr) \n");
         if (siteCodeActivated) {
             sql.append("and SR_VENDOR_RATE.site_code = G_VENDOR_SITES.SITE_CODE \n");
         }

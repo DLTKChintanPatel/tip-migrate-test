@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
@@ -206,6 +207,9 @@ import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import com.tiptech.tipqaservices.dto.VendorContactInfoRequestDTO;
+import com.tiptech.tipqaservices.dto.DynamicReportColumnDTO;
+import com.tiptech.tipqaservices.dto.DynamicReportDataDTO;
+import com.tiptech.tipqaservices.dto.DynamicReportRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -214,6 +218,11 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+
+import java.math.RoundingMode;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -296,6 +305,9 @@ public class SupplierMasterService {
 
     @Autowired
     private GVendorSubtiersDAO gVendorSubtierDAO;
+
+    @Autowired
+    private DynamicReportService dynamicReportService;
 
     @Autowired
     private MemoService memoService;
@@ -2570,12 +2582,85 @@ public class SupplierMasterService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterReport" + File.separator + "supplierMaster.jasper";
-        if ("allSmInCq".equals(request.getReportOption()) && !request.isIncludeAllInOneReport()) {
+        if ("listOfAllSm".equals(request.getReportOption())) {
+            response = this.generateDynamicSupplierListReport(request);
+        } else if (("allSmInCq".equals(request.getReportOption()) || "allSelectedSm".equals(request.getReportOption()))
+                && !request.isIncludeAllInOneReport()) {
             response = this.fillJasperReportForAllSupplier(compiledReportFilePath, request);
         } else {
             response = this.fillSupplierMasterReport(compiledReportFilePath, request);
         }
         return response;
+    }
+
+    private ReportResponseDTO generateDynamicSupplierListReport(GVendorRequestDTO request)  {
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        try {
+            DynamicReportRequestDTO dynamicRequest = new DynamicReportRequestDTO();
+            dynamicRequest.setReportHeader("Supplier Master List Report");
+            dynamicRequest.setReportFooter("Rating information is based on the 3 Month Blended Ratings");
+
+            List<DynamicReportColumnDTO> columns = new ArrayList<>();
+            columns.add(new DynamicReportColumnDTO("supplier", "Supplier", "string"));
+            columns.add(new DynamicReportColumnDTO("supplierName", "Supplier Name", "string"));
+            columns.add(new DynamicReportColumnDTO("supplierStatus", "Supplier Status", "string"));
+            columns.add(new DynamicReportColumnDTO("siteCode", "Site Code", "string"));
+            columns.add(new DynamicReportColumnDTO("quality3Month", "Quality Rating", "bigdecimal"));
+            columns.add(new DynamicReportColumnDTO("delivery3Month", "Delivery Rating", "bigdecimal"));
+            columns.add(new DynamicReportColumnDTO("lastReceipt", "Date Last Received", "string"));
+
+            dynamicRequest.setColumns(columns);
+            dynamicRequest.setData(getReportData(request.getSmListJson()));
+
+            JasperPrint jasperPrint = dynamicReportService.createDynamicTableReport(dynamicRequest);
+            if (jasperPrint != null) {
+                reportService.exportToPdf(jasperPrint, response, "Supplier Master List Report.pdf");
+            } else {
+                response.setMessage("Failed to generate Supplier Master List Report");
+            }
+        } catch (Exception e) {
+            response.setMessage("Error generating report: " + e.getMessage());
+        }
+
+        return response;
+    }
+
+    private List<DynamicReportDataDTO> getReportData(String smListJson) throws JsonProcessingException {
+        List<DynamicReportDataDTO> reportData = new ArrayList<>();
+        ObjectMapper mapper = new ObjectMapper();
+        List<SupplierListResultDTO> smDetailList = mapper.readValue(smListJson, new TypeReference<>() {});
+
+        for (SupplierListResultDTO supplier : smDetailList) {
+            Map<String, Object> rowData = new HashMap<>();
+            rowData.put("supplier", supplier.getSupplier());
+            rowData.put("supplierName", supplier.getSupplierName());
+            rowData.put("supplierStatus", supplier.getSupplierStatus());
+            rowData.put("siteCode", supplier.getSiteCode());
+
+            BigDecimal quality3Month = supplier.getQuality3Month();
+            if (quality3Month != null) {
+                quality3Month = quality3Month.setScale(2, RoundingMode.HALF_UP);
+            }
+            rowData.put("quality3Month", quality3Month);
+
+            BigDecimal delivery3Month = supplier.getDelivery3Month();
+            if (delivery3Month != null) {
+                delivery3Month = delivery3Month.setScale(2, RoundingMode.HALF_UP);
+            }
+            rowData.put("delivery3Month", delivery3Month);
+
+            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+            String lastReceipt = "";
+            if(supplier.getLastReceipt() != null) {
+                lastReceipt = df.format(supplier.getLastReceipt());
+            }
+            rowData.put("lastReceipt", lastReceipt);
+
+            reportData.add(new DynamicReportDataDTO(rowData));
+        }
+
+        return reportData;
     }
 
     public ReportResponseDTO fillJasperReportForAllSupplier(String compiledReportFilePath, GVendorRequestDTO request) throws JRException, SQLException, IOException, IllegalAccessException {

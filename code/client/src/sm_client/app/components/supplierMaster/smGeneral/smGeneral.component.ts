@@ -412,7 +412,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "dataSource":     this.smRecord,
                 "bindValue":      "supplier",
                 "ngChangeEvent":  this.dataModified.bind(this),
-                "helpdoc_key":    "SUPPLIER"
+                "helpdoc_key":    "SUPPLIER",
+                "maxlength":      30
             },
             {
                 "id":                  "parentSupplierID",
@@ -459,7 +460,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "dataSource":     this.smRecord,
                 "bindValue":      "supplierName",
                 "ngChangeEvent":  this.dataModified.bind(this),
-                "helpdoc_key":    "SUPPLIER_NAME"
+                "helpdoc_key":    "SUPPLIER_NAME",
+                "maxlength":      80
             },
             {
                 "id":                "subtierType",
