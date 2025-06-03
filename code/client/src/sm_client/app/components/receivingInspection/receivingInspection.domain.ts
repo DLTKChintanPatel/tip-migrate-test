@@ -55,7 +55,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "RECORD_REFRESHED"
 | "LOAD_CRITERIA_BEFORE_INITIATE"
 | "START_RI_INITIATION"
-| "COMPLETE_RI_INITIATION";
+| "COMPLETE_RI_INITIATION"
+| "REFRESH_UI_FIELD_STATES";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -351,30 +352,26 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     setFlagChange(value) {
-        // During initiation, allow edit mode for all records including Source Inspection
-        if (this.isInitiationStarted) {
+        // During initiation, allow edit mode for all records
+        if (this.isInitiationStarted || this.isPendingInitialization) {
             this.recordIsEdited = value;
-            
-            // Still make sure Source Inspection records are not read-only
-            if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S' && 
-                this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
-                this.isScreenReadOnly = false;
-            }
-        } 
-        // Special behavior for Source Inspection with status "S" (outside of initiation)
-        else if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S' && 
-            this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
-            // Force Source Inspection records with status S to always be:
-            // 1. Editable (not read-only)
             this.isScreenReadOnly = false;
-            // 2.(no save/cancel buttons)
-            this.recordIsEdited = false;
+        }
+        else if (this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
+           
+            this.isScreenReadOnly = false;
+            //source inspection also needs to be edited 2nd June changed this.recordIsEdited = false to value
+            this.recordIsEdited = value;
+            // if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S') {
+                
+            // } else {
+            //     this.recordIsEdited = value;
+            // }
         } else {
             // Normal behavior for all other records
             this.recordIsEdited = value;
         }
     }
-
     
     getOriginalKeyDataGridResult(){
         this.keyDataCurrentData
