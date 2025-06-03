@@ -228,15 +228,26 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     validateRequestData(): boolean {
-        if (this.domain.currentSupplier.supplier && this.processReport.reportOption == reportOptionEnum.SELECTED_CUR_SM) {
-            return true;
-        } else if (!this.domain.gridStateInfo?.totalCount) {
-            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
-        } else if (!this.domain.getAllSelectedListRows()?.length && this.processReport.reportOption == reportOptionEnum.ALL_SELECTED_SM) {
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == reportOptionEnum.SELECTED_CUR_SM;
+        const isPrintSelectedRecords = reportOption == reportOptionEnum.ALL_SELECTED_SM;
+        const isPrintAllRecords =
+            reportOption == reportOptionEnum.ALL_SM_IN_CQ ||
+            reportOption == reportOptionEnum.LIST_OF_ALL_SM;
+        const noCurrentRecord = !this.domain.currentSupplier?.supplier;
+        const noSelectedRows = !this.domain.getAllSelectedListRows()?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
             this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
+
+        if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
         return true;
     }
 
