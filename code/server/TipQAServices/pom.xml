@@ -202,7 +202,6 @@
             <groupId>org.apache.xmlgraphics</groupId>
             <artifactId>batik-all</artifactId>
             <version>1.17</version>
-<!--            <type>pom</type>-->
         </dependency>
         <dependency>
             <groupId>org.apache.poi</groupId>
