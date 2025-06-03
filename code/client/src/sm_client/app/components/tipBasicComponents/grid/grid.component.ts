@@ -319,11 +319,11 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 
 		config.onExporting = (e) => {
-			if (!e.component.getVisibleRows()?.length) {
-				this.messageDialogBoxService.show("NO_DATA_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
-				e.cancel = true;
-			} else if (e.selectedRowsOnly && !e.component.getSelectedRowKeys?.length) {
+			if (e.selectedRowsOnly && !e.component.getSelectedRowKeys()?.length) {
 				this.messageDialogBoxService.show("RECORD_SELECTION_REQUIRED_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
+				e.cancel = true;
+			} else if (!e.component.getVisibleRows()?.length) {
+				this.messageDialogBoxService.show("NO_DATA_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
 				e.cancel = true;
 			} else {
 				GridHelper.handleExporting(e, (value) => this.isExporting = value);
