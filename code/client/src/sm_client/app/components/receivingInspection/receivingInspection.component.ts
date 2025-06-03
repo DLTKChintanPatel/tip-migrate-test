@@ -384,8 +384,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
             
-            // Show loading or lock UI during the operation
-            this.domain.isScreenReadOnly = true;
             
             this.receivingInspectionService.riReverseRiRecord(params)
                 .subscribe(data => {
@@ -403,14 +401,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         this.domain.riIdentRec.riRecord.inspStatus = "W";
                     }
                     
-                    // Reset UI state to match "W" status
-                    this.domain.isScreenReadOnly = true; // Make fields read-only
                     this.domain.recordIsEdited = false;  // Hide save/cancel buttons
                     this.domain.originalCriteriaGridData = [];  // Clear criteria data
                     this.domain.RICriteriaListData = [];
                     
                     // Notify components that the record has changed
                     this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
+                    
                 });
         }
         
@@ -922,6 +919,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         params_.skipUsingSourceInspection = this.skipUsingSourceInspection;
         params_.skipUsingCertifiedSupPart = this.skipUsingCertifiedSupPart;
         params_.sourceInspectionUsed = this.sourceInspectionUsed;
+        if(this.domain.modifiedRiIdentRec?.userAcceptedWarnings &&  this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0){
+            params_.userAcceptedWarnings = this.domain.modifiedRiIdentRec.userAcceptedWarnings;
+        }
         console.log("doSkipLot params: ", params_);
         this.domain.skipLotParamsCashed = params_;
         this.receivingInspectionService.skipRiInspect(params_).subscribe(result => {
@@ -1050,10 +1050,15 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     this.domain.isScreenReadOnly = false;
                     this.domain.setFlagChange(true); // Show save/cancel buttons
                     this.domain.isPendingInitialization = true; // Track initialization state across tab navigation
-                    // this.domain.previewCriteria = false;
-                    // this.domain.isInitiationStarted = false;
-                    // Notify UI that status has changed
                     
+                    // Immediately notify identification component to update field readonly status
+                    this.domain.dispatchEvent('REFRESH_UI_FIELD_STATES');
+                    
+                    // Also force change detection to update button states immediately
+                    setTimeout(() => {
+                        // This ensures that the UI updates are reflected immediately
+                        this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
+                    }, 0);
                 }
                 
                 if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
