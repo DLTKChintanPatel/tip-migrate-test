@@ -402,7 +402,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(256);
-        sql.append("select APPROVAL_GROUP from G_APPR_GROUPS_TO_LOGIN_REL").append(getNolockString()).append("\n");
+        sql.append("select APPROVAL_GROUP from G_APPR_GROUPS_TO_LOGIN_REL").append(getNolockString());
         sql.append("where (LOGINID = :loginId) \n");
         sql.append("and BUSINESS_UNIT = :businessUnit \n");
         sql.append("and APPLIES_TO_MODULE = 'SFE' \n");
