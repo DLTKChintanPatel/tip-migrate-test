@@ -214,7 +214,8 @@ public class PaginationUtilDAO extends BaseDAO {
 
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
-            String filterValue = getFilterValue(operator, filterOptions.get(2));
+            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
             if ("contains".equals(operator)) {
                 baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ");
             } else {
@@ -299,7 +300,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
-    private String getFilterValue(String operator, JsonNode filterValueNode) {
+    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
@@ -310,7 +311,7 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values
-            String value = normalizeDateString(filterValueNode.asText(), false);
+            String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
