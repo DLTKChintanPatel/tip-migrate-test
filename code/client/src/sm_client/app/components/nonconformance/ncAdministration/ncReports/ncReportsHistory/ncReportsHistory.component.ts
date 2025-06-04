@@ -33,6 +33,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncHistoryReportRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
 	selector: 'nc-reports-history',
@@ -196,6 +197,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         let dateDifference = this.validateDateRange(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         if (dateDifference >= 0) {
             this.chooseDownloadReportType();
