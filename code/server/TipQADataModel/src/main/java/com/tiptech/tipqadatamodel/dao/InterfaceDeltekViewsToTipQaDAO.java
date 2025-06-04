@@ -15,9 +15,11 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -265,7 +267,15 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> hostItemMasters;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
             if (!agentOptions.companyID.isEmpty()) {
                 query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
             }
@@ -1281,7 +1291,14 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
 
             session = sessionFactoryDeltek.openSession();
 
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
 
             String[] poLineTypes = agentOptions.pOLineTypes.split(";");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
@@ -1345,7 +1362,15 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(" AND PO_LN_CLAUSE_TIME_STAMP > :poLineClauseTimeStamp ");
 
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
 
             String[] poLineTypes = agentOptions.pOLineTypes.split(";");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
@@ -1380,7 +1405,15 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(" AND HOST_LAST_MODIFIED_DATE > :stdTextTimeStamp ");
 
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
 
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
@@ -1436,7 +1469,15 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         List<Object[]> hostProjects;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
             query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
             if (agentOptions.allowOrgIdFilteringProject) {
                 setOrganizationIdFilterParameter(agentOptions, query);
@@ -1525,7 +1566,15 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         List<Object[]> hostReceivers;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
             addHostOrganizationQueryParamValue(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
             if(poLineTypes != null && poLineTypes.length > 0  && !"".equals(poLineTypes[0])) {
@@ -1879,7 +1928,14 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         try {
             session = sessionFactory.openSession();
 
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
             if (!agentOptions.companyID.isEmpty()) {
                 query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
             }

@@ -189,6 +189,8 @@ public class SqlSecurityUtil {
             case "exec":
             case "execute":
                 return query.matches(".*\\b(exec|execute)\\s+\\w+.*");
+            case "sp_":
+                return query.matches("^sp_.*");
             default:
                 // For other keywords, use simple contains check
                 return query.contains(keyword);

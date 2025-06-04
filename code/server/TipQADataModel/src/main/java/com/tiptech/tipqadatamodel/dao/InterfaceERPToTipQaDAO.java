@@ -3,8 +3,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.query.NativeQuery;
@@ -189,7 +191,14 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         List<String> hostRecords;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
             hostRecords = query.list();
 
             if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {
