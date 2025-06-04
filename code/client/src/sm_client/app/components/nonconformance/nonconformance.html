@@ -463,8 +463,8 @@
                 <h5 class="modal-title text-center">{{vari[0].NC_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button id='nonconformanceButton49' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button id='nonconformanceButton50' type="button" style="margin-left: 10px;" [disabled]="!reportTypeList || reportTypeList.length == 0" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
-                    <button id='nonconformanceButton51' type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || reportTypeList.length == 0 || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <button id='nonconformanceButton50' type="button" style="margin-left: 10px;" [disabled]="!reportTypeList" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='nonconformanceButton51' type="button" class="btn-sm btn-primary" [disabled]="!reportTypeList || processReport.useEmail" (click)="downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                     <!-- <input id='nonconformance4' type="checkbox" [(ngModel)]="processReport.showPrinterOptions"/>
                     <label>{{vari[0].SHOW_PRINTER_OPTIONS}}</label> -->
                 </div>

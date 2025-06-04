@@ -733,7 +733,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (isNullOrUndefinedOrOnlySpaces(this.userData.businessUnit)
             || (reportType == "Report" && ["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption) && !this.domain?.lastQuery?.queryType)
             || (("selectedCurNc" == this.processReport.reportOption || reportType == "Label") && !this.domain.headerInfo.ncsn)
-            || ("selectedNc" == this.processReport.reportOption && listNullOrEmpty(this.domain.allSelectedListRows))
+            || (reportType == "Report" && "selectedNc" == this.processReport.reportOption && listNullOrEmpty(this.domain.allSelectedListRows))
         ) {
             isValid = false;
         }
