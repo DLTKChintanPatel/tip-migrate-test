@@ -1425,7 +1425,6 @@ public class ReceivingDAO extends BaseDAO {
         String lockString = "";
         String currentDate = "";
 
-        //test purpose - delete it after testing
         if(loadOptions == null) {
             loadOptions = new HashMap<>();
         }
