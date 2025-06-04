@@ -11011,24 +11011,17 @@ public class ReceivingInspectionService {
 
     public ReportResponseDTO getFaiReport(RiFaiReportRequestDTO req) throws Exception {
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevB" + File.separator + "as9102RevB.jasper";
-
         List<as9102DTO> recList =  receivingDAO.getAs9102InitialData(req, buList);
         if (recList.isEmpty()) {
             throw new IllegalStateException("AS9102_NOT_FOUND_FOR_SEARCH");
         }
 
         GSetup gSetup = gSetupDAO.getGSetup("WEB");
-
-        String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
-                "as9102RevB";
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevC" + File.separator + "as9102RevC.jasper";
+        String tempName = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "as9102RevC";
         //File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
-        String strDate = getCurrentLocalDateTimeStamp();
-        String zipFileName = "as9102RevBreport";
-        String zipName = zipFileName + "_" + strDate;
-
+        String zipName = "as9102RevCreport_" + getCurrentLocalDateTimeStamp();
         List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
 
         for (as9102DTO rec : recList) {
@@ -11037,14 +11030,11 @@ public class ReceivingInspectionService {
             AttachmentManager attachMgr = new AttachmentManager();
             JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, orgiginationBusinessUnit);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdf(jasperPrint, responsePdf,
-                    rec.getName() + "_" + "As9102Report.pdf");
+            reportService.exportToPdf(jasperPrint, responsePdf, rec.getName() + "_" + "As9102Report.pdf");
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 
-        ReportResponseDTO response = reportService.triplesToReportResponse(tempName, zipName, reports);
-
-        return response;
+        return reportService.triplesToReportResponse(tempName, zipName, reports);
     }
 
     public RiRecordResponseDTO getRiRecord(RiRecordRequestDTO request) {

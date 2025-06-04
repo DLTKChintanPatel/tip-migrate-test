@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.4641000000000008"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="descriptionLabel" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
@@ -64,7 +65,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
 			</textField>
@@ -140,7 +141,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Cause Comments"]]></textFieldExpression>
 			</textField>
@@ -168,7 +169,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames1} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Attachment]]></text>
 			</staticText>
@@ -189,7 +190,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Corrective Action Comments]]></text>
 			</staticText>
@@ -211,7 +212,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Investigation Attachment]]></text>
 			</staticText>

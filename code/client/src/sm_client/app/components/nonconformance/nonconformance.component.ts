@@ -11,8 +11,8 @@ import $log from 'hlog';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import lodash, { isNull } from 'lodash';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyString } from '../../utils/objectUtils';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefinedOrOnlySpaces } from '../../utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { frmtDateToDate } from '../../utils/dateUtils';
 import { NcCustomData } from '../../common/dataservice/domain/ncCustomData.model';
@@ -637,7 +637,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     saveLabelData(): void {
-        if (!this.validateRequestData()) {
+        if (!this.validateRequestData("Label")) {
             this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_REQUEST, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -681,13 +681,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     downloadReport(reportType: string): void {
-        if (this.validateRequestData()) {
-            let fields = this.prepParamsForReport();
+        if (this.validateRequestData(reportType)) {
+            let fields = this.prepParamsForReport(reportType);
             this.confirmDownload().then( proceed => {
                 if (proceed) {
                     this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields});
                 }
             });
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER"), this.enums.MESSAGE_DIALOG_BOX.OK)
         }
     }
 
@@ -717,10 +719,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    validateRequestData(): boolean {
+    /**
+     * 
+     * @param reportType: "Report" or "Label"
+     * @returns boolean value
+     * To print list report, application requires at least one query to be performed.
+     * To print Process report or Label for current NC, header needs to have the NCSN. Labels are not allowed to print for other options.
+     * To print Process report for currently selected NCs, grid needs to have some record selected.
+     * Due to pagination, new records are not added to grid.
+     */
+    validateRequestData(reportType: string): boolean {
         let isValid = true;
-        if (!this.domain.headerInfo.ncsn || !this.userData.businessUnit) {
-            $log.info("Select Nonconformance before continue.");
+        if (isNullOrUndefinedOrOnlySpaces(this.userData.businessUnit)
+            || (reportType == "Report" && ["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption) && !this.domain?.lastQuery?.queryType)
+            || (("selectedCurNc" == this.processReport.reportOption || reportType == "Label") && !this.domain.headerInfo.ncsn)
+            || (reportType == "Report" && "selectedNc" == this.processReport.reportOption && listNullOrEmpty(this.domain.allSelectedListRows))
+        ) {
             isValid = false;
         }
         return isValid;
@@ -732,20 +746,21 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (this.processReport.useEmail) {
                     this.getVendorContactAndSend();
                 } else {
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: this.prepParamsForReport()});
+                    let emailParams = this.prepParamsForReport("Report");
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams});
                 }
             }
         });
     }
 
-    prepParamsForReport(): NcReportRequestDTO {
+    prepParamsForReport(reportType: string): NcReportRequestDTO {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
         };
         this.populateLineNumReqParams(params);
-        if (this.processReport.reportOption == "selectedCurNc") {
+        if (this.processReport.reportOption == "selectedCurNc" || reportType == "Label") {
             params.ncsnList = [];
             if (this.domain.headerInfo.ncsn) {
                 params.ncsnList.push(this.domain.headerInfo.ncsn);
@@ -892,7 +907,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         "bodyHeader":   this.ncProcessReport.ncHeaderMessage,
                         "emailFrom":    this.ncProcessReport.ncHeaderFrom
                     };
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: this.prepParamsForReport()}, emailData);
+                    let emailParams = this.prepParamsForReport("Report");
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams}, emailData);
                 }
             } );
     }

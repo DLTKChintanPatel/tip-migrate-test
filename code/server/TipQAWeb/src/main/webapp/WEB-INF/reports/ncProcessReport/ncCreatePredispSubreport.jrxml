@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.4641000000000008"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="28"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="descriptionLabel" class="java.lang.String"/>
 	<parameter name="showInvestigationText" class="java.lang.String">
 		<defaultValueExpression><![CDATA["T"]]></defaultValueExpression>
@@ -96,7 +97,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Letter " + $F{letter}]]></textFieldExpression>
 			</textField>
@@ -270,7 +271,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Nonconformance Description"]]></textFieldExpression>
 			</textField>
@@ -291,7 +292,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames1} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Attachment]]></text>
 			</staticText>
@@ -320,7 +321,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null && "T".equals($P{showInvestigationText}))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Investigation]]></text>
 			</staticText>
@@ -333,7 +334,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Investigation Attachment]]></text>
 			</staticText>
@@ -355,7 +356,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{traceableItems} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Traceable Items Allocated " + $F{letter}]]></textFieldExpression>
 			</textField>
