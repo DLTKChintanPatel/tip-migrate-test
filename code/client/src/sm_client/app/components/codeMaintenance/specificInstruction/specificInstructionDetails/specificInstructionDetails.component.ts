@@ -2437,7 +2437,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return false;
     }
 
-    dataModified() {
+    dataModified(): void {
         this.domain.isDataModified = true;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;

@@ -873,7 +873,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         return this.selectedRowDataList?.[this.currentSelectedIndex]?.approvedBy ?? "";
     }
 
-    leanup(eventType, transitionInfo?) {
+    cleanup(eventType, transitionInfo?) {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();

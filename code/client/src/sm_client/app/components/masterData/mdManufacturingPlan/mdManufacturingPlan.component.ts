@@ -26,7 +26,6 @@ import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
 import { MdManufacturingPlanCommonController } from './mdManufacturingPlanCommon.controller';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
