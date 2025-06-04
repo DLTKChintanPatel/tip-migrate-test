@@ -118,6 +118,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     cleanUp: boolean;
     isSaveButtonClicked: boolean;
 	isSelectionForceChanged: boolean;
+	islastSelectedTypeOpen: boolean;
+	editableColumns: any;
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -304,7 +306,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	initAttachmentBars() {
 		this.capaAttachSettings = {
-			"isViewOnly": (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false,
+			"isViewOnly": this.shouldCaPaAttachBeDisabled(),
 			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
@@ -315,7 +317,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"viewingDoc": false
 		};
 		this.followUpAttachSettings = {
-			"isViewOnly": (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false,
+			"isViewOnly": this.shouldFollowUpAttachBeDisabled(),
 			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
@@ -344,7 +346,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 		//Load default config for Task Plan Grid Component
 		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(params); 
-		
+		this.editableColumns = GridHelper.getEditableColumns(params.columns);
 		let superCustomizeColumns = gridConfig.customizeColumns;
 		gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
 			superCustomizeColumns(columns);
@@ -452,12 +454,29 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			}
 			
 		};
+
+		gridConfig.onCellPrepared = (e) => {
+			if (e.rowType == "data" && e.data) {
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+                let selectedRowsData: CaTaskPlanDTO[] = GridHelper.getSelectedRowsData<CaTaskPlanDTO>(this.caTaskPlanGrid);
+                GridHelper.disableCheckboxes(
+                    e,
+                    selectedRowsData,
+                    (row) => this.isTaskCompleted(row)
+                );
+            }
+		};
+
 		gridConfig.onCellClick = (e) => {
-			$log.info('onCellClick ', e);
-			if (e.columnIndex != 0 && e.column) { //Exclude multi select checkbox
-				this.caRowData = e.key;
-				e.component.selectRows(e.key, false);
+			if(e.data) {
+				$log.info('onCellClick ', e);
+				GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+				if (e.columnIndex != 0 && e.column) { //Exclude multi select checkbox
+					this.caRowData = e.key;
+					e.component.selectRows(e.key, false);
+				}
 			}
+
 		};
 		gridConfig.onRowClick = ( e ) => {
             console.log( 'onRowClick', e );
@@ -486,6 +505,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onSelectionChanged = (e) => {
 			$log.info('onSelectionChanged', e);
 			//On grid data update this event is getting fired with null selected data
+			 this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
+							e,
+							(row) => this.isTaskCompleted(row),
+							this.islastSelectedTypeOpen,
+			 );
+			
 			if (e.selectedRowsData.length > 0) {
 				this.capaAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false;
 				this.followUpAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false;
@@ -599,6 +624,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.updateMemoText(row);
 			this.capaAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
 			this.followUpAttachSettings.attachmentGrp = row.attachGrpFollowup;
+			this.capaAttachSettings.isViewOnly = this.shouldCaPaAttachBeDisabled();
+			this.followUpAttachSettings.isViewOnly = this.shouldFollowUpAttachBeDisabled();
 			this.selectedRowIndex = this.caTaskPlanGrid.getGridInstance().getRowIndexByKey(row);
 		}
 	}
@@ -1430,4 +1457,46 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.lockCaRecord(this.caRecord.casn);
         this.isModified = true;
 	}
+
+	isTaskCompleted(row) {
+		return isNullOrEmpty(row?.verifiedBy) ? false : true;
+	}
+
+	deleteDisable(): boolean {
+		if (this.caPwadmin.allowTaskPlanSequence === 'F' || !this.gridCanEdit || this.screenReadOnly) {
+            return true;
+		}
+        return this.isSelectedTaskCompleted();
+    }
+
+	isSelectedTaskCompleted(): boolean {
+		let selectedRowsData: CaTaskPlanDTO[] = this.getSelectedRowsData();
+		if (selectedRowsData.length === 0) {
+			return false;
+		}
+		return this.isTaskCompleted(selectedRowsData[0]);
+	}
+
+	getSelectedRowsData(): CaTaskPlanDTO[] {
+		let dataGrid = this.caTaskPlanGrid?.getGridInstance();
+		if (dataGrid) {
+			let selectedRows = dataGrid.getSelectedRowsData();
+			return selectedRows;
+		}
+		return [];
+	}
+
+	isTaskActionDisabled() {
+		return this.screenReadOnly || this.getSelectedRowsData().length == 0 || this.isSelectedTaskCompleted();
+	}
+
+	shouldCaPaAttachBeDisabled() {
+		return  this.isTaskActionDisabled() || this.caRecord.caStatus !== 'WCA';
+    }
+
+	shouldFollowUpAttachBeDisabled() {
+		return this.isTaskActionDisabled() || this.caRecord.caStatus !== 'WFL';
+	}
+  
+  
 }
