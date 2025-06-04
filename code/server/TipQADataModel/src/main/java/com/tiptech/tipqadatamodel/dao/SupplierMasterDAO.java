@@ -160,7 +160,7 @@ public class SupplierMasterDAO extends BaseDAO{
         }
 
         List<Object[]> queryResponse = query.list();
-        return prepareSupplierList(queryResponse, qOptions, siteCodeActivated);
+        return prepareSupplierList(queryResponse, qOptions.getSelects(), siteCodeActivated);
     }
 
     private void prepareCompositeKey(List<String> joins) {
@@ -209,7 +209,7 @@ public class SupplierMasterDAO extends BaseDAO{
     public CteQueryResponseDTO getSupplierListCTE(String cteName, QueryOptionsDTO qOptions, boolean siteCodeActivated) {
         StringBuilder sql = new StringBuilder(8192);
         sql.append(" ").append(cteName).append(" AS (\n");
-        sql.append(getSelectQueryForSupplierList(qOptions, siteCodeActivated));
+        sql.append(getSelectQueryForSupplierList(qOptions.getSelects(), siteCodeActivated));
 
         sql.append("FROM G_VENDOR G_VENDOR").append(getNolockString());
         sql.append("LEFT JOIN G_VENDOR_SITES").append(getNolockString());
@@ -278,7 +278,7 @@ public class SupplierMasterDAO extends BaseDAO{
         return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
-    public StringBuilder getSelectQueryForSupplierList(QueryOptionsDTO qOptions, boolean activateSupplierBySiteCode) {
+    public StringBuilder getSelectQueryForSupplierList(List<SelectDTO> selects, boolean activateSupplierBySiteCode) {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");                                //  0
         sql.append("G_VENDOR.V_NAME, \n");                                                  //  1
@@ -388,8 +388,8 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("G_VENDOR.HOST_LAST_IMPORT_DATE, \n");                                   // 75
         sql.append(compositeKey).append(" AS compositeKey");                                // 76
 
-        if (qOptions.getSelects() != null) {
-            for (SelectDTO s : qOptions.getSelects()) {
+        if (selects != null) {
+            for (SelectDTO s : selects) {
                 sql.append(", \n");
                 sql.append(s.getDbField());
                 sql.append(" AS ");
@@ -444,7 +444,7 @@ public class SupplierMasterDAO extends BaseDAO{
     }
 
     private Pair<Long, List<SupplierListResultDTO>> prepareSupplierList(List<Object[]>queryResponse,
-                                                                        QueryOptionsDTO qOptions,
+                                                                        List<SelectDTO> selects,
                                                                         boolean siteCodeActivated) {
         long totalCount = 0;
         List<SupplierListResultDTO> resultDTOList = new ArrayList();
@@ -529,8 +529,8 @@ public class SupplierMasterDAO extends BaseDAO{
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
-            if (qOptions.getSelects() != null) {
-                for ( SelectDTO s : qOptions.getSelects() ) {
+            if (selects != null) {
+                for (SelectDTO s : selects) {
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
