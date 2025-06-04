@@ -58,7 +58,7 @@
                         </span>
                         <dx-html-editor id='apqTaskPlanHTMLEditor1' #taskDescriptionComponent
                             [(value)]="zoomDataSource.taskDescText"
-                            [readOnly]="isScreenViewOnly"
+                            [readOnly]="isSelectedTaskViewOnly()"
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskDescriptionAttachmentComponent
@@ -79,7 +79,7 @@
                         
                         <dx-html-editor id='apqTaskPlanHTMLEditor2' #taskResultComponent
                             [(value)]="zoomResultDataSource.taskResultsText"
-                            [readOnly]="isScreenViewOnly"
+                            [readOnly]="isSelectedTaskViewOnly()"
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskResultAttachmentComponent
@@ -113,7 +113,7 @@
                     (click)="openTaskPlanTemplateGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='apqTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                <button id='apqTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()"
                     (click)="clickDelete()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
@@ -138,7 +138,7 @@
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
         <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
-        <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'" 
+        <i *ngIf="isTaskEditable(options.data)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -147,7 +147,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressInput(options, $event)">
         </dx-text-box>
-        <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'"
+        <i *ngIf="isTaskEditable(options.data)"
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -155,7 +155,7 @@
 <ng-template #taskCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.taskCode}}
-        <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'" 
+        <i *ngIf="isTaskEditable(options.data)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -164,7 +164,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="validateAndSetTaskCode($event, options)">
         </dx-text-box>
-        <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'"
+        <i *ngIf="isTaskEditable(options.data)"
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -178,7 +178,7 @@
 <ng-template #riskLevelViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.riskAssessmentLevel}}
-        <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'" 
+        <i *ngIf="isTaskEditable(options.data)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -187,7 +187,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
-        <i *ngIf="!isScreenReadOnly() && options.data && options.data.isHeader !== 'T'"
+        <i *ngIf="isTaskEditable(options.data)"
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
     </div>
 </ng-template>
