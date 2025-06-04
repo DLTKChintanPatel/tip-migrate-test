@@ -226,7 +226,6 @@ export class GridHelper extends TipDxListHelper{
     }
 
     static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void): void {
-       
         isExportingCallback(true);
         console.log( 'onExporting super', e );
 
