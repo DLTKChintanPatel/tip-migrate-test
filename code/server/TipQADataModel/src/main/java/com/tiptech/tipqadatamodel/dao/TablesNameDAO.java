@@ -362,15 +362,7 @@ public class TablesNameDAO {
                             String sequenceName = sequenceOnlyTables.get(tableName);
                             if (sequenceName != null) {
                                 Statement sequenceStmt = connection.createStatement();
-
-                                // Validate the SQL query for security
-                                sqlValidationResult = SqlSecurityUtil.validateSelectQuery("SELECT " + sequenceName + ".NEXTVAL from dual");
-                                if (!sqlValidationResult.isValid()) {
-                                    logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
-                                    throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
-                                }
-
-                                ResultSet sequenceValue = sequenceStmt.executeQuery(sqlValidationResult.getSanitizedQuery());
+                                ResultSet sequenceValue = sequenceStmt.executeQuery("SELECT " + sequenceName + ".NEXTVAL from dual");
                                 if (sequenceValue.next()) {
                                     primaryKeyValue = sequenceValue.getInt(1);
                                 } 
