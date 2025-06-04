@@ -5,6 +5,7 @@ import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 
+import com.tiptech.dbupdaterapplication.util.SqlSecurityUtil;
 import com.tiptech.migratesrattachment.MigrateSrAttachmentUtil;
 import com.tiptech.synctoolusage.SyncRiToolUsage;
 import com.tiptech.tipqadatamodel.util.TipCryptoUtil;
@@ -411,6 +412,17 @@ public class DatabaseConnection {
                     return;
                 }
             }
+            
+            // Validate file path to prevent command injection attacks
+            try {
+                SqlSecurityUtil.validateFilePath(file.getAbsolutePath());
+            } catch (Exception e) {
+                String errorMessage = "Security validation failed for file: " + file.getName() + " - " + e.getMessage();
+                Log.appendLog(errorMessage);
+                isProcessCompletedWithError = true;
+                throw new Exception(errorMessage, e);
+            }
+            
             if(isMsSQL) {
                 if (file.getName().equals("m210902b.sql")) {
                     sqlCommand = "sqlcmd -S " + serverNameSQL + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
