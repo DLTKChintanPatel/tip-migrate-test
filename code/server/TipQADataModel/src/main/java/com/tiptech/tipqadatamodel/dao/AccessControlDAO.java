@@ -596,7 +596,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
 
         // Get total count if required - USING SQL WITHOUT ORDER BY
         if (requireTotalCount && (request.getExportingData() == null || !request.getExportingData())) {
-            String countSql = "SELECT COUNT(*) FROM (" + sqlForCount + ") AS countQuery";
+            String countSql = "SELECT COUNT(*) FROM (" + sqlForCount + ") countQuery";
             NativeQuery countQuery = session.createNativeQuery(countSql);
 
             // Set all the parameters for the count query
@@ -611,7 +611,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
             } else {
                 // Oracle pagination
                 String baseSql = sql.toString();
-                sql = new StringBuilder("SELECT * FROM (SELECT ROWNUM AS RNUM, PAGED.* FROM (")
+                sql = new StringBuilder("SELECT * FROM (SELECT PAGED.*, ROWNUM AS RNUM FROM (")
                         .append(baseSql)
                         .append(") PAGED WHERE ROWNUM <= ").append(skipRows + takeRows)
                         .append(") WHERE RNUM > ").append(skipRows);
