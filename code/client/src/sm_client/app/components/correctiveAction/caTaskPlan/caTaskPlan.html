@@ -40,7 +40,7 @@
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor1' #taskPlanComments
                             [(value)]="taskPlanText"
-                            [readOnly]="caRecord?.caStatus !== 'WCA' || screenReadOnly || !this.canEditTextBox"
+                            [readOnly]="caRecord?.caStatus !== 'WCA' || isTaskActionDisabled() || !this.canEditTextBox"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #taskInsAttachment
@@ -59,7 +59,7 @@
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor2' #followUpComments
                             [(value)]="followupText"
-                            [readOnly]="caRecord?.caStatus !== 'WFL' || !canAddFollowupComments || screenReadOnly || !this.canEditTextBox"
+                            [readOnly]="isTaskActionDisabled() || caRecord?.caStatus !== 'WFL' || !canAddFollowupComments || !this.canEditTextBox"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #followUpAttachment
@@ -88,7 +88,7 @@
                 <button id='caTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+                <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="!canCompleteReopen || screenReadOnly">Complete/Reopen</button>
