@@ -2,10 +2,12 @@ package com.tiptech.cleandbtool.repositories;
 
 import com.tiptech.cleandbtool.controllers.LogDetailForPartNumberCleanup;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
+import com.tiptech.cleandbtool.dto.SqlValidationResult;
+import com.tiptech.cleandbtool.dto.ValidationResult;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.utils.Utils;
-import com.tiptech.cleandbtool.util.SqlSecurityUtil;
+import com.tiptech.cleandbtool.utils.SqlSecurityUtil;
 
 import java.io.BufferedReader;
 import java.io.File;
