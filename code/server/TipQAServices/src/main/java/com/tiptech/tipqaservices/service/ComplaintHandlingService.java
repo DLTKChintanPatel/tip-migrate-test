@@ -2526,19 +2526,9 @@ public class ComplaintHandlingService {
         }
     }
 
-    
-    private ChListResponseDTO queryList(QueryOptionsDTO qOptions, String radioChoice) throws Throwable {
-        logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
-        
+    public ChListResponseDTO queryListCh(QueryRequestDTO request) throws Throwable {
         ChListResponseDTO response = new ChListResponseDTO();
-
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
-
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> chTypesToView = allowDenyMap.get("CHTypesView");
@@ -2547,40 +2537,28 @@ public class ComplaintHandlingService {
             response.setMessage("NO_CH_TYPE_VIEWABLE");
             return response;
         }
-
-        logger.debug("queryList showLine: " + Long.toString(System.currentTimeMillis()));
         
         // handle showLine
-        if("DET".equals(radioChoice)) {
+        if("DET".equals(request.getRadioChoice())) {
             addDetailJoins(qOptions);
             addDetail(qOptions);
         } else {
             addProjectJoin(qOptions);
         }
-
-        logger.debug("queryList special: " + Long.toString(System.currentTimeMillis()));
         
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
 
-        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(), chTypesToView, qOptions, maxplus, userInfo.getBusinessUnit(), radioChoice);
-        if (!tempChRecords.isEmpty() && max > 0 && tempChRecords.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
+        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(),
+                chTypesToView, qOptions, request, userInfo.getBusinessUnit(), request.getRadioChoice()).getRight();
         List<ExportItemDTO<ChListDTO>> expitems = new ArrayList<>();
-        
-        //Filtering with export license
-        logger.debug("queryList exportLicense: " + Long.toString(System.currentTimeMillis()));
         
         for (ChListDTO chRecord : tempChRecords) {
             expitems.add(new ExportItemDTO<>(chRecord.getPartNumber(), chRecord.getProprietary(), chRecord.getCountryCode(), chRecord));
         }
         
         List<ChListDTO> chRecords = exportLicenseSvc.filterExportUnrestricted(expitems);
-       
-        logger.debug("queryList viewOnly: " + Long.toString(System.currentTimeMillis()));
         
         HashMap<String, String> chTypesAvailableToViewOnly = new HashMap<>();
 
@@ -2605,28 +2583,12 @@ public class ComplaintHandlingService {
             }
         }
 
-        while (max > 0 && chRecords.size() > max) {
-            chRecords.remove(max);
-        }
-
-        response.setChList(chRecords); 
-       
-        //Set Pwadmin object for CA in response
-        logger.debug("queryList pwAdmin: " + Long.toString(System.currentTimeMillis()));
+        response.setChList(chRecords);
         
         ChPwadmin chPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), ChPwadmin.class);
         response.setChPwadmin(chPwAdmin);
         
-        logger.debug("queryList done: " + Long.toString(System.currentTimeMillis()));
-        
         return response;
-    }
-    
-    public ChListResponseDTO queryListCh(QueryRequestDTO request) throws Throwable {
-        
-        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        
-        return queryList(qOptions, request.getRadioChoice());
     }
     
     public ChSerialMasterListResponseDTO getChSerialMasterFromChSerialProduct(ChSerialProductDTO req){
