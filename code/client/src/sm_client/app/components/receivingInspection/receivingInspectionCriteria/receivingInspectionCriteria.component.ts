@@ -228,7 +228,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         if(this.domain.isInitiationCompleting) {
             this.domain.clearRiInitiateFlags();
         }
-        this.setEditingStatus()
+        this.setEditingStatus();
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_RECORD_CHANGED", (event) => {
             this.firstLoad = true;
             this.setEditingStatus();
@@ -247,6 +247,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
         if (this.domain.previewCriteria) {
             this.loadCriteriaFromDomain();
+        }else if(this.domain.isInitiationStarted){
+            this.setEditingStatus();
+           // this.loadData();
         }
 
         if (!this.domain.riFirstArticle || this.domain.riFirstArticle.risn !== this.domain.currentSelectedRI.risn) {
@@ -299,7 +302,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     rows.push(this.domain.RICriteriaListData[i]);
                 }
             }
-            this.saveMultiRow( rows, true )
+            let self = this;
+            this.saveMultiRow( rows, true)
             .then(() => {
                 this.loadInspectionData();
             }, reason => {
@@ -479,8 +483,15 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.fieldReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                             (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
-        this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
-        // isNullOrUndefined(this.domain.RICriteriaListData) || this.domain.RICriteriaListData.length == 0;
+        
+        // Don't make fields read-only if we're in initiation mode with status "S"
+        if (this.domain.isInitiationStarted && this.getInspStatus() == 'S') {
+            // Keep fields editable during initiation with "S" status
+            this.fieldReadOnly = false;
+        } else {
+            // Normal behavior - fields are read-only in "W" status
+            this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
+        }
     }
 
     loadCriteriaFromDomain() {
@@ -489,7 +500,14 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.fieldReadOnly = true;
             this.canEditCriteriaGridAndResults = false;
         } else {
+            // Call setEditingStatus which now checks isInitiationStarted
             this.setEditingStatus();
+            
+            // If we're in initiation mode with "S" status, ensure criteria are editable
+            if ((this.domain.isInitiationStarted || this.domain.isPendingInitialization) && this.getInspStatus() == 'S') {
+                this.canEditCriteriaGridAndResults = true;
+                this.fieldReadOnly = false;
+            }
         }
         this.setMeasurementFailed(this.domain.originalCriteriaGridData);
         if (!lodash.isUndefined(this.riCriteriaGridDataSource)) {
@@ -498,6 +516,16 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.loadAuxillaryData().then(() => {
             this.domain.previewCriteria = false;
             this.domain.initiationCriteria = false;
+            
+            // Reset the pending initialization flag after criteria is successfully loaded
+            // This ensures we keep track of initialization state only until criteria is displayed
+            if (this.domain.isPendingInitialization && this.getInspStatus() == 'S') {
+                console.log("Criteria loaded successfully, resetting isPendingInitialization flag");
+                // We keep isInitiationCanceled=false here since this is a successful load
+                // isPendingInitialization will only be set to true again if cancellation happens
+                this.domain.isPendingInitialization = false;
+            }
+            
             setTimeout(() => {
                 this.loading = false;
             }, 300);
@@ -1602,6 +1630,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     // memo
     changedMemotext() {
         this.dataModified();
+        this.lastEditedRow = this.domain.selectedCriteria;
         this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
     }
 
@@ -2601,7 +2630,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean ): Promise<boolean> {
+    async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean): Promise<boolean> {
         if (!rowData?.length || this.lastEditedRow?.riResultPk != rowData[0].riResultPk) {
             return true;
         }
