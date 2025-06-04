@@ -8,6 +8,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
 import { MdRoutingDomain } from './mdRouting.domain';
+import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
 
 export class MdRoutingCommonController extends  BaseComponentController  {
     domain: MdRoutingDomain;
@@ -28,7 +29,7 @@ export class MdRoutingCommonController extends  BaseComponentController  {
     refreshInstructionRecord(): void {
         let routeData = this.domain.selectedRouting;
         if ( routeData ) {
-            let params = {
+            let params: RoutingDataRequestDTO = {
                 "businessUnit":      routeData.businessUnit,
                 "routeCode":         routeData.routeCode,
                 "alternate":         routeData.alternate,
