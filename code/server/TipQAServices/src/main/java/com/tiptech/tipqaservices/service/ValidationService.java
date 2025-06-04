@@ -1203,9 +1203,9 @@ public class ValidationService {
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            AcIdsBum aRecord = new AcIdsBum();
+            AcIds aRecord = new AcIds();
             if(value != null) {
-                aRecord = businessUnitDAO.getAcIdsBum(value, aBusinessUnit);
+                aRecord = businessUnitDAO.getLoginAcId(value, aBusinessUnit);
             }
             resultPair.isSuccessful = (value != null && aRecord != null);
             if(!resultPair.isSuccessful) {
