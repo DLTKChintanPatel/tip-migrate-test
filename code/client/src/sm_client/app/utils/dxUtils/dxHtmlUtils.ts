@@ -155,7 +155,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             input.click();
         },
         setup: (editor) => {
-            editor.on('change', (event) => {
+            editor.on('input', (event) => {
                 if (self.tinymceFirstLoad) {
                    self.tinymceFirstLoad = false;
                 } else {
