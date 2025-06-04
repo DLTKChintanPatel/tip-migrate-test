@@ -9,7 +9,8 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
 import { GridHelper } from "./gridHelper.util";
-import { LoadOptions } from "devextreme/data";
+import { QueryBuilderQueryType } from "../query-builder/query-builder.types";
+import { LoadResultObject } from "devextreme/common/data/custom-store";
 
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
@@ -220,3 +221,5 @@ export type TipPaginatedGridRowMetaData = {
     "pageIndex"? : number,
     "rowData"? : any
 }
+
+export type TipPaginationQueryFunction = (params: QueryBuilderQueryType) => Promise<LoadResultObject>;

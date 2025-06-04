@@ -88,7 +88,7 @@ public class SfeClockDAO extends BaseDAO {
         sb.append(" sc.CLOCK_FROM_MACHINE\n");
         sb.append("FROM\n");
         sb.append("SFE_CLOCK sc\n");
-        sb.append("JOIN G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString()+"\n");
+        sb.append("JOIN G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString());
         sb.append("ON sc.WORK_ORDER = gwoos.WORK_ORDER\n");
         sb.append("AND sc.OPERATION_CODE = gwoos.OPERATION_CODE\n");
         sb.append("AND sc.STEP_ORDER = gwoos.STEP_ORDER\n");
