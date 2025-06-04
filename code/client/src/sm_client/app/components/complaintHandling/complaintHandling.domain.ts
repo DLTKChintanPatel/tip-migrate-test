@@ -99,7 +99,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
     loginIdFindFormComponet = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     standartTextAppliesToModule: string;
-    startMs: number;
     supplierRestrictionObj: SupplierRestrictionObj;
     isShopFloorCh: boolean;
     externalCreateFlag: boolean;
@@ -138,9 +137,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         chDateCreat?: string;
         dateComplaint?: string;
     }
-    findFormLoaded: {
-        tiplinkednccreationprompt?: boolean
-    }
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -164,7 +160,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     isFromChUIConfig: boolean;
     currentNumber: number;
     stateToReturn: string;
-    listGridLoadModule: string;
     thisContext: any;
 
     lastQuery: QueryBuilderQueryType;
@@ -177,7 +172,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     };
 
     updateChType: () => void;
-    allTextFieldOf5WhyPopupPopulated: any;
     firstLetterAdded: boolean;
     isRecordRefreshing: boolean = false;
 
@@ -187,18 +181,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.clear();
     }
 
-
-    dumpToLog () {
-        /*
-        angular.forEach(this.getTcData(), (value,key) => {
-            $log.info('ipDomain [',key,'] [',value,']');
-        });
-        */
-    }
-
     clear (): void {
-        // this.setChList({});
-        // this.setChData({});3
         this.chResults = [];
         this.headerInfo = {};
         this.currentChRecordIndex = 0;
@@ -216,8 +199,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.reassignFindFormSettings = {};
         this.allAttachmentBarComponents = [];
         this.clearRecordSpecificDomainData();
-        this.clearFindFormObject();
-        this.allTextFieldOf5WhyPopupPopulated = false;
     }
 
     clearRecordSpecificDomainData(): void {
@@ -232,13 +213,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.isChSerialized = false;
         this.highestLetter = '';
         this.clearMemoText();
-    }
-
-    //TODO: This method should be removed after all the dependent find form and components get migrated to angular
-    clearFindFormObject() {
-        this.findFormLoaded = {
-            tiplinkednccreationprompt: false
-        }
     }
 
     clearOnStateChange(): void {

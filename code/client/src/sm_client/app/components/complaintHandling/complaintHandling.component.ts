@@ -14,7 +14,6 @@ import { StateInfoService } from "../../common/stateInfoService/stateInfoService
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-// import { showFirstPane, hideFirstPane } from "../splitter/splitter";
 import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -32,7 +31,6 @@ import { ChReverseRequestDTO } from "../../common/dataservice/dto/chReverseReque
 import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { ChSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/chSubscriptionDeleteRequestDTO.model";
 import { ChSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/chSubscriptionSaveRequestDTO.model";
@@ -172,10 +170,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.domain.startMs) {
-            this.domain.startMs = this.angularDataService.getStartMs();
-        }
-
         this.validateUnAuthorizedAccess("CHfrmChProcess502");
         this.initializeGridVariables();
 
