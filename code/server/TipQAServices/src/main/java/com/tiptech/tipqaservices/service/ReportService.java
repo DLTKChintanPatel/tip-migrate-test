@@ -176,6 +176,9 @@ public class ReportService {
     @Autowired
     private DMDocumentService dmDocumentService;
 
+    @Autowired
+    private UtilService utilService;
+
     /**
      * Convert only one report to pdf stream
      */
@@ -1718,5 +1721,15 @@ public class ReportService {
                 currentPage++;
             }
         }
+    }
+
+    public String getPrintableTextFromMtsn(String moduleType, String businessUnit, long mtsn) {
+        if(mtsn == 0) {
+            return null;
+        }
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
+        MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
+        String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
+        return utilService.removeImageTagFromHtml(text);
     }
 }
