@@ -1203,11 +1203,11 @@ public class ValidationService {
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            AcIds aRecord = new AcIds();
+            Boolean doesLoginIdExistInAcId = Boolean.FALSE;
             if(value != null) {
-                aRecord = businessUnitDAO.getLoginAcId(value, aBusinessUnit);
+                doesLoginIdExistInAcId = businessUnitDAO.doesLoginIdExistInAcId(value, aBusinessUnit);
             }
-            resultPair.isSuccessful = (value != null && aRecord != null);
+            resultPair.isSuccessful = (value != null && Boolean.TRUE.equals(doesLoginIdExistInAcId));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Survey By", value);
             }
