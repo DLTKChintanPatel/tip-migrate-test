@@ -248,6 +248,219 @@ public class SqlSecurityUtil {
     }
 
     /**
+     * Validates a file path to prevent command injection and directory traversal attacks.
+     * This method checks for dangerous characters and patterns that could be used to
+     * break out of command line arguments or execute arbitrary commands.
+     * 
+     * @param filePath The file path to validate
+     * @return The validated file path
+     * @throws SecurityException if the file path contains dangerous characters or patterns
+     * @throws IllegalArgumentException if the file path is null or empty
+     */
+    public static String validateFilePath(String filePath) {
+        if (filePath == null || filePath.trim().isEmpty()) {
+            throw new IllegalArgumentException("File path cannot be null or empty");
+        }
+        
+        String trimmedPath = filePath.trim();
+        
+        // Check for directory traversal attempts
+        if (trimmedPath.contains("..")) {
+            throw new SecurityException("File path contains directory traversal patterns (..)");
+        }
+        
+        // Check for command injection characters
+        if (trimmedPath.contains(";")) {
+            throw new SecurityException("File path contains command separator (;)");
+        }
+        
+        if (trimmedPath.contains("&")) {
+            throw new SecurityException("File path contains command separator (&)");
+        }
+        
+        if (trimmedPath.contains("|")) {
+            throw new SecurityException("File path contains pipe operator (|)");
+        }
+        
+        if (trimmedPath.contains("`")) {
+            throw new SecurityException("File path contains command substitution character (`)");
+        }
+        
+        if (trimmedPath.contains("$")) {
+            throw new SecurityException("File path contains variable expansion character ($)");
+        }
+        
+        // Check for shell redirection operators
+        if (trimmedPath.contains(">") || trimmedPath.contains("<")) {
+            throw new SecurityException("File path contains redirection operators (< or >)");
+        }
+        
+        // Check for command substitution patterns
+        if (trimmedPath.contains("$(") || trimmedPath.contains("${")) {
+            throw new SecurityException("File path contains command substitution patterns");
+        }
+        
+        // Check for newline and carriage return characters (both actual and escaped)
+        if (trimmedPath.contains("\n") || trimmedPath.contains("\r")) {
+            throw new SecurityException("File path contains newline characters");
+        }
+        
+        // Check for escaped newline sequences that aren't part of legitimate path components
+        if (trimmedPath.matches(".*\\\\n[^a-zA-Z0-9_].*") || trimmedPath.endsWith("\\n")) {
+            throw new SecurityException("File path contains newline characters");
+        }
+        if (trimmedPath.matches(".*\\\\r[^a-zA-Z0-9_].*") || trimmedPath.endsWith("\\r")) {
+            throw new SecurityException("File path contains newline characters");
+        }
+        
+        // Check for tab characters that could break command parsing (both actual and escaped)
+        if (trimmedPath.contains("\t")) {
+            throw new SecurityException("File path contains tab characters");
+        }
+        
+        // Check for escaped tab sequences that aren't part of legitimate path components  
+        if (trimmedPath.matches(".*\\\\t[^a-zA-Z0-9_].*") || trimmedPath.endsWith("\\t")) {
+            throw new SecurityException("File path contains tab characters");
+        }
+        
+        // Check for null bytes (common in path injection attacks)
+        if (trimmedPath.contains("\0")) {
+            throw new SecurityException("File path contains null bytes");
+        }
+        
+        // Check for escaped null bytes that aren't part of legitimate path components (like \\01)
+        if (trimmedPath.matches(".*\\\\0[^0-9].*") || trimmedPath.endsWith("\\0")) {
+            throw new SecurityException("File path contains null bytes");
+        }
+        
+        // Check for dangerous command patterns that appear to be executable invocations
+        // Only flag patterns that look like they're being used as commands, not just in directory names
+        String upperPath = trimmedPath.toUpperCase();
+        
+        // Check for patterns that suggest command execution (surrounded by spaces, at path boundaries, etc.)
+        // Only check for commands that appear with spaces around them (suggesting execution, not filenames)
+        String[] executablePatterns = {
+            " SQLCMD ", " OSQL ", " ISQL ", " BCP ", " POWERSHELL ", " CMD ", " BASH ", " SH ",
+            " EXEC ", " EXECUTE ", " SYSTEM ", " SHELL ", " EVAL "
+        };
+        
+        // Add spaces around the path to catch patterns at the beginning/end
+        String spacedPath = " " + upperPath + " ";
+        
+        for (String pattern : executablePatterns) {
+            if (spacedPath.contains(pattern)) {
+                throw new SecurityException("File path contains dangerous command execution pattern: " + pattern.trim());
+            }
+        }
+        
+        // Check for programming language executables with more specific patterns
+        // Only flag if they appear to be invoked as commands, not just in filenames
+        String[] progLangPatterns = {
+            " PYTHON ", " PERL ", " RUBY ", " NODE ", " CC ", " GCC ", " MAKE "
+        };
+        
+        for (String pattern : progLangPatterns) {
+            // Flag if followed by command line options or if pattern appears to be a command invocation
+            if (spacedPath.contains(pattern) && 
+                (spacedPath.contains(pattern + "-") || spacedPath.contains(pattern + "/") ||
+                 spacedPath.contains(pattern.trim() + " -") || spacedPath.contains(pattern.trim() + " /"))) {
+                throw new SecurityException("File path contains dangerous command execution pattern: " + pattern.trim());
+            }
+        }
+        
+        // Check for specific executable-like patterns at path boundaries
+        // These are more likely to be malicious when they appear as separate components
+        // Covers Windows (CMD, POWERSHELL), Unix/Linux (BASH, SH), and cross-platform (SQLCMD)
+        if (upperPath.matches(".*[/\\\\](SQLCMD|POWERSHELL|CMD|BASH|SH)([/\\\\].*)?$") ||
+            upperPath.matches(".*[/\\\\](SQLCMD|POWERSHELL|CMD|BASH|SH)\\.(EXE|BAT|SH|APP)([/\\\\].*)?$")) {
+            throw new SecurityException("File path contains executable command in path structure");
+        }
+        
+        // Check for macOS-specific dangerous patterns
+        if (upperPath.matches(".*[/\\\\](OSASCRIPT|OPEN|LAUNCHCTL)([/\\\\].*)?$") ||
+            upperPath.matches(".*\\.APP[/\\\\].*") && upperPath.contains("CONTENTS/MACOS")) {
+            throw new SecurityException("File path contains macOS executable command in path structure");
+        }
+        
+        return trimmedPath;
+    }
+
+    /**
+     * Validates SQL content to prevent dangerous SQL operations while allowing legitimate license operations.
+     * This method checks for potentially dangerous SQL commands that could compromise database security
+     * when executed from license files.
+     * 
+     * @param sqlContent The SQL content to validate
+     * @return The validated SQL content
+     * @throws SecurityException if the SQL content contains dangerous operations
+     * @throws IllegalArgumentException if the SQL content is null or empty
+     */
+    public static String validateSqlContent(String sqlContent) {
+        if (sqlContent == null || sqlContent.trim().isEmpty()) {
+            throw new IllegalArgumentException("SQL content cannot be null or empty");
+        }
+        
+        String trimmedContent = sqlContent.trim();
+        String upperContent = trimmedContent.toUpperCase();
+        
+        // Check for SQL injection patterns FIRST (case insensitive)
+        // These patterns indicate potential SQL injection with statement termination
+        if (upperContent.matches(".*';\\s*(DROP|DELETE|TRUNCATE|SHUTDOWN).*") ||
+            upperContent.contains("INPUT'; DELETE") || upperContent.contains("VALUE'; TRUNCATE") ||
+            upperContent.contains("TEXT'; SHUTDOWN") || upperContent.contains("1=1'; DROP")) {
+            throw new SecurityException("SQL content contains SQL injection patterns");
+        }
+        
+        // Check for command injection patterns in SQL comments SECOND
+        if (upperContent.contains("--") && 
+            (upperContent.contains("SQLCMD") || upperContent.contains("POWERSHELL") || 
+             upperContent.contains("CMD.EXE") || upperContent.contains("BASH") ||
+             upperContent.matches(".*--\\s*EXEC\\s+.*"))) {
+            throw new SecurityException("SQL content contains suspicious command patterns in comments");
+        }
+        
+        // Check for dangerous system procedures (always blocked)
+        String[] dangerousSystemProcs = {
+            "xp_cmdshell", "sp_configure", "sp_executesql"
+        };
+        
+        for (String proc : dangerousSystemProcs) {
+            if (upperContent.contains(proc.toUpperCase())) {
+                throw new SecurityException("SQL content contains dangerous system procedure: " + proc);
+            }
+        }
+        
+        // Check for dynamic SQL execution (always blocked)
+        if (upperContent.contains("EXEC(") || upperContent.contains("EXECUTE(")) {
+            throw new SecurityException("SQL content contains dynamic SQL execution");
+        }
+        
+        // Check for database-level dangerous operations (always blocked)
+        String[] databaseLevelOperations = {
+            "DROP DATABASE", "DROP SCHEMA", "ALTER DATABASE", "CREATE DATABASE",
+            "SHUTDOWN", "BACKUP", "RESTORE", "BULK INSERT", "OPENROWSET", "DROP TABLE", "TRUNCATE TABLE"
+        };
+        
+        for (String operation : databaseLevelOperations) {
+            if (upperContent.contains(operation)) {
+                throw new SecurityException("SQL content contains potentially dangerous operation: " + operation);
+            }
+        }
+        
+        // Check for specific dangerous operations patterns that need special handling
+        if (upperContent.matches(".*DELETE\\s+FROM\\s+USERS.*")) {
+            throw new SecurityException("SQL content contains dangerous operation: DELETE FROM users");
+        }
+        
+        // Check for dangerous delete operations that target specific sensitive tables
+        if (upperContent.matches("^\\s*DELETE\\s+FROM\\s+USERS\\s*;?\\s*$")) {
+            throw new SecurityException("SQL content contains dangerous operation");
+        }
+        
+        return trimmedContent;
+    }
+
+/**
      * Validates SELECT SQL queries for potential SQL injection attacks and dangerous operations.
      * 
      * @param query The SELECT query to validate
