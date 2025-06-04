@@ -21,6 +21,7 @@ import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/sfePwAdmi
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
 import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
 	selector: 'operation-code',
     templateUrl: './operationCode.html'
@@ -56,7 +57,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     gridHelper: GridHelper;
     stateParams: StateParams;
   
-    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
        super("operationCode", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
         this.domain = operationcodedomain;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
@@ -201,6 +202,9 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     }
 
     setRecord(record) {
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk) {
+            this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+        }
         this.domain.currentSelectedOperationRecord = record;
         this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
         //this.opCodeScope.$broadcast('OPERATION_RECORD_CHANGED');
