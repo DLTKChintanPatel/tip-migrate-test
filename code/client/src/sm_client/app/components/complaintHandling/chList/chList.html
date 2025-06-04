@@ -2,50 +2,14 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="chListNav" class="white-bk">
         <div class="row">
-            <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                <div class="pull-right">
-                    <button id='chListButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkOutDisabled()" (click)="checkOutSelected()" >{{vari[0].CHECK_OUT}}</button>
-                    <button id='chListButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkInDisabled()" (click)="checkInSelected()">{{vari[0].CHECK_IN}}</button>
-                    <button id='chListButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="checkInDisabled()" (click)="releaseSelected()">{{vari[0].RELEASE}}</button>
-                    <button id='chListButton4' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="unReleaseDisabled()" (click)="unReleaseSelected()">{{vari[0].UNRELEASE}}</button>
-                    <button id='chListButton5' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="createNcRecCopyAllowed()" (click)="createNcRecCopy()" >{{vari[0].COPY_NC}}</button>
-                </div>
-            </div>
-    
-    <!-- rjw 4/27/18 Deferred for now
-            <div class="col-sm-12">
-                <div class="col-sm-2">
-                    <label class="ng-binding">
-                        <input type="radio" name="listViewType" ng-model="listViewType" id="summary" value="summary" checked="checked" ng-change="updateListView()" class="ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched">
-                        Summary View
-                    </label>
-                </div>
-                <div class="col-sm-2">
-                    <label class="ng-binding">
-                        <input type="radio" name="listViewType" ng-model="listViewType" id="detail" value="detail" ng-model="reportOption" ng-change="updateListView()" class="ng-valid ng-not-empty ng-dirty ng-touched">
-                        Detail View
-                    </label>
-                </div>
-                <div class="col-sm-8">
-                    <span></span>
-                </div>
-            </div>
-     -->
-        
             <div [hidden]="domain.isShopFloorCh">
                 <div id="QueryParentId">
                     <tip-query-builder 
-                            [queryBuilderConfig]="queryArg" [lang]='vari[0]' [quickFindQuery]="domain.qfQuery"
-                            (query)="queryCh($event)"
-                            (clearQuery)="clearChQuery()">
-                        </tip-query-builder>
+                        [queryBuilderConfig]="queryArg" [lang]='vari[0]' [quickFindQuery]="domain.qfQuery"
+                        (query)="queryCh($event)"
+                        (clearQuery)="clearChQuery()">
+                    </tip-query-builder>
                 </div>
-                <!-- <div class="tipitem margin-betn-divs-no-border" ui-sortable="sortableOptionsStandardView" ng-model="standardView">
-                    <div class="form-group col-xs-12" ng-repeat="element in standardView">
-                        <tipqaui element="element" lang="vari[0]"></tipqaui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </div> -->
             </div>
         </div>
     </div>
@@ -53,13 +17,13 @@
     <div class="row">
         <div id="chListGrid" class="white-bk margin-betn-divs">
             <tip-grid 
-                    [gridContainer]="chListGridContainer" 
-                    [gridConfig]="chListGridConfig"
-                    [results]="chListGridData" 
-                    [stateGenericName]="chListGenericName" 
-                    [gridHelper]="chListGridHelper"
-                    [lang]="vari[0]">
-                </tip-grid>
+                [gridContainer]="chListGridContainer" 
+                [gridConfig]="chListGridConfig"
+                [results]="chListGridData" 
+                [stateGenericName]="chListGenericName" 
+                [gridHelper]="chListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -72,7 +36,3 @@
     [pivotGridHelper]="pivotGridHelper"
     [lang]="vari[0]">
 </tip-pivot-grid>
-
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->
-
-<!-- <tipcopymultincform lang='vari[0]' pagescope='vm' *ngIf='domain.findFormLoaded.tipcopymultincform'></tipcopymultincform> -->

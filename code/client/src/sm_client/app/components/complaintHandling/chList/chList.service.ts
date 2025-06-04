@@ -51,13 +51,7 @@ export class ChListService {
                 "alignment": 'center',
                 "dataField": 'chAuthor',
                 "dataType":  'string',
-                "caption":   lang["AUTHOR"],
-                // cellTemplate: (container, options) => {
-                //     if(options.data.chInspector) {
-                //         container.append(`${options.data.chInspector} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuthor(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "caption":   lang["AUTHOR"]
             },
             {
                 "alignment": 'center',
@@ -99,13 +93,7 @@ export class ChListService {
                 "alignment": 'center',
                 "dataField": 'chWhoResp',
                 "dataType":  'string',
-                "caption":   lang["ASSIGNED_TO"],
-                // cellTemplate: (container, options) => {
-                //     if(options.data.chWhoResp) {
-                //         container.append(`${options.data.chWhoResp} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "caption":   lang["ASSIGNED_TO"]
             },
             {
                 "alignment": 'center',
@@ -117,13 +105,7 @@ export class ChListService {
                 "alignment": 'center',
                 "dataField": 'chDeptResp',
                 "dataType":  'string',
-                "caption":   lang["DEPARTMENT"],
-                // cellTemplate: (container, options) => {
-                //     if(options.data.chWhoResp) {
-                //         container.append(`${options.data.chWhoResp} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "caption":   lang["DEPARTMENT"]
             },
             {
                 "alignment": 'center',

@@ -6,9 +6,8 @@ import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChListService } from "./chList.service";
 import $log from 'hlog';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MESSAGE_TYPE } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
-import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 import { ShopFloorExecutionDomain } from "../../shopFloorExecution/shopFloorExecution.domain";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryConditionType, QueryParamsType, QuerySourceType } from "../../tipBasicComponents/query-builder/query-builder.types";
@@ -43,28 +42,17 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     chListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    internalUserOrAdmin: boolean;
-    selectedCheckedStatus: string;
     repaintGrid: boolean;
     clickTimer: any;
     lastRowCLickedId: number;
-    chPwAdmin: ChPwadmin;
     pivotGridConfig: TipPivotGridConfig = {};
     firstLoad: boolean;
-    listViewType: string;
-    queryButton: boolean;
     autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
     chListGridData: ChListDTO[];
-    chListgridCanEdit: boolean;
-    gridCanExport: boolean;
-    gridCanEdit: boolean;
-    loadPivotGrid: boolean;
-    chRowData: ChListDTO;
     fromState: string;
     oldChRecordIndex: number;
-    isDetailView: boolean;
     
     @ViewChild(GridComponent) chListDataGrid: GridComponent;
     chListGridHelper: GridHelper;
@@ -80,13 +68,9 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
         super("chList", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-
-        if(this.domain.isShopFloorCh) {
+        if (this.domain.isShopFloorCh) {
             this.domain.externalDomain = shopFloorExecutionDomain;
-        } 
-
-        
-        // this.loadChListGrid( this.domain.query );
+        }
     }
 
     ngOnInit(): void {
@@ -101,39 +85,21 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.chListGenericName = GRID_CONTAINERS_GENERIC_NAMES.COMPLAINT_HANDLING_LIST_GENERIC_NAME;
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LIST_PIVOT_GRID_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_LIST_PIVOT_GRID_GENERIC_NAME;
-        this.internalUserOrAdmin = (this.userData.restrictSupplier == null ? true : false);
-        this.chPwAdmin = this.domain.pwAdmin;
         this.domain.setProcessEnabled(false);
-        this.selectedCheckedStatus = null;
         this.repaintGrid = false;
         this.clickTimer = null;
         this.lastRowCLickedId = null;
         this.domain.sName = this.lastDotName(this.currentStateName);
 
-        // Need to handle loading of grid differently when we're in sfeComplaintHandling vs complainthandling.
-        //   In sfeComplaintHandling we want to load all CH's with the WO # on the current SFE WorkOrder.
-        // Also want to force a reload of CH list when we switch back to CH from SFE
-        let prevState: string = this.previousStateName;
-        // if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("complainthandling")) {
-        //     this.domain.setChList([]);
-        //     this.domain.query = '';
-        //     this.domain.sfeWorkOrder = {};
-        //     this.domain.sfeOperation = {};
-        // }
-
         // as we add in more external links, we'll want to conditional assign of externalDomain
         if (this.domain.isShopFloorCh && this.domain.externalDomain) {
             this.domain.externalDomain.tab = 'CH';
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
-            // this.loadChListGrid( this.domain.query );
         } else {
             this.domain.externalDomain = null;
         }
 
         this.firstLoad = true;
-        this.listViewType = 'summary';
-
-        this.queryButton = false;
 
         this.addCol = {};
         this.addCol.radio = this.domain.sumDelRadioValue;
@@ -147,8 +113,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         };
 
         this.chListGridData = [];
-        this.chListgridCanEdit = this.gridCanEdit;
-        this.gridCanExport = false;
         this.domain.setIsStateFromChUIConfig(false);
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
@@ -200,11 +164,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             setTimeout(() => {
                 //add data segments in the grid columns
                 this.buildAdditionalGridColumns();
-                // var columns = self.buildAdditionalGridColumns(self);
-                // self.pivotGridConfig = updatePivotGridConfig(self.chListGridData, 'chListPivot', self, self.gridConfigList, 'chListPivotGeneric', columns);
-                // self.pivotGridConfig.stateStoring = initGridStateStoring(self, 'chListPivot', 'chListPivotGeneric');
-                // self.pivotGridConfig.pivotgridcontainer = "chListPivot";
-                // self.pivotGridConfig.stategenericname = 'chListPivotGeneric';
             }, 0);
             this.domain.setCurrentGridResults(this.chListGridData);
         } else if(!lodash.isEmpty(this.domain.query)) {
@@ -253,83 +212,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         dataGrid.repaint();
     }
 
-    drilldownAssignedTo(index: number): void {
-        let dataGrid = this.chListDataGrid.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.chWhoResp,
-                    businessUnit: data.businessUnit
-                });
-            });
-        }
-    }
-
-    drilldownAuthor(index: number): void {
-        let dataGrid = this.chListDataGrid.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].AUTHOR, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.chInspector,
-                    businessUnit: data.businessUnit
-                });
-            });
-        }
-    }
-
-    drilldownCheckedOutBy(index: number): void {
-        let dataGrid = this.chListDataGrid.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].CHECKED_OUT_BY, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.checkedOutBy,
-                    businessUnit: data.businessUnit
-                });
-            });
-        }
-    }
-
-    drilldownCheckedInBy(index: number): void {
-        let dataGrid = this.chListDataGrid.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].CHECKED_IN_BY, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.checkedInBy,
-                    businessUnit: data.businessUnit
-                });
-            });
-        }
-    }
-
-    drilldownReleasedBy(index: number): void {
-        let dataGrid = this.chListDataGrid.getGridInstance();
-        let key = dataGrid.getKeyByRowIndex(index);
-        if (key) {
-            dataGrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].RELEASED_BY, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.releasedBy,
-                    businessUnit: data.businessUnit
-                });
-            });
-        }
-    }
-
-    getCurrentModule(current: string): string {
-        // looking for root routing (complainthandling vs shopfloorexecution )
-        //  ie. app.complainthandling.chlist to app.shopfloorexecution.sfecomplainthandling.sfechlist
-        let s1 = current.split('.');
-        return s1[1];
-    }
-
     buildAdditionalGridColumns(): TipGridColumn[] {
         let dataGrid = this.chListDataGrid.getGridInstance();
         let columns: TipGridColumn[] = this.chListService.getListGridColumns(this.vari[0]);
@@ -356,14 +238,12 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             "enabled":  false,
             "pageSize": 10
         };
-        //gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         gridConfig.selection = {
             "mode": 'multiple'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
@@ -380,14 +260,9 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                 let index = lodash.size(keys) > 0 ? this.domain.getChList().findIndex(row => row.chnumber == keys[0].chnumber) : -1;
                 if (index == -1 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes([0]);
-                    this.chRowData = e.component.getSelectedRowsData()[0];
-                    this.domain.setSelectedListRow(this.chRowData);
+                    const chRowData = e.component.getSelectedRowsData()[0];
+                    this.domain.setSelectedListRow(chRowData);
                     this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
-                    // if (this.chPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.chRowData)) {
-                    //     $('#chDisposition').hide();
-                    // } else {
-                    //     $('#chDisposition').show();
-                    // }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                     this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
@@ -410,12 +285,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                                     self_.domain.currentChRecordIndex = 0;
                                     self_.setRecord((this.domain.getCurrentGridResults()[self_.domain.currentChRecordIndex]));
                                     self_.changeSelectedRow();
-                                    // } else {
-                                    //     self_.firstLoad = false;
                                 }
                             });
-                        // } else {
-                        //     self_.firstLoad = false;
                     }
                 }
 
@@ -430,7 +301,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                 }
             }
             e.component.endUpdate();
-            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
 
         
@@ -440,7 +310,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                 super.unlockCh(e.currentDeselectedRowKeys[0].chsn);
             }
             this.domain.clearRecordSpecificDomainData();
-            this.setPhysAcctButtons(e);
             this.domain.selectedRows = e.selectedRowsData;
             this.domain.rowCount = (this.domain.selectedRows ? this.domain.selectedRows.length : 0);
             this.setRecord((this.domain.getCurrentGridResults()[this.domain.currentChRecordIndex]), true);
@@ -477,16 +346,13 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         }
         this.domain.lastQuery = params;
         if (params) {
-            $log.info(`queryChList start: ${new Date().getTime() - this.domain.startMs}`);
             this.chListService.queryChList(params)
                 .subscribe(data => {
-                    $log.info(`queryChList received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadChListGrid Received: ', data);
                     if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.pivotGridConfig = {};
-                        this.loadPivotGrid = false;
                         let dataGrid = this.chListDataGrid.getGridInstance();
                         dataGrid.beginUpdate();
                         this.chListGridData = data.chList ? data.chList : [];
@@ -494,7 +360,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                         this.updateMapSource();
                         this.domain.setCurrentGridResults(this.chListGridData);
                         this.domain.pwAdmin = data.chPwadmin;
-                        this.chPwAdmin = data.chPwadmin;
                         this.setGridOptions();
                         this.domain.setChList(data.chList);
                         this.domain.currentChRecordIndex = 0;
@@ -506,14 +371,10 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                             this.listGridSelect(data.chList[0], true);
                         }
                         setTimeout(() => {
-                            this.loadPivotGrid = true;
                             this.setPivotGridConfig();
                         }, 100);
                         dataGrid.endUpdate();
                     }
-                    this.domain.listGridLoadModule = this.getCurrentModule(this.currentStateName);
-                    // var dataGrid = getGridInstance(this.chListGridContainer);
-                    // dataGrid.refresh();
                     
                 });
         }
@@ -533,7 +394,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     listGridSelect(rowData: ChListDTO, navigateToPage: boolean): void {
         $log.info('listGridSelect', rowData);
         if (rowData) {
-            //var rowData = e.key;
             this.domain.currentChRecordIndex = this.domain.currentGridResults.indexOf(rowData);
             this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentChRecordIndex];
             this.domain.setSelectedListRow(rowData);
@@ -566,7 +426,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     }
 
     loadSelectedListRow(selectedListRow: ChListDTO): void {
-        // self.chsn = complainthandlingdomain.selectedListRow.chsn;
         if (!lodash.isEmpty(selectedListRow)) {
             let request: ChRecordGetRequestDTO = {
                 "loginId":        this.userData.loginId,
@@ -588,73 +447,12 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         }
     }
 
-    setPhysAcctButtons(e): void {
-        // chList.html uses selectedCheckedStatus == [x] to enable/disable buttons.
-        //  All selected rows must match status or nothing is enabled
-        this.selectedCheckedStatus = null;
-        let elStatus = "";
-        e.selectedRowsData.forEach(element => {
-            elStatus = (element.checkedStatus == null) ? "" : element.checkedStatus.toUpperCase();
-            if (this.selectedCheckedStatus == null && element.physicalAccountability) {
-                this.selectedCheckedStatus = elStatus;
-            } else if (elStatus != this.selectedCheckedStatus || !element.physicalAccountability) {
-                this.selectedCheckedStatus = "";
-            }
-        });
-    }
-
-    // createChRecCopy() {
-    //     openCopyMultiChForm(this);
-    // }
-
-    // createChRecCopyAllowed() {
-    //     if (this.domain.pwAdmin.allowMultipleCh == 'T' || this.domain.pwAdmin.allowCopyCh == 'T') {
-    //         return true;
-    //     }
-    //     return false;
-    // }
-
-    /**
-     * TODO the commented code in checkoutDisabled, CheckInDisabled and unReleaseDisabled can be removed
-     * once a security group setup is added for this purpose.
-     * We do not want every user in the company to see these buttons.
-     */
-    checkOutDisabled(): boolean {
-        return true; //(this.selectedCheckedStatus != 'I' || this.chPwAdmin.allowPhysicalAccountProcess != 'T');
-    }
-
-    checkInDisabled(): boolean {
-        return true; //(this.selectedCheckedStatus != 'O' || this.chPwAdmin.allowPhysicalAccountProcess != 'T');
-    }
-
-    unReleaseDisabled(): boolean {
-        return true; //(this.selectedCheckedStatus != 'R' || this.chPwAdmin.allowPhysicalAccountProcess != 'T');
-    }
-
     navigateToIdentificationTab(rowData: ChIdentification) {
-        // if (this.chPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(rowData)) {
-        //     $('#chDisposition').hide();
-        // } else {
-        //     $('#chDisposition').show();
-        // }
         let params = { "chDTO": rowData, "fromState": this.fromState };
-        $log.info('navigateToCaIdentification', params);
         this.navigateToIdentification(params);
     }
 
-    isLowerThanWCL(rowData: ChIdentification): boolean {
-        if (rowData.chStatus != 'WCL' && rowData.chStatus != 'CLS') {
-            return true;
-        }
-        return false;
-    }
-
     changeSelectedRow(): void {
-        // if (this.chPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.domain.selectedListRow)) {
-        //     $('#chDisposition').hide();
-        // } else {
-        //     $('#chDisposition').show();
-        // }
         let dataGrid = this.chListDataGrid.getGridInstance();
         if (dataGrid) {
             if (this.domain.selectedRows && this.domain.selectedRows.length > 1) {
@@ -666,7 +464,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             this.domain.rowCount = (this.domain.selectedRows ? this.domain.selectedRows.length : 0);
             if (this.oldChRecordIndex != this.domain.currentChRecordIndex) {
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentChRecordIndex, this.domain.selectedListRow);
-                // this.scrollToSelectedListRow(dataGrid, this.domain.currentChRecordIndex);
                 this.oldChRecordIndex = this.domain.currentChRecordIndex;
             }
         }
@@ -681,10 +478,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
                 dataGrid.pageIndex(pageIndex);
             }
         }
-    }
-
-    updateListView(): void {
-        this.isDetailView = (this.listViewType == 'detail');
     }
 
     loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
@@ -711,30 +504,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
         this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
         this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C') ? true : false;
-    }
-
-    checkOutSelected(): void {
-        $log.info("Checkout selected")
-    }
-
-    checkInSelected(): void {
-        $log.info("CheckIN selected")
-    }
-
-    releaseSelected(): void {
-        $log.info("Release selected")
-    }
-
-    unReleaseSelected(): void {
-        $log.info("UnRelease selected")
-    }
-
-    createNcRecCopyAllowed(): boolean {
-        return false;
-    }
-
-    createNcRecCopy(): void {
-        $log.info("create nc copy selected")
     }
 
     
