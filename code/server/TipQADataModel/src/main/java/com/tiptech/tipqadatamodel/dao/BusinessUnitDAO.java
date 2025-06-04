@@ -114,12 +114,9 @@ public class BusinessUnitDAO extends BaseDAO {
     }
 
     @Transactional
-    public AcIds getLoginAcId(String loginId, String businessUnit) {
+    public Boolean doesLoginIdExistInAcId(String loginId, String businessUnit) {
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT DISTINCT " +
-                " AC.loginid,"+
-                " AC.firstname,"+
-                " AC.lastname"+
+        sql.append("SELECT Count(*) " +
                 " FROM AC_IDS AC INNER JOIN AC_IDS_BUM AB ON (AB.LOGINID = AC.LOGINID)");
 
         sql.append(
@@ -134,17 +131,7 @@ public class BusinessUnitDAO extends BaseDAO {
         query.setParameter("loginid", loginId);
         query.setParameter("businessUnit", businessUnit);
 
-        List<Object[]> queryResult = query.list();
-        if (queryResult.isEmpty()) {
-            return null;
-        }
-
-        AcIds acIds = new AcIds();
-        acIds.setLoginid((String) queryResult.get(0)[0]);
-        acIds.setFirstname((String) queryResult.get(0)[1]);
-        acIds.setLastname((String) queryResult.get(0)[2]);
-
-        return acIds;
+       return ((Number) query.uniqueResult()).longValue() > 0 ? Boolean.TRUE : Boolean.FALSE;
     }
     
     @Transactional
