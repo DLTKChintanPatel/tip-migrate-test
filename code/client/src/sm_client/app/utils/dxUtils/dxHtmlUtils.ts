@@ -7,7 +7,6 @@ import lodash from 'lodash';
 export function getDefaultHtmlEditorConfig() {
     let editorConfig: Properties = {
         "height":        500,
-        "valueType":     'html',
         "mediaResizing": {
             "allowedTargets": [ 'images' ],
             "enabled":        true
