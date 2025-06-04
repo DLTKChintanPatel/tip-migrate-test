@@ -10,8 +10,11 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.JoinType;
 import org.apache.commons.codec.binary.Base64;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -108,6 +111,40 @@ public class BusinessUnitDAO extends BaseDAO {
         }
         session.evict(rlist.get(0));
         return rlist.get(0);
+    }
+
+    @Transactional
+    public AcIds getLoginAcId(String loginId, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT " +
+                " AC.loginid,"+
+                " AC.firstname,"+
+                " AC.lastname"+
+                " FROM AC_IDS AC INNER JOIN AC_IDS_BUM AB ON (AB.LOGINID = AC.LOGINID)");
+
+        sql.append(
+                        " WHERE (AC.LOGINID = :loginid)"+
+                        " AND (AB.BUSINESS_UNIT = :businessUnit)"+
+                        " AND AC.R_STATUS = 'A'"+
+                        " AND AB.ALLOW_BU_ACCESS = 'T'");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("loginid", loginId);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> queryResult = query.list();
+        if (queryResult.isEmpty()) {
+            return null;
+        }
+
+        AcIds acIds = new AcIds();
+        acIds.setLoginid((String) queryResult.get(0)[0]);
+        acIds.setFirstname((String) queryResult.get(0)[1]);
+        acIds.setLastname((String) queryResult.get(0)[2]);
+
+        return acIds;
     }
     
     @Transactional
