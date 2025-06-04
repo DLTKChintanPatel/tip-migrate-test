@@ -1062,11 +1062,50 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         return id && isNaN(id) ? id.substring(7) : id;
     }
 
+    patchImageSourcesToBase64(patchedHtml: string, editor: any): string {
+        // The following block patches 'blob:' image URLs (e.g., src='blob:...') in the current 'patchedHtml' string 
+        // with base64 'data:' URIs obtained from editor.getContent().
+        const tempPatchingDom = document.createElement('div');
+        tempPatchingDom.innerHTML = patchedHtml;
+
+        const imagesInTempPatchingDom = Array.from(tempPatchingDom.querySelectorAll('img'));
+        const blobImagesToPatch = imagesInTempPatchingDom.filter(img => img.src && img.src.startsWith('blob:'));
+        
+        if (blobImagesToPatch.length > 0) {
+            const contentHtmlFromGetContent = editor.getContent();
+            
+            const tempContentSourceDom = document.createElement('div');
+            tempContentSourceDom.innerHTML = contentHtmlFromGetContent;
+            const imagesFromGetContent = Array.from(tempContentSourceDom.querySelectorAll('img'));
+
+            let imagesWerePatchedInDom = false;
+            if (imagesInTempPatchingDom.length === imagesFromGetContent.length) {
+                for (let i = 0; i < imagesInTempPatchingDom.length; i++) {
+                    const targetImg = imagesInTempPatchingDom[i];
+                    const sourceImg = imagesFromGetContent[i];
+
+                    if (targetImg.src && targetImg.src.startsWith('blob:')) {
+                        if (sourceImg && sourceImg.src && sourceImg.src.startsWith('data:')) {
+                            targetImg.setAttribute('src', sourceImg.src);
+                            imagesWerePatchedInDom = true;
+                        }
+                    }
+                }
+            }
+            if (imagesWerePatchedInDom) {
+                patchedHtml = tempPatchingDom.innerHTML; // Assign patched HTML back to patchedHtml
+            }
+        }
+        return patchedHtml;
+    }
+
     updateHtml5ToSave() {
-        let saveHtml:any = "";
-        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor);
-        saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
-        let elements = editorElement.getElementsByClassName("customElement");
+        const editor = this.tinyMceEditor.editor;
+        const bodyDom = editor.getBody();
+        const workingDom = bodyDom.cloneNode(true) as HTMLElement; 
+        let saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(bodyDom);
+        saveHtml = this.patchImageSourcesToBase64(saveHtml, editor);
+        let elements = workingDom.getElementsByClassName("customElement");
         let redundantElementIds = [];
         for (var i = 0; i < elements.length; i++) {
             let id = this.getElementIdFromID(elements[i].id);
