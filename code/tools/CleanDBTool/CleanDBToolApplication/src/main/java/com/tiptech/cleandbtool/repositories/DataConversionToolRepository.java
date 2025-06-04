@@ -3,20 +3,26 @@ package com.tiptech.cleandbtool.repositories;
 
 import com.tiptech.cleandbtool.controllers.LogDetailForDataConversion;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
+import com.tiptech.cleandbtool.dto.SqlValidationResult;
 import com.tiptech.cleandbtool.dto.TableColumnNameDTO;
+import com.tiptech.cleandbtool.utils.SqlSecurityUtil;
 import com.tiptech.cleandbtool.views.uielements.dataconvtool.DataConversionChatWindowLog;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 public class DataConversionToolRepository {
 
     private DatabaseConnectionRepository databaseConnection;
     private ConnectionSettings connectionSettings;
     private DataConversionChatWindowLog dataConversionChatWindowLog;
+    final static Logger logger = LogManager.getLogger( DataConversionToolRepository.class );
 
     public DataConversionToolRepository() {
         databaseConnection = new DatabaseConnectionRepository();
@@ -49,17 +55,22 @@ public class DataConversionToolRepository {
         LogDetailForDataConversion.appendLog("Checking if original value exists in base table: " + tableName);
         int rowCount = 0;
         Connection connection = databaseConnection.makeConnection(connectionSettings);
-        String sqlQuery = "SELECT COUNT (*) as TOTAL FROM :tableName\n" +
-                "  WHERE BUSINESS_UNIT = :businessUnit \n" +
+        String sqlQuery = "SELECT COUNT (*) as TOTAL FROM " + tableName +
+                "  WHERE BUSINESS_UNIT = ?" +
                 getWhereConditionSqlString(columnNames, conditionValues);
 
-        sqlQuery = sqlQuery.replaceAll(":tableName", tableName);
-        sqlQuery = sqlQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
         LogDetailForDataConversion.appendSqlLog(sqlQuery);
         try {
-            Statement statement = connection.createStatement();
-            statement.execute(sqlQuery);
-            ResultSet rs = statement.executeQuery(sqlQuery);
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sqlQuery);
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            PreparedStatement preparedStatement = connection.prepareStatement(sqlValidationResult.getSanitizedQuery());
+            preparedStatement.setString(1,businessUnit);
+            ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
                 rowCount = rs.getInt("TOTAL");
             }
@@ -144,15 +155,30 @@ public class DataConversionToolRepository {
     private void executeUpdateWithNewValues(Statement statement, String tableName, List<String> columnNames,
                                            List<String> conditionValues, List<String> newValues,
                                             String businessUnit) throws SQLException {
-        String updateQuery = "UPDATE :tableName\n" +
+        String updateQuery = "UPDATE  " + tableName + " " +
                 getSetSqlString(columnNames, newValues) +
-                "  WHERE BUSINESS_UNIT = :businessUnit " +
+                "  WHERE BUSINESS_UNIT = ? " +
                 getWhereConditionSqlString(columnNames, conditionValues);
 
-        updateQuery = updateQuery.replaceAll(":tableName", tableName);
-        updateQuery = updateQuery.replaceAll(":businessUnit", "\'" + businessUnit + "\'");
-        LogDetailForDataConversion.appendSqlLog(updateQuery);
-        statement.executeUpdate(updateQuery);
+        try {
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateUpdateQuery(updateQuery);
+            if (!sqlValidationResult.isValid()) {
+                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            LogDetailForDataConversion.appendSqlLog(updateQuery);
+
+            Connection connection = databaseConnection.makeConnection(connectionSettings);
+            PreparedStatement preparedStatement = connection.prepareStatement(sqlValidationResult.getSanitizedQuery());
+            preparedStatement.setString(1, businessUnit);
+            preparedStatement.executeUpdate();
+            connection.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            LogDetailForDataConversion.appendLog(e.getMessage(), e);
+        }
     }
 
     private String getLogString(String tableName, List<String> columnNames, List<String> originalValues, List<String> newValues) {
