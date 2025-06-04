@@ -75,7 +75,7 @@ public class DatabaseConnectionRepository {
         String password = connectionSettings.getPassword();
         
         // Validate connection URL for security
-        SqlSecurityUtil.ValidationResult urlValidation = SqlSecurityUtil.validateConnectionUrl(connectionUrl, dataBaseType);
+        ValidationResult urlValidation = SqlSecurityUtil.validateConnectionUrl(connectionUrl, dataBaseType);
         if (!urlValidation.isValid()) {
             throw new Exception("Invalid connection URL: " + urlValidation.getErrorMessage());
         }
