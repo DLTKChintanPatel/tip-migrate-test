@@ -207,40 +207,39 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    initializeUILayout(): void {
-        this.loadUILayoutIdentification().then(() => {
-            this.initUISortingOptions();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.referenceDocView);
-            if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
-                uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-                uiLayoutUtils.disableValidationIcons(this.criticalView);
-                uiLayoutUtils.disableValidationIcons(this.partView);
-                uiLayoutUtils.disableValidationIcons(this.standardView);
-                uiLayoutUtils.disableValidationIcons(this.referenceDocView);
-            }
-            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
-            this.enableDisableField();
-            if (this.isFromUIConfig) {
-                this.cmRecord = {};
-                this.uiConfigSetup();
-            } else {
-                this.loadCustomElementsData(this.cmRecord);
-            }
-            if (this.isIdentificationViewOnly()) {
-                this.setScreenViewOnly();
-            }
-            if (this.userData.restrictSupplier && !this.isFromUIConfig) {
-                this.getDefaultContacts(this.cmRecord);
-            }
-            this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.cmSupplier.isReadOnly", false));
-            this.setSupplierAndSiteCodeReadOnlyBasedOnPO();
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-        });
+    async initializeUILayout() {
+        await this.loadUILayoutIdentification()
+        this.initUISortingOptions();
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.referenceDocView);
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.criticalView);
+            uiLayoutUtils.disableValidationIcons(this.partView);
+            uiLayoutUtils.disableValidationIcons(this.standardView);
+            uiLayoutUtils.disableValidationIcons(this.referenceDocView);
+        }
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+        this.enableDisableField();
+        if (this.isFromUIConfig) {
+            this.cmRecord = {};
+            this.uiConfigSetup();
+        } else {
+            this.loadCustomElementsData(this.cmRecord);
+        }
+        if (this.isIdentificationViewOnly()) {
+            this.setScreenViewOnly();
+        }
+        if (this.userData.restrictSupplier && !this.isFromUIConfig) {
+            this.getDefaultContacts(this.cmRecord);
+        }
+        this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.cmSupplier.isReadOnly", false));
+        this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly(true));
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
     }
 
     getAllAttachmentBarSettings () {
@@ -675,7 +674,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             })
     }
 
-    poNumberFindFormGridClickOK(selectedRow): void {
+    async poNumberFindFormGridClickOK(selectedRow) {
         if (this.cmRecord) {
             this.cmRecord.cmPo = selectedRow[0].poNumber;
             this.cmRecord.cmLn = selectedRow[0].poLine;
@@ -684,7 +683,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.cmRecord.cmSupplier = selectedRow[0].supplier;
             this.cmRecord.siteCode = selectedRow[0].siteCode;
             this.updateSiteCode(false);
-            this.setSupplierAndSiteCodeReadOnly(true);
+            this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
             this.loadPartNumberDetails(this.cmRecord.cmPn);
             this.partNumberChanged();
             this.focusId = "cmPo";
@@ -1882,14 +1881,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.dataModified();
     }
 
-    lookUpPODetails() {
+    async lookUpPODetails() {
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getCmType()?.poNumberValidate));
             } else {
                 this.cmRecord.cmSupplier = "";
                 this.cmRecord.siteCode = "";
-                this.updateSupplierAndSiteCodeStatus();
+                this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
             }
         }
     }
@@ -1950,26 +1949,17 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.clearSupplierAndSiteCode();
     }
 
-    clearSupplierAndSiteCode() {
+    async clearSupplierAndSiteCode() {
         this.cmRecord.cmSupplier = "";
         this.cmRecord.siteCode = "";
-        this.updateSupplierAndSiteCodeStatus();
+        this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
     }
 
-    updateSupplierAndSiteCodeStatus() {
-        if (this.lookUpUIElementById.has("cmSupplier")) {
-            this.lookUpUIElementById.get("cmSupplier").isReadOnly = this.readOnlyBasedOnSupplier("cmSupplier") || this.isIdentificationViewOnly();
-        }
-        if (this.lookUpUIElementById.has("siteCode")) {
-            this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode") || this.isIdentificationViewOnly();
-        }
-    }
-
-    poValidationSuccess(data: PartNumberResponseDTO) {
+    async poValidationSuccess(data: PartNumberResponseDTO) {
         this.cmRecord.cmSupplier = data.supplier;
         this.cmRecord.siteCode = data.siteCode;
         this.updateSiteCode(false);
-        this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier));
+        this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
         if (data.partNumber && data.partNumber !== this.cmRecord.cmPn) {
             this.cmRecord.cmPn = data.partNumber;
             this.loadPartNumberDetails(this.cmRecord.cmPn);
@@ -1977,26 +1967,16 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    setSupplierAndSiteCodeReadOnly(isFieldReadOnly: boolean) {
-        if (this.validatePoValues()) {
-            if (this.lookUpUIElementById.has("cmSupplier")) {
-                this.lookUpUIElementById.get("cmSupplier").isReadOnly = isFieldReadOnly;
-            }
-            if (this.lookUpUIElementById.has("siteCode")) {
-                this.lookUpUIElementById.get("siteCode").isReadOnly = isFieldReadOnly;
-            }
+    setSupplierAndSiteCodeReadOnly(isFieldReadOnly: boolean) {   
+        if (this.lookUpUIElementById.has("cmSupplier")) {
+            this.lookUpUIElementById.get("cmSupplier").isReadOnly = isFieldReadOnly;
+        }
+        if (this.lookUpUIElementById.has("siteCode")) {
+            this.lookUpUIElementById.get("siteCode").isReadOnly = isFieldReadOnly;
         }
     }
 
-    setSupplierAndSiteCodeReadOnlyBasedOnPO() {
-        if (this.validatePoValues()) {
-            this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier));
-        } else {
-            this.updateSupplierAndSiteCodeStatus();
-        }
-    }
-
-    clearPartNumberAndRelatedFields() {
+    async clearPartNumberAndRelatedFields() {
         this.cmRecord.cmPn = "";
         this.cmRecord.partDescription = "";
         this.cmRecord.mfgPartNumber = "";
@@ -2009,7 +1989,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.cmRecord.cmDrawNum = "";
         this.cmRecord.cmSupplier = "";
         this.cmRecord.siteCode = "";
-        this.updateSupplierAndSiteCodeStatus();
+        this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
     }
 
     lookUpPODetailsBeforeUpdate() {
@@ -2017,4 +1997,33 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.originalPOLineNumber = this.cmRecord.cmLn;
         this.originalReleaseNumber = this.cmRecord.releaseNum;
     }
+
+    async isSupplierAndSiteCodeReadOnly(needValidateCheck: boolean = false) {
+            if(!needValidateCheck) {
+                return ((this.validatePoValues() && !isNullOrEmptyZeroAsNotNull(this.cmRecord.cmSupplier)) ||
+                this.readOnlyBasedOnSupplier("cmSupplier") || this.isIdentificationViewOnly());
+            } else {
+                return ((this.validatePoValues() && (await this.isValidPo())) ||
+                     this.readOnlyBasedOnSupplier("cmSupplier") || this.isIdentificationViewOnly());
+            }
+        }
+
+    isValidPo(): Promise<boolean> {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "poNumber":     (this.cmRecord.cmPo).toUpperCase(),
+                "poLine":       this.cmRecord.cmLn,
+                "releaseNum":   this.cmRecord.releaseNum
+            };
+            let isValidPoNumber = true;
+            return firstValueFrom(this.changeManagementService.validatePO(params))
+                .then(data => {
+                    if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
+                        isValidPoNumber = false;
+                    } 
+                    return isValidPoNumber;
+                })
+             
+        }
+    
 }
