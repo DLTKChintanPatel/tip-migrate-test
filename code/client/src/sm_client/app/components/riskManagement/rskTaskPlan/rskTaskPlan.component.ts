@@ -1293,26 +1293,22 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     deleteDisable(): boolean {
-        return TaskPlanUtil.isDeleteDisabledForSingleSelection(this.rskTaskPlanGrid, this.isScreenViewOnly);
+        return TaskPlanUtil.isDeleteDisabledForSingle(this.rskTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
     }
   
     isTaskViewOnly(row: RskTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskViewOnly(row, this.isScreenViewOnly);
+        return TaskPlanUtil.isTaskViewOnly(row, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
     }
   
     isSelectedTaskViewOnly(): boolean {
-        return TaskPlanUtil.isSelectedTaskViewOnly(this.rskTaskPlanGrid, this.isScreenViewOnly);
+        return TaskPlanUtil.isSelectedTaskViewOnly(this.rskTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
     }
   
     isTaskEditable(row: RskTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskEditable(row, () => this.isScreenReadOnly());
-    }
-  
-    isSelectedTaskCompleted(): boolean {
-        return TaskPlanUtil.isSelectedTaskCompleted<RskTaskPlanDTO>(this.rskTaskPlanGrid);
+        return TaskPlanUtil.isTaskEditable(row, this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
     }
   
     isTaskCompleted(row: RskTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskCompleted(row);
+        return row?.taskComplete === 'T';
     }
 }
