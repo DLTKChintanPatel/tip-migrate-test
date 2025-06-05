@@ -78,74 +78,37 @@ export class TipQaUiComponent implements AfterViewInit {
         return ["attachmentbarWithTextarea", "textarea", "attachmentbarWithTextareaAndButton"];
     }
 
-    htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
+       htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
         let instance = e.component;
         let quillInstane = instance.getQuillInstance();
-        
-        // Aggressive low-level optimizations for maximum speed
+        // Performance optimizations for faster typing
         if (quillInstane) {
-            // 1. Direct DOM manipulation for fastest input response
-            const editorElement = quillInstane.root || quillInstane.container?.querySelector('.ql-editor');
-            if (editorElement) {
-                // Bypass Quill's processing for input events
-                editorElement.addEventListener('input', () => {
-                    // Direct, immediate change event - bypassing Quill's processing
-                    if (this.element.ngChangeEvent) {
-                        this.element.ngChangeEvent(new Event("input"), this.element);
-                    }
-                }, { passive: true });
-                
-                // Optimize DOM element for performance
-                editorElement.setAttribute('spellcheck', 'false');
-                editorElement.setAttribute('autocomplete', 'off');
-                editorElement.setAttribute('autocorrect', 'off');
-                editorElement.setAttribute('autocapitalize', 'off');
-                editorElement.style.outline = 'none';
-                editorElement.style.willChange = 'contents';
+            // Optimize Quill's update cycle for faster typing
+            if (quillInstane.options && quillInstane.options.modules && quillInstane.options.modules.keyboard) {
+                quillInstane.options.modules.keyboard.delay = 0;
             }
             
-            // 2. Disable all Quill modules that slow down typing
-            if (quillInstane.options && quillInstane.options.modules) {
-                // Disable keyboard processing delays
-                if (quillInstane.options.modules.keyboard) {
-                    quillInstane.options.modules.keyboard.delay = 0;
-                    quillInstane.options.modules.keyboard.bindings = {}; // Minimal bindings
-                }
-                
-                // Disable clipboard processing
-                if (quillInstane.options.modules.clipboard) {
-                    quillInstane.options.modules.clipboard.matchVisual = false;
-                    quillInstane.options.modules.clipboard.keepSelection = false;
-                }
-                
-                // Disable history during typing for speed
-                if (quillInstane.options.modules.history) {
-                    quillInstane.options.modules.history.delay = 2000;
-                    quillInstane.options.modules.history.maxStack = 20;
-                }
-            }
-            
-            // 3. Disable expensive Quill features
+            // Reduce history overhead during typing  
             if (quillInstane.history) {
-                const originalRecord = quillInstane.history.record;
-                quillInstane.history.record = function(changeDelta, oldDelta) {
-                    // Only record history occasionally, not on every keystroke
-                    if (Math.random() < 0.1) { // 10% chance to record history
-                        return originalRecord.call(this, changeDelta, oldDelta);
-                    }
-                };
+                quillInstane.history.delay = 1000;
+                quillInstane.history.maxStack = 50;
             }
             
-            // 4. Optimize DevExtreme for fastest response
-            instance.option('updateValueTimeout', 0);
-            instance.option('valueChangeEvent', 'input'); // Most direct event
-            instance.option('focusStateEnabled', false);
-            instance.option('hoverStateEnabled', false);
+            // Disable spell checking to reduce overhead
+            const container = quillInstane.container;
+            if (container) {
+                container.setAttribute('spellcheck', 'false');
+            }
             
-            // 5. Minimal Quill event handling as fallback
+            // Use debounced change detection to reduce excessive calls
+            let changeTimeout: any;
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
+                    // Debounce the change event to reduce excessive calls
+                    clearTimeout(changeTimeout);
+                    changeTimeout = setTimeout(() => {
+                        this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
+                    }, 50); // Small delay to batch rapid typing
                 }
             });
         }
