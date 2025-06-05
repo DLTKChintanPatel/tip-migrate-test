@@ -55,8 +55,7 @@ export type ReceivingInspectionDomainEventTypes =
 | "RECORD_REFRESHED"
 | "LOAD_CRITERIA_BEFORE_INITIATE"
 | "START_RI_INITIATION"
-| "COMPLETE_RI_INITIATION"
-| "REFRESH_UI_FIELD_STATES";
+| "COMPLETE_RI_INITIATION";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -183,7 +182,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isInitiationStarted: boolean;
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
-    isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     gridSettings: any;
 
     constructor() {
@@ -289,7 +287,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
-        this.isPendingInitialization = false;
     }
 
     clearQueryCheckBoxData() {
@@ -326,12 +323,9 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.clearIdentificationTab();
         this.clearCriteriaTab();
         this.clearResultsTab();
-        
-        // Handle both active initialization and pending initialization
-        this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
+        this.isInitiationCanceled = this.isInitiationStarted;
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
-        this.isPendingInitialization = false;
     }
 
     checkEditStatusForAllTab() {
@@ -352,26 +346,20 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     setFlagChange(value) {
-        // During initiation, allow edit mode for all records
-        if (this.isInitiationStarted || this.isPendingInitialization) {
-            this.recordIsEdited = value;
+        // Special behavior for Source Inspection with status "S"
+        if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S' && 
+            this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
+            // Force Source Inspection records with status S to always be:
+            // 1. Editable (not read-only)
             this.isScreenReadOnly = false;
-        }
-        else if (this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
-           
-            this.isScreenReadOnly = false;
-            //source inspection also needs to be edited 2nd June changed this.recordIsEdited = false to value
-            this.recordIsEdited = value;
-            // if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S') {
-                
-            // } else {
-            //     this.recordIsEdited = value;
-            // }
+            // 2.(no save/cancel buttons)
+            this.recordIsEdited = false;
         } else {
             // Normal behavior for all other records
             this.recordIsEdited = value;
         }
     }
+
     
     getOriginalKeyDataGridResult(){
         this.keyDataCurrentData
@@ -465,7 +453,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
-        this.isPendingInitialization = false;
     }
 
     getGridSetting() {
