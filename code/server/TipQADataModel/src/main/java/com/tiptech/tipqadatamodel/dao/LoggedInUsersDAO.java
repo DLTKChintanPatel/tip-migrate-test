@@ -178,8 +178,9 @@ public class LoggedInUsersDAO extends BaseDAO {
             } else {
                 request.setMachine(client);
                 request.setLastPingTime(date);
-                request.setIsLoggedIn("T");
             }
+            // Only a logged-in user will be calling server side calls hence setting the logged in flag to "T".
+            request.setIsLoggedIn("T");
             saveOrUpdate(request);
         } catch (Exception e) {
             e.printStackTrace();
