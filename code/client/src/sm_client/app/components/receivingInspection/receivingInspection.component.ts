@@ -1013,7 +1013,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 });
             }
 
-        let params: RICriteriaRequestDTO = lodash.cloneDeep(this.previewCriteriaFields);
 
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
