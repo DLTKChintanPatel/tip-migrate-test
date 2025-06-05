@@ -4721,8 +4721,6 @@ public class ReceivingInspectionService {
 
         return saveRiIdentificationRecord(session, req, false);
     }
-    
-    @Transactional
 
     private void setRiSetupDefaults(RiSetup riSetup) throws Exception {
         if(StringUtils.isEmpty(riSetup.getAlwPfEdAftMeas())) {
