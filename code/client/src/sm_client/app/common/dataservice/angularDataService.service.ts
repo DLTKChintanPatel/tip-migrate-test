@@ -12045,6 +12045,10 @@ export class AngularDataService {
         return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForRoutingScreenMassUpdate', params);
     }
 
+     getRoutingListWithPagination(params: RoutingListRequestDTO) {
+      return this.doPut<RoutingListResponseDTO>('getRoutingListWithPagination', params);
+  }
+
     getWoOpStepRelForWorkInstrcutionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('getWoOpStepRelForWorkInstrcutionMassUpdate', params);
     }
