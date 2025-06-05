@@ -2975,7 +2975,7 @@ public class SupplierMasterService {
     public BaseSupplierHistoryListResponseDTO getSupplierCurrentRatingBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
         BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
         List<SmCurrentRatingHistory> historyList = supplierMasterHistDAO.getSupplierCurrentRatingBySupplierRevision(req.getSupplierNumber(),
-                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(), req.isActivateSupplierBySiteCode());
         for(SmCurrentRatingHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }
