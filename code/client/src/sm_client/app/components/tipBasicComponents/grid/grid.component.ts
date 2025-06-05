@@ -17,6 +17,7 @@ import { isSubset, listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { QueryBuilderQueryType } from '../query-builder/query-builder.types';
 import CustomStore from 'devextreme/data/custom_store';
 
+
 export type TipGridDxTemplates = {
 	templateName: string,
 	template: TemplateRef<any>
@@ -46,6 +47,7 @@ export class GridComponent implements OnInit, OnChanges {
 	onHeaderSelectionChangedFunc?: Function;
 	performTaskAfterQueryFunc?: Function;
 	selectionOnGoing: boolean = false;
+	
 
 	constructor() {}
 
@@ -745,6 +747,7 @@ export class GridComponent implements OnInit, OnChanges {
             "key": key,
             "load": (loadOptions) => {
                 if(this.isValidLoadOptions(loadOptions)) {
+
                     const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
                     if (useParamsFilter) {
                         plainObject.filter = params.loadOptions?.filter;
