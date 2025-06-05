@@ -141,7 +141,9 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                     reader.onload = () => {
                         cb(reader.result as string, { title: file.name });
                     };
-                    reader.onerror = () => { /* handle error */ };
+                    reader.onerror = () => { 
+                        $log.error('Image uploading or loading failed');
+                    };
                     reader.readAsDataURL(file);
                 }
             };
