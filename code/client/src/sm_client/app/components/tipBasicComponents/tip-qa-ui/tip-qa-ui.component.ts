@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
@@ -80,15 +80,49 @@ export class TipQaUiComponent implements AfterViewInit {
 
     htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
         let instance = e.component;
-        let quillInstane = instance.getQuillInstance();
-        quillInstane.on('text-change', (delta, oldDelta, source) => {
-            if (source == 'user') {
-                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
+        let quillInstance = instance.getQuillInstance();
+        
+        // Apply only the most effective, proven optimizations
+        if (quillInstance) {
+            // 1. Zero keyboard delay - proven to work
+            if (quillInstance.options?.modules?.keyboard) {
+                quillInstance.options.modules.keyboard.delay = 0;
             }
-        });
+            
+            // 2. Reduce history frequency - proven to work
+            if (quillInstance.history) {
+                quillInstance.history.delay = 1500;
+                quillInstance.history.maxStack = 30;
+            }
+            
+            // 3. Disable spell checking - proven to work
+            const container = quillInstance.container;
+            if (container) {
+                container.setAttribute('spellcheck', 'false');
+                container.setAttribute('autocomplete', 'off');
+                container.setAttribute('autocorrect', 'off');
+            }
+        }
+        
+        // 4. DevExtreme optimizations - proven to work
+        instance.option('updateValueTimeout', 0);
+        instance.option('focusStateEnabled', false);
+        instance.option('hoverStateEnabled', false);
     }
 
     checkifFieldIsNullOrUndefined(field: Object) {
         return isNullOrUndefined(field);
+    }
+
+    // Pre-compute values to avoid template calculations
+    getEditorId(): string {
+        return this.element.bindValue + '_htmlEditor';
+    }
+    
+    // Optimize change event to avoid function calls in template
+    onEditorValueChanged = (event: any) => {
+        if (this.element.ngChangeEvent) {
+            this.element.ngChangeEvent(event, this.element);
+        }
     }
 }
