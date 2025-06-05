@@ -86,7 +86,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         // Validate SQL query for security before updating
         SqlValidationResult sqlValidationResult= SqlSecurityUtil.validateSelectQuery(request.getSqlQuery());
         if (!sqlValidationResult.isValid()) {
-            LOGGER.warn("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+            LOGGER.warn("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
             throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
         }
 
@@ -364,7 +364,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             // Validate SQL query for security before updating
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(query.getSqlQuery());
             if (!sqlValidationResult.isValid()) {
-                LOGGER.warn("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                LOGGER.warn("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
             gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
