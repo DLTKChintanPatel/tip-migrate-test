@@ -1913,6 +1913,7 @@ public class ShopFloorDAO extends BaseDAO {
         sqlBuilder.append(" AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
         sqlBuilder.append(") WO_SERIAL_COUNT,  \n");
         sqlBuilder.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER \n");
+        //sqlBuilder.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n");
         
         // From clause
         sqlBuilder.append("FROM G_WORK_ORDERS \n");
@@ -1995,11 +1996,11 @@ public class ShopFloorDAO extends BaseDAO {
             
             if (firstSort) {
                 // Default sorting if no valid sort options found
-                sqlBuilder.append("G_WORK_ORDERS.WORK_ORDER ASC");
+                sqlBuilder.append("G_WORK_ORDERS.ADDDATE DESC");
             }
         } else {
             // Default sorting - we need to use the column name from FinalResults, not the original table
-            sqlBuilder.append("ORDER BY WORK_ORDER ASC");
+            sqlBuilder.append("ORDER BY ADDDATE DESC");
         }
         
         // Add pagination
