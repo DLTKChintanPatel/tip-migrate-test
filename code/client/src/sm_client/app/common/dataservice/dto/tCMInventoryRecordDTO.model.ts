@@ -75,4 +75,5 @@ export interface TCMInventoryRecordDTO extends BaseDTO {
     handlingLifeMinutes?: number
     handlingLifeWarningMinutes?: number;
     remainingHandlingLifeMinutes?: number;
+	dateOfReceiver?: string | Date;
 }

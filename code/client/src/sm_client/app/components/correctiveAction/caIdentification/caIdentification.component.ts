@@ -1410,6 +1410,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.isElementValid(element);
 			});
 
+			if(!this.validateMaster()) {
+				this.tipSharedService.messageDialogBoxService.show(this.vari[0].MORE_THAN_ONE_UNIQUE_MASTER_WARN, this.enums.MESSAGE_DIALOG_BOX.OK);
+				resolve(false);
+			}
+
 			if (!this.validData) {
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
@@ -1704,7 +1709,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     (e.row.data.modLinkFrom == this.caRecord.modLinkFrom && e.row.data.modLinkSn == this.caRecord.modLinkSn)) {
                     e.editorOptions.disabled = true;
                 } else {
-                    e.component.selectRows(e.row.key, false);
                     if (e.dataField === 'modLinkNum') {
                         if (e.row.data.modLinkFrom) {
 							e.editorElement.classList.add("uppercase");
@@ -1726,7 +1730,27 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							e.editorOptions.disabled = true;
 						} else {
 							e.editorOptions.disabled = false;
+							e.editorOptions.onValueChanged = (args) => {
+							$log.info('onValueChanged', args);
+							if(this.caLinkedDocumentModifiedRow && e.row.data.caLinkedDocumentsPk != this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) {
+								e.row.data.ismaster = args.value ? 'F' : 'T';
+								e.cancel = true;
+								return;
+							}
+							if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
+								this.caLinkedDocumentSavedRow = lodash.clone(e.row.data);
+							}
+							e.row.data.ismaster = args.value ? 'T' : 'F';
+							e.component.selectRows([e.row.data], false);
+							this.caLinkedDocumentModified = true;
+							this.caLinkedDocumentModifiedRow = e.row.data;
+							this.caLinkedDocToBeSaved = true;
+							this.dataModified();
+							
+						};
 						}
+
+					
                         
 						// e.editorOptions.onValueChanged = function ( args ) {
                         //     e.setValue(args.value);
@@ -1749,9 +1773,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows(e.key, false);
-            }
         };
 
         gridConfig.onCellClick = (e) =>{

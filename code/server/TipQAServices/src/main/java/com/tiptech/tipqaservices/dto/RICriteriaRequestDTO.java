@@ -53,6 +53,7 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private String wdsProject;
     private String contract;
     private String partCriticalityCode;
+    private boolean overwriteRiData;
 
     public RICriteriaRequestDTO() {
     }
@@ -346,6 +347,14 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setPartCriticalityCode(String partCriticalityCode) {
         this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public boolean isOverwriteRiData() {
+        return overwriteRiData;
+    }
+
+    public void setOverwriteRiData(boolean overwriteRiData) {
+        this.overwriteRiData = overwriteRiData;
     }
     
     public Boolean getAutoChangeStatusToStarted() {

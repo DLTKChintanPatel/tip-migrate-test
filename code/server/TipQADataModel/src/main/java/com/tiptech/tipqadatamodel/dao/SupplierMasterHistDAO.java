@@ -786,6 +786,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
         sql.append(" rateHistory.O_6_MONTH, \n");
         sql.append(" rateHistory.O_12_MONTH, \n");
         sql.append(" rateActivity.RI_ACTIVITY, \n");
+        sql.append(" rateActivity.RI_QUALITY_ACTIVITY, \n");
         sql.append(" rateActivity.PO_ACTIVITY, \n");
         sql.append(" rateActivity.NC_ACTIVITY, \n");
         sql.append(" GV.V_PERCENT_GOAL, \n");
@@ -866,6 +867,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
             ratingHistory.setOverall12Month(item[i] != null ? (BigDecimal) item[i] : null);
             i++;
             ratingHistory.setRiActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
+            ratingHistory.setRiQualityActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
             ratingHistory.setPoActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
             ratingHistory.setNcActivity(StringHelper.getStringValueFromQueryResult(item[i++]));
             ratingHistory.setVPercentGoal(item[i] != null ? (BigDecimal) item[i] : null);
