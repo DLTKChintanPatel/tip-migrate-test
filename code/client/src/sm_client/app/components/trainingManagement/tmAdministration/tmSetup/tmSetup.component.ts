@@ -40,25 +40,6 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
             this.vari = this.angularDataService.returnLanguage();
         });
         
-        // Register for transitions within the TM Parameters module
-        this.tipSharedService.uiRouter.transitionService.onSuccess({ 
-            to: (state) => state.name.startsWith('app.trainingmanagement.tmsetup')
-        }, (transition) => {
-            // If record was recently canceled, restore values on tab navigation
-            if (this.domain.recordRecentlyCanceled && this.domain.savedOriginalRecord) {
-                // Reset the current selected record to match the original
-                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.savedOriginalRecord);
-                
-                // Ensure revision date string is properly formatted
-                if (this.domain.currentSelectedRecord.revisionDate) {
-                    this.domain.currentSelectedRecord.revisionDateString = 
-                        dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                }
-                
-                // Dispatch the event to notify all components to update their state
-                this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
-            }
-        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -89,11 +70,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
     cancelEdit() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
-            // First, reset all flags
             this.resetFlags();
-            
-            // Set the flag for tab navigation handling
-            this.domain.recordRecentlyCanceled = true;
             
             // Check if we have a saved original record (from a multi-step edit sequence)
             if (this.domain.savedOriginalRecord) {
@@ -435,28 +412,55 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                         if (data.tmSetupRecord) {
                             this.updateDmWhereUsedList();
                             this.resetFlags();
-                            if (this.domain.originalGridData.length > 0) {
-                                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
-                                this.domain.currentSelectedRecord.isActive = "F";
-                                this.domain.originalGridData[0] = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                                data.tmSetupRecord.isActive = "T";
-                                this.domain.currentRecordIndex = 0;
-                                this.domain.currentSelectedRecord = null;
-                                this.domain.currentSelectedRecord = data.tmSetupRecord;
-                                this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                                this.domain.originalGridData.splice(0, 0, this.domain.currentSelectedRecord);
-                            } else {
-                                this.domain.currentRecordIndex = 0;
-                                this.domain.currentSelectedRecord = null;
-                                this.domain.currentSelectedRecord = data.tmSetupRecord;
-                                this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                                this.domain.originalGridData.push(this.domain.currentSelectedRecord);
-                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                            }
-
-                            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
                             
+                            if (this.domain.originalGridData.length > 0) {
+                                // Mark the previous revision as inactive
+                                let oldRevisionIndex = this.domain.originalGridData.findIndex(
+                                    row => row.tmSetupPk == this.domain.originalSelectedRecord.tmSetupPk
+                                );
+                                if (oldRevisionIndex >= 0) {
+                                    this.domain.originalGridData[oldRevisionIndex].isActive = "F";
+                                }
+                                
+                                // Set up the new revision record
+                                data.tmSetupRecord.isActive = "T";
+                                data.tmSetupRecord.revisionDateString = dateToFrmtDateDetailed(data.tmSetupRecord.revisionDate);
+                                
+                                // Add new revision at the beginning of the grid data
+                                this.domain.originalGridData.splice(0, 0, data.tmSetupRecord);
+                                
+                                // Update mapped grid data to reflect the changes
+                                this.domain.mappedGridData = lodash.cloneDeep(this.domain.originalGridData);
+                                
+                                // Set the current selected record to the new revision
+                                this.domain.currentSelectedRecord = data.tmSetupRecord;
+                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                                this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                                this.domain.currentRecordIndex = 0;
+                                
+                            } else {
+                                // First record case
+                                data.tmSetupRecord.revisionDateString = dateToFrmtDateDetailed(data.tmSetupRecord.revisionDate);
+                                this.domain.originalGridData.push(data.tmSetupRecord);
+                                this.domain.mappedGridData = lodash.cloneDeep(this.domain.originalGridData);
+                                
+                                this.domain.currentSelectedRecord = data.tmSetupRecord;
+                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                                this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                                this.domain.currentRecordIndex = 0;
+                            }
+                            
+                            // Update the latest revision serial number
+                            if (data.tmSetupRecord.tmsetupSn) {
+                                this.domain.latestTmSetupSn = data.tmSetupRecord.tmsetupSn;
+                            }
+                            
+                            // Notify all components that the record has been saved and changed
+                            this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+                            this.domain.dispatchEvent('RECORD_CHANGED');
+                            
+                            // Navigate to the validation tab to show the new revision
+                            this.navToValidationTab();
                         }
                     }
                 });
