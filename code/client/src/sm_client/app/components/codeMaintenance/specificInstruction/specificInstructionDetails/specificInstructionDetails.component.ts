@@ -1117,7 +1117,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             bogusEl.remove();
 
             // Optional: If the parent paragraph is now empty (or only contained bogus elements), remove it too.
-            // This check needs to be more careful.
             if (parentP && parentP.tagName === 'P' && parentP.innerHTML.trim() === '') {
                 // Check if the paragraph originally ONLY contained bogus elements or became empty.
                 // A simple check is if its innerHTML is now empty or just whitespace.
