@@ -256,7 +256,7 @@ public class TablesNameDAO {
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT = ?");
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
 
@@ -307,7 +307,7 @@ public class TablesNameDAO {
             // Validate the SQL query for security
             sqlValidationResult = SqlSecurityUtil.validateInsertQuery(queryBuilder.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
             query = sqlValidationResult.getSanitizedQuery();

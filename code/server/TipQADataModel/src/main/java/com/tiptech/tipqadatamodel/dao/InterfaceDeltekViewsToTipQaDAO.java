@@ -271,7 +271,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
 
@@ -1294,7 +1294,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
 
@@ -1366,7 +1366,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
 
@@ -1409,7 +1409,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
 
@@ -1473,7 +1473,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
 
@@ -1570,7 +1570,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
 
@@ -1931,7 +1931,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
 

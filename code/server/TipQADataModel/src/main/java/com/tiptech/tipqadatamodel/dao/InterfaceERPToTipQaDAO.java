@@ -195,7 +195,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
             // Validate the SQL query for security
             SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
             if (!sqlValidationResult.isValid()) {
-                logger.error("Invalid SQL query rejected during update: {}", sqlValidationResult.getMessage());
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
                 throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
             }
             NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());

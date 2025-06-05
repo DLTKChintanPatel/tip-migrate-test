@@ -1286,22 +1286,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    public void addSqlValue(StringBuilder sql, Object value, Boolean comma) {
-        if (notNull(value)) {
-            if (value.getClass().getSimpleName().contains("String")) {
-                sql.append(" '" + value + "' ");
-            } else if (value.getClass().getSimpleName().contains("Timestamp")) {
-                sql.append(" TIMESTAMP '" + value + "' ");
-                sql.append(" " + value + " ");
-            }
-        } else {
-            sql.append(" NULL ");
-        }
-        if (comma) {
-            sql.append(", ");
-        }
-    }
-
     public void addSqlValue(StringBuilder sql, Object value, Boolean comma, List<Object> parameters) {
         if (notNull(value)) {
             // Add parameter placeholder
@@ -4576,14 +4560,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public void bindParameters(NativeQuery<?> query, List<Object> parameters) {
         for (int i = 0; i < parameters.size(); i++) {
             Object param = parameters.get(i);
-            setParameter(query, i, param);
+            setParameter(query, i + 1, param); // Hibernate uses 1-based indexing for positional parameters
         }
     }
 
     /**
      * Set a parameter on a NativeQuery based on its type
      * @param query The NativeQuery to set parameter on
-     * @param position Parameter position (0-based)
+     * @param position Parameter position (1-based for Hibernate)
      * @param param Parameter value
      */
     public void setParameter(NativeQuery<?> query, int position, Object param) {
