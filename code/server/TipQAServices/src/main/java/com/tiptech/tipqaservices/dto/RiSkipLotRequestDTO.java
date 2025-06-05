@@ -39,6 +39,8 @@ public class RiSkipLotRequestDTO extends RequestDTO {
     boolean skipUsingCertifiedSupPart;
     private String sourceInspectionUsed;
 
+    private List<String> userAcceptedWarnings;
+
     public RiSkipLotRequestDTO() {}
 
     public Long getRisn() {
@@ -193,6 +195,13 @@ public class RiSkipLotRequestDTO extends RequestDTO {
         this.sourceInspectionUsed = sourceInspectionUsed;
     }
 
+    public List<String> getUserAcceptedWarnings() {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings(List<String> userAcceptedWarnings) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
+    }
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
