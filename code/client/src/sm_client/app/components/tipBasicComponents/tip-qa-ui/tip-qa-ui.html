@@ -921,6 +921,7 @@
 			</div>
 			<dx-html-editor id="{{element.id ? element.id+'_uiHTMLEditorId' : element.bindValue+'_uiHTMLEditorId'}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
+				[updateValueTimeout]="0" [valueChangeEvent]="'input'" [focusStateEnabled]="false" [hoverStateEnabled]="false"
 				(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
@@ -961,6 +962,7 @@
 			</span>
 			<dx-html-editor id='tip-qa-uiHTMLEditor3' class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 				[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
+				[updateValueTimeout]="0" [valueChangeEvent]="'input'" [focusStateEnabled]="false" [hoverStateEnabled]="false"
 				(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 				(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
 				(onContentReady)="htmlEditorOnContentReady($event)"
@@ -2252,6 +2254,7 @@
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 		<dx-html-editor id="{{element.id ? element.id+'_uiHTMLEditorId' : element.bindValue+'_uiHTMLEditorId'}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			[ngStyle]="{'resize': element.disableResize ? '' : 'vertical'}" height="83px" valueType="html"
+			[updateValueTimeout]="0" [valueChangeEvent]="'input'" [focusStateEnabled]="false" [hoverStateEnabled]="false"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 			(onFocusIn)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
 			(onFocusOut)="element.ngBlurEvent && element.ngBlurEvent($event, element)"
