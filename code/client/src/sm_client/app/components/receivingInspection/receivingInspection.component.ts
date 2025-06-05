@@ -1044,7 +1044,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     // If status is now "S", update UI for editing
                 }
                 
-                if (data.riRecord.inspStatus === "S" && this.domain.isInitiationStarted) {
+                if (data.riRecord?.inspStatus === "S" && this.domain.isInitiationStarted) {
                     this.domain.isScreenReadOnly = false;
                     this.domain.setFlagChange(true); // Show save/cancel buttons
                     this.domain.isPendingInitialization = true; // Track initialization state across tab navigation
