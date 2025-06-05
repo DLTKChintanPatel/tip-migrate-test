@@ -167,12 +167,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         
         // Call the API to validate
         this.riInitiationService.validateInitialization(params).subscribe(data => {
-            // if(this.domain.isInitiationCompleting){
-            //     this.domain.isInitiationStarted = false;
-            // }else{
-            //     this.domain.isInitiationStarted = true;
-            // }
-           
             this.domain.isInitiationStarted = true;
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
@@ -190,8 +184,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                         this.handleValidationErrors(data.message, false, true);
                     } else {
                         // If not a traceability error, proceed anyway
-                       this.loadCriteriaBeforeInitiation();
-                      // this.saveInitializationData();
+                        this.loadCriteriaBeforeInitiation();
                     }
                 }
             } else if (this.domain.isInitiationCompleting) {
@@ -594,18 +587,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     cancelChanges() {
-        // Call domain's cancel changes first (clears criteria, resets flags)
         this.domain.cancelChanges();
         this.okOrCancelClickedInInitiationModal = true;
-        
-        // Status reversion is now handled in the main component's cancelChanges method
-        
-        // Restore original transaction data
         if (this.domain.initiationRecordsSavedLocally) {
             this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
         }
-        
-        // Emit cancel event to parent component
         if (this.RIInitiationClickCancel) {
             this.RIInitiationClickCancel.emit();
         }

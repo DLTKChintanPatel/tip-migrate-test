@@ -1593,7 +1593,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     showEditClosedCommentModalAndInitiateAndSaveChanges() {
         if(this.getInspStatus() == 'C') {
             this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
-        }else if(this.domain.isInitiationStarted) {
+        } else if(this.domain.isInitiationStarted) {
             this.domain.dispatchEvent('START_RI_INITIATION');
         } else {
             this.saveChanges();
