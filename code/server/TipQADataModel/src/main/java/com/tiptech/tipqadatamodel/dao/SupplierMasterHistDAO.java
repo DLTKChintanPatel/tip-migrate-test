@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.SmReportSetupHistory;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -31,6 +32,8 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "SupplierMasterHistDAO")
 @Transactional
@@ -54,11 +57,24 @@ public class SupplierMasterHistDAO extends BaseDAO {
                                                      Pair<String, String> supplierRevision,
                                                      String mainTableIdentityColumn,
                                                      String histTableIdentityColumn) {
+        return getHistPkConditionForSupplierChild(tableName, supplier, siteCode, businessUnit, supplierRevision,
+                                                                             mainTableIdentityColumn, histTableIdentityColumn, null, null);
+    }
+
+    public String getHistPkConditionForSupplierChild(String tableName,
+                                                     Pair<String, String> supplier,
+                                                     Pair<String, String> siteCode,
+                                                     Pair<String, String> businessUnit,
+                                                     Pair<String, String> supplierRevision,
+                                                     String mainTableIdentityColumn,
+                                                     String histTableIdentityColumn,
+                                                     String siteCodeVal,
+                                                     Boolean isBuSiteCodeManaged) {
         StringBuilder sb = new StringBuilder();
         sb.append(" (")
                 .append(String.format("SELECT MAX(%s) FROM %s \n", histTableIdentityColumn, tableName))
                 .append(String.format("WHERE %s = %s\n", supplier.getLeft(), supplier.getRight()));
-        if (siteCode != null) {
+        if (!isNull(siteCode) && (isNull(isBuSiteCodeManaged) || (isBuSiteCodeManaged && !StringUtils.isEmpty(siteCodeVal)))) {
             sb.append(String.format("AND %s = %s\n", siteCode.getLeft(), siteCode.getRight()));
         }
         sb.append(String.format("AND %s = %s\n", businessUnit.getLeft(), businessUnit.getRight()))
@@ -794,7 +810,7 @@ public class SupplierMasterHistDAO extends BaseDAO {
     }
 
     public List<SmCurrentRatingHistory> getSupplierCurrentRatingBySupplierRevision(String supplierNumber, String siteCode,
-                                                                                   long supplierRevision, String businessUnit) {
+                                                                                   long supplierRevision, String businessUnit, Boolean isBuSiteCodeManaged) {
         StringBuilder sql = new StringBuilder(2048);
         getSelectPortionForSupplierCurrentRatingHistory(sql);
         sql.append("FROM SR_VENDOR_RATE_HIST rateHistory \n");
@@ -812,14 +828,18 @@ public class SupplierMasterHistDAO extends BaseDAO {
                         new Pair<>("BUSINESS_UNIT", ":BUSINESS_UNIT"),
                         new Pair<>("SUPPLIER_REVISION", ":SUPPLIER_REVISION"),
                         "SR_VENDOR_RATE_PK",
-                        "SR_VENDOR_RATE_HIST_PK"
+                        "SR_VENDOR_RATE_HIST_PK",
+                        siteCode,
+                        isBuSiteCodeManaged
                 ));
         sql.append("ORDER BY rateHistory.SR_VENDOR_RATE_PK DESC");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("SUPPLIER", supplierNumber);
-        query.setParameter("SUPPLIER_SITE", siteCode);
+        if (isBuSiteCodeManaged && !StringUtils.isEmpty(siteCode)) {
+            query.setParameter("SUPPLIER_SITE", siteCode);
+        }
         query.setParameter("SUPPLIER_REVISION", supplierRevision);
         query.setParameter("BUSINESS_UNIT", businessUnit);
 
