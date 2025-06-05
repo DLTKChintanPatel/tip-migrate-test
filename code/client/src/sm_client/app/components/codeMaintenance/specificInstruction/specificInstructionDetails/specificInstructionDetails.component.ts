@@ -1111,14 +1111,19 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         // Select all elements with the data-mce-bogus attribute
         const bogusElements = tempDiv.querySelectorAll('[data-mce-bogus]');
       
-        // Loop through the elements and remove them along with their parent <p> tag
-        bogusElements.forEach((element) => {
-          const parentParagraph = element.closest('p');
-          if (parentParagraph) {
-            parentParagraph.remove();
-          } else {
-            element.remove();
-          }
+        bogusElements.forEach((bogusEl) => {
+            const parentP = bogusEl.parentElement;
+            // Remove the bogus element itself
+            bogusEl.remove();
+
+            // Optional: If the parent paragraph is now empty (or only contained bogus elements), remove it too.
+            if (parentP && parentP.tagName === 'P' && parentP.innerHTML.trim() === '') {
+                // Check if the paragraph originally ONLY contained bogus elements or became empty.
+                // A simple check is if its innerHTML is now empty or just whitespace.
+                if (!parentP.hasChildNodes() || parentP.textContent.trim() === '') {
+                    parentP.remove();
+                }
+            }
         });
       
         // Return the modified content as a string
