@@ -617,7 +617,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     @Transactional
     public Map<Long, List<CAListResultDTO>> queryRiListPagination(List<String> suppliers, String customer, String businessUnit, List<String> buList,
                                                             List<String> caTypes, QueryOptionsDTO qOptions, int limit, Map<String,
-            Set<String>> supplierSiteCodeMap, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData, String loginId){
+            Set<String>> supplierSiteCodeMap, String loginId, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData){
 
 
         Session session = sessionFactory.getCurrentSession();
@@ -673,7 +673,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             CteQueryResponseDTO finalRiListCTE = new CteQueryResponseDTO();
             CteQueryResponseDTO initialInspectionListCTE = getBaseSelectCAList("InitialCAListCTE", lockString, qOptions, buList.get(0), customer, filterString, isSupplierRestricted,
-                       supplierSiteCodeMap, loginid, siteCodeActivated, filterString);
+                       supplierSiteCodeMap, loginId, siteCodeActivated, filterString);
             sql.append(finalRiListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(initialInspectionListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             finalRiListCTE = initialInspectionListCTE;
