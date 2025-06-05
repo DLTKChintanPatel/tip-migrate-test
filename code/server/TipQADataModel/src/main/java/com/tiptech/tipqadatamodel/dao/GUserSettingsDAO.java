@@ -235,7 +235,7 @@ public class GUserSettingsDAO extends BaseDAO{
             CriteriaBuilder cb = session.getCriteriaBuilder();
             CriteriaDelete<GAudit> cd = cb.createCriteriaDelete(GAudit.class);
             Root<GAudit> root = cd.from(GAudit.class);
-            cd.where(cb.equal(root.get("isLoggedIn"), "F"));
+            cd.where(cb.notEqual(root.get("isLoggedIn"), "T"));
             deleteCount = session.createQuery(cd).executeUpdate();
         } catch (Exception ex) {
             logger.error("Unable to delete stale GAudit Records from the database.", ex);
