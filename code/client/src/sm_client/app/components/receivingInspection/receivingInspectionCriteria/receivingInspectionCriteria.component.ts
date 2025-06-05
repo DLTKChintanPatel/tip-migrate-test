@@ -2710,6 +2710,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             row.fValue = element.fValue;
                             row.critIs100PctRequired = element.critIs100PctRequired;
                             row.standardDeviation = element.standardDeviation;
+                            row.mean = element.mean;
                         }
                     } else if (row.riResultPk == element.riResultPk) {
                             row.resultMtsn = element.resultMtsn;
@@ -2717,7 +2718,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             row.kQualityIndex = element.kQualityIndex;
                             row.fValue = element.fValue;
                             row.critIs100PctRequired = element.critIs100PctRequired;
-                            row.standardDeviation = element
+                            row.standardDeviation = element.standardDeviation;
+                            row.mean = element.mean;
                         }  
                 }
             }

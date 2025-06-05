@@ -14,6 +14,7 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 export class TransactionInAndOutWarningComponent implements OnInit, AfterViewInit{
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<InventoryRecordForTransactionOutResponse[]>();
+    @Output() onCancelClicked = new EventEmitter<void>();
     transactionInAndOutWarningListGridContainer: string;
     vari: any;
     allowContinue: boolean;
@@ -107,6 +108,10 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
             }
         });
         this.onOkClicked.emit(allowedRecordList);
+    }
+
+    cancelClicked() {
+        this.onCancelClicked.emit();
     }
 
     openTransactionInAndOutWarningModal(invalidInventoryList: InventoryRecordForTransactionOutResponse[]) {

@@ -46,6 +46,7 @@ import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
+import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaRequestDTO.model';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -698,7 +699,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
 
-        let params = {
+        let params: RICriteriaRequestDTO = {
             ...this.domain.initiationData,
             "serialList":               serialList,
             "initialize":               this.domain.isInitiationCompleting ? false : true,
@@ -711,6 +712,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             "reinspect":                this.domain.modifiedRiIdentRec.riRecord.reinspect,
             "partGroup":                this.domain.modifiedRiIdentRec.riRecord?.partGroup,
             "commRefNum":               this.domain.modifiedRiIdentRec.riRecord?.commRefNum,
+            "overwriteRiData":          true
         };
         this.saveFunction = this.RIInitiationClickOK;
         console.log("Here are the initiationData ====>", this.domain.initiationData);
@@ -971,23 +973,17 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     // Preview Criteria
 
     openPreviewCriteriaModal() {
-        //angular.element('#previewCriteria').modal('show');
         ($(this.previewCriteriaModal.nativeElement) as any).modal('show');
-        this.setInitialPreviewCriteriaFields();
+        this.previewCriteriaFields = lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord);
     }
 
     clearPreviewCriteriaFields() {
         this.previewCriteriaFields = {};
     }
 
-    setInitialPreviewCriteriaFields(): void {
-        this.clearPreviewCriteriaFields();
-        this.previewCriteriaFields.receiverNum = this.domain.currentSelectedRI.receiverNum;
-    }
-
     handlePreviewCriteria() {
 
-        let params:any = {};
+        let params: RICriteriaRequestDTO = lodash.cloneDeep(this.previewCriteriaFields);
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
 
@@ -1019,6 +1015,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         } else {
             params.preview = true;
         }
+        
+        params.overwriteRiData = true;
     
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
@@ -1729,7 +1727,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             'printBarcodeForEachSN':      false,
             'showSqlQueryOnReport':       false
         };
-        //.element('#RiProcessReportModal').modal('show');
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
     }
 

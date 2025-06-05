@@ -490,7 +490,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.setScreenViewOnly(true);
         });
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.ncRecordChangedEvent();
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
@@ -2664,7 +2664,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
             this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
-            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold())) {
+            if (!userCanEdit || (!this.canEditThisStatus && !this.canEditWithoutReverse) || (this.domain.isNCOnHold()) || this.domain.readOnlyForSupplierRestrictedUser) {
                 this.setScreenViewOnly(this.canEditThisStatus);
             }
         }
@@ -2735,7 +2735,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         let supplierFieldId = [ "ncSupplier" ];
         let disableWhenSupRestricted = [ "siteCode", "customerNumber", "customerName" ];
-        if ((supplierFieldId.includes(element as string) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+        if ((supplierFieldId.includes(element as string) && !this.domain.supplierRestrictionObj.hasMultipleSupplier || this.domain.readOnlyForSupplierRestrictedUser)
             || disableWhenSupRestricted.includes(element as string) ) {
             return true;
         }
@@ -5579,7 +5579,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.unitOfMeasure = this.ncRecord.unitOfMeasure ? this.ncRecord.unitOfMeasure : rec.unitOfMeasure;
             this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.prodGroup;
             this.ncRecord.productSubgroup = this.ncRecord.productSubgroup ? this.ncRecord.productSubgroup : rec.productSubgroup;
-            this.ncRecord.ncEndItemSn = this.ncRecord.ncEndItemSn ? this.ncRecord.ncEndItemSn : rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;
             this.ncRecord.ncDrawNum = this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
             this.ncRecord.ncPnCost = this.ncRecord.ncPnCost ? this.ncRecord.ncPnCost : rec.partStdCost;
@@ -5601,7 +5600,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
             this.ncRecord.productGroup = rec.prodGroup;
             this.ncRecord.productSubgroup = rec.productSubgroup;
-            this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
             this.loadedPn = this.ncRecord.ncPn;
             this.ncRecord.ncDrawNum = rec.drawingNumber;
             this.ncRecord.ncPnCost = rec.partStdCost;

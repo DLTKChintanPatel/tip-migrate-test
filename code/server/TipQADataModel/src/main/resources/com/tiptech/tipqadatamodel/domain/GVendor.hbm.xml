@@ -290,6 +290,9 @@
     <property name="suppressEscalationEmail" type="string">
       <column length="1" name="SUPPRESS_ESCALATION_EMAIL" not-null="true" default="'F'"/>
     </property>
+    <property name="riQualityActivity" type="string">
+      <column length="1" name="RI_QUALITY_ACTIVITY"/>
+    </property>
   </class>
 
   <database-object>

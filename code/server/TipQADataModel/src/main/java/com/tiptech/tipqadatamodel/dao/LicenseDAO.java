@@ -99,6 +99,7 @@ public class LicenseDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "sessionName", sessionId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
         List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
         return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
     }
@@ -109,6 +110,7 @@ public class LicenseDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "machine", machine));
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleid", moduleId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
         List<GAudit> gAudits = queryList(GAudit.class, conditions, session);
         return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
     }
@@ -211,6 +213,7 @@ public class LicenseDAO extends BaseDAO {
         }
 
         criteriaQuery.groupBy(root.get("loginid"), root.get("machine"));
+        predicates.add(builder.equal(root.get("isLoggedIn"), "T"));
         criteriaQuery
                 .multiselect(root.get("loginid"), root.get("machine"))
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -223,6 +226,7 @@ public class LicenseDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "moduleid", moduleId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
         return queryList(GAudit.class, conditions, session).size();
     }
     
@@ -348,6 +352,7 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setServerName(serverName);
                     gNewAudit.setSessionName(sessionId);
                     gNewAudit.setReadOnly(viewOnlySecurityGroup);
+                    gNewAudit.setIsLoggedIn("T");
                     session.save(gNewAudit);
                     logger.info("Syncing audit: login id "+ loginId + " added");
                 }
@@ -356,9 +361,10 @@ public class LicenseDAO extends BaseDAO {
                 if (isLogout) {  //delete
                     //Delete all rows for this user/bu/machine/server.  Do not prevent logout if this has an error.
                     gAuditList.stream().forEach((ga) -> {
-                        session.delete(ga);
-                        logger.info("Syncing audit: login id "+ loginId + " deleted");
-                        logger.info("Syncing audit: Deleted G_AUDIT_PK "+ ga.getGAuditPk());
+                        ga.setIsLoggedIn("F");
+                        GAudit persistedGAudit = session.merge(ga);
+                        logger.info("Syncing audit: login id "+ loginId + " has it's IS_LOGGED_IN flag set to 'F'");
+                        logger.info("Syncing audit: Updated G_AUDIT_PK "+ persistedGAudit.getGAuditPk());
                     });
                 }
                 else {  //updateRelation
@@ -371,9 +377,10 @@ public class LicenseDAO extends BaseDAO {
                     gAudit.setSessionName(sessionId);
                     gAudit.setComments(dateUtils.getCurrentUTCDate().toString());
                     gAudit.setReadOnly(viewOnlySecurityGroup);
-                    session.update(gAudit);
+                    gAudit.setIsLoggedIn("T");
+                    GAudit persistedGAudit = session.merge(gAudit);
                     logger.info("Syncing audit: login id "+ loginId + " updated");
-                    logger.info("Syncing audit: Updated G_AUDIT_PK "+ gAudit.getGAuditPk());
+                    logger.info("Syncing audit: Updated G_AUDIT_PK "+ persistedGAudit.getGAuditPk());
                     //Delete any duplicate rows in G_AUDIT.  Do not prevent login if this has an error.
                     if (gAuditList.size() > 1) {
                         for(int i=1; i<gAuditList.size(); i++) {
@@ -515,6 +522,7 @@ public class LicenseDAO extends BaseDAO {
                                                                           .alias("maxLastPingTime");
     
             criteria.multiselect(businessUnitExpr, maxPingTimeExpr);
+            criteria.where(builder.equal(root.get("isLoggedIn"), "T"));
             criteria.groupBy(businessUnitExpr);
             criteria.orderBy(builder.desc(maxPingTimeExpr));
     

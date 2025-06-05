@@ -125,6 +125,9 @@ public class ApprovalGroupService {
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
+    @Autowired
+    private DashboardService dashboardService;
+
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
 
@@ -576,6 +579,9 @@ public class ApprovalGroupService {
         } else {
             boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
             response.setSuccess(res);
+        }
+        if (response.isSuccess() && "I".equals(req.getRStatus())) {
+            dashboardService.decreaseCallBoardCountBasedOnApprovalGrp(req.getApprovalGroup(), req.getBusinessUnit());
         }
         return response;
     }

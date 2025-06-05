@@ -87,6 +87,34 @@ public class GVendorSurvey  extends DomainBase {
         this.attachmentGrp = attachmentGrp;
         this.skipLotUseSupplier = skipLotUseSupplier;
     }
+
+    public GVendorSurvey(Object [] item) {
+        int index = 0;
+        this.setSupplier((String) item[index++]);
+        this.setSiteCode((String) item[index++]);
+        this.setBusinessUnit((String) item[index++]);
+        this.setSurveyLast((Date) item[index++]);
+        this.setSurveyNext((Date) item[index++]);
+        this.setSurveyType((String) item[index++]);
+        this.setSurveyReq((String) item[index++]);
+        this.setSurveyBy((String) item[index++]);
+        this.setSfollowDue((Date) item[index++]);
+        this.setSfollowDone((Date) item[index++]);
+        this.setAppClass((String) item[index++]);
+        this.setCertificationFlag((String) item[index++]);
+        this.setAmsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setPcntMaxWeighted(( item[index] != null ) ? ( (BigDecimal) item[index] ) : null);
+        index++;
+        this.setPcntPassed(( item[index] != null ) ? ( (BigDecimal) item[index] ) : null);
+        index++;
+        this.setSurveyMtsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setAttachmentGrp((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+        index++;
+        this.setSkipLotUseSupplier((String) item[index++]);
+        this.setGVendorSurveyPk((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+    }
    
     public long getGVendorSurveyPk() {
         return this.GVendorSurveyPk;

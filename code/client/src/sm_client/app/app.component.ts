@@ -299,6 +299,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.getUserFavorites();
         });
 
+        this.subscribeToEventQueueService(this.domain, "LOGOUT", () => {
+            this.logout();
+        });
+
         this.subscribeToEventQueueService(this.domain, "BUSINESS_UNIT_CHANGED", () => {
             this.userData = this.angularDataService.getUser().getUserData();
             this.disableGT = true;
@@ -899,7 +903,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.angularDataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
             this.angularDataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
                 console.log("NEW User Data", result);
-                if (result.message) {
+                if (result.message && result.messageType != 'INFO') {
                     hideModal("#selectBU");
                     hideModal("#buChangeFailed");
                 } else {
