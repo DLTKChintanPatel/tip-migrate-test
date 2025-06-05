@@ -191,6 +191,11 @@ export class PoNumberFindFormComponent implements OnInit {
         const params = this.getPoNumberQueryParams();
         this.gridInfo.gridData = this.getCustomStoreForPoNumberQuery(params);
         //this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
+        
+        // 2025-06-05: Reset preserveSelection for new queries to ensure page/selection clearing
+        // This allows the clearing logic in navigateToListTab to run for new queries
+        this.findFormComponent.preserveSelection = false;
+        
         this.findFormComponent.navigateToListTab();
     }
     
@@ -223,6 +228,14 @@ export class PoNumberFindFormComponent implements OnInit {
     
     // Custom method to create a CustomStore with a composite key
     setupCustomStoreWithCompositeKey(params: FindFormPoListRequestDTO): CustomStore {
+        // 2025-06-05: Add missing grid state management logic from setupCustomStoreForQuery
+        // This ensures page state gets cleared for new queries and preserved for cached queries
+        const gridComponent = this.findFormGridComponent?.dataGrid;
+        if (gridComponent?.gridHelper && (!gridComponent.currentGridState || 
+            (gridComponent.currentGridState.listQueryInitiated && !gridComponent.currentGridState.shouldUpdateSelectionOnNextLoad))) {
+            sessionStorage.removeItem(gridComponent.gridHelper.genericConfigName);
+        }
+        
         let useParamsFilter = true;
         const customStore = new CustomStore({
             // Define composite key as an array of fields

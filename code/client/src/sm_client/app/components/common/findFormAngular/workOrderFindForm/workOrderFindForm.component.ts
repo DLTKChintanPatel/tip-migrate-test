@@ -112,44 +112,6 @@ export class WorkOrderFindFormComponent implements OnInit {
                                     }
                                 );
                                
-            // OLD IMPLEMENTATION - COMMENTED OUT (now handled in generic component)
-            /*
-            gridConfig.onExporting = (e) => {
-
-                const gridInstance = e.component;
-                const dataSource = gridInstance.getDataSource();
-                const totalItems = dataSource ? dataSource.totalCount() : 0;
-
-                const selectedRowKeys = gridInstance.getSelectedRowKeys();
-
-                // Check for "Export All Data" with no data BEFORE starting export
-                if (totalItems === 0) {
-                    const warningMessage = this.lang.NO_DATA_TO_EXPORT;
-                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-
-                    // Cancel the export event completely
-                    e.cancel = true;
-                    return;
-                }
-
-                // Check for "Export Selected Rows" with no selection BEFORE starting export
-                if (selectedRowKeys.length === 0) {
-                    const noSelectionMessage = this.lang.NO_RECORDS_SELECTED;
-                    this.messageDialogBoxService.show(noSelectionMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-
-                    // Cancel the export event completely
-                    e.cancel = true;
-                    return;
-                }
-                // Set the grid component's isExporting flag
-                this.findFormGridComponent.dataGrid.isExporting = true;
-        
-                // Call the standard export handler but don't use its isExporting callback
-                GridHelper.handleExporting(e, (value) => {
-                    this.findFormGridComponent.dataGrid.isExporting = value;
-                });
-            };
-            */
                           
             return gridConfig;
     }
@@ -333,6 +295,7 @@ export class WorkOrderFindFormComponent implements OnInit {
         const params = this.getFindWorkOrderQueryParams();
         this.gridInfo.gridData = this.getCustomStoreForPartNumberQuery(params);
         this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
+        this.findFormComponent.preserveSelection = false;
         this.findFormComponent.navigateToListTab();
       
     }
@@ -401,7 +364,7 @@ export class WorkOrderFindFormComponent implements OnInit {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 if (data.messageType == "INFO") {
-                    this.gridInfo.gridData = data.list;
+                   // this.gridInfo.gridData = data.list;
                     return Promise.resolve({
                         "data":       data.list,
                         "totalCount": data.totalCount
@@ -461,7 +424,7 @@ export class WorkOrderFindFormComponent implements OnInit {
 
     clearFields() {
         this.findFormData = {};
-        this.gridInfo.gridData = [];
+       // this.gridInfo.gridData = [];
     }
 
     checkBoxToggled(event: any): void {
