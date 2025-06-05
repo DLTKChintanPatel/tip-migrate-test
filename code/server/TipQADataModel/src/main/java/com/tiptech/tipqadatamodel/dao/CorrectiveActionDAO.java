@@ -674,7 +674,6 @@ public class CorrectiveActionDAO extends BaseDAO {
             CteQueryResponseDTO finalRiListCTE = new CteQueryResponseDTO();
             CteQueryResponseDTO initialInspectionListCTE = getBaseSelectCAList("InitialCAListCTE", lockString, qOptions, buList.get(0), customer, filterString, isSupplierRestricted,
                        supplierSiteCodeMap, loginId, siteCodeActivated, filterString);
-            sql.append(finalRiListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(initialInspectionListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             finalRiListCTE = initialInspectionListCTE;
 
@@ -688,7 +687,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalRiListCTE.getCteName(), queryAlias));
 
             if (isListNullOrEmpty(sortOptions)) {
-                sql.append(" ORDER BY " + queryAlias + ".CA_RECORD_PK DESC \n");
+                sql.append(" ORDER BY " + queryAlias + ".CASN DESC \n");
             } else {
                 for (int i = 0; i< sortOptions.size(); i++) {
                     String sortSelector = sortOptions.get(i).getLeft();
@@ -957,6 +956,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<SelectDTO> selects = qOptions.getSelects();
 
         StringBuilder sql = new StringBuilder(512);
+        sql.append(" " + cteName + " AS (\n");
         sql.append("SELECT DISTINCT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, \n");
         sql.append("CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, \n");
         sql.append("CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, \n");
@@ -1163,7 +1163,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(" )\n");
             sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE", siteCodeActivated));
         }
-        sql.append(" ORDER BY CORRECT.CASN \n");
+        //sql.append(" ORDER BY CORRECT.CASN \n");
         if (!filterString.isEmpty()) {
             sql.append(" AND ( \n");
             sql.append(filterString);
