@@ -25,6 +25,18 @@ export class FindFormGridUtils {
             "allowSelectAll":       multiSelect ?  true : false,
             "selectAllMode":        'page'
         }
+
+        gridConfig.paging = {
+			"enabled" : true,
+			"pageSize": 100
+        }
+
+        gridConfig.onInitialized = (e) => {
+				const state = e.component?.state();
+				if (!state.pageSize) {
+					e.component?.pageSize(100); 
+				}
+		}
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
