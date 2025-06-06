@@ -36,8 +36,6 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     module: string;
     dataGrid: GridComponent;
     latestTmSetupSn?: number;
-    // Flag to indicate the record was recently canceled
-    recordRecentlyCanceled: boolean;
 
     constructor () {
         super();
@@ -62,7 +60,6 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
         this.recordNotEditing = true;
         this.firstLoad = true;
         this.allAttachmentBarComponent = [];
-        this.recordRecentlyCanceled = false;
     }
 
     getSelectedListRow() {

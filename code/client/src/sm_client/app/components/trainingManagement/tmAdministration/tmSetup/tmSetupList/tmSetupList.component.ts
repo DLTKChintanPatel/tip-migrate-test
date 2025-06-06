@@ -61,6 +61,24 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.updateGridRow();
         });
+        
+        // Subscribe to state changes to handle tab navigation back to revision history
+        this.tipSharedService.uiRouter.transitionService.onSuccess({ 
+            to: 'app.trainingmanagement.tmsetup.tmsetuplist'
+        }, (transition) => {
+            // When navigating back to the revision history tab, maintain the user's selected row
+            let fromState = transition.from().name;
+            let isFromTmTab = fromState && (fromState.includes('tmsetupvalidation') || 
+                                          fromState.includes('tmsetupescalation') || 
+                                          fromState.includes('tmsetupcomments'));
+            
+            if (isFromTmTab && this.domain.currentSelectedRecord && this.domain.dataGrid) {
+                setTimeout(() => {
+                    // Ensure the grid shows the user's previously selected record
+                    this.updateGridRow();
+                }, 200);
+            }
+        });
     }
 
     ngOnDestroy(): void {
@@ -130,10 +148,21 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     }
 
     updateGridRow() {
+        if (!this.domain.currentSelectedRecord || !this.domain.dataGrid) {
+            return;
+        }
+        
         let dataGrid = this.domain.dataGrid.getGridInstance();
+        
+        // Refresh the grid data source first to reflect any new records
+        if (this.domain.mappedGridData) {
+            this.gridDataSource.refreshMapSource();
+            dataGrid.refresh();
+        }
+        
         let key = { "tmsetupSn": this.domain.currentSelectedRecord.tmsetupSn, "businessUnit": this.domain.currentSelectedRecord.businessUnit };
         dataGrid.selectRows([ key ], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, key);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, key);
     }
 
     getListGridConfigs () {
@@ -159,6 +188,31 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             superOnContentReady(e);
             e.component.beginUpdate();
             superOnContentReady(e);
+            
+            // Only auto-select the latest revision if no record is currently selected
+            // AND we're not coming from within the TM module (i.e., initial load)
+            let previousState = this.tipSharedService.stateInfoService.getPreviousState();
+            let isComingFromTmModule = previousState && previousState.includes("tmsetup");
+            
+            if (!this.domain.currentSelectedRecord && this.domain.originalGridData && this.domain.originalGridData.length > 0 && !isComingFromTmModule) {
+                // Find the latest revision (first record with isActive = 'T' or highest tmsetupSn)
+                let latestRevision = this.domain.originalGridData.find(record => record.isActive === 'T');
+                if (!latestRevision) {
+                    latestRevision = this.domain.originalGridData.reduce(this.getMax, null);
+                }
+                
+                if (latestRevision) {
+                    this.domain.currentRecordIndex = this.domain.mappedGridData.findIndex(
+                        row => row.tmSetupPk == latestRevision.tmSetupPk
+                    );
+                    if (this.domain.currentRecordIndex >= 0) {
+                        this.domain.setCurrentSelectedRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+                        this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    }
+                }
+            }
+            
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
                 changeRecordSelection: this.updateGridRow.bind(this)
@@ -174,13 +228,32 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
+                    // Update the current selection to the clicked record
+                    this.domain.currentRecordIndex = this.domain.mappedGridData.findIndex( row => row.tmSetupPk == e.data.tmSetupPk);
+                    if (this.domain.currentRecordIndex > -1) {
+                        this.domain.setCurrentSelectedRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+                        this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        
+                        // Reset flags since we're viewing a different record
+                        this.domain.dataChanged = false;
+                        this.domain.saveDataDisable = true;
+                        this.domain.recordNotEditing = true;
+                        
+                        // Dispatch event to notify all components
+                        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+                        this.domain.dispatchEvent('RECORD_CHANGED');
+                    }
+                    
                     this.navToValidationTab();
                     this.detailedRevisionDate();
                 } else {
+                    // Single click - just update selection without changing tabs
                     this.domain.currentRecordIndex = this.domain.mappedGridData.findIndex( row => row.tmSetupPk == e.data.tmSetupPk);
-                    this.domain.setCurrentSelectedRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
                     if (this.domain.currentRecordIndex > -1) {
-                        this.domain.originalRecord =lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.setCurrentSelectedRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+                        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     } else {
                         this.domain.originalRecord = null;
                     }
