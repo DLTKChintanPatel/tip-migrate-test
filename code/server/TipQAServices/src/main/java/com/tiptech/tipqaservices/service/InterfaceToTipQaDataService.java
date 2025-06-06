@@ -11774,7 +11774,7 @@ stgSpecificCriteria.getSiteCode() : null,
         }
         
         // Get thread ID to ensure unique log entries
-        long threadId = Thread.currentThread().getId();
+        Long threadId = Thread.currentThread().getId();
         
         // Group logs by work order if possible
         Map<String, List<AgentLogDTO>> logsByWorkOrder = new HashMap<>();

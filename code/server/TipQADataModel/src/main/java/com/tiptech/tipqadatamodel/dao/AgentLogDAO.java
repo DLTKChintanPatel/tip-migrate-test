@@ -63,7 +63,7 @@ public class AgentLogDAO extends BaseDAO {
 		sql.append("  and SERVICE_TYPE = :serviceType ");
 		sql.append("  and PROCESS_TYPE = :processType ");
 		sql.append("  and AGENT_TYPE = :agentType ");
-		sql.append(" order by LOG_ID_FOR_EACH_RUN DESC, LOG_DATE DESC, GROUPING_ID DESC ");
+		sql.append(" order by LOG_ID_FOR_EACH_RUN DESC, GROUPING_ID DESC, LOG_DATE DESC ");
         if(skipRows == null) {
             skipRows = 0L;
         }
