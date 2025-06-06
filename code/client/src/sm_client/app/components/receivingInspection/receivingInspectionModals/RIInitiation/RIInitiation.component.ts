@@ -1107,6 +1107,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                             reject();
                         }
                     });
+                } else {
+                    resolve();
                 }
             } else {
                 resolve();
