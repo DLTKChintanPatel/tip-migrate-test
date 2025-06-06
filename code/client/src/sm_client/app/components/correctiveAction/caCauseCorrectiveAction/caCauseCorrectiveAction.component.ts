@@ -2536,7 +2536,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	contWithoutSave(): void {
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
