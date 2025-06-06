@@ -1,9 +1,10 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ChangeDetectionStrategy, ChangeDetectorRef} from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-drop-down',
-  templateUrl: './tip-qa-ui-drop-down.html'
+  templateUrl: './tip-qa-ui-drop-down.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class TipQaUiDropDownComponent implements OnInit, OnChanges {
@@ -16,7 +17,7 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
     groupedSelectionOptions: GroupedSelectionOptions[]; 
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     
-    constructor() {
+    constructor(private cdr: ChangeDetectorRef) {
     }
 
     ngOnInit(): void {
@@ -48,5 +49,29 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
 
     dropDownHasGroups(): boolean {
         return this.groupedSelectionOptions && this.groupedSelectionOptions.length > 1;
+    }
+
+    onModelChange(event: any): void {
+        if (this.element.ngChangeEvent) {
+            this.element.ngChangeEvent(event, this.element);
+        }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
+    }
+
+    onEnterKey(event: any): void {
+        if (event.keyCode == 13 && this.element.ngEnterEvent) {
+            this.element.ngEnterEvent(event, this.element);
+        }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
+    }
+
+    onFocusEvent(): void {
+        if (this.onFocus) {
+            this.onFocus.emit();
+        }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 }

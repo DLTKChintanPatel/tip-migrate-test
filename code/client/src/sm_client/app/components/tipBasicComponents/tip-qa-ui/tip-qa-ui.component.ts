@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef} from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
@@ -12,7 +12,8 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-qa-ui',
-  templateUrl: './tip-qa-ui.html'
+  templateUrl: './tip-qa-ui.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class TipQaUiComponent implements AfterViewInit {
@@ -30,7 +31,7 @@ export class TipQaUiComponent implements AfterViewInit {
 
     tipSharedService: TipSharedService;
     
-    constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService) {
+    constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
         this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;

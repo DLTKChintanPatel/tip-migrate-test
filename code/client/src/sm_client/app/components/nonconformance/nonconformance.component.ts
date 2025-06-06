@@ -1,7 +1,7 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef, Optional } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
@@ -96,7 +96,8 @@ type SplitLetterDataType = {
 type NcAuditTrailCustomDataParam = {screenName: string, tableName: string, auditTrailIndex: number, selectedAuditRecord: any}
 @Component({
 	selector: 'nonconformance',
-	templateUrl: './nonconformance.html'
+	templateUrl: './nonconformance.html',
+	changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
@@ -240,7 +241,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain) {
+        public nonconformanceService: NonconformanceService, @Optional() public shopfloorexecutiondomain: ShopFloorExecutionDomain,
+        private cdr: ChangeDetectorRef) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -303,7 +305,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc) {
+        if (this.domain.isShopFloorNc && this.shopfloorexecutiondomain) {
             this.domain.externalDomain = this.shopfloorexecutiondomain;
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'NC';
@@ -1061,6 +1063,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     saveData(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent("NC_RECORD_SAVE");
+            // Trigger change detection for OnPush strategy
+            this.cdr.markForCheck();
         });
     }
 
@@ -1072,8 +1076,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }else{
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");
+                // Trigger change detection for OnPush strategy
+                this.cdr.markForCheck();
             });
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 
     childNcCreationDone() {
@@ -1108,6 +1116,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         this.domain.dispatchEvent("NC_RECORD_CHANGED");
                         this.splitByChoices();
                         this.letterLists = null;
+                        // Trigger change detection for OnPush strategy
+                        this.cdr.markForCheck();
                     }
                 });
         }

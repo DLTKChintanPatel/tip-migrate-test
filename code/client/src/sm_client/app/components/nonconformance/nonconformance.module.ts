@@ -51,7 +51,6 @@ import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOpera
         StepOrderFindFormModule,
         SerialAssignFindFormModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule,
         NcListModule,
         NcIdentificationModule,
         NcDiscrepancyModule,
