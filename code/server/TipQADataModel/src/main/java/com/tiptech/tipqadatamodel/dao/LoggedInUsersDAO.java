@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -173,14 +174,17 @@ public class LoggedInUsersDAO extends BaseDAO {
             /*User already exists with same sessionId*/
             if (response != null) {
                 request.setGAuditPk(response.getGAuditPk());
-                request.setMachine(client);
-                request.setLastPingTime(date);
+                request.setLoginTime(response.getLoginTime());
+                request.setComments(response.getComments());
             } else {
-                request.setMachine(client);
-                request.setLastPingTime(date);
+                request.setComments(dateUtils.getCurrentUTCDate().toString());
+                request.setLoginTime(dateUtils.getCurrentUTCDate());
             }
             // Only a logged-in user will be calling server side calls hence setting the logged in flag to "T".
             request.setIsLoggedIn("T");
+            request.setServerName(InetAddress.getLocalHost().getHostName());
+            request.setLastPingTime(date);
+            request.setMachine(client);
             saveOrUpdate(request);
         } catch (Exception e) {
             e.printStackTrace();
