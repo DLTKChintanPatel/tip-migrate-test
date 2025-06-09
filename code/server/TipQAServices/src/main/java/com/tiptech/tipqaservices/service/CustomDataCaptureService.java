@@ -833,7 +833,6 @@ public class CustomDataCaptureService {
     }
 
     public GetCustomElementsInBatchResponseDTO getCustomElementsInBatch(GetCustomElementsInBatchRequestDTO request) throws SQLException {
-        LOGGER.error("TWJ-8760: Starting getCustomElementsInBatch  ");
         GetCustomElementsInBatchResponseDTO response = new GetCustomElementsInBatchResponseDTO();
         List<CustomElementGetResponseDTO> responseDTOS = new ArrayList<>();
         List<CustomElementGetRequestDTO> requestDTOS = request.getRequestDTOs();
@@ -844,12 +843,10 @@ public class CustomDataCaptureService {
             }
         }
         response.setResponseDTOList(responseDTOS);
-        LOGGER.error("TWJ-8760: End of getCustomElementsInBatch " + response);
         return response;
     }
 
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
-        LOGGER.error("TWJ-8760: Starting getElementsByCustomRecord  ");
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = null;
         if (session != null) {
@@ -966,7 +963,6 @@ public class CustomDataCaptureService {
         response.setgUiRecordsToElements(recordsToElements);
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
-        LOGGER.error("TWJ-8760: End of getElementsByCustomRecord ");
         return response;
     }
 
@@ -1128,7 +1124,6 @@ public class CustomDataCaptureService {
 
 
     public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
-        LOGGER.error("TWJ-8760: Starting  getSnCustomElementsDataAll ");
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         List<Long> elementIdList = request.getElementId();
         List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null, request.getrStatus());
@@ -1137,7 +1132,6 @@ public class CustomDataCaptureService {
             response.setAssetCustomData(availableRecordAssetData);
         }
         response.setCustomElementsData(savedData);
-        LOGGER.error("TWJ-8760: End of getSnCustomElementsDataAll ");
         return response;
     }
 

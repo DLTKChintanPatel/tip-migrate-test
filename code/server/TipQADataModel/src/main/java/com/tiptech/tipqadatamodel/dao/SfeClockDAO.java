@@ -195,7 +195,6 @@ public class SfeClockDAO extends BaseDAO {
     }
 
     public List<SfeClockSubDTO> getSfeClockData (String workOrder, String businessUnit, Long stepOrder, Long stepOrderSub) {
-        logger.error("TWJ-8760: Starting  getSfeClockData ");
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT SFE_CLOCK.CLOCK_SN, SFE_CLOCK.LOGINID, SFE_CLOCK.TRANSACT_TYPE, SFE_CLOCK.WORK_ORDER, " +
@@ -231,7 +230,6 @@ public class SfeClockDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createSQLQuery(sql.toString());
-        logger.error("TWJ-8760: SQLquery " + sql);
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
@@ -250,7 +248,6 @@ public class SfeClockDAO extends BaseDAO {
             SfeClockSubDTO record = new SfeClockSubDTO(element);
             sfeClockList.add(record);
         }
-        logger.error("TWJ-8760: End of getSfeClockData " + sfeClockList);
         return sfeClockList;
     }
 
