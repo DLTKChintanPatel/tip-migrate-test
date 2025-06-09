@@ -63,7 +63,6 @@ public class MemoService {
     }
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory, Session session) {
-        logger.error("TWJ-8760: Starting  getMemoText ");
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
         }
@@ -141,7 +140,6 @@ public class MemoService {
                 }
             }
         }
-        logger.error("TWJ-8760: End of getMemoText ");
         return memoResponseDTO;
     }
 

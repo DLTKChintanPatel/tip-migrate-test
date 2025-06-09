@@ -1376,7 +1376,6 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
     public String getLatestReleasedDocRev (Session session, String businessUnit, Long dmsn) {
-        logger.error("TWJ-8760: Starting  getLatestReleasedDocRev ");
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT hist.doc_rev \n" );
         sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
@@ -1387,7 +1386,6 @@ public class DMDocumentDAO extends BaseDAO {
                 " AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT ) \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        logger.error("TWJ-8760: SqlQuery " + sb);
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         List<String> revList = query.list();
@@ -1408,7 +1406,6 @@ public class DMDocumentDAO extends BaseDAO {
                 }
             }
         }
-        logger.error("TWJ-8760: End of getLatestReleasedDocRev ");
         return Integer.toString(major) + minor;
     }
 
