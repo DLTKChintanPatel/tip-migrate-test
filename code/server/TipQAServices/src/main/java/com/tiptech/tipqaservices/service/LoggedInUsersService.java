@@ -72,6 +72,7 @@ public class LoggedInUsersService {
             /** Update GAudit table also when a server side call is made */
             GAudit gAudit = new GAudit();
             gAudit.setLoginid(request.getLoginId());
+            gAudit.setOsuser(request.getLoginId());
             gAudit.setBusinessUnit(request.getBusinessUnit());
             gAudit.setSessionName(sessionId);
             gAudit.setModulefrom(request.getWorkflow());
