@@ -347,11 +347,18 @@ public class LoginController {
         if(authentication instanceof Saml2Authentication) {
             Saml2AuthenticatedPrincipal principal = (Saml2AuthenticatedPrincipal) authentication.getPrincipal();
             String loginId = null;
+            boolean foundKey = false;
             for(Map.Entry<String, List<Object>> entry: principal.getAttributes().entrySet()) {
                 if(entry.getKey().equalsIgnoreCase("loginid") && !entry.getValue().isEmpty() && !isNull(entry.getValue().get(0))) {
                     loginId = (String) entry.getValue().get(0);
+                    foundKey = true;
                     break;
                 }
+            }
+            if(!foundKey) {
+                response.setMessage("Login ID Key does not exist in SSO response");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
             logger.info("credential loginid:"+ loginId);
             requestDTO.setLoginId(loginId);
@@ -451,7 +458,7 @@ public class LoginController {
 
             if (addTipInfoToAuth) {
                 if(StringHelper.isNullorEmpty(requestDTO.getLoginId())) {
-                    throw new Exception("Invalid login id or Password or Access");
+                    throw new Exception("Login ID Key has no value");
                 }
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 final UserDetails principal = new TipUser(
