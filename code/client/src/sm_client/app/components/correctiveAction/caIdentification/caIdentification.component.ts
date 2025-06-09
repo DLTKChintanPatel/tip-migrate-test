@@ -80,7 +80,7 @@ import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMaster
 import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
 import { DmWhereUsedDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
-import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
+import { ColumnEditCellTemplateData, EditingStartEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { getCustomerName, populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 
@@ -1694,7 +1694,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             });
         };
 
-        gridConfig.onEditorPreparing = (e) => {
+        gridConfig.onEditorPreparing = (e: EditorPreparingEvent<CaLinkedDocuments, CaLinkedDocuments>) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
 				if (e.dataField == 'modLinkFrom' && !['FME', 'RSK'].includes(e.row.data.modLinkFrom)) {
@@ -1703,10 +1703,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					);
 				}
                 if (this.conditionalModules.includes(e.row.data.modLinkFrom) && e.row.data.ismaster == 'T') {
-                    e.editorOptions.disabled = true;
-                } else if ((this.caLinkedDocumentModified &&
-                    (e.row.data.caLinkedDocumentsPk != this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk)) ||
-                    (e.row.data.modLinkFrom == this.caRecord.modLinkFrom && e.row.data.modLinkSn == this.caRecord.modLinkSn)) {
                     e.editorOptions.disabled = true;
                 } else {
                     if (e.dataField === 'modLinkNum') {
@@ -1731,44 +1727,31 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 						} else {
 							e.editorOptions.disabled = false;
 							e.editorOptions.onValueChanged = (args) => {
-							$log.info('onValueChanged', args);
-							if(this.caLinkedDocumentModifiedRow && e.row.data.caLinkedDocumentsPk != this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) {
-								e.row.data.ismaster = args.value ? 'F' : 'T';
-								e.cancel = true;
-								return;
-							}
-							if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
-								this.caLinkedDocumentSavedRow = lodash.clone(e.row.data);
-							}
-							e.row.data.ismaster = args.value ? 'T' : 'F';
-							e.component.selectRows([e.row.data], false);
-							this.caLinkedDocumentModified = true;
-							this.caLinkedDocumentModifiedRow = e.row.data;
-							this.caLinkedDocToBeSaved = true;
-							this.dataModified();
-							
-						};
+								if (!this.caLinkedDocumentModified && !this.caLinkedDocumentSavedRow) {
+									this.caLinkedDocumentSavedRow = lodash.clone(e.row.data);
+								}
+								e.setValue(args.value);
+								e.component.selectRows([e.row.data], false);
+								this.caLinkedDocumentModified = true;
+								this.caLinkedDocumentModifiedRow = e.row.data;
+								this.caLinkedDocToBeSaved = true;
+								this.dataModified();
+							};
 						}
-
-					
-                        
-						// e.editorOptions.onValueChanged = function ( args ) {
-                        //     e.setValue(args.value);
-                        //     this.caLinkedDocumentModified = true;
-						// 	this.caLinkedDocToBeSaved = true;
-                        //     this.caLinkedDocumentModifiedRow = e.row.data;
-                        //     this.dataModified();
-                        // };
                     }
                 }
             }
         };
 
-        gridConfig.onEditingStart = (e) => {
+        gridConfig.onEditingStart = (e: EditingStartEvent<CaLinkedDocuments, CaLinkedDocuments>) => {
             $log.info('onEditingStart', e);
             if (e.data && this.conditionalModules.includes(e.data.modLinkFrom) && e.data.ismaster == "T") {
                 e.cancel = true;
-            }
+            } else if ((this.caLinkedDocumentModified &&
+				(e.data.caLinkedDocumentsPk != this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk)) ||
+				(e.data.modLinkFrom == this.caRecord.modLinkFrom && e.data.modLinkSn == this.caRecord.modLinkSn)) {
+				e.cancel = true;
+			}
         };
 
         gridConfig.onRowClick = (e) => {
@@ -4754,6 +4737,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	saveCaLinkedDocument() {
         if (this.canSaveCaLinkedDocument()) {
             if (this.validateMaster()) {
+				const dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+				if (dataGrid) {
+					dataGrid.refresh();
+					dataGrid.repaint();
+				}
                 if (!this.linkNcLetter && this.caLinkedDocumentModifiedRow.modLinkFrom === "NC") {
                     this.getNcLettersAndPromptUser();
                 } else {
@@ -4838,34 +4826,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             return false;
         } else {
             return true;
-        }
-    }
-
-    isMasterChanged(): boolean {
-        let newMaster = "";
-        for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-            if (this.caLinkedDocumentGridData[i].ismaster == 'T') {
-                newMaster = this.caLinkedDocumentGridData[i].modLinkNum;
-                this.newMaster = this.caLinkedDocumentGridData[i];
-                break;
-            }
-        }
-        if (!newMaster) {
-            return false;
-        }
-
-        let oldMaster = "";
-        for (let i = 0; i < this.caLinkedDocumentGridDataOrig.length; i++) {
-            if (this.caLinkedDocumentGridDataOrig[i].ismaster == 'T') {
-                oldMaster = this.caLinkedDocumentGridDataOrig[i].modLinkNum;
-                break;
-            }
-        }
-
-        if (newMaster != oldMaster) {
-            return true;
-        } else {
-            return false;
         }
     }
 
