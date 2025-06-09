@@ -185,6 +185,7 @@ public class LoggedInUsersDAO extends BaseDAO {
             request.setServerName(InetAddress.getLocalHost().getHostName());
             request.setLastPingTime(date);
             request.setMachine(client);
+            request.setLogoutTime(null);
             saveOrUpdate(request);
         } catch (Exception e) {
             e.printStackTrace();
