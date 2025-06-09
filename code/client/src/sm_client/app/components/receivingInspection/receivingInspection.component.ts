@@ -201,6 +201,21 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOAD_CRITERIA_BEFORE_INITIATE', () => {
+            console.log("🔵 [Main] LOAD_CRITERIA_BEFORE_INITIATE event received", {
+                timestamp: new Date().toISOString(),
+                isInitiationStarted: this.domain.isInitiationStarted,
+                component: "receivingInspection.component"
+            });
+            
+            // BUGFIX: Server Environment Race Condition Fix
+            // On server environments, there's a timing issue where isInitiationStarted flag gets reset to false
+            // between when it's set by the child component and when handlePreviewCriteria() checks it.
+            // This causes the modal hide event to call cancelChanges() which resets the flag,
+            // resulting in missing 'initialize' and 'autoChangeStatusToStarted' parameters in the API call.
+            // Reinforcing the flag here ensures it stays true throughout the criteria loading process.
+            this.domain.isInitiationStarted = true;
+            console.log("🛡️ [Main] Reinforced isInitiationStarted = true to prevent server timing race condition");
+            
             this.updateIdentificationTabFieldsAndHideModal();
             this.previewCriteriaFields = lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord);
             this.handlePreviewCriteria();
@@ -982,6 +997,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     handlePreviewCriteria() {
+        console.log("🟡 [Main] handlePreviewCriteria() called", {
+            timestamp: new Date().toISOString(),
+            isInitiationStarted: this.domain.isInitiationStarted,
+            willAddInitializeParam: this.domain.isInitiationStarted,
+            component: "receivingInspection.component.handlePreviewCriteria"
+        });
 
         let params: RICriteriaRequestDTO = lodash.cloneDeep(this.previewCriteriaFields);
         params.risn = this.domain.currentSelectedRI.risn;
@@ -1020,7 +1041,15 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
-         console.log("previewCriteria results: ", data);
+            console.log("🚀 [Main] Calling getRiCriteriaList from handlePreviewCriteria", {
+                timestamp: new Date().toISOString(),
+                params: params,
+                hasInitialize: 'initialize' in params,
+                hasAutoChangeStatus: 'autoChangeStatusToStarted' in params,
+                initializeValue: params.initialize,
+                autoChangeStatusValue: params.autoChangeStatusToStarted
+            });
+            console.log("previewCriteria results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
@@ -1709,6 +1738,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     hideRiInitiationModal() {
+        console.log("🔵 [Main] hideRiInitiationModal() called", {
+            timestamp: new Date().toISOString(),
+            isInitiationStarted: this.domain.isInitiationStarted
+        });
         this.domain.initiationRecordsSavedLocally = false;
         this.domain.riInitiationModal.loadComponent().then((element)=> {
             element.hideModal();

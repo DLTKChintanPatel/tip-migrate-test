@@ -174,6 +174,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             // }
            
             this.domain.isInitiationStarted = true;
+            console.log("🟢 [RIInitiation] Setting isInitiationStarted = true at line 176", {
+                timestamp: new Date().toISOString(),
+                component: "RIInitiation.validateInitialization",
+                isInitiationStarted: this.domain.isInitiationStarted,
+                stackTrace: new Error().stack
+            });
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
                 this.valueChanged();
@@ -986,8 +992,19 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     setOriginalTransactListIfEscapeButtonClicked(modalId) {
         $("#" + modalId).on("hide.bs.modal", () => {
+            console.log("⚠️ [RIInitiation] Modal hide event triggered", {
+                timestamp: new Date().toISOString(),
+                modalId: modalId,
+                okOrCancelClicked: this.okOrCancelClickedInInitiationModal,
+                isInitiationStarted: this.domain.isInitiationStarted,
+                willCallCancelChanges: !this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted
+            });
+            
             if (!this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted) {
                 if(!this.domain.isInitiationStarted) {
+                    console.log("🔥 [RIInitiation] About to call domain.cancelChanges() from modal hide", {
+                        timestamp: new Date().toISOString()
+                    });
                     this.domain.cancelChanges();
                 }
                 this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
