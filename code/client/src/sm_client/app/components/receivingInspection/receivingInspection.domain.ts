@@ -329,6 +329,12 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         
         // Handle both active initialization and pending initialization
         this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
+        console.log("🔴 [Domain] RESETTING isInitiationStarted = false in cancelChanges()", {
+            timestamp: new Date().toISOString(),
+            method: "cancelChanges",
+            previousValue: this.isInitiationStarted,
+            stackTrace: new Error().stack
+        });
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isPendingInitialization = false;
@@ -462,6 +468,12 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     clearRiInitiateFlags(): void {
+        console.log("🔴 [Domain] RESETTING isInitiationStarted = false in clearRiInitiateFlags()", {
+            timestamp: new Date().toISOString(),
+            method: "clearRiInitiateFlags",
+            previousValue: this.isInitiationStarted,
+            stackTrace: new Error().stack
+        });
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
