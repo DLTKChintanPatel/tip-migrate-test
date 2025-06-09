@@ -152,7 +152,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
         if(!isNullOrUndefined(self.visibleAttachmentSettings)) {
             self.visibleAttachmentSettings.attachmentGrp = self.specificInstructionRecord.attachmentGrpViewable? self.specificInstructionRecord.attachmentGrpViewable : 0;
         }
-        self.loadSpecificInstrucion();
+        self.initializeVariables();
         self.firstLoad = true;
     }
 
