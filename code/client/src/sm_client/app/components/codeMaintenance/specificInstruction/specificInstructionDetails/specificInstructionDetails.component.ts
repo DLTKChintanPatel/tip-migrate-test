@@ -235,6 +235,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.tinyMceLoaded = false;
             this.performPostNavigationOperationOnMfgPlan(self);
             this.initAttachmentBars();
             this.getSpecificInstructionForPlan("Details",this);
@@ -449,8 +450,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.isSpecificInstructionCommentUpdated = true;
             this.specificInstructionRecord.attachmentGrpViewable = 0;
             this.initAttachmentBars();
-            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-            this.tinyMceEditor.editor.nodeChanged();
+            setTimeout(() => {
+                this.tinyMceEditor.editor.getBody()?.setAttribute('contenteditable', 'true');
+                this.tinyMceEditor.editor.nodeChanged();
+            }, 300)
             cleanTinyMCEEditor(this.tinyMceEditor);
                
         }
@@ -512,7 +515,19 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         await this.checkIfTinyMceLoaded();
         this.checkForEditable();
-        this.loadSpecificInstrucion();
+        this.loadSpecificInstrucion().then(() =>{
+            if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
+                setTimeout(() => {
+                    this.tinyMceEditor.editor?.getBody()?.setAttribute('contenteditable', 'false');
+                    this.tinyMceEditor.editor?.nodeChanged();
+                }, 300)
+            } else {
+                setTimeout(() => {
+                    this.tinyMceEditor.editor?.getBody()?.setAttribute('contenteditable', 'true');
+                    this.tinyMceEditor.editor?.nodeChanged();
+                }, 300)
+            }
+        });
     }
 
     getDefaultEmptySpecificInstructionRecord() {
@@ -571,11 +586,15 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
         this.specificInstructionAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
         if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
-            this.tinyMceEditor.editor.nodeChanged();
+            setTimeout(() => {
+                this.tinyMceEditor.editor.getBody()?.setAttribute('contenteditable', 'false');
+                this.tinyMceEditor.editor.nodeChanged();
+            }, 300)
         } else {
-            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-            this.tinyMceEditor.editor.nodeChanged();
+           setTimeout(() => {
+                this.tinyMceEditor.editor.getBody()?.setAttribute('contenteditable', 'true');
+                this.tinyMceEditor.editor.nodeChanged();
+            }, 300)
         }
         this.domain.isDataModified = false;
        
@@ -919,13 +938,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.specificInstructionRecord.specificInstruction = '';
                 this.domain.cancelDataModified(this);
             }
-            if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
-                this.tinyMceEditor.editor.nodeChanged();
-            } else {
-                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-                this.tinyMceEditor.editor.nodeChanged();
-            }
             this.domain.isDataModified = false;
             return promise;
         }
@@ -1017,7 +1029,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     updateRecordsToElementsRelation() {
-        var elements = this.tinyMceEditor.editor.getBody().getElementsByClassName("customElement");
+        var elements = this.tinyMceEditor.editor.getBody()?.getElementsByClassName("customElement");
         let elementIds:any[] = [];
         let elementList:any[] = [];
         for (var i = 0; i < elements.length; i++) {
