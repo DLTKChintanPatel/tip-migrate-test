@@ -8014,6 +8014,11 @@ public class CommonCodeMaintService {
             public void run() {
                 try {
                     logger.debug("Starting Clone Data Export. ");
+                    /*
+                      Convert fieldName (column name) to uppercase since database column names are stored in uppercase
+                      in our system, ensuring case-insensitive matching when querying metadata
+                    */
+                    request.upperCaseFieldName();
                     List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
                     logger.debug(tableList.size() + " tables found to process. ");
                     boolean isOkToProcess = false;
