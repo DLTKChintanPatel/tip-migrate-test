@@ -341,7 +341,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             );
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
-                this.updateReadOnlyOfCommentAndAttchment(e.selectedRowsData[0]);
                 let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
                 $log.info("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex !== currentRow && currentRow != -1) {
@@ -1351,7 +1350,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 this.updateMemoText(row);
                 this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
                 this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
-                this.updateReadOnlyOfCommentAndAttchment(row);
                 return;
             }
         }
@@ -1359,7 +1357,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.zoomResultDataSource.taskResultsText = '';
         this.taskDescriptionAttachSettings.attachmentGrp = 0;
         this.taskResultsAttachSettings.attachmentGrp = 0;
-        this.updateReadOnlyOfCommentAndAttchment(row);
     }
 
     updateMemoText (row: ApqTaskPlanDTO) {
@@ -1681,7 +1678,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
   
     isSelectedTaskViewOnly(): boolean {
-        return TaskPlanUtil.isSelectedTaskViewOnly(this.apqTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.apqTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        this.syncTaskCommentsAndAttachmentsEditability(isViewOnly);
+        return isViewOnly;
     }
   
     isTaskEditable(row: ApqTaskPlanDTO): boolean {
@@ -1692,10 +1691,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         return row?.taskComplete === 'T';
     }
 
-    updateReadOnlyOfCommentAndAttchment(row: ApqTaskPlanDTO) {
-        this.zoomDataSource.readOnly = this.isTaskViewOnly(row);
-        this.zoomResultDataSource.readOnly = this.isTaskViewOnly(row);
-        this.taskDescriptionAttachSettings.isViewOnly = this.isTaskViewOnly(row);
-        this.taskResultsAttachSettings.isViewOnly= this.isTaskViewOnly(row);
+    syncTaskCommentsAndAttachmentsEditability(isReadOnly: boolean) {
+        if(this.zoomDataSource && this.zoomResultDataSource && this.taskDescriptionAttachSettings && this.taskResultsAttachSettings) {
+            this.zoomDataSource.readOnly = isReadOnly;
+            this.zoomResultDataSource.readOnly = isReadOnly;
+            this.taskDescriptionAttachSettings.isViewOnly = isReadOnly;
+            this.taskResultsAttachSettings.isViewOnly= isReadOnly;
+        }
     }
 }

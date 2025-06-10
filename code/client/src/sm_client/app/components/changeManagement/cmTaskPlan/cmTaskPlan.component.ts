@@ -304,7 +304,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 this.islastSelectedTypeOpen,
             );
             if ( e.selectedRowsData.length > 0 ) {
-                this.updateReadOnlyOfCommentAndAttchment(e.selectedRowsData[0]);
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowsData[0]);
                 console.log("Selection Changed: ", currentRow, this.selectedCmTaskPlanRowIndex);
                 if ( ( this.selectedCmTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
@@ -1080,7 +1079,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 }
                 this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
                 this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
-                this.updateReadOnlyOfCommentAndAttchment(row);
                 return;
             }
         }
@@ -1088,7 +1086,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.taskResultsText = '';
         this.taskDescriptionAttachSettings.attachmentGrp = 0;
         this.taskResultsAttachSettings.attachmentGrp = 0;
-        this.updateReadOnlyOfCommentAndAttchment(row);
     }
 
     updateMemoText(row: CmTaskPlanDTO): void {
@@ -1353,7 +1350,9 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
     
     isSelectedTaskViewOnly(): boolean {
-        return TaskPlanUtil.isSelectedTaskViewOnly(this.cmTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.cmTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        this.syncTaskCommentsAndAttachmentsEditability(isViewOnly);
+        return isViewOnly;
     }
     
     isTaskEditable(row: CmTaskPlanDTO): boolean {
@@ -1364,11 +1363,12 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         return row?.taskComplete === 'T';
     }
 
-    updateReadOnlyOfCommentAndAttchment(row: CmTaskPlanDTO): void {
-        let readOnly: boolean = this.isTaskViewOnly(row);
-        this.taskDescriptionAttachSettings.isViewOnly = readOnly;
-        this.taskResultsAttachSettings.isViewOnly = readOnly;
-        this.taskDescriptionComment.isReadOnly = readOnly;
-        this.taskResultsComment.isReadOnly = readOnly;
+    syncTaskCommentsAndAttachmentsEditability(isReadOnly: boolean): void {
+        if(this.taskDescriptionAttachSettings && this.taskResultsAttachSettings && this.taskDescriptionComment && this.taskResultsComment) {
+            this.taskDescriptionAttachSettings.isViewOnly = isReadOnly;
+            this.taskResultsAttachSettings.isViewOnly = isReadOnly;
+            this.taskDescriptionComment.isReadOnly = isReadOnly;
+            this.taskResultsComment.isReadOnly = isReadOnly;
+        } 
     }
 }
