@@ -801,14 +801,14 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return false;
     }
 
-    checkLeavingStateToSaveModifiedData (leavingState: string) {
+    checkStateToSaveModifiedData (leavingState: string, goingCheck?: boolean) {
         let tabs = [ "receivinginspectionidentification", "receivinginspectioncriteria", "nontraceableresult", "traceableresult" ];
         for( let i = 0 ; i < tabs.length; i++ ) {
             if(leavingState.includes(tabs[i])) {
-                return this.domain.recordIsEdited;;
+                return goingCheck ? false : this.domain.recordIsEdited;
             }
         }
-        return false;
+        return goingCheck ? this.domain.recordIsEdited : false;
     }
 
     subscribeRecordLockUpdate(record) {
@@ -974,8 +974,8 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 $log.info("leavingState=", transitionInfo.leavingState);
-                if(!this.domain.isInitiationStarted || (transitionInfo.goingToState === 'app.receivinginspection.receivinginspectionlist')) {
-                    if (this.checkLeavingStateToSaveModifiedData(transitionInfo.leavingState)) {
+                if(!this.domain.isInitiationStarted || this.checkStateToSaveModifiedData(transitionInfo.goingToState, true)) {
+                    if (this.checkStateToSaveModifiedData(transitionInfo.leavingState, false)) {
                         doLogout = false;
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.openSaveCancelWarningModal();
@@ -1593,7 +1593,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     showEditClosedCommentModalAndInitiateAndSaveChanges() {
         if(this.getInspStatus() == 'C') {
             this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
-        } else if(this.domain.isInitiationStarted) {
+        }else if(this.domain.isInitiationStarted) {
             this.domain.dispatchEvent('START_RI_INITIATION');
         } else {
             this.saveChanges();

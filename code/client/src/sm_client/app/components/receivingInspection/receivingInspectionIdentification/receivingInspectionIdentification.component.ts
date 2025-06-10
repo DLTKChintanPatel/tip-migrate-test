@@ -165,14 +165,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
 
-        // Normal behavior for all records
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || 
-                               objectIsEmpty(this.domain.currentSelectedRI) || 
-                               (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || 
-                               !this.editAccessBasedOnModuleSetup || 
-                               this.domain.readOnlyRiRecord ||
-                               (this.domain.currentSelectedRI && this.getInspStatus() == 'C' && 
-                                this.domain.riPwAdmin.editClosedInsp == 'F');
+        // Initial field readonly calculation
+       // this.updateFieldReadOnlyStatus();
         
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         
@@ -190,7 +184,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         });
         
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
+            this.setIsFieldReadOnly();
             this.initializeUILayout();
+        });
+
+        // Event subscription for immediate UI updates after initiation
+        this.subscribeToEventQueueService(this.domain, 'REFRESH_UI_FIELD_STATES', () => {
+            this.setIsFieldReadOnly();
         });
 
         this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
@@ -314,7 +314,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || 
                                this.domain.isScreenReadOnly || 
                                objectIsEmpty(this.domain.currentSelectedRI) || 
-                               (inspStatus == 'W' && !this.domain.isInitiationStarted) || 
+                               (inspStatus == 'W' && !this.domain.isInitiationStarted && !this.domain.isPendingInitialization) || 
                                this.domain.readOnlyRiRecord ||
                                (inspStatus == 'C' && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
@@ -2637,5 +2637,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             }
         })
     }
+
 }
 

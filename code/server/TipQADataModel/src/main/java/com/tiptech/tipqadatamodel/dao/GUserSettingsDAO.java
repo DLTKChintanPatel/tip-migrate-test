@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaDelete;
 import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.CriteriaUpdate;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import java.sql.Clob;
@@ -221,20 +222,20 @@ public class GUserSettingsDAO extends BaseDAO{
     }
 
     /**
-     * This utility cleans up stale records from G_AUDIT table that had the last
-     * ping time value older than 24 hours.
+     * This utility cleans up stale records from G_AUDIT table after
+     * the hourly logged in users count is populated in G_AUDIT_HOURLY_CNT table
      *
      * @return
      */
     @Transactional
-    public boolean cleanUpStaleAuditRecords(Date currentDateMinus9Hours) {
+    public boolean cleanUpStaleAuditRecords() {
         int deleteCount = 0;
         try {
             Session session = sessionFactory.getCurrentSession();
             CriteriaBuilder cb = session.getCriteriaBuilder();
             CriteriaDelete<GAudit> cd = cb.createCriteriaDelete(GAudit.class);
             Root<GAudit> root = cd.from(GAudit.class);
-            cd.where(cb.lessThanOrEqualTo(root.get("lastPingTime"), currentDateMinus9Hours));
+            cd.where(cb.notEqual(root.get("isLoggedIn"), "T"));
             deleteCount = session.createQuery(cd).executeUpdate();
         } catch (Exception ex) {
             logger.error("Unable to delete stale GAudit Records from the database.", ex);
@@ -451,5 +452,33 @@ public class GUserSettingsDAO extends BaseDAO{
             throw ex;
         }
         return loginIdList;
+    }
+
+    /**
+     * This utility sets IS_LOGGED_IN to "F" for records from G_AUDIT table that had the last
+     * ping time value older than 24 hours.
+     *
+     * @return
+     */
+    @Transactional
+    public boolean markStaleAuditRecords(Date currentDateMinus9Hours) {
+        int updateCount = 0;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder cb = session.getCriteriaBuilder();
+            CriteriaUpdate<GAudit> cu = cb.createCriteriaUpdate(GAudit.class);
+            Root<GAudit> root = cu.from(GAudit.class);
+            cu.set("isLoggedIn", "F");
+            cu.where(cb.and(
+                    cb.lessThanOrEqualTo(root.get("lastPingTime"), currentDateMinus9Hours)),
+                    cb.notEqual(root.get("isLoggedIn"), "F")
+            );
+            session.beginTransaction();
+            updateCount = session.createQuery(cu).executeUpdate();
+        } catch (Exception ex) {
+            logger.error("Unable to mark stale GAudit Records from the database.", ex);
+            throw ex;
+        }
+        return (updateCount > 0);
     }
 }

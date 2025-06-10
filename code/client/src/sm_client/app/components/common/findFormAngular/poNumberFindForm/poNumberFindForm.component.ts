@@ -78,29 +78,23 @@ export class PoNumberFindFormComponent implements OnInit {
     }
     
     getGridConfig(gridContainer: string): TipGridConfig<RiPoLineItemDTO> {
+        // const gridConfig = new FindFormGridUtils()
+        //     .getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
+
         const gridConfig = new FindFormGridUtils()
-            .getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
-
-        // Add handlers for export events
-        const originalOnExporting = gridConfig.onExporting;
-        gridConfig.onExporting = (e) => {
-            // Set isExporting flag to true before export starts
-            this.isExporting = true;
-            
-            // Call original handler if it exists
-            if (originalOnExporting) {
-                originalOnExporting(e);
-            }
-        };
-        
-        // Add an exported event handler to reset the flag
-        gridConfig.onExported = (e) => {
-            // Reset the isExporting flag after export completes
-            setTimeout(() => {
-                this.isExporting = false;
-            }, 500); // Short delay to ensure export completes
-        };
-
+            .getDefaultGridConfigWithPagination(
+                this.prepareGetGridConfigParams(gridContainer), 
+                this.getGridColumns(), 
+                this.multiSelect, 
+                this.clickOK.bind(this),
+                undefined,
+                {
+                    messageDialogBoxService: this.messageDialogBoxService,
+                    lang: this.lang,
+                    getFindFormGridComponent: () => this.findFormGridComponent
+                }
+            );
+     
         return gridConfig;
     }
 
@@ -196,6 +190,12 @@ export class PoNumberFindFormComponent implements OnInit {
         
         const params = this.getPoNumberQueryParams();
         this.gridInfo.gridData = this.getCustomStoreForPoNumberQuery(params);
+        //this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
+        
+        // 2025-06-05: Reset preserveSelection for new queries to ensure page/selection clearing
+        // This allows the clearing logic in navigateToListTab to run for new queries
+        this.findFormComponent.preserveSelection = false;
+        
         this.findFormComponent.navigateToListTab();
     }
     
@@ -228,65 +228,43 @@ export class PoNumberFindFormComponent implements OnInit {
     
     // Custom method to create a CustomStore with a composite key
     setupCustomStoreWithCompositeKey(params: FindFormPoListRequestDTO): CustomStore {
+        // 2025-06-05: Add missing grid state management logic from setupCustomStoreForQuery
+        // This ensures page state gets cleared for new queries and preserved for cached queries
+        const gridComponent = this.findFormGridComponent?.dataGrid;
+        if (gridComponent?.gridHelper && (!gridComponent.currentGridState || 
+            (gridComponent.currentGridState.listQueryInitiated && !gridComponent.currentGridState.shouldUpdateSelectionOnNextLoad))) {
+            sessionStorage.removeItem(gridComponent.gridHelper.genericConfigName);
+        }
+        
         let useParamsFilter = true;
         const customStore = new CustomStore({
             // Define composite key as an array of fields
             "key": ["poNumber", "releaseNum", "poLine"],
             "load": (loadOptions) => {
-                // Check if valid load options (based on grid.component.ts implementation)
-                if (loadOptions && (loadOptions.userData !== undefined || loadOptions.requireTotalCount !== undefined || this.isExporting || loadOptions.take)) {
-                    // Extract loadOptions as plain object using similar logic to grid.component.ts
-                    const plainLoadOptions: any = {};
+                // 2025-06-05: Enhanced to use same validation logic as setupCustomStoreForQuery
+                // This fixes export and selection issues by using proper load options processing
+                if (this.findFormGridComponent.dataGrid.isValidLoadOptions(loadOptions)) {
                     
-                    // Process all load options
-                    [
-                        'filter',
-                        'group',
-                        'groupSummary',
-                        'parentIds',
-                        'requireGroupCount',
-                        'requireTotalCount',
-                        'searchExpr',
-                        'searchOperation',
-                        'searchValue',
-                        'select',
-                        'sort',
-                        'skip',
-                        'take',
-                        'totalSummary',
-                        'userData',
-                        'isExport',
-                    ].forEach((i) => {
-                        const optionValue = loadOptions[i];
-                        if (i in loadOptions && optionValue !== null && optionValue !== undefined) {
-                            if (i === 'sort' && Array.isArray(optionValue)) {
-                                plainLoadOptions[i] = JSON.stringify(optionValue);
-                            } else if (i === 'filter' && Array.isArray(optionValue)) {
-                                plainLoadOptions[i] = JSON.stringify(optionValue);
-                            } else if (optionValue !== '') {
-                                plainLoadOptions[i] = typeof optionValue === 'object' ? 
-                                    JSON.stringify(optionValue) : optionValue.toString();
-                            }
-                        }
-                    });
+                    // 2025-06-05: Use standard extractValidLoadOptionsAsPlainObject method
+                    // This includes proper export filter handling, sort processing, and GridHelper methods
+                    const plainObject = this.findFormGridComponent.dataGrid.extractValidLoadOptionsAsPlainObject(loadOptions);
                     
-                    // Handle filter with useParamsFilter flag like in grid.component.ts
+                    // Handle filter with useParamsFilter flag (same as standard method)
                     if (useParamsFilter) {
-                        plainLoadOptions.filter = params.loadOptions?.filter;
+                        plainObject.filter = params.loadOptions?.filter;
                         useParamsFilter = false;
                     }
                     
-                    // Set load options
-                    params.loadOptions = plainLoadOptions;
-                    params.skipRows = loadOptions.skip;
-                    params.takeRows = loadOptions.take;
+                    if (plainObject) {
+                        params.loadOptions = plainObject;
+                    }
+                    
+                    // Set standard export and pagination flags (same as standard method)
+                    params.exportingData = this.isExporting ? true : false;
+                    params.requireTotalCount = true;
+                    
+                    return this.performPoNumberQuery(params);
                 }
-                
-                // Set exportingData flag based on isExporting state
-                params.exportingData = this.isExporting ? true : false;
-                params.requireTotalCount = true;
-                
-                return this.performPoNumberQuery(params);
             }
         });
         

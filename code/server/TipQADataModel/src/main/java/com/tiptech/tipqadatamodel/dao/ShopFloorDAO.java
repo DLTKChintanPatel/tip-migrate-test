@@ -1912,7 +1912,8 @@ public class ShopFloorDAO extends BaseDAO {
         sqlBuilder.append(" WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
         sqlBuilder.append(" AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
         sqlBuilder.append(") WO_SERIAL_COUNT,  \n");
-        sqlBuilder.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER \n");
+        sqlBuilder.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
+        sqlBuilder.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n");
         
         // From clause
         sqlBuilder.append("FROM G_WORK_ORDERS \n");
@@ -1994,12 +1995,12 @@ public class ShopFloorDAO extends BaseDAO {
             }
             
             if (firstSort) {
-                // Default sorting if no valid sort options found
-                sqlBuilder.append("G_WORK_ORDERS.WORK_ORDER ASC");
+                // Default sorting if no valid sort options found - use PK for consistent newest-to-oldest order
+                sqlBuilder.append("G_WORK_ORDERS_PK DESC");
             }
         } else {
-            // Default sorting - we need to use the column name from FinalResults, not the original table
-            sqlBuilder.append("ORDER BY WORK_ORDER ASC");
+            // Default sorting - use PK for consistent newest-to-oldest order (PK is now in FinalResults)
+            sqlBuilder.append("ORDER BY G_WORK_ORDERS_PK DESC");
         }
         
         // Add pagination
@@ -2034,8 +2035,8 @@ public class ShopFloorDAO extends BaseDAO {
         
         // Process the results
         for (Object[] item : resultList) {
-            if (item.length > 0 && item[49] != null) {
-                totalCount = Long.parseLong(item[49].toString());
+            if (item.length > 0 && item[50] != null) {
+                totalCount = Long.parseLong(item[50].toString());
             }
             
             SFEWorkOrderDTO dto = new SFEWorkOrderDTO();
