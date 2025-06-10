@@ -55,7 +55,8 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     }
 
     setRecord ( record ) {
-        this.domain.currentSelectedRecord = record;
+        // CRITICAL FIX: Always use a deep clone to prevent reference sharing with grid data
+        this.domain.currentSelectedRecord = lodash.cloneDeep(record);
         this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         
         // Save the record in its original state before any edits are made
@@ -86,7 +87,9 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 return;
             }
             
-            // Find the correct index in the grid if needed
+            // IMPORTANT: Do NOT update the grid data with any changes
+            // The grid should maintain its original state since we're canceling
+            // Just update the current record index to point to the correct record
             if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
                 this.domain.currentRecordIndex = this.domain.originalGridData
                             .findIndex(row => row.tmSetupPk == this.domain.currentSelectedRecord.tmSetupPk);
@@ -98,8 +101,12 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                     dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
             }
             
+            // Update record references to the cancelled state
+            this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            
             // Notify all components that the record has been changed/restored
             this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+            this.domain.dispatchEvent('RECORD_CHANGED');
         });
     }
 
@@ -414,12 +421,15 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                             this.resetFlags();
                             
                             if (this.domain.originalGridData.length > 0) {
+                                // Create a deep copy of original grid data to prevent reference issues
+                                let updatedGridData = lodash.cloneDeep(this.domain.originalGridData);
+                                
                                 // Mark the previous revision as inactive
-                                let oldRevisionIndex = this.domain.originalGridData.findIndex(
+                                let oldRevisionIndex = updatedGridData.findIndex(
                                     row => row.tmSetupPk == this.domain.originalSelectedRecord.tmSetupPk
                                 );
                                 if (oldRevisionIndex >= 0) {
-                                    this.domain.originalGridData[oldRevisionIndex].isActive = "F";
+                                    updatedGridData[oldRevisionIndex].isActive = "F";
                                 }
                                 
                                 // Set up the new revision record
@@ -427,26 +437,27 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                                 data.tmSetupRecord.revisionDateString = dateToFrmtDateDetailed(data.tmSetupRecord.revisionDate);
                                 
                                 // Add new revision at the beginning of the grid data
-                                this.domain.originalGridData.splice(0, 0, data.tmSetupRecord);
+                                updatedGridData.splice(0, 0, data.tmSetupRecord);
                                 
-                                // Update mapped grid data to reflect the changes
-                                this.domain.mappedGridData = lodash.cloneDeep(this.domain.originalGridData);
+                                // Update grid data references
+                                this.domain.originalGridData = updatedGridData;
+                                this.domain.mappedGridData = lodash.cloneDeep(updatedGridData);
                                 
                                 // Set the current selected record to the new revision
-                                this.domain.currentSelectedRecord = data.tmSetupRecord;
-                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                                this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                                this.domain.currentSelectedRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.originalSelectedRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.savedOriginalRecord = lodash.cloneDeep(data.tmSetupRecord);
                                 this.domain.currentRecordIndex = 0;
                                 
                             } else {
                                 // First record case
                                 data.tmSetupRecord.revisionDateString = dateToFrmtDateDetailed(data.tmSetupRecord.revisionDate);
-                                this.domain.originalGridData.push(data.tmSetupRecord);
+                                this.domain.originalGridData.push(lodash.cloneDeep(data.tmSetupRecord));
                                 this.domain.mappedGridData = lodash.cloneDeep(this.domain.originalGridData);
                                 
-                                this.domain.currentSelectedRecord = data.tmSetupRecord;
-                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                                this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                                this.domain.currentSelectedRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.originalSelectedRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.savedOriginalRecord = lodash.cloneDeep(data.tmSetupRecord);
                                 this.domain.currentRecordIndex = 0;
                             }
                             
