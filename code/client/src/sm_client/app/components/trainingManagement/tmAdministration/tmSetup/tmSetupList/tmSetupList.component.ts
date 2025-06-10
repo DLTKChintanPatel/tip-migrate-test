@@ -118,8 +118,9 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.listGridData = data.setupList;
-                    this.domain.originalGridData = data.setupList;
+                    // CRITICAL FIX: Use deep clone for all grid data to prevent reference sharing
+                    this.listGridData = lodash.cloneDeep(data.setupList);
+                    this.domain.originalGridData = lodash.cloneDeep(data.setupList);
                     this.domain.mappedGridData = lodash.cloneDeep(data.setupList);
                     this.gridDataSource.refreshMapSource();
                     this.domain.firstLoad = true;
@@ -187,7 +188,6 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             $log.info('onContentReady');
             superOnContentReady(e);
             e.component.beginUpdate();
-            superOnContentReady(e);
             
             // Only auto-select the latest revision if no record is currently selected
             // AND we're not coming from within the TM module (i.e., initial load)
