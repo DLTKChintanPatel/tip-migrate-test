@@ -95,8 +95,9 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     }
 
     setCurrentSelectedRecord(record: ExtendedTmSetup) {
-        this.currentSelectedRecord = record;
-        this.originalSelectedRecord =lodash.cloneDeep(this.currentSelectedRecord);
+        // CRITICAL FIX: Always use deep clone to prevent reference sharing
+        this.currentSelectedRecord = lodash.cloneDeep(record);
+        this.originalSelectedRecord = lodash.cloneDeep(this.currentSelectedRecord);
     }
 
     setCurrentRecordIndex(index: number) {
