@@ -606,6 +606,7 @@
 			</subreport>
 		</band>
 		<band height="50">
+			<printWhenExpression><![CDATA[$F{ncFailureLevelPopupDTOList} != null && !$F{ncFailureLevelPopupDTOList}.isEmpty()]]></printWhenExpression>
 			<subreport>
 				<reportElement x="2" y="15" width="542" height="22" uuid="8971eeee-08f9-4a1e-ab61-0d985b759b5f">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
