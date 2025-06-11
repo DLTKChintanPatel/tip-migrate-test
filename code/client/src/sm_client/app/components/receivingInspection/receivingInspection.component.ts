@@ -739,7 +739,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.doInitiation(false);
                         } else {
                             this.skipUsingCertifiedSupPart = true;
-                            this.doSkipLot({}, false);
+                            // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
+                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - certified part path');
+                            this.saveChanges();
+                            // Use setTimeout to ensure save completes before auto-completion
+                            setTimeout(() => {
+                                this.doSkipLot({}, false);
+                            }, 500);
                         }
                     });
                 } else if (data.message == 'MATCHING_SOURCE_INSPECTION_FOUND') {
@@ -752,7 +758,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         } else {
                             this.skipUsingSourceInspection = true;
                             this.sourceInspectionUsed = sourceInspection;
-                            this.doSkipLot({}, false);
+                            // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
+                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - source inspection path');
+                            this.saveChanges();
+                            // Use setTimeout to ensure save completes before auto-completion
+                            setTimeout(() => {
+                                this.doSkipLot({}, false);
+                            }, 500);
                         }
                     });
                 } else {

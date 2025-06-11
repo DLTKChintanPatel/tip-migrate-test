@@ -1600,7 +1600,13 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         }
     }
 
+    
     saveChanges() {
+        console.log('🔧 [DEBUG] saveChanges() called', {
+            isInitiationCompleting: this.domain.isInitiationCompleting,
+            isIdentificationTabEdited: this.domain.isIdentificationTabEdited,
+            timestamp: new Date().toISOString()
+        });
         let Promises = [];
         let preventCancelChanges = false;
         // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
@@ -1654,17 +1660,25 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             });
             Promises.push(promise);
         }
+        console.log('🔧 [DEBUG] About to call Promise.all', {
+            promisesCount: Promises.length,
+            preventCancelChanges: preventCancelChanges,
+            isInitiationCompleting: this.domain.isInitiationCompleting
+        });
         Promise.all(Promises).then(results => {
             if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
                 setTimeout(()=>{
                     this.domain.cancelChanges();
                 }, 0);
             }
-            if (!preventCancelChanges) {
+            
+            // SURGICAL FIX: During initiation completion, always save criteria to enable auto-completion retry
+            if (this.domain.isInitiationCompleting || !preventCancelChanges) {
+                console.log('🔧 [Auto-Completion] Dispatching SAVE_RECEIVING_INSPECTION_CHANGES event');
                 this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
-            }
+            } 
         });
-    }
+    } 
         // Validation part
 
     handleValidationErrors(message, isFromRiIdentificationSave?: any, lookUpValidation?: boolean) {
