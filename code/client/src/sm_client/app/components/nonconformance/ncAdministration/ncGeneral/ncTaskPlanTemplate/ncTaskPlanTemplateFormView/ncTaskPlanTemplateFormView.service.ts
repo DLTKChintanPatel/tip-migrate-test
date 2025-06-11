@@ -78,8 +78,8 @@ export class NcTaskPlanTemplateFormViewService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang['DESCRIPTION'],
-                "allowEditing": true,
-                "editCellTemplate": "taskDescEditTemplate"
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
 				"id":	'ncTaskPlanTemplateFormViewGrid3',
