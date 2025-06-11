@@ -277,7 +277,6 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.taskDescriptionComment.isReadOnly = this.isSelectedTaskViewOnly();
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowKeys.length > 0) {
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
@@ -1301,7 +1300,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
   
     isSelectedTaskViewOnly(): boolean {
-        return TaskPlanUtil.isSelectedTaskViewOnly(this.rskTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.rskTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        if(this.taskDescriptionComment) {
+            this.taskDescriptionComment.isReadOnly = isViewOnly;
+        }
+        return isViewOnly
     }
   
     isTaskEditable(row: RskTaskPlanDTO): boolean {
