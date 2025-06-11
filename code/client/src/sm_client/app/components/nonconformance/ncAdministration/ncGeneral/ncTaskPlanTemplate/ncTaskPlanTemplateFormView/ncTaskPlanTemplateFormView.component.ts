@@ -311,7 +311,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     e.row.data.assignTo = args.value;
                 } else if (e.dataField == "taskDesc") {
                     e.row.data.taskDesc = args.value;
-                    e.row.data.isEdited = "T"; // Mark as edited when taskDesc changes
+                    e.row.data.isEdited = "T"; 
                 }
                 this.domain.relationDataEdited = true;
                 this.dataGrid.getGridInstance().refresh();
