@@ -92,8 +92,8 @@ export default class TaskPlanUtil {
         return true;
     }
 
-    static isCompleteDisabled<T>(dataGrid: any, isScreenViewOnly: boolean, isTaskCompleted: (row: T) => boolean): boolean {
-        if (isScreenViewOnly) {
+    static isCompleteDisabled<T>(dataGrid: any, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+        if (isScreenViewOnlyOrExistingCondition) {
             return true;
         }
         let rows: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
@@ -105,8 +105,8 @@ export default class TaskPlanUtil {
         return !(allCompleted || allOpen);
     }
   
-    static isDeleteDisabledForMultiple<T>(dataGrid: GridComponent, isScreenViewOnly: boolean, isTaskCompleted: (row: T) => boolean): boolean {
-        if (isScreenViewOnly) {
+    static isDeleteDisabledForMultiple<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+        if (isScreenViewOnlyOrExistingCondition) {
             return true;
         }
         let selectedRows: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
@@ -117,33 +117,33 @@ export default class TaskPlanUtil {
         return !allOpen;
     }
 
-    static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnly: boolean, isTaskCompleted:(row: T) => boolean): boolean {
+    static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted:(row: T) => boolean): boolean {
         let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
             return true;
         }
-        return isScreenViewOnly || isTaskCompleted(selectedRowsData[0]);
+        return isScreenViewOnlyOrExistingCondition || isTaskCompleted(selectedRowsData[0]);
     }
   
-    static isTaskViewOnly<T>(row: T, isScreenViewOnly: boolean, isTaskCompleted:(row: T) => boolean): boolean {
+    static isTaskViewOnly<T>(row: T, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted:(row: T) => boolean): boolean {
         if(isObjectNullOrEmpty(row)) {
             return true;
         }
-        return isScreenViewOnly || isTaskCompleted(row);
+        return isScreenViewOnlyOrExistingCondition || isTaskCompleted(row);
     }
     
-    static isSelectedTaskViewOnly<T>(dataGrid: GridComponent, isScreenViewOnly: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+    static isSelectedTaskViewOnly<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
         let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
             return true;
         }
-        return isScreenViewOnly || isTaskCompleted(selectedRowsData[0]);
+        return isScreenViewOnlyOrExistingCondition || isTaskCompleted(selectedRowsData[0]);
     }
     
-    static isTaskEditable<T>(row: T, isScreenReadOnly: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+    static isTaskEditable<T>(row: T, isScreenReadOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
         if(isObjectNullOrEmpty(row)) {
-            return false
+            return false;
         }
-        return !isScreenReadOnly && !isTaskCompleted(row);
+        return !isScreenReadOnlyOrExistingCondition && !isTaskCompleted(row);
     }
 }
