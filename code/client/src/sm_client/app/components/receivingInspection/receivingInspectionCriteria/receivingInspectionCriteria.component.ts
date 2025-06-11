@@ -287,22 +287,57 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_RECEIVING_INSPECTION_CHANGES", (event) => {
+            console.log('🔧 [DEBUG] Criteria component received SAVE_RECEIVING_INSPECTION_CHANGES event', {
+                criteriaListLength: this.domain.RICriteriaListData?.length || 0,
+                selectedCriteria: this.domain.selectedCriteria?.riResultPk || null,
+                isInAutoAcceptMode: this.isInAutoAcceptMode,
+                modifiedRowsCount: this.currentModifiedRICriteriaPKList?.length || 0,
+                modifiedPks: this.currentModifiedRICriteriaPKList,
+                timestamp: new Date().toISOString()
+            });
             let rows: RICriteriaRecordDTO[] = [];
-            for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                if (this.isInAutoAcceptMode) {
-                    for (var j = 0 ; j < this.domain.RICriteriaListData.length ; j++) {
-                        if (this.domain.RICriteriaListData[j].machineDataChanged) {
-                            if (!rows.includes(this.domain.RICriteriaListData[j])) {
-                                rows.push(this.domain.RICriteriaListData[j]);
-                            }
+            
+            if (this.isInAutoAcceptMode) {
+                // In auto-accept mode, save all rows with machine data changes
+                for (var j = 0 ; j < this.domain.RICriteriaListData.length ; j++) {
+                    if (this.domain.RICriteriaListData[j].machineDataChanged) {
+                        if (!rows.includes(this.domain.RICriteriaListData[j])) {
+                            rows.push(this.domain.RICriteriaListData[j]);
                         }
                     }
                 }
-                else if (this.domain.RICriteriaListData[i].riResultPk == this.domain.selectedCriteria.riResultPk) {
-                    rows.push(this.domain.RICriteriaListData[i]);
+            } else {
+                // CRITICAL FIX: Save ALL modified rows, not just the selected one
+                // This fixes the issue where criteria changes aren't saved during doSkipLot
+                for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                    const criteriaRow = this.domain.RICriteriaListData[i];
+                    
+                    // Check if this row has been modified by looking at the tracking list
+                    if (this.currentModifiedRICriteriaPKList.includes(criteriaRow.riNumResultPk)) {
+                        rows.push(criteriaRow);
+                    }
+                    // Also include the currently selected row as a fallback
+                    else if (criteriaRow.riResultPk == this.domain.selectedCriteria.riResultPk) {
+                        rows.push(criteriaRow);
+                    }
+                    // During auto-completion, also include the last edited row
+                    else if (this.domain.isInitiationCompleting && this.lastEditedRow && 
+                             criteriaRow.riResultPk == this.lastEditedRow.riResultPk) {
+                        rows.push(criteriaRow);
+                    }
                 }
             }
+            console.log('🔧 [DEBUG] Criteria rows collected for save', {
+                rowsCount: rows.length,
+                rowPks: rows.map(r => r.riResultPk),
+                timestamp: new Date().toISOString()
+            });
             let self = this;
+            if (rows.length > 0) {
+                console.log('🔧 [DEBUG] About to call saveMultiRow');
+            } else {
+                console.log('🔧 [DEBUG] No rows to save, skipping saveMultiRow');
+            }
             this.saveMultiRow( rows, true)
             .then(() => {
                 this.loadInspectionData();
@@ -2631,7 +2666,30 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean): Promise<boolean> {
-        if (!rowData?.length || this.lastEditedRow?.riResultPk != rowData[0].riResultPk) {
+        console.log('🔧 [DEBUG] saveMultiRow called', {
+            rowDataLength: rowData?.length || 0,
+            firstRowPk: rowData?.[0]?.riResultPk || null,
+            lastEditedRowPk: this.lastEditedRow?.riResultPk || null,
+            modifiedRowsCount: this.currentModifiedRICriteriaPKList?.length || 0,
+            rowPks: rowData?.map(r => r.riResultPk) || [],
+            timestamp: new Date().toISOString()
+        });
+        
+        // CRITICAL FIX: Allow saving if we have any rows to save, regardless of lastEditedRow
+        // This fixes the issue where modified criteria aren't saved during doSkipLot
+        if (!rowData?.length) {
+            console.log('🔧 [DEBUG] saveMultiRow returning early - no rows provided');
+            return true;
+        }
+        
+        // Enhanced validation: Check if any of the provided rows are actually modified
+        const hasModifiedRows = rowData.some(row => 
+            this.currentModifiedRICriteriaPKList.includes(row.riNumResultPk) ||
+            (this.lastEditedRow && row.riResultPk === this.lastEditedRow.riResultPk)
+        );
+        
+        if (!hasModifiedRows && !this.isInAutoAcceptMode) {
+            console.log('🔧 [DEBUG] saveMultiRow returning early - no modified rows detected');
             return true;
         }
 
@@ -2648,12 +2706,34 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             return false;
         }
 
+        // CRITICAL FIX: Use domain data as fallback when inspectionData is not available
+        // This happens during auto-completion when inspectionData hasn't been loaded yet
+        const riRecord = this.inspectionData?.riRecord || this.domain.riIdentRec?.riRecord;
+        
+        console.log('🔧 [DEBUG] saveMultiRow riRecord resolution', {
+            hasInspectionData: !!this.inspectionData?.riRecord,
+            hasDomainData: !!this.domain.riIdentRec?.riRecord,
+            usingInspectionData: !!this.inspectionData?.riRecord,
+            risn: riRecord?.risn,
+            businessUnit: riRecord?.businessUnit,
+            timestamp: new Date().toISOString()
+        });
+        
+        if (!riRecord || !riRecord.risn) {
+            console.log('🔧 [ERROR] saveMultiRow cannot proceed - no riRecord data available', {
+                hasInspectionData: !!this.inspectionData?.riRecord,
+                hasDomainData: !!this.domain.riIdentRec?.riRecord,
+                timestamp: new Date().toISOString()
+            });
+            return false;
+        }
+
         let saveInspectionRowRequestDTO: RIInspectSaveRequestDTO = {
-            "risn":                 this.inspectionData.riRecord.risn,
-            "businessUnit":         this.inspectionData.riRecord.businessUnit,
+            "risn":                 riRecord.risn,
+            "businessUnit":         riRecord.businessUnit || this.userData.businessUnit,
             "riCriteriaRecords":    [],
             "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-            "inspOrigin":           this.inspectionData.riRecord.inspOrigin
+            "inspOrigin":           riRecord.inspOrigin
         };
         let saveChecks: RICriteriaRecordDTO = {
             "isNewCriteriaRow":             false,
@@ -2691,7 +2771,16 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
             $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
+        console.log('🔧 [DEBUG] About to call riSaveRiCriteriaList', {
+            criteriaRecordsCount: saveInspectionRowRequestDTO.riCriteriaRecords?.length || 0,
+            timestamp: new Date().toISOString()
+        });
         const result = await firstValueFrom(this.receivingInspectionCriteriaService.riSaveRiCriteriaList(saveInspectionRowRequestDTO));
+        console.log('🔧 [DEBUG] riSaveRiCriteriaList response received', {
+            hasMessage: !!result.message,
+            message: result.message,
+            timestamp: new Date().toISOString()
+        });
         saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
         if (result.message) {
             this.saveFunction = this.saveMultiRow;
@@ -2810,6 +2899,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     async showNextCriteriaWarningMessage(rowData: RICriteriaRecordDTO[]): Promise<boolean> {
         if (!this.domain.savedDataConfirmMsgs?.length) {
             return this.saveFunction(rowData);
+          
         }
         let key = this.domain.savedDataConfirmMsgs[0][0];
         let ekey = this.domain.savedDataConfirmMsgs[0][1];
