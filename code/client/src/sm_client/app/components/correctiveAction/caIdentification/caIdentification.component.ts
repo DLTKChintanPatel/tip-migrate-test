@@ -778,6 +778,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.lookupPartNumber(true);
 				}
 			});
+			this.setSupplierAndSiteCodeReadOnly(true);
 		});
 	}
 
@@ -2969,7 +2970,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (!this.caData.caTypes || !this.caRecord || this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
 			this.caRecord.caSupplier = "";
 			this.caRecord.siteCode = "";
-			this.updateSupplierAndSiteCodeStatus();
+			this.setSupplierAndSiteCodeReadOnly();
 			return this.isPoValid;
 		}
 		console.log('ngblur');
@@ -3015,7 +3016,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		} else {
 			this.caRecord.caSupplier = "";
 			this.caRecord.siteCode = "";
-			this.updateSupplierAndSiteCodeStatus();
+			this.setSupplierAndSiteCodeReadOnly();
 		}
 	}
 
@@ -3023,8 +3024,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (!this.userData.restrictSupplier) {
 			this.caRecord.caSupplier = "";
 			this.caRecord.siteCode = "";
-			this.lookUpUIElementById.get("caSupplier").isReadOnly = false;
-			this.lookUpUIElementById.get("siteCode").isReadOnly = false;
+			this.setSupplierAndSiteCodeReadOnly();
 		}
 		this.isPoValid = false;
 	}
@@ -3042,7 +3042,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.caRecord.caSupplier = data.supplier;
 		this.caRecord.siteCode = data.siteCode;
 		this.updateSiteCode();
-		this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.caRecord.caSupplier));
+		this.setSupplierAndSiteCodeReadOnly();
 		this.isPoValid = true;
 	}
 
@@ -3080,7 +3080,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.siteCode = selectedRow[0].siteCode;
 			this.loadPartNumberDetails(this.caRecord.caPn);
 			this.updateSiteCode();
-			this.setSupplierAndSiteCodeReadOnly(true);
+			this.setSupplierAndSiteCodeReadOnly();
 			this.dataModified();
 			// this.focusId = "caPo";
 			// this.doFocus();
@@ -4207,7 +4207,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView, "popupView": popupView };
-		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $ properties.
 
 		let params = {
 			"loginId": this.userData.loginId,
@@ -5358,15 +5358,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		return this.linkedDocTempPk--;
 	}
 
-	setSupplierAndSiteCodeReadOnly(isFieldReadOnly: boolean) {
-        if (this.validatePoValues()) {
-            if (this.lookUpUIElementById.has("caSupplier")) {
-                this.lookUpUIElementById.get("caSupplier").isReadOnly = isFieldReadOnly;
-            }
-            if (this.lookUpUIElementById.has("siteCode")) {
-                this.lookUpUIElementById.get("siteCode").isReadOnly = isFieldReadOnly;
-            }
-        }
+	setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false) {  	
+		this.isSupplierAndSiteCodeReadOnly(isFirstCall).then(isFieldReadOnly => {
+			if (this.lookUpUIElementById?.has("caSupplier")) {
+				this.lookUpUIElementById.get("caSupplier").isReadOnly = isFieldReadOnly;
+			}
+			if (this.lookUpUIElementById?.has("siteCode")) {
+				this.lookUpUIElementById.get("siteCode").isReadOnly = isFieldReadOnly;
+			}
+		});
+    
     }
 
 	validatePoValues(): boolean {
@@ -5383,21 +5384,37 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         this.originalReleaseNumber = this.caRecord.releaseNum;
     }
 
-	updateSupplierAndSiteCodeStatus() {
-        if (this.lookUpUIElementById.has("caSupplier")) {
-            this.lookUpUIElementById.get("caSupplier").isReadOnly = this.readOnlyBasedOnSupplier("caSupplier");
-        }
-        if (this.lookUpUIElementById.has("siteCode")) {
-            this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode");
-        }
-    }
-
-	setSupplierAndSiteCodeReadOnlyBasedOnPO() {
-        if (this.validatePoValues()) {
-            this.setSupplierAndSiteCodeReadOnly(!isNullOrEmptyZeroAsNotNull(this.caRecord.cmSupplier));
-        } else {
-            this.updateSupplierAndSiteCodeStatus();
-        }
-    }
-
+    isSupplierAndSiteCodeReadOnly(needValidationCheck: boolean = false): Promise<boolean> {
+		if(!needValidationCheck) {
+			return Promise.resolve((this.validatePoValues() && !isNullOrEmptyZeroAsNotNull(this.caRecord.caSupplier)) ||
+			this.readOnlyBasedOnSupplier("caSupplier") || this.getIsStatusViewOnly());
+		} else {
+			return this.isValidPo().then(isValidPoNumber => {
+				if((this.validatePoValues() && isValidPoNumber) ||
+				this.readOnlyBasedOnSupplier("caSupplier") || this.getIsStatusViewOnly() ) {
+					return true;
+				} else {
+					return false;
+				}
+			})
+		}
+	}
+	
+    isValidPo(): Promise<boolean> {
+		let params = {
+			"businessUnit": this.userData.businessUnit,
+			"poNumber":     (this.caRecord.caPo)?.toUpperCase(),
+			"poLine":       this.caRecord.caLn,
+			"releaseNum":   this.caRecord.releaseNum
+		};
+		let isValidPoNumber = true;
+		return firstValueFrom(this.caIdentificationService.validatePO(params))
+			.then(data => {
+				if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
+					isValidPoNumber = false;
+				} 
+				return isValidPoNumber;
+			})
+		 
+	}
 }
