@@ -138,34 +138,29 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
 
     loadData() {
-    let params: LoginIdQueryRequestDTO = {};
-	if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-			params = { rStatus: 'A', dfltBusinessUnit: this.userData.businessUnit };
-			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
-    }
-    else {
-			params = this.prepareParamsForQuery();
-            if (!params.loadOptions) {
-              params.loadOptions = {};
-            }
+        let params: LoginIdQueryRequestDTO = {};
+        params = this.prepareParamsForQuery();
+        if (!params.loadOptions) {
+            params.loadOptions = {};
+        }
 
-			if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
-				params.loadOptions = {...params.loadOptions, ...this.domain.gridStateInfo.loadOptions};
-			} 
-            if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
-                let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
-                params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
-            }
-		}
+        if (!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
+            params.loadOptions = { ...params.loadOptions, ...this.domain.gridStateInfo.loadOptions };
+        }
+        if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
+            let loadoption = { filter: this.dataGrid.getGridInstance().getCombinedFilter() };
+            params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+        }
+
         this.loginIdGridData = [];
         this.domain.isPivotGridUpdated = false;
         if (params) {
             this.setupCustomStoreForQuery(params);
-        } 
+        }
         setTimeout(() => {
-          this.setPivotGridConfig();
-      }, 100);
-}
+            this.setPivotGridConfig();
+        }, 100);
+    }
     prepareParamsForQuery() {
         let params: LoginIdQueryRequestDTO = {
             ...this.domain.savedQuery

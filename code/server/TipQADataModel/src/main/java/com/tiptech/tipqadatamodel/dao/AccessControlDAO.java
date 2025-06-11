@@ -646,7 +646,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         StringBuilder filterSql = new StringBuilder();
 
         try {
-            // Check if it's an array with complex logical conditions like [condition1, "or", condition2]
+            // Check if it's an array with complex logical conditions like [condition1, "or", condition2, "or", condition3, ...]
             if (filterNode.isArray() && filterNode.size() >= 3) {
                 // Check if the second element is a logical operator ("and" or "or")
                 if (filterNode.get(1).isTextual() &&
@@ -654,18 +654,23 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
                                 filterNode.get(1).asText().equalsIgnoreCase("or"))) {
 
                     String logicalOperator = filterNode.get(1).asText().toUpperCase();
+                    filterSql.append("(");
 
-                    // First element is a condition
-                    JsonNode firstCondition = filterNode.get(0);
-                    String firstSql = parseConditionNode(firstCondition);
-
-                    // Third element is another condition
-                    JsonNode secondCondition = filterNode.get(2);
-                    String secondSql = parseConditionNode(secondCondition);
-
-                    if (!isNullorEmpty(firstSql) && !isNullorEmpty(secondSql)) {
-                        filterSql.append("(").append(firstSql).append(" ").append(logicalOperator).append(" ").append(secondSql).append(")");
+                    // Parse all conditions in the chained OR/AND structure
+                    for (int i = 0; i < filterNode.size(); i += 2) {
+                        if (i > 0) {
+                            filterSql.append(" ").append(logicalOperator).append(" ");
+                        }
+                        
+                        JsonNode condition = filterNode.get(i);
+                        String conditionSql = parseConditionNode(condition);
+                        
+                        if (!isNullorEmpty(conditionSql)) {
+                            filterSql.append(conditionSql);
+                        }
                     }
+                    
+                    filterSql.append(")");
                 }
                 // Check if it's a simple filter condition like [field,op,value]
                 else if (filterNode.get(0).isTextual()) {
