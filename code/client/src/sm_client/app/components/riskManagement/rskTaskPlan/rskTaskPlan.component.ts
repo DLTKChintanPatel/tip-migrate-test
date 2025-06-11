@@ -277,7 +277,6 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.taskDescriptionComment.isReadOnly = this.isSelectedTaskViewOnly();
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowKeys.length > 0) {
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
@@ -1293,26 +1292,26 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     deleteDisable(): boolean {
-        return TaskPlanUtil.isDeleteDisabledForSingleSelection(this.rskTaskPlanGrid, this.isScreenViewOnly);
+        return TaskPlanUtil.isDeleteDisabledForSingle(this.rskTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
     }
   
     isTaskViewOnly(row: RskTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskViewOnly(row, this.isScreenViewOnly);
+        return TaskPlanUtil.isTaskViewOnly(row, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
     }
   
     isSelectedTaskViewOnly(): boolean {
-        return TaskPlanUtil.isSelectedTaskViewOnly(this.rskTaskPlanGrid, this.isScreenViewOnly);
+        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.rskTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        if(this.taskDescriptionComment) {
+            this.taskDescriptionComment.isReadOnly = isViewOnly;
+        }
+        return isViewOnly
     }
   
     isTaskEditable(row: RskTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskEditable(row, () => this.isScreenReadOnly());
-    }
-  
-    isSelectedTaskCompleted(): boolean {
-        return TaskPlanUtil.isSelectedTaskCompleted<RskTaskPlanDTO>(this.rskTaskPlanGrid);
+        return TaskPlanUtil.isTaskEditable(row, this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
     }
   
     isTaskCompleted(row: RskTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskCompleted(row);
+        return row?.taskComplete === 'T';
     }
 }
