@@ -43,7 +43,7 @@
                     (click)="insertTask()">{{vari[0].INSERT_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='fmeTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly || fmeRecord?.fmeStatus != 'WP'"
+                <button id='fmeTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable || fmeRecord?.fmeStatus != 'WP'"
                     (click)="clickDelete()">{{vari[0].DELETE_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
@@ -88,14 +88,14 @@
 <ng-template #failureModeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openFailureModeFindForm(options.rowIndex)"></i>
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openFailureModeFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
 
 <ng-template #failureModeEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="255" (onValueChanged)="onKeyPressValueChanged(options, $event)"></dx-text-box>
-        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openFailureModeFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -103,14 +103,14 @@
 <ng-template #preventionControlViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openPreventionControlFindForm(options.rowIndex)"></i>
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openPreventionControlFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
 
 <ng-template #preventionControlEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="255" (onValueChanged)="onKeyPressValueChanged(options, $event)"></dx-text-box>
-        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPreventionControlFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -118,14 +118,14 @@
 <ng-template #detectionControlViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openDetectionControlFindForm(options.rowIndex)"></i>
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openDetectionControlFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
 
 <ng-template #detectionControlEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="255" (onValueChanged)="onKeyPressValueChanged(options, $event)"></dx-text-box>
-        <i *ngIf="!isScreenReadOnly()" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openDetectionControlFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -134,7 +134,7 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="taskPlanDrilldownAssignedTo(options.value)"></i>
-        <i *ngIf="!isScreenReadOnly() && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" class="fa fa-ellipsis-v pull-right cell-findform" 
+        <i *ngIf="isTaskEditable(options.data) && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openPersonApprovalGroupModal(options.rowIndex)">
         </i>
     </div>
@@ -143,7 +143,7 @@
 <ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onAssignToValueChanged($event, options)"></dx-text-box>
-        <i *ngIf="!isScreenReadOnly() && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" 
+        <i *ngIf="isTaskEditable(options.data) && (options.data.dateActionDue || (domain.getFmeType() && domain.getFmeType().reqTaskActionDueDate != 'T'))" 
             class="fa fa-ellipsis-v pull-right form-control-feedback" 
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPersonApprovalGroupModal(options.rowIndex)">
