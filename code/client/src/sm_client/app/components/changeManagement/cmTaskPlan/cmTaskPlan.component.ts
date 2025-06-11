@@ -303,7 +303,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 (row) => this.isTaskCompleted(row),
                 this.islastSelectedTypeOpen,
             );
-
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowsData[0]);
                 console.log("Selection Changed: ", currentRow, this.selectedCmTaskPlanRowIndex);
@@ -353,7 +352,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 }
                 this.editableColumns = GridHelper.getEditableColumns(params.columns);
                 GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
-                let currentSelectedRows = this.getSelectedRowsData();
+                let currentSelectedRows = GridHelper.getSelectedRowsData<CmTaskPlanDTO>(this.cmTaskPlanGrid);
                 GridHelper.disableCheckboxes(
                     e,
                     currentSelectedRows,
@@ -1080,10 +1079,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 }
                 this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
                 this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
-                this.taskDescriptionAttachSettings.isViewOnly = this.isTaskViewOnly(row);
-                this.taskResultsAttachSettings.isViewOnly = this.isTaskViewOnly(row);
-                this.taskDescriptionComment.isReadOnly = this.isTaskViewOnly(row);
-                this.taskResultsComment.isReadOnly = this.isTaskViewOnly(row);
                 return;
             }
         }
@@ -1318,15 +1313,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         return true;
     }
 
-    getSelectedRowsData(): CmTaskPlanDTO[] {
-        let dataGrid = this.cmTaskPlanGrid?.getGridInstance();
-        if (dataGrid) {
-            let selectedRows = dataGrid.getSelectedRowsData();
-            return selectedRows;
-        }
-        return [];
-    }
-
     clickComplete(): void {
         let dataGrid = this.cmTaskPlanGrid.getGridInstance();
         let selectedRows: CmTaskPlanDTO[] = dataGrid.getSelectedRowsData();
@@ -1352,51 +1338,37 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     completeDisabled(): boolean {
-        if (this.isScreenViewOnly) {
-            return true;
-        }
-        let rows: CmTaskPlanDTO[] = this.getSelectedRowsData();
-        if (rows.length === 0) {
-            return true;
-        }
-        let allCompleted = rows.every(row => row.taskComplete === 'T');
-        let allOpen = rows.every(row => row.taskComplete !== 'T');
-        return !(allCompleted || allOpen);
+        return TaskPlanUtil.isCompleteDisabled(this.cmTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
     }
 
     deleteDisabled(): boolean {
-        if (this.isScreenViewOnly) {
-            return true;
-        }
-        let selectedRows: CmTaskPlanDTO[] = this.getSelectedRowsData();
-        if (selectedRows.length === 0) {
-            return true;
-        }
-        let allOpen = selectedRows.every(row => row.taskComplete !== 'T');
-        return !allOpen;
+        return TaskPlanUtil.isDeleteDisabledForMultiple(this.cmTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+    }
+
+    isTaskViewOnly(row: CmTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskViewOnly(row, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+    }
+    
+    isSelectedTaskViewOnly(): boolean {
+        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.cmTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        this.syncTaskCommentsAndAttachmentsEditability(isViewOnly);
+        return isViewOnly;
+    }
+    
+    isTaskEditable(row: CmTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskEditable(row, this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
     }
 
     isTaskCompleted(row: CmTaskPlanDTO): boolean {
         return row?.taskComplete === 'T';
     }
 
-    isSelectedTaskCompleted(): boolean {
-        let selectedRowsData: CmTaskPlanDTO[] = this.getSelectedRowsData();
-        if (selectedRowsData.length === 0) {
-            return false;
-        }
-        return this.isTaskCompleted(selectedRowsData[0]);
-    }
-
-    isTaskViewOnly(row: CmTaskPlanDTO): boolean {
-        return this.isScreenViewOnly || this.isTaskCompleted(row);
-    }
-    
-    isSelectedTaskViewOnly(): boolean {
-        return this.isScreenViewOnly || this.isSelectedTaskCompleted();
-    }
-
-    isTaskEditable(row: CmTaskPlanDTO): boolean {
-        return !this.isScreenReadOnly() && !this.isTaskCompleted(row);
+    syncTaskCommentsAndAttachmentsEditability(isReadOnly: boolean): void {
+        if(this.taskDescriptionAttachSettings && this.taskResultsAttachSettings && this.taskDescriptionComment && this.taskResultsComment) {
+            this.taskDescriptionAttachSettings.isViewOnly = isReadOnly;
+            this.taskResultsAttachSettings.isViewOnly = isReadOnly;
+            this.taskDescriptionComment.isReadOnly = isReadOnly;
+            this.taskResultsComment.isReadOnly = isReadOnly;
+        } 
     }
 }

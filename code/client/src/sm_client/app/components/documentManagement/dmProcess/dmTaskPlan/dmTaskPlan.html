@@ -92,10 +92,10 @@
                 <button id='dmTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+                <button id='dmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='dmTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="completeOrReopenTasks()">{{vari[0].COMPLETE_REOPEN_TASKS}}</button>
+                <button id='dmTaskPlanButton6' class="btn btn-primary btn-md" type="button" name="button" [disabled]="completeDisabled()" (click)="completeOrReopenTasks()">{{vari[0].COMPLETE_REOPEN_TASKS}}</button>
             </div>
         </div>
     </div>
@@ -229,7 +229,7 @@
 <ng-template #taskCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.taskCode}}
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -237,14 +237,14 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.taskCode" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
 
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -252,7 +252,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.assignTo" [maxLength]="8" (onValueChanged)="onCellValueChanged(options, $event)">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        <i *ngIf="isTaskEditable(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
 </ng-template>
 

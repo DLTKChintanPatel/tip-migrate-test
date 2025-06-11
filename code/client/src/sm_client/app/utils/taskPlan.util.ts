@@ -5,6 +5,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TaskPlanUtilParamsType } from "./utilTypes";
 import { GridHelper } from "../components/tipBasicComponents/grid/gridHelper.util";
+import { isObjectNullOrEmpty } from "./objectUtils";
 
 export default class TaskPlanUtil {
     constructor() {}
@@ -91,31 +92,58 @@ export default class TaskPlanUtil {
         return true;
     }
 
-    static isDeleteDisabledForSingleSelection(dataGrid: any, isScreenViewOnly: boolean): boolean {
-        return isScreenViewOnly || this.isSelectedTaskCompleted(dataGrid);
+    static isCompleteDisabled<T>(dataGrid: any, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+        if (isScreenViewOnlyOrExistingCondition) {
+            return true;
+        }
+        let rows: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
+        if (rows.length === 0) {
+            return true;
+        }
+        let allCompleted = rows.every(row => isTaskCompleted(row));
+        let allOpen = rows.every(row => !isTaskCompleted(row));
+        return !(allCompleted || allOpen);
+    }
+  
+    static isDeleteDisabledForMultiple<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+        if (isScreenViewOnlyOrExistingCondition) {
+            return true;
+        }
+        let selectedRows: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
+        if (selectedRows.length === 0) {
+            return true;
+        }
+        let allOpen = selectedRows.every(row => !isTaskCompleted(row));
+        return !allOpen;
     }
 
-    static isTaskViewOnly<T extends { taskComplete?: string }>(row: T, isScreenViewOnly: boolean): boolean {
-        return isScreenViewOnly || this.isTaskCompleted(row);
-    }
-
-    static isSelectedTaskViewOnly(dataGrid: GridComponent, isScreenViewOnly: boolean): boolean {
-        return isScreenViewOnly || this.isSelectedTaskCompleted(dataGrid);
-    }
-
-    static isTaskEditable<T extends { taskComplete?: string }>(row: T, isScreenReadOnly: () => boolean): boolean {
-        return !isScreenReadOnly() && !this.isTaskCompleted(row);
-    }
-
-    static isSelectedTaskCompleted<T extends { taskComplete?: string }>(dataGrid: any): boolean {
+    static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted:(row: T) => boolean): boolean {
         let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
+            return true;
+        }
+        return isScreenViewOnlyOrExistingCondition || isTaskCompleted(selectedRowsData[0]);
+    }
+  
+    static isTaskViewOnly<T>(row: T, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted:(row: T) => boolean): boolean {
+        if(isObjectNullOrEmpty(row)) {
+            return true;
+        }
+        return isScreenViewOnlyOrExistingCondition || isTaskCompleted(row);
+    }
+    
+    static isSelectedTaskViewOnly<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+        let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
+        if (selectedRowsData.length === 0) {
+            return true;
+        }
+        return isScreenViewOnlyOrExistingCondition || isTaskCompleted(selectedRowsData[0]);
+    }
+    
+    static isTaskEditable<T>(row: T, isScreenReadOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+        if(isObjectNullOrEmpty(row)) {
             return false;
         }
-        return this.isTaskCompleted(selectedRowsData[0]);
-    }
-
-    static isTaskCompleted<T extends { taskComplete?: string }>(row: T): boolean {
-        return row?.taskComplete === 'T';
+        return !isScreenReadOnlyOrExistingCondition && !isTaskCompleted(row);
     }
 }
