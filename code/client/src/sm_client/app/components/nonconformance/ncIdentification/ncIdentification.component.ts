@@ -4836,15 +4836,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncPartCriticality = "";
         this.ncRecord.unitOfMeasure = "";
         this.ncRecord.ncDrawNum = "";
-        let isInvalidPoForSupplierRestricted: boolean = false;
-        if(!this.domain.supplierRestrictionObj.supplierRestricted) {
-            this.ncRecord.ncSupplier = "";
-            this.ncRecord.siteCode = "";
-        } else {
-            this.ncRecord.ncSupplier = this.userData.restrictSupplier;
-            this.ncRecord.siteCode = this.userData.restrictSupplierSite;
-            isInvalidPoForSupplierRestricted = true;
-        }
+        let isInvalidPoForSupplierRestricted: boolean = this.checkInvalidPoForSupplier();
 		this.setSupplierAndSiteCodeReadOnly(false, isInvalidPoForSupplierRestricted);
     }
 
@@ -4898,15 +4890,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.isTraceByLotDateHeat = false;
         this.isTraceBySerial = false;
         // $("#releaseNum").focus();
-        let isInvalidPoForSupplierRestricted: boolean = false;
-        if(!this.domain.supplierRestrictionObj.supplierRestricted) {
-            this.ncRecord.ncSupplier = "";
-            this.ncRecord.siteCode = "";
-        } else {
-            this.ncRecord.ncSupplier = this.userData.restrictSupplier;
-            this.ncRecord.siteCode = this.userData.restrictSupplierSite;
-            isInvalidPoForSupplierRestricted = true;
-        }
+        let isInvalidPoForSupplierRestricted: boolean = this.checkInvalidPoForSupplier();
 		this.setSupplierAndSiteCodeReadOnly(false, isInvalidPoForSupplierRestricted);
         this.loadPartNumberDetails(null);
     }
@@ -4925,15 +4909,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncModelNumber = data.modelNumber;
         this.ncRecord.ncPartCriticality = data.partCriticalityCode;
         this.setTraceabilityDisabled(data);
-        let isInvalidPoForSupplierRestricted: boolean = false;
-        if((!isNullOrEmptyZeroAsNotNull(data.supplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
-            this.ncRecord.ncSupplier = data.supplier;
-            this.ncRecord.siteCode = data.siteCode;
-        } else {
-            this.ncRecord.ncSupplier = this.userData.restrictSupplier;
-            this.ncRecord.siteCode = this.userData.restrictSupplierSite;
-            isInvalidPoForSupplierRestricted = true;
-        }
+        let isInvalidPoForSupplierRestricted: boolean = this.checkInvalidPoForSupplier(data);
         this.updateSiteCode();
         this.setSupplierAndSiteCodeReadOnly(false, isInvalidPoForSupplierRestricted);
         this.isPoValid = true;
@@ -8203,5 +8179,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 				return isValidPoNumber;
 			})
 		 
+	}
+
+    checkInvalidPoForSupplier(data?): boolean {
+		let isInvalidPoForSupplierRestricted: boolean = false;
+        if((!isNullOrEmptyZeroAsNotNull(data?.supplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
+            this.ncRecord.ncSupplier = !isNullOrEmptyZeroAsNotNull(data?.supplier) ? data?.supplier : "";
+            this.ncRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
+        } else {
+            this.ncRecord.ncSupplier = this.userData.restrictSupplier;
+            this.ncRecord.siteCode = this.userData.restrictSupplierSite;
+            isInvalidPoForSupplierRestricted = true;
+        }
+		return isInvalidPoForSupplierRestricted;
 	}
 }
