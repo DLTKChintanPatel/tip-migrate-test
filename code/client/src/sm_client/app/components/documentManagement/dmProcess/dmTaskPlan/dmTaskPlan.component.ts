@@ -1339,7 +1339,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
     
     isTaskEditable(row: GTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskEditable(row, false, (row) => this.isTaskCompleted(row));
+        return TaskPlanUtil.isTaskEditable(row, true, (row) => this.isTaskCompleted(row));
     }
 
     isTaskCompleted(row: GTaskPlanDTO): boolean {

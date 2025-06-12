@@ -1389,20 +1389,16 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     deleteDisable(): boolean {
-        return TaskPlanUtil.isDeleteDisabledForSingle(this.fmeTaskPlanGridComponent, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
-    }
-      
-    isTaskViewOnly(row: FmeTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskViewOnly(row, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
-    }
-    
-    isSelectedTaskViewOnly(): boolean {
-        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.fmeTaskPlanGridComponent, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
-        return isViewOnly
+        return TaskPlanUtil.isDeleteDisabledForSingle(this.fmeTaskPlanGridComponent, this.isScreenViewOnly || this.fmeRecord?.fmeStatus != 'WP', (row) => this.isTaskCompleted(row));
     }
     
     isTaskEditable(row: FmeTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskEditable(row, this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
+        return TaskPlanUtil.isTaskEditable(row, !this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
+    }
+
+    isAssignToEditable(row: FmeTaskPlanDTO): boolean {
+        let existingCondition: boolean = !this.isScreenReadOnly() && Boolean(row.dateActionDue || (this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate != 'T'))
+        return TaskPlanUtil.isTaskEditable(row, existingCondition, (row) => this.isTaskCompleted(row));
     }
     
     isTaskCompleted(row: FmeTaskPlanDTO): boolean {
