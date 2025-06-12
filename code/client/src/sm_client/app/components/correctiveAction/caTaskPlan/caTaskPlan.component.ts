@@ -1457,7 +1457,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         this.isModified = true;
 	}
 
-	isTaskCompleted(row: CaTaskPlanDTO) {
+	isTaskCompleted(row: CaTaskPlanDTO): boolean {
 		return isNullOrEmpty(row?.verifiedBy) ? false : true;
 	}
 
