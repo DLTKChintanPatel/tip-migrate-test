@@ -24,7 +24,7 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-beans</artifactId>
-            <version>5.0.3.RELEASE</version>
+            <version>${org.springframework-version}</version>
             <type>jar</type>
         </dependency>
         <dependency>
