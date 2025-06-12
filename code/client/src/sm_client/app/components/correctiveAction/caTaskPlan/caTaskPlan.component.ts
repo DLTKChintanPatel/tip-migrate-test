@@ -119,7 +119,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     isSaveButtonClicked: boolean;
 	isSelectionForceChanged: boolean;
 	islastSelectedTypeOpen: boolean;
-	editableColumns: any;
+	editableColumns: string[] = [];
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -190,7 +190,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		this.taskElement = {
 			"id": "taTask",
-			"isReadOnly": this.caRecord.caStatus !== 'WCA' || this.screenReadOnly || !this.canEditTextBox,
+			"isReadOnly": this.shouldTaskPlanCommentsBeViewOnly(),
 			"dataSource": this,
 			"bindValue": "taskPlanText",
 			"ngChangeEvent": this.updateTaskPlanText.bind(this)
@@ -198,7 +198,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		this.followElement = {
 			"id": "taFollow",
-			"isReadOnly": this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly || !this.canEditTextBox,
+			"isReadOnly": this.shouldFollowUpCommentsBeViewOnly(),
 			"dataSource": this,
 			"bindValue": "followupText",
 			"ngChangeEvent": this.updateFollowupText.bind(this)
@@ -306,7 +306,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	initAttachmentBars() {
 		this.capaAttachSettings = {
-			"isViewOnly": this.shouldCaPaAttachBeDisabled(),
+			"isViewOnly": (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false,
 			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
@@ -317,7 +317,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"viewingDoc": false
 		};
 		this.followUpAttachSettings = {
-			"isViewOnly": this.shouldFollowUpAttachBeDisabled(),
+			"isViewOnly": (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false,
 			"moduleType": "CA",
 			"canInsertAttachment": true,
 			"maxAttachmentSize": 0,
@@ -506,9 +506,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			$log.info('onSelectionChanged', e);
 			//On grid data update this event is getting fired with null selected data
 			 this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
-							e,
-							(row) => this.isTaskCompleted(row),
-							this.islastSelectedTypeOpen,
+				e,
+				(row) => this.isTaskCompleted(row),
+				this.islastSelectedTypeOpen,
 			 );
 			
 			if (e.selectedRowsData.length > 0) {
@@ -624,8 +624,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.updateMemoText(row);
 			this.capaAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
 			this.followUpAttachSettings.attachmentGrp = row.attachGrpFollowup;
-			this.capaAttachSettings.isViewOnly = this.shouldCaPaAttachBeDisabled();
-			this.followUpAttachSettings.isViewOnly = this.shouldFollowUpAttachBeDisabled();
 			this.selectedRowIndex = this.caTaskPlanGrid.getGridInstance().getRowIndexByKey(row);
 		}
 	}
@@ -1239,6 +1237,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	openZoomMemoFormTaskPlan: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
+		this.setZoomElementReadOnlyState();
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
@@ -1458,45 +1457,38 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         this.isModified = true;
 	}
 
-	isTaskCompleted(row) {
+	isTaskCompleted(row: CaTaskPlanDTO) {
 		return isNullOrEmpty(row?.verifiedBy) ? false : true;
 	}
 
-	deleteDisable(): boolean {
-		if (this.caPwadmin.allowTaskPlanSequence === 'F' || !this.gridCanEdit || this.screenReadOnly) {
-            return true;
+	deleteDisabled(): boolean {
+		let existingCondition: boolean = this.caPwadmin.allowTaskPlanSequence === 'F' || !this.gridCanEdit || this.screenReadOnly;
+		return TaskPlanUtil.isDeleteDisabledForMultiple(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+	}
+
+	shouldTaskPlanCommentsBeViewOnly(): boolean {
+		let existingCondition: boolean = this.caRecord?.caStatus !== 'WCA' || this.screenReadOnly || !this.canEditTextBox;
+		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+		if(this.capaAttachSettings) {
+			this.capaAttachSettings.isViewOnly = isViewOnly;
 		}
-        return this.isSelectedTaskCompleted();
+		return isViewOnly;
     }
 
-	isSelectedTaskCompleted(): boolean {
-		let selectedRowsData: CaTaskPlanDTO[] = this.getSelectedRowsData();
-		if (selectedRowsData.length === 0) {
-			return false;
+	shouldFollowUpCommentsBeViewOnly(): boolean {
+		let existingCondition: boolean =  this.caRecord?.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly || !this.canEditTextBox;
+		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+		if(this.followUpAttachSettings) {
+			this.followUpAttachSettings.isViewOnly = isViewOnly;
 		}
-		return this.isTaskCompleted(selectedRowsData[0]);
+		return isViewOnly;
 	}
 
-	getSelectedRowsData(): CaTaskPlanDTO[] {
-		let dataGrid = this.caTaskPlanGrid?.getGridInstance();
-		if (dataGrid) {
-			let selectedRows = dataGrid.getSelectedRowsData();
-			return selectedRows;
-		}
-		return [];
-	}
-
-	isTaskActionDisabled() {
-		return this.screenReadOnly || this.getSelectedRowsData().length == 0 || this.isSelectedTaskCompleted();
-	}
-
-	shouldCaPaAttachBeDisabled() {
-		return  this.isTaskActionDisabled() || this.caRecord.caStatus !== 'WCA';
+	setZoomElementReadOnlyState(): void {
+        if(this.zoomElement?.id === this.taskElement?.id) {
+            this.zoomElement.isReadOnly = this.shouldTaskPlanCommentsBeViewOnly();
+        } else if(this.zoomElement?.id === this.followElement?.id) {
+            this.zoomElement.isReadOnly = this.shouldFollowUpCommentsBeViewOnly();
+        }
     }
-
-	shouldFollowUpAttachBeDisabled() {
-		return this.isTaskActionDisabled() || this.caRecord.caStatus !== 'WFL';
-	}
-  
-  
 }
