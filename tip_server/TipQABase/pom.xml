@@ -10,8 +10,8 @@
     </organization>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <org.springframework-version>5.0.16.RELEASE</org.springframework-version>
-        <spring-security-web-version>5.0.0.RELEASE</spring-security-web-version>
+        <org.springframework-version>5.3.39</org.springframework-version>
+        <spring-security-web-version>5.8.16</spring-security-web-version>
         <jcl.slf4j.version>1.7.12</jcl.slf4j.version>                        
         <!-- deploy stuff -->
         <!-- the user/password has to be in your tomcat.users.xml -->
