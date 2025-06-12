@@ -120,10 +120,10 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
@@ -1810,16 +1810,12 @@ public class ComplaintHandlingService {
         }
     }
     
-    private void addDetailJoins(QueryOptionsDTO qOptions) {
-        List<String> joins = qOptions.getJoins();
+    private void addDetailJoins(List<String> joins) {
         
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_IDENTIFICATION_MED ")) {
             joins.add("LEFT JOIN CH_IDENTIFICATION_MED ON CH_IDENTIFICATION_MED.CHSN = CH_IDENTIFICATION.CHSN AND CH_IDENTIFICATION_MED.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT");
         }
-        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_STD ")) {
-            joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
-            joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT  AND CH_PRODUCT_STD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT");
-        }
+        addProjectJoin(joins);
         if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_MED ")) {
             joins.add("LEFT JOIN CH_PRODUCT_MED ON CH_PRODUCT_MED.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_MED.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_MED.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT");
         }
@@ -1846,10 +1842,19 @@ public class ComplaintHandlingService {
         }
     }
     
-    private void addProjectJoin(QueryOptionsDTO qOptions) {
-        List<String> joins = qOptions.getJoins();
-        joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
-        joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT AND CH_PRODUCT_STD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT");
+    private void addProjectJoin(List<String> joins) {
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN CH_PRODUCT_STD ")) {
+            joins.add("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN " +
+                    "AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER " +
+                    "AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
+        }
+        if(!StringHelper.stringListHasSubstring(joins, "JOIN G_PROJECT ")) {
+            joins.add("LEFT JOIN G_PROJECT ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN " +
+                    "AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER " +
+                    "AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT " +
+                    "AND CH_PRODUCT_STD.PROJECT = G_PROJECT.PROJECT " +
+                    "AND CH_PRODUCT_STD.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT");
+        }
     }
     
     private void addDetail(QueryOptionsDTO qOptions) {
@@ -1889,7 +1894,7 @@ public class ComplaintHandlingService {
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT.PART_NUMBER");
-        dto.setSelectAs("NEW_PART_NUMBER");
+        dto.setSelectAs("NEW_PART_NUM");
         dto.setDisplayKey("SLD_NEW_PART_NUMBER");
         selects.add(i, dto);
         
@@ -1931,7 +1936,7 @@ public class ComplaintHandlingService {
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT.LOT_NUMBER");
-        dto.setSelectAs("NEW_LOT_NUMBER");
+        dto.setSelectAs("NEW_LOT_NUM");
         dto.setDisplayKey("SLD_NEW_LOT_NUMBER");
         selects.add(i, dto);
         
@@ -1987,35 +1992,35 @@ public class ComplaintHandlingService {
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT_STD.RETURN_AUTH_NUMBER");
-        dto.setSelectAs("NEW_RETURN_AUTH_NUMBER");
+        dto.setSelectAs("NEW_RETURN_AUTH_NUM");
         dto.setDisplayKey("SLD_NEW_RMA_NUMBER");
         selects.add(i, dto);
         
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT_STD.ORG_SALES_ORDER_NUMBER");
-        dto.setSelectAs("NEW_ORG_SALES_ORDER_NUMBER");
+        dto.setSelectAs("NEW_ORG_SALES_ORDER_NUM");
         dto.setDisplayKey("SLD_NEW_SALES_ORDER_NUMBER");
         selects.add(i, dto);
         
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT_STD.ORG_SALES_LINE_ITEM_NUMBER");
-        dto.setSelectAs("NEW_ORG_SALES_LINE_ITEM_NUMBER");
+        dto.setSelectAs("NEW_ORG_SALES_LINE_ITEM_NUM");
         dto.setDisplayKey("SLD_NEW_SALES_ORDER_LINE_NUMBER");
         selects.add(i, dto);
         
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT_STD.INVOICE_DOC_NUMBER");
-        dto.setSelectAs("NEW_INVOICE_DOC_NUMBER");
+        dto.setSelectAs("NEW_INVOICE_DOC_NUM");
         dto.setDisplayKey("SLD_NEW_INVOICE_DOCUMENT_NUMBER");
         selects.add(i, dto);
         
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_PRODUCT_STD.CUSTOMER_QAR_NUMBER");
-        dto.setSelectAs("NEW_CUSTOMER_QAR_NUMBER");
+        dto.setSelectAs("NEW_CUSTOMER_QAR_NUM");
         dto.setDisplayKey("SLD_NEW_CUSTOMER_QAR_NUMBER");
         selects.add(i, dto);
         
@@ -2323,7 +2328,7 @@ public class ComplaintHandlingService {
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_EVALUATION_MED.MFG_LOT_NUMBER");
-        dto.setSelectAs("WE_MFG_LOT_NUMBER");
+        dto.setSelectAs("WE_MFG_LOT_NUM");
         dto.setDisplayKey("WE_MFG_LOT_CODE");
         selects.add(i, dto);
         
@@ -2351,14 +2356,14 @@ public class ComplaintHandlingService {
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_EVALUATION.RETURN_AUTH_NUMBER");
-        dto.setSelectAs("WE_RETURN_AUTH_NUMBER");
+        dto.setSelectAs("WE_RETURN_AUTH_NUM");
         dto.setDisplayKey("SLD_WE_RMA_NUMBER");
         selects.add(i, dto);
         
         i++;
         dto = new SelectDTO();
         dto.setDbField("CH_EVALUATION.RPL_SALES_ORDER_NUMBER");
-        dto.setSelectAs("WE_RPL_SALES_ORDER_NUMBER");
+        dto.setSelectAs("WE_RPL_SALES_ORDER_NUM");
         dto.setDisplayKey("SLD_WE_REPLACEMENT_SALES_ORDER_NUMBER");
         selects.add(i, dto);
         
@@ -2540,26 +2545,22 @@ public class ComplaintHandlingService {
         
         // handle showLine
         if("DET".equals(request.getRadioChoice())) {
-            addDetailJoins(qOptions);
+            addDetailJoins(qOptions.getJoins());
             addDetail(qOptions);
         } else {
-            addProjectJoin(qOptions);
+            // TODO: For "Summary" type queries, JOIN strings related to the PROJECT_DESCRIPTION field can be added to the Q_JOIN table
+            //  so that they are used only when needed. Currently, they are always included in the query.
+            addProjectJoin(qOptions.getJoins());
         }
         
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
 
-        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(),
-                chTypesToView, qOptions, request, userInfo.getBusinessUnit(), request.getRadioChoice()).getRight();
-        List<ExportItemDTO<ChListDTO>> expitems = new ArrayList<>();
-        
-        for (ChListDTO chRecord : tempChRecords) {
-            expitems.add(new ExportItemDTO<>(chRecord.getPartNumber(), chRecord.getProprietary(), chRecord.getCountryCode(), chRecord));
-        }
-        
-        List<ChListDTO> chRecords = exportLicenseSvc.filterExportUnrestricted(expitems);
-        
+        Pair<Long, List<ChListDTO>> resultPair = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(),
+                chTypesToView, qOptions, request, userInfo.getBusinessUnit(), request.getRadioChoice(), userInfo.getLoginId());
+
+        List<ChListDTO> chRecords = resultPair.getRight();
         HashMap<String, String> chTypesAvailableToViewOnly = new HashMap<>();
 
         //NcTypes which are available to view and/or edit
@@ -2584,6 +2585,7 @@ public class ComplaintHandlingService {
         }
 
         response.setChList(chRecords);
+        response.setTotalCount(resultPair.getLeft());
         
         ChPwadmin chPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), ChPwadmin.class);
         response.setChPwadmin(chPwAdmin);
