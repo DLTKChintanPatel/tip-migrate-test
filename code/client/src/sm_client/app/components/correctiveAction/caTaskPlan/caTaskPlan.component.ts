@@ -476,7 +476,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					e.component.selectRows(e.key, false);
 				}
 			}
-
 		};
 		gridConfig.onRowClick = ( e ) => {
             console.log( 'onRowClick', e );
@@ -505,12 +504,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onSelectionChanged = (e) => {
 			$log.info('onSelectionChanged', e);
 			//On grid data update this event is getting fired with null selected data
-			 this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
+			this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
 				e,
 				(row) => this.isTaskCompleted(row),
 				this.islastSelectedTypeOpen,
-			 );
-			
+			);
 			if (e.selectedRowsData.length > 0) {
 				this.capaAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false;
 				this.followUpAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false;
