@@ -227,10 +227,12 @@ public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpReq
         boolean isValid = false;
 
         // STEP 1: Check direct Login ID to Approval Group relationship (NEW!)
-        if (gApprGroupsToLoginRelDAO.isLoginIdValidForApprovalGroup(loginId, responsibleForAppr, businessUnit, String.valueOf(EnumTypes.MODULE_NAME.SFE))) {
-            response.setIsValid(true);
-            isValid = true;
-            return isValid; // Early return on success
+        if (!isValid && (EnumTypes.MODULE_NAME.SFE == moduleName || moduleName == null)) {
+            if (gApprGroupsToLoginRelDAO.isLoginIdValidForApprovalGroup(loginId, responsibleForAppr, businessUnit, String.valueOf(EnumTypes.MODULE_NAME.SFE))) {
+                response.setIsValid(true);
+                isValid = true;
+                return isValid; // Early return on success
+            }
         }
 
         // STEP 2: Check via Security Groups (existing logic)
