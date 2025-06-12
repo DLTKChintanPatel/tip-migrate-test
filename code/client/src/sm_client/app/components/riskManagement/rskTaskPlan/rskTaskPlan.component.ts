@@ -1308,7 +1308,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
   
     isTaskEditable(row: RskTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskEditable(row, this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
+        return TaskPlanUtil.isTaskEditable(row, !this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
     }
   
     isTaskCompleted(row: RskTaskPlanDTO): boolean {

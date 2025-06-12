@@ -140,10 +140,10 @@ export default class TaskPlanUtil {
         return isScreenViewOnlyOrExistingCondition || isTaskCompleted(selectedRowsData[0]);
     }
     
-    static isTaskEditable<T>(row: T, isScreenReadOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
+    static isTaskEditable<T>(row: T, isScreenNotReadOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
         if(isObjectNullOrEmpty(row)) {
             return false;
         }
-        return !isScreenReadOnlyOrExistingCondition && !isTaskCompleted(row);
+        return isScreenNotReadOnlyOrExistingCondition && !isTaskCompleted(row);
     }
 }
