@@ -1356,7 +1356,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
     
     isTaskEditable(row: CmTaskPlanDTO): boolean {
-        return TaskPlanUtil.isTaskEditable(row, this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
+        return TaskPlanUtil.isTaskEditable(row, !this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
     }
 
     isTaskCompleted(row: CmTaskPlanDTO): boolean {
