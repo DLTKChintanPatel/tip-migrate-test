@@ -99,9 +99,6 @@ public class CmTypeService {
     @Autowired
     private UtilDAO utilDAO;
 
-    @Autowired
-    private CorrectiveActionService correctiveActionService;
-
     public CmTypeListResponseDTO getCmTypeList(BaseRequestDTO request) {
         CmTypeListResponseDTO response = new CmTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());

@@ -74,6 +74,7 @@ import com.tiptech.tipqadatamodel.dto.ChVoidComplaintResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -98,9 +99,13 @@ import jakarta.persistence.criteria.Root;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
+import java.util.function.BinaryOperator;
+import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -937,30 +942,54 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public Pair<Long, List<ChListDTO>> queryChList(List<String> buList, String customer, List<String> chTypesViewable,
                                                    QueryOptionsDTO qOptions, QueryRequestDTO req, String businessUnit,
-                                                   String filterOption) {
-        CteQueryResponseDTO chListCte = getChListCTE("chListCte",customer, qOptions, filterOption);
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("WITH " + NEW_LINE_SEPARATOR);
-        sql.append(chListCte.getQueryString()).append(NEW_LINE_SEPARATOR);
-        NativeQuery<Object[]> query = paginationUtilDAO.preparePaginationQuery(qOptions, req.getLoadOptions(),
-                req.getExportingData(), sql, chListCte.getCteName(), "CH_IDENTIFICATION_PK",
-                ChRecordColumns.toMap(), null, null);
+                                                   String radioChoice, String loginId) {
+        String compositeKeyExpression = getCompositeKeyExpression(qOptions.getJoins());
+        CteQueryResponseDTO chListCte = getChListCte("chListCte",customer, qOptions, compositeKeyExpression);
 
-        query.setParameterList("buList", buList);
-        query.setParameterList("typeList", chTypesViewable);
-        query.setParameter("businessUnit", businessUnit);
-        if (!isNullorEmpty(customer)) {
-            query.setParameter("customer", customer);
-        }
+        PaginationQueryParams params = PaginationQueryParams.builder()
+                .qOptions(qOptions)
+                .loadOptions(req.getLoadOptions())
+                .exportingData(req.getExportingData())
+                .baseCte(chListCte)
+                .defaultOrderByColumn("CH_IDENTIFICATION_PK")
+                .columnMapping(ChRecordColumns.toMap())
+                .filterClauseModifier(getFilterClauseModifier(compositeKeyExpression))
+                .exportRestrictionConfig("CH_PRODUCT", "PART_NUMBER", false)
+                .additionalFilterApplier(getAdditionalFilterApplier())
+                .queryParametersSetter(getQueryParametersSetter(buList, customer, loginId, chTypesViewable, businessUnit, radioChoice))
+                .build();
 
-        List<Object[]> queryResponse = query.list();
-        return prepareChList(queryResponse, qOptions.getSelects(), filterOption);
+        List<Object[]> queryResponse = paginationUtilDAO.executePaginationQuery(params);
+        return prepareChList(queryResponse, qOptions.getSelects());
     }
 
-    public CteQueryResponseDTO getChListCTE(String cteName, String customer, QueryOptionsDTO qOptions, String filterOption) {
+    private String getCompositeKeyExpression(List<String> joins) {
+        List<String> pkList = new ArrayList<>(Arrays.asList(
+                "CH_IDENTIFICATION.CH_IDENTIFICATION_PK",
+                "CH_PRODUCT.CH_PRODUCT_PK"
+        ));
+
+        if (StringHelper.stringListHasSubstring(joins, "CH_APPR ")) {
+            pkList.add("CH_APPR.CH_APPR_PK");
+        }
+
+        if (StringHelper.stringListHasSubstring(joins, "CH_CUSTOM_DATA ")) {
+            String alias = paginationUtilDAO.getAliasForJoinedTable(joins, "CH_CUSTOM_DATA ");
+            pkList.add(alias + ".CH_CUSTOM_DATA_PK");
+        }
+
+        if (StringHelper.stringListHasSubstring(joins, "G_UI_ELEMENTS_REVISIONS ")) {
+            String alias = paginationUtilDAO.getAliasForJoinedTable(joins, "G_UI_ELEMENTS_REVISIONS ");
+            pkList.add(alias + ".ELEMENT_PK");
+        }
+
+        return getNestedConcatString(pkList, "'|'").toString();
+    }
+
+    public CteQueryResponseDTO getChListCte(String cteName, String customer, QueryOptionsDTO qOptions, String compositeKeyExpression) {
         StringBuilder sql = new StringBuilder(8192);
         sql.append(" ").append(cteName).append(" AS (\n");
-        sql.append(getSelectStatementForChList(qOptions.getSelects(), filterOption));
+        sql.append(getSelectStatementForChList(qOptions.getSelects(), compositeKeyExpression));
 
         sql.append("FROM CH_IDENTIFICATION \n");
         sql.append("LEFT JOIN AC_IDS ID1 ON ID1.LOGINID = CH_IDENTIFICATION.CH_WHO_RESP \n");
@@ -971,12 +1000,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 .append("AND IM.BUSINESS_UNIT IN ( :buList ) \n");
 
         for (String join : qOptions.getJoins()) {
-            // Prevents duplicate JOINs for CH_PRODUCT_STD and G_PROJECT tables.
-            if ((sql.indexOf("JOIN CH_PRODUCT_STD ") == -1 || !join.contains("JOIN CH_PRODUCT_STD "))
-                    && (sql.indexOf("JOIN G_PROJECT ") == -1 || !join.contains("JOIN G_PROJECT "))) {
-                sql.append(join);
-                sql.append("\n");
-            }
+            sql.append(join);
+            sql.append("\n");
         }
 
         sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT =  :businessUnit \n");
@@ -988,7 +1013,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
-    public StringBuilder getSelectStatementForChList(List<SelectDTO> selects, String filterOption) {
+    public StringBuilder getSelectStatementForChList(List<SelectDTO> selects, String compositeKeyExpression) {
         StringBuilder sql = new StringBuilder(4096);
 
         sql.append("SELECT DISTINCT ");
@@ -1064,12 +1089,11 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("ID1.FIRSTNAME ASSIGN_FIRST, \n");
         sql.append("ID1.LASTNAME ASSIGN_LAST, \n");                             // 70
         sql.append("ID2.FIRSTNAME AUTHOR_FIRST, \n");
-        sql.append("ID2.LASTNAME AUTHOR_LAST ");
-        if (!("SUM".equals(filterOption))) {
-            sql.append(", \n CH_PRODUCT.PART_NUMBER, \n");
-            sql.append("IM.PROPRIETARY, \n");
-            sql.append("IM.COUNTRY_CODE ");
-        }
+        sql.append("ID2.LASTNAME AUTHOR_LAST, \n");
+        sql.append("CH_PRODUCT.PART_NUMBER, \n");
+        sql.append("IM.PROPRIETARY, \n");
+        sql.append("IM.COUNTRY_CODE, \n");                                      // 75
+        sql.append(compositeKeyExpression).append(" AS compositeKey");
 
         // handle selection additions here
         if (selects != null) {
@@ -1085,7 +1109,49 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return sql;
     }
 
-    private Pair<Long, List<ChListDTO>> prepareChList(List<Object[]> queryResponse,List<SelectDTO> selects, String filterOption) {
+    public UnaryOperator<String> getFilterClauseModifier(String compositeKeyExpression) {
+        return filterClause -> filterClause.replace("#compositeKey", compositeKeyExpression);
+    }
+
+    // If the selected radio option is 'DET' (Detail), display records for each CH Letter.
+    // Otherwise, avoid displaying multiple records when multiple CH Letters are present.
+    public BinaryOperator<String> getAdditionalFilterApplier() {
+        return (currentCteName, newCteName) -> String.format("""
+        ,
+        %s AS (
+            SELECT RankedQuery.* FROM (
+                SELECT alias.*,
+                    CASE
+                    WHEN 'DET' = :radioChoice THEN 1
+                    ELSE
+                        ROW_NUMBER() OVER (
+                            PARTITION BY alias.CH_IDENTIFICATION_PK
+                            ORDER BY alias.CH_IDENTIFICATION_PK
+                        )
+                    END rn
+                FROM %s alias
+            ) RankedQuery
+            WHERE RankedQuery.rn = 1
+        )
+        """, newCteName, currentCteName);
+    }
+
+    public Consumer<NativeQuery<Object[]>> getQueryParametersSetter(List<String> buList, String customer, String loginId,
+                                                                   List<String> chTypesViewable, String businessUnit,
+                                                                    String radioChoice) {
+        return query -> {
+            query.setParameterList("buList", buList);
+            query.setParameterList("typeList", chTypesViewable);
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("loginId", loginId);
+            query.setParameter("radioChoice", radioChoice);
+            if (!isNullorEmpty(customer)) {
+                query.setParameter("customer", customer);
+            }
+        };
+    }
+
+    private Pair<Long, List<ChListDTO>> prepareChList(List<Object[]> queryResponse,List<SelectDTO> selects) {
         long totalCount = 0;
         List<ChListDTO> response = new ArrayList<>();
 
@@ -1186,12 +1252,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
             slist.add((String) item[idx++]);
             slist.add((String) item[idx++]);
             dto.setAuthorName(StringHelper.getConcatenatedString(slist, " "));
-
-            if (!("SUM".equals(filterOption))) {
-                dto.setPartNumber((String) item[idx++]);
-                dto.setProprietary((String) item[idx++]);
-                dto.setCountryCode((String) item[idx++]);
-            }
+            dto.setPartNumber((String) item[idx++]);
+            dto.setProprietary((String) item[idx++]);
+            dto.setCountryCode((String) item[idx++]);                                                   // 75
+            dto.setCompositeKey((String) item[idx++]);
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
@@ -1207,6 +1271,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             dto.setAdditionalFields(addFields);
 
             response.add(dto);
+            idx++; // rn isn't required in the response DTO
             totalCount = ((Number) item[idx]).longValue();
         }
 
