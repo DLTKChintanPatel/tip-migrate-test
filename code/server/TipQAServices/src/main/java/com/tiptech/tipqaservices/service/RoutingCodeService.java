@@ -118,15 +118,6 @@ public class RoutingCodeService {
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
         }
-        int max = 0;
-        int maxplus = 0;
-        if (req.isAllowMaxRecordsLimit()) {
-            GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-            max = (int) setup.getMaxRecordCount();
-            if (max > 0) {
-                maxplus = max + 1;
-            }
-        }
 
         String loginId = userInfo.getLoginId();
         Map<Long, List<RoutingListDTO>> resultMap = routeCodeDAO.getRouteCodeQueryWithPagination(req, businessUnitList, loginId);
@@ -138,12 +129,6 @@ public class RoutingCodeService {
             
             totalCount = entry.getKey();
             routingList = entry.getValue();
-        }
-
-        if (req.isAllowMaxRecordsLimit() && routingList != null && max > 0 && routingList.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            routingList.subList(max, routingList.size()).clear();
         }
         
         response.setRouteList(routingList);
