@@ -2,7 +2,11 @@
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.TriggerDTO;
+import com.tiptech.dbupdaterapplication.util.SqlSecurityUtil;
 import com.tiptech.dbupdaterapplication.utils.Enums;
+import com.tiptech.dto.SqlValidationResult;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 
@@ -18,6 +22,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -30,6 +35,7 @@ import java.util.regex.Pattern;
 public class TriggerService {
 
     private final String TRIGGER_FILE_PATH = Utils.getAppdataDirectory() + File.separator + Settings.triggerSavedFileName;
+    final static Logger logger = LogManager.getLogger( TriggerService.class );
 
     public void disableTriggers() throws Exception {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
@@ -48,12 +54,34 @@ public class TriggerService {
     public boolean isTableExistsInDb(String tableName, ConnectionSettings connectionSettings, Connection connection) throws SQLException {
         boolean isTableExists = false;
         String sql = null;
+        PreparedStatement pstmt;
         if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
-            sql = "SELECT COUNT(*) FROM ALL_TABLES WHERE OWNER = '" + connectionSettings.getUserName() + "' AND TABLE_NAME = '" + tableName + "'";
+            sql = "SELECT COUNT(*) FROM ALL_TABLES WHERE OWNER = ? AND TABLE_NAME = ?";
+
+            // Validate SQL query for security before execution
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql);
+            if (!sqlValidationResult.isValid()) {
+                logger.warn("Invalid SQL query rejected during execution: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            pstmt = connection.prepareStatement(sqlValidationResult.getSanitizedQuery());
+            pstmt.setString(1, connectionSettings.getUserName());
+            pstmt.setString(2, tableName);
         } else {
-            sql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = '" + tableName + "'";
+            sql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = ?";
+
+            // Validate SQL query for security before execution
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql);
+            if (!sqlValidationResult.isValid()) {
+                logger.warn("Invalid SQL query rejected during execution: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            pstmt = connection.prepareStatement(sqlValidationResult.getSanitizedQuery());
+            pstmt.setString(1, tableName);
         }
-        ResultSet rs = DatabaseConnection.executeSql(connection, sql);
+        ResultSet rs = pstmt.executeQuery();
         rs.next();
         isTableExists = rs.getInt(1) > 0;
         rs.close();
@@ -88,7 +116,16 @@ public class TriggerService {
         } else {
             sql = triggerStatus + " TRIGGER " + trigger.getTriggerName() + " ON " + trigger.getTableName();
         }
-        DatabaseConnection.runAndCloseSql(connection, sql);
+
+        // Validate the trigger operation for security
+        SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateTriggerOperation(
+            sql, trigger.getTriggerName(), trigger.getTableName(), isEnable, "oracle");
+        if (!sqlValidationResult.isValid()) {
+            logger.error("Invalid trigger operation rejected: {}", sqlValidationResult.getMessage());
+            throw new IllegalArgumentException("Invalid trigger operation: " + sqlValidationResult.getMessage());
+        }
+
+        DatabaseConnection.runAndCloseSql(connection, sqlValidationResult.getSanitizedQuery());
     }
 
     private List<String> getIgnoredTriggerList() {
@@ -193,7 +230,15 @@ public class TriggerService {
             sql = "SELECT NAME, OBJECT_NAME(PARENT_ID), PARENT_CLASS_DESC  FROM " + triggerTable +
                     " WHERE IS_DISABLED = 0";
         }
-        return sql;
+
+        // Validate SQL query for security before execution
+        SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql);
+        if (!sqlValidationResult.isValid()) {
+            logger.warn("Invalid SQL query rejected during execution: {}", sqlValidationResult.getMessage());
+            throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+        }
+
+        return sqlValidationResult.getSanitizedQuery();
     }
 
     public void addDisabledTriggerToFile(TriggerDTO trigger) throws Exception {
