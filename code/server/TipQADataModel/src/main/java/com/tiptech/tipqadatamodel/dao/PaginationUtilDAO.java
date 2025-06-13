@@ -513,31 +513,7 @@ public class PaginationUtilDAO extends BaseDAO {
         final String queryAlias = "PR";
         sql.append(getPaginatedResultsQueryString(finalCteName, queryAlias));
 
-        if (isListNullOrEmpty(sortOptions)) {
-            sql.append("ORDER BY ").append(queryAlias + ".").append(params.getDefaultOrderByColumn()).append(" DESC");
-        } else {
-            StringBuilder sortQueryString = new StringBuilder();
-            for (int i = 0; i < sortOptions.size(); i++) {
-                String sortSelector = sortOptions.get(i).getLeft();
-                String sortOrder = sortOptions.get(i).getRight();
-                Map<String, String> columnInfo = params.getColumnMapping().get(sortSelector);
-                if (columnInfo == null) {
-                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
-                }
-                if (columnInfo == null) {
-                    sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
-                    // #sortSelector will be replaced by the sortClauseModifier function
-                    sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
-                } else {
-                    sortQueryString.append(getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0)).append("\n");
-                }
-            }
-            if (params.getSortClauseModifier() != null) {
-                sql.append(params.getSortClauseModifier().apply(sortQueryString.toString()));
-            } else {
-                sql.append(sortQueryString);
-            }
-        }
+        appendSortClause(sql, params, sortOptions, queryAlias);
 
         if (!Boolean.TRUE.equals(params.getExportingData())) {
             getSkipAndTakeRowQueryString(loadOptions, sql);
@@ -609,6 +585,34 @@ public class PaginationUtilDAO extends BaseDAO {
                         exportControlActiveCte.getCteName(), securityGroupCte.getCteName(),
                         countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName()))
                 .append("\n");
+    }
+
+    public void appendSortClause(StringBuilder sql, PaginationQueryParams params, List<Pair<String, String>> sortOptions, String queryAlias) {
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY ").append(queryAlias).append(".").append(params.getDefaultOrderByColumn()).append(" DESC");
+            return;
+        }
+        StringBuilder sortQueryString = new StringBuilder();
+        for (int i = 0; i < sortOptions.size(); i++) {
+            String sortSelector = sortOptions.get(i).getLeft();
+            String sortOrder = sortOptions.get(i).getRight();
+            Map<String, String> columnInfo = params.getColumnMapping().get(sortSelector);
+            if (columnInfo == null) {
+                columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+            }
+            if (columnInfo == null) {
+                sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
+                // #sortSelector will be replaced by the sortClauseModifier function
+                sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
+            } else {
+                sortQueryString.append(getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0)).append("\n");
+            }
+        }
+        if (params.getSortClauseModifier() != null) {
+            sql.append(params.getSortClauseModifier().apply(sortQueryString.toString()));
+        } else {
+            sql.append(sortQueryString);
+        }
     }
 
     public String getAliasForJoinedTable(List<String> joins, String tableName) {
