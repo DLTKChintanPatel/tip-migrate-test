@@ -132,6 +132,7 @@ public class ReceivingInspectionRecordDTO {
     private String wdsProjectDesc;
     private String purchasingUom;
     private String receiptNum;
+    private Long totalCount;
 
     public String getApprovedBy() {
         return approvedBy;
@@ -930,5 +931,13 @@ public class ReceivingInspectionRecordDTO {
 
     public void setReceiptNum(String receiptNum) {
         this.receiptNum = receiptNum;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 }
