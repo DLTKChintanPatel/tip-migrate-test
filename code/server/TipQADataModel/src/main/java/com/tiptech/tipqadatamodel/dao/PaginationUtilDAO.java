@@ -170,8 +170,12 @@ public class PaginationUtilDAO extends BaseDAO {
             String operator = filterOptions.get(1).asText();
             boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
             String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
-            if ("contains".equals(operator)) {
-                baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ");
+            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
+                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
+                        .append(" LOWER(").append(filterValue).append(") ");
+            } else if ("notcontains".equals(operator)) {
+                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("NOT LIKE")
+                        .append(" LOWER(").append(filterValue).append(") ");
             } else {
                 if ("'null'".equals(filterValue)) {
                     filterValue = "NULL";
@@ -269,8 +273,12 @@ public class PaginationUtilDAO extends BaseDAO {
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
-            if ("contains".equals(operator)) {
+            if ("contains".equals(operator) || "notcontains".equals(operator)) {
                 filterValue = "'%" + filterValueNode.asText() + "%'";
+            } else if ("startswith".equals(operator)) {
+                filterValue = "'" + filterValueNode.asText() + "%'";
+            } else if ("endswith".equals(operator)) {
+                filterValue = "'%" + filterValueNode.asText() + "'";
             } else {
                 filterValue = "'" + filterValueNode.asText() + "'";
             }
@@ -296,7 +304,9 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     public static boolean isComparisonOperator(String operator) {
-        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=")
+                || operator.equals(">=") || operator.equals("<>") || operator.equals("contains")
+                || operator.equals("notcontains") || operator.equals("startswith") || operator.equals("endswith");
     }
 
     public static boolean isLogicalOperator(String operator) {
