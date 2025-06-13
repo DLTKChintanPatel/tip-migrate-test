@@ -473,7 +473,6 @@ public class GUserSettingsDAO extends BaseDAO{
                     cb.lessThanOrEqualTo(root.get("lastPingTime"), currentDateMinus9Hours)),
                     cb.notEqual(root.get("isLoggedIn"), "F")
             );
-            session.beginTransaction();
             updateCount = session.createQuery(cu).executeUpdate();
         } catch (Exception ex) {
             logger.error("Unable to mark stale GAudit Records from the database.", ex);

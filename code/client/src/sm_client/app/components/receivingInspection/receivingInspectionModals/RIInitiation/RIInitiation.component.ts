@@ -196,8 +196,23 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                         this.handleValidationErrors(data.message, false, true);
                     } else {
                         // If not a traceability error, proceed anyway
-                       this.loadCriteriaBeforeInitiation();
-                      // this.saveInitializationData();
+                        // Check if we have any transact data (serial numbers OR traceability) that needs to be saved before criteria loading
+                        const hasTransactData = serialList && serialList.length > 0;
+                        
+                        if (hasTransactData) {
+                            // Save serials with full error handling, then proceed if successful
+                            this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
+                                // Only proceed if save was successful (or warnings accepted)
+                                this.loadCriteriaBeforeInitiation();
+                            }).catch(() => {
+                                // If save failed or warnings rejected, stay in modal
+                                console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
+                                // Don't call loadCriteriaBeforeInitiation() - user stays in modal
+                            });
+                        } else {
+                            // No serials to save, proceed directly
+                            this.loadCriteriaBeforeInitiation();
+                        }
                     }
                 }
             } else if (this.domain.isInitiationCompleting) {
@@ -205,7 +220,23 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.saveInitializationData();
             } else {
                 this.valueChanged();
-                this.loadCriteriaBeforeInitiation();
+                // Check if we have any transact data (serial numbers OR traceability) that needs to be saved before criteria loading
+                const hasTransactData = serialList && serialList.length > 0;
+                
+                if (hasTransactData) {
+                    // Save serials with full error handling, then proceed if successful
+                    this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
+                        // Only proceed if save was successful (or warnings accepted)
+                        this.loadCriteriaBeforeInitiation();
+                    }).catch(() => {
+                        // If save failed or warnings rejected, stay in modal
+                        console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
+                        // Don't call loadCriteriaBeforeInitiation() - user stays in modal
+                    });
+                } else {
+                    // No serials to save, proceed directly
+                    this.loadCriteriaBeforeInitiation();
+                }
             }
         });
     }
@@ -249,6 +280,66 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 // This will trigger navigation to criteria tab through parent component
                 this.okfunction.emit();
             });
+        });
+    }
+
+    /**
+     * Saves transact data (serial numbers and traceability) with full error handling before criteria loading.
+     * This preserves the same validation and error handling semantics as saveInitializationData
+     * but only saves the transact/serial data without changing record status.
+     */
+    private saveSerialNumbersWithErrorHandling(serialList): Promise<void> {
+        return new Promise((resolve, reject) => {
+            // CRITICAL: Set this.transactList before calling saveRITransactList 
+            // because saveRITransactList() uses this.transactList internally
+            this.transactList = lodash.cloneDeep(serialList);
+            let hasSerialNumber = serialList?.filter(item => item.beginningSn).length > 0;
+            let hasTransactData = serialList && serialList.length > 0;
+            
+            if (hasTransactData) {
+                // Format dates for server (same as saveInitializationData)
+                this.transactList.forEach(item => {
+                    if (item.shelfLifeExpire != null) {
+                        item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                    }
+                });
+                
+                console.log("🔧 [Initiation] Saving transact data before criteria loading", {
+                    serialCount: hasSerialNumber ? serialList.filter(item => item.beginningSn).length : 0,
+                    totalTransactCount: serialList.length,
+                    timestamp: new Date().toISOString()
+                });
+                
+                // Save transact data with validation - same params as saveInitializationData
+                this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
+                    // Handle reinspection case (same as saveInitializationData)
+                    if (res.yes) {
+                        this.reinspectRecord();
+                    }
+                    
+                    // Update the transact list with server response
+                    this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                    this.domain.initiationRecordsSavedLocally = false;
+                    
+                    console.log("✅ [Initiation] Transact data saved successfully before criteria loading", {
+                        savedCount: res.transactList ? res.transactList.length : 0,
+                        reinspectionFlag: !!res.yes,
+                        timestamp: new Date().toISOString()
+                    });
+                    resolve();
+                }).catch((error) => {
+                    // Save failed - user saw error dialog, reject to keep modal open
+                    console.log("❌ [Initiation] Transact data save failed:", {
+                        error: error,
+                        timestamp: new Date().toISOString()
+                    });
+                    reject(error);
+                });
+            } else {
+                // No transact data to save
+                console.log("ℹ️ [Initiation] No transact data to save, proceeding directly to criteria loading");
+                resolve();
+            }
         });
     }
 

@@ -9776,7 +9776,9 @@ public class ReceivingInspectionService {
             req.setCheckForAutomation(false);
             req.setFaiIncomplete("F");
             req.setIitype("L");
-            req.setInitialize(true);
+            //req.setInitialize(true);
+            // Changed to false to prevent criteria multiplication bug - all callers (skipRiInspect, closeRiByAutomation, completeAndCloseReceiver) are in completion contexts where criteria already exist
+            req.setInitialize(false);
             req.setReinspect("F");
             req.setRisn(riRecord.getRisn());
             req.setSerialList(tlist);
