@@ -2968,7 +2968,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	lookUpPO() {
 		this.isPoValid = true;
 		if (!this.caData.caTypes || !this.caRecord || this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
-			this.UpdateSupplierAndSiteCodeField();
+			this.updateSupplierAndSiteCodeField();
 			return this.isPoValid;
 		}
 		console.log('ngblur');
@@ -3012,12 +3012,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					return data;
 				});
 		} else {
-			this.UpdateSupplierAndSiteCodeField();
+			this.updateSupplierAndSiteCodeField();
 		}
 	}
 
 	poValidationFailure(): void {
-		this.UpdateSupplierAndSiteCodeField();
+		this.updateSupplierAndSiteCodeField();
 		this.isPoValid = false;
 	}
 
@@ -3031,7 +3031,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.caRecord.caBuyer = data.partBuyer;
 		this.caRecord.caModelNumber = data.modelNumber;
 		this.caRecord.caPartCriticality = data.partCriticalityCode;
-		this.UpdateSupplierAndSiteCodeField(false, data);
+		this.updateSupplierAndSiteCodeField(false, data);
 		this.updateSiteCode();
 		this.isPoValid = true;
 	}
@@ -3069,7 +3069,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.caSupplier = selectedRow[0].supplier;
 			this.caRecord.siteCode = selectedRow[0].siteCode;
 			this.loadPartNumberDetails(this.caRecord.caPn);
-			this.UpdateSupplierAndSiteCodeField(false, selectedRow[0]);
+			this.updateSupplierAndSiteCodeField(false, selectedRow[0]);
 			this.updateSiteCode();
 			this.dataModified();
 			// this.focusId = "caPo";
@@ -5415,7 +5415,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		 
 	}
 
-	UpdateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
+	updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
 		let isInvalidPoForSupplierRestricted: boolean = false;
 		let caSupplier = "";
         if(!isNullOrEmptyZeroAsNotNull(data?.caSupplier)) {
@@ -5424,7 +5424,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             caSupplier = data?.supplier;
         }
         if((!isNullOrEmptyZeroAsNotNull(data?.supplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
-            this.caRecord.caSupplier = !isNullOrEmptyZeroAsNotNull(data?.supplier) ? data?.supplier : "";
+            this.caRecord.caSupplier = caSupplier;
             this.caRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
         } else {
             this.caRecord.caSupplier = this.userData.restrictSupplier;
