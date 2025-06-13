@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.ProjectDAO;
+import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GLockFile;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
@@ -198,6 +200,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -334,6 +337,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private RecordLockingDAO recordLockingDAO;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -6016,6 +6022,76 @@ public class ManufacturingPlanService {
                 }
             }
         }
+    }
+
+    public ManufacturingPlanResponseDTO getPlanAssociatedLockedRecordsStatus(ManufacturingPlanRequestDTO request) {
+        ManufacturingPlanResponseDTO responseDTO = new ManufacturingPlanResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        boolean hasLockedRecords = false;
+        StringBuilder lockMessage = new StringBuilder();
+        //checking lock status of plan associated route code
+        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(
+                request.getPlanNumber(),
+                request.getPlanRevision(),
+                businessUnitList);
+        if(routeCode != null) {
+            List<Long> snList = Collections.singletonList(routeCode.getGRouteCodePk());
+            hasLockedRecords |= appendLockedRecords(lockMessage, "Routing", snList, "RO", businessUnitList);
+        }
+
+        //checking lock status of plan associated operation code
+        List<GOperation> operationRecords = operationDAO.getOperationListByPlanNumber(
+                request.getPlanNumber(),
+                request.getPlanRevision(),
+                businessUnitList);
+        if(operationRecords != null && !operationRecords.isEmpty()) {
+            List<Long> snList = operationRecords.stream()
+                    .map(GOperation::getGOperationPk)
+                    .collect(Collectors.toList());
+            hasLockedRecords |= appendLockedRecords(lockMessage, "Operation Code", snList, "OP", businessUnitList);
+        }
+
+        //checking lock status of plan associated specific instruction
+        List<SnSpecInstructions> specificInstructions = gRouteCodeDAO.getSnSpecInstructionByPlan(
+                businessUnitList,
+                request.getPlanNumber(),
+                request.getPlanRevision());
+        if(specificInstructions != null && !specificInstructions.isEmpty()) {
+            List<Long> snList = specificInstructions.stream()
+                    .map(SnSpecInstructions::getSpecInstSn)
+                    .collect(Collectors.toList());
+            hasLockedRecords |= appendLockedRecords(lockMessage, "Specific Instruction", snList, "SN", businessUnitList);
+        }
+        if (hasLockedRecords) {
+            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            responseDTO.setMessage("One or more Plan Associated Records are in a locked state by another user so the Revision cannot be cancelled.\n\n"
+                    + lockMessage);
+        }
+        return responseDTO;
+    }
+
+    private boolean appendLockedRecords(StringBuilder builder, String recordType, List<Long> snList, String moduleCode, List<String> businessUnitList) {
+        if (snList == null || snList.isEmpty()) return false;
+
+        List<Object[]> lockedRecords = recordLockingDAO.getRecordLockListBySN(snList, moduleCode, businessUnitList);
+        if (lockedRecords.isEmpty()) return false;
+
+        for (Object[] lockFile : lockedRecords) {
+            builder.append(recordType).append(" - ")
+                    .append(lockFile[0])         // login ID
+                    .append(" (")
+                    .append(lockFile[2])         // full name
+                    .append(")\n");
+        }
+        return true;
+    }
+
+    public SaveUpdateManufacturingPlanResponseDTO getLatestManufacturingPlan(ManufacturingPlanRequestDTO request) throws Throwable {
+        SaveUpdateManufacturingPlanResponseDTO response = new SaveUpdateManufacturingPlanResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ManufacturingPlanDTO manufacturingPlanDTO = manufacturingPlanDAO.getLatestManufacturingPlan(request.getPlanNumber(), request.getBusinessUnit(), businessUnitList);
+        response.setManufacturingPlan(manufacturingPlanDTO);
+        return response;
     }
 }
 

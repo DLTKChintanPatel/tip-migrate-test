@@ -11,12 +11,15 @@ import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
 import { MdManufacturingPlanRoutingApprovalsService } from './mdManufacturingPlanRoutingApprovals.service';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
+import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing-approvals',
     templateUrl: './mdManufacturingPlanRoutingApprovals.html'
 })
-export class MdManufacturingPlanRoutingApprovalsComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;
     isScreenReadOnly: boolean;
@@ -24,16 +27,42 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends BaseComponentC
     mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;
     messageDialogBoxService: MessageDialogBoxService;
     thisContext: any;
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
+    planAccessType: string;
 
-    constructor(mdManufacturingPlanRoutingApprovalsService : MdManufacturingPlanRoutingApprovalsService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
-        super("routingApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingApprovalsService : MdManufacturingPlanRoutingApprovalsService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
+        super("MdManufacturingPlanRoutingApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
         this.domain = mdManufacturingPlanDomain;
+        this.mfgRoutingDomain = mfgRoutingDomain;
         this.angularDataService = angularDataService;
         this.mdManufactruingPlanRoutingComponent = mdManufactruingPlanRoutingComponent;
         super.activate();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.domain.routeScreenReadOnly = false;
+        this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
+
+        if ( this.userData.menuAccessMap.MDfrmRouting953?.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
+            this.domain.routeScreenReadOnly = true;
+        }
+        if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I';
+        } else {
+            this.domain.routeScreenReadOnly = true;
+        }
+
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
+        });
+
+        this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.isScreenReadOnly = true;
+        });
+
+        this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
@@ -56,6 +85,10 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends BaseComponentC
     ngOnInit(): void {
         super.onInit();
         this.thisContext = this;
+
+        if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
+            this.lockStatusCheck(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
+        }
     }
 
     canAddToPlan(): boolean {
