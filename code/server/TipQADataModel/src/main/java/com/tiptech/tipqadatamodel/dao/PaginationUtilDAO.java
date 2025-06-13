@@ -214,7 +214,8 @@ public class PaginationUtilDAO extends BaseDAO {
 
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
-            String filterValue = getFilterValue(operator, filterOptions.get(2));
+            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
             if ("contains".equals(operator)) {
                 baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ");
             } else {
@@ -299,7 +300,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
-    private String getFilterValue(String operator, JsonNode filterValueNode) {
+    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
@@ -310,7 +311,7 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values
-            String value = normalizeDateString(filterValueNode.asText(), false);
+            String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
@@ -468,18 +469,6 @@ public class PaginationUtilDAO extends BaseDAO {
         return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
     }
 
-
-
-    public boolean isDateField(String dateString) {
-        String[] datePatternList = {"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$", "^\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}$"};
-        for (String isoDatePattern : datePatternList) {
-            if (dateString.matches(isoDatePattern)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     /**
      * Prepares a paginated native SQL query with filtering, sorting, and pagination capabilities.
      * This method constructs a complete SQL query based on the provided parameters and options,
@@ -508,7 +497,7 @@ public class PaginationUtilDAO extends BaseDAO {
         }
 
         String filterString = "";
-        if (isNullorEmpty(filterString) && loadOptions != null && loadOptions.containsKey("filter")) {
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
             filterString = getFilterString(loadOptions.get("filter"), columnMapping);
             if (modifyFilterString != null) {
                 filterString = modifyFilterString.apply(filterString);
@@ -561,8 +550,9 @@ public class PaginationUtilDAO extends BaseDAO {
                     columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
                 }
                 if (columnInfo == null) {
+                    sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
                     // #sortSelector will be replaced in the modifySortQueryString function
-                    sortQueryString.append("ORDER BY ").append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
+                    sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
                 } else {
                     sortQueryString.append(getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0)).append("\n");
                 }

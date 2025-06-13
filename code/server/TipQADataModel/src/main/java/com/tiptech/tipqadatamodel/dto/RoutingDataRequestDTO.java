@@ -22,6 +22,7 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
     private long planNumber;
     private long planRevision;
     private List<String> launchExternalTypeList;
+    private boolean ignoreRouteRev;
 
     public long getPlanNumber() {
         return planNumber;
@@ -93,5 +94,13 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
 
     public void setLaunchExternalTypeList(List<String> launchExternalTypeList) {
         this.launchExternalTypeList = launchExternalTypeList;
+    }
+
+    public boolean getIgnoreRouteRev() {
+        return ignoreRouteRev;
+    }
+
+    public void setIgnoreRouteRev(boolean ignoreRouteRev) {
+        this.ignoreRouteRev = ignoreRouteRev;
     }
 }

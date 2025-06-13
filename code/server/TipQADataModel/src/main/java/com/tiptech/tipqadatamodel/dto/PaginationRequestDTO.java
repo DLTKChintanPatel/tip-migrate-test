@@ -2,7 +2,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Map;
 
-public class PaginationRequestDTO {
+public class PaginationRequestDTO extends BaseRequestDTO{
     private Long skipRows;
     private Long takeRows;
     private Boolean requireTotalCount;

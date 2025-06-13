@@ -12,6 +12,11 @@ import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/su
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GVendorRequestDTO } from "../../common/dataservice/dto/gVendorRequestDTO.model";
+import { TipNavigationEvent } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
+import { SupplierListResultDTO } from "../../common/dataservice/dto/supplierListResultDTO.model";
+import { supplierQueryState } from "./supplierQuery/supplierQuery.state";
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -21,7 +26,9 @@ type ProcessReportOption = {
 
 enum reportOptionEnum {
     SELECTED_CUR_SM = 'selectedCurSm',
+    ALL_SELECTED_SM = 'allSelectedSm',
     ALL_SM_IN_CQ = 'allSmInCq',
+    LIST_OF_ALL_SM = 'listOfAllSm',
 }
 
 @Component({
@@ -50,13 +57,9 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (!this.vari) {
             this.initLanguage();
         }
-        this.domain.allAttachmentBarSettings = [];
         this.userData = this.angularDataService.getUser().getUserData();
-        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         super.activate();
-
-        this.getSuppliers();
-
         this.getPwadmin();
     }
 
@@ -89,14 +92,8 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                     this.warningMessage = data.message;
                     this.uiRouter.stateService.go('error', { "data": this.warningMessage });
                 } else {
-                    this.removeFromGrid();
-                    if (this.domain.supplierList.length > 0) {
-                        this.setSupplierAfterRemove();
-                    } else {
-                        this.domain.currentSupplier = null;
-                    }
-                    this.domain.setCurrentSupplier(this.domain.currentSupplier);
-                    this.domain.dispatchEvent('SUPPLIER_CHANGED');
+                    this.domain.setDeletionPerformed(true, this.domain.currentSupplier[this.domain.getKeyName()]);
+                    this.uiRouter.stateService.go(supplierQueryState.name, {}, {"reload": supplierQueryState.name});
                 }
             });
         } else {
@@ -163,52 +160,18 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         }
     }
 
-    hasPrevSup(): boolean {
-        return this.domain.currentRecordIndex > 0 ? true : false;
-    }
-
-    hasNextSup(): boolean {
-        return ( (this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) ? true : false );
-    }
-
-    moveToFirstSupplier(): void {
-        $log.info('clickFirstSupplier');
-        let index = this.getSupplierCurrentIndex();
-        if (index <= 0) {
-            return;
-        } else {
-            this.selectSupplierByIndex(0);
-        }
-    }
-
-    moveToPrevSupplier(): void {
-        $log.info('clickPrevSupplier');
-        let index = this.getSupplierCurrentIndex();
-        if (index <= 0) {
-            return;
-        } else {
-            this.selectSupplierByIndex(index - 1);
-        }
-    }
-
-    moveToNextSupplier(): void {
-        $log.info('clickNextSupplier');
-        let index = this.getSupplierCurrentIndex();
-        if (index >= this.domain.currentGridResults.length - 1) {
-            return;
-        } else {
-            this.selectSupplierByIndex(index + 1);
-        }
-    }
-
-    moveToLastSupplier(): void {
-        $log.info('clickLastSupplier');
-        let index = this.getSupplierCurrentIndex();
-        if (index >= this.domain.currentGridResults.length - 1) {
-            return;
-        } else {
-            this.selectSupplierByIndex(this.domain.currentGridResults.length - 1);
-        }
+    areNavigationButtonsHidden(): boolean {
+       return this.tipSharedService.stateInfoService.getCurrentState() == "app.suppliermaster.supplierquery";
+	}
+    
+    setDataOnNavigation(data: TipNavigationEvent): void {
+        const newSup = this.domain.getListGridHeaderPageResults()[data.index];
+        this.setupDomainValues(newSup);
+        this.setHeaderInfo(newSup);
+        this.getSrSetupRecord(newSup).then(data => {
+            this.domain.setSrSetup(data);
+            this.domain.dispatchEvent('SUPPLIER_CHANGED');
+        });
     }
 
     triggerDelete(): void {
@@ -227,15 +190,8 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                 this.domain.dispatchEvent("SET_WARNING_MESS", data.message);
                 showModal('#warningMess');
             } else {
-                this.removeFromGrid();
-                if (this.domain.supplierList.length > 0) {
-                    this.setSupplierAfterRemove();
-                    this.domain.saveCancel();
-                    this.domain.dispatchEvent('DELETE_DATA');
-                } else {
-                    this.domain.currentSupplier = null;
-                    this.domain.saveCancel();
-                }
+                this.domain.setDeletionPerformed(true, this.domain.currentSupplier[this.domain.getKeyName()]);
+                this.uiRouter.stateService.go(supplierQueryState.name, {}, {"reload": supplierQueryState.name});
             }
         });
     }
@@ -255,21 +211,6 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         });
     }
 
-    removeFromGrid() {
-        this.domain.supplierList.splice(this.domain.supplierList.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]), 1);
-        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-    }
-
-    setSupplierAfterRemove() {
-        if (this.domain.currentRecordIndex == 0) {
-            this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
-            //this.domain.currentSelectedRecord = this.domain.supplierList[this.domain.currentRecordIndex];
-        } else {
-            this.domain.currentRecordIndex--;
-            this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
-        }
-    }
-
     openReportModal(): void {
         this.processReport = {
             'reportOption':            reportOptionEnum.SELECTED_CUR_SM,
@@ -279,30 +220,61 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         showModal("#processReport")
     }
 
-    downloadReport() {
-        if(this.validateRequestData()) {
-            let params: GVendorRequestDTO = this.prepParamsForReport();
+    async downloadReport(): Promise<void> {
+        if (this.validateRequestData()) {
+            const params = await this.prepParamsForReport();
             this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params});
         }
     }
 
     validateRequestData(): boolean {
-        let isValid = true;
-        if (!this.domain.currentSupplier.supplier || !this.userData.businessUnit) {
-            $log.info("Select Supplier Master before continue.");
-            isValid = false;
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == reportOptionEnum.SELECTED_CUR_SM;
+        const isPrintSelectedRecords = reportOption == reportOptionEnum.ALL_SELECTED_SM;
+        const isPrintAllRecords =
+            reportOption == reportOptionEnum.ALL_SM_IN_CQ ||
+            reportOption == reportOptionEnum.LIST_OF_ALL_SM;
+        const noCurrentRecord = !this.domain.currentSupplier?.supplier;
+        const noSelectedRows = !this.domain.getAllSelectedListRows()?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
         }
-        return isValid;
+
+        if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
+        return true;
     }
 
-    prepParamsForReport(): GVendorRequestDTO {
+    async prepParamsForReport(): Promise<GVendorRequestDTO> {
         let params: GVendorRequestDTO = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
         };
         params.vnumber = this.domain.currentSupplier.supplier;
         if (params.reportOption == reportOptionEnum.ALL_SM_IN_CQ) {
-            params.vnumberList = [...new Set(this.domain.supplierList.map(s => s.supplier))];
+            const supplierList = await this.loadListForReportDownload();
+            params.vnumberList = [...new Set(supplierList.map(s => s.supplier))];
+        } else if (params.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
+            const supplierList = await this.loadListForReportDownload();
+            const smDetailList = [...new Set(supplierList.map(s => ({
+                supplier:       s.supplier,
+                supplierName:   s.supplierName,
+                supplierStatus: s.supplierStatus,
+                siteCode:       s.siteCode,
+                quality3Month:  s.quality3Month,
+                delivery3Month: s.delivery3Month,
+                lastReceipt:    s.lastReceipt
+            })))];
+            params.smListJson = JSON.stringify(smDetailList);
+        } else if (params.reportOption == reportOptionEnum.ALL_SELECTED_SM) {
+            const selectedRows = this.domain.getAllSelectedListRows();
+            params.vnumberList = [...new Set(selectedRows.map(s => s.supplier))];
         } else {
             params.vnumberList = [];
             if (this.domain.currentSupplier.supplier) {
@@ -311,8 +283,35 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         }
         return params;
     }
+    
+    async loadListForReportDownload(): Promise<SupplierListResultDTO[]> {
+        const params = {...this.domain.query, exportingData: true};
+        const data = await firstValueFrom(this.supplierMasterService.getSupplierListData(params as QueryRequestDTO));
+        if (data.message) {
+            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return data.supplierListResponseDTO ?? [];
+    }
 
     allowPrintReport(): boolean {
-       return this.domain.currentSupplier ? true : false;
+       return !!this.domain.currentSupplier;
+    }
+
+    reportOptionChanged(): void {
+        if (this.isIncludeAllInOneReportDisabled()) {
+            this.processReport.includeAllInOneReport = false;
+        }
+        if (this.isIncludeRatingHistoryDisabled()) {
+            this.processReport.includeRatingHistory = false;
+        }
+    }
+
+    isIncludeAllInOneReportDisabled(): boolean {
+        return this.processReport.reportOption != reportOptionEnum.ALL_SM_IN_CQ 
+            && this.processReport.reportOption != reportOptionEnum.ALL_SELECTED_SM;
+    }
+
+    isIncludeRatingHistoryDisabled(): boolean {
+        return this.processReport.reportOption == reportOptionEnum.LIST_OF_ALL_SM;
     }
 }

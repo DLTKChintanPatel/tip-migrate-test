@@ -14,6 +14,7 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { FmeTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTrackingReportRequestDTO.model';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ContractFindFormComponent, ContractFindFormEvent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
@@ -155,6 +156,8 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
+        fillUpFromToDatesIfNull(this.record, "dateDueFrom", "dateDueTo");
         let res = this.validate();
         if (res.success) {
             this.downloadReport();

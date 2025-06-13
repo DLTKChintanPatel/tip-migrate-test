@@ -4230,6 +4230,10 @@ export class AngularDataService {
         return this.doPut<FindFormProjectListResponseDTO>('find/getProjectCodesPerModule', params).pipe(map(response => response.body));
     }
 
+    getProjectListWithPagination(params: FindFormProjectListRequestDTO) {
+        return this.doPut<FindFormProjectListResponseDTO>('find/getProjectCodesPerModuleWithPagination', params).pipe(map(response => response.body));
+    }
+
     findCountryCodeList(params: FindFormCountryCodeListRequestDTO) {
         return this.doPut<FindFormCountryCodeListResponseDTO>('find/countryCode', params).pipe(map(response => response.body));
     }
@@ -4395,6 +4399,10 @@ export class AngularDataService {
 
     findReceiverList(params: FindFormReceiverRequestDTO) {
         return this.doPut<FindFormReceiverResponseDTO>('find/getReceiverList', params).pipe(map(response => response.body));
+    }
+
+    getReceiverListWithPagination(params: FindFormReceiverRequestDTO) {
+        return this.doPut<FindFormReceiverResponseDTO>('find/getReceiverListWithPagination', params).pipe(map(response => response.body));
     }
 
     getStandardDispositionList(params: StandardDispositionListRequestDTO): Observable<StandardDispositionListResponseDTO> {
@@ -10160,6 +10168,10 @@ export class AngularDataService {
         return this.doPut<WorkOrderQueryResponseDTO>('getWOQueryResult', params);
     }
 
+    getWOQueryResultWithPagination(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<WorkOrderQueryResponseDTO>('getWOQueryResultWithPagination', params);
+    }
+
     getSfeWorkOrderPriorityList(params: BaseRequestDTO) {
         return this.doPut<GetSfeWorkOrderPriorityListResponseDTO>("getSfeWorkOrderPriorityList", params);
     }
@@ -13581,5 +13593,13 @@ saveOrUpdateAccessControlModule(params) {
 
     getCaTypesToGenerateCa(params: CaTypesRequestDTO): Observable<HttpResponse<CaTypesResponseDTO>> {
         return this.doPut<CaTypesResponseDTO>('ca/getCaTypesToGenerateCa', params);
+    }
+
+    getPlanAssociatedLockedRecordsStatus(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<ManufacturingPlanResponseDTO>("gd/getPlanAssociatedLockedRecordsStatus", params);
+    }
+
+    getLatestManufacturingPlan(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/getLatestManufacturingPlan', params);
     }
 }
