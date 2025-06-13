@@ -88,6 +88,8 @@ public class CalineCaCo  extends DomainBase {
      private String isContainTextRevised;
      private String isContainAttachmentRevised;
      private String containmentText;
+
+     private String isCurrentlyBeingModified;
      
     public CalineCaCo() {
     }
@@ -600,8 +602,14 @@ public class CalineCaCo  extends DomainBase {
     public String toString() {
         return "CalineCaCo{" + "calineCaCoPk=" + calineCaCoPk + ", casn=" + casn + ", caLetter=" + caLetter + ", causeCode=" + causeCode + ", causeMtsn=" + causeMtsn + ", correctCode=" + correctCode + ", correctMtsn=" + correctMtsn + ", revisedBy=" + revisedBy + ", revisedDate=" + revisedDate + ", popupComplete=" + popupComplete + ", preventMtsn=" + preventMtsn + ", attachGrpCause=" + attachGrpCause + ", attachGrpCa=" + attachGrpCa + ", attachGrpPa=" + attachGrpPa + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isCauseTextRevised=" + isCauseTextRevised + ", isCaTextRevised=" + isCaTextRevised + ", isPreventTextRevised=" + isPreventTextRevised + ", caLetterOrd=" + caLetterOrd + ", isPopupRevised=" + isPopupRevised + ", isCauseAttachmentRevised=" + isCauseAttachmentRevised + ", isCaAttachmentRevised=" + isCaAttachmentRevised + ", isPaAttachmentRevised=" + isPaAttachmentRevised + ", rcaDefined=" + rcaDefined + ", rcaPerformedBy=" + rcaPerformedBy + ", dateRcaDefined=" + dateRcaDefined + ", pcaDefined=" + pcaDefined + ", pcaPerformedBy=" + pcaPerformedBy + ", datePcaDefined=" + datePcaDefined + ", detailTaskPlanReq=" + detailTaskPlanReq + ", preventiveAction=" + preventiveAction + ", correctiveAction=" + correctiveAction + ", actionDueDate=" + actionDueDate + ", isLetterDeleted=" + isLetterDeleted + ", firstPassYield=" + firstPassYield + ", firstPassApprovalDate=" + firstPassApprovalDate + ", costOfQuality=" + costOfQuality + ", humanFactorCategory=" + humanFactorCategory + ", humanFactorContribution=" + humanFactorContribution + ", subtierSupplier=" + subtierSupplier + ", causeDescription=" + causeDescription + ", correctiveActionDescription=" + correctiveActionDescription + ", preventiveActionDescription=" + preventiveActionDescription + '}';
     }
-    
-    
+
+    public String getIsCurrentlyBeingModified() {
+        return isCurrentlyBeingModified;
+    }
+
+    public void setIsCurrentlyBeingModified(String isCurrentlyBeingModified) {
+        this.isCurrentlyBeingModified = isCurrentlyBeingModified;
+    }
 }
 
 

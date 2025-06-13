@@ -215,6 +215,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
 import jakarta.servlet.ServletContext;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -246,7 +248,6 @@ import java.util.zip.ZipOutputStream;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
-import net.coobird.thumbnailator.Thumbnails;
 
 @Service(value = "WorkOrderService")
 @Scope("singleton")
@@ -802,6 +803,50 @@ public class WorkOrderService {
         response.setWorkOrderQueryResult(workOrderQueryResult);
         return response;
     }
+    public WorkOrderQueryResponseDTO getWOQueryResultWithPagination(WorkOrderQueryRequestDTO req) throws Exception {
+        WorkOrderQueryResponseDTO response = new WorkOrderQueryResponseDTO();
+        String busUnit = req.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
+        List<String> allowedApprovalGroupsList = new ArrayList<>();
+        if(req.isIsFromDashboard() && !isNullorEmpty(req.getDashboardSelectedGroup())){
+            allowedApprovalGroupsList.add(req.getDashboardSelectedGroup());
+        } else {
+            allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        }
+
+        String projectAccessCondition = projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+
+        // Get work order query results with pagination
+        Map<Long, List<WorkOrderQueryResult>> resultMap = workOrderDAO.getWOQueryResultWithPagination(req, buList, allowedApprovalGroupsList,
+                req.isIgnoreWildCard(), projectAccessCondition);
+
+        // Extract total count and work order list from the result map
+        Long totalCount = 0L;
+        List<WorkOrderQueryResult> workOrderQueryResult = new ArrayList<>();
+
+        for (Map.Entry<Long, List<WorkOrderQueryResult>> entry : resultMap.entrySet()) {
+            totalCount = entry.getKey();
+            workOrderQueryResult = entry.getValue();
+            break;
+        }
+
+        // Set pagination info in response
+        response.setTotalCount(totalCount);
+        response.setWorkOrderQueryResult(workOrderQueryResult);
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+
+        // Check if results exceed maximum record count
+        if (totalCount > max && max > 0) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+
+        response.setWorkOrderQueryResult(workOrderQueryResult);
+        return response;
+    }
+
 
     public SaveWorkOrderResponseDTO updateWorkOrder(SaveWorkOrderDataRequestDTO request) throws Exception, Throwable {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
@@ -3570,26 +3615,43 @@ public class WorkOrderService {
         final int JASPER_MAX_WIDTH = 750;   // Slightly less than report width
         final int JASPER_MAX_HEIGHT = 30;  // Reasonable height for report
         final int LARGE_IMAGE_THRESHOLD = 5 * 1024 * 1024; // 5MB threshold for garbage collection
+        final int PROCESSING_DELAY_MS = 5; // Small delay to reduce CPU spikes
 
-        List<BufferedImage> results = visibleAttachmentsList.stream()
-                .map(attachment -> {
-                    try {
-                        InputStream inputStream = new ByteArrayInputStream(attachment.getAttachment());
-                        BufferedImage originalImage = ImageIO.read(inputStream);
+        List<BufferedImage> results = new ArrayList<>();
+        
+        for (AttachmentResponseDTO attachment : visibleAttachmentsList) {
+            try {
+                InputStream inputStream = new ByteArrayInputStream(attachment.getAttachment());
+                BufferedImage originalImage = ImageIO.read(inputStream);
+                inputStream.close();
 
-                        if (originalImage == null) return null;
+                if (originalImage == null) continue;
 
-                        // Pre-scale for JasperReports
-                        return Thumbnails.of(originalImage)
-                                .size(JASPER_MAX_WIDTH, JASPER_MAX_HEIGHT)
-                                .asBufferedImage();
+                BufferedImage scaledImage;
+                
+                // Check if scaling is actually needed to avoid unnecessary processing
+                if (originalImage.getWidth() <= JASPER_MAX_WIDTH && 
+                    originalImage.getHeight() <= JASPER_MAX_HEIGHT) {
+                    scaledImage = originalImage;
+                } else {
+                    // Use faster Graphics2D scaling instead of Thumbnails library
+                    scaledImage = createScaledImage(originalImage, JASPER_MAX_WIDTH, JASPER_MAX_HEIGHT);
+                    
+                    // Dispose original to free memory immediately
+                    originalImage.flush();
+                }
+                
+                results.add(scaledImage);
+                
+                // Add small delay to reduce CPU spikes
+                if (results.size() % 3 == 0) {
+                    Thread.sleep(PROCESSING_DELAY_MS);
+                }
 
-                    } catch (Exception e) {
-                        return null;
-                    }
-                })
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+            } catch (Exception e) {
+                // Continue processing other images
+            }
+        }
 
         // Explicitly call garbage collection after processing large images
         boolean hasLargeImages = visibleAttachmentsList.stream()
@@ -3600,6 +3662,30 @@ public class WorkOrderService {
         }
         
         return results;
+    }
+    
+    private BufferedImage createScaledImage(BufferedImage originalImage, int maxWidth, int maxHeight) {
+        // Calculate scaling ratios
+        double scaleX = (double) maxWidth / originalImage.getWidth();
+        double scaleY = (double) maxHeight / originalImage.getHeight();
+        double scale = Math.min(scaleX, scaleY);
+        
+        int newWidth = (int) (originalImage.getWidth() * scale);
+        int newHeight = (int) (originalImage.getHeight() * scale);
+        
+        // Create scaled image using faster Graphics2D with performance hints
+        BufferedImage scaledImage = new BufferedImage(newWidth, newHeight, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2d = scaledImage.createGraphics();
+        
+        // Set rendering hints for better performance vs quality balance
+        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_SPEED);
+        g2d.setRenderingHint(RenderingHints.KEY_COLOR_RENDERING, RenderingHints.VALUE_COLOR_RENDER_SPEED);
+        
+        g2d.drawImage(originalImage, 0, 0, newWidth, newHeight, null);
+        g2d.dispose();
+        
+        return scaledImage;
     }
 
 

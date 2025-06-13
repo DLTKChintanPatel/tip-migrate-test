@@ -596,7 +596,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
 
         // Get total count if required - USING SQL WITHOUT ORDER BY
         if (requireTotalCount && (request.getExportingData() == null || !request.getExportingData())) {
-            String countSql = "SELECT COUNT(*) FROM (" + sqlForCount + ") AS countQuery";
+            String countSql = "SELECT COUNT(*) FROM (" + sqlForCount + ") countQuery";
             NativeQuery countQuery = session.createNativeQuery(countSql);
 
             // Set all the parameters for the count query
@@ -611,7 +611,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
             } else {
                 // Oracle pagination
                 String baseSql = sql.toString();
-                sql = new StringBuilder("SELECT * FROM (SELECT ROWNUM AS RNUM, PAGED.* FROM (")
+                sql = new StringBuilder("SELECT * FROM (SELECT PAGED.*, ROWNUM AS RNUM FROM (")
                         .append(baseSql)
                         .append(") PAGED WHERE ROWNUM <= ").append(skipRows + takeRows)
                         .append(") WHERE RNUM > ").append(skipRows);
@@ -2869,8 +2869,8 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT bum.LOGINID \n");
-        sql.append(" FROM AC_IDS_BUM bum").append(getNolockString()).append("\n");
-        sql.append(" JOIN AC_IDS ids").append(getNolockString()).append("\n");
+        sql.append(" FROM AC_IDS_BUM bum").append(getNolockString());
+        sql.append(" JOIN AC_IDS ids").append(getNolockString());
         sql.append(" ON bum.LOGINID = ids.LOGINID\n");
         sql.append(" WHERE (bum.SUPERVISOR = :loginid) ");
         sql.append(" AND (bum.ALLOW_BU_ACCESS = 'T') ");

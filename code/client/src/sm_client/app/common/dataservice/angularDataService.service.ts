@@ -10168,6 +10168,10 @@ export class AngularDataService {
         return this.doPut<WorkOrderQueryResponseDTO>('getWOQueryResult', params);
     }
 
+    getWOQueryResultWithPagination(params: WorkOrderQueryRequestDTO) {
+        return this.doPut<WorkOrderQueryResponseDTO>('getWOQueryResultWithPagination', params);
+    }
+
     getSfeWorkOrderPriorityList(params: BaseRequestDTO) {
         return this.doPut<GetSfeWorkOrderPriorityListResponseDTO>("getSfeWorkOrderPriorityList", params);
     }
@@ -13589,5 +13593,13 @@ saveOrUpdateAccessControlModule(params) {
 
     getCaTypesToGenerateCa(params: CaTypesRequestDTO): Observable<HttpResponse<CaTypesResponseDTO>> {
         return this.doPut<CaTypesResponseDTO>('ca/getCaTypesToGenerateCa', params);
+    }
+
+    getPlanAssociatedLockedRecordsStatus(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<ManufacturingPlanResponseDTO>("gd/getPlanAssociatedLockedRecordsStatus", params);
+    }
+
+    getLatestManufacturingPlan(params: ManufacturingPlanRequestDTO) {
+        return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/getLatestManufacturingPlan', params);
     }
 }

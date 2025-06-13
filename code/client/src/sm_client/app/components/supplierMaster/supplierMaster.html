@@ -26,10 +26,13 @@
             <span style="white-space:nowrap; display:inline-block" class="pull-right" style="padding-bottom: 10px">
                 <button id='supplierMasterButton5' class="btn btn-md btn-sm btn-primary" *ngIf="domain.doneReturn" [disabled]="domain.dataEdited" (click)="goDone()"> {{ vari[0].DONE }}</button>
                 <button id='supplierMasterButton6' class="btn btn-default" attr.title="{{vari[0].AUDIT_TRAIL}}"  (click)="openAuditTrail()" [disabled]="isAuditHistoryDisabled()"><i class="fa fa-history"></i></button>
-                <button id='supplierMasterButton7' class="btn btn-default" attr.title="{{vari[0].FIRST_SUPPLIER}}" [disabled]="domain.dataEdited || !hasPrevSup()" (click)="moveToFirstSupplier()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='supplierMasterButton8' class="btn btn-default" attr.title="{{vari[0].PREVIOUS_SUPPLIER}}" [disabled]="domain.dataEdited || !hasPrevSup()" (click)="moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                <button id='supplierMasterButton9' class="btn btn-default" attr.title="{{vari[0].NEXT_SUPPLIER}}" [disabled]="domain.dataEdited || !hasNextSup()" (click)="moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                <button id='supplierMasterButton10' class="btn btn-default" attr.title="{{vari[0].LAST_SUPPLIER}}" [disabled]="domain.dataEdited || !hasNextSup()" (click)="moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
+                    [lang]="vari[0]"
+                    [currentGridState]="domain.gridStateInfo"
+                    [allowPrevious]="!domain.dataEdited"
+                    [allowNext]="!domain.dataEdited"
+                    (onNavigation)="setDataOnNavigation($event)">
+                </tip-nav-bar>
                 <button id='supplierMasterButton11' class="btn btn-primary" type="button" name="button" [hidden]="!viewReactivateButton()"  [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.accessMap.qic == 'V'" (click)="reactivateSupplier()">{{vari[0].REACTIVATE}}</button>
                 <button id='supplierMasterButton12' class="btn btn-default" attr.title="{{vari[0].CREATE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.dataEdited || domain.accessMap.qic == 'V'" (click)="createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
                 <button id='supplierMasterButton13' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E'  || domain.dataEdited || domain.currentSupplier == null || domain.viewOnly || domain.currentSupplier?.businessUnit != userData.businessUnit || domain.accessMap.qic == 'V'" [hidden]="domain.currentSupplier?.rStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
@@ -282,14 +285,38 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='selectedCurSm' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurSm"/>
-                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_SM_RECORD}}</label>
+                                    <label>
+                                        <input id='selectedCurSm' type="radio" value="selectedCurSm" name="reportOption"
+                                            [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
+                                        {{vari[0].PRINT_CURRENTLY_SELECTED_SM_RECORD}}
+                                    </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='allSmInCq' type="radio" [(ngModel)]="processReport.reportOption" value="allSmInCq"/>
-                                    <label>{{vari[0].PRINT_ALL_SM_RECORDS_IN_THE_CURRENT_QUERY}}</label>
+                                    <label>
+                                        <input id='allSelectedSm' type="radio" value="allSelectedSm" name="reportOption"
+                                            [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
+                                        {{vari[0].PRINT_SELECTED_SM_RECORDS}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id='allSmInCq' type="radio" value="allSmInCq" name="reportOption"
+                                            [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
+                                        {{vari[0].PRINT_ALL_SM_RECORDS_IN_THE_CURRENT_QUERY}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id='listOfAllSm' type="radio" value="listOfAllSm" name="reportOption"
+                                            [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
+                                        {{vari[0].PRINT_LIST_OF_ALL_SM_RECORDS_IN_CURRENT_QUERY}}
+                                    </label>
                                 </div>
                             </div>
                         </fieldset>
@@ -299,16 +326,22 @@
                             <div class="row"> 
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vari[0].INCLUDE_RATING_HISTORY}}</label>
-                                        <input id='includeRatingHistory' type="checkbox" [(ngModel)]="processReport.includeRatingHistory"/>
+                                        <label>
+                                            {{vari[0].INCLUDE_RATING_HISTORY}}
+                                            <input id='includeRatingHistory' type="checkbox" [(ngModel)]="processReport.includeRatingHistory"
+                                                [disabled]="isIncludeRatingHistoryDisabled()"/>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vari[0].INCLUDE_ALL_AS_ONE_REPORT}}</label>
-                                        <input id='includeAllInOneReport' type="checkbox" [(ngModel)]="processReport.includeAllInOneReport"/>
+                                        <label>
+                                            {{vari[0].INCLUDE_ALL_AS_ONE_REPORT}}
+                                            <input id='includeAllInOneReport' type="checkbox" [(ngModel)]="processReport.includeAllInOneReport"
+                                                [disabled]="isIncludeAllInOneReportDisabled()"/>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
