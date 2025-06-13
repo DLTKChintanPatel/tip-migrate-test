@@ -789,9 +789,12 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
+        if (routeRev != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        }
+
         if (mrpRouteRev != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
         } else {
@@ -829,7 +832,9 @@ public class GRouteCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        if (routeRev != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));

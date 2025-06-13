@@ -1,5 +1,5 @@
 import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
-import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
@@ -113,9 +113,9 @@ export class FindFormGridUtils {
         return gridConfig;
     }
 
-    getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams, columns: TipGridColumn[], 
-        multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function): TipGridConfig<T> {
-		const gridComp = new GridComponent();
+    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams, 
+        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, 
+        onRowSelected?: Function): TipGridConfig<T> {
         const config = gridComp.getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
 

@@ -67,7 +67,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     sortableOptionsStandardView: TipUiSortableOptions;
     focusId: string;
     isOwnerValid: boolean;
-    warningMessage: string;
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
@@ -639,15 +638,21 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-    validateSupplierAndGetSiteCodes() {
-        if (this.fmeRecord && this.fmeRecord.fmeSupplier) {
+    validateSupplierAndGetSiteCodes(): void {
+        if (this.fmeRecord?.fmeSupplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.fmeRecord.fmeSupplier
             };
             this.fmeIdentificationService.getSupplierName(params)
                 .subscribe(data => {
-                    this.fmeRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    if (data.siteCodeList) {
+                        this.fmeRecord.siteCodeList = data.siteCodeList;
+                    } else if (this.fmeRecord.siteCode) {
+                        this.fmeRecord.siteCodeList = [this.fmeRecord.siteCode];
+                    } else {
+                        this.fmeRecord.siteCodeList = [];
+                    }
                     if (this.fmeRecord.siteCodeList && this.fmeRecord.siteCode && this.fmeRecord.siteCodeList.indexOf(this.fmeRecord.siteCode) < 0) {
                         this.fmeRecord.siteCode = "";
                     }
@@ -1819,10 +1824,10 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                             this.poValidationFailure();
                         } else {
                             this.clearSupplierAndSiteCode();
-                            
+                            let warningMessage = "";
                             if (this.domain.getFmeType()?.poNumberValidate === 'L') {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('WOULD_YOU_LIKE_TO_CONTINUE');
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.poValidationSuccess(data);
@@ -1831,12 +1836,14 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                                         }
                                     });
                             } else {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('PLEASE_ENTER_CORRECT_INFO');
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 this.poValidationFailure();
                             }
                         }
-                    } else if (message != "PART_NOT_FOUND") {
+                    } else if (message == "PART_NOT_FOUND") {
+                        this.poValidationFailure();
+                    } else {
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {

@@ -1603,6 +1603,14 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     saveUidRow(row: any) {
         this.updateUidRows([ row ]);
     }
+    uidFormGridClickOK() {
+      try {
+          this.traceableResultDataGrid.getGridInstance().refresh();
+          this.valueChanged();
+      } catch (error) {
+          $log.error('Error in uidFormGridClickOK:', error);
+      }
+  }
 
     updateUidRows(rows: any[]) {
         let serialMap = new Map();

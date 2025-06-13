@@ -1,4 +1,3 @@
-
 export interface GVendorRequestDTO {
     vnumber?: string;
     vnumberList?: string[];
@@ -6,4 +5,5 @@ export interface GVendorRequestDTO {
     reportOption?: string;
     includeRatingHistory?: boolean;
     includeAllInOneReport?: boolean;
+    smListJson?: string;
 }

@@ -7,6 +7,7 @@ import java.util.List;
 
 public class RIListResponseDTO extends BaseDTO{
     private List<ReceivingInspectionRecordDTO> riRecords;
+    private Long totalCount;
 
     public RIListResponseDTO() {
     }
@@ -18,5 +19,12 @@ public class RIListResponseDTO extends BaseDTO{
     public void setRiRecords(List<ReceivingInspectionRecordDTO> riRecords) {
         this.riRecords = riRecords;
     }
-    
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 }
