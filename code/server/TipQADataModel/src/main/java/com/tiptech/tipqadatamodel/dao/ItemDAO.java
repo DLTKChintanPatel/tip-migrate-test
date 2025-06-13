@@ -78,6 +78,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.dao.PaginationUtilDAO.isComparisonOperator;
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -5970,7 +5971,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     private String parseFilterOptionsToSqlString(JsonNode filterOptions) {
-        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() && isComparisonOperator(filterOptions.get(1).asText())) {
             String dbColumnInfo = "";
             StringBuilder baseResultInfo = new StringBuilder();
             String column = filterOptions.get(0).asText();
@@ -6002,9 +6003,13 @@ public class ItemDAO extends BaseDAO {
                 value = isMSSQLDatabase() ? "'" + filterValue + "'" :
                         "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
             } else {
-                if("contains".equals(operator)){
+                if ("contains".equals(operator) || "notcontains".equals(operator)) {
                     value = "'%" + filterOptions.get(2).asText() + "%'";
-                }else{
+                } else if ("startswith".equals(operator)) {
+                    value = "'" + filterOptions.get(2).asText() + "%'";
+                } else if ("endswith".equals(operator)) {
+                    value = "'%" + filterOptions.get(2).asText() + "'";
+                } else {
                     value = "'" + filterOptions.get(2).asText() + "'";
                 }
                 if (!isMSSQLDatabase()) {
@@ -6013,9 +6018,11 @@ public class ItemDAO extends BaseDAO {
                 }
             }
 
-            if ("contains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
-            }else{
+            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
+                baseResultInfo.append(dbColumnInfo).append("  LIKE ").append(value);
+            } else if ("notcontains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo).append(" NOT LIKE ").append(value);
+            } else {
                 baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
             }
 
@@ -6036,10 +6043,6 @@ public class ItemDAO extends BaseDAO {
         }
 
         return filterString.toString();
-    }
-
-    private static boolean isComparisonOperator(String operator) {
-        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
     }
 
     private static boolean isLogicalOperator(String operator) {
