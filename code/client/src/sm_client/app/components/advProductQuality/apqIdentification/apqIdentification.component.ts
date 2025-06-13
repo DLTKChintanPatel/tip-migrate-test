@@ -218,34 +218,35 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    async initializeUILayout() {
-        await this.loadUILayout();
-        this.initUISortingOptions();
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
-        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
-        this.enableDisableField();
-        if (this.isFromUIConfig) {
-            this.apqRecord = {};
-            this.uiConfigSetup();
-        } else {
-            this.loadCustomElementsData(this.apqRecord);
-        }
-        if (this.isIdentificationViewOnly()) {
-            this.setScreenViewOnly();
-        }
-        if (this.userData.restrictSupplier && !this.isFromUIConfig) {
-            this.getDefaultContacts(this.apqRecord);
-        }
-        this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier")
-            ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
-            : false);
-        this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly(true));
-        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-        this.subscribeForRecordLockNotification();
+    initializeUILayout() {
+        this.loadUILayout().then(() => {
+            this.initUISortingOptions();
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
+            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+            this.enableDisableField();
+            if (this.isFromUIConfig) {
+                this.apqRecord = {};
+                this.uiConfigSetup();
+            } else {
+                this.loadCustomElementsData(this.apqRecord);
+            }
+            if (this.isIdentificationViewOnly()) {
+                this.setScreenViewOnly();
+            }
+            if (this.userData.restrictSupplier && !this.isFromUIConfig) {
+                this.getDefaultContacts(this.apqRecord);
+            }
+            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier")
+                ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
+                : false);
+            this.setSupplierAndSiteCodeReadOnly(true);
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.subscribeForRecordLockNotification();
+        });
         
     }
 
@@ -687,7 +688,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             })
     }
 
-    async poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
+    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
         if (this.apqRecord && selectedRow && selectedRow.length > 0) {
             this.apqRecord.apqPo = selectedRow[0].poNumber;
             this.apqRecord.apqLn = selectedRow[0].poLine;
@@ -696,7 +697,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.apqRecord.apqSupplier = selectedRow[0].supplier;
             this.apqRecord.siteCode = selectedRow[0].siteCode;
             this.updateSiteCode(false);
-            this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
+            this.updateSupplierAndSiteCodeField(false, this.apqRecord);
             this.loadPartNumberDetails(this.apqRecord.apqPn);
             this.partNumberChanged();
             this.focusId = "apqPo";
@@ -1816,21 +1817,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     poValidationFailure(): void {
-        this.clearSupplierAndSiteCode();
+        this.updateSupplierAndSiteCodeField();
     }
 
-    async clearSupplierAndSiteCode() {
-        this.apqRecord.apqSupplier = "";
-        this.apqRecord.siteCode = "";
-        this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
-    }
-
-
-    async poValidationSuccess(data: PartNumberResponseDTO) {
-        this.apqRecord.apqSupplier = data.supplier;
-        this.apqRecord.siteCode = data.siteCode;
+    poValidationSuccess(data: PartNumberResponseDTO) {
+        this.updateSupplierAndSiteCodeField(false, data);
         this.updateSiteCode(false);
-        this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
         if (data.partNumber && data.partNumber !== this.apqRecord.apqPn) {
             this.apqRecord.apqPn = data.partNumber;
             this.loadPartNumberDetails(this.apqRecord.apqPn);
@@ -1838,20 +1830,22 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    setSupplierAndSiteCodeReadOnly(isFieldReadOnly: boolean) {   
-        if (this.lookUpUIElementById.has("apqSupplier")) {
-            this.lookUpUIElementById.get("apqSupplier").isReadOnly = isFieldReadOnly;
-        }
-        if (this.lookUpUIElementById.has("siteCode")) {
-            this.lookUpUIElementById.get("siteCode").isReadOnly = isFieldReadOnly;
-        }
+    setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {   
+        this.isSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted).then(isFieldReadOnly => {
+			if (this.lookUpUIElementById?.has("apqSupplier")) {
+				this.lookUpUIElementById.get("apqSupplier").isReadOnly = (isFieldReadOnly || this.domain.getApqType()?.lockSupplierFld == 'T');
+			}
+			if (this.lookUpUIElementById?.has("siteCode")) {
+				this.lookUpUIElementById.get("siteCode").isReadOnly = (isFieldReadOnly || this.domain.getApqType()?.lockSiteCode == 'T') ;
+			}
+		});
     }
 
     validatePoValues(): boolean {
         return (this.apqRecord?.apqPo && this.apqRecord.apqLn != null && this.apqRecord.releaseNum != null);
     }
 
-    async clearPartNumberAndRelatedFields() {
+    clearPartNumberAndRelatedFields() {
         this.apqRecord.apqPn = "";
         this.apqRecord.partDescription = "";
         this.apqRecord.mfgPartNumber = "";
@@ -1862,19 +1856,15 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.apqRecord.apqModelNumber = "";
         this.apqRecord.apqPartCriticality = "";
         this.apqRecord.apqDrawNum = "";
-        this.apqRecord.apqSupplier = "";
-        this.apqRecord.siteCode = "";
-        this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
+       this.updateSupplierAndSiteCodeField();
     }
 
-    async lookUpPODetails() {
+    lookUpPODetails() {
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getApqType()?.poNumberValidate));
             } else {
-                this.apqRecord.apqSupplier = "";
-                this.apqRecord.siteCode = "";
-                this.setSupplierAndSiteCodeReadOnly(await this.isSupplierAndSiteCodeReadOnly());
+                this.updateSupplierAndSiteCodeField();
             }
         }
     }
@@ -1889,14 +1879,27 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         return (this.apqRecord.apqPo != this.originalPONumber || this.apqRecord.apqLn != this.originalPOLineNumber || this.apqRecord.releaseNum != this.originalReleaseNumber);
     }
 
-    async isSupplierAndSiteCodeReadOnly(needValidateCheck: boolean = false) {
-        if(!needValidateCheck) {
-            return ((this.validatePoValues() && !isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier)) ||
-            this.readOnlyBasedOnSupplier("apqSupplier") || this.isIdentificationViewOnly());
-        } else {
-            return ((this.validatePoValues() && (await this.isValidPo())) ||
-                 this.readOnlyBasedOnSupplier("apqSupplier") || this.isIdentificationViewOnly());
+    isValidSupplierAndPoNumberCombination(isInvalidPoForSupplierRestricted: boolean = false): boolean {
+        if(this.domain.supplierRestrictionObj.supplierRestricted) {
+            return !isInvalidPoForSupplierRestricted;
         }
+        return !isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier);
+    }
+
+    isSupplierAndSiteCodeReadOnly(needValidationCheck: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {
+        if(!needValidationCheck) {
+			return Promise.resolve((this.validatePoValues() && this.isValidSupplierAndPoNumberCombination(isInvalidPoForSupplierRestricted)) ||
+			this.readOnlyBasedOnSupplier("apqSupplier") || this.isIdentificationViewOnly());
+		} else {
+			return this.isValidPo().then(isValidPoNumber => {
+				if((this.validatePoValues() && isValidPoNumber) ||
+				this.readOnlyBasedOnSupplier("apqSupplier") || this.isIdentificationViewOnly() ) {
+					return true;
+				} else {
+					return false;
+				}
+			})
+		}
     }
 
     isValidPo(): Promise<boolean> {
@@ -1916,5 +1919,24 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             })
          
     }
+
+    updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
+		let isInvalidPoForSupplierRestricted: boolean = false;
+        let apqSupplier = "";
+        if(!isNullOrEmptyZeroAsNotNull(data?.apqSupplier)) {
+            apqSupplier = data?.apqSupplier;
+        } else if(!isNullOrEmptyZeroAsNotNull(data?.supplier)) {
+            apqSupplier = data?.supplier;
+        }
+        if((!isNullOrEmptyZeroAsNotNull(apqSupplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
+            this.apqRecord.apqSupplier = apqSupplier;
+            this.apqRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
+        } else {
+            this.apqRecord.apqSupplier = this.userData.restrictSupplier;
+            this.apqRecord.siteCode = this.userData.restrictSupplierSite;
+            isInvalidPoForSupplierRestricted = true;
+        }
+		this.setSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted);
+	}
 
 }
