@@ -607,7 +607,11 @@ export class TipUidFormComponent implements OnInit {
     clickUidOkFunction() {
        // angular.element('#uidForm').modal('hide');
         hideModal('#uidForm');
-        parentScope.uidFormGridClickOK();
+        try{
+            parentScope.uidFormGridClickOK();
+        }catch{
+            $log.info('parentScope not found');  
+        }
     }
 
     openCustomerFindForm () {

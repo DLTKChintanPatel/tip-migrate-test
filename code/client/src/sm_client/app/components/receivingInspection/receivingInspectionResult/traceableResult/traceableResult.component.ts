@@ -1603,6 +1603,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     saveUidRow(row: any) {
         this.updateUidRows([ row ]);
     }
+    
     uidFormGridClickOK() {
       try {
           this.traceableResultDataGrid.getGridInstance().refresh();
