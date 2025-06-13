@@ -14,12 +14,13 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { MdRoutingComponent } from '../mdRouting.component';
 import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingListService } from './mdRoutingList.service';
+import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 
 @Component({
     selector: 'md-routing-list',
     templateUrl: './mdRoutingList.html',
 })
-export class MdRoutingListComponent extends BaseComponentController implements OnInit, OnDestroy{
+export class MdRoutingListComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;
     angularDataService: AngularDataService;
     mdRoutingListService: MdRoutingListService;

@@ -20,6 +20,18 @@
         <div class="col-md-6">
             <div class="pull-right">
                 <button id='mdRoutingButton1' class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
+                <button id='lockRecordBtn' 
+                class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
+                [hidden]="domain.lockedSn == 0 && !domain.lockedByOther || domain.accessType != 'E'" 
+                [disabled] = "isNullOrEmpty(domain.selectedRouting)">
+                    <i class="fa fa-lock fa-lg"></i>
+            </button>
+            <button id='lockRecordBtn' 
+                class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+                [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && domain.accessType == 'E'" 
+                [disabled] = "isNullOrEmpty(domain.selectedRouting)">
+                    <i class="fa fa-unlock fa-lg"></i>
+            </button> 
                 <button id='mdRoutingButton2' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>

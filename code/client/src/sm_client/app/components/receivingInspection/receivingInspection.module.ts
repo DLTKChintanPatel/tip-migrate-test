@@ -42,6 +42,7 @@ import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.module";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
   imports: [
@@ -90,7 +91,8 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
     SourceCreateModule,
     InspectionLevelToLotQtyModule,
     RiTraceableElementSelectModule,
-    TipAttributeDirectivesModule
+    TipAttributeDirectivesModule,
+    TipNavigationBarModule
   ],
   
   declarations: [ReceivingInspection]
