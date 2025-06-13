@@ -636,7 +636,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     validateSupplierAndGetSiteCodes(): void {
-        if (this.rskRecord && this.rskRecord.rskSupplier) {
+        if (this.rskRecord?.rskSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.rskRecord.rskSupplier
@@ -644,7 +644,12 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
                 .then(result => result.body)
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    let siteCodeList = [];
+                    if (data.siteCodeList) {
+                        siteCodeList = data.siteCodeList;
+                    } else if (this.rskRecord.siteCode) {
+                        siteCodeList = [this.rskRecord.siteCode];
+                    }
                     if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                         this.rskRecord.siteCode = "";
                     }
@@ -1777,10 +1782,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                             this.poValidationFailure();
                         } else {
                             this.clearSupplierAndSiteCode();
-                            
+                            let warningMessage = "";
                             if (this.domain.getRskType()?.poNumberValidate === 'L') {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('WOULD_YOU_LIKE_TO_CONTINUE');
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.poValidationSuccess(data);
@@ -1789,12 +1794,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                                         }
                                     });
                             } else {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('PLEASE_ENTER_CORRECT_INFO');
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 this.poValidationFailure();
                             }
                         }
-                    } else if (message != "PART_NOT_FOUND") {
+                    } else if (message == "PART_NOT_FOUND") {
+                        this.poValidationFailure();
+                    } else {
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
