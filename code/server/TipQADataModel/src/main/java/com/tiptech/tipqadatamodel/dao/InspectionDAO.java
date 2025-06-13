@@ -3196,7 +3196,6 @@ public class InspectionDAO extends BaseDAO {
 
         List<SelectDTO> selects = qOptions.getSelects();
 
-        //test purpose - delete it after testing
         if(loadOptions == null) {
             loadOptions = new HashMap<>();
         }

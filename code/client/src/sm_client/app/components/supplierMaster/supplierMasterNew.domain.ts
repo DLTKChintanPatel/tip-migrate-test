@@ -56,6 +56,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     constructor() {
         super();
         this.clear();
+        this.accessMap = {};
     }
 
     clear(): void {
@@ -76,7 +77,6 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
         this.originalSrSetup = {};
         this.selectedSrCategoryForNewSmRecord = null;
         this.currentSupplier = {};
-        this.accessMap = {};
     }
 
 	initGridStateInfo() {

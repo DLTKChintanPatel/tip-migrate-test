@@ -55,4 +55,6 @@ export interface CalineCaCo extends DomainBase {
     isContainTextRevised?: string;
     isContainAttachmentRevised?: string;
     containmentText?: string;
+
+    isCurrentlyBeingModified?:string
 }

@@ -19,6 +19,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from '../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
 import { GtPmHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPmHistoryReportRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-pm-history',
@@ -119,6 +120,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "maintenanceDateFrom", "maintenanceDateTo");
         if ((this.record.maintenanceDateFrom != null && this.record.maintenanceDateTo == null) || (this.record.maintenanceDateFrom == null && this.record.maintenanceDateTo != null)) {
             this.tipSharedService.messageDialogBoxService.show("Enter valid date range", MESSAGE_DIALOG_BOX.OK);
         } else {
