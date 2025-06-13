@@ -192,6 +192,19 @@ public class SqlSecurityUtil {
                 return query.matches(".*\\b(exec|execute)\\s+\\w+.*");
             case "sp_":
                 return query.matches("^sp_.*");
+            case "script":
+                // Look for script as a standalone word or in dangerous contexts like <script>
+                return query.matches(".*\\bscript\\b.*") || query.contains("<script>");
+            case "javascript":
+                // Look for javascript: protocol or as standalone word
+                return query.contains("javascript:") || query.matches(".*\\bjavascript\\b.*");
+            case "vbscript":
+                // Look for vbscript: protocol or as standalone word
+                return query.contains("vbscript:") || query.matches(".*\\bvbscript\\b.*");
+            case "onload":
+            case "onerror":
+                // These are typically HTML event handlers, look for them as attributes
+                return query.matches(".*\\b" + keyword + "\\s*=.*");
             default:
                 // For other keywords, use simple contains check
                 return query.contains(keyword);
@@ -264,6 +277,19 @@ public class SqlSecurityUtil {
             case "exec":
             case "execute":
                 return query.matches(".*\\b(exec|execute)\\s+\\w+.*");
+            case "script":
+                // Look for script as a standalone word or in dangerous contexts like <script>
+                return query.matches(".*\\bscript\\b.*") || query.contains("<script>");
+            case "javascript":
+                // Look for javascript: protocol or as standalone word
+                return query.contains("javascript:") || query.matches(".*\\bjavascript\\b.*");
+            case "vbscript":
+                // Look for vbscript: protocol or as standalone word
+                return query.contains("vbscript:") || query.matches(".*\\bvbscript\\b.*");
+            case "onload":
+            case "onerror":
+                // These are typically HTML event handlers, look for them as attributes
+                return query.matches(".*\\b" + keyword + "\\s*=.*");
             default:
                 // For other keywords, use simple contains check
                 return query.contains(keyword);
