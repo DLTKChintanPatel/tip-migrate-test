@@ -202,7 +202,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             result = getQueryResultFromERP(query, lastRan, agentInfo);
         } finally {
@@ -267,15 +267,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> hostItemMasters;
         try {
             session = sessionFactory.openSession();
-
-            // Validate the SQL query for security
-            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
-            if (!sqlValidationResult.isValid()) {
-                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
-            }
-
-            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             if (!agentOptions.companyID.isEmpty()) {
                 query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
             }
@@ -313,7 +305,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> departmentRecords;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
             setOrganizationIdFilterParameter(agentOptions, query);
             departmentRecords = getQueryResultFromERP(query, lastRan, agentInfo);
@@ -366,7 +358,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append(" and (EMPL_TIME_STAMP > :lastRan)  ");
 
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
             setOrganizationIdFilterParameter(agentOptions, query);
             personnelData = getQueryResultFromERP(query, lastRan, agentInfo);
@@ -394,7 +386,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             addHostOrganizationFilter(agentOptions, sql, "");
             appendLastRun(sql);
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             aslData = getQueryResultFromERP(query, lastRan, agentInfo);
 
@@ -420,7 +412,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             addHostOrganizationFilter(agentOptions, sql, "");
             appendLastRun(sql);
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             customerData = getQueryResultFromERP(query, lastRan, agentInfo);
 
@@ -448,7 +440,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             addHostOrganizationFilter(agentOptions, sql, "");
             appendLastRun(sql);
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             customerSiteData = getQueryResultFromERP(query, lastRan, agentInfo);
 
@@ -604,7 +596,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> hostWorkOrders;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
 
             if (!isNull(workOrder)) {
                 query.setParameter("workOrder", workOrder);
@@ -658,7 +650,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> hostWoOperations;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addHostOrganizationQueryParamValue(agentOptions, query);
 
             setOrganizationIdFilterParameter(agentOptions, query);
@@ -743,7 +735,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> hostRoutings;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(woRoutingSql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(woRoutingSql.toString()));
             String[] orgIds = getOrganizationIDFilters(agentOptions);
             if (!agentOptions.companyID.isEmpty()) {
                 query.setParameterList("orgIds", orgIds);
@@ -793,7 +785,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             session = sessionFactory.openSession();
             String[] orgIds = getOrganizationIDFilters(agentOptions);
-            NativeQuery query = session.createNativeQuery(woBomUpperSql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(woBomUpperSql.toString()));
             query.setParameterList("orgIds", orgIds);
             setOrganizationIdFilterParameter(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
@@ -912,7 +904,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(woPicklistSql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(woPicklistSql.toString()));
             addHostOrganizationQueryParamValue(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
             setOrganizationIdFilterParameter(agentOptions, query);
@@ -1017,7 +1009,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
     private List<Object[]> runQueryToRetrieveDataFromView(Session session, String sql, Date lastRan, DeltekToQAOptions agentOptions,
                                                           AgentInfoDTO agentInfo){
         String[] organizationFilter = getOrganizationIDFilters(agentOptions);
-        NativeQuery query = session.createNativeQuery(sql);
+        NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql));
         addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
         return getQueryResultFromERP(query, lastRan, agentInfo);
     }
@@ -1053,7 +1045,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.add(" AND ( upper(HOST_ORGANIZATION) in :hostOrganizationFilter or  upper(HOST_ORGANIZATION) is NULL )");
             appendLastRun(sql);
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
 
             vendorData = getQueryResultFromERP(query, lastRan, agentInfo);
@@ -1112,7 +1104,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.add(" AND ( upper(HOST_ORGANIZATION) in :hostOrganizationFilter or  upper(HOST_ORGANIZATION) is NULL )");
             appendLastRun(sql);
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             vendorSiteData = getQueryResultFromERP(query, lastRan, agentInfo);
 
@@ -1199,7 +1191,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> hostWorkCenters;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addHostOrganizationQueryParamValue(agentOptions, query);
             if (agentOptions.allowOrgIdFilteringWorkCenter) {
                 setOrganizationIdFilterParameter(agentOptions, query);
@@ -1290,15 +1282,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(appendLastRunForPoLineItem(poLineTimeStamp,hrdNoteTimeStamp,lnNoteTimeStamp));
 
             session = sessionFactoryDeltek.openSession();
-
-            // Validate the SQL query for security
-            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
-            if (!sqlValidationResult.isValid()) {
-                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
-            }
-
-            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
 
             String[] poLineTypes = agentOptions.pOLineTypes.split(";");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
@@ -1362,15 +1346,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(" AND PO_LN_CLAUSE_TIME_STAMP > :poLineClauseTimeStamp ");
 
             session = sessionFactoryDeltek.openSession();
-
-            // Validate the SQL query for security
-            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
-            if (!sqlValidationResult.isValid()) {
-                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
-            }
-
-            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
 
             String[] poLineTypes = agentOptions.pOLineTypes.split(";");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
@@ -1405,15 +1381,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(" AND HOST_LAST_MODIFIED_DATE > :stdTextTimeStamp ");
 
             session = sessionFactoryDeltek.openSession();
-
-            // Validate the SQL query for security
-            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
-            if (!sqlValidationResult.isValid()) {
-                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
-            }
-
-            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
 
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
@@ -1469,15 +1437,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         List<Object[]> hostProjects;
         try {
             session = sessionFactory.openSession();
-
-            // Validate the SQL query for security
-            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
-            if (!sqlValidationResult.isValid()) {
-                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
-            }
-
-            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
             if (agentOptions.allowOrgIdFilteringProject) {
                 setOrganizationIdFilterParameter(agentOptions, query);
@@ -1566,15 +1526,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         List<Object[]> hostReceivers;
         try {
             session = sessionFactory.openSession();
-
-            // Validate the SQL query for security
-            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
-            if (!sqlValidationResult.isValid()) {
-                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
-            }
-
-            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addHostOrganizationQueryParamValue(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
             if(poLineTypes != null && poLineTypes.length > 0  && !"".equals(poLineTypes[0])) {
@@ -1780,7 +1732,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         List<Object[]> hostSnAssign;
         try {
             session = sessionFactory.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addHostOrganizationQueryParamValue(agentOptions, query);
             setOrganizationIdFilterParameter(agentOptions, query);
             hostSnAssign = getQueryResultFromERP(query, lastRan, agentInfo);
@@ -1927,15 +1879,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         List<Object[]> hostAltItems;
         try {
             session = sessionFactory.openSession();
-
-            // Validate the SQL query for security
-            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
-            if (!sqlValidationResult.isValid()) {
-                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
-                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
-            }
-
-            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             if (!agentOptions.companyID.isEmpty()) {
                 query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
             }
@@ -2002,7 +1946,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
 
         try {
             session = sessionFactoryDeltek.openSession();
-            NativeQuery query = session.createNativeQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(validateAndReturnSanitizedSelectSqlQuery(sql.toString()));
             addHostOrganizationQueryParamValue(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
             result = getQueryResultFromERP(query, lastRan, agentInfo);
@@ -2019,5 +1963,16 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
     public Boolean isViewVersionMatch(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
                                       String viewName, Date lastRan, AgentInfoDTO agentInfo, String mainfestViewVersion) {
         return isViewVersionMatch(sessionFactory, viewName, lastRan, agentInfo, mainfestViewVersion);
+    }
+
+    public String validateAndReturnSanitizedSelectSqlQuery(String sql) {
+        // Validate the SQL query for security
+        SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(sql.toString());
+        if (!sqlValidationResult.isValid()) {
+            logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
+            throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+        }
+
+        return sqlValidationResult.getSanitizedQuery();
     }
 }
