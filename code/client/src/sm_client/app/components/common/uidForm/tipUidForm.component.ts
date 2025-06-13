@@ -251,7 +251,7 @@ export class TipUidFormComponent implements OnInit {
     }
 
     downloadLabel () {
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'generateUidLabel', fields: this.prepParamsForLabel()});
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'ri/generateUidLabel', fields: this.prepParamsForLabel()});
     }
 
     // constructDownloadForm () {

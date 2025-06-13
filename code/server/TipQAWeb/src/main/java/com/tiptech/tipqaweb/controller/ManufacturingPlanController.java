@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
@@ -990,4 +991,49 @@ public class ManufacturingPlanController {
         pushNotificationService.publish(businessUnit, payload);
     }
 
+    @RequestMapping(value = "gd/getPlanAssociatedLockedRecordsStatus", method = RequestMethod.PUT)
+    public ManufacturingPlanResponseDTO getPlanAssociatedLockedRecordsStatus(@RequestBody ManufacturingPlanRequestDTO request) throws Throwable {
+        ManufacturingPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getPlanAssociatedLockedRecordsStatus(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ManufacturingPlanResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gd/getLatestManufacturingPlan", method = RequestMethod.PUT)
+    public SaveUpdateManufacturingPlanResponseDTO getLatestManufacturingPlan(@RequestBody ManufacturingPlanRequestDTO request) throws Throwable {
+        SaveUpdateManufacturingPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getLatestManufacturingPlan(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveUpdateManufacturingPlanResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

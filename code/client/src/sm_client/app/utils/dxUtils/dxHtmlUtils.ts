@@ -7,7 +7,6 @@ import lodash from 'lodash';
 export function getDefaultHtmlEditorConfig() {
     let editorConfig: Properties = {
         "height":        500,
-        "valueType":     'html',
         "mediaResizing": {
             "allowedTargets": [ 'images' ],
             "enabled":        true
@@ -156,7 +155,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             input.click();
         },
         setup: (editor) => {
-            editor.on('change', (event) => {
+            editor.on('input', (event) => {
                 if (self.tinymceFirstLoad) {
                    self.tinymceFirstLoad = false;
                 } else {
