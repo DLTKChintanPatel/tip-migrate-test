@@ -60,6 +60,9 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         this.subscribeToEventQueueService(this.domain,"WORK_ORDER_CHANGED", () => {
             this.changeSelectedRow();
         })
+        this.subscribeToEventQueueService(this.domain,"RELOAD_WO_LIST", () => {
+            this.loadData();
+        })
     }
     ngAfterViewInit(): void {
 
@@ -72,8 +75,9 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                 this.woListGridConfig = this.listGetGridConfig();
             })
         }
-        this.setupGrid(); 
-
+        if (!isNullOrEmpty(this.domain.query.businessUnit) || !isNullOrUndefined(this.domain.query.businessUnit)) {
+            this.setupGrid(); 
+        }
     }
     setupGrid() {
       this.domain.recordEdited = false;

@@ -3190,13 +3190,11 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" ORDER BY G_WORK_ORDERS_PK DESC ");
         }
 
-        // Add pagination logic for MSSQL
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             sb.append(" OFFSET :skipRows ROWS ");
             if(takeRows > 0) {
                 sb.append(" FETCH NEXT :takeRows ROWS ONLY ");
             }
-        }
+        
 
         logger.debug(sb.toString());
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -3413,13 +3411,11 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("workCenter", req.getWorkCenter());
         }
 
-        // Add pagination parameters
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             query.setParameter("skipRows", skipRows);
             if(takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
             }
-        }
+        
 
         List<Object[]> queryResponseList = query.list();
         List<WorkOrderQueryResult> response = new ArrayList<>();
