@@ -1655,4 +1655,26 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.popupOkClickedData = data;
         this.domain.dispatchEvent("TIP_POPUP_OK_CLICKED");
     }
+
+     hidden(): boolean {
+        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.correctiveaction.calist';
+    }
+
+    navigationClicked(data): void {
+        this.selectGridRow(data);
+    }
+
+    setRecord(record) {
+        this.domain.selectedListRow = record;
+    }
+
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.currentCaRecordIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('calist')) {
+                this.domain.dispatchEvent("CA_RECORD_CHANGED");
+            }
+        }
+    }
 }
