@@ -4892,17 +4892,22 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	cancelCaLinkedDocumentChanges (): void {
         if (this.canCancelCaLinkedDocument()) {
-            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk <= 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
-                this.caLinkedDocumentGridData.splice(this.caLinkedDocumentGridData.length - 1, 1);
-            } else if (this.caLinkedDocumentModified) {
+            if (this.caLinkedDocumentModified) {
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+					const rowPk = this.caLinkedDocumentGridData[i].caLinkedDocumentsPk;
                     for (let a = 0; a < this.caLinkedDocumentLocallySavedGridData.length; a++) {
-						if (this.caLinkedDocumentLocallySavedGridData[a].caLinkedDocumentsPk === this.caLinkedDocumentGridData[i].caLinkedDocumentsPk) {
+						if (this.caLinkedDocumentLocallySavedGridData[a].caLinkedDocumentsPk === rowPk) {
 							this.caLinkedDocumentGridData[i] = lodash.clone(this.caLinkedDocumentLocallySavedGridData[a]);
 						}
 					}
+
+					const rowExists = this.caLinkedDocumentLocallySavedGridData.some((localData) => localData.caLinkedDocumentsPk === rowPk);
+					if (!rowExists) {
+						this.caLinkedDocumentGridData.splice(i, 1);
+					}
                 }
             }
+
             this.caLinkedDocumentModified = false;
             this.caLinkedDocumentModifiedRow = null;
         }
