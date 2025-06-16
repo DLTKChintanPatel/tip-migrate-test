@@ -251,28 +251,28 @@ export function getFirstTinyMCEEditorHtmlElement() {
     return editor;
 }
 
-export function removeSpanElementIfRedundant(htmlContent: string, id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
+export function shouldRemoveSpanElementIfRedundant(id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
     let needToRemoveSpan: boolean = false;
     if(alreadyMarkedRedundantIds.includes(id)) {
         needToRemoveSpan = true;
     } else {
         let correspondingElInCustomArray = customDataCaptureView.filter(element => element.id == id);
-        if(lodash.isEmpty(correspondingElInCustomArray)) {
+        if(!lodash.isEmpty(correspondingElInCustomArray)) {
             needToRemoveSpan = true;
         }
     }
-    if(needToRemoveSpan) {
-        let targetString = "id="+ id + "";
+    return needToRemoveSpan;
+}
+
+export function removeSpanElementIfRedundant(htmlContent: string, id) {
+        let targetString = 'id="'+ id + '"';
         let index = htmlContent.indexOf(targetString);
         let firstPartBeforeCustomElement = htmlContent.substring(0, index);
         let secondPartAfterCustomElement = htmlContent.substring(index);
         let startIndexOfCustomElement = firstPartBeforeCustomElement.lastIndexOf("<span");
-        let endIndexOfCustomElement = secondPartAfterCustomElement.indexOf("</span>");
+        let endIndexOfCustomElement = secondPartAfterCustomElement.indexOf("</span>") + 7;
         let customElementHtml = htmlContent.substring(startIndexOfCustomElement, firstPartBeforeCustomElement.length + endIndexOfCustomElement);
-        htmlContent = htmlContent.replace(customElementHtml, "");
-        return true;
-    }
-    return false;
+        return htmlContent.replace(customElementHtml, "");
 }
 
 export function cleanTinyMCEEditor(tinymceEditor: any) {
