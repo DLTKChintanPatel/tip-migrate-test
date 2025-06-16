@@ -25,7 +25,7 @@ export class TipGridDataSource<T> {
         public getCurrentSelectedRecord: () => T,
         public getCurrentSelectedIndex: () => number,
         public setResultantList: (records: T[]) => void,
-        public setCurrentSelectedRecord: (record: T | null) => void,
+        public setCurrentSelectedRecord: (record: T | {}) => void,
         public setCurrentSelectedIndex: (index: number) => void,
         ) {
         this.refreshMapSource();
@@ -134,7 +134,7 @@ export class TipGridDataSource<T> {
 
     clearGridSelection(dataGrid: dxDataGrid) {
         this.setCurrentSelectedIndex(-1);
-        this.setCurrentSelectedRecord(null);
+        this.setCurrentSelectedRecord({});
         if (dataGrid) {
             dataGrid.deselectAll();
         }
