@@ -49,8 +49,16 @@ public class SqlSecurityUtil {
         };
         
         for (String reserved : reservedWords) {
-            if (upperUsername.contains(reserved)) {
-                throw new IllegalArgumentException("Username contains reserved SQL keywords or dangerous patterns");
+            if (reserved.endsWith("_")) {
+                // For prefixes like "SP_" and "XP_", match as prefix
+                if (upperUsername.startsWith(reserved) || upperUsername.matches(".*\\W" + reserved + ".*")) {
+                    throw new IllegalArgumentException("Username contains reserved SQL keywords or dangerous patterns");
+                }
+            } else {
+                // For complete words, match as whole word
+                if (upperUsername.matches(".*\\b" + reserved + "\\b.*")) {
+                    throw new IllegalArgumentException("Username contains reserved SQL keywords or dangerous patterns");
+                }
             }
         }
         
