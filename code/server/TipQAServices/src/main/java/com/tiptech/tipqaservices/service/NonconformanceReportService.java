@@ -1558,7 +1558,8 @@ public class NonconformanceReportService {
                 EnumTypes.TIP_POPUPS_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2.getValue(),
 		        EnumTypes.TIP_POPUPS_TYPES.NC_CUST_INTERFACE_POPUP.getValue(),
 		        EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(),
-                EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue()
+                EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()
         );
         return popupIdList.contains(popupID);
     }
