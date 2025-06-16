@@ -1388,10 +1388,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                     return;
                 }
                 let valid = (data.gtMasterList && data.gtMasterList.length > 0);
-                if (!valid && this.domain.imSetup.toolNumValidate !== 'O') {
+                if (!valid) {
                     this.record.toolNum = "";
                     this.gtLocationList = [];
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_TOOL_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if(this.domain.imSetup.toolNumValidate !== 'O') {
+                        this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_TOOL_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     this.filterStockRoomLocationDropDownList(data.gtMasterList[0]);
                 }
