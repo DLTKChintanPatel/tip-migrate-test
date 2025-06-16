@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges } from '@angular/core';
 import lodash from 'lodash';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 
@@ -39,10 +39,11 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
         this.initialize();
     }
 
-    ngOnChanges(): void {
+    ngOnChanges(changes: SimpleChanges): void {
         if (!lodash.isEqual(this.watchValue, this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID))) {
             this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID)
             this.setDisplayLabelId();
+            this.cdr.markForCheck();
         }
     }
 

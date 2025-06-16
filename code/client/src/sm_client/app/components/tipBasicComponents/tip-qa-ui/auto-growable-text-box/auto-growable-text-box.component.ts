@@ -1,11 +1,11 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'tip-auto-growable-text-box',
   templateUrl: './auto-growable-text-box.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
+export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, OnChanges {
     @Input() elementId: string | number;
     @Input() maxWidth: number;
     @Input() minWidth: number;
@@ -34,6 +34,7 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
 
     ngAfterViewInit(): void {
         this.initialize();
+        this.cdr.markForCheck();
 
         this.observer = new ResizeObserver(entries => {
             entries.forEach(() => {
@@ -44,6 +45,12 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         });
         
         this.observer.observe(this.getParentElement(this.textAreaElement.nativeElement));
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['textValue'] && this.input) {
+            this.check(false);
+        }
     }
 
     ngOnDestroy(): void {

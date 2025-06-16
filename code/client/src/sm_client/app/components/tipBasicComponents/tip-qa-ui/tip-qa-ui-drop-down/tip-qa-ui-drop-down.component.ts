@@ -22,11 +22,16 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
 
     ngOnInit(): void {
         this.setDropDownSelection();
+        this.cdr.markForCheck();
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes["dropDownSelection"]) {
           this.setDropDownSelection();
+          this.cdr.markForCheck();
+        }
+        if (changes["element"] && this.element) {
+          this.cdr.markForCheck();
         }
     }
 

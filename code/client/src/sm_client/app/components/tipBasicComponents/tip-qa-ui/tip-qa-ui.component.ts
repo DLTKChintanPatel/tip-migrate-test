@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef} from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, DoCheck, OnInit } from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
@@ -16,7 +16,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-export class TipQaUiComponent implements AfterViewInit {
+export class TipQaUiComponent implements AfterViewInit, OnChanges, DoCheck, OnInit {
     @Input() element: TipQaUiElement;
     @Input() lang: Map<string, string>;
     name: string;
@@ -30,6 +30,7 @@ export class TipQaUiComponent implements AfterViewInit {
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
     tipSharedService: TipSharedService;
+    private previousElementValue: any;
     
     constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
@@ -37,9 +38,44 @@ export class TipQaUiComponent implements AfterViewInit {
         this.tipSharedService = tipSharedService;
     }
 
+    ngOnInit(): void {
+        if (this.element) {
+            this.previousElementValue = this.getElementCurrentValue();
+            this.cdr.markForCheck();
+        }
+    }
+
     ngAfterViewInit(): void {
         this.element.dataGrid = this.gridComponent;
         this.element.attachmentBarComponent = this.attachmentBarComponent;
+        this.previousElementValue = this.getElementCurrentValue();
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['element']) {
+            this.previousElementValue = this.getElementCurrentValue();
+            this.cdr.markForCheck();
+        }
+    }
+
+    ngDoCheck(): void {
+        const currentValue = this.getElementCurrentValue();
+        if (currentValue !== this.previousElementValue) {
+            this.previousElementValue = currentValue;
+            this.cdr.markForCheck();
+        }
+    }
+
+    private getElementCurrentValue(): any {
+        if (!this.element) return null;
+        
+        // Check the actual bound value in dataSource
+        if (this.element.dataSource && this.element.bindValue) {
+            return this.element.dataSource[this.element.bindValue];
+        }
+        
+        // Fallback to other possible value properties
+        return this.element.defaultValue || this.element.inputBindValue || null;
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
@@ -109,6 +145,7 @@ export class TipQaUiComponent implements AfterViewInit {
                     clearTimeout(changeTimeout);
                     changeTimeout = setTimeout(() => {
                         this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
+                        this.cdr.markForCheck();
                     }, 50); // Small delay to batch rapid typing
                 }
             });
