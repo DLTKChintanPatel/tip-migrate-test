@@ -631,17 +631,7 @@ public class SqlSecurityUtil {
         String trimmedSQL = triggerSQL.trim();
         String lowerCaseSQL = trimmedSQL.toLowerCase();
         String lowerDbType = databaseType.toLowerCase();
-        
-        // Validate trigger name format
-        if (!isValidTriggerName(triggerName, lowerDbType)) {
-            return new SqlValidationResult(false, "Invalid trigger name format", null);
-        }
-        
-        // Validate table name if provided
-        if (tableName != null && !tableName.trim().isEmpty() && !isValidTableName(tableName, lowerDbType)) {
-            return new SqlValidationResult(false, "Invalid table name format", null);
-        }
-        
+
         // Check for dangerous patterns in the SQL
         if (containsDangerousTriggerPatterns(lowerCaseSQL)) {
             return new SqlValidationResult(false, "SQL contains potentially dangerous patterns", null);
@@ -675,82 +665,7 @@ public class SqlSecurityUtil {
         
         return new SqlValidationResult(true, "Trigger operation is valid", trimmedSQL);
     }
-    
-    /**
-     * Validates that a trigger name is safe for use in SQL statements
-     * 
-     * @param triggerName the trigger name to validate
-     * @param databaseType the database type (oracle, sqlserver, etc.)
-     * @return true if the trigger name is safe
-     */
-    private static boolean isValidTriggerName(String triggerName, String databaseType) {
-        if (triggerName == null || triggerName.trim().isEmpty()) {
-            return false;
-        }
-        
-        String trimmed = triggerName.trim();
-        
-        // Check length based on database type
-        int maxLength = getMaxIdentifierLength(databaseType);
-        if (trimmed.length() > maxLength) {
-            return false;
-        }
-        
-        // Trigger name should contain only alphanumeric characters, underscores, and periods (for schema.trigger)
-        // Should not start with a number
-        if (!trimmed.matches("^[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)?$")) {
-            return false;
-        }
-        
-        // Check for SQL injection attempts in trigger names
-        String lowerTriggerName = trimmed.toLowerCase();
-        String[] dangerousPatterns = {"'", "\"", ";", "--", "/*", "*/", "drop", "create", "alter", "exec", "execute"};
-        for (String pattern : dangerousPatterns) {
-            if (lowerTriggerName.contains(pattern)) {
-                return false;
-            }
-        }
-        
-        return true;
-    }
-    
-    /**
-     * Validates that a table name is safe for use in SQL statements
-     * 
-     * @param tableName the table name to validate
-     * @param databaseType the database type (oracle, sqlserver, etc.)
-     * @return true if the table name is safe
-     */
-    private static boolean isValidTableName(String tableName, String databaseType) {
-        if (tableName == null || tableName.trim().isEmpty()) {
-            return false;
-        }
-        
-        String trimmed = tableName.trim();
-        
-        // Check length based on database type
-        int maxLength = getMaxIdentifierLength(databaseType);
-        if (trimmed.length() > maxLength) {
-            return false;
-        }
-        
-        // Table name should contain only alphanumeric characters, underscores, and periods (for schema.table)
-        // Should not start with a number
-        if (!trimmed.matches("^[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)?$")) {
-            return false;
-        }
-        
-        // Check for SQL injection attempts in table names
-        String lowerTableName = trimmed.toLowerCase();
-        String[] dangerousPatterns = {"'", "\"", ";", "--", "/*", "*/", "drop", "create", "alter"};
-        for (String pattern : dangerousPatterns) {
-            if (lowerTableName.contains(pattern)) {
-                return false;
-            }
-        }
-        
-        return true;
-    }
+
     
     /**
      * Checks for dangerous patterns specific to trigger operations
@@ -787,32 +702,5 @@ public class SqlSecurityUtil {
         }
         
         return false;
-    }
-    
-    /**
-     * Returns the maximum identifier length for the specified database type
-     * 
-     * @param databaseType the database type (oracle, sqlserver, etc.)
-     * @return the maximum identifier length in characters
-     */
-    private static int getMaxIdentifierLength(String databaseType) {
-        if (databaseType == null) {
-            return 30; // Conservative default
-        }
-        
-        String lowerDbType = databaseType.toLowerCase();
-        switch (lowerDbType) {
-            case "oracle":
-                // Oracle 12.2+ supports 128 characters, but older versions only support 30
-                // For maximum compatibility, we use 30 characters
-                return 30;
-            case "sqlserver":
-            case "mssql":
-                // SQL Server supports 128 characters for identifiers
-                return 128;
-            default:
-                // Conservative default for unknown database types
-                return 30;
-        }
     }
 }
