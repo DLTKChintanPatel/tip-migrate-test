@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessLoginIdDTO;
+import com.tiptech.tipqadatamodel.enums.LoginIdListColumns;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectAccessLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupDTO;
@@ -109,78 +110,6 @@ public class AccessControlDAO extends BaseDAO {
         public static final String ADDED = "ADDED";
         public static final String REMOVED = "REMOVED";
         public static final String MODIFIED = "MODIFIED";
-    }
-    private static enum LoginIdListColumns {
-        loginId(Map.of("dbName", "AC_IDS", "columnName1", "LOGINID")),
-        businessUnit(Map.of("dbName", "AC_IDS_BUM", "columnName1", "BUSINESS_UNIT")),
-        firstName(Map.of("dbName", "AC_IDS", "columnName1", "FIRSTNAME")),
-        lastName(Map.of("dbName", "AC_IDS", "columnName1", "LASTNAME")),
-        dfltBusinessUnit(Map.of("dbName", "AC_IDS", "columnName1", "DFLT_BUSINESS_UNIT")),
-        departmentNum(Map.of("dbName", "AC_IDS_BUM", "columnName1", "DEPT_NUM")),
-        supervisor(Map.of("dbName", "AC_IDS_BUM", "columnName1", "SUPERVISOR")),
-        inspStampId(Map.of("dbName", "AC_IDS", "columnName1", "INSP_STAMP_ID")),
-        restrictAccessToCustomer(Map.of("dbName", "AC_IDS_BUM", "columnName1", "RESTRICT_CUSTOMER")),
-        customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
-        lastLoggedInDate(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGGED_IN_DATE")),
-        failedLogins(Map.of("dbName", "AC_IDS", "columnName1", "FAILED_LOGINS")),
-        forceChangeNextLogin(Map.of("dbName", "AC_IDS", "columnName1", "CHG_PW_NEXT_LOGIN")),
-        partBuyer(Map.of("dbName", "AC_IDS", "columnName1", "PART_BUYER")),
-        partPlanner(Map.of("dbName", "AC_IDS", "columnName1", "PART_PLANNER")),
-        loginIdAlias(Map.of("dbName", "AC_IDS", "columnName1", "LOGINID_ALIAS")),
-        personnelId(Map.of("dbName", "AC_IDS", "columnName1", "PERSONNEL_ID")),
-        workShift(Map.of("dbName", "AC_IDS_BUM", "columnName1", "WORK_SHIFT")),
-        showPartCost(Map.of("dbName", "AC_IDS_BUM", "columnName1", "SHOW_PART_COST")),
-        printPartCost(Map.of("dbName", "AC_IDS_BUM", "columnName1", "PRINT_PART_COST")),
-        rStatus(Map.of("dbName", "AC_IDS", "columnName1", "R_STATUS")),
-        email(Map.of("dbName", "AC_IDS", "columnName1", "EMAIL")),
-        phone(Map.of("dbName", "AC_IDS", "columnName1", "PHONE")),
-        lastLogon(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGON")),
-        passwordDate(Map.of("dbName", "AC_IDS", "columnName1", "PASSWORD_DATE")),
-        expiryDate(Map.of("dbName", "AC_IDS", "columnName1", "EXPIRY_DATE")),
-        empId(Map.of("dbName", "TM_PERSONNEL", "columnName1", "EMPID"));
-
-        private Map<String, String> loginIdListColumnIndicator;
-
-        private LoginIdListColumns(Map<String, String> loginIdListColumnIndicator) {
-            this.loginIdListColumnIndicator = loginIdListColumnIndicator;
-        }
-
-        public Map<String, String> getLoginIdListColumnIndicator() {
-            return loginIdListColumnIndicator;
-        }
-
-        public static String getMappedColumnSql(String key) {
-            // First try direct match
-            for (LoginIdListColumns mapper : LoginIdListColumns.values()) {
-                if (mapper.name().equalsIgnoreCase(key)) {
-                    Map<String, String> columnInfo = mapper.getLoginIdListColumnIndicator();
-                    return columnInfo.get("dbName") + "." + columnInfo.get("columnName1");
-                }
-            }
-
-            // Try with camelCase to snake_case conversion
-            String snakeCaseKey = camelToSnake(key);
-            for (LoginIdListColumns mapper : LoginIdListColumns.values()) {
-                if (camelToSnake(mapper.name()).equalsIgnoreCase(snakeCaseKey)) {
-                    Map<String, String> columnInfo = mapper.getLoginIdListColumnIndicator();
-                    return columnInfo.get("dbName") + "." + columnInfo.get("columnName1");
-                }
-            }
-
-            // Default fallback
-            logger.warn("No column mapping found for field: " + key + ". Using default.");
-            return "AC_IDS." + key.toUpperCase();
-        }
-
-        // Helper method to convert camelCase to snake_case
-        private static String camelToSnake(String str) {
-            // Regular Expression
-            String regex = "([a-z])([A-Z]+)";
-            // Replacement string
-            String replacement = "$1_$2";
-            // Replace the pattern and convert to lowercase
-            return str.replaceAll(regex, replacement).toLowerCase();
-        }
     }
     public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request, int limit) {
         StringBuilder sql = new StringBuilder(2048);
@@ -558,12 +487,13 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         // Add filter from loadOptions if present
         if (loadOptions.containsKey("filter")) {
             try {
-                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
-                filterString = parseFilterOptionsToSqlString(rootNode);
+                String filterOptions = loadOptions.get("filter");
+                Map<String, Map<String, String>> columnMapping = LoginIdListColumns.toMap();
+                filterString = paginationUtilDAO.getFilterString(filterOptions, columnMapping);
                 if (!isNullorEmpty(filterString)) {
-                    sql.append(" AND ").append(filterString);
+                    sql.append(" AND (").append(filterString).append(")");
                 }
-            } catch (IOException e) {
+            } catch (Exception e) {
                 logger.error("Error parsing filter options", e);
             }
         }
@@ -585,7 +515,10 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
                 }
                 String sortSelector = sortOptions.get(i).getLeft();
                 String sortOrder = sortOptions.get(i).getRight();
-                String selectoString = LoginIdListColumns.getMappedColumnSql(sortSelector);
+                Map<String, String> columnInfo = LoginIdListColumns.getMappedColumn(sortSelector);
+                String selectoString = columnInfo != null ? 
+                    columnInfo.get("dbName") + "." + columnInfo.get("columnName1") :
+                    "AC_IDS." + sortSelector.toUpperCase();
                 sql.append(selectoString).append(" ").append(sortOrder);
             }
         } else {
@@ -637,131 +570,6 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
     return result;
 }
 
-    // Custom method to parse filter options to SQL string
-    private String parseFilterOptionsToSqlString(JsonNode filterNode) {
-        if (filterNode == null) {
-            return null;
-        }
-
-        StringBuilder filterSql = new StringBuilder();
-
-        try {
-            // Check if it's an array with complex logical conditions like [condition1, "or", condition2]
-            if (filterNode.isArray() && filterNode.size() >= 3) {
-                // Check if the second element is a logical operator ("and" or "or")
-                if (filterNode.get(1).isTextual() &&
-                        (filterNode.get(1).asText().equalsIgnoreCase("and") ||
-                                filterNode.get(1).asText().equalsIgnoreCase("or"))) {
-
-                    String logicalOperator = filterNode.get(1).asText().toUpperCase();
-
-                    // First element is a condition
-                    JsonNode firstCondition = filterNode.get(0);
-                    String firstSql = parseConditionNode(firstCondition);
-
-                    // Third element is another condition
-                    JsonNode secondCondition = filterNode.get(2);
-                    String secondSql = parseConditionNode(secondCondition);
-
-                    if (!isNullorEmpty(firstSql) && !isNullorEmpty(secondSql)) {
-                        filterSql.append("(").append(firstSql).append(" ").append(logicalOperator).append(" ").append(secondSql).append(")");
-                    }
-                }
-                // Check if it's a simple filter condition like [field,op,value]
-                else if (filterNode.get(0).isTextual()) {
-                    String field = filterNode.get(0).asText();
-                    String operation = filterNode.get(1).asText();
-                    String value = filterNode.get(2).asText();
-
-                    String mappedField = LoginIdListColumns.getMappedColumnSql(field);
-                    filterSql.append(buildFilterCondition(mappedField, operation, value));
-                }
-            }
-            // Check if it's a double-nested array like [[field,op,value]]
-            else if (filterNode.isArray() && filterNode.size() == 1 && filterNode.get(0).isArray()) {
-                JsonNode innerFilter = filterNode.get(0);
-                String innerSql = parseFilterOptionsToSqlString(innerFilter);
-                if (!isNullorEmpty(innerSql)) {
-                    filterSql.append(innerSql);
-                }
-            }
-            // Handle 'and' operator
-            else if (filterNode.has("and") && filterNode.get("and").isArray()) {
-                JsonNode andArray = filterNode.get("and");
-                filterSql.append("(");
-                for (int i = 0; i < andArray.size(); i++) {
-                    if (i > 0) {
-                        filterSql.append(" AND ");
-                    }
-                    String subFilter = parseFilterOptionsToSqlString(andArray.get(i));
-                    if (!isNullorEmpty(subFilter)) {
-                        filterSql.append(subFilter);
-                    }
-                }
-                filterSql.append(")");
-            }
-            // Handle 'or' operator
-            else if (filterNode.has("or") && filterNode.get("or").isArray()) {
-                JsonNode orArray = filterNode.get("or");
-                filterSql.append("(");
-                for (int i = 0; i < orArray.size(); i++) {
-                    if (i > 0) {
-                        filterSql.append(" OR ");
-                    }
-                    String subFilter = parseFilterOptionsToSqlString(orArray.get(i));
-                    if (!isNullorEmpty(subFilter)) {
-                        filterSql.append(subFilter);
-                    }
-                }
-                filterSql.append(")");
-            }
-            // Handle single filter with selector/operation/value
-            else if (filterNode.has("selector") && filterNode.has("operation")) {
-                String field = filterNode.get("selector").asText();
-                String operation = filterNode.get("operation").asText();
-                String value = "";
-
-                if (filterNode.has("value")) {
-                    value = filterNode.get("value").isNull() ? "" : filterNode.get("value").asText();
-                }
-
-                String mappedField = LoginIdListColumns.getMappedColumnSql(field);
-                filterSql.append(buildFilterCondition(mappedField, operation, value));
-            }
-        } catch (Exception e) {
-            logger.error("Error parsing filter node: " + e.getMessage(), e);
-            return null;
-        }
-
-        return filterSql.toString();
-    }
-
-    // Helper method to parse a condition node
-    private String parseConditionNode(JsonNode conditionNode) {
-        if (conditionNode == null) {
-            return null;
-        }
-
-        // If it's already an array filter condition
-        if (conditionNode.isArray()) {
-            // If it's a simple condition [field, op, value]
-            if (conditionNode.size() >= 3 && conditionNode.get(0).isTextual()) {
-                String field = conditionNode.get(0).asText();
-                String operation = conditionNode.get(1).asText();
-                String value = conditionNode.get(2).asText();
-
-                String mappedField = LoginIdListColumns.getMappedColumnSql(field);
-                return buildFilterCondition(mappedField, operation, value);
-            }
-            // If it's a complex nested condition, recursively parse it
-            else {
-                return parseFilterOptionsToSqlString(conditionNode);
-            }
-        }
-
-        // If it's another type of condition (object with selector/operation)
-        return parseFilterOptionsToSqlString(conditionNode);
-    }
 
     // Helper method to build filter condition
     private String buildFilterCondition(String field, String operation, String value) {
