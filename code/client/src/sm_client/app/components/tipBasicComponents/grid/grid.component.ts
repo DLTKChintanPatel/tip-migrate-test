@@ -664,14 +664,14 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	updateSelectedRowIndex(pageIndex: number) {
-		for(let i=0;i<this.currentGridState.allSelectedRows.length;i++) {
-			if(this.currentGridState.allSelectedRows[i].pageIndex === pageIndex) {
+		for(const element of this.currentGridState.allSelectedRows) {
+			if(element.pageIndex === pageIndex) {
 				let currentRowIndex = this.currentGridState.pageData.get(pageIndex).findIndex(row => {
-					return row[this.currentGridState.rowKeyProperty ?? 'defaultKey'] === this.currentGridState.allSelectedRows[i].rowKey
+					return row[this.currentGridState.rowKeyProperty ?? 'defaultKey'] === element.rowKey
 				})
 				if(currentRowIndex > -1) {
-					this.currentGridState.allSelectedRows[i].rowIndex = currentRowIndex;
-					if(this.currentGridState.selectedHeaderRow && this.currentGridState.selectedHeaderRow.rowKey === this.currentGridState.allSelectedRows[i].rowKey) {
+					element.rowIndex = currentRowIndex;
+					if(this.currentGridState.selectedHeaderRow && this.currentGridState.selectedHeaderRow.rowKey === element.rowKey) {
 						this.currentGridState.selectedHeaderRow.rowIndex = currentRowIndex;
 						this.currentGridState.selectedHeaderRowIndex = currentRowIndex;
 					}
@@ -817,6 +817,7 @@ export class GridComponent implements OnInit, OnChanges {
 				}
                 optionValue = GridHelper.replaceFilterSelectors(optionValue);
                 optionValue = GridHelper.handleNotEqualOperation(optionValue);
+                optionValue = GridHelper.addMissingAndOperator(optionValue);
             }
 
 			if (i in loadOptions && !isNullOrEmptyZeroAsNotNull(optionValue)) {
