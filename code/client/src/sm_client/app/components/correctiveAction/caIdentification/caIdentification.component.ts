@@ -306,7 +306,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		{ "modLinkFrom": 'RSK' },
 		{ "modLinkFrom": 'CM' },
 		];
-		this.conditionalModules = ['FME', 'RSK', 'CM'];
+		this.conditionalModules = ['FME', 'RSK'];
 		this.setIsStatusViewOnly(false);
 		this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
 
