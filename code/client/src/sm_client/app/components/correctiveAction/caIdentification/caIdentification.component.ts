@@ -146,7 +146,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	userAcceptedClientWarnings: boolean = false;
 	canEditWithoutReverse: boolean = false;
 	caLinkedDocumentModified: boolean = false;
-	caLinkedDocumentModifiedRow: any;
 	caLinkedDocToBeSaved: boolean = false;
 	defaultContacts: SupplierContactDTO[] = [];
 	lookUp: {};
@@ -165,7 +164,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	chData: any;
 	findFormRowIndex: number;
 	newMaster: ExtendedCaLinkedDocuments;
-	linkNcLetter: any;
+	linkedDocPkForLinkNcLetter: any;
 	currentDateExtended?: string;
 	linkedDocTempPk?: number = -1;
 
@@ -896,7 +895,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.caLinkedDocumentGridConfig = this.getCaLinkedDocumentGridConfig();
 			}
 			this.caLinkedDocumentModified = false;
-			this.caLinkedDocumentModifiedRow = null;
 			//Dont need to query when no casn.
 			if (this.caRecord.casn) {
 				let params = {
@@ -1704,7 +1702,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
                 this.caLinkedDocumentModified = true;
-                this.caLinkedDocumentModifiedRow = data;
             });
         };
 
@@ -1744,7 +1741,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 								e.setValue(args.value);
 								e.component.selectRows([e.row.data], false);
 								this.caLinkedDocumentModified = true;
-								this.caLinkedDocumentModifiedRow = e.row.data;
 								this.dataModified();
 							};
 						}
@@ -3517,8 +3513,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openLinkedDocumentFindForm (rowIndex: number): void {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
-        if ((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk === this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
-           (row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
+        if ((row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
            (this.caPwadmin && this.caPwadmin.allowEditCaAssocDocs === 'T' &&
             (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse))) &&
            row.modLinkFrom) {
@@ -3597,10 +3592,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	updateModLinkNumForFindForm(modLinkNum, modLinkSn): void {
 		let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
 		dataGrid.byKey(dataGrid.getKeyByRowIndex(this.findFormRowIndex)).then(data => {
-			if (!this.caLinkedDocumentModifiedRow) {
-				this.caLinkedDocumentModified = true;
-				this.caLinkedDocumentModifiedRow = data;
-			}
+			this.caLinkedDocumentModified = true;
 			data.modLinkNum = modLinkNum;
 			data.modLinkSn = modLinkSn;
 		});
@@ -4137,7 +4129,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
             this.caLinkedDocumentModified = true;
-            this.caLinkedDocumentModifiedRow = e.row.data;
             this.dataModified();
         };
     }
@@ -4161,7 +4152,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updateLinkedDocumentModificationDetails(modifiedRow: ExtendedCaLinkedDocuments) {
 		this.caLinkedDocumentModified = true;
-		this.caLinkedDocumentModifiedRow = modifiedRow;
 		this.dataModified();
 	}
 
@@ -4690,7 +4680,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
                 this.caLinkedDocumentModified &&
                 !this.isStatusViewOnly &&
-                this.caLinkedDocumentModifiedRow.modLinkSn && this.caLinkedDocumentModifiedRow.modLinkFrom);
+				this.caLinkedDocumentGridData.every((data) => data.modLinkSn && data.modLinkFrom));
         }
     }
 
@@ -4716,7 +4706,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             };
             this.caLinkedDocumentGridData.push(caLinkedDocument);
             this.caLinkedDocumentModified = true;
-            this.caLinkedDocumentModifiedRow = caLinkedDocument;
             this.dataModified();
             dataGrid.refresh();
             setTimeout(() => {
@@ -4728,39 +4717,48 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	saveCaLinkedDocument() {
         if (this.canSaveCaLinkedDocument()) {
             if (this.validateMaster()) {
+				const allRowsValid = this.caLinkedDocumentGridData.every((data) => data.modLinkSn != null);
+				if (!(allRowsValid && this.caRecord.casn)) {
+					this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DOCUMENT_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+					return;
+				}
+
 				const dataGrid = this.caLinkedDocumentGrid.getGridInstance();
 				if (dataGrid) {
 					dataGrid.refresh();
 					dataGrid.repaint();
 				}
-                if (!this.linkNcLetter && this.caLinkedDocumentModifiedRow.modLinkFrom === "NC") {
-                    this.getNcLettersAndPromptUser();
-                } else {
-                    this.linkNcLetter = false;
-                    let modLinkSn = this.caLinkedDocumentModifiedRow.modLinkSn;
-					
-                    if ((modLinkSn !== null && this.caRecord.casn) || !this.caRecord.casn) {
-                        this.caLinkedDocumentModified = false;
-                        this.caLinkedDocumentModifiedRow = null;
-						this.caLinkedDocumentLocallySavedGridData = lodash.cloneDeep(this.caLinkedDocumentGridData);
-                    } else {
-						this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DOCUMENT_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                }
+
+				this.caLinkedDocumentGridData.forEach(linkedDoc => {
+					const storedData = this.caLinkedDocumentLocallySavedGridData.find((savedDoc) => savedDoc.caLinkedDocumentsPk == linkedDoc.caLinkedDocumentsPk);
+					if ((!storedData || storedData.modLinkSn !== linkedDoc.modLinkSn || storedData.modLinkNum !== linkedDoc.modLinkNum 
+						|| storedData.modLinkFrom !== linkedDoc.modLinkFrom) && linkedDoc.modLinkFrom === 'NC') {
+						this.getNcLettersAndPromptUser(linkedDoc);
+					}
+				});
+
+				this.updateLinkedDocumentGridDataInMemory();
             } else {
 				this.tipSharedService.messageDialogBoxService.show(this.vari[0].MORE_THAN_ONE_UNIQUE_MASTER_WARN, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
     }
 
-	getNcLettersAndPromptUser() {
+	updateLinkedDocumentGridDataInMemory() {
+		this.caLinkedDocumentModified = false;
+		this.caLinkedDocumentLocallySavedGridData = lodash.cloneDeep(this.caLinkedDocumentGridData);
+	}
+
+	getNcLettersAndPromptUser(linkedDoc: ExtendedCaLinkedDocuments) {
         let params = {
-            "ncnumber":     this.caLinkedDocumentModifiedRow.modLinkNum,
+            "ncnumber":     linkedDoc.modLinkNum,
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId
         };
         this.caIdentificationService.getNcRecord(params).subscribe(data =>{
             let ncLines = this.getUnAssociatedNcLines(data.ncline || []);
+			this.linkedDocPkForLinkNcLetter = linkedDoc.caLinkedDocumentsPk;
+
             if (ncLines && ncLines.length > 1) {
                 this.associatedNcLetterListGridData = ncLines;
                 this.openAssociatedNcLetterSelectModal(false);
@@ -4782,18 +4780,18 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
     saveLinkedNcLetterInformation(ncLines) {
-        this.linkNcLetter = true;
         let ncLetters = [];
         ncLines.forEach((ncLine) => {
             ncLetters.push(ncLine.ncLetter);
         });
-        this.caLinkedDocumentModifiedRow.ncLetters = ncLetters;
+
         this.caLinkedDocumentGridData.forEach((caLinkedDocument)=> {
-            if (caLinkedDocument.modLinkNum === this.caLinkedDocumentModifiedRow.modLinkNum) {
+            if (caLinkedDocument.caLinkedDocumentsPk === this.linkedDocPkForLinkNcLetter) {
                 caLinkedDocument.ncLetters = ncLetters;
             }
         });
-        this.saveCaLinkedDocument();
+
+		this.updateLinkedDocumentGridDataInMemory();
     }
 
 	getUnAssociatedNcLines(ncLines) {
@@ -4892,19 +4890,23 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	cancelCaLinkedDocumentChanges (): void {
         if (this.canCancelCaLinkedDocument()) {
-            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk <= 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
-                this.caLinkedDocumentGridData.splice(this.caLinkedDocumentGridData.length - 1, 1);
-            } else if (this.caLinkedDocumentModified) {
+            if (this.caLinkedDocumentModified) {
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+					const rowPk = this.caLinkedDocumentGridData[i].caLinkedDocumentsPk;
                     for (let a = 0; a < this.caLinkedDocumentLocallySavedGridData.length; a++) {
-						if (this.caLinkedDocumentLocallySavedGridData[a].caLinkedDocumentsPk === this.caLinkedDocumentGridData[i].caLinkedDocumentsPk) {
+						if (this.caLinkedDocumentLocallySavedGridData[a].caLinkedDocumentsPk === rowPk) {
 							this.caLinkedDocumentGridData[i] = lodash.clone(this.caLinkedDocumentLocallySavedGridData[a]);
 						}
 					}
+
+					const rowExists = this.caLinkedDocumentLocallySavedGridData.some((localData) => localData.caLinkedDocumentsPk === rowPk);
+					if (!rowExists) {
+						this.caLinkedDocumentGridData.splice(i, 1);
+					}
                 }
             }
+
             this.caLinkedDocumentModified = false;
-            this.caLinkedDocumentModifiedRow = null;
         }
     }
 
