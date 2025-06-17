@@ -1714,16 +1714,6 @@ public class WorkOrderService {
         return reportList;
     }
 
-//    private static void wait(int ms){
-//        try
-//        {
-//            Thread.sleep(ms);
-//        }
-//        catch(InterruptedException ex)
-//        {
-//            Thread.currentThread().interrupt();
-//        }
-//    }
 
     public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException, SQLException {
         List<JasperPrint> reportList = new ArrayList();
@@ -3569,11 +3559,7 @@ public class WorkOrderService {
                 }
                 
                 results.add(scaledImage);
-                
-                // Add small delay to reduce CPU spikes
-                if (results.size() % 3 == 0) {
-                    Thread.sleep(PROCESSING_DELAY_MS);
-                }
+
 
             } catch (Exception e) {
                 // Continue processing other images
