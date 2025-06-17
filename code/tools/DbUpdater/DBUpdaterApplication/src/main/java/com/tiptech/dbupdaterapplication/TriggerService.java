@@ -119,7 +119,7 @@ public class TriggerService {
 
         // Validate the trigger operation for security
         SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateTriggerOperation(
-            sql, trigger.getTriggerName(), trigger.getTableName(), isEnable, "oracle");
+            sql, trigger.getTriggerName(), trigger.getTableName(), isEnable, connectionSettings.getDatabaseType());
         if (!sqlValidationResult.isValid()) {
             logger.error("Invalid trigger operation rejected: {}", sqlValidationResult.getMessage());
             throw new IllegalArgumentException("Invalid trigger operation: " + sqlValidationResult.getMessage());
