@@ -225,7 +225,7 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void): void {
+    static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void, shouldCancelExporting?: () => boolean): void {
         isExportingCallback(true);
         console.log( 'onExporting super', e );
 
@@ -238,9 +238,7 @@ export class GridHelper extends TipDxListHelper{
         });
 
         let fileName: any = e.component.option('export.fileName');
-        if(!fileName) {
-            fileName = "DataFile";
-        }
+        fileName ??= "DataFile";
         const workbook = new Workbook();
         const worksheet = workbook.addWorksheet(fileName);
         exportDataGrid({
@@ -249,6 +247,10 @@ export class GridHelper extends TipDxListHelper{
             autoFilterEnabled: true,
         }).then(
             () => {
+                if (shouldCancelExporting?.()) {
+                    isExportingCallback(false);
+                    return;
+                }
                 workbook.xlsx.writeBuffer().then((buffer) => {
                     saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
                     isExportingCallback(false);
