@@ -162,9 +162,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             this.caListGridData = this.domain.getGridResults();
             this.mapSource = new DataSource({
                 "store": this.caListGridData,
-                "paginate": false,
-                "pageSize": 8
+                "paginate": false
             });
+            // todo : need to remove
             setTimeout(() => {
                 this.updatePivotDataSource();
                 this.setPivotGridConfig();
@@ -185,8 +185,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 this.caListGridData = this.domain.getGridResults();
                 this.mapSource = new DataSource({
                     "store": this.caListGridData,
-                    "paginate": false,
-                    "pageSize": 8
+                    "paginate": false
                 });
                 setTimeout(() => {
                     this.updatePivotDataSource();
@@ -206,7 +205,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             this.mapSource = new DataSource({
                 "store": this.caListGridData,
                 "paginate": false,
-                "pageSize": 8
             });
             setTimeout(() => {
                 this.updatePivotDataSource();
@@ -428,6 +426,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             //         }
             //     }
             // }
+            this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
@@ -552,18 +551,17 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 				    this.domain.gridStateInfo.pageData.set(currentPageIndex, data.body.caresponseDTO ? data.body.caresponseDTO : []);
                     this.caListGrid.updateSelectedRowIndex(currentPageIndex);
                     this.domain.showDetailed = params.showLine;
-                    this.pivotGridConfig = {};
+                    //this.pivotGridConfig = {};
                     $log.info("loadCAList.messageType: " + data.body.messageType);
                     this.caListGridData = data.body.caresponseDTO ? data.body.caresponseDTO : [];
                     this.updateDateGridColumnsToMapSource();
-                    this.updatePivotDataSource();
+                    //this.updatePivotDataSource();
                     this.domain.setSelectedListRow(null);
                     this.caPwadmin = data.body.caPwadmin;
                     this.domain.setCaPwadmin(this.caPwadmin);
                     this.mapSource = new DataSource({
                         "store": this.caListGridData,
-                        "paginate": false,
-                        "pageSize": 8
+                        "paginate": false
                     });
                     this.firstLoad = true;
                     this.domain.setCurrentGridResults(this.caListGridData);
@@ -588,12 +586,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     // this.setGridOptions();
                 }
             }).catch(err => {
-			this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
-			return Promise.resolve({
-				"data":       [],
-				"totalCount": 0
-			});
-		});;
+                this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return Promise.resolve({
+                    "data":       [],
+                    "totalCount": 0
+                });
+		});
     }
 
     setPivotGridConfig(): void {

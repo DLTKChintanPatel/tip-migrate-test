@@ -709,7 +709,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 params.casnList.push(this.domain.selectedListRow.casn);
             }
         } else if (this.processReport.reportOption == "selectedCa") {
-            let selectedRows = this.domain.allSelectedListRows;
+            let selectedRows = this.domain.getAllSelectedListRows();
             params.casnList = selectedRows.map(item => item.casn);
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.casn = this.domain.selectedListRow.casn;
@@ -770,7 +770,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (this.processReport.reportOption == "selectedCurCa") {
             selectedCaType.push(this.domain.caData.caTypes.type);
         } else if (this.processReport.reportOption == "selectedCa") {
-            selectedCaType = this.domain.allSelectedListRows.map(item => item.caType);
+            selectedCaType = this.domain.getAllSelectedListRows().map(item => item.caType);
         } else {
             selectedCaType = this.domain.gridList.map(item => item.caType);
         }
@@ -846,9 +846,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     checkMultipleRecordsWithSameSupplierSelected() {
-        return !this.domain.allSelectedListRows.some(record =>
-                record.caSupplier != this.domain.allSelectedListRows[0].caSupplier
-                || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
+        return !this.domain.getAllSelectedListRows().some(record =>
+                record.caSupplier != this.domain.getAllSelectedListRows()[0].caSupplier
+                || record.siteCode != this.domain.getAllSelectedListRows()[0].siteCode);
     }
 
     getSubscriptionIdentifiers () {
@@ -1544,14 +1544,14 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     getVendorContactAndSend() {
-        if (isNullOrEmptyString(this.domain.allSelectedListRows[0].caSupplier)) {
+        if (isNullOrEmptyString(this.domain.getAllSelectedListRows()[0].caSupplier)) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
         let params = {
-            "supplier":     this.domain.allSelectedListRows[0].caSupplier,
-            "siteCode":     this.domain.allSelectedListRows[0].siteCode,
+            "supplier":     this.domain.getAllSelectedListRows()[0].caSupplier,
+            "siteCode":     this.domain.getAllSelectedListRows()[0].siteCode,
             "contactType":  this.caProcessReport.massEmailSelection,
             "businessUnit": this.userData.businessUnit
         };
