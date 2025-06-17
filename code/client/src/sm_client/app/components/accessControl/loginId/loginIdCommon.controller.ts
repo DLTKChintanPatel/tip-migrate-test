@@ -655,6 +655,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
                     this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist');
+                    this.updateHeaderInfo(null);
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
