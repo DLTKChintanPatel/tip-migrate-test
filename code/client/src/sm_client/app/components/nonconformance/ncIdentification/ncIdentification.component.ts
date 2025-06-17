@@ -1271,7 +1271,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.setAccess();
                     this.enableDisableFields();
                     this.disableNcQtyFld();
-                    this.UpdateSupplierAndSiteCodeField(true, this.ncRecord);
+                    this.updateSupplierAndSiteCodeField(true, this.ncRecord);
 
                     if (this.isNcUpdating) {
                         this.updateViews();
@@ -4837,7 +4837,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncPartCriticality = "";
         this.ncRecord.unitOfMeasure = "";
         this.ncRecord.ncDrawNum = "";
-        this.UpdateSupplierAndSiteCodeField();
+        this.updateSupplierAndSiteCodeField();
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
@@ -4890,7 +4890,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.isTraceByLotDateHeat = false;
         this.isTraceBySerial = false;
         // $("#releaseNum").focus();
-        this.UpdateSupplierAndSiteCodeField();
+        this.updateSupplierAndSiteCodeField();
         this.loadPartNumberDetails(null);
     }
 
@@ -4908,7 +4908,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.ncModelNumber = data.modelNumber;
         this.ncRecord.ncPartCriticality = data.partCriticalityCode;
         this.setTraceabilityDisabled(data);
-        this.UpdateSupplierAndSiteCodeField(false, data);
+        this.updateSupplierAndSiteCodeField(false, data);
         this.updateSiteCode();
         this.isPoValid = true;
         this.loadPartNumberDetails(this.ncRecord.ncPn);
@@ -5659,7 +5659,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.dataModified();
         this.loadPartNumberDetails(this.ncRecord.ncPn);
-        this.UpdateSupplierAndSiteCodeField(false, selectedRow[0]);
+        this.updateSupplierAndSiteCodeField(false, selectedRow[0]);
     }
 
     openToolNumberFindForm() {
@@ -8179,7 +8179,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 		 
 	}
 
-    UpdateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
+    updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
 		let isInvalidPoForSupplierRestricted: boolean = false;
         let ncSupplier = "";
         if(!isNullOrEmptyZeroAsNotNull(data?.ncSupplier)) {
