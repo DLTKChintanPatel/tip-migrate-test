@@ -786,66 +786,66 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
-                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap(),
-                    userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
-        if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
-        List<CAListResultDTO> caRecords = new ArrayList<>();
-
-        List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
-
-        for (CAListResultDTO caRecord : tempCaRecords) {
-            expitems.add(new ExportItemDTO<>(caRecord.getCaPn(), caRecord.getProprietary(), caRecord.getCountryCode(), caRecord));
-        }
-
-        List<CAListResultDTO> caRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
-
-        //Moving nonrestricted user out of for loop
-        if(isNullorEmpty(userInfo.getRestrictSupplier())) {
-            caRecords.addAll(caRecordsWithCauseCode);
-        } else {
-            //Filter those which doesn't have cause code
-            for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
-                if ("VD".equals(caRecord.getCaStatus())) {
-                    continue;
-                }
-                boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
-                //TWJ-4571 Now grabbing max type record not rev specific
-                CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
-                if (utilService.isSupplierRestricted()) {
-                    caRecords.add(caRecord);
-                } else {
-                    List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
-                    List<CalineCaCo> caLineCaCoWithCauseCodePopulated = calineCaCo.stream().filter(record -> !isNullorEmpty(record.getCauseCode()))
-                                .collect(Collectors.toList());
-                    boolean hasCauseCode = false;
-                    if((caLineCaCoWithCauseCodePopulated == null || caLineCaCoWithCauseCodePopulated.isEmpty()) && "T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause())
-                            && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
-                        caRecords.add(caRecord);
-                    } else {
-                        for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
-                            //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
-                            //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
-                            if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
-                                GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
-                                if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
-                                    hasCauseCode = true;
-                                }
-                            }
-                        }
-                        if (hasCauseCode && hasSite) {
-                            caRecords.add(caRecord);
-                        }
-                    }
-                }
-
-            }
-        }
-
-
+//        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
+//                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap(),
+//                    userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
+//        if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+//        }
+//        List<CAListResultDTO> caRecords = new ArrayList<>();
+//
+//        List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
+//
+//        for (CAListResultDTO caRecord : tempCaRecords) {
+//            expitems.add(new ExportItemDTO<>(caRecord.getCaPn(), caRecord.getProprietary(), caRecord.getCountryCode(), caRecord));
+//        }
+//
+//        List<CAListResultDTO> caRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
+//
+//        //Moving nonrestricted user out of for loop
+//        if(isNullorEmpty(userInfo.getRestrictSupplier())) {
+//            caRecords.addAll(caRecordsWithCauseCode);
+//        } else {
+//            //Filter those which doesn't have cause code
+//            for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
+//                if ("VD".equals(caRecord.getCaStatus())) {
+//                    continue;
+//                }
+//                boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
+//                //TWJ-4571 Now grabbing max type record not rev specific
+//                CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
+//                if (utilService.isSupplierRestricted()) {
+//                    caRecords.add(caRecord);
+//                } else {
+//                    List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+//                    List<CalineCaCo> caLineCaCoWithCauseCodePopulated = calineCaCo.stream().filter(record -> !isNullorEmpty(record.getCauseCode()))
+//                                .collect(Collectors.toList());
+//                    boolean hasCauseCode = false;
+//                    if((caLineCaCoWithCauseCodePopulated == null || caLineCaCoWithCauseCodePopulated.isEmpty()) && "T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause())
+//                            && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
+//                        caRecords.add(caRecord);
+//                    } else {
+//                        for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
+//                            //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
+//                            //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
+//                            if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
+//                                GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
+//                                if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
+//                                    hasCauseCode = true;
+//                                }
+//                            }
+//                        }
+//                        if (hasCauseCode && hasSite) {
+//                            caRecords.add(caRecord);
+//                        }
+//                    }
+//                }
+//
+//            }
+//        }
+//
+//
 
 
 
@@ -863,7 +863,8 @@ public class CorrectiveActionService extends BaseDAO {
                 utilService.isSupplierRestricted(),
                 userInfo.isActivateSupplierBySiteCode(),
                 request.getLoadOptions(),
-                request.getExportingData()
+                request.getExportingData(),
+                !isNullorEmpty(userInfo.getRestrictSupplier())
         );
 
         List<CAListResultDTO> resultList = new ArrayList<>();

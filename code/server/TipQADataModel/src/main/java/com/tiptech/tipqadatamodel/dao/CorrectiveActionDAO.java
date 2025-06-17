@@ -617,7 +617,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     @Transactional
     public Map<Long, List<CAListResultDTO>> queryRiListPagination(List<String> suppliers, String customer, String businessUnit, List<String> buList,
                                                             List<String> caTypes, QueryOptionsDTO qOptions, int limit, Map<String,
-            Set<String>> supplierSiteCodeMap, String loginId, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData){
+            Set<String>> supplierSiteCodeMap, String loginId, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData, Boolean hasRestrictedSupplier){
 
 
         Session session = sessionFactory.getCurrentSession();
@@ -680,8 +680,24 @@ public class CorrectiveActionDAO extends BaseDAO {
             CteQueryResponseDTO exportUnrestrictedInspectionListCte = getCaListAfterFilteringExportUnrestrictedCTE(lockString, finalRiListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                     securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
 
+            CteQueryResponseDTO finalCaListCte = exportUnrestrictedInspectionListCte;
+            CteQueryResponseDTO causeCodeLineDataCte = null;
+            CteQueryResponseDTO caRecordsWithCauseCodeAccessCte = null;
+            boolean applyCauseCodeFiltering = hasRestrictedSupplier && !isSupplierRestricted;
+            if (applyCauseCodeFiltering) {
+                causeCodeLineDataCte = getCaCauseCodePortableParametersCTE(lockString, exportUnrestrictedInspectionListCte.getCteName());
+                caRecordsWithCauseCodeAccessCte = getCaRecordsWithCauseCodeAccessCTE(lockString, causeCodeLineDataCte.getCteName(), exportUnrestrictedInspectionListCte.getCteName());
+                finalCaListCte = caRecordsWithCauseCodeAccessCte;
+            }
+
             sql.append(exportUnrestrictedInspectionListCte.getQueryString() + NEW_LINE_SEPARATOR);
-            finalRiListCTE = exportUnrestrictedInspectionListCte;
+
+            if (applyCauseCodeFiltering) {
+                sql.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+                sql.append(causeCodeLineDataCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+                sql.append(caRecordsWithCauseCodeAccessCte.getQueryString() + NEW_LINE_SEPARATOR);
+            }
+            finalRiListCTE = finalCaListCte;
 
             final String queryAlias = "PR";
             sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalRiListCTE.getCteName(), queryAlias));
@@ -5194,5 +5210,94 @@ public class CorrectiveActionDAO extends BaseDAO {
             query.setParameter("maxRiskImpact", req.getMaxRiskImpact());
         }
         return new HashSet<>(query.list());
+    }
+
+    /**
+     * Creates CTE for CA cause code portable parameters similar to NC implementation
+     * @param lockString Database lock string for table access
+     * @param caRecordsCte Name of the CTE containing CA records
+     * @return CteQueryResponseDTO containing the cause code line data CTE
+     */
+    private CteQueryResponseDTO getCaCauseCodePortableParametersCTE(String lockString, String caRecordsCte) {
+        String cteName = "CaCauseCodeLineData";
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append(getCaCauseCodeFromLineTablesQueryString("CALINE_CA_CO", "CA", lockString, caRecordsCte));
+        sql.append(")");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    /**
+     * Helper method to build cause code query for CA line tables
+     * @param lineTable The CA line table name
+     * @param tabCode Tab code identifier
+     * @param lockString Database lock string
+     * @param caRecordsCte Name of the CTE containing CA records
+     * @return SQL query string for cause code data
+     */
+    private String getCaCauseCodeFromLineTablesQueryString(String lineTable,
+                                                          String tabCode,
+                                                          String lockString,
+                                                          String caRecordsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT LINES.BUSINESS_UNIT, LINES.CASN, \n");
+        sql.append("    '" + tabCode + "' AS TAB_CODE, \n");
+        sql.append("    LINES.CAUSE_CODE AS CAUSE_CODE, \n");
+        sql.append("    G_CAUSE_CODES.ALLOW_PORTAL_VIEW, \n");
+        sql.append("    G_CAUSE_CODES.CHARGE_V \n");
+        sql.append(" FROM " + lineTable + " LINES " + lockString + "\n");
+        sql.append(" INNER JOIN G_CAUSE_CODES " + lockString + " ON \n");
+        sql.append("    LINES.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE \n");
+        sql.append("    AND LINES.BUSINESS_UNIT = G_CAUSE_CODES.BUSINESS_UNIT \n");
+        sql.append(" WHERE \n");
+        sql.append("    LINES.CASN IN ( SELECT CASN FROM " + caRecordsCte + " " + lockString + ") \n");
+        sql.append("    AND LINES.BUSINESS_UNIT = :businessUnit \n");
+        String nullOrEmptyCheckSql = utilDAO.getFieldNameNullOrEmptyCheckSql("LINES.CAUSE_CODE");
+        sql.append("    AND " + nullOrEmptyCheckSql);
+
+        return sql.toString();
+    }
+
+    /**
+     * Creates CTE for CA records with cause code access control similar to NC implementation
+     * @param lockString Database lock string for table access
+     * @param causeCodeLineDataCte Name of the cause code line data CTE
+     * @param caRecordsCte Name of the CTE containing CA records
+     * @return CteQueryResponseDTO containing the access-controlled CA records CTE
+     */
+    public CteQueryResponseDTO getCaRecordsWithCauseCodeAccessCTE(String lockString, String causeCodeLineDataCte, String caRecordsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" CaRecordsWithCauseCodeAccess AS ( \n");
+        sql.append("    SELECT caRecord.*, \n");
+        sql.append("        CASE \n");
+        sql.append("            WHEN EXISTS (SELECT 1 FROM " + causeCodeLineDataCte + " causeCodeData " + lockString + " WHERE causeCodeData.CASN = caRecord.CASN) \n");
+        sql.append("                THEN 1 \n");
+        sql.append("                ELSE 0 \n");
+        sql.append("        END AS has_cause_code_params, \n");
+        sql.append("        CASE \n");
+        sql.append("            WHEN EXISTS ( \n");
+        sql.append("                SELECT 1 \n");
+        sql.append("                FROM " + causeCodeLineDataCte + " causeCodeData " + lockString + " \n");
+        sql.append("                WHERE causeCodeData.CASN = caRecord.CASN \n");
+        sql.append("                    AND causeCodeData.ALLOW_PORTAL_VIEW = 'F' \n");
+        sql.append("                    AND causeCodeData.CHARGE_V = 'F' \n");
+        sql.append("            ) THEN 'F' \n");
+        sql.append("            ELSE 'T' \n");
+        sql.append("        END AS allow_portable_view \n");
+        sql.append("    FROM " + caRecordsCte + " caRecord " + lockString + " \n");
+        sql.append("), \n");
+
+        String cteName = "PermittedCaRecords";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT * \n");
+        sql.append("    FROM CaRecordsWithCauseCodeAccess " + lockString + "\n");
+        sql.append("    WHERE \n");
+        sql.append("        (has_cause_code_params = 1 AND allow_portable_view = 'T') \n");
+        sql.append("        OR (has_cause_code_params = 0 AND CaRecordsWithCauseCodeAccess.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T') \n");
+        sql.append(") \n");
+
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 }
