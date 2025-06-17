@@ -144,6 +144,7 @@ public class LicenseDAO extends BaseDAO {
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "dateHour", timeNow));
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "workflow", workflow));
             GAuditHourlyCnt gAuditHourlyCnt = querySingle(session, GAuditHourlyCnt.class, conditions);
             if(gAuditHourlyCnt != null) {
                 logger.info("Recording hourly user count skipped for business unit: {}", businessUnit);
@@ -152,7 +153,7 @@ public class LicenseDAO extends BaseDAO {
                 logger.debug("recordHourlyCount != null for business unit: {}", businessUnit);
             }
             if ("S".equals(workflow)) {
-                totalUser = list.stream().filter(item -> "SFE".equals(item[3]) && "F".equals(item[2]) && ((item[4].equals(businessUnit) && !businessUnit.equals("!!!")) || businessUnit.equals("!!!"))).count();
+                totalUser = list.stream().filter(item -> "TIPSFE".equals(item[3]) && "F".equals(item[2]) && ((item[4].equals(businessUnit) && !businessUnit.equals("!!!")) || businessUnit.equals("!!!"))).count();
             } else if ("R".equals(workflow)) {
                 // If a user has both read-only and non-read-only security groups, then we are removing those records from the list.
                 // Users with mixed security groups will have two records. So, we filter the list to find out the number of users who have a non-read-only
@@ -160,7 +161,7 @@ public class LicenseDAO extends BaseDAO {
                 // Then we subtract the result from the total list size so that we can find only read-only users.
                 totalUser = list.size() - (2 * list.stream().filter(item -> "F".equals(item[2]) && ((item[4].equals(businessUnit) && !businessUnit.equals("!!!")) || businessUnit.equals("!!!"))).count());
             } else {
-                totalUser = list.stream().filter(item -> !"SFE".equals(item[3]) && "F".equals(item[2]) && ((item[4].equals(businessUnit) && !businessUnit.equals("!!!")) || businessUnit.equals("!!!"))).count();
+                totalUser = list.stream().filter(item -> !"TIPSFE".equals(item[3]) && "F".equals(item[2]) && ((item[4].equals(businessUnit) && !businessUnit.equals("!!!")) || businessUnit.equals("!!!"))).count();
             }
 
             if (totalUser > 0) {
