@@ -1679,6 +1679,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 	}
 
+	// If the caRecord.modLinkFrom is truthy, then that means this ca record was created from other modules.
+	// As this value is populated only when caRecord is created from other modules.
+	isLinkedDocRowEditDisabled(row: CaLinkedDocuments): boolean {
+		return this.caRecord && this.caRecord.modLinkFrom 
+			&& this.caRecord.modLinkFrom === row.modLinkFrom && this.caRecord.modLinkSn === row.modLinkSn;
+	}
+
 	getCaLinkedDocumentGridConfig(): TipGridConfig<CaLinkedDocuments> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.caLinkedDocumentGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.caIdentificationService.getCaLinkedDocumentGridColumns( this);
@@ -1720,7 +1727,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         if (e.row.data.modLinkFrom) {
 							e.editorElement.classList.add("uppercase");
                             this.columnValueChanged(e, 'modLinkNum');
-                            e.editorOptions.disabled = false;
+                            e.editorOptions.disabled = this.isLinkedDocRowEditDisabled(e.row.data);
                         } else {
                             e.editorOptions.disabled = true;
                         }
@@ -1728,10 +1735,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 						e.editorElement.classList.add("uppercase");
                         e.editorOptions.maxLength = 30;
                         this.columnValueChanged(e, 'modLinkFrom');
-                        e.editorOptions.disabled = false;
+                        e.editorOptions.disabled = this.isLinkedDocRowEditDisabled(e.row.data);
                     } else {
                         e.editorOptions.disabled = false;
                     }
+					
                     if ( e.dataField == 'ismaster' ) {
 						if(this.caRecord.modLinkFrom) {
 							e.editorOptions.disabled = true;
