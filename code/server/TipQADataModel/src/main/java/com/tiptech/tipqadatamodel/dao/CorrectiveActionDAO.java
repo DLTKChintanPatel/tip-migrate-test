@@ -615,7 +615,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     @Transactional
-    public Map<Long, List<CAListResultDTO>> queryRiListPagination(List<String> suppliers, String customer, String businessUnit, List<String> buList,
+    public Map<Long, List<CAListResultDTO>> queryCaListPagination(List<String> suppliers, String customer, String businessUnit, List<String> buList,
                                                             List<String> caTypes, QueryOptionsDTO qOptions, int limit, Map<String,
             Set<String>> supplierSiteCodeMap, String loginId, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData, Boolean hasRestrictedSupplier){
 
