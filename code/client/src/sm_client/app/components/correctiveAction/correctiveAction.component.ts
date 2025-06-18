@@ -1672,6 +1672,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (data.index > -1) {
             this.domain.currentCaRecordIndex = data.index;
             this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            this.setCurrentRecord(this.domain.getListGridHeaderPageResults()[data.index]);
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes('calist')) {
                 this.domain.dispatchEvent("CA_RECORD_CHANGED");
             }
