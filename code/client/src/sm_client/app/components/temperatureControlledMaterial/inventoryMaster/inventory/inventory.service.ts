@@ -6,6 +6,7 @@ import { FindFormLocationCodeRequestDTO } from "src/sm_client/app/common/dataser
 import { GtAssetToStockRoomDTO } from "src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model";
 import { GtToolNumRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolNumRequestDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
 import { StockRoomValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/stockRoomValidationRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TCMInventoryPartDataDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryPartDataDTO.model";
@@ -86,5 +87,9 @@ export class InventoryService {
     getLocationCodeList(params: FindFormLocationCodeRequestDTO) {
         return this.angularDataService.getLocationList(params)
             .pipe(map(response => response));
+    }
+
+    validatePO(params: PartNumberRequestDTO) {
+        return this.angularDataService.validatePO(params).pipe(map(result => result.body));
     }
 }
