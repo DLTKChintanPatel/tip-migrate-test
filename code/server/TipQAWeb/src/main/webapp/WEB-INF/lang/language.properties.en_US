@@ -12331,4 +12331,4 @@ SQL_SECURITY_INVALID_SERVICE_URL_FORMAT=Invalid service URL format
 SQL_SECURITY_INVALID_SERVICE_URL_PATTERN_FOR_TYPE=Invalid service URL pattern for type
 PRINT_SELECTED_SM_RECORDS = Print Selected Supplier Master Record(s)
 PRINT_LIST_OF_ALL_SM_RECORDS_IN_CURRENT_QUERY = Print List of All Supplier Master Records in Current Query
-PRINT_ALL_SM_RECORDS_IN_THE_CURRENT_QUERY = Print All Supplier Master Records in the Current Query
+PRINT_ALL_SM_RECORDS_IN_CURRENT_QUERY = Print All Supplier Master Records in Current Query
