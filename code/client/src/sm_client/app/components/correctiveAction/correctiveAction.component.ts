@@ -42,6 +42,9 @@ import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/
 import { CaTaskPlanService } from "./caTaskPlan/caTaskPlan.service";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { map } from "rxjs/operators";
+import { firstValueFrom } from "rxjs";
+import { QueryBuilderQueryType, QuerySourceType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { isNullOrUndefined } from "../../utils/objectUtils";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { copyLinkToClipboard } from "../../utils/clipboardUtils";
 import { caIdentificationState } from "./caIdentification/caIdentification.state";
@@ -662,19 +665,21 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.downloadReport();
     }
 
-    downloadReport () {
+    async downloadReport () {
         if ( this.validateRequestData() ) {
+            const reportParams = await this.prepParamsForReport();
             this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "POST", name: 'ca/getReport', fields: this.prepParamsForReport()});
+            .downloadFileFromServer({method: "POST", name: 'ca/getReport', fields: reportParams});
         }
     }
 
-    emailReport() {
+    async emailReport() {
         if ( this.validateRequestData() ) {
             if (this.processReport.useEmail) {
-                this.getVendorContactAndSend();
+                await this.getVendorContactAndSend();
             } else {
-                this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: this.prepParamsForReport()});
+                const reportParams = await this.prepParamsForReport();
+                this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: reportParams});
             }
         }
     }
@@ -691,7 +696,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         return isValid;
     }
 
-    prepParamsForReport () {
+    async prepParamsForReport (): Promise<CaReportRequestDTO> {
         let params: CaReportRequestDTO = {};
         params.casn = this.casn;
         params.caNumber = "";
@@ -713,12 +718,58 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             params.casnList = selectedRows.map(item => item.casn);
         } else if (!this.processReport || !this.processReport.reportOption) {
             params.casn = this.domain.selectedListRow.casn;
+        } else if (this.processReport.reportOption == "allCaInCq") {
+            // Load all records in current query for download
+            if (this.domain.lastQuery) {
+                await this.loadListForCaReportDownload(this.domain.lastQuery, undefined, true);
+                params.casnList = this.domain.caListForDownload.map(item => item.casn);
+            }
         } else {
             params.casnList = this.domain.gridList.map(item => item.casn);
         }
         params.casn = this.domain.selectedListRow.casn;
         params.includePopUpInformation = this.processReport.includePopUpInformation;
         return params;
+    }
+
+    async loadListForCaReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+        if (!isNullOrUndefined(qsource) && qsource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(params);
+        } 
+        this.domain.lastQuery = params;
+        if (params) {       
+            if(!isNullOrUndefined(downloadReport) && downloadReport) {
+                params.exportingData = true;
+            } else {
+                params.exportingData = false;
+            }
+            params.requireTotalCount = true;
+            
+            return firstValueFrom(this.angularDataService.queryCAList(params).pipe(
+                map(res => res.body)
+            )).then((response)=>{
+                if(response){
+                    if (response.message && response.messageType != "INFO") {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.resolve({
+                            "data":       [],
+                            "totalCount": 0
+                        });
+                    } else {
+                        if (response.message) {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        if (downloadReport) {
+                            this.domain.caListForDownload = response.caresponseDTO ?? [];
+                        }
+                        return Promise.resolve({
+                            "data": response.caresponseDTO ?? [],
+                            "totalCount": response.totalCount
+                        });
+                    }
+                }
+            });         
+        }
     }
 
     toggleReport() {
@@ -1543,7 +1594,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
-    getVendorContactAndSend() {
+    async getVendorContactAndSend() {
         if (isNullOrEmptyString(this.domain.getAllSelectedListRows()[0].caSupplier)) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
@@ -1557,7 +1608,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         };
 
         this.correctiveActionService.getVendorContactInfoForMassEmail(params)
-            .subscribe( data => {
+            .subscribe( async data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1567,7 +1618,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         "bodyHeader":   this.caProcessReport.caHeaderMessage,
                         "emailFrom":    this.caProcessReport.caHeaderFrom
                     };
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: this.prepParamsForReport()}, emailData);
+                    const reportParams = await this.prepParamsForReport();
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: reportParams}, emailData);
                 }
             } );
     }

@@ -117,6 +117,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     amIdentificationParams: any;
     allowPreviousModule: boolean;
     gridList: CAListResultDTO[];
+    caListForDownload: CAListResultDTO[];
     reassignEnabled: any;
     caReturnState: string;
     relatedCaTypeAllowsEdit: any;

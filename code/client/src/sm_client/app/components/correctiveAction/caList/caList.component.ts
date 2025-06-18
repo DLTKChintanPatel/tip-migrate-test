@@ -585,6 +585,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                         }
                     }
 
+                    this.domain.lastQuery = params;
+
                      return Promise.resolve({
                         "data": data.body.caresponseDTO ?? [],
                         "totalCount": data.body.totalCount ?? 0
