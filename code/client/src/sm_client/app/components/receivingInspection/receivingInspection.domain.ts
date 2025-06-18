@@ -183,6 +183,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
     gridSettings: any;
+    queryBuilderUsed: boolean;
 
     constructor() {
         super();
@@ -287,6 +288,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+        this.queryBuilderUsed = false;
     }
 
     clearQueryCheckBoxData() {
