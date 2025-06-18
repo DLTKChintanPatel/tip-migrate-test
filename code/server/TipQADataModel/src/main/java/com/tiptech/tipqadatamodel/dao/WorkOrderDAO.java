@@ -29,6 +29,7 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -142,6 +143,14 @@ public class WorkOrderDAO extends BaseDAO {
                 }
             }
             return null;
+        }
+
+        public static Map<String, Map<String, String>> toMap() {
+            return Arrays.stream(values())
+                    .collect(Collectors.toMap(
+                            Enum::name,
+                            WorkOrderListColumns::getWorkOrderListColumnIndicator
+                    ));
         }
     }
 
@@ -2710,12 +2719,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
 
         if(loadOptions.containsKey("filter")){
-            try{
-                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
-                filterString = parseFilterOptionsToSqlString(rootNode);
-            }catch (IOException e){
-                e.printStackTrace();
-            }
+                String filterOptions = loadOptions.get("filter");
+                Map<String, Map<String,String>> columnMapping = WorkOrderListColumns.toMap();
+                filterString = paginationUtilDAO.getFilterString(filterOptions, columnMapping);
         }
 
         if (loadOptions.containsKey("take")) {
@@ -3515,109 +3521,6 @@ public class WorkOrderDAO extends BaseDAO {
 
         resultMap.put(totalCount, response);
         return resultMap;
-    }
-    private String parseFilterOptionsToSqlString(JsonNode filterOptions) {
-        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&
-                isComparisonOperator(filterOptions.get(1).asText())) {
-            String dbColumnInfo = "";
-            StringBuilder baseResultInfo = new StringBuilder();
-            String column = filterOptions.get(0).asText();
-            String operator = filterOptions.get(1).asText();
-            String value = "";
-            String[] splitValue = null;
-
-            Map<String, String> mappedColumn = WorkOrderListColumns.getMappedColumn(column);
-
-            if(mappedColumn != null) {
-                if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
-                    dbColumnInfo = "CONCAT(COALESCE("+mappedColumn.get("dbName") +"." + mappedColumn.get("columnName1")+", ''), ' ',COALESCE("
-                            +mappedColumn.get("dbName") +"." + mappedColumn.get("columnName2")+", ''))";
-
-
-                } else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
-                    dbColumnInfo = mappedColumn.get("dbName") +"." + mappedColumn.get("columnName1");
-                }
-            } else {
-                dbColumnInfo = column;
-            }
-
-            if (filterOptions.get(2).isTextual()) {
-                value = filterOptions.get(2).asText();
-            } else if (!filterOptions.get(2).isNull()) {
-                value = filterOptions.get(2).asText();
-            }
-
-            if ("=".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" = '").append(value).append("'");
-            } else if ("<>".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" <> '").append(value).append("'");
-            } else if (">".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" > '").append(value).append("'");
-            } else if (">=".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" >= '").append(value).append("'");
-            } else if ("<".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" < '").append(value).append("'");
-            } else if ("<=".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" <= '").append(value).append("'");
-            } else if ("startswith".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" LIKE '").append(value).append("%'");
-            } else if ("endswith".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" LIKE '%").append(value).append("'");
-            } else if ("contains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" LIKE '%").append(value).append("%'");
-            } else if ("notcontains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" NOT LIKE '%").append(value).append("%'");
-            }
-
-            return baseResultInfo.toString();
-        } else if (filterOptions.isArray() && filterOptions.size() > 0) {
-            // Handle format: [condition1, "operator", condition2, ...]
-            if (filterOptions.size() >= 3 && filterOptions.get(1).isTextual()) {
-                String operator = filterOptions.get(1).asText();
-                if ("and".equals(operator) || "or".equals(operator)) {
-                    StringBuilder filterString = new StringBuilder();
-                    filterString.append("(");
-                    
-                    // Parse first condition
-                    String firstCondition = parseFilterOptionsToSqlString(filterOptions.get(0));
-                    filterString.append(firstCondition);
-                    
-                    // Parse remaining conditions with operator
-                    for (int i = 2; i < filterOptions.size(); i += 2) {
-                        if (i < filterOptions.size()) {
-                            filterString.append(" ").append(operator.toUpperCase()).append(" ");
-                            String condition = parseFilterOptionsToSqlString(filterOptions.get(i));
-                            filterString.append(condition);
-                        }
-                    }
-                    
-                    filterString.append(")");
-                    return filterString.toString();
-                }
-            }
-            // Handle format: ["operator", condition1, condition2, ...]
-            else if (filterOptions.get(0).isTextual()) {
-                String operator = filterOptions.get(0).asText();
-                StringBuilder filterString = new StringBuilder();
-
-                if ("and".equals(operator) || "or".equals(operator)) {
-                    filterString.append("(");
-                    for (int i = 1; i < filterOptions.size(); i++) {
-                        JsonNode innerNode = filterOptions.get(i);
-                        String innerFilterString = parseFilterOptionsToSqlString(innerNode);
-                        if (i > 1) {
-                            filterString.append(" ").append(operator.toUpperCase()).append(" ");
-                        }
-                        filterString.append(innerFilterString);
-                    }
-                    filterString.append(")");
-                    return filterString.toString();
-                } else if ("!".equals(operator) && filterOptions.size() > 1) {
-                    return "NOT (" + parseFilterOptionsToSqlString(filterOptions.get(1)) + ")";
-                }
-            }
-        }
-        return "";
     }
 
     private boolean isComparisonOperator(String operator) {
