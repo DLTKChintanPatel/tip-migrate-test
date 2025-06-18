@@ -6,13 +6,17 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { CustomElementDTOExtendedType, DataSegmentDomain } from '../dataSegment.domain';
 import { DataSegmentService } from '../dataSegment.service';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
 import { DataSegmentListService } from './dataSegmentList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import CustomStore from 'devextreme/data/custom_store';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import dxDataGrid from 'devextreme/ui/data_grid';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'data-segment-list',
@@ -30,6 +34,9 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     domain                          : DataSegmentDomain;
     mapSource                       : DataSource;
     segmentTypeList                 : { id: string; name: string; }[];
+    selectionUpdated                : boolean = false;
+    dsListGridCustomStore           : CustomStore;
+    isGridContentReadyExecuted      : boolean = false;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -48,7 +55,8 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     }
     ngOnInit(): void {
         super.onInit();
-
+        this.domain.gridStateInfo.listQueryInitiated  = false;
+        this.selectionUpdated = false;
         this.initializeVariables();
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
             this.vari = this.dataSegmentListService.angularDataService.returnLanguage();
@@ -61,8 +69,12 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
             this.uiRouter.stateService.go("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
+        this.isGridContentReadyExecuted = false;
     }
     ngOnDestroy(): void {
+        if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+		}
         super.onDestroy();
     }
     ngAfterViewInit(): void {
@@ -100,7 +112,11 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     }
 
     loadData() {
-        if (this.domain.dataSegmentGridData) {
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
+            let params = { queryType: "DM", conditions: '{}' };
+            this.loadDmListGrid(params);
+        } else if (this.domain.dataSegmentGridData) {
             this.dataSegmentGridData = this.domain.dataSegmentGridData;
         } else {
             this.dataSegmentGridData = [];
@@ -108,6 +124,29 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         // this.dataSegmentListGridConfig = this.getListGridConfig();
     }
 
+    performOpenQuery() {
+        super.performQuery(
+            this.segmentName,
+            this.segmentTypeId,
+            this.appliesToOperation,
+            this.appliesToAM,
+            this.appliesToDM,
+            this.appliesToGT,
+            this.appliesToSN,
+            this.appliesToCA,
+            this.appliesToNC,
+            this.appliesToRI,
+            this.appliesToIP,
+            this.appliesToCH,
+            this.appliesToSR,
+            this.appliesToAPQ,
+            this.appliesToRSK,
+            this.appliesToFME,
+            this.appliesToCM,
+            this.appliesToFleetManagement,
+            this.dataCaptureLevel
+        );
+    }
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.dataSegmentListGridContainer);
 

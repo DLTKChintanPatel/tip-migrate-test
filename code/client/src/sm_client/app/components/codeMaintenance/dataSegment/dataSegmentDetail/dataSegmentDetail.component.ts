@@ -1209,6 +1209,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                         this.domain.originalGridData = this.domain.originalGridData ? this.domain.originalGridData : [];
                         this.domain.originalGridData.push( this.domain.currentSelectedDataSegment );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.isGridUninitializedAfterRecordCreation = true;
                     } else {
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                     }
