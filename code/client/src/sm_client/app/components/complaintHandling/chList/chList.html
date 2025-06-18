@@ -5,9 +5,9 @@
             <div [hidden]="domain.isShopFloorCh">
                 <div id="QueryParentId">
                     <tip-query-builder 
-                        [queryBuilderConfig]="queryArg" [lang]='vari[0]' [quickFindQuery]="domain.qfQuery"
-                        (query)="queryCh($event)"
-                        (clearQuery)="clearChQuery()">
+                        [queryBuilderConfig]="queryArg"
+                        [lang]='vari[0]'
+                        (query)="queryCh($event)">
                     </tip-query-builder>
                 </div>
             </div>
@@ -19,9 +19,10 @@
             <tip-grid 
                 [gridContainer]="chListGridContainer" 
                 [gridConfig]="chListGridConfig"
-                [results]="chListGridData" 
+                [results]="chListGridCustomStore" 
                 [stateGenericName]="chListGenericName" 
                 [gridHelper]="chListGridHelper"
+				[currentGridState]="domain.gridStateInfo"
                 [lang]="vari[0]">
             </tip-grid>
         </div>

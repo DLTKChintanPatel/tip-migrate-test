@@ -1,7 +1,5 @@
 import { Injectable } from "@angular/core";
-import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -9,10 +7,6 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 })
 export class ChListService {
     constructor(private angularDataService: AngularDataService) {
-    }
-
-    queryChList(params: QueryRequestDTO) {
-        return this.angularDataService.queryChList(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
