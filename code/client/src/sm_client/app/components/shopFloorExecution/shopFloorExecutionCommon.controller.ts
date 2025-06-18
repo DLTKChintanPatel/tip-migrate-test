@@ -2147,11 +2147,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     if (this.customDataCaptureView[i].elementType === 'attachmentbarWithTextarea') {
                         this.customDataCaptureView[i].attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
                         // this.customElementAttachmentBarSettings.push(this.customDataCaptureView[i].attachmentSettings);
-                        this.customDataCaptureView[i].attachmentSaveEvent = () => {
+                        this.customDataCaptureView[i].attachmentSaveEvent = (attachmentGrp) => {
                             this.customeElementDataUpdated();
                             if (!this.customElementData[this.customDataCaptureView[i].id]) {
                                 this.customElementData[this.customDataCaptureView[i].id] = "";
                             }
+                            this.customDataCaptureView[i].attachmentSettings.attachmentGrp = (attachmentGrp as any);
                         };
                     }
                     if (this.customDataCaptureView[i].elementType === 'spcDataEntry') {
@@ -7213,11 +7214,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     element.attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
                     this.domain.allAttachmentBarComponents.push(element.attachmentBarComponent);
                     this.instCustomElementAttachmentBarComponents.push(element.attachmentBarComponent);
-                    element.attachmentSaveEvent = () => {
+                    element.attachmentSaveEvent = (attachmentGrp) => {
                         this.customeElementDataInstUpdated();
                         if (!this.customElementData[element.id]) {
                             this.customElementData[element.id] = "";
                         }
+                        element.attachmentSettings.attachmentGrp = (attachmentGrp as any);
                     };
                 }
                 if (element.elementType === 'spcDataEntry') {
