@@ -8,6 +8,7 @@ import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyMode
 import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
+import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 
 export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'CANCEL_DATA'
@@ -80,7 +81,7 @@ export interface SfeSpcDataEntryUpdateRequestDTOExtendedType extends Omit<SfeSpc
 @Injectable({
   providedIn: 'root',
 })
-export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventTypes, any> implements DomainInterface {
+export class DataSegmentDomain extends PaginatedGridDomain<CustomElementDTOExtendedType, DataSegmentDomainEventTypes> implements DomainInterface {
     accessType                  : string;
     active                      : boolean;
     businessUnit                : string;
@@ -109,6 +110,7 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     saveDataDisable             : boolean;
     usingChildren               : boolean;
     viewOnly                    : boolean;
+    private readonly ROW_KEY = 'guiElementsPk';
 
     constructor () {
         super();
@@ -139,6 +141,7 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
             { "method": "Text" }
         ];
         this.clearFlags();
+        this.initGridStateInfo();
     }
     clearFlags() {
         this.recordEdited = false;
@@ -217,5 +220,9 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
 
     isRecordEdited() {
         return this.recordEdited;
+    }
+
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.ROW_KEY);
     }
 }

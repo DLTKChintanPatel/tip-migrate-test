@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
@@ -11,6 +11,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { DataSegmentDomain } from './dataSegment.domain';
 import { DataSegmentService } from './dataSegment.service';
 import { DataSegmentCommonController } from './dataSegmentCommon.controller';
+import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 
 @Component({
     selector: 'data-segment',
@@ -20,6 +21,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     dataSegmentService: DataSegmentService;
     domain: DataSegmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
+    @ViewChild('dsNavBar') dmNavBar: TipNavigationBarComponent;
 
     constructor(
         domain: DataSegmentDomain,
@@ -197,39 +199,63 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         }
     }
 
-    prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
-        }
-    }
+    // prevRecord() {
+    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+    //         this.domain.currentRecordIndex--;
+    //         this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
+    //     }
+    // }
 
-    nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
-        }
-    }
+    // nextRecord() {
+    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+    //         this.domain.currentRecordIndex++;
+    //         this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
+    //     }
+    // }
 
-    firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.setCurrentRecordIndex(0);
-            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
-        }
-    }
+    // firstRecord() {
+    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+    //         this.domain.setCurrentRecordIndex(0);
+    //         this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
+    //     }
+    // }
 
-    lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.setCurrentRecordIndex(this.domain.originalGridData.length - 1);
-            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
-        }
-    }
+    // lastRecord() {
+    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+    //         this.domain.setCurrentRecordIndex(this.domain.originalGridData.length - 1);
+    //         this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
+    //     }
+    // }
+
+    // allowPrev () {
+    //     return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.getCurrentRecordIndex() > 0 && !this.domain.disableNavigation) ? true : false;
+    // }
+
+    // allowNext () {
+    //     return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.getCurrentRecordIndex() < ( this.domain.originalGridData.length - 1 ) && !this.domain.disableNavigation) ? true : false;
+    // }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.getCurrentRecordIndex() > 0 && !this.domain.disableNavigation) ? true : false;
+        return this.domain.saveDataDisable;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.getCurrentRecordIndex() < ( this.domain.originalGridData.length - 1 ) && !this.domain.disableNavigation) ? true : false;
+        return this.domain.saveDataDisable;
+    }
+
+    hidden(): boolean {
+       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.datasegment.datasegmentlist';
+	}
+
+    navigateDsRecord(data): void {
+        this.selectDsGridRow(data)
+    }
+
+    selectDsGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.setCurrentRecordIndex(data.index);
+            this.domain.currentSelectedDataSegment = null;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+        }
     }
 }
