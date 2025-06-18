@@ -850,7 +850,7 @@ public class CorrectiveActionService extends BaseDAO {
 
 
 
-        Map<Long, List<CAListResultDTO>> resultMap = correctiveActionDAO.queryRiListPagination(
+        Map<Long, List<CAListResultDTO>> resultMap = correctiveActionDAO.queryCaListPagination(
                 userInfo.getSuppliers(),
                 userInfo.getRestrictCustomer(),
                 userInfo.getBusinessUnit(),
