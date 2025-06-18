@@ -485,6 +485,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         };
 		gridConfig.onEditingStart = (e) => {
 			$log.info('onEditingStart', e);
+			if (e.data && this.isTaskCompleted(e.data)) {
+                e.cancel = true;
+                return;
+            }
 			let currentRow = e.component.getRowIndexByKey(e.key);
 
 			if (this.selectedRowIndex !== currentRow) {
