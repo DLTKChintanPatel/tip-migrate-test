@@ -1679,8 +1679,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 	}
 
+	// If the caRecord.modLinkFrom is truthy, then that means this ca record was created from other modules.
+	// As this value is populated only when caRecord is created from other modules.
 	isLinkedDocRowEditDisabled(row: CaLinkedDocuments): boolean {
-		return this.caRecord.modLinkFrom && this.caRecord.modLinkFrom == row.modLinkFrom && this.caRecord.modLinkSn == row.modLinkSn;
+		return this.caRecord && this.caRecord.modLinkFrom 
+			&& this.caRecord.modLinkFrom === row.modLinkFrom && this.caRecord.modLinkSn === row.modLinkSn;
 	}
 
 	getCaLinkedDocumentGridConfig(): TipGridConfig<CaLinkedDocuments> {
