@@ -177,6 +177,7 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
         this.standartTextAppliesToModule = "";
         this.reassignFindFormSettings = {};
         this.allAttachmentBarComponents = [];
+        this.query = {};
         this.clearRecordSpecificDomainData();
     }
 
