@@ -391,51 +391,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }
         };
 
-        // gridConfig.onRowClick = (e) => {
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-        //         $log.info('onRowClick', e);
-        //         // standard gridDoubleClick doesn't work, as we need both single & double click.
-        //         // the only difference is whether or not we navigate to the new page
-        //         if ((self.clickTimer && self.lastRowCLickedId === e.rowIndex)) {
-        //             $log.info("rowIndex: ", e.rowIndex);
-        //             clearTimeout(self.clickTimer);
-        //             self.clickTimer = null;
-        //             self.lastRowCLickedId = e.rowIndex;
-        //             self.getDataAndGo(e.data);
-        //         } else {
-        //             self.lastRowCLickedId = e.rowIndex;
-        //             $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
-        //             self.clickTimer = setTimeout(function () {
-        //                 //single click
-        //                 $log.info("single");
-        //                 if (e.data) {
-        //                     self.domain.setSelectedListRow(e.data);
-        //                     self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-        //                     self.caRowData = e.data;
-        //                     self.caRowData.isCaViewOnly = true;
-        //                     let defer = self.getCA(self.caRowData, true);
-        //                     defer.then(data => {
-        //                         if (!data?.message || data.messageType === 'INFO') {
-        //                             self.updateDomainData(data);
-        //                         }
-
-        //                         self.caRowData.isCaViewOnly = false;
-        //                         self.setCaTypeAllowEdit();
-        //                     });
-        //                     self.changeSelectedRow(false);
-        //                 }
-        //             }, 400);
-        //         }
-        //         self.lastRowCLickedId = e.rowIndex;
-        //     }
-        // };
-        // gridConfig.onRowPrepared = (e) => {
-        //     $log.info('onRowPrepared', e);
-        //     if (e.rowType == 'data') {
-        //         self.formatRows(e);
-        //     }
-        // };
-
 
 
         gridConfig.toolbar = this.caListGridHelper.getToolBarConfig(gridConfig.columns);
