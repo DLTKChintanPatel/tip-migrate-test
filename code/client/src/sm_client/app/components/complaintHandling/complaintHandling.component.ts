@@ -171,6 +171,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.validateUnAuthorizedAccess("CHfrmChProcess502");
         this.initializeGridVariables();
 
