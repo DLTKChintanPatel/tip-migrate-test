@@ -51,7 +51,11 @@ public class GPartGroupDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(partGroup)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
+            if(partGroup.contains("%") || partGroup.contains("_")){
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partGroup", partGroup));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
+            }
         }
         if(!isNullorEmpty(partGroupDesc)){
             conditions.add(new QueryCondition(ConditionType.LIKE, "partGroupDesc", partGroupDesc));

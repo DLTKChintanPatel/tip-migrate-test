@@ -113,6 +113,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.isGridContentReadyExecuted = false;
 
         this.savedQuery = null;
+        this.domain.queryBuilderUsed = false;
         this.fromModuleScreen = "RI_ASSIGN";
         this.parentType = this;
 
@@ -262,6 +263,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         } else if(this.domain.lastQuery) {
             this.loadRIListGrid(this.domain.lastQuery);
         }
+        this.domain.queryBuilderUsed = false;
     }
 
     handleQuery($event: QueryParamsType): void {
@@ -273,6 +275,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         if (!params) {
             return;
         }
+        this.domain.queryBuilderUsed = true;
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
@@ -374,7 +377,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
-                    if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing) {
+                    if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing && this.domain.queryBuilderUsed) {
                         self.domain.modifiedRiIdentRec = {};
                         self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                     } else {

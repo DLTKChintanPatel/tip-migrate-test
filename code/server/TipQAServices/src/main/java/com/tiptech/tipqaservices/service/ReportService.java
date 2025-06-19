@@ -67,7 +67,6 @@ import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
-import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRPrintElement;
@@ -77,7 +76,7 @@ import net.sf.jasperreports.engine.JRPropertiesUtil;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReportsContext;
+import net.sf.jasperreports.engine.SimpleJasperReportsContext;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.engine.export.JRXlsExporter;
@@ -195,24 +194,6 @@ public class ReportService {
         return success;
     }
 
-    public boolean exportToPdfCustomFont(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName, String customFontName) throws JRException{
-        boolean success = false;
-
-        JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
-        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
-        String jrPropertyName = "net.sf.jasperreports.default.font.name";
-        String jrDefaultFontName = jrPropertiesUtil.getProperty(jrPropertyName);
-        jrPropertiesUtil.setProperty(jrPropertyName, customFontName);
-        try{
-            success = this.exportToPdf(jasperPrint, response, outPutFileName);
-        } catch (Exception ex){
-            logger.error(ex.getMessage(), ex);
-        } finally {
-            jrPropertiesUtil.setProperty(jrPropertyName, jrDefaultFontName);
-        }
-        return success;
-    }
-
     /**
      * Convert multiple report to pdf stream
      */
@@ -231,24 +212,6 @@ public class ReportService {
         response.setAttachment(report);
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
-        return success;
-    }
-
-    public boolean exportToPdfCustomFont(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName, String customFontName) throws JRException{
-        boolean success = false;
-
-        JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
-        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
-        String jrPropertyName = "net.sf.jasperreports.default.font.name";
-        String jrDefaultFontName = jrPropertiesUtil.getProperty(jrPropertyName);
-        jrPropertiesUtil.setProperty(jrPropertyName, customFontName);
-        try{
-            success = this.exportToPdf(jasperPrintList, response, outPutFileName);
-        } catch (Exception ex){
-            logger.error(ex.getMessage(), ex);
-        } finally {
-            jrPropertiesUtil.setProperty(jrPropertyName, jrDefaultFontName);
-        }
         return success;
     }
 
@@ -568,7 +531,8 @@ public class ReportService {
             zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
             return;
         }
-        byte[] fileBuff = new byte[1024]; //Need to be dynamic
+        // Optimized buffer size to reduce CPU spikes - increased from 1KB to 64KB
+        byte[] fileBuff = new byte[64 * 1024];
         for(int i=0; i<filesInTopFolder.length; i++) {
             if(filesInTopFolder[i].isDirectory()) {
                 convertToZipIncludingSubFolders(filesInTopFolder[i], zipOut, topLevelTempFolderPath);
@@ -1724,11 +1688,20 @@ public class ReportService {
     }
 
     public void writeToOutputStream(String filePath, byte[] data) throws IOException {
-        OutputStream outputStream = new FileOutputStream(filePath);
-        if (!isNull(data)) {
-            outputStream.write(data);
+        OutputStream outputStream = null;
+        try {
+            outputStream = new FileOutputStream(filePath);
+            if (!isNull(data)) {
+                outputStream.write(data);
+            }
+            outputStream.close();
+        } catch (FileNotFoundException fnfe) {
+            fnfe.printStackTrace(); //File does not exist
+            if (outputStream != null) {
+                outputStream.close();
+            }
+            outputStream = null;
         }
-        outputStream.close();
     }
 
     public void setJasperReportPageNumber(List<JasperPrint> jasperPrintList, String pageNumberMarker, String pageCountMarker) {

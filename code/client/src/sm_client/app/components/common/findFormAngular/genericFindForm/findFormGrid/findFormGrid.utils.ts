@@ -3,6 +3,8 @@ import { GridComponent } from "../../../../tipBasicComponents/grid/grid.componen
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
+import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
+import { Enums } from "../../../enums-angular";
 
 export class FindFormGridUtils {
     clickTimer: Date = null;
@@ -23,7 +25,19 @@ export class FindFormGridUtils {
             "allowSelectAll":       multiSelect ?  true : false,
             "selectAllMode":        'page'
         }
-    
+
+        gridConfig.paging = {
+			"enabled" : true,
+			"pageSize": 100
+        }
+
+        gridConfig.onInitialized = (e) => {
+				const state = e.component?.state();
+				if (!state.pageSize) {
+					e.component?.pageSize(100); 
+				}
+		}
+        
         let superOnContentReady = gridConfig.onContentReady;
         let isRowSelectionInitialized: boolean = false;
         gridConfig.onContentReady = (e) => {
@@ -113,9 +127,10 @@ export class FindFormGridUtils {
         return gridConfig;
     }
 
-    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams, 
-        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, 
-        onRowSelected?: Function): TipGridConfig<T> {
+    getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams, columns: TipGridColumn[], 
+        multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function, 
+        exportValidation?: { messageDialogBoxService: any, lang: any, getFindFormGridComponent: () => any }): TipGridConfig<T> {
+		const gridComp = new GridComponent();
         const config = gridComp.getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
 
@@ -127,6 +142,51 @@ export class FindFormGridUtils {
 				superOnSelectionChanged(e);
 			}
 		};
+
+        // Add export validation if provided
+        if (exportValidation) {
+            config.onExporting = (e) => {
+                console.log('Export event object:', e);
+                console.log('All event properties:', Object.keys(e));
+                console.log('Component export options:', e.component.option('export'));
+                const gridInstance = e.component;
+                const dataSource = gridInstance.getDataSource();
+                const totalItems = dataSource ? dataSource.totalCount() : 0;
+                const selectedRowKeys = gridInstance.getSelectedRowKeys();
+
+                // Check for "Export All Data" with no data
+                if (!e.selectedRowsOnly && totalItems === 0) {
+                    const warningMessage = exportValidation.lang.NO_DATA_TO_EXPORT ||
+                        "There is no data to be exported. Please adjust filters or query and try again.";
+                    exportValidation.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                    e.cancel = true;
+                    return;
+                }
+
+                // Check for "Export Selected Rows" with no selection
+                if (e.selectedRowsOnly && selectedRowKeys.length === 0) {
+                    const noSelectionMessage = exportValidation.lang.NO_RECORDS_SELECTED ||
+                        "No records selected. Please select at least one row or use 'Export All Data' instead.";
+                    exportValidation.messageDialogBoxService.show(noSelectionMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                    e.cancel = true;
+                    return;
+                }
+
+                // Set the grid component's isExporting flag
+                const findFormGridComponent = exportValidation.getFindFormGridComponent();
+                if (findFormGridComponent && findFormGridComponent.dataGrid) {
+                    findFormGridComponent.dataGrid.isExporting = true;
+                }
+
+                // Call the standard export handler
+                GridHelper.handleExporting(e, (value) => {
+                    const findFormGridComponent = exportValidation.getFindFormGridComponent();
+                    if (findFormGridComponent && findFormGridComponent.dataGrid) {
+                        findFormGridComponent.dataGrid.isExporting = value;
+                    }
+                });
+            };
+        }
 
         return config;
     }
