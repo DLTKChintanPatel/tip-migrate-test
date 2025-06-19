@@ -129,6 +129,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long attachGrpChangeComments;
 
     private String nextWorkCenter;
+    private Long totalCount;
     
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
@@ -902,5 +903,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setNextWorkCenter(String nextWorkCenter) {
         this.nextWorkCenter = nextWorkCenter;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 }

@@ -443,6 +443,15 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
+    public String getPaginatedResultsQueryStringWithWhereClause(String finalResultCte, String aliasName, String whereClause) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT " + aliasName + ".*, \n");
+        sql.append(" COUNT(*) OVER () AS TotalCount \n");
+        sql.append(" FROM " + finalResultCte + " " + aliasName + getNolockString());
+        sql.append(" WHERE " + whereClause + "\n");
+        return sql.toString();
+    }
+
     public void updateEnumWithCustomFields(List<SelectDTO> selectDTOList) {
         for (SelectDTO entry: selectDTOList) {
             String[] dbProperties = entry.getDbField().split("\\.");

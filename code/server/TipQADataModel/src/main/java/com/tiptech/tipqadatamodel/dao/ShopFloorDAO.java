@@ -15,9 +15,9 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
-import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.enums.TraceableItemRecodColumns;
+import com.tiptech.tipqadatamodel.enums.WorkOrderRecordColumns;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -73,6 +73,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -80,6 +81,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -129,26 +131,140 @@ public class ShopFloorDAO extends BaseDAO {
     @Autowired
     PaginationUtilDAO paginationUtilDAO;
 
-    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer,
-                                                    QueryOptionsDTO qOptions, String rStatus, int limit, String showBatchOp ) {
-        List<SFEWorkOrderDTO> response = new ArrayList<>();
+    @Autowired
+    private ExportLicenseDAO exportLicenseDAO;
+
+    public Map<Long, List<SFEWorkOrderDTO>> getWorkOrderPaginationList ( String loginId, List<String> businessUnitList, String customer,
+                                                    QueryOptionsDTO qOptions, String rStatus, String showBatchOp,
+                                                    boolean applyPagination, Map<String, String> loadOptions, Boolean exportingData ) {
+        Map<Long, List<SFEWorkOrderDTO>> resultMap = new HashMap<>();
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        Long totalCount = 0L;
+        String filterString = "";
+
+        if(loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
+
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        if (loadOptions.containsKey("filter")) {
+            Map<String, Map<String,String>> columnMapping = WorkOrderRecordColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        }
+        if (applyPagination && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (applyPagination && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
         String projectsql = getProjectSql(loginId, businessUnitList );
-
         StringBuilder sb = new StringBuilder( 4092 );
-        prepareWorkOrderListQuery(sb, false, showBatchOp);
-        addSfeWorkOrderQueryConditionsAndJoins(sb, rStatus, customer, projectsql, qOptions);
-        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n");
+        sb.append("With  ");
+        getSfeWorkOrderPaginationCTE(sb, filterString, showBatchOp,
+                rStatus, qOptions, customer, loginId, businessUnitList, sortOptions, null, true);
 
+        if(applyPagination && exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sb);
+        }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
 
-        setCommonWorkOrderQueryParameters(query, loginId, businessUnitList, customer, rStatus, limit, projectsql);
+        setCommonWorkOrderQueryParametersForPagination(query, loginId, businessUnitList, customer, rStatus, projectsql, false);
         setSfeWorkOrderQueryParameters(query, qOptions);
+        if(applyPagination && exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
 
+        List<SFEWorkOrderDTO> response;
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, false);
+        response = convertWorkOrderListRawQueryResult(qlist, true);
+        totalCount = response.size() > 0 ? response.get(0).getTotalCount() : 0;
+        resultMap.put(totalCount, response);
+        return resultMap;
+    }
 
-        return response;
+    public void getSfeWorkOrderPaginationCTE(StringBuilder sb, String filterString, String showBatchOp, String rStatus,
+                                                QueryOptionsDTO qOptions, String customer, String loginId,
+                                                 List<String> businessUnitList, ArrayList<Pair<String, String>> sortOptions,
+                                             String finalCTE, boolean addOrderBy) {
+        String lockString = "";
+        String currentDate = "";
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+        String projectsql = getProjectSql(loginId, businessUnitList );
+        CteQueryResponseDTO businessUnitsCte = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+        sb.append(businessUnitsCte.getQueryString() + ",");
+        CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
+        sb.append(countryCodesByLoginIdCte.getQueryString() + ",");
+        CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "IP_RECORD", "PART_NUMBER", false, businessUnitsCte.getCteName());
+        sb.append(itemMasterCte.getQueryString() + ",");
+        CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
+        sb.append(securityGroupCte.getQueryString() + ",");
+        CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+        sb.append(exportControlActiveCte.getQueryString() + ",");
+        CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
+        sb.append(exportLicenseCte.getQueryString() + ",");
+        String initialSFEListCte = "InitialSFEListCTE";
+        prepareWorkOrderPaginationListQuery(sb, false, showBatchOp, initialSFEListCte);
+        addSfeWorkOrderQueryConditionsAndJoinsForPagination(sb, rStatus, customer, projectsql, qOptions, filterString);
+        sb.append(" )");
+        CteQueryResponseDTO initialSFEListCTE = new CteQueryResponseDTO(sb.toString(), initialSFEListCte);
+        sb.append(",");
+
+        CteQueryResponseDTO exportUnrestrictedInspectionListCte = getWorkOrderListAfterFilteringExportUnrestrictedCTE(lockString, initialSFEListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
+                securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
+
+        sb.append(exportUnrestrictedInspectionListCte.getQueryString() + "\n");
+        if (finalCTE != null) {
+            sb.append(", " + finalCTE + " AS ( \n");
+        }
+        final String queryAlias = "SWO";
+        sb.append(paginationUtilDAO.getPaginatedResultsQueryString(exportUnrestrictedInspectionListCte.getCteName(), queryAlias));
+
+        if (addOrderBy && isListNullOrEmpty(sortOptions)) {
+            sb.append(" ORDER BY " + queryAlias + ".G_WORK_ORDERS_PK DESC \n");
+        } else if(addOrderBy) {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = WorkOrderRecordColumns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sb.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0));
+                sb.append("\n");
+            }
+        }
+        if (finalCTE != null) {
+            sb.append(") \n");
+        }
+    }
+
+    public CteQueryResponseDTO getWorkOrderListAfterFilteringExportUnrestrictedCTE(String lockString, String sfeListResultCte,
+                                                                                    String itemMasterInfoCte, String exportControlActiveCte, String securityGroupCte, String countryCodesByLoginIdCte, String exportLicenseCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "SFEListAfterFilteringExportUnrestrictedCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT workOrder.* \n");
+        sql.append("    FROM " + sfeListResultCte + " workOrder " + lockString + "\n");
+        sql.append("    LEFT JOIN " + itemMasterInfoCte + " IMI " + lockString + " ON (workOrder.PART_NUMBER = IMI.PART_NUMBER) \n");
+        sql.append("    CROSS APPLY " + exportControlActiveCte + " ECA " + lockString + " \n");
+        sql.append("    WHERE  1 = 1 \n");
+        // apply export control and proprietary logic
+        sql.append(" AND " + exportLicenseDAO.filterExportUnrestrictedQueryString(lockString, "IMI",
+                exportControlActiveCte, securityGroupCte, countryCodesByLoginIdCte, exportLicenseCte));
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
     public List<SFEWorkOrderDTO> getWorkOrderListForDashboardQuery ( String loginId, List<String> businessUnitList,
@@ -163,7 +279,8 @@ public class ShopFloorDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder( 4092 );
         boolean shouldFetchStepSn = req.getIsFromDashboard() && req.isShowRouteOperations();
-        prepareWorkOrderListQuery(sb, shouldFetchStepSn, null);
+        sb.append("WITH \n");
+        prepareWorkOrderListQuery(sb, shouldFetchStepSn, null, null);
         if (isActionItemQuery) {
             addSfeWorkOrderDashboardJoinsForActionItem(sb);
         } else if (isWitnessQuery) {
@@ -200,7 +317,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn);
+        response = convertWorkOrderListRawQueryResult(qlist, false);
 
         return response;
     }
@@ -210,9 +327,144 @@ public class ShopFloorDAO extends BaseDAO {
         return projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
     }
 
+    private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp, String cteName) {
+        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
+        sb.append(addSerialTransactionQuery(false));
+        if (cteName != null) {
+            sb.append("," + cteName + " AS (\n");
+        }
+        sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
+        sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
+        sb.append( "SFE_PRIORITY.PRIORITY, \n" );
+        sb.append( "G_WORK_ORDERS.SN_PATTERN, \n" );
+        sb.append( "G_WORK_ORDERS.ADDDATE, \n" );
+        sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.CONTRACT, \n" );
+        sb.append( "G_WORK_ORDERS.ORDER_QTY, \n" );
+        sb.append( "G_WORK_ORDERS.SCH_COMPLETE_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.PLANNER, \n" );
+        sb.append( "G_WORK_ORDERS.SUBJOB_NUM, \n" );
+        sb.append( "G_WORK_ORDERS.CUSTOMER_ID, \n" );
+        sb.append( "G_WORK_ORDERS.WO_OFFSET, \n" );
+        sb.append( "G_WORK_ORDERS.PART_STD_COST, \n" );
+        sb.append( "G_WORK_ORDERS.ACTUAL_COST, \n" );
+        sb.append( "G_WORK_ORDERS.TOTAL_INCURRED_COST, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.ACCT_CLASS_CODE, \n" );
+        sb.append( "G_WORK_ORDERS.CONFIG_EFF_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.BOM_CONFIG_ID, \n" );
+        sb.append( "G_WORK_ORDERS.PRODUCT_GROUP, \n" );
+        sb.append( "G_WORK_ORDERS.PRODUCT_SUBGROUP, \n" );
+        sb.append( "G_WORK_ORDERS.FRACAS_IDENTIFIER, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_SUPERVISOR, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED, \n" );
+        sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n" );
+        sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n" );
+        sb.append( "G_WORK_ORDERS.DATE_MODIFIED_ROUTING, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTING_FROM_HOST, \n" );
+        sb.append( "G_WORK_ORDERS.MRP_ROUTE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.REPAIR_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.HOST_ORGANIZATION, \n" );
+        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
+        sb.append( "G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n" );
+        sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
+        sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
+        sb.append( ") WO_SERIAL_COUNT, \n" );
+        sb.append( "G_WORK_ORDERS.WAREHOUSE, \n" );
+        sb.append( "G_ITEM_MASTER.FACTORY_CODE, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n" );
+        sb.append( "G_ITEM_MASTER.PART_FAMILY, \n" );
+        sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
+        sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
+        sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
+        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
+        sb.append( "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT_ID, \n" );
+        sb.append( "G_WORK_ORDERS.TASK_ID, \n" );
+        sb.append( "G_WORK_ORDERS.PLANNING_GROUP, \n" );
+        sb.append( "G_PROJECT_TASK.TASK_NAME, \n" );
+        sb.append( "G_WORK_ORDERS.ALTERNATE, \n" );
+        sb.append( "G_WORK_ORDERS.LOT_CODE, \n" );
+        sb.append(" G_PROJECT.PRIORITY_RATING, \n ");
+        sb.append(" SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
+        sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
+        sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER, \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n ");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
+        sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
+        sb.append(" G_PROJECT.PROJECT_DESC, \n ");
+        sb.append(" sth.NEXT_OPERATION, \n"); // sth = SERIAL_TRANS_HIST table
+        sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+        if (loadAdditionalField) {
+            sb.append("  gwoos.STEP_SN, \n");
+        }
+        // open Nc Count
+        sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
+        sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER \n" );
+
+        sb.append( "FROM G_WORK_ORDERS \n" );
+
+        sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER " +
+                "AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER " +
+                "AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "LEFT JOIN G_PROJECT_TASK ON G_PROJECT_TASK.PROJECT_ID = G_WORK_ORDERS.PROJECT_ID " +
+                "AND G_PROJECT_TASK.TASK_ID = G_WORK_ORDERS.TASK_ID AND G_PROJECT_TASK.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
+        sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY " +
+                "AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:buList) \n");
+        sb.append( "LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER " +
+                "AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION " +
+                "AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append(addSerialTransactionQuery(true));
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false, null));
+        if("T".equals(showBatchOp)) {
+            sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString()+" ON " +
+                    "gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                    "AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
+                    "AND gwoos.OPERATION_STATUS IN ('W', 'S', 'A')  \n" );
+            sb.append( "INNER JOIN G_OPERATION_HIST G_OPERATION_HIST ON " +
+                    "G_OPERATION_HIST.G_OPERATION_HIST_PK = gwoos.G_OPERATION_HIST_PK \n" );
+            sb.append( "INNER JOIN G_OPERATION_EXT ON G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE " +
+                    "AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT " +
+                    "AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION " +
+                    "AND "+ workOrderDao.getWorkOrderOperationExtConditionForOpGroup() + " \n" );
+
+        }
+    }
+
     private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp) {
         sb.append("WITH \n");
-        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false));
+        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
         sb.append(addSerialTransactionQuery(false));
         sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
@@ -327,7 +579,145 @@ public class ShopFloorDAO extends BaseDAO {
                 "AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION " +
                 "AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append(addSerialTransactionQuery(true));
-        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false));
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false, null));
+        if("T".equals(showBatchOp)) {
+            sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString()+" ON " +
+                    "gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                    "AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT " +
+                    "AND gwoos.OPERATION_STATUS IN ('W', 'S', 'A')  \n" );
+            sb.append( "INNER JOIN G_OPERATION_HIST G_OPERATION_HIST ON " +
+                    "G_OPERATION_HIST.G_OPERATION_HIST_PK = gwoos.G_OPERATION_HIST_PK \n" );
+            sb.append( "INNER JOIN G_OPERATION_EXT ON G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE " +
+                    "AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT " +
+                    "AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION " +
+                    "AND "+ workOrderDao.getWorkOrderOperationExtConditionForOpGroup() + " \n" );
+
+        }
+    }
+
+    private void prepareWorkOrderPaginationListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp, String cteName) {
+        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
+        sb.append(addSerialTransactionQuery(false));
+        sb.append(",SerialCounts AS (\n");
+        sb.append( " SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " GROUP BY WORK_ORDER, BUSINESS_UNIT \n" );
+        sb.append(")\n");
+        if (cteName != null) {
+            sb.append("," + cteName + " AS (\n");
+        }
+        sb.append( "SELECT DISTINCT G_WORK_ORDERS.G_WORK_ORDERS_PK, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER, \n" );
+        sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
+        sb.append( "SFE_PRIORITY.PRIORITY, \n" );
+        sb.append( "G_WORK_ORDERS.SN_PATTERN, \n" );
+        sb.append( "G_WORK_ORDERS.ADDDATE, \n" );
+        sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.CONTRACT, \n" );
+        sb.append( "G_WORK_ORDERS.ORDER_QTY, \n" );
+        sb.append( "G_WORK_ORDERS.SCH_COMPLETE_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.PLANNER, \n" );
+        sb.append( "G_WORK_ORDERS.SUBJOB_NUM, \n" );
+        sb.append( "G_WORK_ORDERS.CUSTOMER_ID, \n" );
+        sb.append( "G_WORK_ORDERS.WO_OFFSET, \n" );
+        sb.append( "G_WORK_ORDERS.PART_STD_COST, \n" );
+        sb.append( "G_WORK_ORDERS.ACTUAL_COST, \n" );
+        sb.append( "G_WORK_ORDERS.TOTAL_INCURRED_COST, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.ACCT_CLASS_CODE, \n" );
+        sb.append( "G_WORK_ORDERS.CONFIG_EFF_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.BOM_CONFIG_ID, \n" );
+        sb.append( "G_WORK_ORDERS.PRODUCT_GROUP, \n" );
+        sb.append( "G_WORK_ORDERS.PRODUCT_SUBGROUP, \n" );
+        sb.append( "G_WORK_ORDERS.FRACAS_IDENTIFIER, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_SUPERVISOR, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED, \n" );
+        sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n" );
+        sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n" );
+        sb.append( "G_WORK_ORDERS.DATE_MODIFIED_ROUTING, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTING_FROM_HOST, \n" );
+        sb.append( "G_WORK_ORDERS.MRP_ROUTE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.REPAIR_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.HOST_ORGANIZATION, \n" );
+        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
+        sb.append( "G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n" );
+        sb.append( "sc.WO_SERIAL_COUNT, \n" );
+        sb.append( "G_WORK_ORDERS.WAREHOUSE, \n" );
+        sb.append( "G_ITEM_MASTER.FACTORY_CODE, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n" );
+        sb.append( "G_ITEM_MASTER.PART_FAMILY, \n" );
+        sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
+        sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
+        sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
+        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
+        sb.append( "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT_ID, \n" );
+        sb.append( "G_WORK_ORDERS.TASK_ID, \n" );
+        sb.append( "G_WORK_ORDERS.PLANNING_GROUP, \n" );
+        sb.append( "G_PROJECT_TASK.TASK_NAME, \n" );
+        sb.append( "G_WORK_ORDERS.ALTERNATE, \n" );
+        sb.append( "G_WORK_ORDERS.LOT_CODE, \n" );
+        sb.append(" G_PROJECT.PRIORITY_RATING, \n ");
+        sb.append(" SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
+        sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY, \n ");
+        sb.append(" G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER, \n ");
+        sb.append(" G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n ");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
+        sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
+        sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
+        sb.append(" G_PROJECT.PROJECT_DESC, \n ");
+        sb.append(" sth.NEXT_OPERATION, \n"); // sth = SERIAL_TRANS_HIST table
+        sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n");
+        sb.append(" SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+        if (loadAdditionalField) {
+            sb.append("  gwoos.STEP_SN, \n");
+        }
+        // open Nc Count
+        sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
+        sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER \n" );
+
+        sb.append( "FROM G_WORK_ORDERS \n" );
+
+        sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER " +
+                "AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER " +
+                "AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "LEFT JOIN G_PROJECT_TASK ON G_PROJECT_TASK.PROJECT_ID = G_WORK_ORDERS.PROJECT_ID " +
+                "AND G_PROJECT_TASK.TASK_ID = G_WORK_ORDERS.TASK_ID AND G_PROJECT_TASK.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
+        sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY " +
+                "AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:buList) \n");
+        sb.append( "LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER " +
+                "AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION " +
+                "AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sb.append(addSerialTransactionQuery(true));
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false, null));
         if("T".equals(showBatchOp)) {
             sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString()+" ON " +
                     "gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
@@ -368,6 +758,35 @@ public class ShopFloorDAO extends BaseDAO {
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
             sb.append( "\n" );
+        }
+    }
+
+    private void addSfeWorkOrderQueryConditionsAndJoinsForPagination(StringBuilder sb, String rStatus, String customer, String projectsql,
+                                                        QueryOptionsDTO qOptions, String filterString) {
+        for ( String join : qOptions.getJoins() ) {
+            sb.append( join );
+            sb.append( "\n" );
+        }
+        addCommonQueryConditionsAndJoins(sb, rStatus, customer, projectsql);
+
+        Map<String, Boolean> offlineQuery = qOptions.getOfflineNonDbFilter();
+        if(offlineQuery.get("OFFLINE_NC_COUNT_FILTER") != null) {
+            boolean includeOpenNcOnly = offlineQuery.get("OFFLINE_NC_COUNT_FILTER");
+            if (includeOpenNcOnly) {
+                sb.append(" AND onc.OPEN_COUNT > 0 \n");
+            } else {
+                sb.append(" AND onc.OPEN_COUNT = 0 \n");
+            }
+        }
+        for ( String crit : qOptions.getCriteria() ) {
+            sb.append( crit );
+            sb.append( "\n" );
+        }
+
+        if(!filterString.isEmpty()){
+            sb.append(" AND ( \n");
+            sb.append(filterString);
+            sb.append(" )\n");
         }
     }
 
@@ -515,6 +934,22 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
+    private void setCommonWorkOrderQueryParametersForPagination(NativeQuery query, String loginId, List<String> businessUnitList, String customer,
+                                                   String rStatus, String projectsql, boolean isFromDashboard) {
+        String busUnit = businessUnitList.get( 0 );
+        query.setParameterList( "buList", businessUnitList );
+        if ( StringUtils.isNotEmpty( customer ) ) {
+            query.setParameter( "customerId", customer );
+        }
+        if ( !isNullorEmpty( rStatus ) ) {
+            query.setParameter( "rStatus", rStatus );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) || !isFromDashboard) {
+            query.setParameter( "loginId", loginId );
+            query.setParameter( "businessUnit", busUnit );
+        }
+    }
+
     private void setSfeWorkOrderQueryParameters(NativeQuery query, QueryOptionsDTO qOptions) {
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
@@ -526,11 +961,14 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    private List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField) {
+    public List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean setWorkOrderPK) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         for ( Object item[] : qlist ) {
             int index = 0;
             SFEWorkOrderDTO dto = new SFEWorkOrderDTO();
+            if ( setWorkOrderPK ) {
+                dto.setGWorkOrderPk((((Number) item[index++]).longValue()));
+            }
             dto.setWorkOrder( (String) item[index++] );
             dto.setPartNumber( (String) item[index++] );
             dto.setPartRevision( (String) item[index++] );
@@ -677,11 +1115,6 @@ public class ShopFloorDAO extends BaseDAO {
                 dto.setNextSubStepOrder(((BigDecimal) item[index]).longValue());
             }
             index++;
-
-            if (loadAdditionalField) {
-                dto.setStepSn(item[index] == null ? 0L : ((BigDecimal)item[index]).longValue());
-                index++;
-            }
             dto.setOpenNcCount(( item[index] != null ) ? new BigDecimal( ( (Number) item[index]).toString() ) : BigDecimal.ZERO);
             index++;
             dto.setChangeCommentsMtsn(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
@@ -689,120 +1122,109 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setAttachGrpChangeComments(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
             index ++;
             dto.setNextWorkCenter((String) item[index]);
+            index++;
+            if (index < item.length && !isNull(item[index])) {
+                dto.setTotalCount(((Number) item[index]).longValue());
+            }
             response.add( dto );
         }
         return response;
     }
 
-    public List<SFETraceableItemDTO> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, int limit ) {
+    public Map<Long, List<SFETraceableItemDTO>> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, Map<String, String> loadOptions, Boolean exportingData ) {
         List<SFETraceableItemDTO> response = new ArrayList<>();
+        Map<Long, List<SFETraceableItemDTO>> resultMap = new HashMap<>();
+        String busUnit = businessUnitList.get(0);
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
 
-        String busUnit = businessUnitList.get( 0 );
-        String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
-
-        StringBuilder sb = new StringBuilder( 4092 );
-        sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
-        sb.append( "SFE_PRIORITY.PRIORITY, \n" );
-        sb.append( "SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE, \n" );
-        sb.append( "G_WORK_ORDERS.SCH_COMPLETE_DATE, \n" );
-        sb.append( "SN_TRANS_CURR.SERIALNUM, \n" );
-        sb.append( "SN_TRANS_CURR.OPERATOR, \n" );
-        sb.append( "SN_TRANS_CURR.OPDATETIME, \n" );
-        sb.append( "SN_TRANS_CURR.PART_NUMBER, \n" );
-        sb.append( "SN_TRANS_CURR.PART_REVISION, \n" );
-        sb.append( "SN_TRANS_CURR.LAST_OPERATION, \n" );
-        sb.append( "SN_TRANS_CURR.STEP_ORDER, \n" );
-        sb.append( "SN_TRANS_CURR.STEP_ORDER_SUB, \n" );
-        sb.append( "SN_TRANS_CURR.NEXT_OPERATION, \n" );
-        sb.append( "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n" );
-        sb.append( "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB, \n" );
-        sb.append( "SN_TRANS_CURR.WORK_CENTER, \n" );
-        sb.append( "SN_TRANS_CURR.FACTORY_CODE, \n" );
-        sb.append( "SN_TRANS_CURR.LOCATE_CODE, \n" );
-        sb.append( "SN_TRANS_CURR.PASS_FAIL, \n" );
-        sb.append( "SN_TRANS_CURR.NCSN, \n" );
-        sb.append( "SN_TRANS_CURR.REVISION, \n" );
-        sb.append( "SN_TRANS_CURR.WHO_MODIFIED, \n" );
-        sb.append( "SN_TRANS_CURR.DATE_MODIFIED, \n" );
-        sb.append( "SN_TRANS_CURR.STORED_UID, \n" );
-        sb.append( "SN_TRANS_CURR.CONCATENATED_UID, \n" );
-        sb.append( "G_ITEM_MASTER.ITEM_TYPE, \n" );
-        sb.append( "G_WORK_ORDERS.PROJECT, \n" );
-        sb.append( "G_WORK_ORDERS.ORDER_QTY, \n" );
-        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
-        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,  \n" );
-        sb.append( "G_WORK_ORDERS.PLANNER, \n" );
-        sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
-        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
-        sb.append( "SN_TRANS_CURR.LINE_QTY, \n" );
-        sb.append( "SN_TRANS_CURR.HEAT_CODE, \n" );
-        sb.append( "SN_TRANS_CURR.DATE_CODE, \n" );
-        sb.append( "SN_TRANS_CURR.LOT_CODE, \n" );
-        sb.append( "SN_TRANS_CURR.TRACE_CODE, \n" );
-        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
-        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
-        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
-        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
-        sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
-        sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
-        sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
-        sb.append( " FROM G_SERIAL_ASSIGN \n" );
-        sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
-        sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
-        sb.append( ") WO_SERIAL_COUNT,  \n" );
-        sb.append( "G_ITEM_MASTER.PART_FAMILY, \n" );
-        sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
-        sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
-        sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
-        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
-        sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
-        sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
-        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
-        sb.append( "G_WORK_ORDERS.ROUTE_NUMBER, \n" );
-        sb.append( "G_PROJECT.PROJECT_DESC, \n" );
-        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER \n" );
-        sb.append( "FROM SN_TRANS_CURR \n" );
-        sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
-        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
-        sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
-        sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
-        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
-        for ( String join : qOptions.getJoins() ) {
-            sb.append( join );
-            sb.append( "\n" );
-        }
-        sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
-        sb.append( "AND SN_TRANS_CURR.BUSINESS_UNIT in (:buList) \n" );
-        if ( StringUtils.isNotEmpty( customer ) ) {
-            sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
-        }
-        if ( StringUtils.isNotEmpty( projectsql ) ) {
-            sb.append( projectsql );
-            sb.append( " \n" );
-        }
-        for ( String crit : qOptions.getCriteria() ) {
-            sb.append( crit );
-            sb.append( "\n" );
+        if(loadOptions == null) {
+            loadOptions = new HashMap<>();
         }
 
-        sb.append( "ORDER BY SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE DESC, G_WORK_ORDERS.SCH_COMPLETE_DATE ASC, G_WORK_ORDERS.WORK_ORDER ASC \n" );
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        if (loadOptions.containsKey("filter")) {
+            Map<String, Map<String,String>> columnMapping = TraceableItemRecodColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
 
-        logger.debug( sb.toString() );
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("With  ");
+        CteQueryResponseDTO businessUnitsCte = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+        sql.append(businessUnitsCte.getQueryString() + ",");
+        CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
+        sql.append(countryCodesByLoginIdCte.getQueryString() + ",");
+        CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "IP_RECORD", "PART_NUMBER", false, businessUnitsCte.getCteName());
+        sql.append(itemMasterCte.getQueryString() + ",");
+        CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
+        sql.append(securityGroupCte.getQueryString() + ",");
+        CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+        sql.append(exportControlActiveCte.getQueryString() + ",");
+        CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
+        sql.append(exportLicenseCte.getQueryString() + ",");
+
+        CteQueryResponseDTO initialTraceableItemListCTE = getBaseTraceableItemCTE("TraceableItemCTE", busUnit, loginId, customer, qOptions, filterString);
+        sql.append(initialTraceableItemListCTE.getQueryString() + ",");
+
+        CteQueryResponseDTO exportUnrestrictedTraceableItemListCte = getTraceableItemListAfterFilteringExportUnrestrictedCTE(lockString, initialTraceableItemListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
+                securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
+
+        sql.append(exportUnrestrictedTraceableItemListCte.getQueryString() + "\n");
+
+        final String queryAlias = "PR";
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(exportUnrestrictedTraceableItemListCte.getCteName(), queryAlias));
+
+        //sb.append( "ORDER BY SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE DESC, G_WORK_ORDERS.SCH_COMPLETE_DATE ASC, G_WORK_ORDERS.WORK_ORDER ASC \n" );
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append(" ORDER BY " + queryAlias + ".G_WORK_ORDERS_PK DESC \n");
+        } else {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = TraceableItemRecodColumns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
+                sql.append("\n");
+            }
+        }
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+       // logger.debug( sb.toString() );
         Session session = sessionFactory.getCurrentSession();
 
-        NativeQuery query = session.createNativeQuery( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
 
         query.setParameterList( "buList", businessUnitList );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
         }
-        if ( StringUtils.isNotEmpty( projectsql ) ) {
-            query.setParameter( "loginId", loginId );
-            query.setParameter( "businessUnit", busUnit );
-        }
-        if (limit > 0) {
-            query.setMaxResults(limit);
-        }
+        query.setParameter( "loginId", loginId );
+        query.setParameter( "businessUnit", busUnit );
+
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList( key, vars.get( key ) );
@@ -810,6 +1232,13 @@ public class ShopFloorDAO extends BaseDAO {
         Map<String, Date> dates = qOptions.getDates();
         for ( String key : dates.keySet() ) {
             query.setParameter( key, dates.get( key ) );
+        }
+
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
         }
 
         List<Object[]> qlist = query.list();
@@ -898,10 +1327,129 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setRouteNumber(isNull(item[53]) ? 1L : ((BigDecimal) item[53]).longValue());
             dto.setProjectDesc((String) item[54]);
             dto.setNextWorkCenter((String) item[55]);
+            dto.setGWorkOrderPk(((BigDecimal) item[56]).longValue());
+            totalCount = ((Number) item[57]).longValue();
             response.add( dto );
         }
+        resultMap.put(totalCount, response);
+        return resultMap;
+    }
 
-        return response;
+    public CteQueryResponseDTO getTraceableItemListAfterFilteringExportUnrestrictedCTE(String lockString, String traceableItemListResultCte,
+                                                                                    String itemMasterInfoCte, String exportControlActiveCte, String securityGroupCte, String countryCodesByLoginIdCte, String exportLicenseCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "TraceableItemListAfterFilteringExportUnrestrictedCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT traceableItem.* \n");
+        sql.append("    FROM " + traceableItemListResultCte + " traceableItem " + lockString + "\n");
+        sql.append("    LEFT JOIN " + itemMasterInfoCte + " IMI " + lockString + " ON (traceableItem.PART_NUMBER = IMI.PART_NUMBER) \n");
+        sql.append("    CROSS APPLY " + exportControlActiveCte + " ECA " + lockString + " \n");
+        sql.append("    WHERE  1 = 1 \n");
+        // apply export control and proprietary logic
+        sql.append(" AND " + exportLicenseDAO.filterExportUnrestrictedQueryString(lockString, "IMI",
+                exportControlActiveCte, securityGroupCte, countryCodesByLoginIdCte, exportLicenseCte));
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public CteQueryResponseDTO getBaseTraceableItemCTE(String cteName, String busUnit, String loginId, String customer, QueryOptionsDTO qOptions, String filterString) {
+        String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
+
+        StringBuilder sb = new StringBuilder( 4092 );
+        sb.append(" SerialCounts AS (\n");
+        sb.append( " SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " GROUP BY WORK_ORDER, BUSINESS_UNIT \n" );
+        sb.append(")\n");
+        sb.append("," + cteName + " AS (\n");
+        sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
+        sb.append( "SFE_PRIORITY.PRIORITY, \n" );
+        sb.append( "SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE, \n" );
+        sb.append( "G_WORK_ORDERS.SCH_COMPLETE_DATE, \n" );
+        sb.append( "SN_TRANS_CURR.SERIALNUM, \n" );
+        sb.append( "SN_TRANS_CURR.OPERATOR, \n" );
+        sb.append( "SN_TRANS_CURR.OPDATETIME, \n" );
+        sb.append( "SN_TRANS_CURR.PART_NUMBER, \n" );
+        sb.append( "SN_TRANS_CURR.PART_REVISION, \n" );
+        sb.append( "SN_TRANS_CURR.LAST_OPERATION, \n" );
+        sb.append( "SN_TRANS_CURR.STEP_ORDER, \n" );
+        sb.append( "SN_TRANS_CURR.STEP_ORDER_SUB, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_OPERATION, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB, \n" );
+        sb.append( "SN_TRANS_CURR.WORK_CENTER, \n" );
+        sb.append( "SN_TRANS_CURR.FACTORY_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.LOCATE_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.PASS_FAIL, \n" );
+        sb.append( "SN_TRANS_CURR.NCSN, \n" );
+        sb.append( "SN_TRANS_CURR.REVISION, \n" );
+        sb.append( "SN_TRANS_CURR.WHO_MODIFIED, \n" );
+        sb.append( "SN_TRANS_CURR.DATE_MODIFIED, \n" );
+        sb.append( "SN_TRANS_CURR.STORED_UID, \n" );
+        sb.append( "SN_TRANS_CURR.CONCATENATED_UID, \n" );
+        sb.append( "G_ITEM_MASTER.ITEM_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.ORDER_QTY, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,  \n" );
+        sb.append( "G_WORK_ORDERS.PLANNER, \n" );
+        sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
+        sb.append( "SN_TRANS_CURR.LINE_QTY, \n" );
+        sb.append( "SN_TRANS_CURR.HEAT_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.DATE_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.LOT_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.TRACE_CODE, \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
+        sb.append( "sc.WO_SERIAL_COUNT, \n" );
+        sb.append( "G_ITEM_MASTER.PART_FAMILY, \n" );
+        sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
+        sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
+        sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
+        sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_NUMBER, \n" );
+        sb.append( "G_PROJECT.PROJECT_DESC, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER, \n" );
+        sb.append( "G_WORK_ORDERS.G_WORK_ORDERS_PK \n" );
+        sb.append( "FROM SN_TRANS_CURR \n" );
+        sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
+        sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
+        sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        for ( String join : qOptions.getJoins() ) {
+            sb.append( join );
+            sb.append( "\n" );
+        }
+        sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
+        sb.append( "AND SN_TRANS_CURR.BUSINESS_UNIT in (:buList) \n" );
+        if ( StringUtils.isNotEmpty( customer ) ) {
+            sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            sb.append( projectsql );
+            sb.append( " \n" );
+        }
+        for ( String crit : qOptions.getCriteria() ) {
+            sb.append( crit );
+            sb.append( "\n" );
+        }
+
+        if(!filterString.isEmpty()){
+            sb.append(" AND ( \n");
+            sb.append(filterString);
+            sb.append(" )\n");
+        }
+        sb.append(")");
+        return new CteQueryResponseDTO(sb.toString(), cteName);
     }
 
     public SpecificInstructionQueryResponseDTO getSpecificInstructionQueryResult ( SFEInstructionDataRequestDTO request, List<String> businessUnits ) {
