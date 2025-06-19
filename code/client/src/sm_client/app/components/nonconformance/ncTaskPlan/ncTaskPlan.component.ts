@@ -144,6 +144,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     mapSource: DataSource;
     assignToChangedTaskPlanList: TaskPlanEmailRequestDTO = {ncTaskPlans: []};
     ncTaskPlanListBeforeSendingEmail: NcTaskPlanExtended[] = [];
+    islastSelectedTypeOpen: boolean;
+    editableColumns: string[] = [];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
@@ -359,6 +361,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 clickedCell.component.selectRows(clickedCell.key, false);
                 this.selectTask = true;
                 this.rowData = clickedCell.key;
+                GridHelper.addRemoveReadOnly(clickedCell, this.editableColumns, (data) => this.isTaskInspectionComplete(data));
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -438,6 +441,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
             let promise: Promise<void>;
 
+            this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
+                e,
+                (row) => this.isTaskInspectionComplete(row),
+                this.islastSelectedTypeOpen,
+            );
             if(e.selectedRowsData.length > 0) {
                 this.selectTask = true;
                 this.gridKey = e.selectedRowsData[0];
@@ -589,6 +597,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 } else if (e.column.dataField === 'ncLetter') {
                     e.cellElement.classList.add('tip-blue-background');
                 }
+                this.editableColumns = GridHelper.getEditableColumns(params.columns);
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskInspectionComplete(data));
+                let currentSelectedRows = GridHelper.getSelectedRowsData<NcTaskPlanExtended>(this.ncTaskPlanGrid);
+                GridHelper.disableCheckboxes(
+                    e,
+                    currentSelectedRows,
+                    (row) => this.isTaskInspectionComplete(row)
+                );
             }
         };
         gridConfig.onRowPrepared = (e) => {
@@ -1587,6 +1603,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     openZoomMemoFormTaskPlan: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
+        this.setZoomElementReadOnlyState();
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
@@ -2008,4 +2025,15 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
     }
 
+    deleteDisable(): boolean {
+        return TaskPlanUtil.isDeleteDisabledForMultiple(this.ncTaskPlanGrid, this.addDeleteDisable, (row) => this.isTaskInspectionComplete(row));
+    }
+
+    setZoomElementReadOnlyState(): void {
+        if(this.zoomElement?.id === this.resultElement?.id) {
+            this.zoomElement.isReadOnly = this.resultReadOnly;
+        } else if(this.zoomElement?.id === this.taskElement?.id) {
+            this.zoomElement.isReadOnly = this.instructionReadOnly;
+        }
+    }
 }

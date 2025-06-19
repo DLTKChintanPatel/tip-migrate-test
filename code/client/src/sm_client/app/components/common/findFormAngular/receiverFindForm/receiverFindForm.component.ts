@@ -79,7 +79,6 @@ export class ReceiverFindFormComponent implements AfterViewInit {
         const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.receiverGridClickOK.bind(this));
 
-		gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
 		return gridConfig;
     }
 

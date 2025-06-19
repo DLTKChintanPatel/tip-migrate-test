@@ -30,7 +30,7 @@
                         </span>
                         <dx-html-editor id='rskTaskPlanHTMLEditor1' #taskDescHtmlEditor
                             [(value)]="taskDescText"
-                            [readOnly]="isScreenViewOnly"
+                            [readOnly]="isSelectedTaskViewOnly()"
                             (click)="clickOnRiskComment()"
                         ></dx-html-editor>
                     </div>
@@ -60,7 +60,7 @@
                     (click)="insertTask()">{{vari[0].INSERT_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='rskTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                <button id='rskTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()"
                     (click)="clickDelete()">{{vari[0].DELETE_SINGLE_TASK}}</button>
             </div>
             <div class="div-display-inline">
@@ -74,7 +74,7 @@
 <ng-template #ownerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isScreenReadOnly()" 
+        <i *ngIf="isTaskEditable(options.data)" 
             class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openPersonApprovalGroupModal(options.rowIndex, 'owner')">
         </i>
@@ -88,7 +88,7 @@
             [maxLength]="8" 
             (onValueChanged)="validateAndSetLoginIdData($event.value, options.rowIndex, null, 'owner')">
         </dx-text-box>
-        <i *ngIf="!isScreenReadOnly()"
+        <i *ngIf="isTaskEditable(options.data)"
             class="fa fa-ellipsis-v pull-right form-control-feedback" 
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPersonApprovalGroupModal(options.rowIndex, 'owner')">
@@ -103,7 +103,7 @@
             class="glyphicon glyphicon-info-sign show-pointer" 
             (click)="viewInfoDrilldown(options.value, vari[0].ASSIGNED_TO)">
         </i>
-        <i *ngIf="!isScreenReadOnly()" 
+        <i *ngIf="isTaskEditable(options.data)" 
             class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openPersonApprovalGroupModal(options.rowIndex, 'assignTo')">
         </i>
@@ -117,7 +117,7 @@
             [maxLength]="8" 
             (onValueChanged)="validateAndSetLoginIdData($event.value, options.rowIndex, null, 'assignTo')">
         </dx-text-box>
-        <i *ngIf="!isScreenReadOnly()"
+        <i *ngIf="isTaskEditable(options.data)"
             class="fa fa-ellipsis-v pull-right form-control-feedback" 
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPersonApprovalGroupModal(options.rowIndex, 'assignTo')">
