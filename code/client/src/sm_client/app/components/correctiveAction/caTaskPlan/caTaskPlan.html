@@ -91,7 +91,7 @@
                 <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="!canCompleteReopen || screenReadOnly">Complete/Reopen</button>
+                <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="completeDisabled()">Complete/Reopen</button>
             </div>
         </div>
     </div>

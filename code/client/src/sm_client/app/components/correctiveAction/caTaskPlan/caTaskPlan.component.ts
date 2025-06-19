@@ -1459,6 +1459,23 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         this.isModified = true;
 	}
 
+	completeDisabled(): boolean {
+        if (!this.canCompleteReopen || this.screenReadOnly) {
+            return true;
+        }
+        let dataGrid = this.caTaskPlanGrid?.getGridInstance();
+        if (dataGrid) {
+            let rows = dataGrid.getSelectedRowsData();
+            if (rows.length != 1) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
 	isTaskCompleted(row: CaTaskPlanDTO): boolean {
 		return isNullOrEmpty(row?.verifiedBy) ? false : true;
 	}
