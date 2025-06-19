@@ -12342,3 +12342,6 @@ DELETE_THE_NEXT_LETTER_BEFORE_CURRENT_LETTER_CA = You must delete the higher let
 LICENSE_COUNT_EXCEEDED_YES_NO=The number of licensed users has been exceeded. Please contact your Administrator as needed. Do you want to continue with the login?
 NO_DATA_TO_EXPORT=There is no data to be exported. Please adjust filters or query and try again.
 NO_RECORDS_SELECTED=No records selected. Please select at least one row or use 'Export All Data' instead.
+DO_YOU_WISH_TO_FLAG_THE_RECORDS_FOR_PURGING_OR_REMOVE_THEM_IMMEDIATELY=Do you wish to flag the records for purging or remove them immediately?
+MARK_PURGE=Mark Purge
+DELETE_NOW=Delete Now
