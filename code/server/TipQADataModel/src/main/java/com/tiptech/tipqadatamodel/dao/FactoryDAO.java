@@ -88,9 +88,9 @@ public class FactoryDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(req.getDescription())) {
             if (req.getDescription().contains("%") || req.getDescription().contains("_")){
-                predicates.add(builder.like(root.get("factoryDesc"), req.getDescription()));
+                predicates.add(builder.like(builder.lower(root.get("factoryDesc")), req.getDescription().toLowerCase()));
             } else {
-                predicates.add(builder.equal(root.get("factoryDesc"), req.getDescription()));
+                predicates.add(builder.equal(builder.lower(root.get("factoryDesc")), req.getDescription().toLowerCase()));
             }
         }
 

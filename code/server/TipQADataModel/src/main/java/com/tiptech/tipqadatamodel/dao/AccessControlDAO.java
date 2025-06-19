@@ -2677,7 +2677,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         StringBuilder sql = new StringBuilder();
 
         sql.append(" SELECT bum.LOGINID \n");
-        sql.append(" FROM AC_IDS_BUM bum").append(getNolockString());
+        sql.append(" FROM AC_IDS_BUM bum").append(getNolockString()).append("\n");
         sql.append(" JOIN AC_IDS ids").append(getNolockString());
         sql.append(" ON bum.LOGINID = ids.LOGINID\n");
         sql.append(" WHERE (bum.SUPERVISOR = :loginid) ");
@@ -3805,6 +3805,34 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
 
         return acIdsBum;
 
+    }
+
+    public List<LoginIdDTO> getLoginIdDetails(List<String> loginIds) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.R_STATUS, AC_IDS_BUM.ALLOW_BU_ACCESS")
+                .append(" FROM AC_IDS ")
+                .append(" JOIN AC_IDS_BUM ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
+                .append(" WHERE AC_IDS.LOGINID IN (:loginIds) ");
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("loginIds", loginIds);
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdDTO> result = new ArrayList<>();
+        for( Object[] object: resultList) {
+            LoginIdDTO loginIdDTO = new LoginIdDTO();
+            loginIdDTO.setAcIdsPk(((Number) object[0]).longValue());
+            loginIdDTO.setLoginid((String) object[1]);
+            loginIdDTO.setBusinessUnit((String) object[2]);
+            loginIdDTO.setRStatus((String) object[3]);
+            loginIdDTO.setAllowBuAccess((String) object[4]);
+            result.add(loginIdDTO);
+        }
+
+        return result;
     }
 
 }

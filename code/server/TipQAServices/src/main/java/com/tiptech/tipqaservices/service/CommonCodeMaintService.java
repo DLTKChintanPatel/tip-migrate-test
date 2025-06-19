@@ -465,6 +465,7 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.JoinInfoDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
@@ -552,6 +553,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.assetInventoryDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.enums.TableRelationInfo;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -8012,6 +8014,11 @@ public class CommonCodeMaintService {
             public void run() {
                 try {
                     logger.debug("Starting Clone Data Export. ");
+                    /*
+                      Convert fieldName (column name) to uppercase since database column names are stored in uppercase
+                      in our system, ensuring case-insensitive matching when querying metadata
+                    */
+                    request.upperCaseFieldName();
                     List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
                     logger.debug(tableList.size() + " tables found to process. ");
                     boolean isOkToProcess = false;
@@ -8030,6 +8037,12 @@ public class CommonCodeMaintService {
                         if (isOkToProcess) {
                             logger.debug("Processing table: " + tableName);
                             tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue(), request.getFileLocation());
+                        }
+                    }
+                    if ("BUSINESS_UNIT".equals(request.getFieldName())) {
+                        Map<String, JoinInfoDTO> ListOfTablesNotHavingBu = TableRelationInfo.toMap();
+                        for (Map.Entry<String, JoinInfoDTO> entry : ListOfTablesNotHavingBu.entrySet()) {
+                            tablesNameDAO.generateCsvFile(entry.getKey(), request.getFieldName(), request.getFieldValue(), request.getFileLocation(), ListOfTablesNotHavingBu);
                         }
                     }
                     logger.debug("Clone Data Export Completed. ");
