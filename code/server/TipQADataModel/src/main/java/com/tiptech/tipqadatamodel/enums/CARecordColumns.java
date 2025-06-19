@@ -55,11 +55,8 @@ public enum CARecordColumns {
     planner(Map.of("dbName", "CORRECT", "columnName1", "PLANNER")),
     flwWhoModified(Map.of("dbName", "CORRECT", "columnName1", "FLW_WHO_MODIFIED")),
     flwDateModified(Map.of("dbName", "CORRECT", "columnName1", "FLW_DATE_MODIFIED")),
-    //todo-astro: fix same enum name issue
-//    assignedToName(Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME")),
-//    assignedToName(Map.of("dbName", "AC_IDS1", "columnName1", "LASTNAME")),
-//    authorName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME")),
-//    authorName(Map.of("dbName", "AC_IDS2", "columnName1", "LASTNAME")),
+    assignedToName (Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME", "aliasName1" ,"ASSIGNED_TO_FIRSTNAME", "columnName2", "LASTNAME", "aliasName2" ,"ASSIGNED_TO_LASTNAME")),
+    authorName (Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1" ,"AUTHOR_FIRSTNAME", "columnName2", "LASTNAME", "aliasName2" ,"AUTHOR_LASTNAME")),
     supplierName(Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME")),
     customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
     partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
