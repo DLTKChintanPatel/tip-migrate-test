@@ -187,9 +187,31 @@ public class MainMenuActionListeners implements ActionListener {
         fd.setVisible(true);
         if(!Objects.isNull(fd.getFile())) {
             String filePath = fd.getDirectory()+fd.getFile();
+            
+            // Validate file path to prevent command injection attacks
+            try {
+                com.tiptech.dbupdaterapplication.util.SqlSecurityUtil.validateFilePath(filePath);
+            } catch (Exception e) {
+                String errorMessage = "Security validation failed for license file: " + fd.getFile() + " - " + e.getMessage();
+                Log.appendLog(errorMessage);
+                showError(errorMessage);
+                return;
+            }
+            
             try {
                 Log.appendLog("Applying License");
                 String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+                
+                // Validate SQL content to prevent dangerous operations
+                try {
+                    com.tiptech.dbupdaterapplication.util.SqlSecurityUtil.validateSqlContent(content);
+                } catch (Exception e) {
+                    String errorMessage = "SQL content validation failed for license file: " + fd.getFile() + " - " + e.getMessage();
+                    Log.appendLog(errorMessage);
+                    showError(errorMessage);
+                    return;
+                }
+                
                 ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
                 DatabaseConnection.runSQLScripts(connectionSettings,
                         connectionSettings.getDatabaseType(), "OtherScripts", swingWorker);

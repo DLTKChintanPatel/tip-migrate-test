@@ -225,8 +225,7 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void): void {
-       
+    static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void, shouldCancelExporting?: () => boolean): void {
         isExportingCallback(true);
         console.log( 'onExporting super', e );
 
@@ -239,9 +238,7 @@ export class GridHelper extends TipDxListHelper{
         });
 
         let fileName: any = e.component.option('export.fileName');
-        if(!fileName) {
-            fileName = "DataFile";
-        }
+        fileName ??= "DataFile";
         const workbook = new Workbook();
         const worksheet = workbook.addWorksheet(fileName);
         exportDataGrid({
@@ -250,6 +247,10 @@ export class GridHelper extends TipDxListHelper{
             autoFilterEnabled: true,
         }).then(
             () => {
+                if (shouldCancelExporting?.()) {
+                    isExportingCallback(false);
+                    return;
+                }
                 workbook.xlsx.writeBuffer().then((buffer) => {
                     saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
                     isExportingCallback(false);
@@ -301,7 +302,7 @@ export class GridHelper extends TipDxListHelper{
 		if (Array.isArray(filterArray)) {
 			if (typeof filterArray[0] === 'string' && filterArray[0].startsWith('additionalFields')) {
 				const newSelector = ColumnMappingUtil.getMapping(filterArray[0]);
-				if (newSelector && newSelector.name && typeof newSelector.name === 'string') {
+				if (newSelector?.name && typeof newSelector.name === 'string') {
 					filterArray[0] = newSelector.name;
 					if (newSelector.type === 'datetime') {
 						const unixTimestamp = filterArray[2]; 
@@ -349,6 +350,34 @@ export class GridHelper extends TipDxListHelper{
             }
         }
         return filter;
+    }
+    
+    static addMissingAndOperator(filter: any[]): any[] {
+        // Base case: single condition like ["field", "=", value]
+        if (filter.length === 3 && typeof filter[0] === "string" && typeof filter[1] === "string") {
+            return filter;
+        }
+
+        let result = [];
+
+        for (let i = 0; i < filter.length; i++) {
+            const item = filter[i];
+            if (Array.isArray(item)) {
+                // Recursively add missing "and" Operator
+                result.push(GridHelper.addMissingAndOperator(item));
+
+                // Insert "and" if the next item is another condition array
+                if (i < filter.length - 1 && Array.isArray(filter[i + 1])) {
+                    result.push("and");
+                }
+            } else if (typeof item === "string" && (item.toLowerCase() === "and" || item.toLowerCase() === "or")) {
+                result.push(item);
+            } else {
+                console.warn("Unexpected filter operator:", item);
+            }
+        }
+
+        return result;
     }
 
     static addRemoveReadOnly(e: any, editableColumns: string[], isReadOnlyCondition: (data: any) => boolean): void {

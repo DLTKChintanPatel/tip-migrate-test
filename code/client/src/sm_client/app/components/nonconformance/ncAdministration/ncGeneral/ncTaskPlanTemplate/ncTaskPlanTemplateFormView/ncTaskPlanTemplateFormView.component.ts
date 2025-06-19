@@ -278,11 +278,13 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 e.component.columnOption("taskCode", "allowEditing", false);
                 e.component.columnOption("taskSequence", "allowEditing", false);
                 e.component.columnOption("assignTo", "allowEditing", false);
+                e.component.columnOption("taskDesc", "allowEditing", false);
             } else {
                 this.disabledDeleteRelationBtn = false;
                 e.component.columnOption("taskCode", "allowEditing", true);
                 e.component.columnOption("taskSequence", "allowEditing", true);
                 e.component.columnOption("assignTo", "allowEditing", true);
+                e.component.columnOption("taskDesc", "allowEditing", true);
             }
             if (!this.domain.relationDataEdited) {
                 this.setRelationRecord(e.data);
@@ -307,6 +309,9 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     e.row.data.taskSequence = args.value;
                 } else if (e.dataField == "assignTo") {
                     e.row.data.assignTo = args.value;
+                } else if (e.dataField == "taskDesc") {
+                    e.row.data.taskDesc = args.value;
+                    e.row.data.isEdited = "T"; // Mark as edited when taskDesc changes
                 }
                 this.domain.relationDataEdited = true;
                 this.dataGrid.getGridInstance().refresh();
@@ -625,6 +630,15 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 		this.selectedRelation.taskCode = e.value.toUpperCase();
         this.domain.relationDataEdited = true;
 	}
+    
+    onTaskDescValueChanged(e: ValueChangedEvent, options) {
+        if (options?.data) {
+            options.data.taskDesc = e.value;
+            options.data.isEdited = "T";
+            this.domain.relationDataEdited = true;
+            this.dataGrid.getGridInstance().refresh();
+        }
+    }
 
     openNcTaskCodeFindForm(index?: number) {
         let formViewGridkey = index!=undefined ? this.dataGrid.getGridInstance().getKeyByRowIndex(index) : {};

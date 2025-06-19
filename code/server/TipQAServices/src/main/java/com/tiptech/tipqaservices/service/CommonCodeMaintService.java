@@ -763,7 +763,7 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
-import org.apache.commons.collections.map.MultiKeyMap;
+import org.apache.commons.collections4.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
@@ -8014,6 +8014,11 @@ public class CommonCodeMaintService {
             public void run() {
                 try {
                     logger.debug("Starting Clone Data Export. ");
+                    /*
+                      Convert fieldName (column name) to uppercase since database column names are stored in uppercase
+                      in our system, ensuring case-insensitive matching when querying metadata
+                    */
+                    request.upperCaseFieldName();
                     List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
                     logger.debug(tableList.size() + " tables found to process. ");
                     boolean isOkToProcess = false;

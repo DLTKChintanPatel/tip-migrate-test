@@ -4,31 +4,26 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TimeZone;
-import java.util.regex.Pattern;
+import java.util.function.UnaryOperator;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "paginationUtilDAO")
@@ -203,15 +198,30 @@ public class PaginationUtilDAO extends BaseDAO {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
+            String columnName = filterOptions.get(0).asText();
+            Map<String, String> mappedColumn = columnMapping.get(columnName);
+            if (mappedColumn == null) {
+                mappedColumn = DynamicColumnManager.getDynamicColumnProperties(columnName);
+            }
+
+            if (mappedColumn == null) {
+                // #columnName will be replaced in the modifyFilterString function
+                dbColumnInfo.append("#").append(columnName);
+            } else {
+                Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(mappedColumn);
+                dbColumnInfo.append(getFilterConditionSqlString(filteringTableAndColumns.getLeft(), filteringTableAndColumns.getRight()));
+            }
+
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
-
-            Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(columnMapping, filterOptions.get(0));
-
-            dbColumnInfo.append(getFilterConditionSqlString(filteringTableAndColumns.getLeft(), filteringTableAndColumns.getRight()));
-            String filterValue = getFilterValue(operator, filterOptions.get(2));
-            if ("contains".equals(operator)) {
-                baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ");
+            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
+            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
+                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
+                        .append(" LOWER(").append(filterValue).append(") ");
+            } else if ("notcontains".equals(operator)) {
+                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("NOT LIKE")
+                        .append(" LOWER(").append(filterValue).append(") ");
             } else {
                 if ("'null'".equals(filterValue)) {
                     filterValue = "NULL";
@@ -294,7 +304,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
-    private String getFilterValue(String operator, JsonNode filterValueNode) {
+    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
@@ -305,12 +315,16 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values
-            String value = normalizeDateString(filterValueNode.asText(), false);
+            String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
-            if ("contains".equals(operator)) {
+            if ("contains".equals(operator) || "notcontains".equals(operator)) {
                 filterValue = "'%" + filterValueNode.asText() + "%'";
+            } else if ("startswith".equals(operator)) {
+                filterValue = "'" + filterValueNode.asText() + "%'";
+            } else if ("endswith".equals(operator)) {
+                filterValue = "'%" + filterValueNode.asText() + "'";
             } else {
                 filterValue = "'" + filterValueNode.asText() + "'";
             }
@@ -318,16 +332,10 @@ public class PaginationUtilDAO extends BaseDAO {
         return filterValue;
     }
 
-    private Pair<String, List<String>> getTableAndColumnsNameForFiltering(Map<String, Map<String, String>> columnMapping,
-                                                                          JsonNode filterOptions) {
+    private Pair<String, List<String>> getTableAndColumnsNameForFiltering(final Map<String, String> mappedColumn) {
         String tableName = "";
         List<String> columnNames = new ArrayList<>();
-        Map<String, String> tempMappedColumn = columnMapping.get(filterOptions.asText());
-        if (tempMappedColumn == null) {
-            tempMappedColumn = DynamicColumnManager.getDynamicColumnProperties(filterOptions.asText());
-        }
-        if (tempMappedColumn!= null) {
-            final Map<String, String> mappedColumn = tempMappedColumn;
+        if (mappedColumn != null) {
             tableName = mappedColumn.get("dbName");
             mappedColumn.keySet()
                     .stream()
@@ -342,7 +350,9 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     public static boolean isComparisonOperator(String operator) {
-        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=")
+                || operator.equals(">=") || operator.equals("<>") || operator.equals("contains")
+                || operator.equals("notcontains") || operator.equals("startswith") || operator.equals("endswith");
     }
 
     public static boolean isLogicalOperator(String operator) {
@@ -435,26 +445,23 @@ public class PaginationUtilDAO extends BaseDAO {
         }
     }
 
-    public String getPaginatedResultsQueryString(String lockString, String finalResultCte, String aliasName) {
+    public String getPaginatedResultsQueryString(String finalResultCte, String aliasName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT " + aliasName + ".*, \n");
         sql.append(" COUNT(*) OVER () AS TotalCount \n");
-        sql.append(" FROM " + finalResultCte + " " + aliasName + " " + lockString + "\n");
+        sql.append(" FROM " + finalResultCte + " " + aliasName + getNolockString());
         return sql.toString();
     }
 
     public void updateEnumWithCustomFields(List<SelectDTO> selectDTOList) {
         for (SelectDTO entry: selectDTOList) {
             String[] dbProperties = entry.getDbField().split("\\.");
-            System.out.println("entry dbProperties"+dbProperties[0]);
-            System.out.println("entry dbProperties"+dbProperties[1]);
             if (dbProperties.length == 2) {
                 String dbField = dbProperties[0];
                 String dbColumn = dbProperties[1];
                 DynamicColumnManager.addDynamicColumn(entry.getDisplayKey(), Map.of("dbName", dbField, "columnName1", dbColumn, "aliasName1", entry.getSelectAs()));
             }
         }
-
     }
 
     public String normalizeDateString (String isoString, boolean skipConvert) {
@@ -472,16 +479,129 @@ public class PaginationUtilDAO extends BaseDAO {
         return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
     }
 
+    /**
+     * Prepares a paginated native SQL query with filtering, sorting, and pagination capabilities.
+     * This method constructs a complete SQL query based on the provided parameters and options,
+     * applying filters, sorting criteria, and pagination limits as specified.
+     *
+     * @param qOptions The query options containing selection criteria, lists, and dates to be used in the query.
+     * @param loadOptions A map of options for loading data, including filter, sort, skip, and take parameters.
+     * @param exportingData A flag indicating whether the query is for data export (true) or regular pagination (false).
+     *                     When true, pagination limits are not applied.
+     * @param sql The StringBuilder containing the initial part of the SQL query to be completed.
+     * @param mainCteName The name of the main Common Table Expression (CTE) to be used in the query.
+     * @param defaultOrderByColumn The default column name to use for sorting when no explicit sort options are provided.
+     * @param columnMapping A mapping of display column names to their database representations and properties.
+     * @param modifyFilterString A function to modify the filter string before it's applied to the query, or null if no modification is needed.
+     * @param modifySortQueryString A function to modify the sort query string before it's applied to the query, or null if no modification is needed.
+     * @return A configured NativeQuery object ready for execution, with all parameters set according to the provided options.
+     */
+    public NativeQuery<Object[]> preparePaginationQuery(QueryOptionsDTO qOptions, Map<String, String> loadOptions,
+                                                        Boolean exportingData, StringBuilder sql,
+                                                        String mainCteName, String defaultOrderByColumn,
+                                                        Map<String, Map<String,String>> columnMapping,
+                                                        UnaryOperator<String> modifyFilterString,
+                                                        UnaryOperator<String> modifySortQueryString) {
+        if (qOptions != null && qOptions.getSelects() != null) {
+            updateEnumWithCustomFields(qOptions.getSelects());
+        }
 
-
-    public boolean isDateField(String dateString) {
-        String[] datePatternList = {"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$", "^\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}$"};
-        for (String isoDatePattern : datePatternList) {
-            if (dateString.matches(isoDatePattern)) {
-                return true;
+        String filterString = "";
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
+            filterString = getFilterString(loadOptions.get("filter"), columnMapping);
+            if (modifyFilterString != null) {
+                filterString = modifyFilterString.apply(filterString);
             }
         }
-        return false;
-    }
 
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions != null && loadOptions.containsKey("sort")) {
+            sortOptions = getSortOptions(loadOptions.get("sort"));
+        }
+
+        long takeRows = 0;
+        if (loadOptions != null && !loadOptions.isEmpty() && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+
+        long skipRows = 0;
+        if (loadOptions != null && !loadOptions.isEmpty() && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+
+        if (qOptions != null && qOptions.getCriteria() != null) {
+            for (String crit : qOptions.getCriteria()) {
+                sql.append(crit);
+                sql.append("\n");
+            }
+        }
+
+        if (!isNullorEmpty(filterString)) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+
+        sql.append(")");
+
+        final String queryAlias = "PR";
+        sql.append(getPaginatedResultsQueryString(mainCteName, queryAlias));
+
+
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY ").append(queryAlias + ".").append(defaultOrderByColumn).append(" DESC");
+        } else {
+            StringBuilder sortQueryString = new StringBuilder();
+            for (int i = 0; i < sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = columnMapping.get(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                if (columnInfo == null) {
+                    sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
+                    // #sortSelector will be replaced in the modifySortQueryString function
+                    sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
+                } else {
+                    sortQueryString.append(getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0)).append("\n");
+                }
+            }
+            if (modifySortQueryString != null) {
+                sql.append(modifySortQueryString.apply(sortQueryString.toString()));
+            } else {
+                sql.append(sortQueryString);
+            }
+        }
+
+        if (!Boolean.TRUE.equals(exportingData)) {
+            getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<Object[]> query = session.createNativeQuery(sql.toString(), Object[].class);
+
+        if (!Boolean.TRUE.equals(exportingData)) {
+            query.setParameter("skipRows", skipRows);
+            if (takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        if (qOptions != null && qOptions.getLists() != null) {
+            Map<String, List> vars = qOptions.getLists();
+            for (var entry : vars.entrySet()) {
+                query.setParameterList(entry.getKey(), entry.getValue());
+            }
+        }
+
+        if (qOptions != null && qOptions.getDates() != null) {
+            Map<String, Date> dates = qOptions.getDates();
+            for (var entry : dates.entrySet()) {
+                query.setParameter(entry.getKey(), entry.getValue());
+            }
+        }
+
+        return query;
+    }
 }

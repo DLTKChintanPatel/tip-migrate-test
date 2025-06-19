@@ -126,7 +126,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
 import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
 import com.tiptech.tipqaservices.dto.AgentEnableDisableRequestDTO;
@@ -322,29 +324,42 @@ public class InterfaceService {
     }
     
     public static Connection getDbConnection(String dbType, String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
+        // Validate and sanitize the connection URL to prevent Connection String Injection
+        SqlValidationResult validationResult = SqlSecurityUtil.validateConnectionUrl(dbConnUrl, dbType);
+        if (!validationResult.isValid()) {
+            logger.error("Invalid database connection URL: {}", validationResult.getMessage());
+            throw new SecurityException("Connection URL validation failed: " + validationResult.getMessage());
+        }
+        
+        // Use the sanitized URL
+        String sanitizedDbConnUrl = validationResult.getSanitizedQuery();
+        
         Connection conn = null;
         Boolean foundDriver = false;
         try {
-            if (dbConnUrl.toLowerCase().contains("oracle")) {
+            if (sanitizedDbConnUrl.toLowerCase().contains("oracle")) {
                 Class.forName("oracle.jdbc.driver.OracleDriver");
                 foundDriver = true;
-            } else if (dbConnUrl.toLowerCase().contains("sqlserver")) {
+            } else if (sanitizedDbConnUrl.toLowerCase().contains("sqlserver")) {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
                 foundDriver = true;
-            } else if (dbConnUrl.toLowerCase().contains("ddhybrid")) {
+            } else if (sanitizedDbConnUrl.toLowerCase().contains("ddhybrid")) {
                 Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
                 foundDriver = false;
-                dbConnUrl = HostConnectionUtils.addUserNamePasswordToConnectionUrl(dbConnUrl,
+                sanitizedDbConnUrl = HostConnectionUtils.addUserNamePasswordToConnectionUrl(sanitizedDbConnUrl,
                         schemaName, schemaPassword);
-                conn = DriverManager.getConnection(dbConnUrl);
+                conn = DriverManager.getConnection(sanitizedDbConnUrl);
             } else {
-                logger.error("Unsupported database. DB Connection Url : " + dbConnUrl);
+                logger.error("Unsupported database. DB Connection Url : " + sanitizedDbConnUrl);
             }
             if (foundDriver) {
                 if(dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-                    dbConnUrl = dbConnUrl + ";encrypt=false;";
+                    // Note: encrypt=false is now handled in the sanitization method
+                    if (!sanitizedDbConnUrl.toLowerCase().contains("encrypt=")) {
+                        sanitizedDbConnUrl = sanitizedDbConnUrl + ";encrypt=false;";
+                    }
                 }
-                conn = DriverManager.getConnection(dbConnUrl, schemaName, schemaPassword);
+                conn = DriverManager.getConnection(sanitizedDbConnUrl, schemaName, schemaPassword);
             }
         }
         catch (SQLException e) {

@@ -764,45 +764,82 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (this.domain.ncData && this.domain.lockedByOther) {
             return false;
         }
-        if (row.ncStatus === 'NEW' || row.ncStatus === 'VD') {
+        
+        // Use the correct status field from ncRecord
+        let currentStatus = row.ncRecord?.ncStatus || row.ncStatus;
+        
+        if (currentStatus === 'NEW' || currentStatus === 'VD') {
             return false;
         }
-        if ((this.domain.getPwAdmin().alwRvrsRvsCls !== 'T' || (this.domain.ncData && this.domain.ncData.ncTypeObject && this.domain.ncData.ncTypeObject.alwRvrsFromCls !== 'T')) && row.ncStatus === 'CLS') {
+        if ((this.domain.getPwAdmin().alwRvrsRvsCls !== 'T' || (this.domain.ncData && this.domain.ncData.ncTypeObject && this.domain.ncData.ncTypeObject.alwRvrsFromCls !== 'T')) && currentStatus === 'CLS') {
             return false;
         }
         if (this.isShopFloorNcViewOnly()) {
             return false;
         }
-        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCL' &&
+
+        // Check status activation settings for the target reverse status
+        let targetReverseStatus = this.targetNcStatusForPage();
+        if (targetReverseStatus && !this.isStatusActivatedForReverse(targetReverseStatus)) {
+            return false;
+        }
+
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WCL' &&
             !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WA' &&
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WA' &&
             !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WD' &&
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WD' &&
             !(this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCA' &&
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WCA' &&
             !(this.checkCurrentPage('causecorrectiveaction')
                 || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory') 
                 || (this.domain.ncType.moveCcaToCls === 'F' && (this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals'))))) {
             return true;
         }
-        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && (row.ncStatus === 'SPR' || row.ncStatus === 'WPD') &&
+        if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && (currentStatus === 'SPR' || currentStatus === 'WPD') &&
             !(this.checkCurrentPage('discrepancy') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
                 this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        if (this.domain.getPwAdmin().alwRvrsRvsCls === 'T' && row.ncStatus === 'CLS' &&
+        if (this.domain.getPwAdmin().alwRvrsRvsCls === 'T' && currentStatus === 'CLS' &&
             !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
             this.domain.getNcData() && this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.alwRvrsFromCls === 'T') {
             return true;
         }
         return false;
     }
+
+    isStatusActivatedForReverse(targetStatus: string): boolean {
+        if (!this.domain.ncType) {
+            return true; // If no NC type, allow reverse (fallback behavior)
+        }
+
+        switch (targetStatus) {
+            case 'WCA': // Waiting for Corrective Action
+                return this.domain.ncType.activateNca === 'T';
+            case 'WD': // Waiting for Disposition
+                return this.domain.ncType.activateDis === 'T';
+            case 'WA': // Waiting for Approval
+                return this.domain.ncType.activateApp === 'T';
+            case 'WCL': // Waiting for Closure
+                return this.domain.ncType.activateCls === 'T';
+            case 'SPR': // SPR
+                return this.domain.ncType.activateSpr === 'T';
+            case 'WPD': // Waiting for Preliminary Disposition
+                return this.domain.ncType.activatePre === 'T';
+            case 'NEW': // NEW status is always allowed for reverse
+                return true;
+            default:
+                return true; // For unknown statuses, allow reverse (fallback behavior)
+        }
+    }
+
 
     allowSubscription(): boolean {
         return !this.domain.isNCOnHold() && this.domain.headerInfo.ncSubscriptionNcsn && (this.domain.getPwAdmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwAdmin().allowSubscribeAllLogin === 'T');
@@ -891,7 +928,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if(this.domain.childNcNotSaved) {
                     this.processNcToNxtState();
                 } else {
-                    this.navigateToPage('nclist');
+                    // Check if NC was created from another module (like IP Inspection) and navigate back appropriately
+                 
+                    if (this.domain.stateToReturn && this.domain.stateToReturn !== "app.nonconformance.nclist" && 
+                        objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) && 
+                        (isNullOrUndefined(this.domain.getNcData()?.ncRecord?.ncsn) || this.domain.getNcData()?.ncRecord?.ncsn < 1)) {
+                        // Navigate back to the originating module (like IP Inspection)
+                        let params = { "ncsn": null, "ncNumber": null, "ncStatus": null };
+                        let stateToGo = this.domain.stateToReturn;
+                        this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+                        this.domain.stateToReturn = null;
+                        this.domain.previousStateToReturn = null;
+                        this.domain.previousState = null;
+                        this.domain.siState = null;
+                    } else {
+                        this.navigateToPage('nclist');
+                    }
                 }
             }
         });
@@ -3322,10 +3374,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 });         
          }
     }
-
-    hidden(): boolean {
-       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.nonconformance.nclist';
-	}
 
     promptUserForTaskPlanCopy(selected: any, newNcQty: number, isLetterSplit: boolean): void {
         // prompt user for task planning copy based on nc type setup

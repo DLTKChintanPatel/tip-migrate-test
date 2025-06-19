@@ -43,7 +43,7 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.19.2</buildNumber>
+        <buildNumber>10.19.3</buildNumber>
         <TipqaDBCompatibleVersion>7.10.14</TipqaDBCompatibleVersion>
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>8.0.1.Final</hibernate-validator-version>
@@ -134,11 +134,6 @@
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
             <version>2.16.0</version>
-        </dependency> 
-        <dependency>
-            <groupId>commons-beanutils</groupId>
-            <artifactId>commons-beanutils</artifactId>
-            <version>1.9.4</version>
         </dependency>
         <dependency>
             <groupId>jakarta.servlet</groupId>

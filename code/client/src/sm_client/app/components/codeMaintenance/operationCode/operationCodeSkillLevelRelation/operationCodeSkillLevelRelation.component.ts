@@ -23,6 +23,7 @@ import { ParentChileBuListResponseDTO } from '../../../../common/dataservice/dto
 import { FindFormComponent } from '../../../common/findFormAngular/genericFindForm/findForm.component';
 //import SkillLevelFindFormController from '../../../common/skillLevelFindForm/skillLevelFindForm.controller'
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'operation-code-skill-level-relation',
@@ -51,7 +52,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService) {
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
         super("operationCodeSkillLevelRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
@@ -74,12 +75,23 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self_.initializeVariables();
             self_.loadSkillLevelRelationList();
+            if (this.domain?.currentSelectedOperationRecord?.goperationPk) {
+                this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+            }
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             self_.saveData();
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
             self_.cancelData();
+        });
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.screenIsViewOnly = true;
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -231,6 +243,9 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     }
                     this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData );
                 }
+                if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
+                    this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
+                }
             } );
         }
     }
@@ -279,8 +294,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     };
                     this.operationCodeSkillRelationListData.push( element );
                 }
-                this.isDataModified = true;
-                this.domain.saveDataDisable = false;
+                this.dataModified();
             }
         }
     }
@@ -310,6 +324,9 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData );
                     this.isDataModified = false;
                     this.domain.saveDataDisable = true;
+                    if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                        this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                    }
                 }
             } );
         }
@@ -322,8 +339,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
             let rowKeys = dataGrid.getSelectedRowKeys();
             if ( rowKeys && rowKeys.length > 0 ) {
-                this.isDataModified = true;
-                this.domain.saveDataDisable = false;
+                this.dataModified();
             }
             let self = this;
             lodash.forEach( rowKeys, ( row, key ) => {
@@ -338,6 +354,10 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.operationCodeSkillRelationListData = this.originalSkillRelationData;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
+
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+            this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+        }
     }
 
     cleanup(eventType, transitionInfo?) {
@@ -350,15 +370,33 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
-                  }
+                }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
                 this.saveData();
+                if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
         }
         return true;
+    }
+
+    dataModified () {
+        this.isDataModified = true;
+        this.domain.saveDataDisable = false;
+
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+            this.lockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+        }
     }
 
 }

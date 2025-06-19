@@ -65,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SaveChartOrdersInGDashboardUserWebRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
@@ -125,6 +126,7 @@ import java.util.stream.Collectors;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.service.QueryService.logger;
 import static java.util.Objects.isNull;
+import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 
 /**
  *
@@ -1831,11 +1833,19 @@ public class DashboardService {
     @Transactional
     public TestQueryResponseDTO testFreeFormQuery(TestQueryRequestDTO request){
         TestQueryResponseDTO response = new TestQueryResponseDTO();
+        
+        // Validate the SQL query for security
+        SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(request.getQuerySQL());
+        if (!sqlValidationResult.isValid()) {
+            response.setMessage(sqlValidationResult.getMessage());
+            return response;
+        }
+        
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
             tx = session.beginTransaction();
-            NativeQuery query = session.createNativeQuery(request.getQuerySQL());
+            NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
             long queryResult = ((Number) query.uniqueResult()).longValue();
             tx.commit();
             response.setQueryResult((int) queryResult);

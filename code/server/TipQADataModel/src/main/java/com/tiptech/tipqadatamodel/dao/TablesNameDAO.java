@@ -3,10 +3,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqadatamodel.dto.JoinInfoDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 import org.apache.commons.codec.binary.Base32;
-import org.apache.commons.collections.map.MultiKeyMap;
+import org.apache.commons.collections4.map.MultiKeyMap;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
@@ -305,7 +307,17 @@ public class TablesNameDAO {
             record = reader.readNext();
             
             Statement stmt = connection.createStatement();
-            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT = '" + businessUnit + "' ");
+
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT = ?");
+            if (!sqlValidationResult.isValid()) {
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            PreparedStatement pstmt = connection.prepareStatement(sqlValidationResult.getSanitizedQuery());
+            pstmt.setString(1, businessUnit);
+            ResultSet rset = pstmt.executeQuery();
             int numRecords = 0;
             while (rset.next()) {
                 numRecords++;
@@ -346,7 +358,14 @@ public class TablesNameDAO {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && (parentFieldName != null)){
                 queryBuilder.append(" returning " + parentFieldName + " into :newParentFieldValue; END;");
             }
-            query = queryBuilder.toString();
+
+            // Validate the SQL query for security
+            sqlValidationResult = SqlSecurityUtil.validateInsertQuery(queryBuilder.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+            query = sqlValidationResult.getSanitizedQuery();
 //            logger.debug("query = :" + query + ":");
             PreparedStatement Pstmt = connection.prepareStatement(query);
             CallableStatement oraclePstmt = null;

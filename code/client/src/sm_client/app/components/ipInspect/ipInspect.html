@@ -26,18 +26,15 @@
                 </button>
                 <button id='ipInspectButton3' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" *ngIf="!(domain.lockedSn == 0 && !domain.lockedByOther)"><i class="fa fa-lock fa-lg"></i></button>
                 <button id='ipInspectButton4' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" *ngIf="!(domain.lockedSn != 0 || domain.lockedByOther)"><i class="fa fa-unlock fa-lg"></i></button>
-                <button id='ipInspectButton5' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevIP() || !noSaveCancel()" (click)="firstIP()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button id='ipInspectButton6' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevIP() || !noSaveCancel()" (click)="prevIP()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button id='ipInspectButton7' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="nextIP()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button id='ipInspectButton8' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="lastIP()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
+                
+                <tip-nav-bar 
+                    *ngIf = "!hidden()"
+                    [lang]= "vari[0]"
+                    [currentGridState] = "domain.gridStateInfo"
+                    [allowPrevious] = "allowPrevIP() && noSaveCancel()"
+                    [allowNext] = "allowNextIP() && noSaveCancel"
+                    (onNavigation) = "navigationClicked($event)"
+                ></tip-nav-bar>
                 <button id='ipInspectButton9' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditIP() || !noSaveCancel()" 
                     (click)="domain.isShopFloorIP ? ipCreateSfeClockOnCheck() : createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
