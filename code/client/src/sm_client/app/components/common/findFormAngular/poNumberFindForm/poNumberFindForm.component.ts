@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { Component, EventEmitter, Input, AfterViewInit, Output, ViewChild} from '@angular/core';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -17,7 +17,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
   templateUrl: './poNumberFindForm.html'
 })
 
-export class PoNumberFindFormComponent implements OnInit {
+export class PoNumberFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PoNumberFindFormEvent>();
     multiSelect: boolean = false;
@@ -50,7 +50,7 @@ export class PoNumberFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
 	}
 
-    ngOnInit(): void {
+    ngAfterViewInit(): void {
         this.prepareGridInfo();
     }
 
@@ -78,22 +78,8 @@ export class PoNumberFindFormComponent implements OnInit {
     }
     
     getGridConfig(gridContainer: string): TipGridConfig<RiPoLineItemDTO> {
-        // const gridConfig = new FindFormGridUtils()
-        //     .getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
-
-        const gridConfig = new FindFormGridUtils()
-            .getDefaultGridConfigWithPagination(
-                this.prepareGetGridConfigParams(gridContainer), 
-                this.getGridColumns(), 
-                this.multiSelect, 
-                this.clickOK.bind(this),
-                undefined,
-                {
-                    messageDialogBoxService: this.messageDialogBoxService,
-                    lang: this.lang,
-                    getFindFormGridComponent: () => this.findFormGridComponent
-                }
-            );
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+            this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
      
         return gridConfig;
     }
