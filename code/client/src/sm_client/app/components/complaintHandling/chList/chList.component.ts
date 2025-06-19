@@ -53,6 +53,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     
     @ViewChild(GridComponent) chListDataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    shouldNavigateToIdentification: boolean;
 
     constructor(public chListService: ChListService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public complainthandlingservice: ComplaintHandlingService,
         public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
@@ -138,6 +139,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             this.domain.sumDelRadioValue.radio2.check = true;
         }
         this.domain.initGridStateInfo();
+        this.shouldNavigateToIdentification = !$event.params.previewQuery;
         this.loadChListGrid($event.params);
     }
 
@@ -213,6 +215,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         try {
             const data = await firstValueFrom(this.complainthandlingservice.queryChList(params));
             let chListGridData: ChListDTO[] = data.chList ?? [];
+            this.shouldNavigateToIdentification &&= chListGridData.length == 1;
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else if (!isPivotGridQuery && !params.exportingData) {
@@ -256,11 +259,14 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     refreshData(): void {
         if (this.domain.query) {
             this.queryArg.autoLoad = false;
+            this.shouldNavigateToIdentification = true;
             this.loadChListGrid(this.domain.query);
         }
     }
 
     listGridSelect(rowData: ChListDTO, navigateToPage: boolean): void {
+        navigateToPage ||= this.shouldNavigateToIdentification;
+        this.shouldNavigateToIdentification = false;
         this.domain.clearRecordSpecificDomainData();
         GridHelper.scrollToSelectedListRowStandard(this.chListDataGrid.getGridInstance(), rowData[this.domain.getKeyName()]);
         this.setRecord(rowData).then(() => {
