@@ -835,6 +835,31 @@ public class LookupService {
         response.setPoLineItemList(poLineItem);
         return response;
     }
+    
+    public FindFormPoListResponseDTO getPoNumberPerModuleWithPagination(FindFormPoListRequestDTO req) {
+        FindFormPoListResponseDTO response = new FindFormPoListResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        Map<Long, List<RiPoLineItemDTO>> resultMap = poLineItemDAO.getPoNumberPerModuleWithPagination(businessUnits, req, activeBySiteCode);
+        
+        Long totalCount = 0L;
+        List<RiPoLineItemDTO> poLineItemList = new ArrayList<>();
+        
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<RiPoLineItemDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            poLineItemList = entry.getValue();
+        }
+
+        response.setPoLineItemList(poLineItemList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
+        
+        return response;
+    }
 
     public FindFormLoginIdResponseDTO getLoginIdList(FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();

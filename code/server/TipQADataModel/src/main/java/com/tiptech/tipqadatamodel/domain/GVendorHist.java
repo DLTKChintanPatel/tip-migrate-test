@@ -64,6 +64,7 @@ public class GVendorHist extends DomainBase {
     private String toolMfgOnly;
     private String subtierType;
     private String riActivity;
+    private String riQualityActivity;
     private String poActivity;
     private String ncActivity;
     // hist fields
@@ -154,7 +155,8 @@ public class GVendorHist extends DomainBase {
         this.setSubtierType((String) item[index++]);
         this.setRiActivity((String) item[index++]);
         this.setPoActivity((String) item[index++]);
-        this.setNcActivity((String) item[index]);
+        this.setNcActivity((String) item[index++]);
+        this.setRiQualityActivity((String) item[index]);
     }
 
     public long getGVendorPk() {
@@ -603,5 +605,13 @@ public class GVendorHist extends DomainBase {
 
     public void setSuppressEscalationEmail(String suppressEscalationEmail) {
         this.suppressEscalationEmail = suppressEscalationEmail;
+    }
+
+    public String getRiQualityActivity() {
+        return riQualityActivity;
+    }
+
+    public void setRiQualityActivity(String riQualityActivity) {
+        this.riQualityActivity = riQualityActivity;
     }
 }

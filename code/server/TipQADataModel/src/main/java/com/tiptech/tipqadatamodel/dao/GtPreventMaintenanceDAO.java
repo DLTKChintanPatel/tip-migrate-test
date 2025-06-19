@@ -150,8 +150,10 @@ public class GtPreventMaintenanceDAO extends BaseDAO {
         }
 
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "gtPreventMaintenancePk"));
         
-        List <GtPreventMaintenance> list =  queryList(GtPreventMaintenance.class, conditions);;
+        List <GtPreventMaintenance> list =  queryList(GtPreventMaintenance.class, conditions, orderConditions);
         
 
         return list;

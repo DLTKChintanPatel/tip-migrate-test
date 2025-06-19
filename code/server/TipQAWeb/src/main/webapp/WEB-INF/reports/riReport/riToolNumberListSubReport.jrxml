@@ -53,9 +53,10 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="256" splitType="Stretch">
+		<band height="90" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<componentElement>
-				<reportElement x="0" y="0" width="550" height="256" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
+				<reportElement x="0" y="0" width="550" height="80" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">

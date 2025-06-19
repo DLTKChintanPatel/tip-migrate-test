@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -58,7 +59,7 @@
 				<textFieldExpression><![CDATA["Survey Type"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="191" y="8" width="160" height="17" backcolor="#A1A1A1" uuid="93c27802-1750-4008-9b40-96382a2f745b">
+				<reportElement positionType="Float" mode="Opaque" x="191" y="8" width="160" height="20" backcolor="#A1A1A1" uuid="93c27802-1750-4008-9b40-96382a2f745b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
