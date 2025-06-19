@@ -21,6 +21,8 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Dhaivat
@@ -127,6 +129,7 @@ public class WorkOrderOperationsResponseDTO {
     //non DB field
 
     private String dataCapture;
+    private Long totalCount;
 
 
     public WorkOrderOperationsResponseDTO () {
@@ -201,6 +204,9 @@ public class WorkOrderOperationsResponseDTO {
         this.mfgPercentageCmplt = ( element[64] == null ) ? Long.valueOf(0L) : ((BigDecimal) element[64]).longValue();
         this.stepQty = (BigDecimal) element[65];
         this.nextWorkCenter = (String) element[67];
+        if (69 < element.length && !isNull(element[69])) {
+            this.totalCount = ((Number) element[69]).longValue();
+        }
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -874,6 +880,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setTotalAssignedQty(Long totalAssignedQty) {
         this.totalAssignedQty = totalAssignedQty;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 
     @Override

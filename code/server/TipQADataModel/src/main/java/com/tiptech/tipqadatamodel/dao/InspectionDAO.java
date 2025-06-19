@@ -3196,6 +3196,10 @@ public class InspectionDAO extends BaseDAO {
 
         List<SelectDTO> selects = qOptions.getSelects();
 
+        if (selects != null && selects.size() > 0) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
+
         if(loadOptions == null) {
             loadOptions = new HashMap<>();
         }

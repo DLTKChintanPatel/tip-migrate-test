@@ -133,6 +133,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.enums.WorkOrderRecordColumns;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -213,6 +214,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.TimeZone;
@@ -476,47 +478,45 @@ public class ShopFloorService {
         Set<Long> stepSnSet = new HashSet<>();
 
         QueryOptionsDTO qOptions = null;
-
+        Map<Long, List<SFEWorkOrderDTO>> resultMap = new HashMap<>();
+        boolean applyPagination;
+        List<SFEWorkOrderDTO> pass = new ArrayList<>();
         // isFromDashboard is True only for specific dashboard queries that are not handled using query builder
         if (req.getIsFromDashboard()) {
             res = shopFloorDAO.getWorkOrderListForDashboardQuery(userInfo.getLoginId(), buList, customer, maxplus, req);
             if (req.isShowRouteOperations()) {
                 stepSnSet = res.stream().map(item -> item.getStepSn()).collect(Collectors.toSet());
             }
+
+            for ( SFEWorkOrderDTO rec : res ) {
+                if ( !exportLicenseSvc.exportRestricted( rec.getPartNumber(), "", Boolean.TRUE ) ) {
+                    pass.add( rec );
+                }
+            }
+            if (max > 0 && pass.size() > max) {
+                pass.subList(max, pass.size()).clear();
+            }
         } else {
             qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
-            res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(),
-                    maxplus, req.getShowGroupOp() );
-            Map<String, Boolean> offlineQuery = qOptions.getOfflineNonDbFilter();
-            if(offlineQuery.get("OFFLINE_NC_COUNT_FILTER") != null && !isNull(res) && res.size() > 0) {
-                boolean includeOpenNcOnly = offlineQuery.get("OFFLINE_NC_COUNT_FILTER");
-                res = res
-                        .stream()
-                        .filter(q -> includeOpenNcOnly ? q.getOpenNcCount().longValue() > 0 : q.getOpenNcCount().longValue() == 0 )
-                        .collect(Collectors.toList());
-            }
+            applyPagination = req.isShowRouteOperations() || "T".equals(req.getShowGroupOp());
+            resultMap = shopFloorDAO.getWorkOrderPaginationList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(),
+                    req.getShowGroupOp(), applyPagination, req.getLoadOptions(), req.getExportingData() );
         }
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
-        if (res != null && max > 0 && res.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
 
-        List<SFEWorkOrderDTO> pass = new ArrayList<>();
-
-        for ( SFEWorkOrderDTO rec : res ) {
-            if ( !exportLicenseSvc.exportRestricted( rec.getPartNumber(), "", Boolean.TRUE ) ) {
-                pass.add( rec );
-            }
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<SFEWorkOrderDTO>> entry = resultMap.entrySet().iterator().next();
+            pass = entry.getValue();
         }
-        if (max > 0 && pass.size() > max) {
-            pass.subList(max, pass.size()).clear();
-        }
-        // TODO handle project control here??
 
         if(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
-            this.updateRouteOperation(pass, response, req.getShowGroupOp(), qOptions, stepSnSet, req.getIsFromDashboard(), req.isShowRouteOperations());
+            if(req.getIsFromDashboard()) {
+                this.updateRouteOperation(pass, response, req.getShowGroupOp(), qOptions, stepSnSet, req.getIsFromDashboard(), req.isShowRouteOperations());
+            } else {
+                this.updateRouteOperationForPagination(pass, response, req.getShowGroupOp(), qOptions, customer,
+                        req.getLoadOptions(), req.getExportingData(), req.getrStatus());
+            }
         } else {
             // Done, send the result
             response.setList( pass );
@@ -528,7 +528,10 @@ public class ShopFloorService {
                     .distinct().collect(Collectors.toList());
             response.setSfeMaterialAllocationList(tcmInventoryDAO.getSfeMaterialAllocationList(workOrderList, userInfo.getBusinessUnit(), buList));
         }
-
+        if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
+            long total = response.getList().size() > 0? response.getList().get(0).getTotalCount() : 0;
+            response.setTotalCount(total);
+        }
         return response;
     }
 
@@ -596,6 +599,260 @@ public class ShopFloorService {
         return response;
     }
 
+    private void updateRouteOperationForPagination (List<SFEWorkOrderDTO> workOrderDTOList, SFEWorkOrderListResponseDTO response,
+                                                    String showBatchOp, QueryOptionsDTO qOptions, String customer, Map<String,
+                                                    String> loadOptions, Boolean exportingData, String rStatus) throws SQLException, IOException, ParseException {
+        List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
+        Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
+        List<Long> timeControlledElements = new ArrayList<>();
+        List<Long> timeLapseElements = new ArrayList<>();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
+        HashSet<String> workOrderOperationList = new HashSet<>();
+        if (!isNull(workOrderDTOList) && workOrderDTOList.size() > 0) {
+            logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + workOrderDTOList.size());
+        }
+
+        StringBuilder sb = new StringBuilder( 4092 );
+        shopFloorDAO.getSfeWorkOrderPaginationCTE(sb, "", showBatchOp, rStatus, qOptions,
+                customer, userInfo.getLoginId(), businessUnitList, null, "WO", false);
+        List<Object[]> queryResult = workOrderDAO.getWorkOrderOperationsItemsForPagination(
+                sb.toString(), userInfo.getBusinessUnit(), businessUnitList, workOrderDTOList.size() == 1 ? workOrderDTOList.get(0).getRouteRev() : 0L,
+                false, 0, showBatchOp, null, qOptions, loadOptions, exportingData,
+                userInfo.getLoginId(), customer, rStatus);
+
+        //convert object to DTO
+        List<WorkOrderOperationsResponseDTO> operationList = convertOperationListRawQueryResult(queryResult);
+
+        if(operationList != null) {
+            logger.debug("TWJ-8149: Total Record Sending from WorkOrderDAO so far: " + operationList.size());
+        }
+        Map<Pair<String, String>, SFEWorkOrderDTO> workOrderMap = new HashMap<>();
+
+        Map<Pair<String, String>, WorkOrderOperationStepBatchDTO> woBatchMap = new HashMap<>();
+        for(SFEWorkOrderDTO workOrderData : workOrderDTOList) {
+            String workOrder = workOrderData.getWorkOrder();
+            String businessUnit = workOrderData.getBusinessUnit();
+            WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
+            woBatchDto.setWorkOrder(workOrder);
+            woBatchDto.setBusinessUnit(businessUnit);
+            List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
+            woBatchDto.setBatchesUnderWo(operationBatches);
+            Pair<String, String> key = new Pair<>(workOrder, businessUnit);
+            woBatchMap.put(key, woBatchDto);
+            workOrderMap.put(key, workOrderData);
+        }
+
+        for(WorkOrderOperationsResponseDTO operationData : operationList) {
+            Pair<String, String> key = new Pair<>(operationData.getWorkOrder(), operationData.getBusinessUnit());
+            SFEWorkOrderDTO workOrderData = workOrderMap.get(key);
+            WorkOrderOperationStepBatchDTO woBatchDto = woBatchMap.getOrDefault(key, new WorkOrderOperationStepBatchDTO());
+            woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
+            woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
+            List<OperationStepBatchDTO> operationBatches = Optional.ofNullable(woBatchDto.getBatchesUnderWo()).orElse(new ArrayList<>());
+            workOrderOperationList.add(workOrderData.getWorkOrder()+ "@" + operationData.getOperationCode());
+            SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
+
+            Long totalAssignedQty = operationData.getTotalAssignedQty() == null ? 0L : operationData.getTotalAssignedQty();
+            BigDecimal availableQty = new BigDecimal(0);
+            if(operationData.getStepQty() != null) {
+                availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
+            }
+
+            operationData.setAvailableQuantity(availableQty);
+            List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
+            operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);
+            BeanUtils.copyProperties(workOrderData, woListDto);
+            // Prevent Work Order Plan Number information from getting overridden by Step Order information
+            String[] ignoreProperties = {"planNumber", "planRevision"};
+            BeanUtils.copyProperties(operationData, woListDto, ignoreProperties);
+            woListDto.setStepOrderPlanNumber(operationData.getPlanNumber());
+            woListDto.setStepOrderPlanRevision(operationData.getPlanRevision());
+            newResponse.add(woListDto);
+            if(groupInfo != null && groupInfo.size() > 0)  {
+                for(SfeWorkOrderGroups group : groupInfo) {
+                    OperationStepBatchDTO groupDto = new OperationStepBatchDTO();
+                    BeanUtils.copyProperties(group, groupDto);
+                    BeanUtils.copyProperties(workOrderData, groupDto);
+                    BeanUtils.copyProperties(operationData, groupDto);
+                    groupDto.setgOperationPk(operationData.getGOperationPk());
+                    if(group.getBatchNumber() != null) {
+                        SfeBatchRecords opBatchRecord = shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(group.getSnsn(), group.getBatchNumber(), group.getBusinessUnit());
+                        if(opBatchRecord != null)  {
+                            groupDto.setQuantity(opBatchRecord.getQuantity().longValue());
+                            String[] propertiesToSkip = {"quantity"};
+                            BeanUtils.copyProperties(opBatchRecord, groupDto, propertiesToSkip);
+                            groupDto.setBatchRevision(opBatchRecord.getRevision());
+                            List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(opBatchRecord.getSfeBatchRecordsPk());
+                            groupDto.setSerialNumbersAssociatedToBatch(serialNumsPerBatch);
+                        }
+                    }
+                    operationBatches.add(groupDto);
+                }
+            }
+            woBatchDto.setBatchesUnderWo(operationBatches);
+            woBatchMap.put(key, woBatchDto);
+        }
+
+        List<WorkOrderOperationStepBatchDTO> dtoList = woBatchMap.values().stream().collect(Collectors.toList());
+        woBatchRecords.addAll(dtoList);
+        response.setWorkOrderBatchs(woBatchRecords);
+        Date currentTime = dateUtils.getCurrentUTCDate();
+
+        Map<String, Boolean> workOrderOperationMap = new HashMap<>();
+        workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
+        //Get custom elements
+        for(SFEWorkOrderDTO row : newResponse) {
+            //If WO routing is at revision 1 then stepSn will be minimum
+            //long minStepSn = row.getRouteRev() == 1 ? row.getStepSn() : shopFloorDAO.getMinStepSn(row.getWorkOrder(), row.getOperationCode(), row.getStepOrder(), row.getStepOrderSub(), row.getBusinessUnit());
+            //To get data for custom datasegment, need stepSn of lowest revision of routing
+            //minStepSn will be used when we use start/stop button on sfeList grid
+            //row.setMinStepSn(minStepSn);
+            //the row data already has the minStepSn set, so there does not appear to be any reason to call shopFloorDAO.getMinStepSn
+            //as we loop through the data, we can just populate the minStepSn variable with the data we already have
+            long minStepSn = row.getMinStepSn();
+
+            CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "", row.getStepSn(), row.getBusinessUnit());
+            CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
+            String workOrderOp = row.getWorkOrder() + "@" + row.getOperationCode();
+            row.setDataCapture((customElementResponse.getCustomRecordDetail() != null && "T".equals(customElementResponse.getCustomRecordDetail().getEnableCustomDataCapture()))
+                    || (workOrderOperationMap.getOrDefault(workOrderOp, false)));
+            //Contains elements other than time controlled
+            Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
+            //Contains all elements including time controlled
+            Map<String, OperationCustomElement> customDataSegmentsResponse = new HashMap<>();
+            //Contains all custom elements for current row
+            Map<Long, CustomElementDTO> customElementsMap = new HashMap<>();
+            for(CustomElementDTO elementDto : customElementResponse.getElements()){
+                if("O".equals(elementDto.getDataCaptureLevel())) {  //No need to display piece level elements in work order list screen
+                    customElementsMap.put(elementDto.getElementId(), elementDto);
+                }
+            }
+            for(CustomElementDTO elementDto : customElementResponse.getElements()){
+                if("O".equals(elementDto.getDataCaptureLevel())) {  //No need to display piece level elements in work order list screen
+                    OperationCustomElement operationCustomElement = new OperationCustomElement();
+                    operationCustomElement.setElementId(String.valueOf(elementDto.getElementId()));
+                    operationCustomElement.setElementType(String.valueOf(elementDto.getElementType()));
+                    operationCustomElement.setDisplayName(String.valueOf(elementDto.getLabel()));
+                    customDataSegments.put(String.valueOf(elementDto.getElementId()), operationCustomElement);
+                    //Create columns for custom elements
+                    if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || (customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) || (customDataFields.get("timeLapseWarning") == null && elementDto.getElementType().equals("timeLapseEvent"))) {
+                        //if not timeControlled and timeLapseEvent
+                        if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader") && !elementDto.getElementType().equals("timeLapseEvent")) {
+                            CustomDataFieldDTO customDataField = new CustomDataFieldDTO();
+                            customDataField.setElementId(String.valueOf(elementDto.getElementId()));
+                            customDataField.setDisplayName(elementDto.getLabel());
+                            customDataFields.put(String.valueOf(elementDto.getElementId()), customDataField);
+                        } else if (elementDto.getElementType().equals("timeControlled")) {
+                            //if timeControlled
+                            timeControlledElements.add(elementDto.getElementId());
+                            CustomDataFieldDTO timeDuration = new CustomDataFieldDTO("timeDuration", "Time Duration");
+                            customDataFields.put("timeDuration", timeDuration);
+                            CustomDataFieldDTO startTime = new CustomDataFieldDTO("startTime", "Start Time");
+                            customDataFields.put("startTime", startTime);
+                            CustomDataFieldDTO endTime = new CustomDataFieldDTO("endTime", "End Time");
+                            customDataFields.put("endTime", endTime);
+                            CustomDataFieldDTO elapsedTime = new CustomDataFieldDTO("elapsedTime", "Elapsed Time");
+                            customDataFields.put("elapsedTime", elapsedTime);
+                            CustomDataFieldDTO remainingTime = new CustomDataFieldDTO("remainingTime", "Remaining Time");
+                            customDataFields.put("remainingTime", remainingTime);
+                            CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
+                            customDataFields.put("duration", duration);
+                        }
+                        else if(elementDto.getElementType().equals("timeLapseEvent")){
+                            timeLapseElements.add(elementDto.getElementId());
+                            CustomDataFieldDTO timeLapseExpirationDate = new CustomDataFieldDTO("timeLapseExpirationDate", "Time Lapse Expiration Date");
+                            customDataFields.put("timeLapseExpirationDate", timeLapseExpirationDate);
+                            CustomDataFieldDTO timeLapseWarning = new CustomDataFieldDTO("timeLapseWarning", "Time Lapse Warning");
+                            customDataFields.put("timeLapseWarning", timeLapseWarning);
+                        }
+                    } else {
+                        if(elementDto.getElementType().equals("timeControlled")) {
+                            timeControlledElements.add(elementDto.getElementId());
+                        }
+                        else if(elementDto.getElementType().equals("timeLapseEvent")) {
+                            timeLapseElements.add(elementDto.getElementId());
+                        }
+                    }
+                }
+            }
+            //Fill row data with values of custom elements
+            List<Long> allElementsByWo = new ArrayList<>();
+            allElementsByWo.addAll(customDataSegments.keySet().stream().map(Long::valueOf).collect(Collectors.toList()));
+            customDataSegmentsResponse = new HashMap<>(customDataSegments);
+            if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, 0, allElementsByWo, row.getBusinessUnit(), null, null);
+                Map<String, SnCustomData> savedDataMap = new HashMap<>();
+                for (SnCustomData dataByElement : savedData) {
+                    savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
+                }
+                for(CustomElementDTO elementDto : customElementResponse.getElements()){
+                    if(!timeControlledElements.contains(elementDto.getElementId()) && !timeLapseElements.contains(elementDto.getElementId())) {
+                        //Fill data for the elements other than time duration
+                        if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
+                            switch(elementDto.getElementType()) {
+                                case "input":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getTextValue());
+                                    break;
+                                case "checkbox":
+                                case "dropdown":
+                                case "radiogroup":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getTextValue());
+                                    break;
+                                case "textarea":
+                                case "attachmentbarWithTextarea":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(String.valueOf(savedDataMap.get(String.valueOf(elementDto.getElementId())).getTextMtsn()));
+                                    break;
+                                case "number":
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(String.valueOf(savedDataMap.get(String.valueOf(elementDto.getElementId())).getNumberValue()));
+                                    break;
+                                case "date":
+                                case "datetime":
+                                    Date customDateElement = savedDataMap.get(String.valueOf(elementDto.getElementId())).getDateValue();
+                                    customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(customDateElement != null ? customDateElement.toString(): null);
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
+                    } else if(timeControlledElements.contains(elementDto.getElementId())){
+                        //Fill data for Time Duration Fields
+                        if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
+                            this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, savedDataMap.get(String.valueOf(elementDto.getElementId())), currentTime);
+                        } else {
+                            this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, new SnCustomData(), currentTime);
+                        }
+                    } else if(timeLapseElements.contains(elementDto.getElementId())){
+                        //Fill data for Time Lapse Fields
+                        this.fillTimeLapseElementData(elementDto, customDataSegmentsResponse, row);
+                    }
+                }
+
+//                }
+//                if( savedData.isEmpty() ) {
+//                    for(Long timeControlledElement: timeControlledElements) {
+//                        this.fillTimeDurationElementData(timeControlledElement, customElementsMap, customDataSegmentsResponse, new GUiElementsData(), currentTime);
+//                    }
+//                }
+            }
+            //Set data of custom elements for each row
+            row.setCustomDataSegments(customDataSegmentsResponse);
+        }
+        //set columns of custom elements
+        response.setCustomDataFields(customDataFields);
+        //Done, send the result
+        response.setList( newResponse );
+    }
+
+    private List<WorkOrderOperationsResponseDTO> convertOperationListRawQueryResult(List<Object[]> queryResult) {
+        List<WorkOrderOperationsResponseDTO> operationList = new ArrayList<>();
+        for (Object[] element : queryResult) {
+            WorkOrderOperationsResponseDTO record = new WorkOrderOperationsResponseDTO(element);
+            operationList.add(record);
+        }
+        return operationList;
+    }
+
     private void updateRouteOperation (List<SFEWorkOrderDTO> workOrderDTOList, SFEWorkOrderListResponseDTO response, String showBatchOp, QueryOptionsDTO qOptions, Set<Long> stepSnSet, boolean isFromDashboard, boolean isShowRouteOperations) throws SQLException, IOException, ParseException {
         List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
@@ -619,7 +876,8 @@ public class ShopFloorService {
         }
 
         List<String> workOrderString = workOrderDTOList.stream().map(rec -> rec.getWorkOrder()).collect(Collectors.toList());
-        int chunkRange = workOrderString.size()/chunkSize + workOrderString.size()%chunkSize > 0 ? 1 : 0;
+        int chunkRange = workOrderString.size()/chunkSize + (workOrderString.size()%chunkSize > 0 ? 1 : 0);
+
         List<List<String>> workOrderChunks = IntStream.range(0, chunkRange).mapToObj(i -> workOrderString.subList(i * chunkSize,
                 Math.min((i + 1) * chunkSize, workOrderString.size()))).collect(Collectors.toList());
 
@@ -1068,36 +1326,24 @@ public class ShopFloorService {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
-        List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( userInfo.getLoginId(), buList, customer, qOptions, maxplus );
+        Map<Long, List<SFETraceableItemDTO>> resultMap = shopFloorDAO.getTraceableItemList( userInfo.getLoginId(), buList, customer, qOptions, req.getLoadOptions(), req.getExportingData() );
         SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
 
-        if (res != null && max > 0 && res.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        List<SFETraceableItemDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<SFETraceableItemDTO>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
         }
 
-        List<SFETraceableItemDTO> pass = new ArrayList<>();
-
-        for ( SFETraceableItemDTO rec : res ) {
-            if ( !exportLicenseSvc.exportRestricted( rec.getPartNumber(), "", Boolean.TRUE ) ) {
-                pass.add( rec );
-            }
+        response.setList(resultList);
+        if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
         }
-
-        // TODO handle project control here??
-        // Done, send the result
-        if (max > 0 && pass.size() > max) {
-            pass.subList(max, pass.size()).clear();
-        }
-        response.setList( pass );
         return response;
     }
 

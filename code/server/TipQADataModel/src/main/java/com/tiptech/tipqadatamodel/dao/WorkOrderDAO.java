@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.enums.WorkOrderRecordColumns;
 import com.tiptech.tipqadatamodel.util.*;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -30,6 +31,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -1323,6 +1325,417 @@ public class WorkOrderDAO extends BaseDAO {
         return getWorkOrderOperationsItems(session, workOrderList, businessUnit, businessUnitList, routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber, qOptions);
     }
 
+    public List<Object[]> getWorkOrderOperationsItemsForPagination(
+            String SfeWorkOrderPaginationCTE,
+            String businessUnit,
+            List<String> businessUnitList,
+            Long routeRev,
+            boolean allowQueryLbu,
+            long stepOrder,
+            String showBatchOp,
+            Long changeEventNumber,
+            QueryOptionsDTO qOptions,
+            Map<String, String> loadOptions,
+            Boolean exportingData,
+            String loginId,
+            String customer,
+            String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        return getWorkOrderOperationsItemsForPagination(session, SfeWorkOrderPaginationCTE, businessUnit, businessUnitList,
+                routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber, qOptions, loadOptions, exportingData, loginId,
+                customer, rStatus);
+    }
+
+    public List<Object[]> getWorkOrderOperationsItemsForPagination( Session session,
+                                                                             String SfeWorkOrderPaginationCTE,
+                                                                             String businessUnit,
+                                                                             List<String> businessUnitList,
+                                                                             Long routeRev,
+                                                                             boolean allowQueryLbu,
+                                                                             long stepOrder,
+                                                                             String showBatchOp,
+                                                                             Long changeEventNumber,
+                                                                             QueryOptionsDTO qOptions,
+                                                                             Map<String, String> loadOptions,
+                                                                             Boolean exportingData,
+                                                                             String loginId,
+                                                                             String customer,
+                                                                             String rStatus) {
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        String filterString = "";
+        String lockString = "";
+        if(loadOptions == null) {
+            loadOptions = new HashMap<>();
+            loadOptions.put("take", "100");
+            loadOptions.put("skip", "0");
+            exportingData = false;
+        }
+
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        if (loadOptions.containsKey("filter")) {
+            Map<String, Map<String,String>> columnMapping = WorkOrderRecordColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+        }
+
+        StringBuilder sb = new StringBuilder(11000);
+        addWoOpStepItemsSubQueries(sb, lockString, allowQueryLbu);
+        sb.append(",");
+        sb.append(SfeWorkOrderPaginationCTE);
+        sb.append(",");
+        getWorkOrderOperationsItemsCTE(sb, filterString, "BaseWorkOperationCTE", lockString, allowQueryLbu,
+                stepOrder, showBatchOp, changeEventNumber, qOptions);
+        final String queryAlias = "PR";
+        String whereClause = queryAlias+".rn = 1";
+        sb.append(paginationUtilDAO.getPaginatedResultsQueryStringWithWhereClause("BaseWorkOperationCTE", queryAlias, whereClause));
+
+        if (isListNullOrEmpty(sortOptions)) {
+            sb.append("ORDER BY " + queryAlias + ".G_WORK_ORDERS_PK DESC ");
+        } else {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = WorkOrderRecordColumns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sb.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
+                sb.append("\n");
+            }
+        }
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sb);
+        }
+        String sql = sb.toString();
+
+
+        logger.debug("TWJ-8149: routeRev: " + routeRev);
+        logger.debug("TWJ-8149: Step Order: " + stepOrder);
+        logger.debug("TWJ-8149: BU: " + businessUnit);
+        logger.debug("TWJ-8149: BU List: " + StringUtils.join(businessUnitList, ", "));
+        logger.debug("TWJ-8149: End of Params Listing.");
+        logger.debug("TWJ-8149: Query That is being performed: " + sql);
+
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameterList( "buList", businessUnitList );
+        if ( org.apache.maven.shared.utils.StringUtils.isNotEmpty( customer ) ) {
+            query.setParameter( "customerId", customer );
+        }
+        if ( !isNullorEmpty( rStatus ) ) {
+            query.setParameter( "rStatus", rStatus );
+        }
+        query.setParameter( "loginId", loginId );
+        if(stepOrder != 0) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(changeEventNumber != null && changeEventNumber >= 0) {
+            query.setParameter("changeEventNumber", changeEventNumber);
+        }
+        if(!isNull(qOptions)) {
+            Map<String, List> vars = qOptions.getLists();
+            for (String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for ( String key : dates.keySet() ) {
+                query.setParameter( key, dates.get( key ) );
+            }
+        }
+        query.setParameter("loginId", loginId);
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        List<Object[]> queryResult = query.list();
+
+        if(queryResult != null) {
+            logger.debug("TWJ-8149: Total Record Found So Far: " + queryResult.size());
+        } else {
+            logger.debug("TWJ-8149: No Records Found");
+        }
+        return queryResult;
+    }
+
+    public void getWorkOrderOperationsItemsCTE(StringBuilder sb,
+                                              String filterString,
+                                              String cteName,
+                                              String lockString,
+                                              boolean allowQueryLbu,
+                                              long stepOrder,
+                                              String showBatchOp,
+                                              Long changeEventNumber,
+                                              QueryOptionsDTO qOptions) {
+        sb.append(" " + cteName + " AS (\n");
+        sb.append("SELECT DISTINCT\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER,\n"); //0
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_SN,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.GROUP_ID,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER,\n"); // 5
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALT_OPERATION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS,\n"); // 10
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.DEPT_CODE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_TYPE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PROCESS_CODE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.TOOL_NUM,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE,\n"); // 15
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.SKILL_LEVEL,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.R_STATUS,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP,\n");  // 20
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.DATE_MODIFIED_STEP,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_MRP_TYPE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_ORGANIZATION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_LAST_IMPORT_DATE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_ITEMID,\n");   // 25
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.FROM_HOST,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_MTSN,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_ATTACHMENT_GRP,\n");  // 30
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_INSPECTION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_MANUFACTURING,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_OSP,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_ACCEPTED,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_SCRAP,\n");  // 35
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_NCR,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_MFG,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER,\n");   // 40
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS,\n");
+        sb.append("G_OPERATION_HIST.OPERATION_DESC,\n");  // 43
+        sb.append("G_WORK_ORDERS.ORDER_QTY as WORK_ORDER_QTY,\n");  // 44
+        sb.append("ipq.COMPLETED_QTY as IP_COMPLETED_QTY,\n");
+        sb.append("pfc.FAILED_COUNT as PREV_FAILED_COUNT,\n");
+        sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
+        sb.append("nc.CLOSED_COUNT as CLOSED_NC_COUNT,\n");
+        sb.append("nc.OPEN_FAILCHAIN_COUNT as OPEN_FAILCHAIN_NC_COUNT,\n");
+        sb.append("G_OPERATION_EXT.REQ_SFE_WITNESS,\n");
+        sb.append("G_OPERATION_HIST.G_OPERATION_PK,\n");
+        sb.append("G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE,\n");
+        sb.append("G_OPERATION_HIST.REQ_TOOL_USAGE,\n");
+        sb.append("G_OPERATION_HIST.MIN_TOOLS_REQUIRED,\n");
+        sb.append("G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM,\n");
+        sb.append("msn.MIN_SN as MIN_STEP_SN,\n");    // 56
+        sb.append("G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM,\n");  // 59
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK,\n"); // 60
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATOR,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE,\n");  // 62
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE,\n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_QTY,\n");  // 65
+        sb.append("br.totalQuantity as TOTAL_QUANTITY,\n");  // 66
+        sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER, \n");
+        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
+        sb.append("ROW_NUMBER() OVER (\n");
+        sb.append("    PARTITION BY G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
+        sb.append("    ORDER BY G_WORK_ORDER_OPERATION_STEPS.STEP_SN DESC\n");
+        sb.append(") AS rn \n");
+
+
+
+        //        sb.append( "WO.WORK_ORDER AS WO_WORK_ORDER, \n" );
+//        sb.append( "WO.PART_NUMBER, \n" );
+//        sb.append( "WO.PART_REVISION, \n" );
+//        sb.append( "WO.WORK_ORDER_STATUS, \n" );
+//        sb.append( "WO.PRIORITY, \n" );
+//        sb.append( "WO.SN_PATTERN, \n" );
+//        sb.append( "WO.ADDDATE, \n" );
+//        sb.append( "WO.JOBDATE, \n" );
+//        sb.append( "WO.PROJECT, \n" );
+//        sb.append( "WO.CONTRACT, \n" );
+//        sb.append( "WO.ORDER_QTY, \n" );
+//        sb.append( "WO.SCH_COMPLETE_DATE, \n" );
+//        sb.append( "WO.PLANNER, \n" );
+//        sb.append( "WO.SUBJOB_NUM, \n" );
+//        sb.append( "WO.CUSTOMER_ID, \n" );
+//        sb.append( "WO.WO_OFFSET, \n" );
+//        sb.append( "WO.PART_STD_COST, \n" );
+//        sb.append( "WO.ACTUAL_COST, \n" );
+//        sb.append( "WO.TOTAL_INCURRED_COST, \n" );
+//        sb.append( "WO.WORK_ORDER_TYPE, \n" );
+//        sb.append( "WO.ACCT_CLASS_CODE, \n" );
+//        sb.append( "WO.CONFIG_EFF_DATE, \n" );
+//        sb.append( "WO.BOM_CONFIG_ID, \n" );
+//        sb.append( "WO.PRODUCT_GROUP, \n" );
+//        sb.append( "WO.PRODUCT_SUBGROUP, \n" );
+//        sb.append( "WO.FRACAS_IDENTIFIER, \n" );
+//        sb.append( "WO.WORK_SUPERVISOR, \n" );
+//        sb.append( "WO.TEMPLATE_ROUTE_CODE_USED, \n" );
+//        sb.append( "WO.TEMPLATE_ROUTE_REV_USED, \n" );
+//        sb.append( "WO.TEMPLATE_ROUTE_NUMBER_USED, \n" );
+//        sb.append( "WO.WO_ROUTING_TEMPLATE, \n" );
+//        sb.append( "WO.WO_ROUTING_TEMPLATE_REV, \n" );
+//        sb.append( "WO.ROUTE_REV AS WO_ROUTE_REV, \n" );
+//        sb.append( "WO.WHO_MODIFIED_ROUTING, \n" );
+//        sb.append( "WO.DATE_MODIFIED_ROUTING, \n" );
+//        sb.append( "WO.ROUTING_FROM_HOST, \n" );
+//        sb.append( "WO.MRP_ROUTE_REV, \n" );
+//        sb.append( "WO.REPAIR_NUMBER, \n" );
+//        sb.append( "WO.HOST_ORGANIZATION AS WO_HOST_ORGANIZATION, \n" );
+//        sb.append( "WO.BUSINESS_UNIT  AS WO_BUSINESS_UNIT, \n" );
+//        sb.append( "WO.ROUTE_TYPE, \n" );
+//        sb.append( "WO.ROUTE_RELEASED, \n" );
+//        sb.append( "WO.PART_IS_ON_HOLD, \n" );
+//        sb.append( "WO.PART_DESC, \n" );
+//        sb.append( "WO.WORK_ORDER_NOTE_MTSN, \n" );
+//        sb.append( "WO.R_STATUS AS WO_R_STATUS, \n" );
+//        sb.append( "WO.TRACE_BY_SERIAL_NUMBER, \n" );
+//        sb.append( "WO.WO_SERIAL_COUNT, \n" );
+//        sb.append( "WO.WAREHOUSE, \n" );
+//        sb.append( "WO.FACTORY_CODE, \n" );
+//        sb.append( "WO.PLAN_NUMBER AS WO_PLAN_NUMBER, \n" );
+//        sb.append( "WO.PLAN_REVISION AS WO_PLAN_REVISION, \n" );
+//        sb.append( "WO.ATTACHMENT_GRP, \n" );
+//        sb.append( "WO.PLAN_APPROVAL_STATUS AS WO_PLAN_APPROVAL_STATUS, \n" );
+//        sb.append( "WO.PART_FAMILY, \n" );
+//        sb.append( "WO.COMM_REF_NUM, \n" );
+//        sb.append( "WO.PART_CRITICALITY_CODE, \n" );
+//        sb.append( "WO.MSL_LEVEL, \n" );
+//        sb.append( "WO.UNIT_OF_MEASURE, \n" );
+//        sb.append( "WO.MANUFACTURING_PLAN_REQUIRED, \n" );
+//        sb.append( "WO.PROJECT_ID, \n" );
+//        sb.append( "WO.TASK_ID, \n" );
+//        sb.append( "WO.PLANNING_GROUP, \n" );
+//        sb.append( "WO.TASK_NAME, \n" );
+//        sb.append( "WO.ALTERNATE, \n" );
+//        sb.append( "WO.LOT_CODE, \n" );
+//        sb.append(" WO.PRIORITY_RATING, \n ");
+//        sb.append(" WO.PRIORITY_SEQUENCE ,\n ");
+//        sb.append(" WO.HOST_WORK_ORDER_PRIORITY, \n ");
+//        sb.append(" WO.CHANGE_EVENT_NUM  AS WO_CHANGE_EVENT_NUM, \n ");
+//        sb.append(" WO.HOLD_STEP_ORDER, \n ");
+//        sb.append(" WO.HOLD_STEP_ORDER_SUB, \n ");
+//        sb.append(" WO.SHOP_FLOOR_HEADER_MTSN, \n");
+//        sb.append(" WO.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
+//        sb.append(" WO.SHOP_FLOOR_HEADER_ENABLE, \n");
+//        sb.append(" WO.ROUTE_NUMBER, \n");
+//        sb.append(" WO.PROJECT_DESC, \n ");
+//        sb.append(" WO.NEXT_OPERATION, \n"); // sth = SERIAL_TRANS_HIST table
+//        sb.append(" WO.LAST_OPERATION, \n");
+//        sb.append(" WO.STEP_ORDER AS WO_STEP_ORDER, \n");
+//        sb.append(" WO.STEP_ORDER_SUB  AS WO_STEP_ORDER_SUB, \n");
+//        sb.append(" WO.NEXT_OPERATION_STEP_ORDER, \n");
+//        sb.append(" WO.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+//        // open Nc Count
+//        sb.append("WO.OPEN_NC_COUNT as WO_OPEN_NC_COUNT,\n");
+//        sb.append( "WO.CHANGE_COMMENTS_MTSN, \n" );
+//        sb.append( "WO.ATTACH_GRP_CHANGE_COMMENTS, \n" );
+//        sb.append( "WO.NEXT_WORK_CENTER AS WO_NEXT_WORK_CENTER \n" );
+
+        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n");
+        sb.append(" INNER JOIN WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
+        sb.append(" INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
+        sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
+        //operation extension table
+        sb.append("LEFT JOIN G_OPERATION_EXT ON (G_OPERATION_EXT.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE AND G_OPERATION_HIST.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT AND G_OPERATION_HIST.REVISION = G_OPERATION_EXT.REVISION \n");
+        sb.append("      AND G_OPERATION_HIST.PLAN_NUMBER = G_OPERATION_EXT.PLAN_NUMBER  AND G_OPERATION_HIST.PLAN_REVISION = G_OPERATION_EXT.PLAN_REVISION) \n");
+        sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY " +
+                "AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:businessUnitList) \n" );
+        addWoOpStepItemsSubQueriesJoin(sb);
+
+        if(!isNull(qOptions)) {
+            for ( String crit : qOptions.getJoins() ) {
+                if(!crit.contains("G_WORK_ORDER_OPERATION_STEPS")) {
+                    sb.append(crit);
+                    sb.append("\n");
+                } else if (crit.contains("G_WORK_ORDER_OPERATION_STEPS") && crit.contains("gwoplwc")) {
+                    sb.append(crit);
+                    sb.append("\n");
+                }
+            }
+        }
+        sb.append("WHERE  ");
+        sb.append(" (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
+        sb.append("AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n");
+        sb.append("     (SELECT MAX(STEP_SN) \n");
+        sb.append("     FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 " + lockString + "\n");
+        sb.append("     INNER JOIN G_WORK_ORDERS G_WORK_ORDERS_1 ON G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = G_WORK_ORDERS_1.BUSINESS_UNIT ");
+        sb.append("     AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS_1.WORK_ORDER\n");
+        sb.append("     WHERE  ");
+        sb.append("     G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
+        sb.append("     AND G_WORK_ORDER_OPERATION_STEPS_1.ROUTE_REV <= G_WORK_ORDERS_1.ROUTE_REV\n");
+
+        if (allowQueryLbu) {
+            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+        } else {
+            sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN (:businessUnitList)\n");
+        }
+
+        logger.debug("TWJ-8149: Start of Params Listing.");
+        logger.debug("TWJ-8149: changeEventNumber " + changeEventNumber);
+        if(changeEventNumber != null && changeEventNumber >= 0) {
+            sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.CHANGE_EVENT_NUM <= :changeEventNumber \n");
+        }
+        sb.append("            GROUP BY GROUP_ID) \n");
+
+        logger.debug("TWJ-8149: allowQueryLbu: " + allowQueryLbu);
+        if (allowQueryLbu) {
+            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + " WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
+        } else {
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        }
+
+        logger.debug("TWJ-8149: showBatchOp: " + showBatchOp);
+        if("T".equals(showBatchOp)) {
+            sb.append("AND ("+ getWorkOrderOperationExtConditionForOpGroup() +") \n");
+            sb.append("AND ("+ getWorkOrderOperationStepConditionForOpGroup() + ")\n");
+        }
+
+        if(stepOrder != 0) {
+            sb.append("AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder \n");
+        }
+        if(!isNull(qOptions)) {
+            for ( String crit : qOptions.getCriteria() ) {
+                sb.append( crit );
+                sb.append( "\n" );
+            }
+        }
+        if(!filterString.isEmpty()){
+            sb.append(" AND ( \n");
+            sb.append(filterString);
+            sb.append(" )\n");
+        }
+        sb.append(")");
+    }
+
+
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
             String workOrder,
             String businessUnit,
@@ -1367,7 +1780,7 @@ public class WorkOrderDAO extends BaseDAO {
         for (String workOrder : workOrderList) {
             workOrdersWithQuote.add(StringHelper.stringToSQLString(workOrder));
         }
-        StringBuffer sb = new StringBuffer(11000);
+        StringBuilder sb = new StringBuilder(11000);
         addWoOpStepItemsSubQueries(sb, lockString, allowQueryLbu);
         sb.append("SELECT DISTINCT\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER,\n"); //0
@@ -1414,7 +1827,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION,\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS,\n");
         sb.append("G_OPERATION_HIST.OPERATION_DESC,\n");  // 43
-        sb.append("woq.ORDER_QTY as WORK_ORDER_QTY,\n");  // 44
+        sb.append("G_WORK_ORDERS.ORDER_QTY as WORK_ORDER_QTY,\n");  // 44
         sb.append("ipq.COMPLETED_QTY as IP_COMPLETED_QTY,\n");
         sb.append("pfc.FAILED_COUNT as PREV_FAILED_COUNT,\n");
         sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
@@ -5103,23 +5516,8 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
 
-    private void addWoOpStepItemsSubQueries(StringBuffer sb, String lockString, boolean allowQueryLbu) {
-        sb.append("WITH WorkOrderQty AS (\n" +
-                "    SELECT \n" +
-                "        WORK_ORDER,\n" +
-                "        ORDER_QTY\n" +
-                "    FROM G_WORK_ORDERS " + lockString + "\n");
-        sb.append("  WHERE \n");
-        if (allowQueryLbu) {
-            sb.append("   ((BUSINESS_UNIT = :businessUnit) OR \n");
-            sb.append("   (BUSINESS_UNIT IN \n");
-            sb.append("       (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
-        } else {
-            sb.append("    BUSINESS_UNIT IN (:businessUnitList)\n");
-        }
-
-        sb.append("),\n");
-        sb.append("IpCompletedQty AS (\n" +
+    private void addWoOpStepItemsSubQueries(StringBuilder sb, String lockString, boolean allowQueryLbu) {
+        sb.append("WITH IpCompletedQty AS (\n" +
                 "    SELECT \n" +
                 "        OPERATION_CODE,\n" +
                 "        WORK_ORDER,\n" +
@@ -5212,13 +5610,11 @@ public class WorkOrderDAO extends BaseDAO {
                 "        SNSN,\n" +
                 "        BUSINESS_UNIT\n" +
                 "),\n");
-   sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(true));
+   sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(true, "OpenNcCountsStep"));
 
     }
 
-    private void addWoOpStepItemsSubQueriesJoin(StringBuffer sb) {
-        sb.append("LEFT JOIN WorkOrderQty woq ON\n" +
-                "    woq.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
+    private void addWoOpStepItemsSubQueriesJoin(StringBuilder sb) {
         sb.append("LEFT JOIN IpCompletedQty ipq ON\n" +
                 "    ipq.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
                 "    AND ipq.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
@@ -5237,7 +5633,7 @@ public class WorkOrderDAO extends BaseDAO {
                 "    AND nc.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
                 "    AND nc.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
                 "    AND nc.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
-        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(true));
+        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(true, "OpenNcCountsStep"));
         sb.append("LEFT JOIN MinStepSN msn ON\n" +
                 "    msn.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
                 "    AND msn.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
