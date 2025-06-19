@@ -115,6 +115,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.sName = this.uiRouter.globals.current.name;
         this.domain.gridStateInfo.listQueryInitiated  = false;
 		this.domain.isPivotGridUpdated = false;
+        
+        // Initialize startMs to fix timing issues
+        this.domain.startMs = new Date().getTime();
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_GENERIC_NAME;
         this.isGridContentReadyExecuted = false;
@@ -144,7 +147,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         super.onInit();
         
         this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-            this.changeSelectedRow(false);
+            this.changeSelectedRow(true);
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.refreshData();
@@ -152,6 +155,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         if(this.domain.isRecordRefreshing) {
             this.refreshData();
         }
+
 
         // if (this.passedQuery) {
         //     this.loadCAList(this.passedQuery);
@@ -174,52 +178,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         //     this.refreshData();
         // }
 
-        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.caListGrid);
-            if (this.passedQuery) {
-                this.loadCAList(this.passedQuery);
-                this.passedQuery = null;
-            } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.correctiveaction") && !this.passedQuery &&
-                this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length != 1) {
-                this.refreshData();
-            } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
-                this.caListGridData = this.domain.getGridResults();
-                this.mapSource = new DataSource({
-                    "store": this.caListGridData,
-                    "paginate": false
-                });
-                setTimeout(() => {
-                    this.updatePivotDataSource();
-                    this.setPivotGridConfig();
-                }, 100);
-            } else {
-                this.refreshData();
-            }
-        } else if (this.passedQuery) {
-            this.loadCAList(this.passedQuery);
-            this.passedQuery = null;
-        } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.correctiveaction") && !this.passedQuery &&
-            this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length != 1) {
-            this.refreshData();
-        } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
-            this.caListGridData = this.domain.getGridResults();
-            this.mapSource = new DataSource({
-                "store": this.caListGridData,
-                "paginate": false,
-            });
-            setTimeout(() => {
-                this.updatePivotDataSource();
-                this.setPivotGridConfig();
-            }, 100);
-        } else if(this.domain.lastQuery && !this.isEmptyObject(this.domain.lastQuery)){
-            this.refreshData();
-        }else {
-            this.refreshData();
-        }
+        // Load grid data based on previous actions - following NC module pattern
+        this.loadListGridBasedOnPreviousActions();
 
-        if (!listNullOrEmpty(this.domain.gridList) && this.domain.gridList[this.domain.currentCaRecordIndex] && this.domain.gridList[this.domain.currentCaRecordIndex].casn > 0) {
+        if (!listNullOrEmpty(this.domain.getCurrentGridResults()) && this.domain.getCurrentGridResults().length > this.domain.currentCaRecordIndex) {
             //Check the lock status
-            this.checkRecordLockStatus(this.domain.gridList[this.domain.currentCaRecordIndex].casn);
+            this.checkRecordLockStatus(this.domain.getCurrentGridResults()[this.domain.currentCaRecordIndex].casn);
         }
     }
 
@@ -232,34 +196,103 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     ngAfterViewInit(): void {
         this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer, this.caListConfigGenericName, this.caListGrid.getGridInstance());
-        if (this.vari) {
-            this.domain.pwadminLoaded.then(()=>{
+        
+        // Follow NC module pattern for proper initialization timing
+        this.domain.pwadminLoaded.then(() => {
+            if (this.vari) {
                 this.caListGridConfig = this.getListGridConfig(this.vari);
-            });
-        } else {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
-                this.domain.pwadminLoaded.then(()=>{
+                // Ensure data loading happens after grid config is set
+                setTimeout(() => {
+                    this.checkAndLoadGridData();
+                }, 50);
+            } else {
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                    this.vari = this.angularDataService.returnLanguage();
                     this.caListGridConfig = this.getListGridConfig(this.vari);
+                    // Ensure data loading happens after grid config is set
+                    setTimeout(() => {
+                        this.checkAndLoadGridData();
+                    }, 50);
                 });
-            });
-        }
+            }
+        });
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.activate();
         this.conditionFormatComponent.setupConditionFormat();
     }
 
+    activate() {
+        super.activate();
+        
+        // Check if we need to refresh data when this component becomes active
+        // This handles navigation from other CA tabs to the list tab
+        if (this.domain.currentTab === 'caList' && 
+            this.domain.lastQuery && !this.isEmptyObject(this.domain.lastQuery) &&
+            (!this.domain.getCurrentGridResults() || this.domain.getCurrentGridResults().length === 0)) {
+            $log.info('CA List activate: refreshing data due to empty grid with valid lastQuery');
+            setTimeout(() => {
+                this.refreshData();
+            }, 100);
+        }
+    }
+
+    checkAndLoadGridData() {
+        // This method ensures data is loaded when the grid is properly initialized
+        if (this.caListGridConfig && this.caListGrid && this.caListGrid.getGridInstance()) {
+            if (this.domain.lastQuery && !this.isEmptyObject(this.domain.lastQuery)) {
+                $log.info('CA List checkAndLoadGridData: loading data with lastQuery');
+                this.refreshData();
+            } else if (!this.domain.getCurrentGridResults() || this.domain.getCurrentGridResults().length === 0) {
+                // Grid is empty and no lastQuery, trigger initial load
+                this.loadListGridBasedOnPreviousActions();
+            }
+        }
+    }
+
     refreshData() {
-        if (this.domain.query) {
-            this.queryArg.autoLoad = false;
-            var params = this.domain.query;
-            this.loadCAList(params);
+        if (!this.isEmptyObject(this.domain.lastQuery)) {
+            this.loadCAList(this.domain.lastQuery);
+            this.domain.isPivotGridUpdated = false;
         }
     }
 
     isEmptyObject(obj) {
         return (obj && (Object.keys(obj).length === 0));
+    }
+
+    loadListGridBasedOnPreviousActions () {
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.caListGrid);
+            this.loadCAListGrid();
+        } else if (this.passedQuery) {
+            this.loadCAListGrid(this.passedQuery);
+        } else {
+            this.loadCAListGrid();
+        }
+    }
+
+    loadCAListGrid(params?: any) {
+        if (params) {
+            this.loadCAList(params);
+            this.passedQuery = null;
+        } else if (this.domain.lastQuery && !this.isEmptyObject(this.domain.lastQuery)) {
+            this.refreshData();
+        } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
+            this.caListGridData = this.domain.getGridResults();
+            this.mapSource = new DataSource({
+                "store": this.caListGridData,
+                "paginate": false
+            });
+            setTimeout(() => {
+                this.updatePivotDataSource();
+                this.setPivotGridConfig();
+            }, 100);
+        } else {
+            // If no lastQuery and no cached results, show empty grid
+            this.caListGridData = [];
+            this.domain.setCurrentGridResults([]);
+        }
     }
 
 
@@ -296,6 +329,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.currentCaRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
         this.domain.setSelectedListRow({ ...rowData });
         this.changeSelectedRow(false);
+        this.loadSelectedListRow({ ...rowData }, navigateToPage);
     }
 
     getListGridConfig(vari) {
@@ -343,90 +377,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             e.component.beginUpdate();
             superOnContentReady(e);
-
-            $log.info('onContentReady', e);
-            var dataGrid = e.component;
-            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0 && self.firstLoad && dataGrid.pageSize() != 0) {
-                self.firstLoad = false;
-                // self.filter = dataGrid.getCombinedFilter();
-                // $log.info('filter', self.filter);
-                // self.sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                dataGrid.option("paging.pageIndex", 0);
-                var lastSelectedRow = self.domain.getSelectedListRow();
-                var keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && lastSelectedRow == null) {
-                    e.component.selectRowsByIndexes([0]);
-                    if (e.component.getSelectedRowsData()[0]) {
-                        self.domain.setSelectedListRow(e.component.getSelectedRowsData()[0]);
-                        self.caRowData = e.component.getSelectedRowsData()[0];
-                        self.caRowData.isCaViewOnly = true;
-                        let defer = self.getCA(self.caRowData);
-                        defer.then(data => {
-                            if (!data?.message || data.messageType === 'INFO') {
-                                super.updateDomainData(data);
-                            }
-
-                            self.caRowData.isCaViewOnly = false;
-                            self.setCaTypeAllowEdit();
-                        });
-                    }
-                } else if (lastSelectedRow) {
-                    self.changeSelectedRow(false);
-                    this.setCurrentRecord(lastSelectedRow);
-                }
-
-                // if (self.mapSource) {
-                //     self.mapSource.filter(self.filter ? self.filter : null);
-                //     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                //     self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
-
-                //     let self_ = this;
-                //     if (self.filter || self.sortOptions) {
-                //         self_.mapSource.load()
-                //             .then(function (items) {
-                //                 $log.info('My filtered datasource', items);
-                //                 self_.domain.setCurrentGridResults(items);
-                //                 if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
-                //                     self_.domain.currentCaRecordIndex = 0;
-                //                     self_.domain.selectedListRow = self_.domain.currentGridResults[0];
-                //                 }
-                //                 self_.changeSelectedRow();
-                //             });
-                //     }
-                // }
-            }
-
-            // if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
-            //     let newFilter = dataGrid.getCombinedFilter();
-            //     $log.info('filter', newFilter);
-            //     let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            //     if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
-            //         self.sortOptions = newSortOptions;
-            //         self.filter = newFilter;
-
-            //         if (self.mapSource) {
-            //             self.mapSource.filter(self.filter ? self.filter : null);
-            //             self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-
-            //             self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
-            //             let self_ = this;
-            //             if (newFilter || newSortOptions) {
-            //                 self_.mapSource.load()
-            //                     .then(function (items) {
-            //                         $log.info('My filtered datasource', items);
-            //                         self.domain.setCurrentGridResults(items);
-            //                         // if ( !self_.firstLoad ) {
-            //                         //     self_.domain.currentCaRecordIndex = 0;
-            //                         //     self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex] ), self_.parentScope );
-            //                         //     self.changeSelectedRow();
-            //                         // } else {
-            //                         //     self_.firstLoad = false;
-            //                         // }
-            //                     });
-            //             }
-            //         }
-            //     }
-            // }
             this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -437,13 +387,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             $log.info('onSelectionChanged', e);
             if(this.isGridContentReadyExecuted){
                 superOnSelectionChanged(e);
+                this.onSelectionChangedProcess(e);
             }
-            // //Unlock ca record unselected row
-            // if (e.currentDeselectedRowKeys.length > 0) {
-            //     //Unlock ca record unselected row
-            //     super.unlockCa(e.currentDeselectedRowKeys[0].casn, true);
-            // }
-            // this.domain.allSelectedListRows = e.selectedRowsData;
         };
 
         // gridConfig.onRowClick = (e) => {
@@ -532,6 +477,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.currentCaRecordIndex = 0;
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+
+        this.domain.initGridStateInfo();
         $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
         if (this.caListGrid && this.caListGrid.getGridInstance() && !listNullOrEmpty(this.caListGrid.getGridInstance().getCombinedFilter())) {
             let loadoption = {filter: this.caListGrid.getGridInstance().getCombinedFilter()};
@@ -544,7 +491,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
         this.caListGridCustomStore = this.caListGrid.setupCustomStoreForQuery("casn", params, (params) => this.performCaListQuery(params));
-        console.log(this.caListGridCustomStore);
     }
 
     performCaListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false){
@@ -561,29 +507,16 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     const currentPageIndex = this.caListGrid.getGridInstance().pageIndex();
 				    this.domain.gridStateInfo.pageData.set(currentPageIndex, data.body.caresponseDTO ? data.body.caresponseDTO : []);
                     this.caListGrid.updateSelectedRowIndex(currentPageIndex);
+                    this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
                     this.domain.showDetailed = params.showLine;
-                    //this.pivotGridConfig = {};
                     $log.info("loadCAList.messageType: " + data.body.messageType);
                     this.caListGridData = data.body.caresponseDTO ? data.body.caresponseDTO : [];
+                    this.domain.setGridResults(this.caListGridData);
                     this.updateDateGridColumnsToMapSource();
-                    //this.updatePivotDataSource();
                     this.domain.setSelectedListRow(null);
                     this.caPwadmin = data.body.caPwadmin;
                     this.domain.setCaPwadmin(this.caPwadmin);
-                    this.mapSource = new DataSource({
-                        "store": this.caListGridData,
-                        "paginate": false
-                    });
                     this.firstLoad = true;
-                    this.domain.setCurrentGridResults(this.caListGridData);
-                    this.domain.setGridResults(this.caListGridData);
-                    if (this.caListGridData && params.previewQuery != true) {
-                        this.domain.currentCaRecordIndex = 0;
-                        this.domain.setSelectedListRow(this.caListGridData[0]);
-                        if (this.caListGridData.length == 1) {
-                            this.getDataAndGo(this.domain.getSelectedListRow());
-                        }
-                    }
 
                     this.domain.lastQuery = params;
 
@@ -621,11 +554,51 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         return additionalColumns;
     }
 
+
+    onSelectionChangedProcess(e): void {
+        // Update all selected rows in domain for multi-selection support
+        this.domain.allSelectedListRows = e.selectedRowsData;
+    }
+
     updatePivotDataSource() {
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 		this.performCaListQuery(params, true).then((data) => {
 			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
 		})
+    }
+
+    loadSelectedListRow(selectedListRow: CAListResultDTO, navigateToPage?: boolean): void {
+        if (selectedListRow) {
+            this.caRowData = selectedListRow;
+            this.caRowData.isCaViewOnly = true;
+            let defer = this.getCA(this.caRowData, true);
+            defer.then(data => {
+                if (!data?.message || data.messageType === 'INFO') {
+                    super.updateDomainData(data);
+                    // Always update header info with fresh data
+                    if (data.caResults && Object.keys(data.caResults).length > 0) {
+                        this.domain.setHeaderInfo(data.caResults);
+                    }
+                    if (navigateToPage && !this.domain.isRecordRefreshing) {
+                        this.navigateToIdentificationTab(data.caResults);
+                    }
+                    this.domain.isRecordRefreshing = false;
+                } else {
+                    // Clear header info on error
+                    this.domain.setHeaderInfo({});
+                }
+                this.caRowData.isCaViewOnly = false;
+                this.setCaTypeAllowEdit();
+            }).catch(error => {
+                // Handle errors and clear header info
+                this.domain.setHeaderInfo({});
+                this.caRowData.isCaViewOnly = false;
+                this.setCaTypeAllowEdit();
+            });
+        } else {
+            // Clear header info when no row is selected
+            this.domain.setHeaderInfo({});
+        }
     }
 
     getDataAndGo(source) {
@@ -664,6 +637,16 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 dataGrid.selectRows([this.domain.getSelectedListRow()], false);
             }
             this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
+        }
+        
+        // Update header info when selection changes - following NC module pattern
+        let caData = this.domain.getCaData();
+        let caRecord = caData ? caData.caResults : {};
+        if (caRecord && Object.keys(caRecord).length > 0) {
+            this.domain.setHeaderInfo(caRecord);
+        } else {
+            // Clear header info if no valid record is selected
+            this.domain.setHeaderInfo({});
         }
     }
 
