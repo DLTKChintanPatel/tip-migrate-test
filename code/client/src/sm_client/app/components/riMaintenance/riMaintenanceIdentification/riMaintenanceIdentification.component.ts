@@ -203,7 +203,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.riIdentRec.riRecord) || this.domain.riIdentRec.riRecord.inspStatus != 'W' || !this.editAccessBasedOnModuleSetup);
 
         this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
-            this.isSupplierFieldToReadOnly().then(() => {
+            this.isSupplierFieldReadOnly().then(() => {
                 this.initializeRiIdentificationFields();
             })
         });
@@ -251,7 +251,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         customerNamePromise.then((customerName) => {
             this.domain.modifiedRiIdentRec.riRecord.customerName = customerName;
             if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
-                this.isSupplierFieldToReadOnly().then(() => {
+                this.isSupplierFieldReadOnly().then(() => {
                     this.initializeRiIdentificationFields();
                 })
             }
@@ -382,8 +382,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         */
 
         //TWJ-5875 -- inspection required needs to be set to read only on status C
-        this.lookUpUIElementById.get("supplier").isReadOnly = this.supplierFieldReadOnly;
-        this.lookUpUIElementById.get("siteCode").isReadOnly = this.supplierFieldReadOnly;
+        this.lookUpUIElementById.get("supplier").isReadOnly = this.domain.isFieldsReadOnly || this.supplierFieldReadOnly;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.domain.isFieldsReadOnly || this.supplierFieldReadOnly;
         this.lookUpUIElementById.get('inspRequired').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C";
         this.lookUpUIElementById.get('receiptNumber').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA";
     }
@@ -2897,8 +2897,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.partRevision = selectedRow[0].partRevision;
         this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
         this.domain.modifiedRiIdentRec.riRecord.siteCode = selectedRow[0].siteCode;
-        this.lookUpUIElementById.get("supplier").isReadOnly = this.lookUpUIElementById.get("supplier").isVisible == true ? true : this.lookUpUIElementById.get("supplier").isReadOnly;
-        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isVisible == true ? true : this.lookUpUIElementById.get("siteCode").isReadOnly;
+        this.lookUpUIElementById.get("supplier").isReadOnly = true;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = true;
         this.handlePartNumberUpdate();
         this.updateSiteCode();
         this.valueChanged();
@@ -2918,19 +2918,19 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.riMaintenanceIdentificationService.validatePO(params)
                 .subscribe(data => {
                     let message = data.message;
-                    if (message && shouldDisplayValidation) {
+                    if (message) {
                         if (message.indexOf("exception") >= 0) {
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();
-                        } else {
+                        } else if(shouldDisplayValidation) {
                             if (this.domain.riSetup.poNumberValidate === 'L') {
                                 this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
                                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
-                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                            this.poValidationSuccess(data);
-                                        } else {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                                             this.poValidationFailure();
+                                        } else {
+                                            this.poValidationSuccess(data, true);
                                         }
                                     });
                             } else {
@@ -2940,7 +2940,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                             }
                         }
                     } else {
-                        this.poValidationSuccess(data);
+                        this.poValidationSuccess(data, false);
                     }
                 });
         } else {
@@ -2948,15 +2948,15 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         }
     }
 
-    poValidationSuccess(data: PartNumberResponseDTO): void {
+    poValidationSuccess(data: PartNumberResponseDTO, isInvalid: boolean): void {
         this.domain.modifiedRiIdentRec.riRecord.partNumber = data.partNumber;
         this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
         this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
         this.domain.modifiedRiIdentRec.riRecord.siteCode = data.siteCode;
+        this.lookUpUIElementById.get("supplier").isReadOnly = !isInvalid;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isLocked as boolean || !isInvalid;
         this.updateSiteCode();
         this.handlePartNumberUpdate();
-        this.lookUpUIElementById.get("supplier").isReadOnly = this.lookUpUIElementById.get("supplier").isVisible == true ? true : this.lookUpUIElementById.get("supplier").isReadOnly;
-        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isVisible == true ? true : this.lookUpUIElementById.get("siteCode").isReadOnly;
     }
 
     poValidationFailure(): void {
@@ -2967,8 +2967,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
         this.domain.modifiedRiIdentRec.vname = "";
         this.lookUpUIElementById.get("supplier").isReadOnly = false;
-        this.lookUpUIElementById.get("siteCode").isReadOnly = false;
-        this.lookUpUIElementById.get("siteCode").isLocked = this.domain.riSetup.lockSiteCode == 'T' ? true : false;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isLocked ? true : false;
         this.handlePartNumberUpdate();
     }
 
@@ -2988,7 +2987,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
 
-    isSupplierFieldToReadOnly(): Promise<void> {
+    isSupplierFieldReadOnly(): Promise<void> {
         let checkPONumber = !isObjectNullOrEmpty(this.domain.modifiedRiIdentRec) && !isObjectNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord)
         && !isNullOrEmptyString(this.domain.modifiedRiIdentRec.riRecord.poNumber) ;
         if(checkPONumber) {
