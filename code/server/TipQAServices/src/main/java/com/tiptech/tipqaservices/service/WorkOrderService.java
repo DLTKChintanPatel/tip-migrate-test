@@ -1017,6 +1017,11 @@ public class WorkOrderService {
         workOrderNew.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision()+1L);
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
+        List<WoOpStepResultDTO> woOpStepRelList = new ArrayList<>();
+        List<WoOpStepResultDTO> oldWoOpStepRelList = new ArrayList<>();
+        if (workOrder != null) {
+            oldWoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), businessUnits, workOrder.getRouteRev());
+        }
         if(request.isIsNew()) {
             //check for duplicate WO
             if(!isNull(workOrder)) {
@@ -1111,8 +1116,8 @@ public class WorkOrderService {
                         userInfo.getLoginId(),
                         workOrderNew.getBusinessUnit());
 
-                List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
-                response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
+                woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
+                response.setWoOperationStepsList(getWoOpStepRelText(woOpStepRelList));
 
                 if(!isNullorEmpty(workOrderNew.getPartNumber())) {
                     TcBOMResponseDTO defaultBomCreateResponse = createWobomFromDefaultBom(workOrderNew, businessUnits);
@@ -1206,20 +1211,38 @@ public class WorkOrderService {
                         if (request.isCloneInstructions()) {
                             cloneSpecificInstruction(workOrderNew, op, request, businessUnits, newInstructionSnAndBu);
                         }
+                        if (!isWorkOrderClosed(workOrderNew.getWorkOrderStatus())
+                                && "C".equals(gWorkOrderOperationSteps.getOperationStatus())
+                                && (manufacturingPlanService.isInspectionOpStep(gWorkOrderOperationSteps.getLaunchExternalType()))) {
+                            dashboardService.decreaseCallBoardCount(gWorkOrderOperationSteps.getWorkOrder(),
+                                    gWorkOrderOperationSteps.getBusinessUnit(),
+                                    gWorkOrderOperationSteps.getStepOrder(),
+                                    gWorkOrderOperationSteps.getStepOrderSub());
+                        }
                     }
                 }
-                if ("CMP".equals(workOrderNew.getWorkOrderStatus())) {
-                    dashboardService.decreaseCallBoardCount(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit());
-                }
             }
-
-            List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
-            response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
-
+            woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
+            response.setWoOperationStepsList(getWoOpStepRelText(woOpStepRelList));
             TcBOMResponseDTO defaultBomCreateResponse = handleBomCreationForWoUpdate(workOrderNew, workOrder, businessUnits);
             if (isNullorEmpty(response.getMessage())) {
                 response.setMessage(defaultBomCreateResponse.getMessage());
             }
+        }
+        if (isWorkOrderClosed(workOrderNew.getWorkOrderStatus())) {
+            dashboardService.decreaseCallBoardCount(workOrderNew.getWorkOrder(), workOrderNew.getBusinessUnit());
+        } else {
+            increaseCallBoardCountIfFirstStepIsInspection(oldWoOpStepRelList, woOpStepRelList);
+        }
+    }
+
+    public void increaseCallBoardCountIfFirstStepIsInspection(List<WoOpStepResultDTO> oldWoOpStepRelList, List<WoOpStepResultDTO> woOpStepRelList) {
+        WoOpStepResultDTO prevOpStep = !oldWoOpStepRelList.isEmpty() ? oldWoOpStepRelList.get(0) : null;
+        WoOpStepResultDTO opStep = !woOpStepRelList.isEmpty() ? woOpStepRelList.get(0) : null;
+        if (opStep != null && manufacturingPlanService.isInspectionOpStep(opStep.getLaunchExternalType()) && !"C".equals(opStep.getOperationStatus())
+                && (prevOpStep == null || (!(prevOpStep.getLaunchExternalType().equals(opStep.getLaunchExternalType()))
+                && prevOpStep.getStepOrder() != opStep.getStepOrder() || (prevOpStep.getStepOrder() == opStep.getStepOrder() && prevOpStep.getStepOrderSub() != opStep.getStepOrderSub())))) {
+            dashboardService.increaseCallBoardCount(opStep);
         }
     }
 
@@ -3847,7 +3870,7 @@ public class WorkOrderService {
             while (listIterator.hasNext()) {
                 Pair<Long, AttachmentResponseDTO> subStepOrderAndAttachmentPair = listIterator.next();
                 AttachmentResponseDTO item = subStepOrderAndAttachmentPair.getRight();
-                if (item.getDmsn() != null && item.getDmsn() > 0) {
+                if (item != null && item.getDmsn() != null && item.getDmsn() > 0) {
                     if (request.isPrintRelatedAttachmentsAndLinkedDm()) {
                         DmDocument doc = dmDocumentDAO.getDmDocument(item.getDmsnBusinessUnit(), item.getDmsn());
                         if (doc.getDmrsn() > 0) {
@@ -3877,5 +3900,9 @@ public class WorkOrderService {
         } else {
             stepToAttachmentsMap.get(stepOrder).add(new Pair<>(stepOrderSub, attachment));
         }
+    }
+
+    private boolean isWorkOrderClosed(String workOrderStatus) {
+        return "CMP".equals(workOrderStatus) || "CLS".equals(workOrderStatus);
     }
 }

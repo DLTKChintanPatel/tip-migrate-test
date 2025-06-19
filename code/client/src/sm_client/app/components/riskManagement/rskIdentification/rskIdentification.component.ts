@@ -45,6 +45,7 @@ type RskTypeValidationField = { lockField: string; validationField: string; requ
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
+    _customerNamePromise?: Promise<void>,
 }
 @Component({
     templateUrl: './rskIdentification.html',
@@ -519,6 +520,19 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             return;
         }
 
+        // Optionally trigger customer lookup but don't block save if it fails
+        if (this.rskRecord.customerNumber && !this.rskRecord.customerName) {
+            populateCustomerName(this.rskRecord, this.angularDataService).catch(() => {
+                // Ignore customer lookup errors - don't block save
+            }).finally(() => {
+                this.performSave(userAcceptedAllWarnings);
+            });
+        } else {
+            this.performSave(userAcceptedAllWarnings);
+        }
+    }
+
+    private performSave(userAcceptedAllWarnings: boolean): void {
         let rskRecordParams: RskCreateOrUpdateRequestDTO = {
             "rskRecord":               this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
             "isCreating":              this.domain.isRskCreating,
@@ -1656,7 +1670,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "bindValue":               "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
-                "ngBlurEvent":             () => populateCustomerName(this.rskRecord, this.angularDataService),
+                "ngBlurEvent":             () => this.dataModified(),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,

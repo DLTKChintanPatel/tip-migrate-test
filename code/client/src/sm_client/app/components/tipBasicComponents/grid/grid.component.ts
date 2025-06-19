@@ -19,6 +19,7 @@ import CustomStore from 'devextreme/data/custom_store';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
+
 export type TipGridDxTemplates = {
 	templateName: string,
 	template: TemplateRef<any>
@@ -50,6 +51,7 @@ export class GridComponent implements OnInit, OnChanges {
 	performTaskAfterQueryFunc?: Function;
 	selectionOnGoing: boolean = false;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
+	
 
 	constructor() {}
 
@@ -766,6 +768,7 @@ export class GridComponent implements OnInit, OnChanges {
             "key": key,
             "load": (loadOptions) => {
                 if(this.isValidLoadOptions(loadOptions)) {
+
                     const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
                     if (useParamsFilter) {
                         plainObject.filter = params.loadOptions?.filter;

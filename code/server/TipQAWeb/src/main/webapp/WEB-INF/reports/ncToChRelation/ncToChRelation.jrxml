@@ -4,6 +4,7 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="sqlString" class="java.lang.String"/>
 	<field name="chnumber" class="java.lang.String"/>
 	<field name="chStatus" class="java.lang.String"/>
@@ -114,35 +115,49 @@
 	<detail>
 		<band height="28" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="90" y="12" width="100" height="15" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
+				<reportElement positionType="Float" x="90" y="7" width="100" height="20" uuid="be62a960-b52b-47e5-9110-74221bf952e6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chStatus}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="10" y="12" width="80" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
+				<reportElement positionType="Float" x="10" y="8" width="80" height="20" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chnumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="380" y="12" width="170" height="15" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8"/>
+				<reportElement positionType="Float" x="380" y="7" width="170" height="20" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chWhoResp}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="290" y="12" width="90" height="15" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537"/>
+				<reportElement positionType="Float" x="290" y="7" width="90" height="20" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chDateCreat}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="190" y="12" width="100" height="15" uuid="23567dc8-55ca-470a-aa64-24b58af51109"/>
+				<reportElement positionType="Float" x="190" y="7" width="100" height="20" uuid="23567dc8-55ca-470a-aa64-24b58af51109">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>

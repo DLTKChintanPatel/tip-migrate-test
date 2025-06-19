@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderCallBoard;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -57,6 +59,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardTrendDataDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -65,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.util.DrillDownData;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
@@ -119,6 +123,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.service.QueryService.logger;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
@@ -225,6 +230,9 @@ public class DashboardService {
 
     @Autowired
     GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
+
+    @Autowired
+    private OperationDAO operationDAO;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -1462,7 +1470,7 @@ public class DashboardService {
             users = accessControlDAO.getLoginIdRecords(session, logins);
         }
         
-        List<AcIdsBum> acIdsBums = accessControlDAO.getAcidsBum(logins);
+        List<LoginIdDTO> acIdsBums = accessControlDAO.getLoginIdDetails(logins);
         
         List<DashboardActionCountDTO> result = new ArrayList<>();
         instantiateDtoForAllBuAndLogin(acIdsBums, result);
@@ -1785,15 +1793,17 @@ public class DashboardService {
             }
         }
 
-        result.removeIf(r ->
-                acIdsBums.stream()
-                        .anyMatch(a ->
-                                a.getBusinessUnit().equals(r.getBusinessUnit()) &&
-                                        a.getLoginid().equals(r.getLoginid()) &&
-                                        "F".equals(a.getAllowBuAccess())
-                        ) &&
-                        r.hasAnyNonZeroCount() == false
-        );
+        if (req.isViewSupervised()) {
+            result.removeIf(r ->
+                    acIdsBums.stream()
+                            .anyMatch(a ->
+                                    a.getBusinessUnit().equals(r.getBusinessUnit()) &&
+                                            a.getLoginid().equals(r.getLoginid()) &&
+                                            ("F".equals(a.getAllowBuAccess()) || "I".equals(a.getRStatus()))
+                            ) &&
+                            !r.hasAnyNonZeroCount()
+            );
+        }
 
 
 
@@ -1801,7 +1811,7 @@ public class DashboardService {
         return response;
     }
 
-    private void instantiateDtoForAllBuAndLogin (List<AcIdsBum> acIdsBums, List<DashboardActionCountDTO> resList) {
+    private void instantiateDtoForAllBuAndLogin (List<LoginIdDTO> acIdsBums, List<DashboardActionCountDTO> resList) {
         acIdsBums.forEach(acIdsBum -> getDACDTO(acIdsBum.getBusinessUnit(), acIdsBum.getLoginid(), resList));
     }
 
@@ -2105,6 +2115,14 @@ public class DashboardService {
         }
     }
 
+    public void decreaseCallBoardCountBasedOnApprovalGrp(String approvalGrp, String businessUnit) {
+        List<GWorkOrderCallBoard> previousCallBoardRecords = gDashboardApprovalGroupUsersDAO.getActiveCallBoardRecordsByApprovalGroup(approvalGrp, businessUnit);
+        deactivateWorkOrderCallBoardRecords(previousCallBoardRecords);
+        if (!previousCallBoardRecords.isEmpty()) {
+            gDashboardApprovalGroupUsersDAO.saveOrUpdateObjects(previousCallBoardRecords);
+        }
+    }
+
     public List<GWorkOrderCallBoard> getCallBoardRecordsToDeactivate(String workOrder, String businessUnit,
                                                                      long stepOrder, long stepOrderSub,
                                                                      Session session) {
@@ -2116,9 +2134,7 @@ public class DashboardService {
             previousCallBoardRecords = gDashboardApprovalGroupUsersDAO.
                     getActiveCallBoardRecordsByWorkOrderAndStep(workOrder, businessUnit, stepOrder, stepOrderSub, session);
         }
-        if (!ListUtils.isListNullOrEmpty(previousCallBoardRecords)) {
-            previousCallBoardRecords.forEach(record -> record.setrStatus("I"));
-        }
+        deactivateWorkOrderCallBoardRecords(previousCallBoardRecords);
         return isNull(previousCallBoardRecords) ? new ArrayList<>() : previousCallBoardRecords;
     }
 
@@ -2154,5 +2170,21 @@ public class DashboardService {
             } );
         }
         return approvalGroupsModuleMap;
+    }
+
+    public void increaseCallBoardCount(WoOpStepResultDTO opStep) {
+        GOperation operation = operationDAO.getOperationByHist(opStep.getGOperationHistPk());
+        if (operation != null && !isNullorEmpty(operation.getInspectApprovalGrp()) && !"C".equals(opStep.getOperationStatus())) {
+            increaseCallBoardCount(opStep.getWorkOrder(), operation.getInspectApprovalGrp(),
+                    opStep.getBusinessUnit(), opStep.getStepOrder(), opStep.getStepOrderSub(), null);
+        }
+    }
+
+    private void deactivateWorkOrderCallBoardRecords(List<GWorkOrderCallBoard> previousCallBoardRecords) {
+        if (!ListUtils.isListNullOrEmpty(previousCallBoardRecords)) {
+            previousCallBoardRecords.forEach(record -> {
+                record.setrStatus("I");
+            });
+        }
     }
 }
