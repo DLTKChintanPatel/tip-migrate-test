@@ -4,6 +4,7 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<field name="ncNumber" class="java.lang.String"/>
 	<field name="caData" class="java.util.ArrayList"/>
 	<detail>

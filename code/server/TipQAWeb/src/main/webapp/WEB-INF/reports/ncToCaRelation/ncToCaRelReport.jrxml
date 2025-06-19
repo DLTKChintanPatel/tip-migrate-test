@@ -4,6 +4,7 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="title" class="java.lang.String"/>
 	<field name="query" class="java.lang.String"/>
 	<field name="showQuery" class="java.lang.Boolean"/>
@@ -17,10 +18,14 @@
 				</graphicElement>
 			</line>
 			<rectangle>
-				<reportElement x="46" y="10" width="462" height="20" backcolor="#CCCCCC" uuid="4654f134-f133-4199-b367-17b54f0beb55"/>
+				<reportElement x="46" y="10" width="462" height="25" backcolor="#CCCCCC" uuid="4654f134-f133-4199-b367-17b54f0beb55">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="46" y="10" width="462" height="20" uuid="2044a03f-c809-4f1f-8691-20cd0b878b45"/>
+				<reportElement x="46" y="10" width="462" height="25" uuid="2044a03f-c809-4f1f-8691-20cd0b878b45">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
