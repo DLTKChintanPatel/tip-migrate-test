@@ -820,6 +820,10 @@ public class BaseDAO {
         return isMSSQLDatabase() ? " WITH (NOLOCK)\n" : "\n";
     }
 
+    public String getCurrentDateSQLFunction() {
+        return isMSSQLDatabase() ? " GETDATE() " : " SYSDATE ";
+    }
+
     public boolean isMSSQLDatabase() {
         return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
     }
