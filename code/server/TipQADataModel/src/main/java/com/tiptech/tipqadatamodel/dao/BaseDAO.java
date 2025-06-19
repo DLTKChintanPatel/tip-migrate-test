@@ -1062,38 +1062,4 @@ public class BaseDAO {
         return result.toString();
     }
 
-    public static <T> String buildInClauseWithChunks(String property, List<T> values, String connector) {
-        if (values == null || values.isEmpty()) return " ( 1 = 1 ) \n"; // No matches
-
-        StringBuilder whereClause = new StringBuilder();
-        whereClause.append(" ( \n");
-
-        final int CHUNK_LIMIT = 1000;
-        int chunkCount = (values.size() + CHUNK_LIMIT - 1) / CHUNK_LIMIT;
-
-        for (int i = 0; i < chunkCount; i++) {
-            int fromIndex = i * CHUNK_LIMIT;
-            int toIndex = Math.min(fromIndex + CHUNK_LIMIT, values.size());
-            List<T> chunk = values.subList(fromIndex, toIndex);
-
-            if (i > 0) {
-                whereClause.append(" ").append(connector).append(" ");
-            }
-
-            String inClause = chunk.stream()
-                    .map(val -> {
-                        if (val instanceof String) {
-                            String escaped = ((String) val).replace("'", "''");
-                            return "'" + escaped + "'";
-                        }
-                        return val.toString();
-                    })
-                    .collect(Collectors.joining(","));
-
-            whereClause.append(property).append(" IN (").append(inClause).append(") ");
-        }
-        whereClause.append(" ) \n");
-        return whereClause.toString();
-    }
-
 }
