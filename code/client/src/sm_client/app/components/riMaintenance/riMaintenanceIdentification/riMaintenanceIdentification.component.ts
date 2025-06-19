@@ -33,7 +33,7 @@ import { PartCriticalityFindFormComponent } from '../../common/findFormAngular/p
 import { PartFamilyFindFormComponent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
 import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
@@ -41,6 +41,8 @@ import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { firstValueFrom } from 'rxjs';
+import { PartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -64,6 +66,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     receiving: boolean;
     updating: boolean;
     focusId:string;
+    supplierFieldReadOnly: boolean;
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
@@ -187,6 +190,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     ngOnInit(): void {
         super.onInit();
         this.isFromRiUIConfig = false;
+        this.supplierFieldReadOnly = false;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
@@ -199,7 +203,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.riIdentRec.riRecord) || this.domain.riIdentRec.riRecord.inspStatus != 'W' || !this.editAccessBasedOnModuleSetup);
 
         this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
-            this.initializeRiIdentificationFields();
+            this.isSupplierFieldToReadOnly().then(() => {
+                this.initializeRiIdentificationFields();
+            })
         });
        
         this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_INITIALIZE_LAYOUT", (event) => {
@@ -245,7 +251,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         customerNamePromise.then((customerName) => {
             this.domain.modifiedRiIdentRec.riRecord.customerName = customerName;
             if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
-                this.initializeRiIdentificationFields();
+                this.isSupplierFieldToReadOnly().then(() => {
+                    this.initializeRiIdentificationFields();
+                })
             }
     
             if (this.stateParams?.focusId) {
@@ -374,6 +382,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         */
 
         //TWJ-5875 -- inspection required needs to be set to read only on status C
+        this.lookUpUIElementById.get("supplier").isReadOnly = this.supplierFieldReadOnly;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.supplierFieldReadOnly;
         this.lookUpUIElementById.get('inspRequired').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C";
         this.lookUpUIElementById.get('receiptNumber').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA";
     }
@@ -2498,7 +2508,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
             this.locationCodeOrFactoryCodeChanged();
         }
-       ;
+    
     }
 
     openProgramFindForm() {
@@ -2938,7 +2948,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         }
     }
 
-    poValidationSuccess(data): void {
+    poValidationSuccess(data: PartNumberResponseDTO): void {
         this.domain.modifiedRiIdentRec.riRecord.partNumber = data.partNumber;
         this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
         this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
@@ -2978,8 +2988,29 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
 
-    setSupplierFieldToReadOnly() {
-        
+    isSupplierFieldToReadOnly(): Promise<void> {
+        let checkPONumber = !isObjectNullOrEmpty(this.domain.modifiedRiIdentRec) && !isObjectNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord)
+        && !isNullOrEmptyString(this.domain.modifiedRiIdentRec.riRecord.poNumber) ;
+        if(checkPONumber) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "poNumber":     (this.domain.modifiedRiIdentRec.riRecord.poNumber).toUpperCase(),
+                "poLine":       this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+                "releaseNum":   this.domain.modifiedRiIdentRec.riRecord.releaseNum
+            };
+    
+            return firstValueFrom(this.riMaintenanceIdentificationService.validatePO(params)).then(data => {
+                if(!data.message) {
+                    if(this.domain.modifiedRiIdentRec.riRecord.supplier != data.supplier) {
+                        this.supplierFieldReadOnly = false;
+                    } else {
+                        this.supplierFieldReadOnly = true;
+                    }
+                }
+            })
+        } else {
+            return Promise.resolve();
+        }
     }
 
 }
