@@ -2436,7 +2436,8 @@ public class NonconformanceController {
     @RequestMapping(value = "/nc/getLabel", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadLabel(@ModelAttribute NcBaseDTO req) {
         ResponseEntity<byte[]> response = null;
-        //This end-point is not being called from front-end
+        // This end-point is not called from front-end directly.
+        // Rather, a form is submitted to this API from UI.
         try {
             if (req != null && req.validate()) {
 
