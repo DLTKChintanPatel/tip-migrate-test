@@ -1723,6 +1723,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
             this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
             this.locationCodeOrFactoryCodeChanged();
+            this.valChanged();
         }
     }
 
@@ -1738,6 +1739,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
             this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
             this.locationCodeOrFactoryCodeChanged();
+            this.valChanged();
         }
     }
 

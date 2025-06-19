@@ -108,4 +108,5 @@ export interface SrCategoryUpdateRequestDTO {
     ncAllowNegative?: string;
     integrateSmPartStatusDm?: string;
     useCaCcaCode?: string;
+    surveyByValidate?: string; 
 }

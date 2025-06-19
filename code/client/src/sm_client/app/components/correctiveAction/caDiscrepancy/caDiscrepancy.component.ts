@@ -1900,7 +1900,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
     contWithoutSave(): void {
         this.continueWithoutSaving = true;
-        showModal('#warnOnUnSavedData');
+        //showModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});

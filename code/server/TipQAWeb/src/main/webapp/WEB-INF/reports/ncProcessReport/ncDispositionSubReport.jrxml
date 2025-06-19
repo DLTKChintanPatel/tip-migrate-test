@@ -786,6 +786,7 @@
 			</subreport>
 		</band>
 		<band height="50">
+			<printWhenExpression><![CDATA[$F{ncGenericPop5ReportDTOList} != null && !$F{ncGenericPop5ReportDTOList}.isEmpty()]]></printWhenExpression>
 			<subreport>
 				<reportElement x="2" y="15" width="542" height="22" uuid="6f21c722-45b2-412a-9b56-f8641438f102">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -898,6 +899,7 @@
 			</subreport>
 		</band>
 		<band height="50">
+			<printWhenExpression><![CDATA[$F{ncFailureLevelPopupDTOList} != null && !$F{ncFailureLevelPopupDTOList}.isEmpty()]]></printWhenExpression>
 			<subreport>
 				<reportElement x="2" y="15" width="542" height="22" uuid="15104955-fabd-4b84-8c30-dd5d48d86345">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>

@@ -25,8 +25,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM NONCONFORM N").append(getNolockString()).append("\n");
-            sql.append("INNER JOIN NC_APPR APPR").append(getNolockString()).append("\n")
+            sql.append("FROM NONCONFORM N").append(getNolockString());
+            sql.append("INNER JOIN NC_APPR APPR").append(getNolockString())
                     .append("ON APPR.NCSN = N.NCSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
             sql.append("WHERE APPR.PRESP " );
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -37,7 +37,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
             sql.append("AND N.BUSINESS_UNIT = (:bu) \n");
             sql.append("AND N.NC_STATUS = 'WA' \n");
-            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM NC_APPR APPR2").append(getNolockString()).append("\n")
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM NC_APPR APPR2").append(getNolockString())
                     .append("WHERE APPR2.NCSN = APPR.NCSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
             sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
 
@@ -64,7 +64,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT N.BUSINESS_UNIT, n.NC_WHO_RESP, COUNT(1) AS TOTCNT  \n");
-            sql.append("FROM NONCONFORM N").append(getNolockString()).append("\n");
+            sql.append("FROM NONCONFORM N").append(getNolockString());
             sql.append("WHERE N.NC_WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -97,8 +97,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT NONCONFORM.BUSINESS_UNIT, NC_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM NONCONFORM").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN NC_TASK_PLAN").append(getNolockString()).append("\n")
+        sql.append("FROM NONCONFORM").append(getNolockString());
+        sql.append("INNER JOIN NC_TASK_PLAN").append(getNolockString())
                 .append("ON NONCONFORM.NCSN = NC_TASK_PLAN.NCSN AND NONCONFORM.BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT \n");
         sql.append("WHERE NC_TASK_PLAN.ASSIGN_TO ");
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -134,8 +134,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM CORRECT N").append(getNolockString()).append("\n");
-            sql.append("INNER JOIN CA_APPR APPR").append(getNolockString()).append("\n")
+            sql.append("FROM CORRECT N").append(getNolockString());
+            sql.append("INNER JOIN CA_APPR APPR").append(getNolockString())
                     .append("ON APPR.CASN = N.CASN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
             sql.append("WHERE APPR.PRESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -151,7 +151,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
 
             sql.append("AND N.CA_STATUS = 'WA' \n");
-            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CA_APPR APPR2").append(getNolockString()).append("\n")
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CA_APPR APPR2").append(getNolockString())
                     .append("WHERE APPR2.CASN = APPR.CASN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
 
             sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
@@ -179,7 +179,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT C.BUSINESS_UNIT, C.CA_WHO_RESP, COUNT(1) AS TOTCNT  \n");
-            sql.append("FROM CORRECT C").append(getNolockString()).append("\n");
+            sql.append("FROM CORRECT C").append(getNolockString());
             sql.append("WHERE C.CA_WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -212,8 +212,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT CORRECT.BUSINESS_UNIT, CA_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM CORRECT").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN CA_TASK_PLAN").append(getNolockString()).append("\n")
+        sql.append("FROM CORRECT").append(getNolockString());
+        sql.append("INNER JOIN CA_TASK_PLAN").append(getNolockString())
                 .append("ON CORRECT.CASN = CA_TASK_PLAN.CASN AND CORRECT.BUSINESS_UNIT = CA_TASK_PLAN.BUSINESS_UNIT \n");
         sql.append("WHERE CA_TASK_PLAN.ASSIGN_TO ");
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -247,9 +247,9 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT DM_DOCUMENT.BUSINESS_UNIT, G_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM DM_DOCUMENT").append(getNolockString()).append("\n");
+        sql.append("FROM DM_DOCUMENT").append(getNolockString());
 
-        sql.append("INNER JOIN G_TASK_PLAN").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN G_TASK_PLAN").append(getNolockString())
                 .append("ON DM_DOCUMENT.DMSN = G_TASK_PLAN.SN AND DM_DOCUMENT.BUSINESS_UNIT = G_TASK_PLAN.BUSINESS_UNIT \n");
         sql.append("WHERE G_TASK_PLAN.ASSIGN_TO ");
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -282,8 +282,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM CH_IDENTIFICATION N").append(getNolockString()).append("\n");
-            sql.append("INNER JOIN CH_APPR APPR").append(getNolockString()).append("\n")
+            sql.append("FROM CH_IDENTIFICATION N").append(getNolockString());
+            sql.append("INNER JOIN CH_APPR APPR").append(getNolockString())
                     .append("ON APPR.CHSN = N.CHSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
             sql.append("WHERE \n");
             sql.append(" N.CH_TYPE IN ( :typeList ) \n");
@@ -302,7 +302,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
 
             sql.append("AND N.CH_STATUS = 'WA' \n");
-            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CH_APPR APPR2").append(getNolockString()).append("\n")
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CH_APPR APPR2").append(getNolockString())
                     .append("WHERE APPR2.CHSN = APPR.CHSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
             sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
 
@@ -332,7 +332,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT C.BUSINESS_UNIT, C.CH_WHO_RESP, COUNT(1) AS TOTCNT  \n");
-            sql.append("FROM CH_IDENTIFICATION C").append(getNolockString()).append("\n");
+            sql.append("FROM CH_IDENTIFICATION C").append(getNolockString());
             sql.append("WHERE C.CH_WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -368,7 +368,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("SELECT BUSINESS_UNIT, ASSIGNED_TO, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM AM_RECORD").append(getNolockString()).append("\n");
+            sql.append("FROM AM_RECORD").append(getNolockString());
             sql.append("WHERE ASSIGNED_TO ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -405,8 +405,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM DM_DOCUMENT N").append(getNolockString()).append("\n");
-            sql.append("INNER JOIN DM_APPR APPR").append(getNolockString()).append("\n")
+            sql.append("FROM DM_DOCUMENT N").append(getNolockString());
+            sql.append("INNER JOIN DM_APPR APPR").append(getNolockString())
                     .append("ON APPR.DMSN = N.DMSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT AND APPR.DOC_REV = N.DOC_REV \n");
             sql.append("WHERE APPR.PRESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -446,7 +446,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT DD.BUSINESS_UNIT, DD.WHO_RESP, COUNT(1) AS TOTCNT  \n");
-            sql.append("FROM DM_DOCUMENT DD").append(getNolockString()).append("\n");
+            sql.append("FROM DM_DOCUMENT DD").append(getNolockString());
             sql.append("WHERE DD.WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -479,16 +479,16 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT RI_CRITERIA.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID, COUNT (1) AS TOTCNT \n");
-        sql.append("FROM RI_CRITERIA").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN RI_SETUP").append(getNolockString()).append("\n")
+        sql.append("FROM RI_CRITERIA").append(getNolockString());
+        sql.append("INNER JOIN RI_SETUP").append(getNolockString())
                 .append("ON RI_CRITERIA.BUSINESS_UNIT = RI_SETUP.BUSINESS_UNIT AND  \n");
-        sql.append("      RI_SETUP.RISETUP_SN = (SELECT MAX (RISETUP_SN) FROM RI_SETUP").append(getNolockString()).append("\n")
+        sql.append("      RI_SETUP.RISETUP_SN = (SELECT MAX (RISETUP_SN) FROM RI_SETUP").append(getNolockString())
                 .append("WHERE BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT) AND \n");
         sql.append("      RI_SETUP.REQ_CRIT_APPROVAL = 'T' \n");
-        sql.append("INNER JOIN G_SEC_TO_APPR_GRP").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN G_SEC_TO_APPR_GRP").append(getNolockString())
                 .append("ON G_SEC_TO_APPR_GRP.APPROVAL_GROUP = RI_SETUP.APPROVAL_GROUP AND \n");
         sql.append("      G_SEC_TO_APPR_GRP.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT \n");
-        sql.append("INNER JOIN AC_ID_SECGRP_REL").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN AC_ID_SECGRP_REL").append(getNolockString())
                 .append("ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
         sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT \n");
         sql.append("WHERE RI_CRITERIA.CRIT_STATUS = 'W' \n");
@@ -520,16 +520,16 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT RI_COMM_CRIT.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID, COUNT (1) AS TOTCNT \n");
-        sql.append("FROM RI_COMM_CRIT").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN RI_SETUP").append(getNolockString()).append("\n")
+        sql.append("FROM RI_COMM_CRIT").append(getNolockString());
+        sql.append("INNER JOIN RI_SETUP").append(getNolockString())
                 .append("ON RI_COMM_CRIT.BUSINESS_UNIT = RI_SETUP.BUSINESS_UNIT AND  \n");
-        sql.append("      RI_SETUP.RISETUP_SN = (SELECT MAX (RISETUP_SN) FROM RI_SETUP").append(getNolockString()).append("\n")
+        sql.append("      RI_SETUP.RISETUP_SN = (SELECT MAX (RISETUP_SN) FROM RI_SETUP").append(getNolockString())
                 .append("WHERE BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT) AND \n");
         sql.append("      RI_SETUP.REQ_CRIT_APPROVAL = 'T' \n");
-        sql.append("INNER JOIN G_SEC_TO_APPR_GRP").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN G_SEC_TO_APPR_GRP").append(getNolockString())
                 .append("ON G_SEC_TO_APPR_GRP.APPROVAL_GROUP = RI_SETUP.APPROVAL_GROUP AND \n");
         sql.append("      G_SEC_TO_APPR_GRP.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT \n");
-        sql.append("INNER JOIN AC_ID_SECGRP_REL").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN AC_ID_SECGRP_REL").append(getNolockString())
                 .append("ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
         sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT \n");
         sql.append("WHERE RI_COMM_CRIT.CRIT_STATUS = 'W' \n");
@@ -560,16 +560,16 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT IP_CRITERIA.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID, COUNT (1) AS TOTCNT \n");
-        sql.append("FROM IP_CRITERIA").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN IP_SETUP").append(getNolockString()).append("\n")
+        sql.append("FROM IP_CRITERIA").append(getNolockString());
+        sql.append("INNER JOIN IP_SETUP").append(getNolockString())
                 .append("ON IP_CRITERIA.BUSINESS_UNIT = IP_SETUP.BUSINESS_UNIT AND  \n");
-        sql.append("      IP_SETUP.IPSETUP_SN = (SELECT MAX (IPSETUP_SN) FROM IP_SETUP").append(getNolockString()).append("\n")
+        sql.append("      IP_SETUP.IPSETUP_SN = (SELECT MAX (IPSETUP_SN) FROM IP_SETUP").append(getNolockString())
                 .append("WHERE BUSINESS_UNIT = IP_CRITERIA.BUSINESS_UNIT) AND \n");
         sql.append("      IP_SETUP.REQ_CRIT_APPROVAL = 'T' \n");
-        sql.append("INNER JOIN G_SEC_TO_APPR_GRP").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN G_SEC_TO_APPR_GRP").append(getNolockString())
                 .append("ON G_SEC_TO_APPR_GRP.APPROVAL_GROUP = IP_SETUP.APPROVAL_GROUP AND \n");
         sql.append("      G_SEC_TO_APPR_GRP.BUSINESS_UNIT = IP_CRITERIA.BUSINESS_UNIT \n");
-        sql.append("INNER JOIN AC_ID_SECGRP_REL").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN AC_ID_SECGRP_REL").append(getNolockString())
                 .append("ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
         sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = IP_CRITERIA.BUSINESS_UNIT \n");
         sql.append("WHERE IP_CRITERIA.CRIT_STATUS = 'W' \n");
@@ -599,16 +599,16 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT IP_COMM_CRIT.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID, COUNT (1) AS TOTCNT \n");
-        sql.append("FROM IP_COMM_CRIT").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN IP_SETUP").append(getNolockString()).append("\n")
+        sql.append("FROM IP_COMM_CRIT").append(getNolockString());
+        sql.append("INNER JOIN IP_SETUP").append(getNolockString())
                 .append("ON IP_COMM_CRIT.BUSINESS_UNIT = IP_SETUP.BUSINESS_UNIT AND  \n");
-        sql.append("      IP_SETUP.IPSETUP_SN = (SELECT MAX (IPSETUP_SN) FROM IP_SETUP").append(getNolockString()).append("\n")
+        sql.append("      IP_SETUP.IPSETUP_SN = (SELECT MAX (IPSETUP_SN) FROM IP_SETUP").append(getNolockString())
                 .append("WHERE BUSINESS_UNIT = IP_COMM_CRIT.BUSINESS_UNIT) AND \n");
         sql.append("      IP_SETUP.REQ_CRIT_APPROVAL = 'T' \n");
-        sql.append("INNER JOIN G_SEC_TO_APPR_GRP").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN G_SEC_TO_APPR_GRP").append(getNolockString())
                 .append("ON G_SEC_TO_APPR_GRP.APPROVAL_GROUP = IP_SETUP.APPROVAL_GROUP AND \n");
         sql.append("      G_SEC_TO_APPR_GRP.BUSINESS_UNIT = IP_COMM_CRIT.BUSINESS_UNIT \n");
-        sql.append("INNER JOIN AC_ID_SECGRP_REL").append(getNolockString()).append("\n")
+        sql.append("INNER JOIN AC_ID_SECGRP_REL").append(getNolockString())
                 .append("ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
         sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = IP_COMM_CRIT.BUSINESS_UNIT \n");
         sql.append("WHERE IP_COMM_CRIT.CRIT_STATUS = 'W' \n");
@@ -640,8 +640,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("SELECT AR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM APQ_RECORD AR").append(getNolockString()).append("\n");
-            sql.append("INNER JOIN APQ_APPR APPR").append(getNolockString()).append("\n")
+            sql.append("FROM APQ_RECORD AR").append(getNolockString());
+            sql.append("INNER JOIN APQ_APPR APPR").append(getNolockString())
                     .append("ON APPR.APQSN = AR.APQSN AND APPR.BUSINESS_UNIT = AR.BUSINESS_UNIT \n");
             sql.append("WHERE \n");
             sql.append(" AR.APQ_TYPE IN ( :typeList ) \n");
@@ -660,7 +660,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
 
             sql.append("AND AR.APQ_STATUS = 'WA' \n");
-            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM APQ_APPR APPR2").append(getNolockString()).append("\n")
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM APQ_APPR APPR2").append(getNolockString())
                     .append("WHERE APPR2.APQSN = APPR.APQSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
 
             sql.append("GROUP BY AR.BUSINESS_UNIT, APPR.PRESP ");
@@ -691,7 +691,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT AR.BUSINESS_UNIT, AR.APQ_WHO_RESP, COUNT(1) AS TOTCNT  \n");
-            sql.append("FROM APQ_RECORD AR").append(getNolockString()).append("\n");
+            sql.append("FROM APQ_RECORD AR").append(getNolockString());
             sql.append("WHERE AR.APQ_WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -724,8 +724,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT APQ_RECORD.BUSINESS_UNIT, APQ_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM APQ_RECORD").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN (SELECT DISTINCT APQSN, BUSINESS_UNIT, ASSIGN_TO FROM APQ_TASK_PLAN").append(getNolockString()).append("\n")
+        sql.append("FROM APQ_RECORD").append(getNolockString());
+        sql.append("INNER JOIN (SELECT DISTINCT APQSN, BUSINESS_UNIT, ASSIGN_TO FROM APQ_TASK_PLAN").append(getNolockString())
                 .append("WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) APQ_TASK_PLAN " +
                 "ON APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT \n");
         sql.append("WHERE APQ_TASK_PLAN.ASSIGN_TO ");
@@ -760,8 +760,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("SELECT RE.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM CM_RECORD RE").append(getNolockString()).append("\n");
-            sql.append("INNER JOIN CM_APPR APPR").append(getNolockString()).append("\n")
+            sql.append("FROM CM_RECORD RE").append(getNolockString());
+            sql.append("INNER JOIN CM_APPR APPR").append(getNolockString())
                     .append("ON APPR.CMSN = RE.CMSN AND APPR.BUSINESS_UNIT = RE.BUSINESS_UNIT \n");
             sql.append("WHERE \n");
             sql.append(" RE.CM_TYPE IN ( :typeList ) \n");
@@ -780,7 +780,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
 
             sql.append("AND RE.CM_STATUS = 'WA' \n");
-            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CM_APPR APPR2").append(getNolockString()).append("\n")
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CM_APPR APPR2").append(getNolockString())
                     .append("WHERE APPR2.CMSN = APPR.CMSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
 
             sql.append("GROUP BY RE.BUSINESS_UNIT, APPR.PRESP ");
@@ -811,7 +811,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT RE.BUSINESS_UNIT, RE.CM_WHO_RESP, COUNT(1) AS TOTCNT  \n");
-            sql.append("FROM CM_RECORD RE").append(getNolockString()).append("\n");
+            sql.append("FROM CM_RECORD RE").append(getNolockString());
             sql.append("WHERE RE.CM_WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -844,8 +844,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT CM_RECORD.BUSINESS_UNIT, CM_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM CM_RECORD").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN (SELECT DISTINCT CMSN, BUSINESS_UNIT, ASSIGN_TO FROM CM_TASK_PLAN").append(getNolockString()).append("\n")
+        sql.append("FROM CM_RECORD").append(getNolockString());
+        sql.append("INNER JOIN (SELECT DISTINCT CMSN, BUSINESS_UNIT, ASSIGN_TO FROM CM_TASK_PLAN").append(getNolockString())
                 .append("WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) CM_TASK_PLAN " +
                 "ON CM_RECORD.CMSN = CM_TASK_PLAN.CMSN AND CM_RECORD.BUSINESS_UNIT = CM_TASK_PLAN.BUSINESS_UNIT \n");
         sql.append("WHERE CM_TASK_PLAN.ASSIGN_TO ");
@@ -880,8 +880,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("SELECT FR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM FME_RECORD FR").append(getNolockString()).append("\n");
-            sql.append("INNER JOIN FME_APPR APPR").append(getNolockString()).append("\n")
+            sql.append("FROM FME_RECORD FR").append(getNolockString());
+            sql.append("INNER JOIN FME_APPR APPR").append(getNolockString())
                     .append("ON APPR.FMESN = FR.FMESN AND APPR.BUSINESS_UNIT = FR.BUSINESS_UNIT \n");
             sql.append("WHERE \n");
             sql.append(" FR.FME_TYPE IN ( :typeList ) \n");
@@ -900,7 +900,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
 
             sql.append("AND FR.FME_STATUS = 'WA' \n");
-            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM FME_APPR APPR2").append(getNolockString()).append("\n")
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM FME_APPR APPR2").append(getNolockString())
                     .append("WHERE APPR2.FMESN = APPR.FMESN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
 
             sql.append("GROUP BY FR.BUSINESS_UNIT, APPR.PRESP ");
@@ -932,7 +932,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT FR.BUSINESS_UNIT, FR.FME_WHO_RESP, COUNT(1) AS TOTCNT  \n");
-            sql.append("FROM FME_RECORD FR").append(getNolockString()).append("\n");
+            sql.append("FROM FME_RECORD FR").append(getNolockString());
             sql.append("WHERE FR.FME_WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -965,8 +965,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT FME_RECORD.BUSINESS_UNIT, FME_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM FME_RECORD").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN (SELECT DISTINCT FMESN, BUSINESS_UNIT, ASSIGN_TO FROM FME_TASK_PLAN").append(getNolockString()).append("\n")
+        sql.append("FROM FME_RECORD").append(getNolockString());
+        sql.append("INNER JOIN (SELECT DISTINCT FMESN, BUSINESS_UNIT, ASSIGN_TO FROM FME_TASK_PLAN").append(getNolockString())
                 .append("WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) FME_TASK_PLAN " +
                 "ON FME_RECORD.FMESN = FME_TASK_PLAN.FMESN AND FME_RECORD.BUSINESS_UNIT = FME_TASK_PLAN.BUSINESS_UNIT \n");
         sql.append("WHERE FME_TASK_PLAN.ASSIGN_TO ");
@@ -1001,8 +1001,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("SELECT RR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
-            sql.append("FROM RSK_RECORD RR").append(getNolockString()).append("\n");
-            sql.append("INNER JOIN RSK_APPR APPR").append(getNolockString()).append("\n")
+            sql.append("FROM RSK_RECORD RR").append(getNolockString());
+            sql.append("INNER JOIN RSK_APPR APPR").append(getNolockString())
                     .append("ON APPR.RSKSN = RR.RSKSN AND APPR.BUSINESS_UNIT = RR.BUSINESS_UNIT \n");
             sql.append("WHERE \n");
             sql.append(" RR.RSK_TYPE IN ( :typeList ) \n");
@@ -1021,7 +1021,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
 
             sql.append("AND RR.RSK_STATUS = 'WA' \n");
-            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM RSK_APPR APPR2").append(getNolockString()).append("\n")
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM RSK_APPR APPR2").append(getNolockString())
                     .append("WHERE APPR2.RSKSN = APPR.RSKSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
 
             sql.append("GROUP BY RR.BUSINESS_UNIT, APPR.PRESP ");
@@ -1053,7 +1053,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT RR.BUSINESS_UNIT, RR.RSK_WHO_RESP, COUNT(1) AS TOTCNT  \n");
-            sql.append("FROM RSK_RECORD RR").append(getNolockString()).append("\n");
+            sql.append("FROM RSK_RECORD RR").append(getNolockString());
             sql.append("WHERE RR.RSK_WHO_RESP ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
@@ -1086,8 +1086,8 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("SELECT RSK_RECORD.BUSINESS_UNIT, RSK_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
-        sql.append("FROM RSK_RECORD").append(getNolockString()).append("\n");
-        sql.append("INNER JOIN (SELECT DISTINCT RSKSN, BUSINESS_UNIT, ASSIGN_TO FROM RSK_TASK_PLAN").append(getNolockString()).append("\n")
+        sql.append("FROM RSK_RECORD").append(getNolockString());
+        sql.append("INNER JOIN (SELECT DISTINCT RSKSN, BUSINESS_UNIT, ASSIGN_TO FROM RSK_TASK_PLAN").append(getNolockString())
                 .append("WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) RSK_TASK_PLAN " +
                 "ON RSK_RECORD.RSKSN = RSK_TASK_PLAN.RSKSN AND RSK_RECORD.BUSINESS_UNIT = RSK_TASK_PLAN.BUSINESS_UNIT \n");
         sql.append("WHERE RSK_TASK_PLAN.ASSIGN_TO ");
@@ -1247,7 +1247,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT BUSINESS_UNIT, APPROVAL_GROUP, COUNT(1) AS TOTCNT  \n");
-        sql.append("FROM G_WORK_ORDER_CALL_BOARD").append(getNolockString()).append("\n");
+        sql.append("FROM G_WORK_ORDER_CALL_BOARD").append(getNolockString());
         sql.append("WHERE APPROVAL_GROUP ");
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");

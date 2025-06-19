@@ -1548,6 +1548,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.readOnly = 
             this.domain.isViewOnly() 
             || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            || (!this.domain.newRecord && !objectIsEmpty(record) && record.rStatus == 'I')
             || this.domain.record.businessUnit !== this.userData.businessUnit;
         if (this.domain.isNewRecord() && this.workInstructionDomain && this.workInstructionDomain.workInstructions) {
             let currentRecord = this.workInstructionDomain.workInstructions.queryType == "routing" ? this.workInstructionDomain.workInstructions.selectedRouting  : this.workInstructionDomain.workInstructions.selectedWo;

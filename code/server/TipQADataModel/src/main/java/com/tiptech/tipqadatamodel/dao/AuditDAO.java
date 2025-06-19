@@ -1755,9 +1755,13 @@ public class AuditDAO extends BaseDAO{
                 value = isMSSQLDatabase() ? "'" + filterValue + "'" :
                         "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
             }  else {
-                    if("contains".equals(operator)){
+                    if ("contains".equals(operator) || "notcontains".equals(operator)) {
                         value = "'%" + filterOptions.get(2).asText() + "%'";
-                    }else{
+                    } else if ("startswith".equals(operator)) {
+                        value = "'" + filterOptions.get(2).asText() + "%'";
+                    } else if ("endswith".equals(operator)) {
+                        value = "'%" + filterOptions.get(2).asText() + "'";
+                    } else {
                         value = "'" + filterOptions.get(2).asText() + "'";
                     }
                     if(!isMSSQLDatabase()) {
@@ -1766,10 +1770,11 @@ public class AuditDAO extends BaseDAO{
                     }
             }
 
-
-            if ("contains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
-            }else{
+            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
+                baseResultInfo.append(dbColumnInfo).append("  LIKE ").append(value);
+            } else if ("notcontains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo).append(" NOT LIKE ").append(value);
+            } else {
                 baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
             }
 

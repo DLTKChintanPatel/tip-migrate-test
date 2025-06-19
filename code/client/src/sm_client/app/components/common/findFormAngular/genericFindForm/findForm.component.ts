@@ -141,7 +141,7 @@ export class FindFormComponent implements AfterViewInit {
 
 			dataGrid.getGridInstance().option("onRowClick", (e) => {
 				let dataGrid = this.findFormService.getGridInstance().getGridInstance();
-				if (dataGrid) {
+				if (dataGrid && !e.event.ctrlKey) {
 					if (!isNullOrEmpty(rowSelectionKey)) {
 						dataGrid.selectRows([ e.data[rowSelectionKey] ], false);
 					} else {
@@ -150,12 +150,23 @@ export class FindFormComponent implements AfterViewInit {
 				}
 			});
 
-			if(!this.preserveSelection) {
-				const dataGrid = this.findFormService.getGridInstance();
-				dataGrid.getGridInstance().clearSelection();
-				if (isSingleSelectionMode) {
-					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
-				}
+			if(!this.preserveSelection && !ignoreSelection) {
+				// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
+				// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
+				setTimeout(() => {
+					const dataGrid = this.findFormService.getGridInstance();
+					
+					// Clear selection for new queries
+					dataGrid.getGridInstance().clearSelection();
+					
+					// 2025-06-05: Clear page state for new queries - reset to page 1
+					// This ensures new queries always start on page 1 instead of preserving previous page
+					dataGrid.getGridInstance().option('paging.pageIndex', 0);
+					
+					if (isSingleSelectionMode) {
+						GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+					}
+				}, 0); // Allow DevExtreme's async state restoration to run first
 				this.preserveSelection = true;
 			}
 		} else {

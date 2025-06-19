@@ -207,7 +207,7 @@
 				class="form-control {{element.cssClass}}" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" (blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" capitalize="{{element.isReadOnly}}" 
 				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" 
-				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" [attr.list]="element.id+'MRUList'"/>
+				name="{{element.id}}" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key); element.ngFocusEvent && element.ngFocusEvent($event, element)" [attr.list]="element.id+'MRUList'"/>
 			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" 
 				class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 			<span [hidden]="!element.externalLinkEvent || !element.dataSource[element.bindValue]" (click)="element.externalLinkEvent && element.externalLinkEvent($event, element)"
@@ -467,7 +467,7 @@
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(keydown)="$event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, '{{element.className}}': element.className, 'tip-red-background': element.drawRedBackGround }" 
-				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [readonly]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)" 
+				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [readonly]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key);  element.ngFocusEvent && element.ngFocusEvent($event, element)" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
 		</div>
 	</div>

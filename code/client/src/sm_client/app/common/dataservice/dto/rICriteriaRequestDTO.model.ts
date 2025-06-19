@@ -37,4 +37,5 @@ export interface RICriteriaRequestDTO extends RequestDTO {
     contract?: string;
     partCriticalityCode?: string;
     overwriteRiData?: boolean;
+    autoChangeStatusToStarted?: boolean;
 }

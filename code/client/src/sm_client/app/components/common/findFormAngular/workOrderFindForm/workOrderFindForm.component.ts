@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -14,19 +14,16 @@ import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.
 import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
-import { FindPartNumberRequestDTO } from '../../../../common/dataservice/dto/findPartNumberRequestDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { Workbook } from 'exceljs';
-import { saveAs } from 'file-saver';
-import { exportDataGrid } from 'devextreme/excel_exporter';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-work-order-find-form',
   templateUrl: './workOrderFindForm.html'
 })
 
-export class WorkOrderFindFormComponent implements OnInit {
+export class WorkOrderFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Input() associatedWorkOrders?: string[]; // for filtering out the work orders that already exists in the parent component
     @Output() onOkClicked= new EventEmitter<WorkOrderFindFormEvent>();
@@ -62,6 +59,9 @@ export class WorkOrderFindFormComponent implements OnInit {
     allOpenStatusSelected?: boolean;
     woFindFormCustomStore: CustomStore;
     isExporting: boolean = false;
+    private readonly FIND_FORM_GRID_ROW_KEY: string = "workOrder";
+    
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -77,7 +77,7 @@ export class WorkOrderFindFormComponent implements OnInit {
         this.getWorkOrderTypeList();
 	}
 
-    ngOnInit(): void {
+    ngAfterViewInit(): void {
         this.prepareGridInfo();
     }
 
@@ -91,9 +91,24 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
      getGridConfig (gridContainer: string): TipGridConfig<SfeWorkOrderDTO> {
+        // const gridConfig = new FindFormGridUtils()
+		// 					.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
+        
             const gridConfig = new FindFormGridUtils()
-                                .getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
-            
+                                .getDefaultGridConfigWithPagination(
+                                    this.prepareGetGridConfigParams(gridContainer), 
+                                    this.getGridColumns(), 
+                                    this.multiSelect, 
+                                    this.clickWorkOrderOkFunction.bind(this),
+                                    undefined,
+                                    {
+                                        messageDialogBoxService: this.messageDialogBoxService,
+                                        lang: this.lang,
+                                        getFindFormGridComponent: () => this.findFormGridComponent
+                                    }
+                                );
+                               
+                          
             return gridConfig;
     }
     prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
@@ -275,91 +290,10 @@ export class WorkOrderFindFormComponent implements OnInit {
 
         const params = this.getFindWorkOrderQueryParams();
         this.gridInfo.gridData = this.getCustomStoreForPartNumberQuery(params);
+        this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
+        this.findFormComponent.preserveSelection = false;
         this.findFormComponent.navigateToListTab();
-        // if ( !this.gridInfo.gridData || !( this.gridInfo.gridData.length > 0 ) ) {
-        //     this.isOKDisabled = true;
-        // } else {
-        //     this.isOKDisabled = false;
-        // }
-         
-        
-        
-        // let params : SfeFindWorkOrderListRequestDTO = {
-        //     workOrder:                 this.findFormData.workOrder,
-        //     partNumber:                this.findFormData.partNumber,
-        //     serialnum:                 this.findFormData.serialnum,
-        //     partRevision:              this.findFormData.partRevision,
-        //     adddate:                   [ this.angularDataService.dateToFrmtDate( this.findFormData.adddate ), this.angularDataService.dateToFrmtDate( this.findFormData.adddate2 ) ],
-        //     jobdate:                   [ this.angularDataService.dateToFrmtDate( this.findFormData.jobdate ), this.angularDataService.dateToFrmtDate( this.findFormData.jobdate2 ) ],
-        //     project:                   this.findFormData.project,
-        //     contract:                  this.findFormData.contract,
-        //     priority:                  this.findFormData.priority,
-        //     schCompleteDate:           [ this.angularDataService.dateToFrmtDate( this.findFormData.schCompleteDate ), this.angularDataService.dateToFrmtDate( this.findFormData.schCompleteDate2 ) ],
-        //     workOrderType:             this.findFormData.workOrderType,
-        //     acctClassCode:             this.findFormData.acctClassCode,
-        //     orderQty:                  this.findFormData.orderQty,
-        //     routeReleased:             this.findFormData.routeReleased == true ? 'T' : (this.findFormData.routeReleased == false ? 'F' : this.findFormData.routeReleased),
-        //     workOrderStatus:           this.findFormData.workOrderStatus ? this.findFormData.workOrderStatus : [],
-        //     planner:                   this.findFormData.planner,
-        //     subjobNum:                 this.findFormData.subjobNum,
-        //     customerId:                this.findFormData.customerId,
-        //     woPriority:                this.findFormData.woPriority,
-        //     woOffset:                  this.findFormData.woOffset,
-        //     workSupervisor:            this.findFormData.workSupervisor,
-        //     templateRouteCodeUsed:     this.findFormData.templateRouteCodeUsed,
-        //     templateRouteRevUsed:      this.findFormData.templateRouteRevUsed,
-        //     routeType:                 this.findFormData.routeType,
-        //     traceMethod:               this.traceMethod,
-        //     planNumber:                this.findFormData.planNumber,
-        //     planRevision:              this.findFormData.planRevision,
-        //     alternate:                 this.findFormData.alternate,
-        //     excludeWorkOrderOpSteps:   this.excludeWorkOrderOpSteps,
-        //     lotCode:                   this.findFormData.lotCode,
-        //     excludingWorkOrders:       this.findFormData.excludingWorkOrders,
-        //     checkAlternate:            this.findFormData.checkAlternate,
-        //     projectId:                 this.findFormData.projectId,
-        //     taskId:                    this.findFormData.taskId,
-        //     planningGroup:             this.findFormData.planningGroup,
-        //     warehouse:                 this.findFormData.warehouse,
-        //     hostOrganization:          this.findFormData.hostOrganization,
-        //     parametersNeedToBeChecked: this.findFormData.parametersNeedToBeChecked ? this.findFormData.parametersNeedToBeChecked : [],
-        //     fromScreen:                this.fromScreen,
-        //     routeNumber:               this.findFormData.routeNumber,
-        //     supplierSiteCodeMap:       this.userData.supplierSiteCodeMap
-        // };
-        // this.angularDataService.findWorkOrderList( params ).subscribe( data => {
-        //     if ( data?.message ) {
-        //         let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-        //         this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-        //         if (data.messageType == "INFO") {
-        //             this.gridInfo.gridData = data.list;
-        //             this.findFormComponent.navigateToListTab();
-        //             if ( !this.gridInfo.gridData || !( this.gridInfo.gridData.length > 0 ) ) {
-        //                 this.isOKDisabled = true;
-        //             } else {
-        //                 this.isOKDisabled = false;
-        //             }
-        //         }
-        //     } else {
-        //         this.gridInfo.gridData = data.list;
-        //         if(this.associatedWorkOrders && this.associatedWorkOrders.length>0){
-        //             /**
-        //              * This block of code will filter out the WorkOrders that exists in the associatedWorkOrders list
-        //              * from the query data list,
-        //              * if associatedWorkOrders is passed from the parent
-        //              */
-        //             let tempList = this.gridInfo.gridData.filter(data=>
-        //                 this.associatedWorkOrders.every(wo=>data.workOrder!=wo));
-        //             this.gridInfo.gridData = tempList;
-        //         }
-        //         this.findFormComponent.navigateToListTab();
-        //         if ( !this.gridInfo.gridData || !( this.gridInfo.gridData.length > 0 ) ) {
-        //             this.isOKDisabled = true;
-        //         } else {
-        //             this.isOKDisabled = false;
-        //         }
-        //     }
-        // } );
+      
     }
     getFindWorkOrderQueryParams() {
         let params : SfeFindWorkOrderListRequestDTO = {
@@ -411,7 +345,7 @@ export class WorkOrderFindFormComponent implements OnInit {
     }
 
     getCustomStoreForPartNumberQuery (params: SfeFindWorkOrderListRequestDTO): CustomStore {
-            const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery("workOrder", params, (params) => this.performWorkOrderQuery(params));
+            const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(this.FIND_FORM_GRID_ROW_KEY, params, (params) => this.performWorkOrderQuery(params));
             return customStore;
     }
 
@@ -426,7 +360,7 @@ export class WorkOrderFindFormComponent implements OnInit {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 if (data.messageType == "INFO") {
-                    this.gridInfo.gridData = data.list;
+                   // this.gridInfo.gridData = data.list;
                     return Promise.resolve({
                         "data":       data.list,
                         "totalCount": data.totalCount
@@ -435,16 +369,16 @@ export class WorkOrderFindFormComponent implements OnInit {
                 }
             } else {
                // this.gridInfo.gridData = data.list;
-                if(data.list && data.list.length > 0 && this.associatedWorkOrders && this.associatedWorkOrders.length > 0){
-                    /**
-                     * This block of code will filter out the WorkOrders that exists in the associatedWorkOrders list
-                     * from the query data list,
-                     * if associatedWorkOrders is passed from the parent
-                     */
-                    let tempList = data.list.filter(item =>
-                        this.associatedWorkOrders.every(wo => item.workOrder != wo));
-                    data.list = tempList;
-                }
+                // if(data.list && data.list.length > 0 && this.associatedWorkOrders && this.associatedWorkOrders.length > 0){
+                //     /**
+                //      * This block of code will filter out the WorkOrders that exists in the associatedWorkOrders list
+                //      * from the query data list,
+                //      * if associatedWorkOrders is passed from the parent
+                //      */
+                //     let tempList = data.list.filter(item =>
+                //         this.associatedWorkOrders.every(wo => item.workOrder != wo));
+                //     data.list = tempList;
+                // }
                 
                 return Promise.resolve({
                     "data":       data.list,
@@ -486,7 +420,7 @@ export class WorkOrderFindFormComponent implements OnInit {
 
     clearFields() {
         this.findFormData = {};
-        this.gridInfo.gridData = [];
+       // this.gridInfo.gridData = [];
     }
 
     checkBoxToggled(event: any): void {

@@ -285,6 +285,7 @@
 			</subreport>
 		</band>
 		<band height="50">
+			<printWhenExpression><![CDATA[$F{ncGenericPop5ReportDTOList} != null && !$F{ncGenericPop5ReportDTOList}.isEmpty()]]></printWhenExpression>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="4" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="4d59e71a-6ad5-4dd6-a8b9-cd0546b6ada7">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
