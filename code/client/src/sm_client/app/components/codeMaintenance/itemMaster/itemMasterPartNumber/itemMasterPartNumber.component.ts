@@ -2710,13 +2710,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     openRouteFindForm(): void {
         setTimeout(() => {
             this.routeCodeFindForm.loadComponent().then(component => {
-                component.showFindForm();
+                component.showFindForm(false, false); // currentBusinessUnitOnly = false, multiSelect = false
             });
         }, 0);
     }
 
     routeCodeFindFormGridClickOK(selectedRow): void {
-        if (selectedRow) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].routeCode) {
             this.itemMasterRecord.routeCodeSn = selectedRow[0].routeCode;
             this.itemMasterRecord.routeNumber = selectedRow[0].routeNumber;
             this.dataChanged();
