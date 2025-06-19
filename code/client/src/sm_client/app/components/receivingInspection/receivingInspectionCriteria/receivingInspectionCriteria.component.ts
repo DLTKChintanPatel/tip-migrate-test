@@ -228,7 +228,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         if(this.domain.isInitiationCompleting) {
             this.domain.clearRiInitiateFlags();
         }
-        this.setEditingStatus()
+        this.setEditingStatus();
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_RECORD_CHANGED", (event) => {
             this.firstLoad = true;
             this.setEditingStatus();
@@ -247,6 +247,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
         if (this.domain.previewCriteria) {
             this.loadCriteriaFromDomain();
+        }else if(this.domain.isInitiationStarted){
+            this.setEditingStatus();
+           // this.loadData();
         }
 
         if (!this.domain.riFirstArticle || this.domain.riFirstArticle.risn !== this.domain.currentSelectedRI.risn) {
@@ -284,22 +287,58 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_RECEIVING_INSPECTION_CHANGES", (event) => {
+            console.log('🔧 [DEBUG] Criteria component received SAVE_RECEIVING_INSPECTION_CHANGES event', {
+                criteriaListLength: this.domain.RICriteriaListData?.length || 0,
+                selectedCriteria: this.domain.selectedCriteria?.riResultPk || null,
+                isInAutoAcceptMode: this.isInAutoAcceptMode,
+                modifiedRowsCount: this.currentModifiedRICriteriaPKList?.length || 0,
+                modifiedPks: this.currentModifiedRICriteriaPKList,
+                timestamp: new Date().toISOString()
+            });
             let rows: RICriteriaRecordDTO[] = [];
-            for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
-                if (this.isInAutoAcceptMode) {
-                    for (var j = 0 ; j < this.domain.RICriteriaListData.length ; j++) {
-                        if (this.domain.RICriteriaListData[j].machineDataChanged) {
-                            if (!rows.includes(this.domain.RICriteriaListData[j])) {
-                                rows.push(this.domain.RICriteriaListData[j]);
-                            }
+            
+            if (this.isInAutoAcceptMode) {
+                // In auto-accept mode, save all rows with machine data changes
+                for (var j = 0 ; j < this.domain.RICriteriaListData.length ; j++) {
+                    if (this.domain.RICriteriaListData[j].machineDataChanged) {
+                        if (!rows.includes(this.domain.RICriteriaListData[j])) {
+                            rows.push(this.domain.RICriteriaListData[j]);
                         }
                     }
                 }
-                else if (this.domain.RICriteriaListData[i].riResultPk == this.domain.selectedCriteria.riResultPk) {
-                    rows.push(this.domain.RICriteriaListData[i]);
+            } else {
+                // CRITICAL FIX: Save ALL modified rows, not just the selected one
+                // This fixes the issue where criteria changes aren't saved during doSkipLot
+                for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                    const criteriaRow = this.domain.RICriteriaListData[i];
+                    
+                    // Check if this row has been modified by looking at the tracking list
+                    if (this.currentModifiedRICriteriaPKList.includes(criteriaRow.riNumResultPk)) {
+                        rows.push(criteriaRow);
+                    }
+                    // Also include the currently selected row as a fallback
+                    else if (criteriaRow.riResultPk == this.domain.selectedCriteria.riResultPk) {
+                        rows.push(criteriaRow);
+                    }
+                    // During auto-completion, also include the last edited row
+                    else if (this.domain.isInitiationCompleting && this.lastEditedRow && 
+                             criteriaRow.riResultPk == this.lastEditedRow.riResultPk) {
+                        rows.push(criteriaRow);
+                    }
                 }
             }
-            this.saveMultiRow( rows, true )
+            console.log('🔧 [DEBUG] Criteria rows collected for save', {
+                rowsCount: rows.length,
+                rowPks: rows.map(r => r.riResultPk),
+                timestamp: new Date().toISOString()
+            });
+            let self = this;
+            if (rows.length > 0) {
+                console.log('🔧 [DEBUG] About to call saveMultiRow');
+            } else {
+                console.log('🔧 [DEBUG] No rows to save, skipping saveMultiRow');
+            }
+            this.saveMultiRow( rows, true)
             .then(() => {
                 this.loadInspectionData();
             }, reason => {
@@ -479,8 +518,15 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.fieldReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                             (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
-        this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
-        // isNullOrUndefined(this.domain.RICriteriaListData) || this.domain.RICriteriaListData.length == 0;
+        
+        // Don't make fields read-only if we're in initiation mode with status "S"
+        if (this.domain.isInitiationStarted && this.getInspStatus() == 'S') {
+            // Keep fields editable during initiation with "S" status
+            this.fieldReadOnly = false;
+        } else {
+            // Normal behavior - fields are read-only in "W" status
+            this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
+        }
     }
 
     loadCriteriaFromDomain() {
@@ -489,7 +535,14 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.fieldReadOnly = true;
             this.canEditCriteriaGridAndResults = false;
         } else {
+            // Call setEditingStatus which now checks isInitiationStarted
             this.setEditingStatus();
+            
+            // If we're in initiation mode with "S" status, ensure criteria are editable
+            if ((this.domain.isInitiationStarted || this.domain.isPendingInitialization) && this.getInspStatus() == 'S') {
+                this.canEditCriteriaGridAndResults = true;
+                this.fieldReadOnly = false;
+            }
         }
         this.setMeasurementFailed(this.domain.originalCriteriaGridData);
         if (!lodash.isUndefined(this.riCriteriaGridDataSource)) {
@@ -498,6 +551,16 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.loadAuxillaryData().then(() => {
             this.domain.previewCriteria = false;
             this.domain.initiationCriteria = false;
+            
+            // Reset the pending initialization flag after criteria is successfully loaded
+            // This ensures we keep track of initialization state only until criteria is displayed
+            if (this.domain.isPendingInitialization && this.getInspStatus() == 'S') {
+                console.log("Criteria loaded successfully, resetting isPendingInitialization flag");
+                // We keep isInitiationCanceled=false here since this is a successful load
+                // isPendingInitialization will only be set to true again if cancellation happens
+                this.domain.isPendingInitialization = false;
+            }
+            
             setTimeout(() => {
                 this.loading = false;
             }, 300);
@@ -1602,6 +1665,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     // memo
     changedMemotext() {
         this.dataModified();
+        this.lastEditedRow = this.domain.selectedCriteria;
         this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex]);
     }
 
@@ -2601,8 +2665,31 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean ): Promise<boolean> {
-        if (!rowData?.length || this.lastEditedRow?.riResultPk != rowData[0].riResultPk) {
+    async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean): Promise<boolean> {
+        console.log('🔧 [DEBUG] saveMultiRow called', {
+            rowDataLength: rowData?.length || 0,
+            firstRowPk: rowData?.[0]?.riResultPk || null,
+            lastEditedRowPk: this.lastEditedRow?.riResultPk || null,
+            modifiedRowsCount: this.currentModifiedRICriteriaPKList?.length || 0,
+            rowPks: rowData?.map(r => r.riResultPk) || [],
+            timestamp: new Date().toISOString()
+        });
+        
+        // CRITICAL FIX: Allow saving if we have any rows to save, regardless of lastEditedRow
+        // This fixes the issue where modified criteria aren't saved during doSkipLot
+        if (!rowData?.length) {
+            console.log('🔧 [DEBUG] saveMultiRow returning early - no rows provided');
+            return true;
+        }
+        
+        // Enhanced validation: Check if any of the provided rows are actually modified
+        const hasModifiedRows = rowData.some(row => 
+            this.currentModifiedRICriteriaPKList.includes(row.riNumResultPk) ||
+            (this.lastEditedRow && row.riResultPk === this.lastEditedRow.riResultPk)
+        );
+        
+        if (!hasModifiedRows && !this.isInAutoAcceptMode) {
+            console.log('🔧 [DEBUG] saveMultiRow returning early - no modified rows detected');
             return true;
         }
 
@@ -2619,12 +2706,34 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             return false;
         }
 
+        // CRITICAL FIX: Use domain data as fallback when inspectionData is not available
+        // This happens during auto-completion when inspectionData hasn't been loaded yet
+        const riRecord = this.inspectionData?.riRecord || this.domain.riIdentRec?.riRecord;
+        
+        console.log('🔧 [DEBUG] saveMultiRow riRecord resolution', {
+            hasInspectionData: !!this.inspectionData?.riRecord,
+            hasDomainData: !!this.domain.riIdentRec?.riRecord,
+            usingInspectionData: !!this.inspectionData?.riRecord,
+            risn: riRecord?.risn,
+            businessUnit: riRecord?.businessUnit,
+            timestamp: new Date().toISOString()
+        });
+        
+        if (!riRecord || !riRecord.risn) {
+            console.log('🔧 [ERROR] saveMultiRow cannot proceed - no riRecord data available', {
+                hasInspectionData: !!this.inspectionData?.riRecord,
+                hasDomainData: !!this.domain.riIdentRec?.riRecord,
+                timestamp: new Date().toISOString()
+            });
+            return false;
+        }
+
         let saveInspectionRowRequestDTO: RIInspectSaveRequestDTO = {
-            "risn":                 this.inspectionData.riRecord.risn,
-            "businessUnit":         this.inspectionData.riRecord.businessUnit,
+            "risn":                 riRecord.risn,
+            "businessUnit":         riRecord.businessUnit || this.userData.businessUnit,
             "riCriteriaRecords":    [],
             "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-            "inspOrigin":           this.inspectionData.riRecord.inspOrigin
+            "inspOrigin":           riRecord.inspOrigin
         };
         let saveChecks: RICriteriaRecordDTO = {
             "isNewCriteriaRow":             false,
@@ -2662,7 +2771,16 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
             $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
+        console.log('🔧 [DEBUG] About to call riSaveRiCriteriaList', {
+            criteriaRecordsCount: saveInspectionRowRequestDTO.riCriteriaRecords?.length || 0,
+            timestamp: new Date().toISOString()
+        });
         const result = await firstValueFrom(this.receivingInspectionCriteriaService.riSaveRiCriteriaList(saveInspectionRowRequestDTO));
+        console.log('🔧 [DEBUG] riSaveRiCriteriaList response received', {
+            hasMessage: !!result.message,
+            message: result.message,
+            timestamp: new Date().toISOString()
+        });
         saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
         if (result.message) {
             this.saveFunction = this.saveMultiRow;
@@ -2781,6 +2899,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     async showNextCriteriaWarningMessage(rowData: RICriteriaRecordDTO[]): Promise<boolean> {
         if (!this.domain.savedDataConfirmMsgs?.length) {
             return this.saveFunction(rowData);
+          
         }
         let key = this.domain.savedDataConfirmMsgs[0][0];
         let ekey = this.domain.savedDataConfirmMsgs[0][1];
