@@ -91,23 +91,8 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     }
 
      getGridConfig (gridContainer: string): TipGridConfig<SfeWorkOrderDTO> {
-        // const gridConfig = new FindFormGridUtils()
-		// 					.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
-        
-            const gridConfig = new FindFormGridUtils()
-                                .getDefaultGridConfigWithPagination(
-                                    this.prepareGetGridConfigParams(gridContainer), 
-                                    this.getGridColumns(), 
-                                    this.multiSelect, 
-                                    this.clickWorkOrderOkFunction.bind(this),
-                                    undefined,
-                                    {
-                                        messageDialogBoxService: this.messageDialogBoxService,
-                                        lang: this.lang,
-                                        getFindFormGridComponent: () => this.findFormGridComponent
-                                    }
-                                );
-                               
+            const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+                this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
                           
             return gridConfig;
     }

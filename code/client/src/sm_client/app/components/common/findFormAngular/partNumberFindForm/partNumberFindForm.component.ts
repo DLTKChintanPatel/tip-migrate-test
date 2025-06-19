@@ -72,31 +72,8 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     }
 
     getGridConfig (gridContainer: string): TipGridConfig<GItemMaster> {
-        // const gridConfig = new FindFormGridUtils()
-		// 					.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
-        
-         const gridConfig = new FindFormGridUtils()
-                                        .getDefaultGridConfigWithPagination(
-                                            this.prepareGetGridConfigParams(gridContainer), 
-                                            this.getGridColumns(), 
-                                            this.multiSelect, 
-                                            this.clickPartNumberOkFunction.bind(this),
-                                            undefined,
-                                            {
-                                                messageDialogBoxService: this.messageDialogBoxService,
-                                                lang: this.lang,
-                                                getFindFormGridComponent: () => this.findFormGridComponent
-                                            }
-                                        );
-        // gridConfig.onExporting = (e) => {
-        //     // Set the grid component's isExporting flag
-        //     this.findFormGridComponent.dataGrid.isExporting = true;
-    
-        //     // Call the standard export handler but don't use its isExporting callback
-        //     GridHelper.handleExporting(e, (value) => {
-        //         this.findFormGridComponent.dataGrid.isExporting = value;
-        //     });
-        // };
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+            this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
 
 		return gridConfig;
     }
