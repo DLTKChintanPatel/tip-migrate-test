@@ -48,13 +48,19 @@ export class ByPartNumberService {
 				"id":	'byPartNumberGrid6',
                 "alignment": 'center',
                 "dataField": 'riActivity',
-                "caption":   lang.RI_ACTIVITY,
+                "caption":   lang.DELIVERY_ACTIVITY,
             },
             {
 				"id":	'byPartNumberGrid7',
                 "alignment": 'center',
                 "dataField": 'riDelivery',
                 "caption":   lang.RI_DELIVERY_RATING,
+            },
+            {
+				"id":	'byPartNumberGrid63',
+                "alignment": 'center',
+                "dataField": 'riQualityActivity',
+                "caption":   lang.QUALITY_ACTIVITY,
             },
             {
 				"id":	'byPartNumberGrid8',

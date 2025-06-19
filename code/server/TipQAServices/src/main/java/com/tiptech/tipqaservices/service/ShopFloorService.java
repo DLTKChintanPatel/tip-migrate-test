@@ -5668,6 +5668,10 @@ public class ShopFloorService {
             gWorkOrderOperationStepsNew.setDateModifiedStep(dateUtils.getCurrentUTCDate());
             gWorkOrderOperationStepsNew.setMfgPercentageCmplt(0L);
             workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsNew, true);
+            if (isNullorEmpty(request.getOperationRecord().getInspectApprovalGrp()) && manufacturingPlanService.isInspectionOpStep(gWorkOrderOperationStepsNew.getLaunchExternalType())) {
+                dashboardService.decreaseCallBoardCount(gWorkOrderOperationStepsNew.getWorkOrder(), gWorkOrderOperationStepsNew.getBusinessUnit(),
+                        gWorkOrderOperationStepsNew.getStepOrder(), gWorkOrderOperationStepsNew.getStepOrderSub());
+            }
         }
         List<String> businessUnits = new ArrayList<>();
         //If we are updating a Parent Operation we need to check all child routes and work orders which use that operation
@@ -9749,6 +9753,9 @@ public class ShopFloorService {
                                                                             String operationCode, long stepOrder, long stepOrderSub,
                                                                             boolean ignoreAltOperationFilter, Session session) {
         GWorkOrders gWorkOrders = session != null ? workOrderDAO.getGWorkOrder(session, workOrder, businessUnit) : workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        if (gWorkOrders == null || "CMP".equals(gWorkOrders.getWorkOrderStatus()) || "CLS".equals(gWorkOrders.getWorkOrderStatus())) {
+            return null;
+        }
         List<GWorkOrderOperationSteps> operationList = session != null ?
                 workOrderDAO.getGWorkOrderOperationSteps(session, workOrder, businessUnit, gWorkOrders.getRouteRev(), ignoreAltOperationFilter)
                 : workOrderDAO.getGWorkOrderOperationSteps(workOrder, businessUnit, gWorkOrders.getRouteRev(), ignoreAltOperationFilter);
@@ -9764,7 +9771,8 @@ public class ShopFloorService {
                 }
                 continue;
             } else {
-                if ("N".equals(opStep.getLaunchExternalType()) && !"C".equals(opStep.getOperationStatus())) {
+                String opType = opStep.getLaunchExternalType();
+                if (("N".equals(opType) || "P".equals(opType)) && !"C".equals(opStep.getOperationStatus())) {
                     incompleteManufacturingStep = true;
                 }
             }
@@ -9772,7 +9780,7 @@ public class ShopFloorService {
                 if (!currentStepFound) {
                     incompleteManufacturingStep = false;
                 } else {
-                    return incompleteManufacturingStep ? null : opStep;
+                    return (incompleteManufacturingStep || "C".equals(opStep.getOperationStatus())) ? null : opStep;
                 }
             }
         }

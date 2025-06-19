@@ -39,7 +39,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
             this.vari = this.angularDataService.returnLanguage();
         });
-    
+        
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -55,8 +55,14 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     }
 
     setRecord ( record ) {
-        this.domain.currentSelectedRecord = record;
+        // CRITICAL FIX: Always use a deep clone to prevent reference sharing with grid data
+        this.domain.currentSelectedRecord = lodash.cloneDeep(record);
         this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        
+        // Save the record in its original state before any edits are made
+        // This will be our fallback for complicated cancel sequences
+        this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        
         this.resetFlags();
         this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
         this.domain.dispatchEvent('RECORD_CHANGED');
@@ -66,14 +72,41 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     cancelEdit() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.resetFlags();
-            if (this.domain.originalGridData.length > 0) {
-                this.domain.currentRecordIndex = this.domain.originalGridData
-                            .findIndex( row => row.tmSetupPk == this.domain.originalSelectedRecord.tmSetupPk);
-                this.domain.currentSelectedRecord =  this.domain.originalGridData[this.domain.currentRecordIndex];
-                this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+            
+            // Check if we have a saved original record (from a multi-step edit sequence)
+            if (this.domain.savedOriginalRecord) {
+                // Use the saved original from before any edits started
+                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.savedOriginalRecord);
+            } else if (this.domain.originalSelectedRecord) {
+                // Simply restore the original record data
+                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
+                // Save this as our reference for future cancellations
+                this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
             } else {
                 this.domain.currentSelectedRecord = null;
+                return;
             }
+            
+            // IMPORTANT: Do NOT update the grid data with any changes
+            // The grid should maintain its original state since we're canceling
+            // Just update the current record index to point to the correct record
+            if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
+                this.domain.currentRecordIndex = this.domain.originalGridData
+                            .findIndex(row => row.tmSetupPk == this.domain.currentSelectedRecord.tmSetupPk);
+            }
+            
+            // Format the revision date string for display
+            if (this.domain.currentSelectedRecord.revisionDate) {
+                this.domain.currentSelectedRecord.revisionDateString = 
+                    dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
+            }
+            
+            // Update record references to the cancelled state
+            this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            
+            // Notify all components that the record has been changed/restored
+            this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+            this.domain.dispatchEvent('RECORD_CHANGED');
         });
     }
 
@@ -88,30 +121,182 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     }
 
     prevRecord() {
-        if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+        // Check if there are unsaved changes
+        if (this.domain.dataChanged) {
+            this.warningYesNoMessage = this.getVariMessage("UNSAVED_DATA_WARNING");
+            this.softWarningMessageClickYes = () => {
+                // User clicked Yes - discard changes
+                // First, restore the original data
+                if (this.domain.originalSelectedRecord) {
+                    // Restore from the original record
+                    this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
+                    
+                    // Reset flags
+                    this.resetFlags();
+                    
+                    // Now proceed with navigation
+                    if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1 && 
+                        this.domain.currentRecordIndex > 0) {
+                        this.domain.currentRecordIndex--;
+                        this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+                    }
+                }
+            };
+            
+            this.softWarningMessageClickNo = () => {
+                // User clicked No - keep changes
+                // Do nothing
+            };
+            
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.softWarningMessageClickYes();
+                    } else {
+                        this.softWarningMessageClickNo();
+                    }
+                });
+        } else {
+            // No unsaved changes, proceed normally
+            if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1 && 
+                this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
+                this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+            }
         }
     }
 
     nextRecord() {
-        if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1 && this.domain.currentRecordIndex < this.domain.mappedGridData.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+        // Check if there are unsaved changes
+        if (this.domain.dataChanged) {
+            this.warningYesNoMessage = this.getVariMessage("UNSAVED_DATA_WARNING");
+            this.softWarningMessageClickYes = () => {
+                // User clicked Yes - discard changes
+                // First, restore the original data
+                if (this.domain.originalSelectedRecord) {
+                    // Restore from the original record
+                    this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
+                    
+                    // Reset flags
+                    this.resetFlags();
+                    
+                    // Now proceed with navigation
+                    if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1 && 
+                        this.domain.currentRecordIndex < this.domain.mappedGridData.length - 1) {
+                        this.domain.currentRecordIndex++;
+                        this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+                    }
+                }
+            };
+            
+            this.softWarningMessageClickNo = () => {
+                // User clicked No - keep changes
+                // Do nothing
+            };
+            
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.softWarningMessageClickYes();
+                    } else {
+                        this.softWarningMessageClickNo();
+                    }
+                });
+        } else {
+            // No unsaved changes, proceed normally
+            if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1 && 
+                this.domain.currentRecordIndex < this.domain.mappedGridData.length - 1) {
+                this.domain.currentRecordIndex++;
+                this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+            }
         }
     }
 
     firstRecord() {
-        if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+        // Check if there are unsaved changes
+        if (this.domain.dataChanged) {
+            this.warningYesNoMessage = this.getVariMessage("UNSAVED_DATA_WARNING");
+            this.softWarningMessageClickYes = () => {
+                // User clicked Yes - discard changes
+                // First, restore the original data
+                if (this.domain.originalSelectedRecord) {
+                    // Restore from the original record
+                    this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
+                    
+                    // Reset flags
+                    this.resetFlags();
+                    
+                    // Now proceed with navigation
+                    if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1) {
+                        this.domain.currentRecordIndex = 0;
+                        this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+                    }
+                }
+            };
+            
+            this.softWarningMessageClickNo = () => {
+                // User clicked No - keep changes
+                // Do nothing
+            };
+            
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.softWarningMessageClickYes();
+                    } else {
+                        this.softWarningMessageClickNo();
+                    }
+                });
+        } else {
+            // No unsaved changes, proceed normally
+            if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1) {
+                this.domain.currentRecordIndex = 0;
+                this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+            }
         }
     }
 
     lastRecord() {
-        if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.mappedGridData.length - 1;
-            this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+        // Check if there are unsaved changes
+        if (this.domain.dataChanged) {
+            this.warningYesNoMessage = this.getVariMessage("UNSAVED_DATA_WARNING");
+            this.softWarningMessageClickYes = () => {
+                // User clicked Yes - discard changes
+                // First, restore the original data
+                if (this.domain.originalSelectedRecord) {
+                    // Restore from the original record
+                    this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
+                    
+                    // Reset flags
+                    this.resetFlags();
+                    
+                    // Now proceed with navigation
+                    if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1) {
+                        this.domain.currentRecordIndex = this.domain.mappedGridData.length - 1;
+                        this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+                    }
+                }
+            };
+            
+            this.softWarningMessageClickNo = () => {
+                // User clicked No - keep changes
+                // Do nothing
+            };
+            
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.softWarningMessageClickYes();
+                    } else {
+                        this.softWarningMessageClickNo();
+                    }
+                });
+        } else {
+            // No unsaved changes, proceed normally
+            if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1) {
+                this.domain.currentRecordIndex = this.domain.mappedGridData.length - 1;
+                this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
+            }
         }
     }
 
@@ -193,7 +378,13 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
             then(response =>{
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveDataToDb();
-                } 
+                } else {
+                    // User clicked No/Cancel on the save confirmation dialog
+                    // Ensure we preserve the original record data for later cancellation
+                    if (!this.domain.savedOriginalRecord && this.domain.originalSelectedRecord) {
+                        this.domain.savedOriginalRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
+                    }
+                }
             })
         } else {
             this.warningMessage = this.getVariMessage("PLEASER_SELECT_A_RECORD_BEFORE_SAVING");
@@ -228,28 +419,59 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                         if (data.tmSetupRecord) {
                             this.updateDmWhereUsedList();
                             this.resetFlags();
-                            if (this.domain.originalGridData.length > 0) {
-                                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalSelectedRecord);
-                                this.domain.currentSelectedRecord.isActive = "F";
-                                this.domain.originalGridData[0] = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                                data.tmSetupRecord.isActive = "T";
-                                this.domain.currentRecordIndex = 0;
-                                this.domain.currentSelectedRecord = null;
-                                this.domain.currentSelectedRecord = data.tmSetupRecord;
-                                this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                                this.domain.originalGridData.splice(0, 0, this.domain.currentSelectedRecord);
-                            } else {
-                                this.domain.currentRecordIndex = 0;
-                                this.domain.currentSelectedRecord = null;
-                                this.domain.currentSelectedRecord = data.tmSetupRecord;
-                                this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                                this.domain.originalGridData.push(this.domain.currentSelectedRecord);
-                                this.domain.originalSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                            }
-
-                            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
                             
+                            if (this.domain.originalGridData.length > 0) {
+                                // Create a deep copy of original grid data to prevent reference issues
+                                let updatedGridData = lodash.cloneDeep(this.domain.originalGridData);
+                                
+                                // Mark the previous revision as inactive
+                                let oldRevisionIndex = updatedGridData.findIndex(
+                                    row => row.tmSetupPk == this.domain.originalSelectedRecord.tmSetupPk
+                                );
+                                if (oldRevisionIndex >= 0) {
+                                    updatedGridData[oldRevisionIndex].isActive = "F";
+                                }
+                                
+                                // Set up the new revision record
+                                data.tmSetupRecord.isActive = "T";
+                                data.tmSetupRecord.revisionDateString = dateToFrmtDateDetailed(data.tmSetupRecord.revisionDate);
+                                
+                                // Add new revision at the beginning of the grid data
+                                updatedGridData.splice(0, 0, data.tmSetupRecord);
+                                
+                                // Update grid data references
+                                this.domain.originalGridData = updatedGridData;
+                                this.domain.mappedGridData = lodash.cloneDeep(updatedGridData);
+                                
+                                // Set the current selected record to the new revision
+                                this.domain.currentSelectedRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.originalSelectedRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.savedOriginalRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.currentRecordIndex = 0;
+                                
+                            } else {
+                                // First record case
+                                data.tmSetupRecord.revisionDateString = dateToFrmtDateDetailed(data.tmSetupRecord.revisionDate);
+                                this.domain.originalGridData.push(lodash.cloneDeep(data.tmSetupRecord));
+                                this.domain.mappedGridData = lodash.cloneDeep(this.domain.originalGridData);
+                                
+                                this.domain.currentSelectedRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.originalSelectedRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.savedOriginalRecord = lodash.cloneDeep(data.tmSetupRecord);
+                                this.domain.currentRecordIndex = 0;
+                            }
+                            
+                            // Update the latest revision serial number
+                            if (data.tmSetupRecord.tmsetupSn) {
+                                this.domain.latestTmSetupSn = data.tmSetupRecord.tmsetupSn;
+                            }
+                            
+                            // Notify all components that the record has been saved and changed
+                            this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+                            this.domain.dispatchEvent('RECORD_CHANGED');
+                            
+                            // Navigate to the validation tab to show the new revision
+                            this.navToValidationTab();
                         }
                     }
                 });

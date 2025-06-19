@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -33,7 +34,9 @@
 				<reportElement x="0" y="3" width="547" height="196" uuid="3246e606-c660-445c-bcc4-9f213bd07467"/>
 			</rectangle>
 			<staticText>
-				<reportElement mode="Opaque" x="172" y="8" width="206" height="20" backcolor="#A6A6A6" uuid="d669ff84-d250-4c6d-b46c-2c4b6fec1fe9"/>
+				<reportElement mode="Opaque" x="172" y="8" width="206" height="22" backcolor="#A6A6A6" uuid="d669ff84-d250-4c6d-b46c-2c4b6fec1fe9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="14"/>
 				</textElement>
@@ -63,7 +66,9 @@
 				<text><![CDATA[Business Code]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="35" y="91" width="60" height="20" uuid="c3dc1694-36c0-48e6-b3a6-9e18e79472ca"/>
+				<reportElement x="25" y="91" width="70" height="20" uuid="c3dc1694-36c0-48e6-b3a6-9e18e79472ca">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11" isBold="true"/>
 				</textElement>
@@ -342,7 +347,7 @@
 				<textFieldExpression><![CDATA[$F{VQuality12}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="472" y="73" width="31" height="17" uuid="e1bdd873-d6c4-4036-901d-4d4c29e3c814">
+				<reportElement positionType="Float" x="472" y="70" width="31" height="17" uuid="e1bdd873-d6c4-4036-901d-4d4c29e3c814">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
@@ -378,7 +383,7 @@
 				<textFieldExpression><![CDATA[$F{activity}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="472" y="88" width="31" height="17" uuid="b4e0d290-79ba-4478-8e92-74a01398129d">
+				<reportElement positionType="Float" x="472" y="85" width="31" height="17" uuid="b4e0d290-79ba-4478-8e92-74a01398129d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>

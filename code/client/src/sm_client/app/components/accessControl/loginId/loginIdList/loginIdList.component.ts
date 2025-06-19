@@ -138,34 +138,34 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
 
     loadData() {
-    let params: LoginIdQueryRequestDTO = {};
-	if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-			params = { rStatus: 'A', dfltBusinessUnit: this.userData.businessUnit };
-			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
-    }
-    else {
-			params = this.prepareParamsForQuery();
+        let params: LoginIdQueryRequestDTO = {};
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            params = { rStatus: 'A', accesToBusinessUnit: this.userData.businessUnit };
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
+        }
+        else {
+            params = this.prepareParamsForQuery();
             if (!params.loadOptions) {
-              params.loadOptions = {};
+                params.loadOptions = {};
             }
 
-			if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
-				params.loadOptions = {...params.loadOptions, ...this.domain.gridStateInfo.loadOptions};
-			} 
+            if (!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
+                params.loadOptions = { ...params.loadOptions, ...this.domain.gridStateInfo.loadOptions };
+            }
             if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
-                let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
+                let loadoption = { filter: this.dataGrid.getGridInstance().getCombinedFilter() };
                 params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
             }
-		}
+        }
         this.loginIdGridData = [];
         this.domain.isPivotGridUpdated = false;
         if (params) {
             this.setupCustomStoreForQuery(params);
-        } 
+        }
         setTimeout(() => {
-          this.setPivotGridConfig();
-      }, 100);
-}
+            this.setPivotGridConfig();
+        }, 100);
+    }
     prepareParamsForQuery() {
         let params: LoginIdQueryRequestDTO = {
             ...this.domain.savedQuery
@@ -231,39 +231,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
              superOnSelectionChanged(e);
            
         } 
-
-        // gridConfig.onRowClick = (e) => {
-        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
-        //         if (this.doubleClickDelay) {
-        //             this.doubleClickDelay = false;
-        //             if (this.userCanViewPage('ACtsFormView319')) {
-        //                 this.domain.currentSelectedLoginIdRecord = e.data;
-        //                 this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-        //                 this.changeSelectedRow();
-        //                 this.loadLoginIdDetails();
-        //                 setTimeout(() => {
-        //                     this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginiddetails");
-        //                 }, 300);
-        //             }
-        //         } else {
-        //             if (!this.doubleClickDelay) {
-        //                 this.doubleClickDelay = true;
-        //                 setTimeout(() => {
-        //                     if (this.doubleClickDelay) {
-        //                         this.doubleClickDelay = false;
-        //                         this.domain.currentSelectedLoginIdRecord = e.data;
-        //                         this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-        //                         this.changeSelectedRow();
-        //                         this.loadLoginIdDetails();
-        //                     }
-        //                 }, 305);
-        //             }
-                
-        //         }
-        //     }
-        // };
-
-        // gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,(() => this.openPivotGrid())));
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
