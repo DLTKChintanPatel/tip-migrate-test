@@ -416,4 +416,35 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
         return approvalGroupList;
     }
+
+    public boolean isLoginIdValidForApprovalGroup(String loginId, String approvalGroup, String businessUnit, String
+            appliesToModule) {
+        StringBuilder sql = new StringBuilder(300);
+        sql.append("SELECT COUNT(1) FROM ( \n");
+        sql.append("  SELECT 1 AS found FROM G_APPR_GROUPS_TO_LOGIN_REL \n");
+        sql.append("  WHERE LOGINID = :loginId \n");
+        sql.append("    AND APPROVAL_GROUP = :approvalGroup \n");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND APPLIES_TO_MODULE = :appliesToModule \n");
+        sql.append("    AND APPLIES_TO_APPROVALS = 'T' \n");
+        sql.append("  UNION ALL \n");
+        sql.append("  SELECT 1 AS found FROM AC_ID_SECGRP_REL sec \n");
+        sql.append("  INNER JOIN G_SEC_TO_APPR_GRP grp \n");
+        sql.append("    ON sec.SECURITY_GROUP = grp.SECURITY_GROUP \n");
+        sql.append("   AND sec.BUSINESS_UNIT = grp.BUSINESS_UNIT \n");
+        sql.append("  WHERE sec.LOGINID = :loginId \n");
+        sql.append("    AND grp.APPROVAL_GROUP = :approvalGroup \n");
+        sql.append("    AND sec.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(") combined \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("approvalGroup", approvalGroup);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("appliesToModule", appliesToModule);
+
+        Number count = (Number) query.getSingleResult();
+        return count.intValue() > 0;
+    }
 }

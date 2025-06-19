@@ -11,6 +11,7 @@ export interface SupplierMonthlyResultRequestDTO extends BaseRequestDTO {
     ratingMonth?: string;
     ratingYear?: string;
     riActivity?: string;
+    riQualityActivity?: string;
     parentSupplierId?: string;
     surveyApprovalClass?: string;
     orderBy?: string;

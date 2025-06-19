@@ -1930,13 +1930,29 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if (!canSave) {
                 calineCaCoRespList.add(calineCaCoUpdate);
-            }
-            if (!canSave) {
                 continue;
             }
+            String shouldUpdateRevisionInfo = "F";
 
-            calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentUTCDate());
-            calineCaCoUpdate.setRevisedBy(req.getLoginId());
+            if (isNew) {
+                shouldUpdateRevisionInfo = "T";
+            } else if (calineCaCo.getIsCurrentlyBeingModified() != null) {
+                shouldUpdateRevisionInfo = calineCaCo.getIsCurrentlyBeingModified();
+            } else {
+                if(canSave){
+                    shouldUpdateRevisionInfo = "T";
+                }
+                else{
+                    shouldUpdateRevisionInfo = "F";
+                }
+            }
+            if ("T".equals(shouldUpdateRevisionInfo)) {
+                calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentUTCDate());
+                calineCaCoUpdate.setRevisedBy(req.getLoginId());
+            } else if (!isNew) {
+                calineCaCoUpdate.setRevisedDate(fetchedCalineCaCo.getRevisedDate());
+                calineCaCoUpdate.setRevisedBy(fetchedCalineCaCo.getRevisedBy());
+            }
             if (isNew) {
                 calineCaCoUpdate.setRevision(1);
                 this.updateCalineCaCoMemoText(calineCaCoUpdate);
