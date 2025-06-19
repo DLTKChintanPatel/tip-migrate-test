@@ -40,7 +40,7 @@
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor1' #taskPlanComments
                             [(value)]="taskPlanText"
-                            [readOnly]="caRecord?.caStatus !== 'WCA' || screenReadOnly || !this.canEditTextBox"
+                            [readOnly]="shouldTaskPlanCommentsBeViewOnly()"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #taskInsAttachment
@@ -59,7 +59,7 @@
                         </span>
                         <dx-html-editor id='caTaskPlanHTMLEditor2' #followUpComments
                             [(value)]="followupText"
-                            [readOnly]="caRecord?.caStatus !== 'WFL' || !canAddFollowupComments || screenReadOnly || !this.canEditTextBox"
+                            [readOnly]="shouldFollowUpCommentsBeViewOnly()"
                             [height]="250"
                         ></dx-html-editor>
                         <tip-attachment-bar #followUpAttachment
@@ -88,10 +88,10 @@
                 <button id='caTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+                <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="!canCompleteReopen || screenReadOnly">Complete/Reopen</button>
+                <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="completeDisabled()">Complete/Reopen</button>
             </div>
         </div>
     </div>
@@ -173,7 +173,7 @@
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
         <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
-        <i *ngIf="screenReadOnly && gridCanEdit" 
+        <i *ngIf="!isTaskCompleted(options.data) && screenReadOnly && gridCanEdit" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -182,7 +182,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressValueChanged(options, $event)">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        <i *ngIf="!isTaskCompleted(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -190,7 +190,7 @@
     <div class="cell-findform-editbox">
         {{options.data.verifiedBy}}
         <i *ngIf="options.data.verifiedBy" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownCompletedBy(options.rowIndex)"></i>
-        <i *ngIf="canEditCompleteBy(options.data)" 
+        <i *ngIf="!isTaskCompleted(options.data) && canEditCompleteBy(options.data)" 
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -199,7 +199,7 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressValueChanged(options, $event)">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
+        <i *ngIf="!isTaskCompleted(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
     </div>
 </ng-template>
 
