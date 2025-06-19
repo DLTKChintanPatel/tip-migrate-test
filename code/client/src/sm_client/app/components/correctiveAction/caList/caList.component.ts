@@ -116,8 +116,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.gridStateInfo.listQueryInitiated  = false;
 		this.domain.isPivotGridUpdated = false;
         
-        // Initialize startMs to fix timing issues
-        this.domain.startMs = new Date().getTime();
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_GENERIC_NAME;
         this.isGridContentReadyExecuted = false;
@@ -178,9 +176,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         //     this.refreshData();
         // }
 
-        // Load grid data based on previous actions - following NC module pattern
-        this.loadListGridBasedOnPreviousActions();
-
         if (!listNullOrEmpty(this.domain.getCurrentGridResults()) && this.domain.getCurrentGridResults().length > this.domain.currentCaRecordIndex) {
             //Check the lock status
             this.checkRecordLockStatus(this.domain.getCurrentGridResults()[this.domain.currentCaRecordIndex].casn);
@@ -190,6 +185,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     ngOnDestroy(): void {
         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+            
 		}
         super.onDestroy();
     }
@@ -197,22 +193,14 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     ngAfterViewInit(): void {
         this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer, this.caListConfigGenericName, this.caListGrid.getGridInstance());
         
-        // Follow NC module pattern for proper initialization timing
+        // Follow NC module pattern for direct initialization
         this.domain.pwadminLoaded.then(() => {
             if (this.vari) {
                 this.caListGridConfig = this.getListGridConfig(this.vari);
-                // Ensure data loading happens after grid config is set
-                setTimeout(() => {
-                    this.checkAndLoadGridData();
-                }, 50);
             } else {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                     this.vari = this.angularDataService.returnLanguage();
                     this.caListGridConfig = this.getListGridConfig(this.vari);
-                    // Ensure data loading happens after grid config is set
-                    setTimeout(() => {
-                        this.checkAndLoadGridData();
-                    }, 50);
                 });
             }
         });
@@ -220,35 +208,18 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.activate();
         this.conditionFormatComponent.setupConditionFormat();
+        
+        // Initialize timing after grid setup to prevent interference with selection state
+        this.domain.startMs = new Date().getTime();
+        
+        // Load grid data following NC module pattern - single call in ngAfterViewInit
+        this.loadListGridBasedOnPreviousActions();
     }
 
     activate() {
         super.activate();
-        
-        // Check if we need to refresh data when this component becomes active
-        // This handles navigation from other CA tabs to the list tab
-        if (this.domain.currentTab === 'caList' && 
-            this.domain.lastQuery && !this.isEmptyObject(this.domain.lastQuery) &&
-            (!this.domain.getCurrentGridResults() || this.domain.getCurrentGridResults().length === 0)) {
-            $log.info('CA List activate: refreshing data due to empty grid with valid lastQuery');
-            setTimeout(() => {
-                this.refreshData();
-            }, 100);
-        }
     }
 
-    checkAndLoadGridData() {
-        // This method ensures data is loaded when the grid is properly initialized
-        if (this.caListGridConfig && this.caListGrid && this.caListGrid.getGridInstance()) {
-            if (this.domain.lastQuery && !this.isEmptyObject(this.domain.lastQuery)) {
-                $log.info('CA List checkAndLoadGridData: loading data with lastQuery');
-                this.refreshData();
-            } else if (!this.domain.getCurrentGridResults() || this.domain.getCurrentGridResults().length === 0) {
-                // Grid is empty and no lastQuery, trigger initial load
-                this.loadListGridBasedOnPreviousActions();
-            }
-        }
-    }
 
     refreshData() {
         if (!this.isEmptyObject(this.domain.lastQuery)) {
@@ -328,7 +299,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     listGridSelect(rowData: CAListResultDTO, navigateToPage: boolean): void {
         this.domain.currentCaRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
         this.domain.setSelectedListRow({ ...rowData });
-        this.changeSelectedRow(false);
+        
+        this.caRowData = { ...rowData };
+        
+        this.changeSelectedRow();
         this.loadSelectedListRow({ ...rowData }, navigateToPage);
     }
 
@@ -377,6 +351,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             e.component.beginUpdate();
             superOnContentReady(e);
+            
+            
             this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -424,22 +400,25 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     loadCAList(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
         this.domain.gridStateInfo.listQueryInitiated = true;
-		this.domain.isPivotGridUpdated = false;		
-		this.domain.initGridStateInfo();
+		this.domain.isPivotGridUpdated = false;	
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        this.domain.currentCaRecordIndex = 0;
+        //this.domain.currentCaRecordIndex = 0;
         this.domain.query = params;
-        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         this.domain.initGridStateInfo();
+        // Initialize casn as the row key property for grid pagination state
+        this.domain.gridStateInfo.rowKeyProperty = "casn";
+        
         $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
         if (this.caListGrid && this.caListGrid.getGridInstance() && !listNullOrEmpty(this.caListGrid.getGridInstance().getCombinedFilter())) {
             let loadoption = {filter: this.caListGrid.getGridInstance().getCombinedFilter()};
             params.loadOptions = this.caListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
         }
         if (params) {
+            params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+
             this.setupCustomStoreForQuery(params);
         }
     }
@@ -467,6 +446,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     $log.info("loadCAList.messageType: " + data.body.messageType);
                     this.caListGridData = data.body.caresponseDTO ? data.body.caresponseDTO : [];
                     this.domain.setGridResults(this.caListGridData);
+                    this.domain.setCaList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
                     this.updateDateGridColumnsToMapSource();
                     this.domain.setSelectedListRow(null);
                     this.caPwadmin = data.body.caPwadmin;
@@ -583,9 +563,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
 
     changeSelectedRow(shouldUpdateDatagrid: boolean = false) {
-        let dataGrid = this.caListGrid.getGridInstance();
-        const allSelectedRows = this.domain.getAllSelectedListRows();
+        let dataGrid = this.caListGrid?.getGridInstance();
         if (dataGrid && shouldUpdateDatagrid) {
+            const allSelectedRows = this.domain.getAllSelectedListRows();
             if (allSelectedRows && allSelectedRows.length > 1) {
                 dataGrid.selectRows(allSelectedRows, false);
             } else {

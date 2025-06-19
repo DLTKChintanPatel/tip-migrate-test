@@ -93,6 +93,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     originalCaGridData: CAListResultDTO[];
     selectedListRow: CAListResultDTO;
     allSelectedListRows: CAListResultDTO[];
+    caResults: CAListResultDTO[];
     currentCaRecordIndex: number;
     headerInfo: CaProcessHeaderInfo;
     originalCurrentSelectedRow: CAListResultDTO;
@@ -241,6 +242,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
 
     setSelectedListRow ( selectedListRow ) {
         this.selectedListRow = selectedListRow;
+        this.setSelectedHeaderRowIndex(this.currentCaRecordIndex);
     }
 
     // Object that holds the current list grid data
@@ -258,6 +260,14 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
 
     getGridResults() {
         return this.gridList;
+    }
+
+    setCaList(caList: CAListResultDTO[]): void {
+        this.caResults = caList;
+    }
+
+    getCaList(): CAListResultDTO[] {
+        return this.caResults;
     }
 
     // users PwAdmin security priv information
