@@ -50,10 +50,10 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     chListGridConfig: TipGridConfig<ChListDTO>;
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
+    shouldNavigateToIdentification: boolean;
     
     @ViewChild(GridComponent) chListDataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    shouldNavigateToIdentification: boolean;
 
     constructor(public chListService: ChListService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public complainthandlingservice: ComplaintHandlingService,
         public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
@@ -101,6 +101,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
 
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
+            this.domain.clearRecordSpecificDomainData();
             if (this.domain.query) {
                 this.loadChListGrid(this.domain.query);
             }
@@ -130,30 +131,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.loadListGridBasedOnPreviousActions();
     }
 
-    queryCh($event: QueryParamsType): void {
-        if($event.params.radioChoice === "SUM") {
-            this.domain.sumDelRadioValue.radio1.check = true;
-            this.domain.sumDelRadioValue.radio2.check = false;
-        } else {
-            this.domain.sumDelRadioValue.radio1.check = false;
-            this.domain.sumDelRadioValue.radio2.check = true;
-        }
-        this.domain.initGridStateInfo();
-        this.shouldNavigateToIdentification = !$event.params.previewQuery;
-        this.loadChListGrid($event.params);
-    }
-
-    buildAdditionalGridColumns(): TipGridColumn[] {
-        let dataGrid = this.chListDataGrid.getGridInstance();
-        let columns: TipGridColumn[] = this.chListService.getListGridColumns(this.vari[0]);
-
-        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, 
-            this.domain.getListGridCurrentPageResults(), columns, []);
-        additionalColumns = lodash.size(additionalColumns) > 0 ? additionalColumns : columns;
-
-        return additionalColumns;
-    }
-
     listGetGridConfig(): TipGridConfig<ChListDTO> {
         let gridConfig = this.chListDataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.chListService.getListGridColumns(this.vari[0]);
@@ -173,6 +150,34 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
             "isMultiSelect": true
         };
+    }
+
+    buildAdditionalGridColumns(): TipGridColumn[] {
+        let dataGrid = this.chListDataGrid.getGridInstance();
+        let columns: TipGridColumn[] = this.chListService.getListGridColumns(this.vari[0]);
+
+        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, 
+            this.domain.getListGridCurrentPageResults(), columns, []);
+        additionalColumns = lodash.size(additionalColumns) > 0 ? additionalColumns : columns;
+
+        return additionalColumns;
+    }
+
+    listGridSelect(rowData: ChListDTO, navigateToPage: boolean): void {
+        navigateToPage ||= this.shouldNavigateToIdentification;
+        this.shouldNavigateToIdentification = false;
+        this.domain.clearRecordSpecificDomainData();
+        GridHelper.scrollToSelectedListRowStandard(this.chListDataGrid.getGridInstance(), rowData[this.domain.getKeyName()]);
+        this.setRecord(rowData).then(() => {
+            if (navigateToPage) {
+                this.navigateToIdentificationTab(rowData);
+            }
+        });
+    }
+
+    navigateToIdentificationTab(rowData: ChIdentification): void {
+        let params = { "chDTO": rowData, "fromState": this.fromState };
+        this.navigateToIdentification(params);
     }
 
     loadListGridBasedOnPreviousActions(): void {
@@ -264,21 +269,17 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         }
     }
 
-    listGridSelect(rowData: ChListDTO, navigateToPage: boolean): void {
-        navigateToPage ||= this.shouldNavigateToIdentification;
-        this.shouldNavigateToIdentification = false;
-        this.domain.clearRecordSpecificDomainData();
-        GridHelper.scrollToSelectedListRowStandard(this.chListDataGrid.getGridInstance(), rowData[this.domain.getKeyName()]);
-        this.setRecord(rowData).then(() => {
-            if (navigateToPage) {
-                this.navigateToIdentificationTab(rowData);
-            }
-        });
-    }
-
-    navigateToIdentificationTab(rowData: ChIdentification): void {
-        let params = { "chDTO": rowData, "fromState": this.fromState };
-        this.navigateToIdentification(params);
+    queryCh(event: QueryParamsType): void {
+        if(event.params.radioChoice === "SUM") {
+            this.domain.sumDelRadioValue.radio1.check = true;
+            this.domain.sumDelRadioValue.radio2.check = false;
+        } else {
+            this.domain.sumDelRadioValue.radio1.check = false;
+            this.domain.sumDelRadioValue.radio2.check = true;
+        }
+        this.domain.initGridStateInfo();
+        this.shouldNavigateToIdentification = !event.params.previewQuery;
+        this.loadChListGrid(event.params);
     }
 
     loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
