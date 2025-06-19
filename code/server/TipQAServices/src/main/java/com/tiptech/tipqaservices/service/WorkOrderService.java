@@ -3769,7 +3769,7 @@ public class WorkOrderService {
             while (listIterator.hasNext()) {
                 Pair<Long, AttachmentResponseDTO> subStepOrderAndAttachmentPair = listIterator.next();
                 AttachmentResponseDTO item = subStepOrderAndAttachmentPair.getRight();
-                if (item.getDmsn() != null && item.getDmsn() > 0) {
+                if (item != null && item.getDmsn() != null && item.getDmsn() > 0) {
                     if (request.isPrintRelatedAttachmentsAndLinkedDm()) {
                         DmDocument doc = dmDocumentDAO.getDmDocument(item.getDmsnBusinessUnit(), item.getDmsn());
                         if (doc.getDmrsn() > 0) {

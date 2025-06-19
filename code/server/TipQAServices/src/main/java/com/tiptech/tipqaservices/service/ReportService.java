@@ -1687,11 +1687,20 @@ public class ReportService {
     }
 
     public void writeToOutputStream(String filePath, byte[] data) throws IOException {
-        OutputStream outputStream = new FileOutputStream(filePath);
-        if (!isNull(data)) {
-            outputStream.write(data);
+        OutputStream outputStream = null;
+        try {
+            outputStream = new FileOutputStream(filePath);
+            if (!isNull(data)) {
+                outputStream.write(data);
+            }
+            outputStream.close();
+        } catch (FileNotFoundException fnfe) {
+            fnfe.printStackTrace(); //File does not exist
+            if (outputStream != null) {
+                outputStream.close();
+            }
+            outputStream = null;
         }
-        outputStream.close();
     }
 
     public void setJasperReportPageNumber(List<JasperPrint> jasperPrintList, String pageNumberMarker, String pageCountMarker) {
