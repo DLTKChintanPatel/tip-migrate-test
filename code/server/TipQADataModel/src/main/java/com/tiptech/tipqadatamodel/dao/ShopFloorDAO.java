@@ -184,7 +184,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         List<SFEWorkOrderDTO> response;
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, false, true);
+        response = convertWorkOrderListRawQueryResult(qlist, false, true, false);
         totalCount = response.size() > 0 ? response.get(0).getTotalCount() : 0;
         resultMap.put(totalCount, response);
         return resultMap;
@@ -279,7 +279,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder( 4092 );
         boolean shouldFetchStepSn = req.getIsFromDashboard() && req.isShowRouteOperations();
-        prepareWorkOrderListQuery(sb, shouldFetchStepSn, null);
+        prepareWorkOrderListQuery(sb, shouldFetchStepSn, null, req.getIsInspectionQuery());
         if (isActionItemQuery) {
             addSfeWorkOrderDashboardJoinsForActionItem(sb);
         } else if (isWitnessQuery) {
@@ -316,7 +316,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, false, false);
+        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, false, req.getIsInspectionQuery());
 
         return response;
     }
@@ -327,7 +327,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
 
-    private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp) {
+    private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp, boolean isInspectionTypeQuery) {
         sb.append("WITH \n");
         sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
         sb.append(addSerialTransactionQuery(false));
@@ -425,7 +425,10 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
         sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
         sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS, \n" );
-        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER " );
+        if (isInspectionTypeQuery) {
+            sb.append( " ,\n gwocb.DATE_ADDED \n" );
+        }
 
         sb.append( "FROM G_WORK_ORDERS \n" );
 
@@ -826,7 +829,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    public List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField, boolean setWorkOrderPK) {
+    public List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField, boolean setWorkOrderPK, boolean isInspectionType) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         for ( Object item[] : qlist ) {
             int index = 0;
@@ -991,7 +994,11 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setAttachGrpChangeComments(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
             index ++;
             dto.setNextWorkCenter((String) item[index]);
-            index++;
+            index ++;
+            if (isInspectionType) {
+                dto.setDateAdded( (Date) item[index] );
+                index++;
+            }
             if (index < item.length && !isNull(item[index])) {
                 dto.setTotalCount(((Number) item[index]).longValue());
             }
