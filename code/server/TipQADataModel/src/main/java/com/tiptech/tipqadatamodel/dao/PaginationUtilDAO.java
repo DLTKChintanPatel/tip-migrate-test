@@ -635,4 +635,53 @@ public class PaginationUtilDAO extends BaseDAO {
             throw new IllegalArgumentException("Invalid join string for " + tableName);
         }
     }
+
+    //Methods were removed after refactoring for TFS-2377988 , These are in use in AuditDAO.java, adding them back to resolve compilation error
+    public static CteQueryResponseDTO getManageBySiteCodeCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" " + cteName + " AS (\n" +
+                    "    SELECT TOP 1 ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                    "    FROM G_BUSINESS_UNIT " + lockString + " \n" +
+                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " "+ lockString + ")\n" +
+                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                    ")");
+        } else {
+            sql.append(" " + cteName + " AS (\n" +
+                    "    SELECT ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                    "    FROM G_BUSINESS_UNIT " + lockString + " \n" +
+                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                    "    AND ROWNUM = 1\n"+
+                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                    ")");
+        }
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Check if the supplier is restricted
+    public static CteQueryResponseDTO getRestrictSupplierCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT RESTRICT_SUPPLIER AS restrictSupplier\n" +
+                "    FROM AC_IDS_BUM "+lockString+"\n" +
+                "    WHERE LOGINID = :loginId \n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Retrieve supplier site codes for the logged-in user
+    public static CteQueryResponseDTO getSupplierSiteCodesCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT SUPPLIER_NUMBER, SITE_CODE\n" +
+                "    FROM AC_ID_SUPPLIER_REL "+lockString+"\n" +
+                "    WHERE LOGINID = :loginId \n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
 }
