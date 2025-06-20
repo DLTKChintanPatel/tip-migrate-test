@@ -147,7 +147,9 @@ public class SupplierMasterDAO extends BaseDAO{
 
         CteQueryResponseDTO supplierListCte = getSupplierListCTE("supplierListCte", qOptions, siteCodeActivated,
                 compositeKeyExpression);
-        
+
+        modifySrStatCriteria(qOptions.getCriteria());
+
         PaginationQueryParams params = PaginationQueryParams.builder()
                 .qOptions(qOptions)
                 .loadOptions(req.getLoadOptions())
@@ -392,24 +394,47 @@ public class SupplierMasterDAO extends BaseDAO{
         return sql;
     }
 
-    public UnaryOperator<String> getFilterClauseModifier(String compositeKeyExpression) {
-        return filterClause -> {
-            String replacement = """
+    public void modifySrStatCriteria(List<String> criteria) {
+        if (criteria == null) {
+            return;
+        }
+        for (int i = 0; i < criteria.size(); i++) {
+            String crit = criteria.get(i);
+            if (crit.contains("SR_STAT.SUPPLIER_STATUS")) {
+                crit = crit.replace("SR_STAT.SUPPLIER_STATUS", getReplacementStringForSupplierStatus());
+                criteria.set(i, crit);
+
+            } else if (crit.contains("SR_STAT.NEW_STATUS")) {
+                crit = crit.replace("SR_STAT.NEW_STATUS", getReplacementStringForMrpStatus());
+                criteria.set(i, crit);
+            }
+        }
+    }
+
+    // If there are no records in the Status Update tab, use Supplier Status from G_VENDOR
+    public String getReplacementStringForSupplierStatus() {
+        return """
                 CASE WHEN SR_STAT.SUPPLIER_STATUS IS NULL AND SR_STAT.NEW_STATUS IS NULL
                 THEN G_VENDOR.V_STATUS
                 ELSE SR_STAT.SUPPLIER_STATUS
                 END
                 """;
-            filterClause = filterClause.replace("#supplierStatus", replacement);
+    }
 
-            replacement = """
+    // If there are no records in the Status Update tab, use Supplier Status from G_VENDOR
+    public String getReplacementStringForMrpStatus() {
+        return """
                 CASE WHEN SR_STAT.SUPPLIER_STATUS IS NULL AND SR_STAT.NEW_STATUS IS NULL
                 THEN G_VENDOR.V_STATUS
                 ELSE SR_STAT.NEW_STATUS
                 END
                 """;
-            filterClause = filterClause.replace("#mrp_Status", replacement);
+    }
 
+    public UnaryOperator<String> getFilterClauseModifier(String compositeKeyExpression) {
+        return filterClause -> {
+            filterClause = filterClause.replace("#supplierStatus", getReplacementStringForSupplierStatus());
+            filterClause = filterClause.replace("#mrp_Status", getReplacementStringForMrpStatus());
             filterClause = filterClause.replace("#compositeKey", compositeKeyExpression);
             return filterClause;
         };
@@ -491,7 +516,7 @@ public class SupplierMasterDAO extends BaseDAO{
                 supplier.setSupplierStatus((String)item[34]);
                 supplier.setMRP_Status((String)item[50]);
             } else {
-                //If there is no records in Status Update tab then Supplier Status would be from G_VENDOR
+                // If there are no records in the Status Update tab, use Supplier Status from G_VENDOR
                 supplier.setSupplierStatus((String)item[2]);
                 supplier.setMRP_Status((String)item[2]);
             }
