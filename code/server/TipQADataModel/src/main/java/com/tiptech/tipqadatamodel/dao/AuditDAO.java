@@ -1729,6 +1729,7 @@ public class AuditDAO extends BaseDAO{
     */
 
     // REFACTORED: New implementation using PaginationUtilDAO methods
+    //TODO: Assess what needs to be changed to accommodate PaginationUtilDAO's refactored code (For TFS 2377988)
     public Map<Long, List<AuditListResultDTO>> getAuditListPagination(List<String> suppliers, String businessUnit, List<String> auditTypes,
                                                  QueryOptionsDTO qOptions, String rStatus, String customer,
                                                  Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnitList, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData) {
