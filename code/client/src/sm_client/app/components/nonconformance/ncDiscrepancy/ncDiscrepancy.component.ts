@@ -1338,7 +1338,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else {
             let canEditCaNumber = (element === "canumber" && this.userCanEdit
                     && ((this.ncRecord.ncStatus == 'WCA' && this.screenPermWca) || (this.ncRecord.ncStatus == 'WD' && this.screenPermWd)));
-            console.log("ELEEM IN QUES: " + element);
             this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse) || canEditCaNumber);
         }
         this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessNcType;

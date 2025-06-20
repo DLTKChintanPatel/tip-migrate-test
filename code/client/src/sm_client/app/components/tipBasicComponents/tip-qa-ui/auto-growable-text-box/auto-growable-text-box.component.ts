@@ -1,10 +1,11 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'tip-auto-growable-text-box',
-  templateUrl: './auto-growable-text-box.html'
+  templateUrl: './auto-growable-text-box.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
+export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, OnChanges {
     @Input() elementId: string | number;
     @Input() maxWidth: number;
     @Input() minWidth: number;
@@ -28,11 +29,12 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     observer: ResizeObserver;
 
 
-    constructor() {
+    constructor(private cdr: ChangeDetectorRef) {
     }
 
     ngAfterViewInit(): void {
         this.initialize();
+        this.cdr.markForCheck();
 
         this.observer = new ResizeObserver(entries => {
             entries.forEach(() => {
@@ -43,6 +45,12 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         });
         
         this.observer.observe(this.getParentElement(this.textAreaElement.nativeElement));
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['textValue'] && this.input) {
+            this.check(false);
+        }
     }
 
     ngOnDestroy(): void {
@@ -135,6 +143,8 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         if (this.onFocusOut) {
             this.onFocusOut.emit();
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 
     check(fromNgChange: boolean): void {
@@ -176,6 +186,8 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         if (fromNgChange) {
             this.textValueChange.emit(val);
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
     
 }
