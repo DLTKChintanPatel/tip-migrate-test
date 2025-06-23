@@ -76,6 +76,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.chListGenericName = GRID_CONTAINERS_GENERIC_NAMES.COMPLAINT_HANDLING_LIST_GENERIC_NAME;
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LIST_PIVOT_GRID_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_LIST_PIVOT_GRID_GENERIC_NAME;
+        this.domain.isPivotGridUpdated = false;
         this.domain.setProcessEnabled(false);
         this.domain.sName = this.lastDotName(this.currentStateName);
 
@@ -224,9 +225,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else if (!isPivotGridQuery && !params.exportingData) {
-                const currentPageIndex = this.chListDataGrid.getGridInstance().pageIndex();
-                this.domain.gridStateInfo.pageData.set(currentPageIndex, chListGridData);
-                this.chListDataGrid.updateSelectedRowIndex(currentPageIndex);
                 this.domain.pwAdmin = data.chPwadmin;
             }
             this.domain.isPivotGridUpdated = isPivotGridQuery;
