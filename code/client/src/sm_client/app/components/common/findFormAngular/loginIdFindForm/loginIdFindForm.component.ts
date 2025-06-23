@@ -1,5 +1,5 @@
-import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import {AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -13,13 +13,16 @@ import BaseComponentController from "../../../baseComponent.controller";
 import {UIRouter} from "@uirouter/angular";
 import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { firstValueFrom } from 'rxjs';
+import CustomStore from 'devextreme/data/custom_store';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-login-id-find-form',
   templateUrl: './loginIdFindForm.html'
 })
 
-export class LoginIdFindFormComponent extends BaseComponentController implements OnInit {
+export class LoginIdFindFormComponent extends BaseComponentController implements OnInit, AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<LoginIdFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter();
@@ -32,10 +35,12 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown : TipInfoDrilldownComponent;
+    loginIdFindFormCustomStore: CustomStore;
 
     additionalParams: any;
     supervisorFixed: boolean;
     forceCloseOperationWhenNoData: boolean;
+    isExporting: boolean;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
 	    super("loginIdFindForm", angularDataService, uiRouter, null, tipSharedService);
@@ -47,18 +52,37 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        //this.prepareGridInfo()
+    }
+
+    ngAfterViewInit(): void {
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'loginIdFindFormGridContainer';
         this.gridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridConfig":       this.getGridConfig(gridContainer),
+            "gridData":         this.loginIdFindFormCustomStore
         }
     }
+
+    getGridConfig (gridContainer: string): TipGridConfig<FindFormLoginIdDTO>{
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+            this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
+        
+        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
+        return gridConfig;
+    }
+
+    prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
+		return {
+			"isListGrid": false,
+			"dataSource": this.loginIdFindFormCustomStore,
+			"gridContainer": gridContainer,
+		} as TipGridConfigPreparationParams;
+	}
 
     getGridColumns() {
         let columns: TipGridColumn[] = [
@@ -122,9 +146,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     queryFindFormData() {
-        this.gridInfo.gridData = [];
-
-        let params : FindFormLoginIdRequestDTO = {
+        let params  = {
             "loginId":                this.findFormData.loginId,
             "departmentNumber":       this.findFormData.departmentNumber,
             "firstName":              this.findFormData.firstName,
@@ -138,23 +160,11 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
             "supplier":               (this.additionalParams?.supplier)? this.additionalParams.supplier: "",
             "siteCode":               (this.additionalParams?.siteCode)? this.additionalParams.siteCode: "",
             "includeInternalContact": this.additionalParams?.includeInternalContact,
-            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap,
+            "exportingData":		  this.isExporting
         };
-
-        this.angularDataService.getLoginIdFindFormList(params).subscribe(data => {
-            if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridInfo.gridData = data.loginIdList;
-                if (!(this.gridInfo?.gridData?.length > 0) && this.forceCloseOperationWhenNoData) {
-                    this.findFormComponent.hideFindForm();
-                    this.messageDialogBoxService.show(this.lang.NO_CONTACT_FOR_REASSIGN, new Enums().MESSAGE_DIALOG_BOX.OK);
-                    return;
-                }
-                this.findFormComponent.navigateToListTab();
-            }
-        });
+        this.gridInfo.gridData = this.getCustomStoreForLoginIdQuery(params);
+        this.findFormComponent.navigateToListTab();
     }
 
     clickOK() {
@@ -195,7 +205,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
 
     drilldownLoginId(value) {
@@ -213,6 +223,32 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     drilldownSupervisor() {
         this.infoDrilldown.viewInfoDrilldown(this.findFormData.supervisor, this.lang.SUPERVISOR, new Enums().INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
+
+    getCustomStoreForLoginIdQuery(params: FindFormLoginIdRequestDTO): CustomStore {
+        const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery("loginId", params, (params) => this.performLoginIdQuery(params));
+        return customStore;
+    }
+
+    performLoginIdQuery(params: FindFormLoginIdRequestDTO) {
+		return firstValueFrom(this.angularDataService.getLoginIdListWithPagination(params)).then((data) => {
+			if (data.message) {
+				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+			}
+
+			return Promise.resolve({
+				"data":       data.loginIdList,
+				"totalCount": data.totalCount
+			});
+
+		}).catch(err => {
+			console.log(err);
+			return Promise.resolve({
+				"data":       [],
+				"totalCount": 0
+			});
+		});
+	}
 }
 
 type FindFormDataType = {

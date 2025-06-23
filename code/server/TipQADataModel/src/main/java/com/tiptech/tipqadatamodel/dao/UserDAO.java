@@ -10,13 +10,10 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
-import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.enums.LoginIdFindFromColumns;
+import com.tiptech.tipqadatamodel.enums.PartNumberFindFromColumns;
+import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -31,12 +28,13 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.CriteriaUpdate;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
+
+import java.math.BigDecimal;
 import java.security.SecureRandom;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
 
 
@@ -48,6 +46,9 @@ public class UserDAO extends BaseDAO {
     
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
     
     public AcIds getAcIds(String loginId) {
         Session session = sessionFactory.getCurrentSession();
@@ -441,6 +442,266 @@ public class UserDAO extends BaseDAO {
             response.add(loginid);
         });
         return response;
+    }
+
+    public CteQueryResponseDTO appendLoginIdColumnNameForSqlSelect(String cteName, FindFormLoginIdRequestDTO req,
+                                                                   boolean activeBySiteCode, String lockString, String filterString) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" " + cteName + " AS (\n");
+        sql.append("SELECT DISTINCT " +
+                " AC.loginid,"+
+                " AC.firstname,"+
+                " AC.lastname,"+
+                " AB.DEPT_NUM,"+
+                " AC.INSP_STAMP_ID,"+
+                " AC.phone,"+
+                " AC.PHONE_EXTENSION,"+
+                " AC.email,"+
+                " AC.PART_BUYER,"+
+                " AC.PART_PLANNER,"+
+                " AB.BUSINESS_UNIT, "+
+                " AB.WORK_SHIFT, " +
+                " AB.PERSONNEL_TITLE, " +
+                " DEPT.DEPT_NAME, " +
+                " AC.RECEIVE_RI_EMAIL" +
+                " FROM AC_IDS AC \n" + lockString +
+                " LEFT JOIN AC_IDS_BUM AB " + lockString + " ON (AB.LOGINID = AC.LOGINID)\n" +
+                " LEFT JOIN AC_ID_COUNTRY_CODE_REL CC " + lockString + " ON (CC.LOGINID = AC.LOGINID)\n" +
+                " LEFT JOIN G_DEPARTMENTS DEPT " + lockString + " ON (AB.DEPT_NUM  = DEPT.DEPT_NUMBER)\n" +
+                " LEFT JOIN AC_ID_SECGRP_REL SG " + lockString + " ON (SG.BUSINESS_UNIT = AB.BUSINESS_UNIT) ");
+
+        if(req.getIncludeInternalContact()) {
+            sql.append(" LEFT JOIN G_VENDOR_SITES VS "+ lockString + " ON ((AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT1 OR AC.LOGINID = VS.DEFAULT_INTERNAL_CONTACT2)");
+            sql.append(" AND AB.BUSINESS_UNIT = VS.BUSINESS_UNIT ) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupplier())
+                || (!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
+            sql.append(" LEFT JOIN AC_ID_SUPPLIER_REL SUP on (AC.LOGINID = SUP.LOGINID AND AB.BUSINESS_UNIT = SUP.BUSINESS_UNIT) ");
+        }
+        sql.append(
+                " WHERE (AB.LOGINID = AC.LOGINID) "+
+                        " AND (AC.LOGINID IS NOT NULL)"+
+                        " AND (AB.BUSINESS_UNIT in (:businessUnits))"+
+                        " AND AC.R_STATUS = 'A'"+
+                        " AND AB.ALLOW_BU_ACCESS = 'T'");
+
+        if(req.getIncludeInternalContact()) {
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
+                sql.append(" AND ((SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) AND (VS.SITE_CODE = :siteCode and VS.V_NUMBER = :supplierNumber) ) ");
+            } else {
+                sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber AND VS.V_NUMBER = :supplierNumber ) ");
+            }
+        } else if(!StringHelper.isNullorEmpty(req.getSupplier())) {
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
+                sql.append(" AND ( SUP.SITE_CODE = :siteCode and SUP.SUPPLIER_NUMBER = :supplierNumber) ");
+            } else {
+                sql.append(" AND ( SUP.SUPPLIER_NUMBER = :supplierNumber ) ");
+            }
+        } else if((!isNull(req.getSupplierSiteCodeMap()) && req.getSupplierSiteCodeMap().keySet().size() > 0)) {
+            sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "SUP", "SUPPLIER_NUMBER", "SITE_CODE", activeBySiteCode));
+        }
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+            if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
+                sql.append(" AND AC.LOGINID LIKE :loginId");
+            }else{
+                sql.append(" AND AC.LOGINID = :loginId");
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
+            if(req.getDepartmentNumber().contains("%") || req.getDepartmentNumber().contains("_")){
+                sql.append(" AND ab.DEPT_NUM LIKE :deptNum");
+            }else{
+                sql.append(" AND ab.DEPT_NUM = :deptNum");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getFirstName())){
+            if(req.getFirstName().contains("%") || req.getFirstName().contains("_")){
+                sql.append(" AND UPPER(ac.firstname) LIKE UPPER(:firstName)");
+            }else{
+                sql.append(" AND UPPER(ac.firstname) = UPPER(:firstName)");
+            }
+
+        }
+        if(!StringHelper.isNullorEmpty(req.getLastName())){
+            if(req.getLastName().contains("%") || req.getLastName().contains("_")){
+                sql.append(" AND UPPER(ac.lastname) LIKE UPPER(:lastName)");
+            }else{
+                sql.append(" AND UPPER(ac.lastname) = UPPER(:lastName)");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getInspectionStamp())){
+            if(req.getInspectionStamp().contains("%") || req.getInspectionStamp().contains("_")){
+                sql.append(" AND AC.INSP_STAMP_ID LIKE :inspectionStamp");
+            }else{
+                sql.append(" AND AC.INSP_STAMP_ID = :inspectionStamp");
+            }
+
+        }
+        if(!StringHelper.isNullorEmpty(req.getCountryCode())){
+            if(req.getCountryCode().contains("%") || req.getCountryCode().contains("_")){
+                sql.append(" AND AC.LOGINID = CC.LOGINID");
+                sql.append(" AND CC.COUNTRY_CODE LIKE :countryCode");
+            }else{
+                sql.append(" AND AC.LOGINID = CC.LOGINID");
+                sql.append(" AND CC.COUNTRY_CODE = :countryCode");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupervisor())){
+            if(req.getSupervisor().contains("%") || req.getSupervisor().contains("_")){
+                sql.append(" AND AB.SUPERVISOR LIKE :supervisor");
+            }else{
+                sql.append(" AND AB.SUPERVISOR = :supervisor");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSecurityGroup())){
+            if(req.getSecurityGroup().contains("%") || req.getSecurityGroup().contains("_")){
+                sql.append(" AND AC.LOGINID = SG.LOGINID");
+                sql.append(" AND SG.SECURITY_GROUP LIKE :securityGroup");
+            }else{
+                sql.append(" AND AC.LOGINID = SG.LOGINID");
+                sql.append(" AND SG.SECURITY_GROUP = :securityGroup");
+            }
+        }
+        if(!filterString.isEmpty()){
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+        sql.append(" )");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public List<FindFormLoginIdDTO> populateValue(List<Object[]> queryResult) {
+        List<FindFormLoginIdDTO> result = new ArrayList<>();
+        for(Object[] element : queryResult){
+            FindFormLoginIdDTO temp = new FindFormLoginIdDTO();
+            temp.setLoginId((String) element[0]);
+            temp.setFirstName((String) element[1]);
+            temp.setLastName((String) element[2]);
+            temp.setDeptNum((String) element[3]);
+            temp.setInspStamp((String) element[4]);
+            temp.setPhone((String) element[5]);
+            temp.setPhoneExtension((String) element[6]);
+            temp.setEmail((String) element[7]);
+            temp.setPartBuyer((String) element[8]);
+            temp.setPartPlanner((String) element[9]);
+            temp.setBusinessUnit((String) element[10]);
+            temp.setWorkShift((String) element[11]);
+            temp.setPersonnelTitle((String) element[12]);
+            temp.setDepartmentName((String) element[13]);
+            temp.setReceiveRiEmail((String) element[14]);
+            // If there's a totalCount field at the end (for pagination)
+            if (!isNull(element[15])) {
+                if(element[15] instanceof Integer) {
+                    temp.setTotalCount(Long.valueOf((Integer)element[15]));
+                } else {
+                    temp.setTotalCount(((BigDecimal)element[15]).longValue());
+                }
+            }
+            result.add(temp);
+        }
+        return result;
+    }
+
+    public Map<Long, List<FindFormLoginIdDTO>> getLoginIdListWithPagination(FindFormLoginIdRequestDTO req,
+                                                                            List<String> businessUnitList, boolean activeBySiteCode,
+                                                                            Map<String, String>loadOptions, Boolean exportingData) {
+        List<FindFormLoginIdDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        Long skipRows = 0L;
+        Long takeRows =  0L;
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        if (loadOptions.containsKey("filter")) {
+            String filterOptions = loadOptions.get("filter");
+            Map<String, Map<String,String>> result = LoginIdFindFromColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+        }
+
+        if  (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+        }
+        CteQueryResponseDTO loginIdColumnList = appendLoginIdColumnNameForSqlSelect("FinalResult", req, activeBySiteCode, lockString, filterString);
+        sql.append("With  " + NEW_LINE_SEPARATOR);
+        sql.append(loginIdColumnList.getQueryString() + NEW_LINE_SEPARATOR);
+        final String queryAlias = "FR";
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(loginIdColumnList.getCteName(), queryAlias));
+
+        if(isListNullOrEmpty(sortOptions)) {
+            sql.append(" ORDER BY LOGINID ASC \n");
+        } else {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = LoginIdFindFromColumns.getMappedColumn(sortSelector);
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0));
+                sql.append("\n");
+            }
+        }
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("businessUnits", businessUnitList);
+
+        if(!StringHelper.isNullorEmpty(req.getSupplier()) || req.getIncludeInternalContact()) {
+            query.setParameter("supplierNumber", req.getSupplier());
+            if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
+                query.setParameter("siteCode", req.getSiteCode());
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+            query.setParameter("loginId", req.getLoginId());
+        }
+        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
+            query.setParameter("deptNum", req.getDepartmentNumber());
+        }
+        if(!StringHelper.isNullorEmpty(req.getFirstName())){
+            query.setParameter("firstName", req.getFirstName());
+        }
+        if(!StringHelper.isNullorEmpty(req.getLastName())){
+            query.setParameter("lastName", req.getLastName());
+        }
+        if(!StringHelper.isNullorEmpty(req.getInspectionStamp())){
+            query.setParameter("inspectionStamp", req.getInspectionStamp());
+        }
+        if(!StringHelper.isNullorEmpty(req.getCountryCode())){
+            query.setParameter("countryCode", req.getCountryCode());
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupervisor())){
+            query.setParameter("supervisor", req.getSupervisor());
+        }
+        if(!StringHelper.isNullorEmpty(req.getSecurityGroup())){
+            query.setParameter("securityGroup", req.getSecurityGroup());
+        }
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        List<Object[]> resultList = query.list();
+        List<FindFormLoginIdDTO> logInIdList = populateValue(resultList);
+        Map<Long, List<FindFormLoginIdDTO>> resultMap= new HashMap<>();
+        totalCount = resultList.size() > 0 ? logInIdList.get(0).getTotalCount() : 0;
+        resultMap.put(totalCount, logInIdList);
+        return resultMap;
     }
     
     public List<FindFormLoginIdDTO> getLoginIdList(FindFormLoginIdRequestDTO req, List<String> businessUnitList, boolean activeBySiteCode){
