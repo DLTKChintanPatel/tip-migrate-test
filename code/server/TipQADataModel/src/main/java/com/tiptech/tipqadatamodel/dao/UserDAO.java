@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.enums.LoginIdFindFromColumns;
-import com.tiptech.tipqadatamodel.enums.PartNumberFindFromColumns;
 import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.logging.log4j.LogManager;

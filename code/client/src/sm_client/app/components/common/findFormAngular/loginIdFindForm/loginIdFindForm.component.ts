@@ -71,8 +71,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     getGridConfig (gridContainer: string): TipGridConfig<FindFormLoginIdDTO>{
         const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
-        
-        gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
+
         return gridConfig;
     }
 
@@ -146,7 +145,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     queryFindFormData() {
-        let params  = {
+        let params : FindFormLoginIdRequestDTO  = {
             "loginId":                this.findFormData.loginId,
             "departmentNumber":       this.findFormData.departmentNumber,
             "firstName":              this.findFormData.firstName,
