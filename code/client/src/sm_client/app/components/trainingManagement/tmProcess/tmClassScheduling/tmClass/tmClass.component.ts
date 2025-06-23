@@ -85,6 +85,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.getRoomSetupList();
         this.getFollowupFrequencyList();
         this.getSkillLevelList();
+        this.loadData();
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadData();
@@ -109,11 +110,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     ngAfterViewInit(): void {
-        this.loadData();
-        setTimeout(() => {
-            this.setEditorConfigForClassPurpose();
-            this.setEditorConfigForRemarks();
-        }, 100);
+        this.setEditorConfigForClassPurpose();
+        this.setEditorConfigForRemarks();
         this.initializeAttachmentSetting();
         this.loadAttachmentsAndMemoText();
     }
