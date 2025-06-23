@@ -863,10 +863,11 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 		
 		let adjustedData = responseData;
+		const datagrid = this.getGridInstance();
 		// If grouping is applied, there may be an extra record at the beginning and/or at the end.
-		if (isGridInGroupMode(this.getGridInstance())) {
-			const pageSize = this.getGridInstance().pageSize();
-			// if currentPageIndex is 0, then there is a extra row at the begining
+		if (datagrid && isGridInGroupMode(datagrid)) {
+			const pageSize = datagrid.pageSize();
+			// if currentPageIndex is not 0, then there is an extra record at the begining
 			const fromIndex = (currentPageIndex === 0) ? 0 : 1;
 			const toIndex = fromIndex + pageSize;
 			adjustedData = responseData.slice(fromIndex, toIndex);
