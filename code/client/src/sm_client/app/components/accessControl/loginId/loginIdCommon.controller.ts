@@ -18,7 +18,6 @@ import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataserv
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
 import { LoadResultObject } from "devextreme/common/data";
-import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 
 
 export class LoginIdCommonController extends BaseComponentController {
@@ -946,7 +945,7 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
 
-    performQuery(params?: LoginIdQueryRequestDTO & QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
+    performQuery(params?: LoginIdQueryRequestDTO, isPivotGridQuery = false): Promise<LoadResultObject> {
         if (params) {
             this.domain.savedQuery = lodash.cloneDeep(params);
         }
