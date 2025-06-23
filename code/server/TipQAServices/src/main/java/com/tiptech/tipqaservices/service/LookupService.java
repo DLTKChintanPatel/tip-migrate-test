@@ -881,6 +881,35 @@ public class LookupService {
         return response;
     }
 
+    public FindFormLoginIdResponseDTO getLoginIdListWithPagination(FindFormLoginIdRequestDTO req) {
+        FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
+        List<String> businessUnits = new ArrayList();
+        if(req.isIncludeMBURecord()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits.add(req.getBusinessUnit());
+        }
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = businessUnitRecord != null && "T".equals(businessUnitRecord.getActivateSupplierBySiteCode());
+        Map<Long, List<FindFormLoginIdDTO>> resultMap = userDAO.getLoginIdListWithPagination(req, businessUnits, activeBySiteCode, req.getLoadOptions(), req.getExportingData());
+        List<FindFormLoginIdDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<FindFormLoginIdDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+        Set<String> loginIdSet = new HashSet<>();
+        List<FindFormLoginIdDTO> distinctLoginId = resultList.stream()
+                .filter(e -> loginIdSet.add(e.getLoginId()))
+                .collect(Collectors.toList());
+        response.setLoginIdList(distinctLoginId);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
+        return response;
+    }
+
     public FindFormLoginIdResponseDTO getLoginIdDetailList(List<String> loginids) {
         FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
         List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdDetailList(loginids);
