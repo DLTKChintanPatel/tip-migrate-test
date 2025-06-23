@@ -10,9 +10,17 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.enums.LoginIdFindFromColumns;
-import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -31,7 +39,11 @@ import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.security.SecureRandom;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
@@ -443,8 +455,8 @@ public class UserDAO extends BaseDAO {
         return response;
     }
 
-    public CteQueryResponseDTO appendLoginIdColumnNameForSqlSelect(String cteName, FindFormLoginIdRequestDTO req,
-                                                                   boolean activeBySiteCode, String lockString, String filterString) {
+    public CteQueryResponseDTO getLoginIdQueryCTE(String cteName, FindFormLoginIdRequestDTO req,
+                                                  boolean activeBySiteCode, String lockString, String filterString) {
         StringBuilder sql = new StringBuilder(512);
         sql.append(" " + cteName + " AS (\n");
         sql.append("SELECT DISTINCT " +
@@ -632,11 +644,11 @@ public class UserDAO extends BaseDAO {
         if  (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             lockString = "WITH (NOLOCK)";
         }
-        CteQueryResponseDTO loginIdColumnList = appendLoginIdColumnNameForSqlSelect("FinalResult", req, activeBySiteCode, lockString, filterString);
+        CteQueryResponseDTO loginIdQueryCTE = getLoginIdQueryCTE("FinalResult", req, activeBySiteCode, lockString, filterString);
         sql.append("With  " + NEW_LINE_SEPARATOR);
-        sql.append(loginIdColumnList.getQueryString() + NEW_LINE_SEPARATOR);
+        sql.append(loginIdQueryCTE.getQueryString() + NEW_LINE_SEPARATOR);
         final String queryAlias = "FR";
-        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(loginIdColumnList.getCteName(), queryAlias));
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(loginIdQueryCTE.getCteName(), queryAlias));
 
         if(isListNullOrEmpty(sortOptions)) {
             sql.append(" ORDER BY LOGINID ASC \n");
