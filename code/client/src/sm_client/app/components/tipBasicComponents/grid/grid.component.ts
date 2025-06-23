@@ -18,6 +18,7 @@ import { QueryBuilderQueryType } from '../query-builder/query-builder.types';
 import CustomStore from 'devextreme/data/custom_store';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { LoadResultObject } from 'devextreme/common/data';
 
 
 export type TipGridDxTemplates = {
@@ -693,7 +694,10 @@ export class GridComponent implements OnInit, OnChanges {
 
 	getCurrentPageRowIndexesByRowKeys(keys: any[]): number[] {
 		const grid = this.getGridInstance();
-		return keys.map(key => grid.getRowIndexByKey(key));
+		const visibleDataRows = grid.getVisibleRows()?.filter(r => r.rowType === 'data') || [];
+		return keys
+			.map(searchKey => visibleDataRows.findIndex(r => r.key === searchKey))
+			.filter(index => index !== -1);
 	}
 
 	setLoadIndicatorAfterPause(): void {
@@ -781,10 +785,8 @@ export class GridComponent implements OnInit, OnChanges {
                     params.exportingData = !!this.isExporting;
                     params.requireTotalCount = true;
                     return queryFunc(params).then((response => {
-						if (this.isExporting && !response?.totalCount) {
-							this.shouldCancelExporting = true;
-							this.messageDialogBoxService.show("RECORD_SELECTION_REQUIRED_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
-						}
+						const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take;
+						this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
 						return response;
 					}))
                 }
@@ -841,6 +843,38 @@ export class GridComponent implements OnInit, OnChanges {
 		});
 
 		return plainObject;
+	}
+
+	doCommonTasksAfterQuery(response: LoadResultObject, shouldUpdateGridState: boolean): void {
+		if (this.isExporting && !response?.totalCount) {
+			this.shouldCancelExporting = true;
+			this.messageDialogBoxService.show("RECORD_SELECTION_REQUIRED_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
+		} else if (shouldUpdateGridState) {
+			const currentPageIndex = this.getGridInstance().pageIndex();
+			this.setPageData(currentPageIndex, response.data);
+			this.updateSelectedRowIndex(currentPageIndex);
+		}
+	}
+
+	setPageData(currentPageIndex: number, responseData: any): void {
+		if (!Array.isArray(responseData)) {
+			console.warn('Invalid responseData: expected an array');
+			return;
+		}
+		
+		let adjustedData = responseData;
+		const datagrid = this.getGridInstance();
+		// If grouping is applied, there may be an extra record at the beginning and/or at the end.
+		if (datagrid && isGridInGroupMode(datagrid)) {
+			const pageSize = datagrid.pageSize();
+			// if currentPageIndex is not 0, then there is an extra record at the begining
+			const fromIndex = (currentPageIndex === 0) ? 0 : 1;
+			const toIndex = fromIndex + pageSize;
+			adjustedData = responseData.slice(fromIndex, toIndex);
+		}
+
+		// Save the adjusted (cleaned) page data
+		this.currentGridState.pageData.set(currentPageIndex, adjustedData);
 	}
 
 	getGridFooterInfoText(selectedCount) {
