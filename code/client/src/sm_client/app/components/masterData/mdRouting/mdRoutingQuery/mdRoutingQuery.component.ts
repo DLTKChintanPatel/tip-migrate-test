@@ -139,25 +139,29 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
             "queryLbu":         this.domain.usingChildren,
             "planRevision":     this.queryData.planRevision,
             "partNumber":       this.queryData.partNumber,
-            "partRevision":     this.queryData.partRevision
+            "partRevision":     this.queryData.partRevision,
+           // "allowMaxRecordsLimit": true  // ✅ ADD: Enable max records limit check
         };
-        this.angularDataService.getRoutingList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
-                $log.info('routingList: ', data);
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal("#generalRoutingWarningModal");
-                } else {
-                    this.domain.routingList = data.routeList;
-                    this.domain.active = this.active;
-                    this.domain.selectedRoutingIndex = -1;
-                    this.domain.selectedRouting = null;
-                    this.domain.gridSettings = {};
-                    this.domain.routingData = {};
-                    this.domain.emptyHeader();
-                    this.mdRoutingComponent.navigateToListTab();
-                }
-            });
+        
+        // ✅ CRITICAL FIX: Store query params in domain for pagination use
+        this.domain.queryData = { ...params };
+        console.log("🎯 mdRoutingQuery: Stored queryData for pagination:", this.domain.queryData);
+        
+        // ✅ FIX: Don't call the API here - let the list component handle it
+        // The query component should only set up the parameters and navigate to list
+        this.domain.routingList = []; // Clear existing data
+        this.domain.active = this.active;
+        this.domain.selectedRoutingIndex = -1;
+        this.domain.selectedRouting = null;
+        this.domain.gridSettings = {};
+        this.domain.routingData = {};
+        this.domain.emptyHeader();
+        
+        // ✅ ADD: Reset grid state for fresh query (like itemMaster)
+        this.domain.resetGridStateForFreshQuery();
+        console.log("🎯 mdRoutingQuery: Fresh query executed - will auto-select first row");
+        this.domain.gridStateInfo.listQueryInitiated = true;
+        this.mdRoutingComponent.navigateToListTab();
     }
 
     clearRouting() {
