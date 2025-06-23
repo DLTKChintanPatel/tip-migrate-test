@@ -22,4 +22,5 @@ export interface LoginIdQueryRequestDTO {
     project?: string;
     rStatus?: string;
     loadOptions?: any;
+    exportingData?: boolean;
 }
