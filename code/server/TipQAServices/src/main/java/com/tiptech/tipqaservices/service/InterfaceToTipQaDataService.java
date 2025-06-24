@@ -11763,10 +11763,39 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     /**
-     * Ensures that logs have unique identifiers to prevent duplicate logs from different threads
-     * and groups logs by work order for better readability when fetched
+     * Enumeration of agent types that support threading with their specific processing requirements
+     */
+    private enum ThreadedAgentType {
+        WORK_ORDER("Work Order", 
+                   new String[]{"Work Order record - workOrder:", "processStgWorkOrderTask", "getWoRoutingHeader", "processWoRoutingRelation", "WO-"}),
+        // Future threaded agents can be added here with their identification patterns
+        // COMMODITY("Commodity", new String[]{"Commodity record", "processCommodity"}),
+        // SUPPLIER("Supplier", new String[]{"Supplier record", "processSupplier"}),
+        NONE("None", new String[]{});
+        
+        private final String displayName;
+        private final String[] identificationPatterns;
+        
+        ThreadedAgentType(String displayName, String[] identificationPatterns) {
+            this.displayName = displayName;
+            this.identificationPatterns = identificationPatterns;
+        }
+        
+        public String getDisplayName() {
+            return displayName;
+        }
+        
+        public String[] getIdentificationPatterns() {
+            return identificationPatterns;
+        }
+    }
+
+    /**
+     * Ensures that logs have unique identifiers to prevent duplicate logs from different threads.
+     * Applies agent-specific threading logic based on detected agent type.
+     * Currently supports Work Order agent threading with extensible design for future agents.
      * @param logs The list of logs to process
-     * @return The modified list with unique identifiers and work order grouping
+     * @return The modified list with appropriate threading logic applied
      */
     private List<AgentLogDTO> ensureUniqueThreadLogs(List<AgentLogDTO> logs) {
         if (logs == null || logs.isEmpty()) {
@@ -11776,26 +11805,66 @@ stgSpecificCriteria.getSiteCode() : null,
         // Get thread ID to ensure unique log entries
         Long threadId = Thread.currentThread().getId();
         
-        // Group logs by work order if possible
-        Map<String, List<AgentLogDTO>> logsByWorkOrder = new HashMap<>();
-        for (AgentLogDTO log : logs) {
-            String workOrderId = "unknown";
-            if (log.getLogTrace() != null) {
-                // Try to extract work order ID from log trace
-                if (log.getLogTrace().contains("Work Order record - workOrder:")) {
-                    int startIndex = log.getLogTrace().indexOf("Work Order record - workOrder:") + "Work Order record - workOrder:".length();
-                    int endIndex = log.getLogTrace().indexOf(" ", startIndex);
-                    if (endIndex == -1) endIndex = log.getLogTrace().length();
-                    workOrderId = log.getLogTrace().substring(startIndex, endIndex).trim();
-                } else if (log.getLogTrace().contains(" WO-")) {
-                    // Extract work order ID from already tagged log
-                    int startIndex = log.getLogTrace().indexOf(" WO-") + " WO-".length();
-                    int endIndex = log.getLogTrace().indexOf("]", startIndex);
-                    if (endIndex != -1) {
-                        workOrderId = log.getLogTrace().substring(startIndex, endIndex).trim();
+        // Detect which threaded agent type these logs belong to
+        ThreadedAgentType agentType = detectThreadedAgentType(logs);
+        
+        // Apply agent-specific threading logic
+        switch (agentType) {
+            case WORK_ORDER:
+                return processWorkOrderThreadedLogs(logs, threadId);
+            // Future case statements for other threaded agents can be added here:
+            // case COMMODITY:
+            //     return processCommodityThreadedLogs(logs, threadId);
+            // case SUPPLIER:
+            //     return processSupplierThreadedLogs(logs, threadId);
+            case NONE:
+            default:
+                return processNonThreadedAgentLogs(logs, threadId);
+        }
+    }
+    
+    /**
+     * Detects the threaded agent type based on log content patterns.
+     * This method can be easily extended to support new threaded agents by adding their patterns.
+     * @param logs The list of logs to analyze
+     * @return The detected ThreadedAgentType or NONE if no threaded agent patterns are found
+     */
+    private ThreadedAgentType detectThreadedAgentType(List<AgentLogDTO> logs) {
+        // Check each threaded agent type (excluding NONE)
+        for (ThreadedAgentType agentType : ThreadedAgentType.values()) {
+            if (agentType == ThreadedAgentType.NONE) {
+                continue; // Skip the default case
+            }
+            
+            // Check if any log contains patterns for this agent type
+            for (AgentLogDTO log : logs) {
+                if (log.getLogTrace() != null) {
+                    for (String pattern : agentType.getIdentificationPatterns()) {
+                        if (log.getLogTrace().contains(pattern)) {
+                            return agentType;
+                        }
                     }
                 }
             }
+        }
+        
+        return ThreadedAgentType.NONE; // Default to non-threaded processing
+    }
+    
+    /**
+     * Processes logs for Work Order agents with full threading support including:
+     * - Work Order grouping by ID
+     * - Timestamp manipulation for proper ordering
+     * - Thread and Work Order ID tagging
+     * @param logs The list of logs to process
+     * @param threadId The current thread ID
+     * @return The processed logs with Work Order specific threading logic applied
+     */
+    private List<AgentLogDTO> processWorkOrderThreadedLogs(List<AgentLogDTO> logs, Long threadId) {
+        // Group logs by work order ID extracted from log traces
+        Map<String, List<AgentLogDTO>> logsByWorkOrder = new HashMap<>();
+        for (AgentLogDTO log : logs) {
+            String workOrderId = extractWorkOrderId(log);
             
             if (!logsByWorkOrder.containsKey(workOrderId)) {
                 logsByWorkOrder.put(workOrderId, new ArrayList<>());
@@ -11836,6 +11905,57 @@ stgSpecificCriteria.getSiteCode() : null,
         }
         
         return orderedLogs;
+    }
+    
+    /**
+     * Extracts Work Order ID from log trace content.
+     * This method can be reused or adapted for other agent types that need ID extraction.
+     * @param log The log entry to extract Work Order ID from
+     * @return The extracted Work Order ID or "unknown" if not found
+     */
+    private String extractWorkOrderId(AgentLogDTO log) {
+        if (log.getLogTrace() == null) {
+            return "unknown";
+        }
+        
+        String logTrace = log.getLogTrace();
+        
+        // Try to extract work order ID from different patterns
+        if (logTrace.contains("Work Order record - workOrder:")) {
+            int startIndex = logTrace.indexOf("Work Order record - workOrder:") + "Work Order record - workOrder:".length();
+            int endIndex = logTrace.indexOf(" ", startIndex);
+            if (endIndex == -1) endIndex = logTrace.length();
+            return logTrace.substring(startIndex, endIndex).trim();
+        } else if (logTrace.contains(" WO-")) {
+            // Extract work order ID from already tagged log
+            int startIndex = logTrace.indexOf(" WO-") + " WO-".length();
+            int endIndex = logTrace.indexOf("]", startIndex);
+            if (endIndex != -1) {
+                return logTrace.substring(startIndex, endIndex).trim();
+            }
+        }
+        
+        return "unknown";
+    }
+    
+    /**
+     * Processes logs for non-threaded agents with simple thread tagging:
+     * - Only adds thread ID to log traces for identification
+     * - No timestamp manipulation
+     * - No entity grouping
+     * This is the default processing for agents that don't use threading yet.
+     * @param logs The list of logs to process
+     * @param threadId The current thread ID
+     * @return The processed logs with simple thread ID tagging
+     */
+    private List<AgentLogDTO> processNonThreadedAgentLogs(List<AgentLogDTO> logs, Long threadId) {
+        // For non-threaded agents, just add thread ID without complex processing
+        for (AgentLogDTO log : logs) {
+            if (log.getLogTrace() != null && !log.getLogTrace().contains(" [Thread-" + threadId + "]")) {
+                log.setLogTrace(log.getLogTrace() + " [Thread-" + threadId + "]");
+            }
+        }
+        return logs;
     }
     
     public void logExceptionForAgent(Exception ex, String functionName, String uniqueIdentifier, InterfaceAgentLogDTO logDTO) throws Exception {
