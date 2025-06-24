@@ -15,7 +15,8 @@ import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/qu
 type ApprovalGroupEventType = "WORK_ORDER_CREATE"
                               | "WORK_ORDER_SAVE"
                              | "WORK_ORDER_CHANGED"
-                             | "WO_RECORD_CHANGED";
+                             | "WO_RECORD_CHANGED"
+                             |"RELOAD_WO_LIST";
 @Injectable({
     providedIn: 'root'
 })
@@ -72,6 +73,7 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
 
     setSelectedListRow ( selectedListRow: WorkOrderQueryResultMod ): void {
         this.selectedListRow = selectedListRow;
+        this.gridStateInfo.selectedHeaderRowIndex = this.currentWoRecordIndex;
     }
 
     // Object that holds the original list grid data
@@ -135,6 +137,7 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
         this.loadPriorityList = true;
         this.allAttachmentBarComponents = [];
         this.workInstructions = {};
+        this.query = {}
         this.initGridStateInfo();
     }
 

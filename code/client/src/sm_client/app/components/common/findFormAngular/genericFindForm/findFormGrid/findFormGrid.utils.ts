@@ -3,6 +3,8 @@ import { GridComponent } from "../../../../tipBasicComponents/grid/grid.componen
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
+import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
+import { Enums } from "../../../enums-angular";
 
 export class FindFormGridUtils {
     clickTimer: Date = null;
@@ -23,7 +25,19 @@ export class FindFormGridUtils {
             "allowSelectAll":       multiSelect ?  true : false,
             "selectAllMode":        'page'
         }
-    
+
+        gridConfig.paging = {
+			"enabled" : true,
+			"pageSize": 100
+        }
+
+        gridConfig.onInitialized = (e) => {
+				const state = e.component?.state();
+				if (!state.pageSize) {
+					e.component?.pageSize(100); 
+				}
+		}
+        
         let superOnContentReady = gridConfig.onContentReady;
         let isRowSelectionInitialized: boolean = false;
         gridConfig.onContentReady = (e) => {

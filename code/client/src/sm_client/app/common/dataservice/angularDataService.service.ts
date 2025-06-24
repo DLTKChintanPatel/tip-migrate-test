@@ -4528,6 +4528,10 @@ export class AngularDataService {
     getPoNumberList(params: FindFormPoListRequestDTO) {
         return this.doPut<FindFormPoListResponseDTO>('find/getPoNumberPerModule', params).pipe(map(response => response.body));
     }
+    
+    getPoNumberListWithPagination(params: FindFormPoListRequestDTO) {
+        return this.doPut<FindFormPoListResponseDTO>('find/getPoNumberPerModuleWithPagination', params).pipe(map(response => response.body));
+    }
 
     getStandardTextListForCa(params: StandardTextListRequestDTO) {
         return this.doPut<StandardTextListResponseDTO>('cm/getStandardTextListForCa', params).pipe(map(response => response.body));
@@ -12059,6 +12063,10 @@ export class AngularDataService {
     getOpenWorkOrdersForRoutingScreenMassUpdate(params: GetRouteOperationStepsForMassUpdateRequestDTO) {
         return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForRoutingScreenMassUpdate', params);
     }
+
+     getRoutingListWithPagination(params: RoutingListRequestDTO) {
+      return this.doPut<RoutingListResponseDTO>('getRoutingListWithPagination', params);
+  }
 
     getWoOpStepRelForWorkInstrcutionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('getWoOpStepRelForWorkInstrcutionMassUpdate', params);

@@ -62,6 +62,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.domain.setSupplierSelected(false);
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
+        this.domain.isPivotGridUpdated = false;
 
         this.activate();
         this.addCol = {};
@@ -170,7 +171,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }
     }
 
-    loadSmListGrid(params?: QueryBuilderQueryType) {
+    loadSmListGrid(params?: QueryBuilderQueryType): void {
+        this.domain.gridStateInfo.listQueryInitiated = true;
         if (isObjectNullOrEmpty(params)) {
             params = { queryType: "SM", conditions: '{}' };
         }
@@ -186,7 +188,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.setupCustomStoreForQuery(params);
     }
     
-    setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+    setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
         this.smListGridCustomStore = this.smListGrid.setupCustomStoreForQuery(
             this.domain.getKeyName(), 
             params, 
@@ -198,13 +200,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         try {
             const data = await firstValueFrom(this.supplierMasterService.getSupplierListData(params as QueryRequestDTO));
             let smListGridData: SupplierListResultDTO[] = data.supplierListResponseDTO ?? [];
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (!isPivotGridQuery) {
-                const currentPageIndex = this.getGridInstance().pageIndex();
+            } else if (!isPivotGridQuery && !params.exportingData) {
                 smListGridData.forEach(rowData => rowData.lastReceipt = dateToFrmtDate(rowData.lastReceipt));
-                this.domain.gridStateInfo.pageData.set(currentPageIndex, smListGridData);
-                this.smListGrid.updateSelectedRowIndex(currentPageIndex);
             }
             this.domain.isPivotGridUpdated = isPivotGridQuery;
             return {
@@ -227,16 +226,15 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }
     }
 
-    queryData(queryParams: QueryParamsType) {
+    queryData(queryParams: QueryParamsType): void {
         if (queryParams.querySource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
         }
-        this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.initGridStateInfo();
         this.loadSmListGrid(queryParams.params);
     }
     
-    openPivotGrid() {		
+    openPivotGrid(): void {		
         if(!this.domain.isPivotGridUpdated) {
             this.setPivotGridConfig();
             this.updatePivotDataSource();

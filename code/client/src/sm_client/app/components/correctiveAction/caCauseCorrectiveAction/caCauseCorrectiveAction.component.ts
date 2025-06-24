@@ -1984,6 +1984,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				caLineList[i].actionDueDate = dateToFrmtDate(caLineList[i].actionDueDate);
 				caLineList[i].firstPassApprovalDate = dateToFrmtDate(caLineList[i].firstPassApprovalDate);
                 caLineList[i].dateContainmentDue = dateToFrmtDate(caLineList[i].dateContainmentDue);
+                if (caLineList[i].caLetter === this.caLineItem.caLetter) {
+                    caLineList[i].isCurrentlyBeingModified = 'T';
+                } else {
+                    caLineList[i].isCurrentlyBeingModified = 'F';
+                }
 			}
 			let params = {
 				"calineCaCoList": caLineList,
@@ -2039,13 +2044,21 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			// }
 		});
     }
-
+  saveDataIfModified(): Promise<void> {
+      if (this.isEditingRecord()) {
+          $log.info('Record is being edited, saving before navigation...');
+          return this.saveData(null, true);
+      } else {
+          $log.info('Record is not being edited, skipping save during navigation');
+          return Promise.resolve();
+      }
+  }
 	clickPrevious (): void {
         $log.info( 'clickPrevious' );
         if ( this.currentLetterScope.currentNumber <= 0 ) {
             return;
         }
-        this.saveData(null, true).then( () => {
+        this.saveDataIfModified().then( () => {
             this.currentLetterScope.currentNumber--;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
             this.updateViews();
@@ -2057,7 +2070,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber >= 701 || this.currentLetterScope.currentNumber >= this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
             return;
         }
-        this.saveData(null, true).then( () => {
+        this.saveDataIfModified().then( () => {
             this.currentLetterScope.currentNumber++;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
             this.updateViews();
@@ -2069,7 +2082,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if ( this.currentLetterScope.currentNumber <= 0 ) {
             return;
         }
-        this.saveData(null, true).then( () => {
+        this.saveDataIfModified().then( () => {
             this.currentLetterScope.currentNumber = 0;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
             this.updateViews();
@@ -2081,7 +2094,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber == 701 || this.currentLetterScope.currentNumber == this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
             return;
         }
-        this.saveData(null, true).then( () => {
+        this.saveDataIfModified().then( () => {
             this.currentLetterScope.currentNumber = this.getNumberFromLetter( this.currentLetterScope.letterHighest );
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.currentLetterScope.letterHighest );
             this.updateViews();

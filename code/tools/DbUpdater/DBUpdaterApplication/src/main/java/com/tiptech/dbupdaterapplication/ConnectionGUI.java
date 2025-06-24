@@ -1,5 +1,6 @@
 package com.tiptech.dbupdaterapplication;
 
+import com.tiptech.dbupdaterapplication.util.SqlSecurityUtil;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -257,4 +258,5 @@ public class ConnectionGUI extends JFrame {
                 databaseType.getSelectedIndex() == 0 ? Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue() :
                         Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
     }
+
 }
