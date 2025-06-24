@@ -60,6 +60,7 @@ public class GVendor  extends DomainBase {
      private String toolMfgOnly;
      private String subtierType;
      private String riActivity;
+     private String riQualityActivity;
      private String poActivity;
      private String ncActivity;
      private String calibrationSupplier;
@@ -88,7 +89,8 @@ public class GVendor  extends DomainBase {
             Long ratemonth, Long rateyear, String VBussType, String activity, BigDecimal VOverall6, BigDecimal VQuality6, String businessUnit, long attachmentGrp, 
             String srCategory, BigDecimal poYrToDateAmt, BigDecimal pymntYrToDateAmt, BigDecimal prevsYrPoTotalAmt, String supplierStatus, String appliesToFracas, 
             String parentVNumber, String issuingAgencyCode, String enterpriseIdentifier, String fromHost, String hostMrpType, String hostOrganization, 
-            Date hostLastImportDate, Date dateLastLogin, String toolMfgOnly, String subtierType, String riActivity, String poActivity, String ncActivity) {
+            Date hostLastImportDate, Date dateLastLogin, String toolMfgOnly, String subtierType, String riActivity, String poActivity, String ncActivity,
+            String riQualityActivity) {
        this.GVendorPk = GVendorPk;
        this.VNumber = VNumber;
        this.VName = VName;
@@ -137,6 +139,7 @@ public class GVendor  extends DomainBase {
        this.toolMfgOnly = toolMfgOnly;
        this.subtierType = subtierType;
        this.riActivity = riActivity;
+       this.riQualityActivity = riQualityActivity;
        this.poActivity = poActivity;
        this.ncActivity = ncActivity;
     }
@@ -211,7 +214,8 @@ public class GVendor  extends DomainBase {
         this.setSubtierType((String) item[index++]);
         this.setRiActivity((String) item[index++]);
         this.setPoActivity((String) item[index++]);
-        this.setNcActivity((String) item[index]);
+        this.setNcActivity((String) item[index++]);
+        this.setRiQualityActivity((String) item[index]);
     }
    
     public long getGVendorPk() {
@@ -550,6 +554,14 @@ public class GVendor  extends DomainBase {
 
     public void setRiActivity(String riActivity) {
         this.riActivity = riActivity;
+    }
+
+    public String getRiQualityActivity() {
+        return riQualityActivity;
+    }
+
+    public void setRiQualityActivity(String riQualityActivity) {
+        this.riQualityActivity = riQualityActivity;
     }
 
     public String getPoActivity() {

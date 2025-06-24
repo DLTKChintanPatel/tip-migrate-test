@@ -576,7 +576,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             this.letterHighest = this.getHighestCHLine( this.chDomainData.causeCorrectiveActions ).chLetter;
             this.chLineItemOrig = jQuery.extend( true, {}, this.chLineItem );
         }
-        this.updateWithChRecord(this.chDomainData.chRecord);
+        this.setHeaderInfo(this.chDomainData.chRecord);
         //If user is coming from CH Type then don't worry about the CH data
         if ( this.chRecord ) {
             // this.checkModifyChlineC();   TODO
@@ -1094,7 +1094,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                                     self.domain.setChData( chData );
                                     this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                                     self.chRecord = chData.chRecord;
-                                    this.updateWithChRecord(self.chRecord);
+                                    this.setHeaderInfo(self.chRecord);
                                     // self.eraseRedBorders();
                                     // Based on CH status change the state
                                     self.changeState();
@@ -1161,7 +1161,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 let combinedArrayOfAllSection = [ self.generalView, self.CHDrawerView ];
                 self.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 super.setHeaderInfo( self.chRecord );
-                self.domain.allAttachmentBarSettings = self.getAllAttachmentBarSettings();
                 if ( self.domain.isFromChUIConfig ) {
                     self.setIsStatusViewOnly( true );
                     self.letterHighest = '';
@@ -1223,12 +1222,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 // self.updateViews();
             } );
         });
-    }
-
-    getAllAttachmentBarSettings (): TipAttachmentSettings[] {
-        let attachmentSettingsArray = [];
-        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setElementState ( element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string ): void {
@@ -1465,7 +1458,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 } else {
                     self.chRecord = data.chRecord;
                     self.chData.chRecord = data.chRecord;
-                    this.updateWithChRecord(self.chRecord);
+                    this.setHeaderInfo(self.chRecord);
                     // self.$state.go('app.complainthandling.chapprovals', {}, {reload: 'app.complainthandling.chapprovals'});
                     super.navigateToPage( 'chapprovals', {}, true );
                 }

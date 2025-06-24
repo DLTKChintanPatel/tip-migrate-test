@@ -22,9 +22,9 @@
                     </label>
                 </div>
                 <div class="col-sm-12">
-                    <label >{{vari[0].RECEIVING_ACTIVITY}}</label>
+                    <label >{{vari[0].QUALITY_ACTIVITY}}</label>
                     <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly value={{domain.riQuality?.activeAbbr}}
-                           name="activityItem" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVING_ACTIVITY, 'Activity', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:1')" >
+                           name="activityItem" autocomplete="off" (focus)="helpModalListener(vari[0].QUALITY_ACTIVITY, 'Activity', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:1')" >
                 </div>
                 <div class="col-sm-12" *ngIf="domain.currentResultType == 'byPartNumber' && (domain.riQuality?.dpmo || domain.riQuality?.dpmo == 0)">
                     <label >{{vari[0].DPMO_VALUE}}</label>

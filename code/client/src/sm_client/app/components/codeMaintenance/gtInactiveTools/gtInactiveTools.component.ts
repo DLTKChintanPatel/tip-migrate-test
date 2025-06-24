@@ -14,6 +14,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { GtInactiveToolsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInactiveToolsRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-inactive-tools',
@@ -72,6 +73,7 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         if (month >= 0) {
             showModal('#downloadCommentsModel');

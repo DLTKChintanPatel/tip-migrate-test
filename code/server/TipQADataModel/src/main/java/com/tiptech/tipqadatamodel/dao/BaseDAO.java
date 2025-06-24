@@ -1,7 +1,6 @@
 // LINT_TAG 7890AD2DE81C3C0F553397CB96FE349979AF9331E6C5275BD860A21694DCCF9
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -21,8 +20,6 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.query.Query;
-import org.hibernate.stat.SessionStatistics;
 import org.hibernate.stat.Statistics;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +42,6 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -54,6 +50,8 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 public class BaseDAO {
+    static final String COMMA_DELIMITER = ",";
+    static final String NEW_LINE_SEPARATOR = "\n";
     
     @Autowired
     SessionFactory sessionFactory;
@@ -819,11 +817,11 @@ public class BaseDAO {
     }
 
     public String getNolockString() {
-        return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
+        return isMSSQLDatabase() ? " WITH (NOLOCK)\n" : "\n";
     }
 
-    public String getNoLockWithNewLine() {
-        return getNolockString() + "\n";
+    public String getCurrentDateSQLFunction() {
+        return isMSSQLDatabase() ? " GETDATE() " : " SYSDATE ";
     }
 
     public boolean isMSSQLDatabase() {
@@ -942,7 +940,18 @@ public class BaseDAO {
         return new QueryCondition(conditionType, column, value);
     }
 
-    public StringBuilder getNestedConcatString(List strList) {
+    public StringBuilder getNestedConcatString(List<String> parts, String delimiter) {
+        List<String> concatParts = new ArrayList<>();
+        for (int i = 0; i < parts.size(); i++) {
+            concatParts.add(parts.get(i));
+            if (i < parts.size() - 1) {
+                concatParts.add(delimiter);
+            }
+        }
+        return getNestedConcatString(concatParts);
+    }
+
+    public StringBuilder getNestedConcatString(List<String> strList) {
         StringBuilder concantString = new StringBuilder();
 
         for (int idx = 0; idx < strList.size() - 1; idx++) {

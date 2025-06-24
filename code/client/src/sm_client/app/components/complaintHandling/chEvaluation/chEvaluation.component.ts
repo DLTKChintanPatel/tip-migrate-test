@@ -111,7 +111,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     userAcceptedAllWarnings: boolean;
     processClick: boolean;
     creatingCH: boolean;
-    oldCaValues: Map<number, string>;
     loginIdGridData: GApprGroupsToLoginRel[];
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     assignToTemp: string;
@@ -213,7 +212,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             });
         }
         this.creatingCH = false;
-        this.oldCaValues = new Map();
         this.userClickedOkayForChDescWarning = [];
         this.domain.defaultContacts = [];
         this.internalUser = this.userData.restrictSupplier ? false : true;
@@ -223,13 +221,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.domain.setChData( this.tipSharedService.angularDataService.getChData() );
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSiStateData( this.siState );
-            this.domain.setSelectedListRow( this.tipSharedService.angularDataService.getChData().chRecord );
-            this.domain.selectedListRow.isChViewOnly = false;
+            this.domain.chData.chRecord.isChViewOnly = false;
         } else if ( this.previousStateName == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
             this.domain.setChData( this.stateParams.chData );
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
-            this.domain.setSelectedListRow( this.domain.getChData().chRecord );
-            this.domain.selectedListRow.isChViewOnly = false;
+            this.domain.chData.chRecord.isChViewOnly = false;
         }
 
         this.setIsStatusViewOnly( false );
@@ -370,10 +366,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         !lodash.isEmpty(this.chData.chRecord) ? this.chData.chRecord : {};
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
-        this.oldCaValues.clear();
         if (this.chData && this.chData.chEvaluation) {
             for ( let i = 0; i < this.chData.chEvaluation.length; i++ ) {
-                // this.oldCaValues.set( i, this.chData.chEvaluation[i].canumber );
                 this.chData.chEvaluation[i].isTextRevised = 'F';
                 this.chData.chEvaluation[i].isAttachmentRevised = 'F';
             }
@@ -1438,10 +1432,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                                     self.domain.setChData( chData );
                                     this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                                     self.chRecord = chData.chRecord;
-                                    this.updateWithChRecord(this.chRecord);
+                                    this.setHeaderInfo(this.chRecord);
                                     // this.eraseRedBorders();
                                     this.userAcceptedAllWarnings = false;
-                                    self.domain.setHighestLetter( self.letterHighest );
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
                                         // this.tipSharedService.uiRouter.stateService.go('app.complainthandling.chevaluation', {}, {reload: true});
                                         super.navigateToPage( 'chevaluation', {}, true );
@@ -1859,7 +1852,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( this.getCombinedArrayOfAllSection() );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.chRecord );
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 if ( this.domain.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                     this.letterHighest = '';
@@ -1919,14 +1911,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 }
             } );
         });
-    }
-
-    getAllAttachmentBarSettings (): TipAttachmentSettings[] {
-        let attachmentSettingsArray: TipAttachmentSettings[] = [];
-        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.commentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     /** Save UI layout configuration into the database */

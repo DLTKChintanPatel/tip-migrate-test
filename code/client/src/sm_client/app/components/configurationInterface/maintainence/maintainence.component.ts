@@ -256,7 +256,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             };
         }
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            "allowSelectAll": true,
+            "showCheckBoxesMode": 'always',
+            "selectAllMode": 'page'
         };
 
         gridConfig.onCellClick = ( e ) => {

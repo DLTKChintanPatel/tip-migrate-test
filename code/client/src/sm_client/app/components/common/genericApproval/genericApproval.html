@@ -104,7 +104,7 @@
                         <!-- Button -->
                         <div class="col-sm-12 controls">
                             <button id='genericApprovalButton8' type="submit" class="btn btn-success" (click)="changeAppr()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</button>
-                            <button id='genericApprovalButton9' type="button" class="btn btn-primary" (click)="apprModelClear()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
+                            <button id='genericApprovalButton9' type="button" class="btn btn-primary" (click)="apprModelClear();unlockGenericRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
                 </form>

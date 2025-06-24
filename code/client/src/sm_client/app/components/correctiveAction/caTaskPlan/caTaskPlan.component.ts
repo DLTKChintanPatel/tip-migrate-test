@@ -118,6 +118,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     cleanUp: boolean;
     isSaveButtonClicked: boolean;
 	isSelectionForceChanged: boolean;
+	islastSelectedTypeOpen: boolean;
+	editableColumns: string[] = [];
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
 	@ViewChild('caCodesGrid') caCodesGrid: GridComponent;
@@ -188,7 +190,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		this.taskElement = {
 			"id": "taTask",
-			"isReadOnly": this.caRecord.caStatus !== 'WCA' || this.screenReadOnly || !this.canEditTextBox,
+			"isReadOnly": this.shouldTaskPlanCommentsBeViewOnly(),
 			"dataSource": this,
 			"bindValue": "taskPlanText",
 			"ngChangeEvent": this.updateTaskPlanText.bind(this)
@@ -196,7 +198,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		this.followElement = {
 			"id": "taFollow",
-			"isReadOnly": this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly || !this.canEditTextBox,
+			"isReadOnly": this.shouldFollowUpCommentsBeViewOnly(),
 			"dataSource": this,
 			"bindValue": "followupText",
 			"ngChangeEvent": this.updateFollowupText.bind(this)
@@ -344,7 +346,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 		//Load default config for Task Plan Grid Component
 		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(params); 
-		
+		this.editableColumns = GridHelper.getEditableColumns(params.columns);
 		let superCustomizeColumns = gridConfig.customizeColumns;
 		gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
 			superCustomizeColumns(columns);
@@ -452,11 +454,27 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			}
 			
 		};
+
+		gridConfig.onCellPrepared = (e) => {
+			if (e.rowType == "data" && e.data) {
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+                let selectedRowsData: CaTaskPlanDTO[] = GridHelper.getSelectedRowsData<CaTaskPlanDTO>(this.caTaskPlanGrid);
+                GridHelper.disableCheckboxes(
+                    e,
+                    selectedRowsData,
+                    (row) => this.isTaskCompleted(row)
+                );
+            }
+		};
+
 		gridConfig.onCellClick = (e) => {
-			$log.info('onCellClick ', e);
-			if (e.columnIndex != 0 && e.column) { //Exclude multi select checkbox
-				this.caRowData = e.key;
-				e.component.selectRows(e.key, false);
+			if(e.data) {
+				$log.info('onCellClick ', e);
+				GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+				if (e.columnIndex != 0 && e.column) { //Exclude multi select checkbox
+					this.caRowData = e.key;
+					e.component.selectRows(e.key, false);
+				}
 			}
 		};
 		gridConfig.onRowClick = ( e ) => {
@@ -467,6 +485,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         };
 		gridConfig.onEditingStart = (e) => {
 			$log.info('onEditingStart', e);
+			if (e.data && this.isTaskCompleted(e.data)) {
+                e.cancel = true;
+                return;
+            }
 			let currentRow = e.component.getRowIndexByKey(e.key);
 
 			if (this.selectedRowIndex !== currentRow) {
@@ -486,6 +508,11 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		gridConfig.onSelectionChanged = (e) => {
 			$log.info('onSelectionChanged', e);
 			//On grid data update this event is getting fired with null selected data
+			this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
+				e,
+				(row) => this.isTaskCompleted(row),
+				this.islastSelectedTypeOpen,
+			);
 			if (e.selectedRowsData.length > 0) {
 				this.capaAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false;
 				this.followUpAttachSettings.isViewOnly = (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false;
@@ -1212,6 +1239,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	openZoomMemoFormTaskPlan: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
+		this.setZoomElementReadOnlyState();
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
@@ -1430,4 +1458,56 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.lockCaRecord(this.caRecord.casn);
         this.isModified = true;
 	}
+
+	completeDisabled(): boolean {
+        if (!this.canCompleteReopen || this.screenReadOnly) {
+            return true;
+        }
+        let dataGrid = this.caTaskPlanGrid?.getGridInstance();
+        if (dataGrid) {
+            let rows = dataGrid.getSelectedRowsData();
+            if (rows.length != 1) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
+	isTaskCompleted(row: CaTaskPlanDTO): boolean {
+		return isNullOrEmpty(row?.verifiedBy) ? false : true;
+	}
+
+	deleteDisabled(): boolean {
+		let existingCondition: boolean = this.caPwadmin.allowTaskPlanSequence === 'F' || !this.gridCanEdit || this.screenReadOnly;
+		return TaskPlanUtil.isDeleteDisabledForMultiple(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+	}
+
+	shouldTaskPlanCommentsBeViewOnly(): boolean {
+		let existingCondition: boolean = this.caRecord?.caStatus !== 'WCA' || this.screenReadOnly || !this.canEditTextBox;
+		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+		if(this.capaAttachSettings) {
+			this.capaAttachSettings.isViewOnly = isViewOnly;
+		}
+		return isViewOnly;
+    }
+
+	shouldFollowUpCommentsBeViewOnly(): boolean {
+		let existingCondition: boolean =  this.caRecord?.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly || !this.canEditTextBox;
+		let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.caTaskPlanGrid, existingCondition, (row) => this.isTaskCompleted(row));
+		if(this.followUpAttachSettings) {
+			this.followUpAttachSettings.isViewOnly = isViewOnly;
+		}
+		return isViewOnly;
+	}
+
+	setZoomElementReadOnlyState(): void {
+        if(this.zoomElement?.id === this.taskElement?.id) {
+            this.zoomElement.isReadOnly = this.shouldTaskPlanCommentsBeViewOnly();
+        } else if(this.zoomElement?.id === this.followElement?.id) {
+            this.zoomElement.isReadOnly = this.shouldFollowUpCommentsBeViewOnly();
+        }
+    }
 }

@@ -258,7 +258,6 @@ export class NotificationTemplateFindFormComponent implements OnInit {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         const items : any= this.getToolBarItems();
-        editorConfig.valueType = 'html';
         editorConfig.toolbar.items = items;
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
