@@ -129,7 +129,8 @@ const config = {
         alias: {
             hlog: path.resolve(__dirname, "src/sm_client/scripts/hiram-logger.js"),
             "jquery/globalize": path.resolve(__dirname, "src/sm_client/scripts/globalize.js"),
-            "angular-ui-bootstrap": path.resolve(__dirname, "src/sm_client/scripts/ui-bootstrap-tpls.min.js")
+            "angular-ui-bootstrap": path.resolve(__dirname, "src/sm_client/scripts/ui-bootstrap-tpls.min.js"),
+			'@sm_client_app': path.resolve(__dirname, 'src/sm_client/app/'),
         },
         fallback: {
             net: false

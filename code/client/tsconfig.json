@@ -23,7 +23,8 @@
     "paths": {
       "hlog": ["src/sm_client/scripts/hiram-logger.js"],
       "jquery/globalize": ["src/sm_client/scripts/globalize.js"],
-      "angular-ui-bootstrap": ["src/sm_client/scripts/ui-bootstrap-tpls.min.js"]
+      "angular-ui-bootstrap": ["src/sm_client/scripts/ui-bootstrap-tpls.min.js"],
+	  "@sm_client_app/*": ["src/sm_client/app/*"]
     },
     "baseUrl": "./",
     "typeRoots": [
@@ -32,7 +33,8 @@
     ],
     "types": [
       "wicg-file-system-access",
-	    "jquery"
+	    "jquery",
+		"jasmine"
     ], 
     "lib": [
       "ESNext",
@@ -66,6 +68,9 @@
     "node_modules",
     "product",
     "*.json",
-    "**/*.json"
+    "**/*.json",
+	"src/sm_client/typings/**/*.d.ts",
+	"**/*.spec.ts",  
+    "test.ts"
   ]
 }

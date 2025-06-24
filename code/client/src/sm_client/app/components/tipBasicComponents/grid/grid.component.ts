@@ -482,7 +482,7 @@ export class GridComponent implements OnInit, OnChanges {
 						this.selectGridPageRows([rowMetaData], false, false, true);
 					}
 					this.rowClickTracker = {};
-				}, 350);
+				}, 350) as unknown as number;
 			}
 		}
 	}

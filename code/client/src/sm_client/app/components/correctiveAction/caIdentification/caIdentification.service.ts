@@ -1,8 +1,8 @@
 // LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
-import { Injectable } from "@angular/core";
+import { Inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "@sm_client_app/common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { CaAssociatedPartsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/caAssociatedPartsListRequestDTO.model";
 import { CaAssociatedPartsRequestDTO } from "src/sm_client/app/common/dataservice/dto/caAssociatedPartsRequestDTO.model";
@@ -32,12 +32,14 @@ import { LocationFactoryRelListResponseDTO } from "src/sm_client/app/common/data
 import { LocationWorkCenterRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelListResponseDTO.model";
 import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model";
+import { ANGULAR_DATA_SERVICE } from "@sm_client_app/common/dataservice/angularDataService.token";
+import { IAngularDataService } from "@sm_client_app/common/dataservice/angularDataService.interface";
 
 @Injectable({
     providedIn: "root"
 })
 export class CaIdentificationService {
-    constructor(private angularDataService: AngularDataService) {
+    constructor(@Inject(ANGULAR_DATA_SERVICE) private angularDataService: IAngularDataService) {
     }
 
     getCaData(data) {

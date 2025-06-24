@@ -37,11 +37,15 @@ import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
 import  CheckBox  from "devextreme/ui/check_box";
 import { off } from 'devextreme/events';
 import { UserData } from './common/user/user';
+import { ANGULAR_DATA_SERVICE } from './common/dataservice/angularDataService.token';
 
  let context1: AppComponent;
 @Component({
     selector: 'app',
     templateUrl: './app.html',
+	providers: [
+    	{ provide: ANGULAR_DATA_SERVICE, useClass: AngularDataService }
+  	]
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 
