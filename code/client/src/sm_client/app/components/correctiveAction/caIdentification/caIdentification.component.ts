@@ -19,7 +19,7 @@ import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { isValueInList, listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
@@ -167,6 +167,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	linkedDocPkForLinkNcLetter: any;
 	currentDateExtended?: string;
 	linkedDocTempPk?: number = -1;
+	warningMessage: string;
+    originalPONumber: string;
+    originalPOLineNumber: number;
+    originalReleaseNumber: number;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -772,6 +776,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.lookupPartNumber(true);
 				}
 			});
+			this.setSupplierAndSiteCodeReadOnly(true);
 		});
 	}
 
@@ -1863,6 +1868,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caPo",
                 "ngBlurEvent":        	   this.lookUpPO.bind(this),
+				"ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "ngChangeEvent":           this.updateReleaseNum.bind(this),
                 "ngClickEvent":        	   this.insertPoNumber.bind(this),
                 "maxlength":               20,
@@ -1885,6 +1891,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caLn",
                 "ngBlurEvent":         	   this.lookUpPO.bind(this),
+				"ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1904,6 +1911,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"dataSourceName":          "caRecord",
                 "bindValue":               "releaseNum",
                 "ngBlurEvent":         	   this.lookUpPO.bind(this),
+				"ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "ngChangeEvent":       	   this.dataModified.bind(this),
                 "minimum":                 0,
                 "isLockIconVisible":       false,
@@ -2969,6 +2977,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	lookUpPO() {
 		this.isPoValid = true;
 		if (!this.caData.caTypes || !this.caRecord || this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
+			this.updateSupplierAndSiteCodeField();
 			return this.isPoValid;
 		}
 		console.log('ngblur');
@@ -3011,16 +3020,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					}
 					return data;
 				});
+		} else {
+			this.updateSupplierAndSiteCodeField();
 		}
 	}
 
 	poValidationFailure(): void {
-		if (!this.userData.restrictSupplier) {
-			this.caRecord.caSupplier = "";
-			this.caRecord.siteCode = "";
-			this.lookUpUIElementById.get("caSupplier").isReadOnly = false;
-			this.lookUpUIElementById.get("siteCode").isReadOnly = false;
-		}
+		this.updateSupplierAndSiteCodeField();
 		this.isPoValid = false;
 	}
 
@@ -3034,12 +3040,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.caRecord.caBuyer = data.partBuyer;
 		this.caRecord.caModelNumber = data.modelNumber;
 		this.caRecord.caPartCriticality = data.partCriticalityCode;
-		this.caRecord.caSupplier = data.supplier;
-		this.caRecord.siteCode = data.siteCode;
+		this.updateSupplierAndSiteCodeField(false, data);
 		this.updateSiteCode();
-		// data.siteCode? this.caRecord.siteCodeList = [data.siteCode] : [];
-		this.lookUpUIElementById.get("caSupplier").isReadOnly = true;
-		this.lookUpUIElementById.get("siteCode").isReadOnly = true;
 		this.isPoValid = true;
 	}
 
@@ -3054,7 +3056,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	insertPoNumber(): void {
 		this.poNumberFindForm.loadComponent().then(element => {
-			element.showFindForm(this, true);
+			element.showFindForm(this, false);
 		});
 	}
 
@@ -3076,6 +3078,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.caSupplier = selectedRow[0].supplier;
 			this.caRecord.siteCode = selectedRow[0].siteCode;
 			this.loadPartNumberDetails(this.caRecord.caPn);
+			this.updateSupplierAndSiteCodeField(false, selectedRow[0]);
 			this.updateSiteCode();
 			this.dataModified();
 			// this.focusId = "caPo";
@@ -4185,7 +4188,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView, "popupView": popupView };
-		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
+		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $ properties.
 
 		let params = {
 			"loginId": this.userData.loginId,
@@ -5316,5 +5319,91 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	getTempLinkedDocPk(): number {
 		return this.linkedDocTempPk--;
+	}
+
+	setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {  	
+		this.isSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted).then(isFieldReadOnly => {
+			if (this.lookUpUIElementById?.has("caSupplier")) {
+				this.lookUpUIElementById.get("caSupplier").isReadOnly = (isFieldReadOnly || this.caType.lockSupplierFld == 'T');
+			}
+			if (this.lookUpUIElementById?.has("siteCode")) {
+				this.lookUpUIElementById.get("siteCode").isReadOnly = (isFieldReadOnly || this.caType.lockSiteCode == 'T') ;
+			}
+		});
+    
+    }
+
+	validatePoValues(): boolean {
+        return (this.caRecord?.caPo && this.caRecord.caLn != null && this.caRecord.releaseNum != null);
+    }
+
+	isPoValuesUpdated(): boolean {
+        return (this.caRecord?.caPo != this.originalPONumber || this.caRecord.caLn != this.originalPOLineNumber || this.caRecord.releaseNum != this.originalReleaseNumber);
+    }
+
+	lookUpPODetailsBeforeUpdate() {
+        this.originalPONumber = this.caRecord.caPo;
+        this.originalPOLineNumber = this.caRecord.caLn;
+        this.originalReleaseNumber = this.caRecord.releaseNum;
+    }
+
+    isValidSupplierAndPoNumberCombination(isInvalidPoForSupplierRestricted: boolean = false): boolean {
+        if(this.domain.supplierRestrictionObj.supplierRestricted) {
+            return !isInvalidPoForSupplierRestricted;
+        }
+        return !isNullOrEmptyZeroAsNotNull(this.caRecord.caSupplier);
+    }
+
+    isSupplierAndSiteCodeReadOnly(needValidationCheck: boolean = false, isInvalidPoForSupplierRestricted: boolean =false): Promise<boolean> {
+		if(!needValidationCheck) {
+			return Promise.resolve((this.validatePoValues() && this.isValidSupplierAndPoNumberCombination(isInvalidPoForSupplierRestricted)) ||
+			this.readOnlyBasedOnSupplier("caSupplier") || this.getIsStatusViewOnly());
+		} else {
+			return this.isValidPo().then(isValidPoNumber => {
+				if((this.validatePoValues() && isValidPoNumber) ||
+				this.readOnlyBasedOnSupplier("caSupplier") || this.getIsStatusViewOnly() ) {
+					return true;
+				} else {
+					return false;
+				}
+			})
+		}
+	}
+	
+    isValidPo(): Promise<boolean> {
+		let params = {
+			"businessUnit": this.userData.businessUnit,
+			"poNumber":     (this.caRecord.caPo)?.toUpperCase(),
+			"poLine":       this.caRecord.caLn,
+			"releaseNum":   this.caRecord.releaseNum
+		};
+		let isValidPoNumber = true;
+		return firstValueFrom(this.caIdentificationService.validatePO(params))
+			.then(data => {
+				if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
+					isValidPoNumber = false;
+				} 
+				return isValidPoNumber;
+			})
+		 
+	}
+
+	updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
+		let isInvalidPoForSupplierRestricted: boolean = false;
+		let caSupplier = "";
+        if(!isNullOrEmptyZeroAsNotNull(data?.caSupplier)) {
+            caSupplier = data?.caSupplier;
+        } else if(!isNullOrEmptyZeroAsNotNull(data?.supplier)) {
+            caSupplier = data?.supplier;
+        }
+        if((!isNullOrEmptyZeroAsNotNull(data?.supplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
+            this.caRecord.caSupplier = caSupplier;
+            this.caRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
+        } else {
+            this.caRecord.caSupplier = this.userData.restrictSupplier;
+            this.caRecord.siteCode = this.userData.restrictSupplierSite;
+            isInvalidPoForSupplierRestricted = true;
+        }
+		this.setSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted);
 	}
 }
