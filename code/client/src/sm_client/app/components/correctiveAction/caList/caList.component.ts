@@ -190,27 +190,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }
         });
 
-        // if (this.passedQuery) {
-        //     this.loadCAList(this.passedQuery);
-        //     this.passedQuery = null;
-        // } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.correctiveaction") && !this.passedQuery &&
-        //     this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length != 1) {
-        //     this.refreshData();
-        // } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
-        //     this.caListGridData = this.domain.getGridResults();
-        //     this.mapSource = new DataSource({
-        //         "store": this.caListGridData,
-        //         "paginate": false
-        //     });
-        //     // todo : need to remove
-        //     setTimeout(() => {
-        //         this.updatePivotDataSource();
-        //         this.setPivotGridConfig();
-        //     }, 100);
-        // } else {
-        //     this.refreshData();
-        // }
-
         if (!listNullOrEmpty(this.domain.getCurrentGridResults()) && this.domain.getCurrentGridResults().length > this.domain.currentCaRecordIndex) {
             //Check the lock status
             this.checkRecordLockStatus(this.domain.getCurrentGridResults()[this.domain.currentCaRecordIndex].casn);
