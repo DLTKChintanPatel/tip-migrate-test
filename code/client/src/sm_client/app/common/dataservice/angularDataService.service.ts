@@ -13602,4 +13602,9 @@ saveOrUpdateAccessControlModule(params) {
     getLatestManufacturingPlan(params: ManufacturingPlanRequestDTO) {
         return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/getLatestManufacturingPlan', params);
     }
+
+    findCustomElementsPagination(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElementsPagination', params).pipe(map(response => response.body));
+    }
+
 }
