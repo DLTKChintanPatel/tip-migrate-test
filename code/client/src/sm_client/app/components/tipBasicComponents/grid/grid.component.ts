@@ -51,6 +51,7 @@ export class GridComponent implements OnInit, OnChanges {
 	onHeaderSelectionChangedFunc?: Function;
 	performTaskAfterQueryFunc?: Function;
 	selectionOnGoing: boolean = false;
+	isListGrid: boolean;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
 	
 
@@ -266,6 +267,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 	getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams): TipGridConfig<T> {
 		const {  dataSource, gridContainer, gridHelper, isListGrid, isMultiSelect } = params;
+		this.isListGrid = isListGrid;
 		if (params.onHeaderSelectionChangedFunc) {
 			this.onHeaderSelectionChangedFunc = params.onHeaderSelectionChangedFunc;
 		}
@@ -785,7 +787,7 @@ export class GridComponent implements OnInit, OnChanges {
                     params.exportingData = !!this.isExporting;
                     params.requireTotalCount = true;
                     return queryFunc(params).then((response => {
-						const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take;
+						const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && this.isListGrid;
 						this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
 						return response;
 					}))

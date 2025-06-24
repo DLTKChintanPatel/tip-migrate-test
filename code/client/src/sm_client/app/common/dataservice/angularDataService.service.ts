@@ -13610,4 +13610,8 @@ saveOrUpdateAccessControlModule(params) {
     getLatestManufacturingPlan(params: ManufacturingPlanRequestDTO) {
         return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/getLatestManufacturingPlan', params);
     }
+
+    getLoginIdListWithPagination(params: FindFormLoginIdRequestDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdListWithPagination', params).pipe(map(response => response.body));
+    }
 }
