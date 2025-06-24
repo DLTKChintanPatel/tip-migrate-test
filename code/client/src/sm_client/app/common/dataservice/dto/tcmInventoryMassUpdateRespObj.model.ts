@@ -16,4 +16,6 @@ export interface TcmInventoryMassUpdateRespObj {
     remainingContainerQty?: number;
     storageLifeExpirationDate?: string;
     remainingHandlingLifeMinutes?: number;
+	dateOfInvManRecShi: string | Date;
+   	shelfLifeCalcDateType: string;
 }

@@ -7,6 +7,7 @@
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
@@ -34,7 +35,7 @@
 				<textField>
 					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315"/>
 					<textElement textAlignment="Center">
-						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
 				</textField>
@@ -54,7 +55,7 @@
 						<printWhenExpression><![CDATA[new Boolean($P{ncCreatePredispDataSource} != null)]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Create / Predisposition"]]></textFieldExpression>
 				</textField>
@@ -85,7 +86,7 @@
 						<printWhenExpression><![CDATA[new Boolean($P{ncDispositionDataSource} != null)]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Disposition"]]></textFieldExpression>
 				</textField>
@@ -115,7 +116,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
 				</textField>
@@ -136,7 +137,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Cause / Corrective Action"]]></textFieldExpression>
 				</textField>
@@ -167,7 +168,7 @@
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Closure"]]></textFieldExpression>
 				</textField>
@@ -189,7 +190,7 @@
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Action History"]]></textFieldExpression>
 				</textField>
@@ -206,7 +207,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
 				</textField>

@@ -223,7 +223,18 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrderDesc',
                 "allowEditing": true,
-                "caption":   lang.STEP_ORDER_DESCRIPTION
+                "caption":   lang.STEP_ORDER_DESCRIPTION,
+                "editorOptions": {
+                    onValueChanged: function(args) {
+                        // Clone the row if we haven't already
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        }
+                        // Set the edited state immediately
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    }
+                }
             },
             {
                 "alignment": 'center', //can edit
@@ -1060,8 +1071,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
             if (self.opRecordedEdited) {
                 self.isAutoSaving = true;
-                self.saveStepRelation(e.selectedRowsData[0]);
-               
+                self.saveStepRelation(e.selectedRowsData[0]);   
             } else {
                 self.updateSelectedData(e.selectedRowsData[0], self);
                 self.loadAssignedSerialNumbersForOperationStep();
@@ -1096,7 +1106,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             $log.info('onEditingStart', e);
             if (!this.allowGridUpdate() || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
-            || this.isStepOnHold(e.key, false) || (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")  // to do
+            || this.isStepOnHold(e.key, false)   // commenting out this condition for TFS 2319894 (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")
             || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N") || (e.column.dataField === "stepQty" && e.key && e.key.operationStatus != 'W')) {
                 e.cancel = true;
             }
