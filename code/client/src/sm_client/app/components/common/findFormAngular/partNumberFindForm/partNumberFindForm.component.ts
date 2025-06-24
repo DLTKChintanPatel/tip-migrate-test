@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -11,9 +11,7 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/ap
 import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
@@ -21,7 +19,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
   templateUrl: './partNumberFindForm.html'
 })
 
-export class PartNumberFindFormComponent implements OnInit {
+export class PartNumberFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PartNumberFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
@@ -52,8 +50,8 @@ export class PartNumberFindFormComponent implements OnInit {
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
-    ngOnInit(): void {
-        this.prepareGridInfo()
+    ngAfterViewInit(): void {
+        this.prepareGridInfo();
     }
 
     loadAuxillaryData() {
@@ -74,31 +72,8 @@ export class PartNumberFindFormComponent implements OnInit {
     }
 
     getGridConfig (gridContainer: string): TipGridConfig<GItemMaster> {
-        // const gridConfig = new FindFormGridUtils()
-		// 					.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
-        
-         const gridConfig = new FindFormGridUtils()
-                                        .getDefaultGridConfigWithPagination(
-                                            this.prepareGetGridConfigParams(gridContainer), 
-                                            this.getGridColumns(), 
-                                            this.multiSelect, 
-                                            this.clickPartNumberOkFunction.bind(this),
-                                            undefined,
-                                            {
-                                                messageDialogBoxService: this.messageDialogBoxService,
-                                                lang: this.lang,
-                                                getFindFormGridComponent: () => this.findFormGridComponent
-                                            }
-                                        );
-        // gridConfig.onExporting = (e) => {
-        //     // Set the grid component's isExporting flag
-        //     this.findFormGridComponent.dataGrid.isExporting = true;
-    
-        //     // Call the standard export handler but don't use its isExporting callback
-        //     GridHelper.handleExporting(e, (value) => {
-        //         this.findFormGridComponent.dataGrid.isExporting = value;
-        //     });
-        // };
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+            this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
 
 		return gridConfig;
     }

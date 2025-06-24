@@ -1330,7 +1330,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             params.risnList = [];
             params.risnList.push(this.domain.currentSelectedRI.risn);
         } else if (this.processReport.reportOption == "selectedRi") {
-            let selectedRows = this.domain.allSelectedListRows;
+            let selectedRows = this.domain.getAllSelectedListRows();
             params.risnList = selectedRows.map(item => item.risn);
         } else {
             params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);

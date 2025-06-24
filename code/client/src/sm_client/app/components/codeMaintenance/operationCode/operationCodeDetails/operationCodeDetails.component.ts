@@ -32,6 +32,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
 import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../../../utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
 	selector: 'operation-code-details',
     templateUrl: './operationCodeDetails.html'
@@ -119,7 +120,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     parentScope: OperationCodeDetailsComponent;
     moduleType: string;
 
-    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain ) {
+    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
+        operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, 
+        uiRouter: UIRouter, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
         super("operationCodeDetails", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
    
         super.activate();
@@ -158,6 +161,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self1.initializeVariables();
+            if (self1.domain?.currentSelectedOperationRecord?.goperationPk) {
+                self1.lockStatusCheck(self1.domain.currentSelectedOperationRecord.goperationPk, self1.notificationService, self1.domain);
+            }
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             self1.saveData();
@@ -167,6 +173,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_OPERATION_CODE', () => {
             self1.createNewOperationCode();
+        });
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.screenIsViewOnly = true;
+        });
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         this.nmpOptions = [ {
             "id":   '',
@@ -207,6 +220,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.gridHelperRequiredTools = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.operationCodeRequiredToolsGrid.getGridInstance());
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
        
+        if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
+            this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+        }
     }
 
     getCommonOperationMethods() {
@@ -706,6 +722,10 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             && this.operationRecord.planNumber != null && !this.isNew ) {
             this.operationRecord.planApprovalStatus = "NEW";
         }
+
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+            this.lockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+        }
     }
 
     operationMethodChanged () {
@@ -743,6 +763,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     cancelChanges () {
+        if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+            this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+        }
         this.operationRecord = lodash.cloneDeep(this.originalOperationRecord);
         this.domain.currentSelectedOperationRecord = this.operationRecord;
         this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex] = this.operationRecord;
@@ -794,6 +817,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationCodeDetailsService.saveOrUpdateOperationCodeData( params ).subscribe( data => {
             if ( data.message == "NO_DATA_CHANGES" ) {
                 this.isDataModified = false;
+                if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPkgoperationPk, this.domain);
+                }
             } else if ( data.message ) {
                 this.warningMessage = this.getWarnMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -810,6 +836,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 this.domain.saveDataDisable = true;
                 this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
                 this.domain.createNewDisable = false;
+                if (this.isNew) {
+                    this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                } else {
+                    this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                }
                 this.isNew = false;
                 this.updateIsApprovalStatus();
                 this.updateOperationRevisionForTemplates(this.operationRecord);
@@ -863,18 +894,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     updateOperationCodeGridData () {
         if ( this.operationRecord.revision > 1 ) {
-            if ( this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0 ) {
-                let rowIndex = this.domain.operationCodeGridData.indexOf( this.domain.currentSelectedOperationRecord );
-                if ( rowIndex > -1 ) {
-                    this.domain.operationCodeGridData[rowIndex] = this.operationRecord;
-                }
-            }
-            if ( this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0 ) {
-                let rowIndex = this.domain.currentOperationCodeGridResults.indexOf( this.domain.currentSelectedOperationRecord );
-                if ( rowIndex > -1 ) {
-                    this.domain.currentOperationCodeGridResults[rowIndex] = this.operationRecord;
-                }
-            }
+            this.updateOperationGridLists(this.operationRecord);
         } else if ( this.operationRecord.revision == 1 ) {
             this.domain.operationCodeGridData.push( this.operationRecord );
         }
@@ -898,8 +918,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     routeCodeFindFormGridClickOK ( routeCodeSelectedRow ) {
         this.operationRecord.routeCode = routeCodeSelectedRow[0].routeCode;
-        this.isDataModified = true;
-        this.domain.saveDataDisable = false;
+        this.dataModified();
     }
 
 
@@ -913,12 +932,21 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
-                  }
+                }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
                 this.saveData();
+                if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                }
                 break;
         }
         return true;

@@ -531,7 +531,8 @@ public class ReportService {
             zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
             return;
         }
-        byte[] fileBuff = new byte[1024]; //Need to be dynamic
+        // Optimized buffer size to reduce CPU spikes - increased from 1KB to 64KB
+        byte[] fileBuff = new byte[64 * 1024];
         for(int i=0; i<filesInTopFolder.length; i++) {
             if(filesInTopFolder[i].isDirectory()) {
                 convertToZipIncludingSubFolders(filesInTopFolder[i], zipOut, topLevelTempFolderPath);

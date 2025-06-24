@@ -20,18 +20,18 @@ import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/wor
 import { MdRoutingComponent } from '../mdRouting.component';
 import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingQueryService } from './mdRoutingQuery.service';
+import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 
 @Component({
     selector: 'md-routing-query',
     templateUrl: './mdRoutingQuery.html',
 })
-export class MdRoutingQueryComponent extends BaseComponentController implements OnInit, OnDestroy  {
+export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy  {
     domain: MdRoutingDomain;
     angularDataService: AngularDataService;
     mdRoutingQueryService: MdRoutingQueryService;
     queryData: any;
     active: boolean;
-    usingChildren: boolean;
     workCenterMRUValues: any;
     queryRouteType: any;
     mdRoutingComponent: MdRoutingComponent;
@@ -56,7 +56,7 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
         this.queryData = {};
         this.queryRouteType = {};
         this.active = true;
-        this.usingChildren = false;
+        this.domain.usingChildren = false;
         this.mdRoutingComponent = mdRoutingComponent;
        // this.findFormLoaded = {};
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
@@ -136,28 +136,32 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
             "skillLevel":       this.queryData.skillLevel ? this.queryData.skillLevel.toUpperCase() : "",
             "rStatus":          (this.active == true ? "A" : "I"),
             "planNumber":       this.queryData.planNumber,
-            "queryLbu":         this.usingChildren,
+            "queryLbu":         this.domain.usingChildren,
             "planRevision":     this.queryData.planRevision,
             "partNumber":       this.queryData.partNumber,
-            "partRevision":     this.queryData.partRevision
+            "partRevision":     this.queryData.partRevision,
+           // "allowMaxRecordsLimit": true  // ✅ ADD: Enable max records limit check
         };
-        this.angularDataService.getRoutingList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
-                $log.info('routingList: ', data);
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal("#generalRoutingWarningModal");
-                } else {
-                    this.domain.routingList = data.routeList;
-                    this.domain.active = this.active;
-                    this.domain.selectedRoutingIndex = -1;
-                    this.domain.selectedRouting = null;
-                    this.domain.gridSettings = {};
-                    this.domain.routingData = {};
-                    this.domain.emptyHeader();
-                    this.mdRoutingComponent.navigateToListTab();
-                }
-            });
+        
+        // ✅ CRITICAL FIX: Store query params in domain for pagination use
+        this.domain.queryData = { ...params };
+        console.log("🎯 mdRoutingQuery: Stored queryData for pagination:", this.domain.queryData);
+        
+        // ✅ FIX: Don't call the API here - let the list component handle it
+        // The query component should only set up the parameters and navigate to list
+        this.domain.routingList = []; // Clear existing data
+        this.domain.active = this.active;
+        this.domain.selectedRoutingIndex = -1;
+        this.domain.selectedRouting = null;
+        this.domain.gridSettings = {};
+        this.domain.routingData = {};
+        this.domain.emptyHeader();
+        
+        // ✅ ADD: Reset grid state for fresh query (like itemMaster)
+        this.domain.resetGridStateForFreshQuery();
+        console.log("🎯 mdRoutingQuery: Fresh query executed - will auto-select first row");
+        this.domain.gridStateInfo.listQueryInitiated = true;
+        this.mdRoutingComponent.navigateToListTab();
     }
 
     clearRouting() {
@@ -165,7 +169,7 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
         self.queryData = {};
         self.queryRouteType = {};
         self.active = true;
-        self.usingChildren = false;
+        self.domain.usingChildren = false;
     }
 
     openNcNumber() {

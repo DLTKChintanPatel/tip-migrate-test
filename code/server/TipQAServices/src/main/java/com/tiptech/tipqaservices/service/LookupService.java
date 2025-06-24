@@ -794,6 +794,37 @@ public class LookupService {
         return response;
     }
 
+    public FindFormProjectListResponseDTO getProjectCodesPerModuleWithPagination(FindFormProjectListRequestDTO req) {
+        FindFormProjectListResponseDTO response = new FindFormProjectListResponseDTO();
+        Map<String, String> loadOptions = req.getLoadOptions();
+        int skip = 0;
+        int take = Integer.MAX_VALUE;
+        boolean requireTotalCount = false;
+
+        if (loadOptions != null) {
+            if (loadOptions.containsKey("skip")) {
+                skip = Integer.parseInt(loadOptions.get("skip"));
+            }
+            if (loadOptions.containsKey("take")) {
+                take = Integer.parseInt(loadOptions.get("take"));
+            }
+            if (loadOptions.containsKey("requireTotalCount")) {
+                requireTotalCount = Boolean.parseBoolean(loadOptions.get("requireTotalCount"));
+            }
+        }
+        req.setSkipRows((long) skip);
+        req.setTakeRows((long) take);
+        req.setRequireTotalCount(requireTotalCount);
+        AcIdsBum aRecord = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        FindFormProjectListResponseDTO result = projectDAO.getProjectCodesPerModuleWithPagination(businessUnits, req, userInfo.getLoginId(), aRecord.getProjectAccess());
+        response.setProjectList(result.getProjectList());
+         if (requireTotalCount) {
+            response.setTotalCount(result.getTotalCount());
+        }
+        return response;
+    }
+
     public FindFormPoListResponseDTO getPoNumberPerModule(FindFormPoListRequestDTO req) {
         FindFormPoListResponseDTO response = new FindFormPoListResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
@@ -847,6 +878,32 @@ public class LookupService {
                 .filter(e -> loginIdSet.add(e.getLoginId()))
                 .collect(Collectors.toList());
         response.setLoginIdList(distinctLoginId);
+        return response;
+    }
+
+    public FindFormLoginIdResponseDTO getLoginIdListWithPagination(FindFormLoginIdRequestDTO req) {
+        FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
+        List<String> businessUnits = new ArrayList();
+        if(req.isIncludeMBURecord()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits.add(req.getBusinessUnit());
+        }
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = businessUnitRecord != null && "T".equals(businessUnitRecord.getActivateSupplierBySiteCode());
+        Map<Long, List<FindFormLoginIdDTO>> resultMap = userDAO.getLoginIdListWithPagination(req, businessUnits, activeBySiteCode, req.getLoadOptions(), req.getExportingData());
+        List<FindFormLoginIdDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<FindFormLoginIdDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+        Set<String> loginIdSet = new HashSet<>();
+        response.setLoginIdList(resultList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
         return response;
     }
 
@@ -1057,6 +1114,24 @@ public class LookupService {
                     req,
                     businessUnits);
         response.setReceiverList(receiverList);
+        return response;
+    }
+
+    public FindFormReceiverResponseDTO getReceiverListWithPagination(FindFormReceiverRequestDTO req) {
+        FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        Map<Long, List<RiRecord>> resultMap = riRecordDAO.getReceiverListWithPagination(req, businessUnits, req.getLoadOptions(), req.getExportingData());
+        List<RiRecord> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<RiRecord>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+        response.setReceiverList(resultList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
         return response;
     }
 

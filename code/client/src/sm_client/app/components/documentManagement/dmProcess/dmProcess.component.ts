@@ -49,6 +49,7 @@ import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/l
 import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
 import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
 import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
+import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -88,6 +89,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     @ViewChild(DmSubscriptionComponent) set dmSubscriptionComponentInit(element: DmSubscriptionComponent) {
         this.dmSubscriptionComponent.componentSetter(element);
     }
+
+    @ViewChild('dmNavBar') dmNavBar: TipNavigationBarComponent;
 
     focusId: string = "";
     dmProcessValid: any = {};
@@ -298,7 +301,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == "OBS" ? true : false;
                 this.documentObsoletedClickRestore();
                 if (this.domain.getPwadmin().alwObsoleteDocPrint != "T") {
-                    this.firstRecord();
+                    this.dmNavBar.firstRecord();
                     let data = {
                         "params": this.domain.lastQuery
                     };
@@ -421,7 +424,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.createDm.docRev = this.createDm.docRev.toUpperCase();
             hideModal('#DmRevisionSelect');
             this.selectFiles();
-            this.domain.dmCreating = false;
         } else {
             this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
             this.showWarningMessage("DM_REVISION_NOT_FORMATTED_CORRECTLY");
@@ -1282,38 +1284,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return disable;
     }
 
-    // isEditingRecord () {
-    //     return (this.domain.dmResults && (this.domain.dmCreating));
-    // }
-
     allowPrev(): boolean {
-        return (this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex > 0);
+        return this.domain.saveDataDisable;
     }
 
     allowNext(): boolean {
-        return (this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < (this.domain.getCurrentGridResults().length - 1));
+        return this.domain.saveDataDisable;
     }
-
-    prevRecord(): void {
-        this.domain.currentDmRecordIndex--;
-        this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    }
-
-    nextRecord(): void {
-        this.domain.currentDmRecordIndex++;
-        this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    }
-
-    firstRecord(): void {
-        this.domain.currentDmRecordIndex = 0;
-        this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    }
-
-    lastRecord(): void {
-        this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-        this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    }
-
     selectDMGridRow(index: number): void {
         this.domain.currentDmRecordIndex = index;
         this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
@@ -1775,4 +1752,22 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 );
             });
     }
+
+    hidden(): boolean {
+       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.documentmanagement.dmprocess.dmlist';
+	}
+
+    navigateNcRecord(data): void {
+        this.selectNcGridRow(data)
+    }
+
+    selectNcGridRow(data): void {
+        if (data.index > -1) {
+            this.unlockDm();
+            this.domain.currentDmRecordIndex = data.index;
+            this.domain.selectedListRow = null;
+            this.listGridSelect(this.domain.getListGridHeaderPageResults()[data.index]);
+        }
+    }
+
 }

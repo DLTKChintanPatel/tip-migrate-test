@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.RiTime;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
@@ -55,8 +56,10 @@ import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
+import com.tiptech.tipqadatamodel.enums.ReceivingInspectionRecordColumns;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -85,10 +88,12 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -97,6 +102,9 @@ import static java.util.Objects.isNull;
 public class ReceivingDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(ReceivingDAO.class);
+
+    private static final String COMMA_DELIMITER = ",";
+    private static final String NEW_LINE_SEPARATOR = "\n";
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -112,6 +120,12 @@ public class ReceivingDAO extends BaseDAO {
 
     @Autowired
     private CustomerDAO customerDAO;
+
+    @Autowired
+    private PaginationUtilDAO paginationUtilDAO;
+
+    @Autowired
+    private ExportLicenseDAO exportLicenseDAO;
 
     @Transactional
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
@@ -1401,17 +1415,346 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2, String rStatus, int limit) throws Exception {
-        List<ReceivingInspectionRecordDTO> results = new ArrayList<>();
+    public Map<Long, List<ReceivingInspectionRecordDTO>> queryRiListPagination(List<String> buList, QueryOptionsDTO qOptions, String def1, String def2, String customer, String rStatus,
+                                                                  Map<String, String> loadOptions, Boolean exportingData, String loginId, String skippable) {
+        Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = new HashMap<>();
+        Session session = sessionFactory.getCurrentSession();
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
 
+        if(loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
+
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        if (loadOptions.containsKey("filter")) {
+            Map<String, Map<String,String>> columnMapping = ReceivingInspectionRecordColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("With  "+ NEW_LINE_SEPARATOR);
+        CteQueryResponseDTO businessUnitsCte = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+        sql.append(businessUnitsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
+        sql.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "IP_RECORD", "PART_NUMBER", false, businessUnitsCte.getCteName());
+        sql.append(itemMasterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
+        sql.append(securityGroupCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+        sql.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
+        sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        CteQueryResponseDTO finalRiListCTE = new CteQueryResponseDTO();
+        CteQueryResponseDTO initialInspectionListCTE = getBaseSelectionRIListCTE("InitialRIListCTE", lockString, qOptions, def1, def2, buList.get(0), customer, rStatus, filterString);
+        sql.append(initialInspectionListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        finalRiListCTE = initialInspectionListCTE;
+
+        if(!qOptions.getSelects().isEmpty() && qOptions.getSelects().stream()
+                .anyMatch(dto -> "RI_TRANSACT_SN".equals(dto.getSelectAs()))){
+            CteQueryResponseDTO deduplicatedRiListCTE = getDeduplicatedRIListCTE("DeduplicatedRIListCTE", initialInspectionListCTE.getCteName());
+            sql.append(deduplicatedRiListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            finalRiListCTE = deduplicatedRiListCTE;
+        }
+
+        if(skippable != null) {
+            CteQueryResponseDTO skippableFilteredRiListCTE = getRiListAfterSkippableFilteringCTE("SkippableFilteredRIListCTE", lockString, finalRiListCTE.getCteName(), skippable);
+            sql.append(skippableFilteredRiListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            finalRiListCTE = skippableFilteredRiListCTE;
+        }
+
+
+
+
+
+        CteQueryResponseDTO exportUnrestrictedInspectionListCte = getRiListAfterFilteringExportUnrestrictedCTE(lockString, finalRiListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
+                securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
+
+        sql.append(exportUnrestrictedInspectionListCte.getQueryString() + NEW_LINE_SEPARATOR);
+        finalRiListCTE = exportUnrestrictedInspectionListCte;
+
+        final String queryAlias = "PR";
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalRiListCTE.getCteName(), queryAlias));
+
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append(" ORDER BY " + queryAlias + ".RI_RECORD_PK DESC \n");
+        } else {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = ReceivingInspectionRecordColumns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
+                sql.append("\n");
+            }
+        }
+
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+        logger.debug("queryRIList: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+
+        query.setParameter("busUnit", buList.get(0));
+        query.setParameter("businessUnit", buList.get(0));
+        query.setParameterList("buList", buList);
+
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        query.setParameter("loginId", loginId);
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<ReceivingInspectionRecordDTO> records = new ArrayList<>();
+        Date d = dateUtils.getCurrentUTCDate();
+        for(Object item[] : queryResponse) {
+            ReceivingInspectionRecordDTO newRec = arrayToRIRecord( item, qOptions.getSelects(), d );
+            records.add( newRec );
+        }
+
+        totalCount = records.size() > 0 ? records.get(0).getTotalCount() : 0;
+        resultMap.put(totalCount, records);
+
+        return  resultMap;
+    }
+
+    public CteQueryResponseDTO getBaseSelectionRIListCTE(String cteName, String lockString, QueryOptionsDTO qOptions,  String def1, String def2, String businessUnit, String customer, String rStatus, String filterString) {
         String defVal = def1 == null ? "N/A" : def1;
         String defRevVal = def2 == null ? "N/A" : def2;
+        RiSetupResponseDTO riSetup = getRiSetup(businessUnit);
 
         List<SelectDTO> selects = qOptions.getSelects();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" " + cteName + " AS (\n");
 
-        RiSetupResponseDTO riSetup = getRiSetup(buList.get(0));
+        riSelect( sql );
 
-        StringBuilder sql = new StringBuilder(6144);
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        sql.append("FROM RI_RECORD \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER " + lockString + "  ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN AC_IDS " + lockString + "  ON AC_IDS.LOGINID = RI_RECORD.INSP_BY \n");
+        sql.append("LEFT JOIN RI_PO_LINE_ITEM " + lockString + "  ON RI_PO_LINE_ITEM.PO_NUMBER = RI_RECORD.PO_NUMBER \n");
+        sql.append("    AND RI_PO_LINE_ITEM.PO_LINE = RI_RECORD.LINE_NUMBER \n");
+        sql.append("    AND RI_PO_LINE_ITEM.RELEASE_NUM = RI_RECORD.RELEASE_NUM \n");
+        sql.append("    AND RI_PO_LINE_ITEM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_VENDOR " + lockString + "  ON G_VENDOR.V_NUMBER = RI_RECORD.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN RI_MASTER " + lockString + "  ON (RI_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER) \n");
+        sql.append("    AND (RI_MASTER.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
+        sql.append("    AND (RI_MASTER.R_STATUS = 'A') \n");
+        if(riSetup.getRiSetup().getIgnorePartRev().equals("T")){
+            sql.append("    AND ( (RI_MASTER.PART_REVISION = '").append(defRevVal).append("')) \n");
+        } else{
+            sql.append("    AND ( (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) ) \n");
+        }
+        sql.append("    AND ( (RI_MASTER.MANUFACTURER = RI_RECORD.MANUFACTURER) \n");
+        sql.append("      OR (RI_RECORD.MANUFACTURER IS NULL AND RI_MASTER.MANUFACTURER = '").append(defVal).append("')) \n");
+        sql.append("    AND ( (RI_MASTER.SUPPLIER = RI_RECORD.SUPPLIER)\n");
+        sql.append("      OR ( (RI_RECORD.SUPPLIER IS NULL) AND (RI_MASTER.SUPPLIER = '").append(defVal).append("'))) \n");
+        sql.append("    AND (   (RI_MASTER.SITE_CODE = RI_RECORD.SITE_CODE) \n");
+        sql.append("      OR ( (RI_RECORD.SITE_CODE IS NULL) AND (RI_MASTER.SITE_CODE = '").append(defVal).append("'))) \n");
+        sql.append("    AND ( RI_MASTER.USE_AS_SKIP_LOT = 'T' ) \n");
+        sql.append("LEFT JOIN RI_SKIP_LOT_TMPL ON (RI_SKIP_LOT_TMPL.PART_GROUP = RI_RECORD.PART_GROUP) \n");
+        sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
+        sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
+        sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
+        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
+        sql.append("LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = RI_RECORD.CUSTOMER_NUMBER) \n");
+        sql.append("    AND (G_CUSTOMER.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
+
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+
+        if(!isNullorEmpty(rStatus) && "I".equals(rStatus)) {
+            sql.append("WHERE RI_RECORD.R_STATUS = 'I' \n");
+        } else {
+            sql.append("WHERE RI_RECORD.R_STATUS = 'A' \n");
+        }
+        sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sql.append("    AND (RI_RECORD.CUSTOMER_NUMBER = :customer) \n");
+        }
+        //37429/37789 - Find out if query criterias has RECEIVER number
+        boolean hasReceiver = false;
+        for(String crit : qOptions.getCriteria()) {
+            if(crit.contains("RI_RECORD.RECEIVER_NUM =")) {
+                sql.append("AND \n");
+                hasReceiver = true;
+                break;
+            }
+        }
+
+        for(String crit : qOptions.getCriteria()) {
+            if(hasReceiver) {
+                //37429/37789 - If querying by receiver number then ignore all other criteria except Project Control criteria
+                if(crit.contains("RI_RECORD.RECEIVER_NUM =") || crit.contains("RI_RECORD.WDS_PROJECT IN") ) {
+                    crit = crit.replace("AND RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
+                    crit = crit.replace("OR RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
+                    sql.append(crit);
+                    sql.append("\n");
+                }
+            } else {
+                sql.append(crit);
+                sql.append("\n");
+            }
+        }
+        if (!filterString.isEmpty()) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+        sql.append(")");
+
+        logger.debug( "getListRI: " + sql.toString() );
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    /**
+     * Creates a CTE to deduplicate RI records based on RI_RECORD_PK and RI_TRANSACT_SN.
+     * This method handles the deduplication of receiving inspection records by ensuring
+     * only one record is returned for each unique combination of RI_RECORD_PK and RI_TRANSACT_SN.
+     *
+     * @param cteName The name for the CTE
+     * @param sourceCte The source CTE to deduplicate
+     * @return A CteQueryResponseDTO containing the SQL for the deduplication CTE
+     */
+    public CteQueryResponseDTO getDeduplicatedRIListCTE(String cteName, String sourceCte) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" ").append(cteName).append(" AS (\n");
+        sql.append("    SELECT PR.* FROM (\n");
+        sql.append("        SELECT t.*, \n");
+
+        // Use ROW_NUMBER() to identify duplicates based on RI_RECORD_PK and RI_TRANSACT_SN
+        sql.append("               ROW_NUMBER() OVER (PARTITION BY t.RI_RECORD_PK, t.RI_TRANSACT_SN \n");
+        sql.append("                               ORDER BY t.RI_RECORD_PK) AS RN \n");
+
+        sql.append("        FROM ").append(sourceCte).append(" t \n");
+        sql.append("    ) PR \n");
+        sql.append("    WHERE PR.RN = 1 \n");
+        sql.append(")\n");
+
+        CteQueryResponseDTO response = new CteQueryResponseDTO();
+        response.setCteName(cteName);
+        response.setQueryString(sql.toString());
+        return response;
+    }
+
+    /**
+     * Creates a CTE that filters RI records based on calculated skippable status.
+     * 
+     * This method implements the same skippable calculation logic as found in the arrayToRiRecord method
+     * (lines 1990-2025) but performs the filtering at the database level for better performance.
+     * 
+     * Skippable Logic Summary:
+     * - Only records with inspection status 'W' (Waiting) can be skippable
+     * - Record must have USE_AS_SKIP_LOT = 'T' 
+     * - Must meet ALL three criteria:
+     *   1. Skip Frequency: Either no lots skipped yet with frequency set, or current skipped < required frequency
+     *   2. Qualification: Either qual lots completed >= required, or no qualification requirements
+     *   3. Time Override: Either no time limits set, or current date minus override days < last inspection
+     * 
+     * @param cteName The name for this CTE
+     * @param lockString Database lock hint (unused in this CTE but kept for consistency)
+     * @param sourceCte The name of the source CTE to filter from
+     * @param skippable The skippable value to filter by ('T' for skippable, 'F' for non-skippable)
+     * @return CteQueryResponseDTO containing the CTE name and SQL query string
+     */
+    public CteQueryResponseDTO getRiListAfterSkippableFilteringCTE(String cteName, String lockString, String sourceCte, String skippable) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" ").append(cteName).append(" AS ( \n");
+        sql.append("    SELECT * \n");
+        sql.append("    FROM ").append(sourceCte).append(" t ").append(lockString).append(" \n");
+        sql.append("    WHERE ( \n");
+        
+        // Calculate skippable flag based on inspection skip lot logic
+        // This mirrors the logic from arrayToRiRecord method (lines 1990-2025)
+        sql.append("        CASE \n");
+        sql.append("            WHEN t.INSP_STATUS = 'W' THEN \n");
+        sql.append("                CASE \n");
+        sql.append("                    WHEN t.USE_AS_SKIP_LOT = 'T' AND \n");
+        
+        // CONDITION 1: Skip frequency criteria
+        sql.append("                         ((COALESCE(t.LOTS_SKIPPED, 0) = 0 AND COALESCE(t.SKIP_FREQUENCY, 0) > 0) \n");
+        sql.append("                          OR (t.LOTS_SKIPPED IS NOT NULL AND t.SKIP_FREQUENCY IS NOT NULL AND t.LOTS_SKIPPED < t.SKIP_FREQUENCY)) AND \n");
+        
+        // CONDITION 2: Qualification requirements  
+        sql.append("                         ((t.QUAL_LOTS_COMPL IS NOT NULL AND t.QUAL_LOTS_REQ IS NOT NULL AND t.QUAL_LOTS_COMPL >= t.QUAL_LOTS_REQ) \n");
+        sql.append("                          OR (t.QUAL_LOTS_COMPL IS NULL AND (t.QUAL_LOTS_REQ IS NULL OR t.QUAL_LOTS_REQ = 0))) AND \n");
+        
+        // CONDITION 3: Time-based override criteria
+        sql.append("                         ((t.LAST_INSPECTION IS NULL OR t.OVERRIDE_DAYS IS NULL OR \n");
+        
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            // For SQL Server: use DATEADD to subtract override days from current date
+            sql.append("                           DATEADD(day, -t.OVERRIDE_DAYS, GETDATE()) < t.LAST_INSPECTION)) \n");
+        } else {
+            // For Oracle: use SYSDATE arithmetic to subtract override days
+            sql.append("                           SYSDATE - t.OVERRIDE_DAYS < t.LAST_INSPECTION)) \n");
+        }
+        
+        // Return 'T' if all conditions are met, 'F' otherwise
+        sql.append("                    THEN 'T' \n");
+        sql.append("                    ELSE 'F' \n");
+        sql.append("                END \n");
+        // Non-waiting records are never skippable
+        sql.append("            ELSE 'F' \n");
+        sql.append("        END \n");
+        
+        // Filter to only return records matching the requested skippable status
+        sql.append("    ) = '").append(skippable).append("' \n");
+        sql.append(") \n");
+
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    private void riSelect(StringBuilder sql){
         sql.append("SELECT DISTINCT RI_RECORD.RECEIVER_NUM, \n");               // 0
         sql.append("  RI_RECORD.RISN, \n");
         sql.append("  RI_RECORD.INSP_ORIGIN, \n");
@@ -1516,352 +1859,254 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RECORD.BUSINESS_UNIT, \n");
         sql.append("  RI_RECORD.RECEIPT_NUM, \n");
         sql.append("  G_CUSTOMER.CUSTOMER_NAME \n");
-        // handle selection additions here
-        for(SelectDTO s : selects) {
-            sql.append(", \n");
-            sql.append(s.getDbField());
-            sql.append(" AS ");
-            sql.append(s.getSelectAs());
+        return ;
+    }
+
+    private ReceivingInspectionRecordDTO arrayToRIRecord ( Object item[], List<SelectDTO> selects, Date d) {
+        ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
+        int i = 0;
+        dto.setReceiverNum((String)item[i++]);                                              // 0
+        dto.setRisn(((BigDecimal)item[i++]).longValue());
+        dto.setInspOrigin((String)item[i++]);
+        dto.setInspStatus((String)item[i++]);
+        dto.setInspPriority((String)item[i++]);
+        dto.setPartNumber((String)item[i++]);                                               // 5
+        if (item[i] != null) {
+            dto.setLotQty((BigDecimal)item[i]);
         }
-        sql.append(" \n");
-
-        sql.append("FROM RI_RECORD \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("LEFT JOIN AC_IDS ON AC_IDS.LOGINID = RI_RECORD.INSP_BY \n");
-        sql.append("LEFT JOIN RI_PO_LINE_ITEM ON RI_PO_LINE_ITEM.PO_NUMBER = RI_RECORD.PO_NUMBER \n");
-        sql.append("    AND RI_PO_LINE_ITEM.PO_LINE = RI_RECORD.LINE_NUMBER \n");
-        sql.append("    AND RI_PO_LINE_ITEM.RELEASE_NUM = RI_RECORD.RELEASE_NUM \n");
-        sql.append("    AND RI_PO_LINE_ITEM.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = RI_RECORD.SUPPLIER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("LEFT JOIN RI_MASTER ON (RI_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER) \n");
-        sql.append("    AND (RI_MASTER.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
-        sql.append("    AND (RI_MASTER.R_STATUS = 'A') \n");
-        if(riSetup.getRiSetup().getIgnorePartRev().equals("T")){
-            sql.append("    AND ( (RI_MASTER.PART_REVISION = '").append(defRevVal).append("')) \n");
-        } else{
-            sql.append("    AND ( (RI_MASTER.PART_REVISION = RI_RECORD.PART_REVISION) ) \n");
+        i++;
+        dto.setPartCriticalityCode((String)item[i++]);
+        dto.setPartFamily((String)item[i++]);
+        dto.setSupplier((String)item[i++]);
+        dto.setSiteCode((String)item[i++]);                                                 // 10
+        dto.setSupplierPartNumber((String)item[i++]);
+        dto.setManufacturer((String)item[i++]);
+        dto.setMfgPartNumber((String)item[i++]);
+        dto.setMfgCageCode((String)item[i++]);
+        if (item[i] != null) {
+            dto.setDueDate((Date)item[i]);                                                  // 15
         }
-        sql.append("    AND ( (RI_MASTER.MANUFACTURER = RI_RECORD.MANUFACTURER) \n");
-        sql.append("      OR (RI_RECORD.MANUFACTURER IS NULL AND RI_MASTER.MANUFACTURER = '").append(defVal).append("')) \n");
-        sql.append("    AND ( (RI_MASTER.SUPPLIER = RI_RECORD.SUPPLIER)\n");
-        sql.append("      OR ( (RI_RECORD.SUPPLIER IS NULL) AND (RI_MASTER.SUPPLIER = '").append(defVal).append("'))) \n");
-        sql.append("    AND (   (RI_MASTER.SITE_CODE = RI_RECORD.SITE_CODE) \n");
-        sql.append("      OR ( (RI_RECORD.SITE_CODE IS NULL) AND (RI_MASTER.SITE_CODE = '").append(defVal).append("'))) \n");
-        sql.append("    AND ( RI_MASTER.USE_AS_SKIP_LOT = 'T' ) \n");
-        sql.append("LEFT JOIN RI_SKIP_LOT_TMPL ON (RI_SKIP_LOT_TMPL.PART_GROUP = RI_RECORD.PART_GROUP) \n");
-        sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
-        sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
-        sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
-        sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RI_RECORD.WDS_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
-        sql.append("LEFT JOIN G_CUSTOMER ON (G_CUSTOMER.CUSTOMER_NUMBER = RI_RECORD.CUSTOMER_NUMBER) \n");
-        sql.append("    AND (G_CUSTOMER.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
+        i++;
+        dto.setUnitOfMeasure((String)item[i++]);
+        dto.setPoNumber((String)item[i++]);
+        if (item[i] != null) {
+            dto.setReleaseNum(((BigDecimal)item[i]).longValue());
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setLineNumber(((BigDecimal)item[i]).longValue());
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setPurchPrice((BigDecimal)item[i]);                                         // 20
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setReceiptLine(((BigDecimal)item[i]).longValue());
+        }
+        i++;
+        dto.setInspBy((String)item[i++]);
+        if (item[i] != null) {
+            dto.setDateInsp((Date)item[i]);
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setQtyAccepted((BigDecimal)item[i]);
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setQtyRejected((BigDecimal)item[i]);                                        // 25
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setQtyMrb((BigDecimal)item[i]);
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setQtyScrap((BigDecimal)item[i]);
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setQtyDestroyed((BigDecimal)item[i]);
+        }
+        i++;
+        dto.setFactoryCode((String)item[i++]);
+        dto.setCountry((String)item[i++]);                                                  // 30
+        dto.setCountryOfMelt((String)item[i++]);
+        dto.setWorkOrder((String)item[i++]);
+        if (item[i] != null) {
+            dto.setStepOrder(((BigDecimal)item[i]).longValue());
+        }
+        i++;
+        dto.setStepOrderDesc((String)item[i++]);
+        dto.setLocation((String)item[i++]);                                                 // 35
+        dto.setPartBuyer((String)item[i++]);
+        dto.setWarehouse((String)item[i++]);
+        if (item[i] != null) {
+            dto.setDateCompleted((Date)item[i]);
+        }
+        i++;
+        dto.setWdsProject((String)item[i++]);
+        dto.setContract((String)item[i++]);                                                 // 40
+        dto.setPartRevision((String)item[i++]);
+        if (item[i] != null) {
+            dto.setQtyOpen((BigDecimal)item[i]);
+        }
+        i++;
+        dto.setInspRequired((String)item[i++]);
+        if (item[i] != null) {
+            dto.setDateRec((Date)item[i]);
+        }
+        i++;
+        if (item[i] != null) {
+            dto.setTimeSpent(((BigDecimal)item[i]).longValue());                             // 45
+        }
+        i++;
+        dto.setCommRefNum((String)item[i++]);
+        dto.setPartGroup((String)item[i++]);
+        dto.setCurrentOperation((String)item[i++]);
+        dto.setCurrentOperDesc((String)item[i++]);
+        dto.setHostOrderNumber((String)item[i++]);                                          // 50
+        dto.setIsSerialized((String)item[i++]);
+        if (item[i] != null) {
+            dto.setSrcDateInserted((Date)item[i]);
+        }
+        i++;
+        dto.setIitype((String)item[i++]);
+        dto.setStartedBy((String)item[i++]);
+        dto.setWhoModified((String)item[i++]);                                              // 55
+        dto.setAutoReceiver((String)item[i++]);
+        dto.setProgramCode((String)item[i++]);
+        dto.setReinspect((String)item[i++]);
+        dto.setHasInspectorAttach((String)item[i++]);
+        dto.setArdNumber((String)item[i++]);                                                // 60
+        if (item[i] != null) {
+            dto.setDateCreated((Date)item[i]);
+        }
+        i++;
+        dto.setSalesOrderNumber((String)item[i++]);
+        dto.setSalesOrderLineNumber((String)item[i++]);
+        dto.setCustomerNumber((String)item[i++]);
+        dto.setHostOrganization((String)item[i++]);                                         // 65
+        if (item[i] != null) {
+            dto.setSrcsn(((BigDecimal)item[i]).longValue());
+        }
+        i++;
+        dto.setIsLotControlled((String)item[i++]);
 
-        for(String join : qOptions.getJoins()) {
-            sql.append(join);
-            sql.append("\n");
+        String useAsSkipLot = (String)item[i++];
+        Long lotsSkipped = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
+        i++;
+        Long skipFrequency = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;    // 70
+        i++;
+        Long qualLotsCompl = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
+        i++;
+        Long qualLotsReq = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
+        i++;
+        Date lastInspection = item[i] != null ? (Date)item[i] : null;
+        i++;
+        Long overrideDays = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
+        i++;
+        String forceFonNextR = (String)item[i++];                                           // 75
+        String useAsFirstRcpt = (String)item[i++];
+        Date firstDate = item[i] != null ? (Date)item[i] : null;
+        i++;
+        Long tSkipFreq = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
+        i++;
+        Long tQualLotsReq = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
+        i++;
+        String first = (String)item[i++];                                                   // 80
+        String last = (String)item[i++];
+        dto.setInspByName((StringUtils.isNotEmpty(first) ? first : "") + (StringUtils.isNotEmpty(first) ? " " : "") + (StringUtils.isNotEmpty(last) ? last : ""));
+        dto.setPartDesc((String)item[i++]);
+        dto.setPartIsOnHold((String)item[i++]);
+        dto.setContractHeader((String)item[i++]);
+        if (item[i] != null) {
+            dto.setContractLineItem(((BigDecimal)item[i]).longValue());                     // 85
+        }
+        i++;
+        dto.setPriorityRating((String)item[i++]);
+        dto.setVname((String)item[i++]);
+        if (item[i] != null) {
+            dto.setShelfLifeExpire((Date)item[i]);
+        }
+        i++;
+        dto.setSrCategory((String) item[i++]);
+        Long riRecordPk = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;       // 90
+        i++;
+        dto.setProprietary((String) item[i++]);
+        dto.setCountryCode((String) item[i++]);
+        dto.setWhoResp((String) item[i++]);
+        dto.setDateSourceInspDue((Date) item[i++]);
+        dto.setModelNumber((String)item[i++]);                                              // 95
+        dto.setDateApproved((Date)item[i++]);
+        dto.setApprovedBy((String)item[i++]);
+        dto.setrStatus((String)item[i++]);
+        dto.setWdsProjectDesc((String)item[i++]);
+        dto.setPurchasingUom((String) item[i++]);                                           // 100
+        dto.setBusinessUnit((String) item[i++]);
+        dto.setReceiptNum((String) item[i++]);
+        dto.setCustomerName((String) item[i++]);
+        // additional fields
+        List<CustomDataDTO> additionalFields = new ArrayList<>();
+        for (SelectDTO s: selects) {
+            CustomDataDTO data = new CustomDataDTO();
+            data.setName(s.getSelectAs());
+            data.setDisplayName(s.getDisplayKey());
+            data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], dto.getBusinessUnit()));
+            i++;
+            additionalFields.add(data);
+        }
+        dto.setAdditionalFields(additionalFields);
+
+        if(!isNull(item[i])){
+            dto.setTotalCount(((Number) item[i]).longValue());
         }
 
-        if(!isNullorEmpty(rStatus) && "I".equals(rStatus)) {
-            sql.append("WHERE RI_RECORD.R_STATUS = 'I' \n");
-        } else {
-            sql.append("WHERE RI_RECORD.R_STATUS = 'A' \n");
-        }
-        sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
-        if(!isNull(customer) && !customer.isEmpty()) {
-            sql.append("    AND (RI_RECORD.CUSTOMER_NUMBER = :customer) \n");
-        }
-        //37429/37789 - Find out if query criterias has RECEIVER number
-        boolean hasReceiver = false;
-        for(String crit : qOptions.getCriteria()) {
-            if(crit.contains("RI_RECORD.RECEIVER_NUM =")) {
-                sql.append("AND \n");
-                hasReceiver = true;
-                break;
-            }
+        boolean skipQualified = false;
+        LocalDateTime now = LocalDateTime.ofInstant(d.toInstant(), ZoneId.systemDefault());
+        if(useAsSkipLot != null) {
+            skipQualified = ((lotsSkipped == null && skipFrequency != null && skipFrequency.longValue() > 0)
+                    || (lotsSkipped != null && skipFrequency != null && lotsSkipped.longValue() < skipFrequency.longValue())) && ((qualLotsCompl != null && qualLotsReq != null && qualLotsCompl.longValue() >= qualLotsReq.longValue())
+                    || (qualLotsCompl == null && (qualLotsReq == null || qualLotsReq.longValue() == 0))) && ((lastInspection == null || overrideDays == null || now.minusDays(overrideDays).isBefore(LocalDateTime.ofInstant(lastInspection.toInstant(), ZoneId.systemDefault()))));
         }
 
-        for(String crit : qOptions.getCriteria()) {
-            if(hasReceiver) {
-                //37429/37789 - If querying by receiver number then ignore all other criteria except Project Control criteria
-                if(crit.contains("RI_RECORD.RECEIVER_NUM =") || crit.contains("RI_RECORD.WDS_PROJECT IN") ) {
-                    crit = crit.replace("AND RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
-                    crit = crit.replace("OR RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
-                    sql.append(crit);
-                    sql.append("\n");
-                }
-            } else {
-                sql.append(crit);
-                sql.append("\n");
-            }
-        }
-
-        sql.append(" ORDER BY RI_RECORD.RI_RECORD_PK \n");
-
-        logger.debug("queryRiList: " + sql.toString());
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        if(limit > 0L) {
-            query.setMaxResults(limit);
-        }
-
-        query.setParameter("busUnit", buList.get(0));
-        query.setParameterList("buList", buList);
-        if(!isNull(customer) && !customer.isEmpty()) {
-            query.setParameter("customer", customer);
-        }
-
-        Map<String, List> vars = qOptions.getLists();
-        for(String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for(String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
-        }
-
-        List<Object[]> queryResponse = query.list();
-        Date d = dateUtils.getCurrentUTCDate();
-        for(Object[] item : queryResponse) {
-            ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
-            int i = 0;
-            dto.setReceiverNum((String)item[i++]);                                              // 0
-            dto.setRisn(((BigDecimal)item[i++]).longValue());
-            dto.setInspOrigin((String)item[i++]);
-            dto.setInspStatus((String)item[i++]);
-            dto.setInspPriority((String)item[i++]);
-            dto.setPartNumber((String)item[i++]);                                               // 5
-            if (item[i] != null) {
-                dto.setLotQty((BigDecimal)item[i]);
-            }
-            i++;
-            dto.setPartCriticalityCode((String)item[i++]);
-            dto.setPartFamily((String)item[i++]);
-            dto.setSupplier((String)item[i++]);
-            dto.setSiteCode((String)item[i++]);                                                 // 10
-            dto.setSupplierPartNumber((String)item[i++]);
-            dto.setManufacturer((String)item[i++]);
-            dto.setMfgPartNumber((String)item[i++]);
-            dto.setMfgCageCode((String)item[i++]);
-            if (item[i] != null) {
-                dto.setDueDate((Date)item[i]);                                                  // 15
-            }
-            i++;
-            dto.setUnitOfMeasure((String)item[i++]);
-            dto.setPoNumber((String)item[i++]);
-            if (item[i] != null) {
-                dto.setReleaseNum(((BigDecimal)item[i]).longValue());
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setLineNumber(((BigDecimal)item[i]).longValue());
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setPurchPrice((BigDecimal)item[i]);                                         // 20
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setReceiptLine(((BigDecimal)item[i]).longValue());
-            }
-            i++;
-            dto.setInspBy((String)item[i++]);
-            if (item[i] != null) {
-                dto.setDateInsp((Date)item[i]);
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setQtyAccepted((BigDecimal)item[i]);
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setQtyRejected((BigDecimal)item[i]);                                        // 25
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setQtyMrb((BigDecimal)item[i]);
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setQtyScrap((BigDecimal)item[i]);
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setQtyDestroyed((BigDecimal)item[i]);
-            }
-            i++;
-            dto.setFactoryCode((String)item[i++]);
-            dto.setCountry((String)item[i++]);                                                  // 30
-            dto.setCountryOfMelt((String)item[i++]);
-            dto.setWorkOrder((String)item[i++]);
-            if (item[i] != null) {
-                dto.setStepOrder(((BigDecimal)item[i]).longValue());
-            }
-            i++;
-            dto.setStepOrderDesc((String)item[i++]);
-            dto.setLocation((String)item[i++]);                                                 // 35
-            dto.setPartBuyer((String)item[i++]);
-            dto.setWarehouse((String)item[i++]);
-            if (item[i] != null) {
-                dto.setDateCompleted((Date)item[i]);
-            }
-            i++;
-            dto.setWdsProject((String)item[i++]);
-            dto.setContract((String)item[i++]);                                                 // 40
-            dto.setPartRevision((String)item[i++]);
-            if (item[i] != null) {
-                dto.setQtyOpen((BigDecimal)item[i]);
-            }
-            i++;
-            dto.setInspRequired((String)item[i++]);
-            if (item[i] != null) {
-                dto.setDateRec((Date)item[i]);
-            }
-            i++;
-            if (item[i] != null) {
-                dto.setTimeSpent(((BigDecimal)item[i]).longValue());                             // 45
-            }
-            i++;
-            dto.setCommRefNum((String)item[i++]);
-            dto.setPartGroup((String)item[i++]);
-            dto.setCurrentOperation((String)item[i++]);
-            dto.setCurrentOperDesc((String)item[i++]);
-            dto.setHostOrderNumber((String)item[i++]);                                          // 50
-            dto.setIsSerialized((String)item[i++]);
-            if (item[i] != null) {
-                dto.setSrcDateInserted((Date)item[i]);
-            }
-            i++;
-            dto.setIitype((String)item[i++]);
-            dto.setStartedBy((String)item[i++]);
-            dto.setWhoModified((String)item[i++]);                                              // 55
-            dto.setAutoReceiver((String)item[i++]);
-            dto.setProgramCode((String)item[i++]);
-            dto.setReinspect((String)item[i++]);
-            dto.setHasInspectorAttach((String)item[i++]);
-            dto.setArdNumber((String)item[i++]);                                                // 60
-            if (item[i] != null) {
-                dto.setDateCreated((Date)item[i]);
-            }
-            i++;
-            dto.setSalesOrderNumber((String)item[i++]);
-            dto.setSalesOrderLineNumber((String)item[i++]);
-            dto.setCustomerNumber((String)item[i++]);
-            dto.setHostOrganization((String)item[i++]);                                         // 65
-            if (item[i] != null) {
-                dto.setSrcsn(((BigDecimal)item[i]).longValue());
-            }
-            i++;
-            dto.setIsLotControlled((String)item[i++]);
-
-            String useAsSkipLot = (String)item[i++];
-            Long lotsSkipped = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
-            i++;
-            Long skipFrequency = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;    // 70
-            i++;
-            Long qualLotsCompl = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
-            i++;
-            Long qualLotsReq = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
-            i++;
-            Date lastInspection = item[i] != null ? (Date)item[i] : null;
-            i++;
-            Long overrideDays = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
-            i++;
-            String forceFonNextR = (String)item[i++];                                           // 75
-            String useAsFirstRcpt = (String)item[i++];
-            Date firstDate = item[i] != null ? (Date)item[i] : null;
-            i++;
-            Long tSkipFreq = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
-            i++;
-            Long tQualLotsReq = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;
-            i++;
-            String first = (String)item[i++];                                                   // 80
-            String last = (String)item[i++];
-            dto.setInspByName((StringUtils.isNotEmpty(first) ? first : "") + (StringUtils.isNotEmpty(first) ? " " : "") + (StringUtils.isNotEmpty(last) ? last : ""));
-            dto.setPartDesc((String)item[i++]);
-            dto.setPartIsOnHold((String)item[i++]);
-            dto.setContractHeader((String)item[i++]);
-            if (item[i] != null) {
-                dto.setContractLineItem(((BigDecimal)item[i]).longValue());                     // 85
-            }
-            i++;
-            dto.setPriorityRating((String)item[i++]);
-            dto.setVname((String)item[i++]);
-            if (item[i] != null) {
-                dto.setShelfLifeExpire((Date)item[i]);
-            }
-            i++;
-            dto.setSrCategory((String) item[i++]);
-            Long riRecordPk = item[i] != null ? ((BigDecimal)item[i]).longValue() : null;       // 90
-            i++;
-            dto.setProprietary((String) item[i++]);
-            dto.setCountryCode((String) item[i++]);
-            dto.setWhoResp((String) item[i++]);
-            dto.setDateSourceInspDue((Date) item[i++]);
-            dto.setModelNumber((String)item[i++]);                                              // 95
-            dto.setDateApproved((Date)item[i++]);
-            dto.setApprovedBy((String)item[i++]);
-            dto.setrStatus((String)item[i++]);
-            dto.setWdsProjectDesc((String)item[i++]);
-            dto.setPurchasingUom((String) item[i++]);                                           // 100
-            dto.setBusinessUnit((String) item[i++]);
-            dto.setReceiptNum((String) item[i++]);
-            dto.setCustomerName((String) item[i++]);
-            // additional fields
-            List<CustomDataDTO> additionalFields = new ArrayList<>();
-            for (SelectDTO s: selects) {
-                CustomDataDTO data = new CustomDataDTO();
-                data.setName(s.getSelectAs());
-                data.setDisplayName(s.getDisplayKey());
-                data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], dto.getBusinessUnit()));
-                i++;
-                additionalFields.add(data);
-            }
-            dto.setAdditionalFields(additionalFields);
-            boolean skipQualified = false;
-            LocalDateTime now = LocalDateTime.ofInstant(d.toInstant(), ZoneId.systemDefault());
-            if(useAsSkipLot != null) {
-                skipQualified = ((lotsSkipped == null && skipFrequency != null && skipFrequency.longValue() > 0)
-                        || (lotsSkipped != null && skipFrequency != null && lotsSkipped.longValue() < skipFrequency.longValue())) && ((qualLotsCompl != null && qualLotsReq != null && qualLotsCompl.longValue() >= qualLotsReq.longValue())
-                        || (qualLotsCompl == null && (qualLotsReq == null || qualLotsReq.longValue() == 0))) && ((lastInspection == null || overrideDays == null || now.minusDays(overrideDays).isBefore(LocalDateTime.ofInstant(lastInspection.toInstant(), ZoneId.systemDefault()))));
-            }
-
-            String skippable = "F";
-            if("W".equals(dto.getInspStatus())) {
-                // master data?
-                if("T".equals(useAsSkipLot) && skipQualified) {
-                    skippable = "T";
-                } else if(tSkipFreq != null || tQualLotsReq != null) {
-                    lotsSkipped = Long.valueOf(0);
-                    skipFrequency = tSkipFreq != null ? tSkipFreq : Long.valueOf(0);
-                    qualLotsCompl = Long.valueOf(0);
-                    qualLotsReq = tQualLotsReq != null ? tQualLotsReq : Long.valueOf(0);
-                } else {
-                    lotsSkipped = Long.valueOf(0);
-                    skipFrequency = Long.valueOf(0);
-                    qualLotsCompl = Long.valueOf(0);
-                    qualLotsReq = Long.valueOf(0);
-                }
+        String skippable = "F";
+        if("W".equals(dto.getInspStatus())) {
+            // master data?
+            if("T".equals(useAsSkipLot) && skipQualified) {
+                skippable = "T";
+            } else if(tSkipFreq != null || tQualLotsReq != null) {
+                lotsSkipped = Long.valueOf(0);
+                skipFrequency = tSkipFreq != null ? tSkipFreq : Long.valueOf(0);
+                qualLotsCompl = Long.valueOf(0);
+                qualLotsReq = tQualLotsReq != null ? tQualLotsReq : Long.valueOf(0);
             } else {
                 lotsSkipped = Long.valueOf(0);
                 skipFrequency = Long.valueOf(0);
                 qualLotsCompl = Long.valueOf(0);
                 qualLotsReq = Long.valueOf(0);
             }
-            dto.setLotsSkipped(lotsSkipped);
-            dto.setSkipFrequency(skipFrequency);
-            dto.setQualLotsCompl(qualLotsCompl);
-            dto.setQualLotsReq(qualLotsReq);
-            dto.setSkippable(skippable);
-            dto.setUseAsFirstRcpt(useAsFirstRcpt);
-            dto.setFirstDate(firstDate);
-            dto.setForceFOnNextR(forceFonNextR);
-            dto.setRiRecordPk(riRecordPk);
-            results.add(dto);
+        } else {
+            lotsSkipped = Long.valueOf(0);
+            skipFrequency = Long.valueOf(0);
+            qualLotsCompl = Long.valueOf(0);
+            qualLotsReq = Long.valueOf(0);
         }
+        dto.setLotsSkipped(lotsSkipped);
+        dto.setSkipFrequency(skipFrequency);
+        dto.setQualLotsCompl(qualLotsCompl);
+        dto.setQualLotsReq(qualLotsReq);
+        dto.setSkippable(skippable);
+        dto.setUseAsFirstRcpt(useAsFirstRcpt);
+        dto.setFirstDate(firstDate);
+        dto.setForceFOnNextR(forceFonNextR);
+        dto.setRiRecordPk(riRecordPk);
 
-        return results;
+        return dto;
     }
+
+
 
     @Transactional
     public List<PoLineClauseCodeRelationDTO> getPoLineClauseCodes(List<String> buList, String poNumber, Long poLine, Long releaseNum) {
@@ -2126,6 +2371,22 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         return result;
+    }
+
+    public CteQueryResponseDTO getRiListAfterFilteringExportUnrestrictedCTE(String lockString, String riListResultCte,
+                                                                            String itemMasterInfoCte, String exportControlActiveCte, String securityGroupCte, String countryCodesByLoginIdCte, String exportLicenseCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        String cteName = "RiListAfterFilteringExportUnrestrictedCte";
+        sql.append(" " + cteName + " AS ( \n");
+        sql.append("    SELECT riRecord.* \n");
+        sql.append("    FROM " + riListResultCte + " riRecord " + lockString + "\n");
+        sql.append("    LEFT JOIN " + itemMasterInfoCte + " IMI " + lockString + " ON (riRecord.PART_NUMBER = IMI.PART_NUMBER) \n");
+        sql.append("    CROSS APPLY " + exportControlActiveCte + " ECA " + lockString + " \n");
+        sql.append("    WHERE  1 = 1 \n");
+        // apply export control and proprietary logic
+        sql.append(" AND " + exportLicenseDAO.filterExportUnrestrictedQueryString(lockString, "IMI",
+                exportControlActiveCte, securityGroupCte, countryCodesByLoginIdCte, exportLicenseCte));
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
     @Transactional

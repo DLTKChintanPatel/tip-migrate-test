@@ -26,6 +26,11 @@ import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/d
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { dateToFrmtDate } from "../../utils/dateUtils";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { Observable } from "rxjs";
+import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
+import { ChListResponseDTO } from "../../common/dataservice/dto/chListResponseDTO.model";
+import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
+import { ChTypeReportListsResponseDTO } from "../../common/dataservice/dto/chTypeReportListsResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -102,11 +107,11 @@ export class ComplaintHandlingService {
         return this.angularDataService.saveAndCleanupCh(params, cleanup).pipe(map(response => response.body));
     }
 
-    getChTypeReportLists(params: BusinessUnitOnlyRequestDTO) {
+    getChTypeReportLists(params: BusinessUnitOnlyRequestDTO): Observable<ChTypeReportListsResponseDTO> {
         return this.angularDataService.getChTypeReportLists(params).pipe(map(response => response.body));
     }
 
-    getChRecord(params: ChRecordGetRequestDTO) {
+    getChRecord(params: ChRecordGetRequestDTO): Observable<ComplaintHandlingDTO> {
         return this.angularDataService.getChRecord(params).pipe(map(response => response.body));
     }
 
@@ -144,6 +149,10 @@ export class ComplaintHandlingService {
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
         return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(response => response.body));
+    }
+    
+    queryChList(params: QueryRequestDTO): Observable<ChListResponseDTO> {
+        return this.angularDataService.queryChList(params).pipe(map(response => response.body));
     }
 
     getChTypeListGridColumns ( lang: Map<string, string> ): TipGridColumn[] {

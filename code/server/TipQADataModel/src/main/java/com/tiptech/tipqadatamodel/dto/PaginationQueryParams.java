@@ -1,0 +1,223 @@
+package com.tiptech.tipqadatamodel.dto;
+
+import org.hibernate.query.NativeQuery;
+
+import java.util.Map;
+import java.util.function.BinaryOperator;
+import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
+
+/**
+ * Parameter class to encapsulate all arguments for PaginationUtilDAO#executePaginationQuery method.
+ * This class provides a cleaner interface and reduces method signature complexity.
+ */
+public class PaginationQueryParams {
+    
+    private QueryOptionsDTO qOptions;
+    private Map<String, String> loadOptions;
+    private Boolean exportingData;
+    private CteQueryResponseDTO baseCte;
+    private String defaultOrderByColumn;
+    private Map<String, Map<String, String>> columnMapping;
+    private UnaryOperator<String> filterClauseModifier;
+    private UnaryOperator<String> sortClauseModifier;
+    private ExportRestrictionConfig exportRestrictionConfig;
+    private BinaryOperator<String> additionalFilterApplier;
+    private Consumer<NativeQuery<Object[]>> queryParametersSetter;
+
+    /**
+     * Configuration class for export restriction parameters
+     */
+    public static class ExportRestrictionConfig {
+        private String pnSourceTable;
+        private String pnColumn;
+        private boolean useOrigBu;
+
+        public ExportRestrictionConfig(String pnSourceTable, String pnColumn, boolean useOrigBu) {
+            this.pnSourceTable = pnSourceTable;
+            this.pnColumn = pnColumn;
+            this.useOrigBu = useOrigBu;
+        }
+
+        public String getPnSourceTable() {
+            return pnSourceTable;
+        }
+
+        public void setPnSourceTable(String pnSourceTable) {
+            this.pnSourceTable = pnSourceTable;
+        }
+
+        public String getPnColumn() {
+            return pnColumn;
+        }
+
+        public void setPnColumn(String pnColumn) {
+            this.pnColumn = pnColumn;
+        }
+
+        public boolean isUseOrigBu() {
+            return useOrigBu;
+        }
+
+        public void setUseOrigBu(boolean useOrigBu) {
+            this.useOrigBu = useOrigBu;
+        }
+    }
+
+    // Builder pattern for easier object construction
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private PaginationQueryParams params = new PaginationQueryParams();
+
+        public Builder qOptions(QueryOptionsDTO qOptions) {
+            params.qOptions = qOptions;
+            return this;
+        }
+
+        public Builder loadOptions(Map<String, String> loadOptions) {
+            params.loadOptions = loadOptions;
+            return this;
+        }
+
+        public Builder exportingData(Boolean exportingData) {
+            params.exportingData = exportingData;
+            return this;
+        }
+
+        public Builder baseCte(CteQueryResponseDTO baseCte) {
+            params.baseCte = baseCte;
+            return this;
+        }
+
+        public Builder defaultOrderByColumn(String defaultOrderByColumn) {
+            params.defaultOrderByColumn = defaultOrderByColumn;
+            return this;
+        }
+
+        public Builder columnMapping(Map<String, Map<String, String>> columnMapping) {
+            params.columnMapping = columnMapping;
+            return this;
+        }
+
+        public Builder filterClauseModifier(UnaryOperator<String> filterClauseModifier) {
+            params.filterClauseModifier = filterClauseModifier;
+            return this;
+        }
+
+        public Builder sortClauseModifier(UnaryOperator<String> sortClauseModifier) {
+            params.sortClauseModifier = sortClauseModifier;
+            return this;
+        }
+
+        public Builder exportRestrictionConfig(String pnSourceTable, String pnColumn, boolean useOrigBu) {
+            params.exportRestrictionConfig = new ExportRestrictionConfig(pnSourceTable, pnColumn, useOrigBu);
+            return this;
+        }
+
+        public Builder additionalFilterApplier(BinaryOperator<String> additionalFilterApplier) {
+            params.additionalFilterApplier = additionalFilterApplier;
+            return this;
+        }
+
+        public Builder queryParametersSetter(Consumer<NativeQuery<Object[]>> queryParametersSetter) {
+            params.queryParametersSetter = queryParametersSetter;
+            return this;
+        }
+
+        public PaginationQueryParams build() {
+            return params;
+        }
+    }
+
+    // Getters and Setters
+    public QueryOptionsDTO getqOptions() {
+        return qOptions;
+    }
+
+    public void setqOptions(QueryOptionsDTO qOptions) {
+        this.qOptions = qOptions;
+    }
+
+    public Map<String, String> getLoadOptions() {
+        return loadOptions;
+    }
+
+    public void setLoadOptions(Map<String, String> loadOptions) {
+        this.loadOptions = loadOptions;
+    }
+
+    public Boolean getExportingData() {
+        return exportingData;
+    }
+
+    public void setExportingData(Boolean exportingData) {
+        this.exportingData = exportingData;
+    }
+
+    public CteQueryResponseDTO getBaseCte() {
+        return baseCte;
+    }
+
+    public void setBaseCte(CteQueryResponseDTO baseCte) {
+        this.baseCte = baseCte;
+    }
+
+    public String getDefaultOrderByColumn() {
+        return defaultOrderByColumn;
+    }
+
+    public void setDefaultOrderByColumn(String defaultOrderByColumn) {
+        this.defaultOrderByColumn = defaultOrderByColumn;
+    }
+
+    public Map<String, Map<String, String>> getColumnMapping() {
+        return columnMapping;
+    }
+
+    public void setColumnMapping(Map<String, Map<String, String>> columnMapping) {
+        this.columnMapping = columnMapping;
+    }
+
+    public UnaryOperator<String> getFilterClauseModifier() {
+        return filterClauseModifier;
+    }
+
+    public void setFilterClauseModifier(UnaryOperator<String> filterClauseModifier) {
+        this.filterClauseModifier = filterClauseModifier;
+    }
+
+    public UnaryOperator<String> getSortClauseModifier() {
+        return sortClauseModifier;
+    }
+
+    public void setSortClauseModifier(UnaryOperator<String> sortClauseModifier) {
+        this.sortClauseModifier = sortClauseModifier;
+    }
+
+    public ExportRestrictionConfig getExportRestrictionConfig() {
+        return exportRestrictionConfig;
+    }
+
+    public void setExportRestrictionConfig(ExportRestrictionConfig exportRestrictionConfig) {
+        this.exportRestrictionConfig = exportRestrictionConfig;
+    }
+
+    public BinaryOperator<String> getAdditionalFilterApplier() {
+        return additionalFilterApplier;
+    }
+
+    public void setAdditionalFilterApplier(BinaryOperator<String> additionalFilterApplier) {
+        this.additionalFilterApplier = additionalFilterApplier;
+    }
+
+    public Consumer<NativeQuery<Object[]>> getQueryParametersSetter() {
+        return queryParametersSetter;
+    }
+
+    public void setQueryParametersSetter(Consumer<NativeQuery<Object[]>> queryParametersSetter) {
+        this.queryParametersSetter = queryParametersSetter;
+    }
+}

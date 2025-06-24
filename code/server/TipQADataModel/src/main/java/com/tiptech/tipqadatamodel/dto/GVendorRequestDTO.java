@@ -18,6 +18,7 @@ public class GVendorRequestDTO {
     private String reportOption;
     private boolean includeRatingHistory;
     private boolean includeAllInOneReport;
+    private String smListJson;
 
     public GVendorRequestDTO() {
     }
@@ -69,7 +70,15 @@ public class GVendorRequestDTO {
     public void setIncludeAllInOneReport(boolean includeAllInOneReport) {
         this.includeAllInOneReport = includeAllInOneReport;
     }
-    
+
+    public String getSmListJson() {
+        return smListJson;
+    }
+
+    public void setSmListJson(String smListJson) {
+        this.smListJson = smListJson;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getVnumber() == null) {
@@ -81,7 +90,4 @@ public class GVendorRequestDTO {
         
         return result;
     }
-    
-    
-    
 }

@@ -24,6 +24,8 @@ import { DmApprovalsModule } from "./dmApprovals/dmApprovals.module";
 import { DmReleaseModule } from "./dmRelease/dmRelease.module";
 import { DmWhereUsedModule } from "./dmWhereUsed/dmWhereUsed.module";
 import { DmActionHistoryModule } from "./dmActionHistory/dmActionHistory.module";
+import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+
 
 @NgModule({
   imports: [
@@ -49,6 +51,7 @@ import { DmActionHistoryModule } from "./dmActionHistory/dmActionHistory.module"
     DmApprovalsModule,
     DmWhereUsedModule,
     DmActionHistoryModule,
+    TipNavigationBarModule,
     UIRouterModule.forChild({
       states: [
         dmProcessState

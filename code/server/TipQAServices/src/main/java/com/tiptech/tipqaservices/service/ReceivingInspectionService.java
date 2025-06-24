@@ -1281,12 +1281,6 @@ public class ReceivingInspectionService {
         RIListResponseDTO response = new RIListResponseDTO();
         String skippable = req.getSkippable();
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
 
         RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());//BAD
 
@@ -1397,42 +1391,35 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus(), maxplus);
-        if (!tlist.isEmpty() && max > 0 && tlist.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
-        // clear duplicates
-        List<ReceivingInspectionRecordDTO> deDupList = new LinkedList<>();
-        Map<Pair<Long, Long>, Integer> pkSnSet = new HashMap<>();
-        int idx = 0;
-        for(ReceivingInspectionRecordDTO item : tlist) {
-            Long riTransactSn = 0L;
-            if (item.getAdditionalFields().size() >= 7 && "RI_TRANSACT_SN".equals(item.getAdditionalFields().get(6).getName()) && item.getAdditionalFields().get(6).getCustomValue() != null) {
-                riTransactSn = Long.parseLong(item.getAdditionalFields().get(6).getCustomValue().toString());
-            }
-            Pair<Long, Long> riTransactSnSet = new Pair<>(item.getRiRecordPk(), riTransactSn);
-            if (!pkSnSet.containsKey(riTransactSnSet) ) {
-                pkSnSet.put(riTransactSnSet, idx++);
-                deDupList.add(item);
-            }
-        }
+        Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = receivingDAO.queryRiListPagination(
+                buList,
+                qOptions,
+                riSetup.getDfltKeyRelVal(),
+                riSetup.getSubstPartRev(),
+                userInfo.getRestrictCustomer(),
+                req.getrStatus(),
+                req.getLoadOptions(),
+                req.getExportingData(),
+                userInfo.getLoginId(),
+                skippable
 
-        List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
+        );
 
-        for(ReceivingInspectionRecordDTO rec : deDupList) {
-            if(skippable != null && !skippable.equals(rec.getSkippable())) {
-                continue;
-            }
-            explist.add(new ExportItemDTO<>(rec.getPartNumber(), rec.getProprietary(), rec.getCountryCode(), rec));
+        List<ReceivingInspectionRecordDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<ReceivingInspectionRecordDTO>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
         }
 
-        List<ReceivingInspectionRecordDTO> resultList = exportLicenseSvc.filterExportUnrestricted(explist);
-
-        while (max > 0 && resultList.size() > max) {
-            resultList.remove(max);
-        }
         response.setRiRecords(resultList);
+        if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
+        }
+
+
 
         return response;
     }

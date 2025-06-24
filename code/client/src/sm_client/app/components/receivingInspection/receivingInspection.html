@@ -54,10 +54,23 @@
         </button>
         <button id='receivingInspectionButton7' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
         <button id='receivingInspectionButton8' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+        
+        <!--
         <button id='receivingInspectionButton9' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button id='receivingInspectionButton10' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button id='receivingInspectionButton11' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button id='receivingInspectionButton12' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        -->
+
+         <tip-nav-bar 
+            *ngIf = "!hidden()"
+            [lang]= "vari[0]"
+            [currentGridState] = "domain.gridStateInfo"
+            [allowPrevious] = "allowPrev()"
+            [allowNext] = "allowNext()"
+            (onNavigation) = "navigationClicked($event)"
+        ></tip-nav-bar>
+
         <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndInitiateAndSaveChanges()"><i
                 class="glyphicon glyphicon-ok noMargin"></i></button>
         <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i

@@ -33,6 +33,7 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -72,7 +73,7 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
 @Injectable({
     providedIn: 'root',
   })
-export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspectionDomainEventTypes, any> implements DomainInterface{
+export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
     stateToReturn: string;
     sessionSn: number;
     isScreenReadOnly: boolean;
@@ -114,7 +115,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     associatedSubtiersIndices: any[];
     qfQuery: QueryBuilderQueryType;
     userData: any;
-    allSelectedListRows: any[];
     tipEmailReportComponent: TipEmailReportComponent;
 
     // non-traceable Result
@@ -185,6 +185,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     gridSettings: any;
+    queryBuilderUsed: boolean;
 
     constructor() {
         super();
@@ -289,6 +290,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+        this.queryBuilderUsed = false;
         this.isPendingInitialization = false;
     }
 
@@ -486,6 +488,23 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
+    }
+
+    initGridStateInfo() {
+		this.resetGridStateInfo("risn");
+    }
+
+    setSelectedListRow(selectedListRow: any): void {
+        this.currentSelectedRI = selectedListRow;
+		this.setSelectedHeaderRowIndex(this.currentRIIndex);
+    }
+
+    getSelectedListRow(): any {
+            return this.currentSelectedRI;
+    }
+
+    getAllSelectedListRows(): any[] {
+        return super.getAllSelectedListRows();
     }
 }
 
