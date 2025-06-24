@@ -17,6 +17,7 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private Long risn;
     private boolean initialize;
     private boolean preview;
+    private Boolean autoChangeStatusToStarted;
 
     private String partRevision;
     private String manufacturer;
@@ -354,5 +355,13 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setOverwriteRiData(boolean overwriteRiData) {
         this.overwriteRiData = overwriteRiData;
+    }
+    
+    public Boolean getAutoChangeStatusToStarted() {
+        return autoChangeStatusToStarted;
+    }
+
+    public void setAutoChangeStatusToStarted(Boolean autoChangeStatusToStarted) {
+        this.autoChangeStatusToStarted = autoChangeStatusToStarted;
     }
 }

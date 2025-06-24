@@ -148,7 +148,8 @@ public class SupplierRatingDAO {
                 sql.append(" null as COMM_REF, ");
                 break;
         }
-        sql.append(" VR.ACTIVITY ");
+        sql.append(" VR.ACTIVITY, ");
+        sql.append(" VRA.RI_QUALITY_ACTIVITY ");
         sql.append("\n");
         sql.append(String.format("FROM %s VR \n", targetTable));
         sql.append(String.format("LEFT OUTER JOIN SR_VENDOR_RATE_ACTIVITY VRA ON (VRA.RATE_FK = %s) \n", targetPkField));
@@ -288,6 +289,7 @@ public class SupplierRatingDAO {
         //           AND (T.BUSINESS_UNIT = 'ORA') AND (T.R_MNT = '9') AND (T.R_YR = '2017')))
         //     )
         if (!StringHelper.isNullorEmpty(request.getRiActivity())
+                || !StringHelper.isNullorEmpty(request.getRiQualityActivity())
                 || !StringHelper.isNullorEmpty(request.getRatingMonth())
                 || !StringHelper.isNullorEmpty(request.getRatingYear())) {
             StringBuilder vr = new StringBuilder(2048);
@@ -296,6 +298,9 @@ public class SupplierRatingDAO {
                     .append(" AND (T.BUSINESS_UNIT = :BUSINESS_UNIT) ");
             if (!StringHelper.isNullorEmpty(request.getRiActivity())) {
                 vr.append(" AND (A.RI_ACTIVITY = :RI_ACTIVITY) ");
+            }
+            if (!StringHelper.isNullorEmpty(request.getRiQualityActivity())) {
+                vr.append(" AND (A.RI_QUALITY_ACTIVITY = :QUALITY_ACTIVITY) ");
             }
             if (!StringHelper.isNullorEmpty(request.getRatingMonth())) {
                 vr.append(" AND (T.R_MNT = :RATE_MNT) ");
@@ -354,11 +359,15 @@ public class SupplierRatingDAO {
             query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         }
         if (!StringHelper.isNullorEmpty(request.getRiActivity())
+                || !StringHelper.isNullorEmpty(request.getRiQualityActivity())
                 || !StringHelper.isNullorEmpty(request.getRatingMonth())
                 || !StringHelper.isNullorEmpty(request.getRatingYear())) {
             query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
             if (!StringHelper.isNullorEmpty(request.getRiActivity())) {
                 query.setParameter("RI_ACTIVITY", request.getRiActivity());
+            }
+            if (!StringHelper.isNullorEmpty(request.getRiQualityActivity())) {
+                query.setParameter("QUALITY_ACTIVITY", request.getRiQualityActivity());
             }
             if (!StringHelper.isNullorEmpty(request.getRatingMonth())) {
                 query.setParameter("RATE_MNT", request.getRatingMonth());

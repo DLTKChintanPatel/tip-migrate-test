@@ -47,10 +47,13 @@
             <button id='complaintHandlingButton7' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
             <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
             <button id='complaintHandlingButton9' class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
-            <button id='complaintHandlingButton10' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button id='complaintHandlingButton11' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button id='complaintHandlingButton12' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button id='complaintHandlingButton13' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
+                [lang]="vari[0]"
+                [currentGridState]="domain.gridStateInfo"
+                [allowPrevious]="!isEditingRecord()"
+                [allowNext]="!isEditingRecord()"
+                (onNavigation)="setDataOnNavigation($event)">
+            </tip-nav-bar>
             <button id='complaintHandlingButton14' class="btn" title="New" [disabled]="!canCreate()" (click)="createCh()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <!-- <button id='complaintHandlingButton15' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
             <button id='complaintHandlingButton16' class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -347,28 +350,40 @@
                     <div class="col-sm-6">
                         <div class="tipitem margin-betn-divs">
                             <p>{{vari[0].REPORT_OPTION}}</p>
-                            <div class="row" style="margin-bottom:60px">
+                            <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='complaintHandling1' type="radio" (ngModelChange)="changeReportOption()" [disabled]="domain.rowCount > 1 || domain.rowCount == 0" [(ngModel)]="processParams.reportOption" value="selectedCh"/>
-                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_CH_DOC}}</label>
+                                    <label>
+                                        <input id='complaintHandling1' type="radio" [(ngModel)]="processParams.reportOption" 
+                                            (ngModelChange)="changeReportOption()" value="selectedCh"/>
+                                        {{vari[0].PRINT_CURRENT_RECORD}}
+                                    </label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:60px">
+                            <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='complaintHandling2' type="radio" (ngModelChange)="changeReportOption()" [(ngModel)]="processParams.reportOption" value="listOfAllCh"/>
-                                    <label>{{vari[0].PRINT_LIST_CH_DOCS_IN_QUERY}}</label>
+                                    <label>
+                                        <input id='complaintHandling2' type="radio" [(ngModel)]="processParams.reportOption" 
+                                            (ngModelChange)="changeReportOption()" value="allSelected"/>
+                                        {{vari[0].PRINT_SELECTED_CH_RECORDS}}
+                                    </label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:60px">
+                            <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='complaintHandling3' type="radio" (ngModelChange)="changeReportOption()" [(ngModel)]="processParams.reportOption" value="allInQuery"/>
-                                    <label>{{vari[0].PRINT_ALL_CH_DOCS_IN_QUERY}}</label>
+                                    <label>
+                                        <input id='complaintHandling3' type="radio" [(ngModel)]="processParams.reportOption" 
+                                            (ngModelChange)="changeReportOption()" value="allInQuery"/>
+                                        {{vari[0].PRINT_ALL_CH_RECORDS_IN_QUERY}}
+                                    </label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:5px">
+                            <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='complaintHandling4' type="radio" (ngModelChange)="changeReportOption()" [disabled]="domain.rowCount == 1 || domain.rowCount == 0" [(ngModel)]="processParams.reportOption" value="allSelected"/>
-                                    <label>{{vari[0].PRINT_SELECTED_CH_DOCS}}</label>
+                                    <label>
+                                        <input id='complaintHandling4' type="radio" [(ngModel)]="processParams.reportOption" 
+                                            (ngModelChange)="changeReportOption()" value="listOfAllCh"/>
+                                        {{vari[0].PRINT_LIST_CH_RECORDS_IN_QUERY}}
+                                    </label>
                                 </div>
                             </div>
                         </div>
@@ -379,7 +394,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
-                                        <select id='complaintHandlingDropdown1' class="form-control" [(ngModel)]="processParams.reportType"  style="width:auto; display:inline">
+                                        <select id='complaintHandlingDropdown1' class="form-control" [(ngModel)]="processParams.reportType" style="width:auto; display:inline">
                                             <option *ngFor="let typeReport of domain.typeReportList" [value]="typeReport">
                                                 {{typeReport}}
                                             </option>
@@ -391,7 +406,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label class="tipitem">{{vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
-                                        <input id='complaintHandling5' type="checkbox"  [(ngModel)]="processParams.includePopUpInformation"/>
+                                        <input id='complaintHandling5' type="checkbox" [disabled]="processParams.reportOption == 'listOfAllCh'" [(ngModel)]="processParams.includePopUpInformation"/>
                                     </div>
                                 </div>
                             </div>
@@ -399,7 +414,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label class="tipitem">{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input id='complaintHandling5' type="checkbox" [disabled]="processParams.reportOption == 'listOfAllCh'" [(ngModel)]="processParams.printAttach"/>
+                                        <input id='complaintHandling6' type="checkbox" [disabled]="processParams.reportOption == 'listOfAllCh'" [(ngModel)]="processParams.printAttach"/>
                                     </div>
                                 </div>
                             </div>
@@ -407,7 +422,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input id='complaintHandling6' type="checkbox" [(ngModel)]="processParams.headerImage"/>
+                                        <input id='complaintHandling7' type="checkbox" [(ngModel)]="processParams.headerImage"/>
                                     </div>
                                 </div>
                             </div>

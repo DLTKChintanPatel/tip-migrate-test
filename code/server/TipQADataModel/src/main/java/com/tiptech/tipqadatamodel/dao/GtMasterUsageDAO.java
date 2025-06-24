@@ -53,8 +53,10 @@ public class GtMasterUsageDAO extends BaseDAO{
         if (req.getGtUsageSn() != 0) {
             conditions.add(new QueryCondition(ConditionType.IN, "gtUsageSn", req.getGtUsageSn()));
         }
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "gtMasterUsagePk"));
 
-        List<GtMasterUsage> list = queryList(GtMasterUsage.class, conditions);
+        List<GtMasterUsage> list = queryList(GtMasterUsage.class, conditions, orderConditions);
 
         return list;
 

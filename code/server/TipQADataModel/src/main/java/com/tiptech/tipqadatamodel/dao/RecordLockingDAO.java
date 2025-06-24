@@ -26,23 +26,9 @@ public class RecordLockingDAO extends BaseDAO{
 
     final static Logger logger = LogManager.getLogger(RecordLockingDAO.class);
 
-    public Object[] determineRecordLock(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+    public Object[] determineRecordLock(long lockSN, String moduleCode, String businessUnit) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT G.LOCK_BY, G.LOCK_DATE, (\n");
-
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sql.append("    SELECT FIRSTNAME || ' ' || LASTNAME \n");
-        }else{
-            sql.append("    SELECT ISNULL(FIRSTNAME, '') + ' ' + ISNULL(LASTNAME, '') \n");
-        }
-
-        sql.append("    FROM AC_IDS \n");
-        sql.append("    WHERE LOGINID = G.LOCK_BY) \n");
-        sql.append("    AS NAME, ");
-        sql.append("    G.SESSION_ID, \n");
-        sql.append("    G.LOCK_SN, \n");
-        sql.append("    G.MODULE_CODE, \n");
-        sql.append("    G.BUSINESS_UNIT \n");
+        recordLockSelectString(sql);
         sql.append("FROM G_LOCK_FILE G \n");
         sql.append("WHERE LOCK_SN = :LOCKSN \n");
         sql.append("AND MODULE_CODE = :MODULE_CODE \n");
@@ -433,4 +419,42 @@ public class RecordLockingDAO extends BaseDAO{
 
         return isSuccess;
     }
+
+    public List<Object[]> getRecordLockListBySN(List<Long> lockSnList, String moduleCode, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        recordLockSelectString(sql);
+        sql.append("FROM G_LOCK_FILE G \n");
+        sql.append("WHERE LOCK_SN IN (:lockSnList) \n");
+        sql.append("AND MODULE_CODE = :moduleCode\n");
+        sql.append("AND BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append("AND RECORD_LOCKED = 'T'");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("lockSnList", lockSnList);
+        query.setParameter("moduleCode", moduleCode);
+        query.setParameter("businessUnitList", businessUnitList);
+        List<Object[]> lockRecord = query.list();
+        return lockRecord;
+    }
+
+    private void recordLockSelectString(StringBuilder sql) {
+        sql.append("SELECT G.LOCK_BY, G.LOCK_DATE, (\n");
+
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("    SELECT FIRSTNAME || ' ' || LASTNAME \n");
+        }else{
+            sql.append("    SELECT ISNULL(FIRSTNAME, '') + ' ' + ISNULL(LASTNAME, '') \n");
+        }
+
+        sql.append("    FROM AC_IDS \n");
+        sql.append("    WHERE LOGINID = G.LOCK_BY) \n");
+        sql.append("    AS NAME, ");
+        sql.append("    G.SESSION_ID, \n");
+        sql.append("    G.LOCK_SN, \n");
+        sql.append("    G.MODULE_CODE, \n");
+        sql.append("    G.BUSINESS_UNIT \n");
+    }
+
 }

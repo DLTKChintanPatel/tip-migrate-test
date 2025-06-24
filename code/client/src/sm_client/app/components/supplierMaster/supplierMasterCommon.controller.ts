@@ -43,7 +43,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     currentSupplier: SupplierListResultDTOExt;
     activateBySiteCode: boolean;
-    siteCodes: string[];
     currentSiteCode: string;
     customElementData: any;
     focusId: string;
@@ -54,9 +53,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     isFromSupplierCategoryUIConfig: boolean;
     angularDataService: AngularDataService;
-    smListGridData: SupplierListResultDTO[];
     zoomMemoForm: TipZoomMemoFormComponent;
-    firstLoad: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
@@ -68,7 +65,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.tipSharedService = tipSharedService;
         this.buildAccessMap();
         this.angularDataService = tipSharedService.angularDataService;
-        this.smListGridData = [];
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
     }
 
@@ -108,17 +104,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.domain.doneReturn = null;
     }
 
-    selectSupplierByIndex(index: number): void {
-        this.domain.currentRecordIndex = index;
-        let newSup = this.domain.currentGridResults[index];
-        this.setupDomainValues(newSup);
-        this.setHeaderInfo(newSup);
-        this.getSrSetupRecord(newSup).then(data => {
-            this.domain.setSrSetup(data);
-            this.domain.dispatchEvent('SUPPLIER_CHANGED');
-        });
-    }
-
     getSrSetupRecord(categoryInfo: any): Promise<SrSetup> {
         let request: SrCategoryRequestDTO = {
             "supplierCategory": categoryInfo.srCategory,
@@ -137,31 +122,12 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.domain.setSupplierReadOnly((newSup.businessUnit == this.userData.businessUnit && newSup.rStatus == 'A') ? false : true);
     }
 
-    deepCopy(arr: any): any[] {
-        var out = [];
-        for (var i = 0, len = arr.length; i < len; i++) {
-            var item = arr[i];
-            var obj = {};
-            for (var k in item) {
-                obj[k] = item[k];
-            }
-            out.push(obj);
-        }
-        return out;
-    }
-
-    getSuppliers(): void {
-        if (this.domain.smRecords) {
-            let selectedRows = this.domain.getSmRecord();
-        }
-    }
-
     //Set the header information using jQuery.
     setHeaderInfo(smRecord: SupplierListResultDTO): void {
-        $("#headerMrpStatus").text(smRecord.mrp_Status);
-        $("#headerSuppStatus").text(smRecord.supplierStatus);
-        $("#headerBusinessUnit").text(smRecord.businessUnit);
-        $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
+        $("#headerMrpStatus").text(smRecord?.mrp_Status ?? "");
+        $("#headerSuppStatus").text(smRecord?.supplierStatus ?? "");
+        $("#headerBusinessUnit").text(smRecord?.businessUnit ?? "");
+        $("#headerLastReceipt").text(smRecord?.lastReceipt ?? "");
     }
 
     navigateToFirstAvailable(params: SupplierListResultDTO): void {
@@ -180,15 +146,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
         // tabs as well
     }
 
-    getCurrentIndex(): number {
-        this.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "");
-        this.siteCodes = this.domain.getSiteCodeList();
-        if (this.siteCodes && this.siteCodes.length > 0) {
-            return this.siteCodes.indexOf(this.currentSiteCode);
-        }
-        return 0;
-    }
-
     checkUserPermission(module: string): string {
         let permName = "SR" + module;
         if (!this.userData.menuAccessMap[permName]) {
@@ -197,43 +154,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
             return "V";
         } else {
             return "E";
-        }
-    }
-
-    getSupplierCurrentIndex(): number {
-        this.currentSupplier = this.domain.getCurrentSupplier();
-        if (this.currentSupplier === undefined) {
-            return 0;
-        }
-        // this.suppliers = this.domain.getSupplierList();
-        return this.domain.currentGridResults.indexOf(this.currentSupplier);
-    }
-
-     
-    selectSiteCodeByIndex(index: number): void {
-        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : ""));
-        this.domain.dispatchEvent('SITE_CODE_CHANGED');
-    }
-
-    //TODO remove supplier site retrieval
-    getSupplierSites(): void {
-        if (this.domain.smRecords) {
-            let selectedRows = this.domain.getSmRecord();
-            if (selectedRows && !this.domain.siteCodes) { //If site code is already exist in domain, then don't call server to get sitecode every time we go to different tab in supplier master
-                // if(selectedRows){
-                let params: SupplierSiteCodeRequestDTO = {
-                    "supplierNumber": selectedRows.supplier,
-                    "businessUnit":   selectedRows.businessUnit,
-                    "loginId":        this.userData.loginId,
-                };
-                this.supplierMasterService.getSupplierSites(params)
-                    .subscribe(data => {
-                        $log.info('Received: ', data);
-                        this.domain.setSiteCodeList(data.siteCodeList ? data.siteCodeList : []);
-                        this.domain.setCurrentSiteCode(selectedRows.siteCode);
-                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "N/A") ;
-                    });
-            }
         }
     }
 

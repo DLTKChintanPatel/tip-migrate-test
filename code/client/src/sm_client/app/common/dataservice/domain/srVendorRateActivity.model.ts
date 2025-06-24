@@ -9,6 +9,7 @@ export interface SrVendorRateActivity extends DomainBase {
     rmnt?: number;
     businessUnit?: string;
     riActivity?: string;
+    riQualityActivity?: string;
     poActivity?: string;
     ncActivity?: string;
     rateFk?: number;

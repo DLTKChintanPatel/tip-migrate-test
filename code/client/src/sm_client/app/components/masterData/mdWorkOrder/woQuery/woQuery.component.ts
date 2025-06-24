@@ -264,26 +264,11 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.domain.currentWoRecordIndex = 0;
         this.domain.selectedListRow = {};
         let params: WorkOrderQueryRequestDTO = this.setBaseParams();
+        this.domain.query = params;
+        this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.wolist");
+        this.domain.initGridStateInfo();
+        this.domain.gridStateInfo.listQueryInitiated = true;
     
-        this.woQueryService.getWOQueryResult( params ).subscribe( data => {
-            $log.info("getWOQueryResult: ", data);
-            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                let warningMessage = this.getVariMessage( data.message );
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-
-            } else {
-                this.workOrderQueryResult = data.workOrderQueryResult;
-                this.workOrderQueryResult.forEach( (elem) => {
-                    this.convertDates(elem);
-                } ); 
-                this.domain.setOriginalGridData(this.workOrderQueryResult);
-                this.domain.setCurrentGridResults(lodash.cloneDeep(this.workOrderQueryResult));
-                this.domain.setIsWoUpdating(false);
-                this.domain.setIsWoCreating(false);
-                this.domain.active = this.dataObject.mdActive;
-                this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.wolist");
-            }
-        } );
     }
 
     queryWorkOrder(woFindField: string): void {
