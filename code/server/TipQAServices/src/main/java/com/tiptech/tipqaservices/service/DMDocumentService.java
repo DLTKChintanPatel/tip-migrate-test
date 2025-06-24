@@ -2112,6 +2112,8 @@ public class DMDocumentService {
                                 response.setLoginIdList(apprGrpResponse.getLoginIdList());
                                 return response;
                             }
+                        } else {
+                            dmDocument.setWhoResp(approvalList.get(0).getPresp());
                         }
                     }
                     boolean sendEmailAllowed = false;
