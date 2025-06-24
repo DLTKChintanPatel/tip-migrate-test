@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { Component, EventEmitter, Input, AfterViewInit, Output, ViewChild} from '@angular/core';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -18,7 +18,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
   templateUrl: './projectFindForm.html'
 })
 
-export class ProjectFindFormComponent implements OnInit {
+export class ProjectFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProjectFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
@@ -43,9 +43,8 @@ export class ProjectFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
 	}
 
-    ngOnInit(): void {
-        this.prepareGridInfo()
-
+    ngAfterViewInit(): void {
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -60,10 +59,11 @@ export class ProjectFindFormComponent implements OnInit {
     getGridConfig(gridContainer: string): TipGridConfig<GProject> {
           const gridConfig = new FindFormGridUtils()
               .getDefaultGridConfigWithPagination(
-                  this.prepareGetGridConfigParams(gridContainer),
-                  this.getGridColumns(),
-                  this.multiSelect,
-                  this.clickProjectOkFunction.bind(this)
+                    this.findFormGridComponent.dataGrid,
+                    this.prepareGetGridConfigParams(gridContainer),
+                    this.getGridColumns(),
+                    this.multiSelect,
+                    this.clickProjectOkFunction.bind(this)
               );
 
           return gridConfig;

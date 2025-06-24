@@ -5155,19 +5155,6 @@ public class NonconformanceService {
                 notificationTemplateService.sendSingleTaskPlanEmailForNc(nonconformRes, ncTypeHistObj.getNotiTempltApproved(), assignTo, taskCodeList);
             });
         }
-
-        if ("T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
-            ncTaskPlansFromDb.sort(Comparator.comparing(NcTaskPlanDTO::getTaskSequence).thenComparing(NcTaskPlanDTO::getTaskCode));
-            NcTaskPlanDTO firstNcTaskPlan = ncTaskPlansFromDb.stream()
-                    .filter(ncTaskPlanDTO -> !isNullorEmpty(ncTaskPlanDTO.getAssignTo()) && !nonconformanceTaskService.isTaskPlanCompleted(ncTaskPlanDTO))
-                    .findFirst().orElse(null);
-
-            if (firstNcTaskPlan != null) {
-                List<String> taskCodeList = new ArrayList<>();
-                taskCodeList.add(firstNcTaskPlan.getTaskCode());
-                notificationTemplateService.sendSingleTaskPlanEmailForNc(nonconformRes, ncTypeHistObj.getNotiTempltTaskCompleted(), firstNcTaskPlan.getAssignTo(), taskCodeList);
-            }
-        }
     }
 
     public void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList, boolean isFromInterface) throws Exception{

@@ -48,6 +48,7 @@ export interface GVendor extends DomainBase {
     toolMfgOnly?: string;
     subtierType?: string;
     riActivity?: string;
+    riQualityActivity?: string;
     poActivity?: string;
     ncActivity?: string;
     calibrationSupplier?: string;

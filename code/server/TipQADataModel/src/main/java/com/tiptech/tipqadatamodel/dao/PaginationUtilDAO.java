@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -12,6 +13,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,7 +22,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.function.UnaryOperator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -32,6 +35,9 @@ public class PaginationUtilDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(UtilDAO.class);
     public ObjectMapper objectMapper = new ObjectMapper();
+
+    @Autowired
+    private ExportLicenseDAO exportLicenseDAO;
 
     public static CteQueryResponseDTO getCountryCodeByLoginIdCTE(String cteName, String lockString) {
         StringBuilder sql = new StringBuilder(2048);
@@ -55,10 +61,9 @@ public class PaginationUtilDAO extends BaseDAO {
         return response;
     }
 
-
-
     // Retrieve item master information and categorize items based on country code and proprietary status
-    public static CteQueryResponseDTO getItemMastersCTE(String cteName, String lockString, String tableName, String pnColumnName, boolean isOrigBu,  String businessUnitsCte) {
+    public static CteQueryResponseDTO getItemMastersCTE(String cteName, String lockString, String tableName, String pnColumnName,
+                                                        boolean useOrigBu, String businessUnitsCte) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" " + cteName + " AS (\n" +
                 "    SELECT \n" +
@@ -71,10 +76,10 @@ public class PaginationUtilDAO extends BaseDAO {
                 "        END AS HAS_COUNTRY_CODE\n" +
                 "    FROM G_ITEM_MASTER " + lockString + "\n" +
                 "    WHERE PART_NUMBER IN (SELECT " + pnColumnName + " FROM " + tableName + " " + lockString + " ");
-        if (isOrigBu) {
-            sql.append("                        WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+        if (useOrigBu) {
+            sql.append("        WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
         } else {
-            sql.append("                        WHERE BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+            sql.append("        WHERE BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
         }
         sql.append("    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n");
         sql.append(")");
@@ -108,7 +113,6 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
-
 
     // Check if export control is active
     public static CteQueryResponseDTO getExportControlActiveCTE(String cteName, String lockString) {
@@ -144,56 +148,6 @@ public class PaginationUtilDAO extends BaseDAO {
         return response;
     }
 
-
-    // Determine if access is managed by site code
-    public static CteQueryResponseDTO getManageBySiteCodeCTE(String cteName, String lockString, String businessUnitsCte) {
-        StringBuilder sql = new StringBuilder(2048);
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append(" " + cteName + " AS (\n" +
-                    "    SELECT TOP 1 ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
-                    "    FROM G_BUSINESS_UNIT " + lockString + " \n" +
-                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " "+ lockString + ")\n" +
-                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
-                    ")");
-        } else {
-            sql.append(" " + cteName + " AS (\n" +
-                    "    SELECT ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
-                    "    FROM G_BUSINESS_UNIT " + lockString + " \n" +
-                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
-                    "    AND ROWNUM = 1\n"+
-                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
-                    ")");
-        }
-        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
-        return response;
-    }
-
-    // Check if the supplier is restricted
-    public static CteQueryResponseDTO getRestrictSupplierCTE(String cteName, String lockString, String businessUnitsCte) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(" " + cteName + " AS (\n" +
-                "    SELECT RESTRICT_SUPPLIER AS restrictSupplier\n" +
-                "    FROM AC_IDS_BUM "+lockString+"\n" +
-                "    WHERE LOGINID = :loginId \n" +
-                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
-                ")");
-        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
-        return response;
-    }
-
-    // Retrieve supplier site codes for the logged-in user
-    public static CteQueryResponseDTO getSupplierSiteCodesCTE(String cteName, String lockString, String businessUnitsCte) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(" " + cteName + " AS (\n" +
-                "    SELECT SUPPLIER_NUMBER, SITE_CODE\n" +
-                "    FROM AC_ID_SUPPLIER_REL "+lockString+"\n" +
-                "    WHERE LOGINID = :loginId \n" +
-                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
-                ")");
-        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
-        return response;
-    }
-
     public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
@@ -205,7 +159,7 @@ public class PaginationUtilDAO extends BaseDAO {
             }
 
             if (mappedColumn == null) {
-                // #columnName will be replaced in the modifyFilterString function
+                // #columnName will be replaced by the filterClauseModifier function
                 dbColumnInfo.append("#").append(columnName);
             } else {
                 Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(mappedColumn);
@@ -214,9 +168,14 @@ public class PaginationUtilDAO extends BaseDAO {
 
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
-            String filterValue = getFilterValue(operator, filterOptions.get(2));
-            if ("contains".equals(operator)) {
-                baseResultInfo.append("LOWER("+dbColumnInfo + ") " + "LIKE" + " LOWER(" + filterValue+ ") ");
+            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
+            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
+                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
+                        .append(" LOWER(").append(filterValue).append(") ");
+            } else if ("notcontains".equals(operator)) {
+                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("NOT LIKE")
+                        .append(" LOWER(").append(filterValue).append(") ");
             } else {
                 if ("'null'".equals(filterValue)) {
                     filterValue = "NULL";
@@ -299,7 +258,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
-    private String getFilterValue(String operator, JsonNode filterValueNode) {
+    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
@@ -310,12 +269,16 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values
-            String value = normalizeDateString(filterValueNode.asText(), false);
+            String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
-            if ("contains".equals(operator)) {
+            if ("contains".equals(operator) || "notcontains".equals(operator)) {
                 filterValue = "'%" + filterValueNode.asText() + "%'";
+            } else if ("startswith".equals(operator)) {
+                filterValue = "'" + filterValueNode.asText() + "%'";
+            } else if ("endswith".equals(operator)) {
+                filterValue = "'%" + filterValueNode.asText() + "'";
             } else {
                 filterValue = "'" + filterValueNode.asText() + "'";
             }
@@ -341,7 +304,9 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     public static boolean isComparisonOperator(String operator) {
-        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
+        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=")
+                || operator.equals(">=") || operator.equals("<>") || operator.equals("contains")
+                || operator.equals("notcontains") || operator.equals("startswith") || operator.equals("endswith");
     }
 
     public static boolean isLogicalOperator(String operator) {
@@ -468,50 +433,44 @@ public class PaginationUtilDAO extends BaseDAO {
         return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
     }
 
-
-
-    public boolean isDateField(String dateString) {
-        String[] datePatternList = {"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$", "^\\d{4}/\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}$"};
-        for (String isoDatePattern : datePatternList) {
-            if (dateString.matches(isoDatePattern)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     /**
-     * Prepares a paginated native SQL query with filtering, sorting, and pagination capabilities.
-     * This method constructs a complete SQL query based on the provided parameters and options,
-     * applying filters, sorting criteria, and pagination limits as specified.
+     * Executes a paginated SQL query using the provided parameters.
      *
-     * @param qOptions The query options containing selection criteria, lists, and dates to be used in the query.
-     * @param loadOptions A map of options for loading data, including filter, sort, skip, and take parameters.
-     * @param exportingData A flag indicating whether the query is for data export (true) or regular pagination (false).
-     *                     When true, pagination limits are not applied.
-     * @param sql The StringBuilder containing the initial part of the SQL query to be completed.
-     * @param mainCteName The name of the main Common Table Expression (CTE) to be used in the query.
-     * @param defaultOrderByColumn The default column name to use for sorting when no explicit sort options are provided.
-     * @param columnMapping A mapping of display column names to their database representations and properties.
-     * @param modifyFilterString A function to modify the filter string before it's applied to the query, or null if no modification is needed.
-     * @param modifySortQueryString A function to modify the sort query string before it's applied to the query, or null if no modification is needed.
-     * @return A configured NativeQuery object ready for execution, with all parameters set according to the provided options.
+     * <p>This method builds a complex SQL query using Common Table Expressions (CTEs),
+     * applies filtering, sorting, and pagination, and then executes it to retrieve
+     * the desired data. It supports advanced features such as dynamic filtering,
+     * export restrictions, and customizable query behavior via functional interfaces.</p>
+     *
+     * @param params A container object encapsulating the following:
+     *               <ul>
+     *                 <li><b>qOptions</b>: Query options such as selected fields, criteria, parameters, and date ranges</li>
+     *                 <li><b>loadOptions</b>: Pagination details including skip, take, filter, and sort options</li>
+     *                 <li><b>exportingData</b>: Indicates whether data is being exported (affects pagination logic)</li>
+     *                 <li><b>baseCte</b>: The base Common Table Expression used to construct the query</li>
+     *                 <li><b>defaultOrderByColumn</b>: Default column to use for sorting if none is specified</li>
+     *                 <li><b>columnMapping</b>: Maps display column names to actual database column metadata</li>
+     *                 <li><b>filterClauseModifier</b>: Function to modify the filter clause before it's applied</li>
+     *                 <li><b>sortClauseModifier</b>: Function to modify the sort clause before it's applied</li>
+     *                 <li><b>exportRestrictionConfig</b>: Configuration for filtering out export-restricted records</li>
+     *                 <li><b>additionalFilterApplier</b>: Function to apply additional filters to the query</li>
+     *                 <li><b>queryParameterSetter</b>: Consumer function for setting custom query parameters</li>
+     *               </ul>
+     *
+     * @return A list of {@code Object[]} where each array represents a row of query results.
+     *         The last element in each array typically contains the total row count for pagination.
      */
-    public NativeQuery<Object[]> preparePaginationQuery(QueryOptionsDTO qOptions, Map<String, String> loadOptions,
-                                                        Boolean exportingData, StringBuilder sql,
-                                                        String mainCteName, String defaultOrderByColumn,
-                                                        Map<String, Map<String,String>> columnMapping,
-                                                        UnaryOperator<String> modifyFilterString,
-                                                        UnaryOperator<String> modifySortQueryString) {
+    public List<Object[]> executePaginationQuery(PaginationQueryParams params) {
+        QueryOptionsDTO qOptions = params.getqOptions();
         if (qOptions != null && qOptions.getSelects() != null) {
             updateEnumWithCustomFields(qOptions.getSelects());
         }
 
+        Map<String, String> loadOptions = params.getLoadOptions();
         String filterString = "";
-        if (isNullorEmpty(filterString) && loadOptions != null && loadOptions.containsKey("filter")) {
-            filterString = getFilterString(loadOptions.get("filter"), columnMapping);
-            if (modifyFilterString != null) {
-                filterString = modifyFilterString.apply(filterString);
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
+            filterString = getFilterString(loadOptions.get("filter"), params.getColumnMapping());
+            if (params.getFilterClauseModifier() != null) {
+                filterString = params.getFilterClauseModifier().apply(filterString);
             }
         }
 
@@ -530,6 +489,10 @@ public class PaginationUtilDAO extends BaseDAO {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("WITH \n");
+        sql.append(params.getBaseCte().getQueryString()).append(" \n");
+
         if (qOptions != null && qOptions.getCriteria() != null) {
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
@@ -545,43 +508,31 @@ public class PaginationUtilDAO extends BaseDAO {
 
         sql.append(")");
 
-        final String queryAlias = "PR";
-        sql.append(getPaginatedResultsQueryString(mainCteName, queryAlias));
-
-
-        if (isListNullOrEmpty(sortOptions)) {
-            sql.append("ORDER BY ").append(queryAlias + ".").append(defaultOrderByColumn).append(" DESC");
-        } else {
-            StringBuilder sortQueryString = new StringBuilder();
-            for (int i = 0; i < sortOptions.size(); i++) {
-                String sortSelector = sortOptions.get(i).getLeft();
-                String sortOrder = sortOptions.get(i).getRight();
-                Map<String, String> columnInfo = columnMapping.get(sortSelector);
-                if (columnInfo == null) {
-                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
-                }
-                if (columnInfo == null) {
-                    // #sortSelector will be replaced in the modifySortQueryString function
-                    sortQueryString.append("ORDER BY ").append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
-                } else {
-                    sortQueryString.append(getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0)).append("\n");
-                }
-            }
-            if (modifySortQueryString != null) {
-                sql.append(modifySortQueryString.apply(sortQueryString.toString()));
-            } else {
-                sql.append(sortQueryString);
-            }
+        String finalCteName = params.getBaseCte().getCteName();
+        if (params.getExportRestrictionConfig() != null) {
+            finalCteName = "exportUnrestrictedCte";
+            appendExportRestrictionSql(params, sql, finalCteName);
         }
 
-        if (!Boolean.TRUE.equals(exportingData)) {
+        if (params.getAdditionalFilterApplier() != null) {
+            final String newCteName = "additionalFilteringCte";
+            sql.append(params.getAdditionalFilterApplier().apply(finalCteName, newCteName));
+            finalCteName = newCteName;
+        }
+
+        final String queryAlias = "PR";
+        sql.append(getPaginatedResultsQueryString(finalCteName, queryAlias));
+
+        appendSortClause(sql, params, sortOptions, queryAlias);
+
+        if (!Boolean.TRUE.equals(params.getExportingData())) {
             getSkipAndTakeRowQueryString(loadOptions, sql);
         }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<Object[]> query = session.createNativeQuery(sql.toString(), Object[].class);
 
-        if (!Boolean.TRUE.equals(exportingData)) {
+        if (!Boolean.TRUE.equals(params.getExportingData())) {
             query.setParameter("skipRows", skipRows);
             if (takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
@@ -602,6 +553,135 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         }
 
-        return query;
+        if (params.getQueryParametersSetter() != null) {
+            params.getQueryParametersSetter().accept(query);
+        }
+
+        return  query.list();
+    }
+
+    public void appendExportRestrictionSql(PaginationQueryParams params, StringBuilder sql, String finalCteName) {
+        String pnSourceTable = params.getExportRestrictionConfig().getPnSourceTable();
+        String pnColumn = params.getExportRestrictionConfig().getPnColumn();
+        boolean useOrigBu = params.getExportRestrictionConfig().isUseOrigBu();
+
+        CteQueryResponseDTO countryCodesByLoginIdCte = getCountryCodeByLoginIdCTE("CountryCodesByLoginId", getNolockString());
+        CteQueryResponseDTO businessUnitsCte = getBusinessUnitsCTE("BusinessUnits", getNolockString());
+        CteQueryResponseDTO itemMasterInfoCte = getItemMastersCTE("ItemMasterInfo", getNolockString(),
+                pnSourceTable, pnColumn, useOrigBu, businessUnitsCte.getCteName());
+        CteQueryResponseDTO exportLicenseCte = getExportLicensesCTE("ExportLicenses", getNolockString(),
+                getCurrentDateSQLFunction(), businessUnitsCte.getCteName());
+        CteQueryResponseDTO exportControlActiveCte = getExportControlActiveCTE("ExportControlActive", getNolockString());
+        CteQueryResponseDTO securityGroupCte = getSecurityGroupInfoCTE("SecurityGroupInfo", getNolockString());
+
+        sql.append(", \n")
+                .append(countryCodesByLoginIdCte.getQueryString()).append(", \n")
+                .append(businessUnitsCte.getQueryString()).append(", \n")
+                .append(itemMasterInfoCte.getQueryString()).append(", \n")
+                .append(exportLicenseCte.getQueryString()).append(", \n")
+                .append(exportControlActiveCte.getQueryString()).append(", \n")
+                .append(securityGroupCte.getQueryString()).append(", \n")
+                .append(finalCteName)
+                .append(" AS ( \n")
+                .append("   SELECT baseRecord.* \n")
+                .append("   FROM ").append(params.getBaseCte().getCteName()).append(" baseRecord").append(getNolockString())
+                .append("   LEFT JOIN ").append(itemMasterInfoCte.getCteName()).append(" IMI").append(getNolockString())
+                .append("   ON (baseRecord.").append(pnColumn).append(" = IMI.PART_NUMBER) \n")
+                .append("   CROSS APPLY ").append(exportControlActiveCte.getCteName()).append(" ECA").append(getNolockString())
+                .append("   WHERE 1 = 1 \n")
+                // apply export control and proprietary logic
+                .append("   AND ")
+                .append(exportLicenseDAO.filterExportUnrestrictedQueryString(getNolockString(), "IMI",
+                        exportControlActiveCte.getCteName(), securityGroupCte.getCteName(),
+                        countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName()))
+                .append("\n");
+    }
+
+    public void appendSortClause(StringBuilder sql, PaginationQueryParams params, List<Pair<String, String>> sortOptions, String queryAlias) {
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY ").append(queryAlias).append(".").append(params.getDefaultOrderByColumn()).append(" DESC");
+            return;
+        }
+        StringBuilder sortQueryString = new StringBuilder();
+        for (int i = 0; i < sortOptions.size(); i++) {
+            String sortSelector = sortOptions.get(i).getLeft();
+            String sortOrder = sortOptions.get(i).getRight();
+            Map<String, String> columnInfo = params.getColumnMapping().get(sortSelector);
+            if (columnInfo == null) {
+                columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+            }
+            if (columnInfo == null) {
+                sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
+                // #sortSelector will be replaced by the sortClauseModifier function
+                sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder).append("\n");
+            } else {
+                sortQueryString.append(getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0)).append("\n");
+            }
+        }
+        if (params.getSortClauseModifier() != null) {
+            sql.append(params.getSortClauseModifier().apply(sortQueryString.toString()));
+        } else {
+            sql.append(sortQueryString);
+        }
+    }
+
+    public String getAliasForJoinedTable(List<String> joins, String tableName) {
+        String joinString = joins.stream().filter(join -> join.contains(tableName)).findFirst().orElse("");
+        Pattern pattern = Pattern.compile("JOIN\\s+\\w+\\s+(\\w+)");
+        Matcher matcher = pattern.matcher(joinString);
+        if (matcher.find()) {
+            return matcher.group(1);
+        } else {
+            throw new IllegalArgumentException("Invalid join string for " + tableName);
+        }
+    }
+
+    //Methods were removed after refactoring for TFS-2377988 , These are in use in AuditDAO.java, adding them back to resolve compilation error
+    public static CteQueryResponseDTO getManageBySiteCodeCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" " + cteName + " AS (\n" +
+                    "    SELECT TOP 1 ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                    "    FROM G_BUSINESS_UNIT " + lockString + " \n" +
+                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " "+ lockString + ")\n" +
+                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                    ")");
+        } else {
+            sql.append(" " + cteName + " AS (\n" +
+                    "    SELECT ACTIVATE_SUPPLIER_BY_SITE_CODE AS manageBySiteCode\n" +
+                    "    FROM G_BUSINESS_UNIT " + lockString + " \n" +
+                    "    WHERE BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                    "    AND ROWNUM = 1\n"+
+                    "    ORDER BY BUSINESS_UNIT_REV DESC\n" +
+                    ")");
+        }
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Check if the supplier is restricted
+    public static CteQueryResponseDTO getRestrictSupplierCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT RESTRICT_SUPPLIER AS restrictSupplier\n" +
+                "    FROM AC_IDS_BUM "+lockString+"\n" +
+                "    WHERE LOGINID = :loginId \n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
+    }
+
+    // Retrieve supplier site codes for the logged-in user
+    public static CteQueryResponseDTO getSupplierSiteCodesCTE(String cteName, String lockString, String businessUnitsCte) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" " + cteName + " AS (\n" +
+                "    SELECT SUPPLIER_NUMBER, SITE_CODE\n" +
+                "    FROM AC_ID_SUPPLIER_REL "+lockString+"\n" +
+                "    WHERE LOGINID = :loginId \n" +
+                "    AND BUSINESS_UNIT in (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n" +
+                ")");
+        CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
+        return response;
     }
 }
