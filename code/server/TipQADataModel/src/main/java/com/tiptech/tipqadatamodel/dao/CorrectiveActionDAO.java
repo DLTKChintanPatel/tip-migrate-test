@@ -657,50 +657,52 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
 
         if(businessUnit != null){
-            StringBuilder sql = new StringBuilder(4096);
-            sql.append("With  "+ NEW_LINE_SEPARATOR);
-            CteQueryResponseDTO businessUnitsCte = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
-            sql.append(businessUnitsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            // Follow NC module pattern: Declare all CTEs first, then build SQL
             CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
-            sql.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "IP_RECORD", "PART_NUMBER", false, businessUnitsCte.getCteName());
-            sql.append(itemMasterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
-            sql.append(securityGroupCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
-            sql.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            CteQueryResponseDTO businessUnitsCte = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+            CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "CORRECT", "CA_PN", false, businessUnitsCte.getCteName());
             CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
-            sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            CteQueryResponseDTO finalRiListCTE = new CteQueryResponseDTO();
-            CteQueryResponseDTO initialInspectionListCTE = getBaseSelectCAList("InitialCAListCTE", lockString, qOptions, buList.get(0), customer, filterString, isSupplierRestricted,
-                       supplierSiteCodeMap, loginId, siteCodeActivated, filterString);
-            sql.append(initialInspectionListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-            finalRiListCTE = initialInspectionListCTE;
+            CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+            CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
 
-            CteQueryResponseDTO exportUnrestrictedInspectionListCte = getCaListAfterFilteringExportUnrestrictedCTE(lockString, finalRiListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
+            // Get Base CA list result
+            CteQueryResponseDTO initialCaListCte = getBaseSelectCAList("InitialCAListCte", lockString, qOptions, buList.get(0), customer, filterString, isSupplierRestricted,
+                       supplierSiteCodeMap, loginId, siteCodeActivated, filterString);
+            CteQueryResponseDTO caListResultsCte = initialCaListCte;
+
+            CteQueryResponseDTO exportUnrestrictedCaListCte = getCaListAfterFilteringExportUnrestrictedCTE(lockString, caListResultsCte.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                     securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
 
-            CteQueryResponseDTO finalCaListCte = exportUnrestrictedInspectionListCte;
+            CteQueryResponseDTO finalCaListCte = exportUnrestrictedCaListCte;
             CteQueryResponseDTO causeCodeLineDataCte = null;
             CteQueryResponseDTO caRecordsWithCauseCodeAccessCte = null;
             boolean applyCauseCodeFiltering = hasRestrictedSupplier && !isSupplierRestricted;
             if (applyCauseCodeFiltering) {
-                causeCodeLineDataCte = getCaCauseCodePortableParametersCTE(lockString, exportUnrestrictedInspectionListCte.getCteName());
-                caRecordsWithCauseCodeAccessCte = getCaRecordsWithCauseCodeAccessCTE(lockString, causeCodeLineDataCte.getCteName(), exportUnrestrictedInspectionListCte.getCteName());
+                causeCodeLineDataCte = getCaCauseCodePortableParametersCTE(lockString, exportUnrestrictedCaListCte.getCteName());
+                caRecordsWithCauseCodeAccessCte = getCaRecordsWithCauseCodeAccessCTE(lockString, causeCodeLineDataCte.getCteName(), exportUnrestrictedCaListCte.getCteName());
                 finalCaListCte = caRecordsWithCauseCodeAccessCte;
             }
 
-            sql.append(exportUnrestrictedInspectionListCte.getQueryString() + NEW_LINE_SEPARATOR);
+            // Build SQL string using NC pattern
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("WITH " + NEW_LINE_SEPARATOR);
+            sql.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(businessUnitsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(itemMasterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(securityGroupCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(initialCaListCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(exportUnrestrictedCaListCte.getQueryString() + NEW_LINE_SEPARATOR);
 
             if (applyCauseCodeFiltering) {
                 sql.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
                 sql.append(causeCodeLineDataCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
                 sql.append(caRecordsWithCauseCodeAccessCte.getQueryString() + NEW_LINE_SEPARATOR);
             }
-            finalRiListCTE = finalCaListCte;
 
             final String queryAlias = "PR";
-            sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalRiListCTE.getCteName(), queryAlias));
+            sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalCaListCte.getCteName(), queryAlias));
 
             if (isListNullOrEmpty(sortOptions)) {
                 sql.append(" ORDER BY " + queryAlias + ".CASN DESC \n");
