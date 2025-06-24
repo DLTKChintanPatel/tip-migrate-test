@@ -3,7 +3,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
+import com.tiptech.tipqadatamodel.dto.JoinInfoDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 import org.apache.commons.codec.binary.Base32;
 import org.apache.commons.collections4.map.MultiKeyMap;
 import org.apache.logging.log4j.LogManager;
@@ -36,6 +39,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "TablesNameDAO")
 @Transactional
@@ -104,14 +109,66 @@ public class TablesNameDAO {
         return list;
     }
 
+    public String generateJoinString(String parentTable, JoinInfoDTO joinInfo) {
+        String childTable = joinInfo.getChildTable();
+        String[] childJoinColumns = joinInfo.getChildJoinColumnList();
+        String[] parentJoinColumns = joinInfo.getParentJoinColumnList();
+        StringBuilder joinCondition = new StringBuilder();
+        for (int i = 0; i < childJoinColumns.length; i++) {
+            if (i > 0) {
+                joinCondition.append(" AND ");
+            }
+            joinCondition.append(parentTable).append(".").append(parentJoinColumns[i])
+                    .append(" = ").append(childTable).append(".").append(childJoinColumns[i]);
+        }
+        return "LEFT JOIN " + childTable + " ON " + joinCondition.toString();
+    }
+
+    public String buildJoinCondition(String tableName, Map<String, JoinInfoDTO> linkedMap) {
+        if (!linkedMap.containsKey(tableName)) {
+            return "";
+        }
+        return generateJoinString(tableName, linkedMap.get(tableName)) + "\n" +
+                buildJoinCondition(linkedMap.get(tableName).getChildTable(), linkedMap);
+    }
+
+    public String findChildTableHavingBuCol(String tableName, Map<String, JoinInfoDTO> linkedMap) {
+        if (!linkedMap.containsKey(tableName)) {
+            return tableName;
+        }
+        return findChildTableHavingBuCol(linkedMap.get(tableName).getChildTable(), linkedMap);
+    }
+
+    public boolean checkIfTableHasAnyChild(JoinInfoDTO joinInfo) {
+        return joinInfo != null && !isNull(joinInfo.getChildTable());
+    }
+
     public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue, String fileLocation) {
+         generateCsvFile(tableName, fieldName, fieldValue, fileLocation, null);
+    }
+
+    public synchronized void generateCsvFile(String tableName, String fieldName, String fieldValue, String fileLocation,
+                                             Map<String, JoinInfoDTO> tableRelationshipMap) {
         SessionImpl sessionImpl = (SessionImpl) sessionFactory.openSession();
 
         try (Connection conn = sessionImpl.getJdbcConnectionAccess().obtainConnection()){
             conn.setAutoCommit(false);
             Statement stmt = conn.createStatement();
 //            logger.debug( "Getting table data: SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' " );
-            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ");
+            JoinInfoDTO joinInfo = !isNull(tableRelationshipMap) ? tableRelationshipMap.get(tableName) : null;
+            String query;
+            if (isNull(joinInfo) ) {
+                query = "SELECT * FROM " + tableName + " WHERE " + fieldName + " = '" + fieldValue + "' ";
+            } else {
+                query = "SELECT * FROM " + tableName;
+                if (checkIfTableHasAnyChild(joinInfo)) {
+                    String joinString =  buildJoinCondition(tableName, tableRelationshipMap);
+                    String childTableHavingBuCol = findChildTableHavingBuCol(tableName, tableRelationshipMap);
+                    query += " " + joinString + " WHERE " + childTableHavingBuCol + "." + fieldName + " = '" + fieldValue + "' ";
+                }
+            }
+            ResultSet rset = stmt.executeQuery(query);
+
             
             ResultSetMetaData rsmd = rset.getMetaData();
             //Create File directory path
@@ -250,7 +307,17 @@ public class TablesNameDAO {
             record = reader.readNext();
             
             Statement stmt = connection.createStatement();
-            ResultSet rset = stmt.executeQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT = '" + businessUnit + "' ");
+
+            // Validate the SQL query for security
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery("SELECT * FROM " + tableName + " WHERE BUSINESS_UNIT = ?");
+            if (!sqlValidationResult.isValid()) {
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+
+            PreparedStatement pstmt = connection.prepareStatement(sqlValidationResult.getSanitizedQuery());
+            pstmt.setString(1, businessUnit);
+            ResultSet rset = pstmt.executeQuery();
             int numRecords = 0;
             while (rset.next()) {
                 numRecords++;
@@ -291,7 +358,14 @@ public class TablesNameDAO {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && (parentFieldName != null)){
                 queryBuilder.append(" returning " + parentFieldName + " into :newParentFieldValue; END;");
             }
-            query = queryBuilder.toString();
+
+            // Validate the SQL query for security
+            sqlValidationResult = SqlSecurityUtil.validateInsertQuery(queryBuilder.toString());
+            if (!sqlValidationResult.isValid()) {
+                logger.error("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
+            query = sqlValidationResult.getSanitizedQuery();
 //            logger.debug("query = :" + query + ":");
             PreparedStatement Pstmt = connection.prepareStatement(query);
             CallableStatement oraclePstmt = null;

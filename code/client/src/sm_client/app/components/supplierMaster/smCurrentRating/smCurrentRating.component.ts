@@ -293,7 +293,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             {
                 "id":                "riActivity",
                 "elementType":       "input",
-                "displayLabelID":    "RI_ACTIVITY",
+                "displayLabelID":    "DELIVERY_ACTIVITY",
                 "isVisible":         true,
                 "isReadOnly":        true,
                 "isRequired":        false,
@@ -301,7 +301,20 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "dataSource":    this.currentRating,
                 "bindValue":         "riActivity",
                 "ngChangeEvent": this.dataModified.bind(this),
-                "helpdoc_key":       "RI_ACTIVITY"
+                "helpdoc_key":       "DELIVERY_ACTIVITY"
+            },
+            {
+                "id":                "riQualityActivity",
+                "elementType":       "input",
+                "displayLabelID":    "QUALITY_ACTIVITY",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":    this.currentRating,
+                "bindValue":         "riQualityActivity",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key":       "QUALITY_ACTIVITY"
             },
             {
                 "id":                "poActivity",

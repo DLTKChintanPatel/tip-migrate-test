@@ -524,6 +524,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         sql.append("update SR_VENDOR_RATE_ACTIVITY ");
         sql.append("set ");
         sql.append("  RI_ACTIVITY = :riActivity,");
+        sql.append("  RI_QUALITY_ACTIVITY = :riQualityActivity,");
         sql.append("  PO_ACTIVITY = :poActivity,");
         sql.append("  NC_ACTIVITY = :ncActivity ");
         sql.append("where (BUSINESS_UNIT = :businessUnit) ");
@@ -564,6 +565,7 @@ public class SupplierPerformanceDAO extends BaseDAO{
         query.setParameter("ratingMonth", vendorRateActivity.getRMnt());
         query.setParameter("ratingYear", vendorRateActivity.getRYr());
         query.setParameter("riActivity", vendorRateActivity.getRiActivity());
+        query.setParameter("riQualityActivity", vendorRateActivity.getRiQualityActivity());
         query.setParameter("poActivity", vendorRateActivity.getPoActivity());
         query.setParameter("ncActivity", vendorRateActivity.getNcActivity());
 

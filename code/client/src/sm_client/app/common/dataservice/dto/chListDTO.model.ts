@@ -8,4 +8,5 @@ export interface ChListDTO extends ChIdentification {
     partNumber?: string;
     proprietary?: string;
     countryCode?: string;
+    compositeKey?: string;
 }

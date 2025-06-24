@@ -2849,7 +2849,7 @@ public class SupplierMasterService {
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
             String outPutFileName = ( ("allSmInCq".equals(request.getReportOption()) && request.isIncludeAllInOneReport()) ? "" : request.getVnumber()+"_") + "Supplier_Master_Report.pdf";
-            reportService.exportToPdfCustomFont(reportList, response, outPutFileName, "Source Han Sans");
+            reportService.exportToPdf(reportList, response, outPutFileName);
         }
         return response;
     }
@@ -3059,7 +3059,7 @@ public class SupplierMasterService {
     public BaseSupplierHistoryListResponseDTO getSupplierCurrentRatingBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
         BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
         List<SmCurrentRatingHistory> historyList = supplierMasterHistDAO.getSupplierCurrentRatingBySupplierRevision(req.getSupplierNumber(),
-                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(), req.isActivateSupplierBySiteCode());
         for(SmCurrentRatingHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }

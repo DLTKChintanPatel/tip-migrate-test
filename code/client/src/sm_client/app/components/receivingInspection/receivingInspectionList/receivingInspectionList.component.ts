@@ -6,7 +6,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 
 import { TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent, } from '../../tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -24,16 +24,16 @@ import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { RiMassReassignRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMassReassignRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { isNullOrEmptyString, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import CustomStore from 'devextreme/data/custom_store';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { LoadResultObject } from 'devextreme/common/data';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -113,6 +113,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.isGridContentReadyExecuted = false;
 
         this.savedQuery = null;
+        this.domain.queryBuilderUsed = false;
         this.fromModuleScreen = "RI_ASSIGN";
         this.parentType = this;
 
@@ -262,17 +263,18 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         } else if(this.domain.lastQuery) {
             this.loadRIListGrid(this.domain.lastQuery);
         }
+        this.domain.queryBuilderUsed = false;
     }
 
     handleQuery($event: QueryParamsType): void {
-        this.domain.gridStateInfo.listQueryInitiated = true;
-		this.domain.isPivotGridUpdated = false;		
+        this.domain.gridStateInfo.listQueryInitiated = true;	
 		this.domain.initGridStateInfo();
         let params: QueryBuilderQueryType = $event.params;
         let qsource = $event.querySource;
         if (!params) {
             return;
         }
+        this.domain.queryBuilderUsed = true;
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
@@ -345,23 +347,21 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
 
-    performRiListQuery (params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
+    performRiListQuery (params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
         let self = this;
         return firstValueFrom(this.receivingInspectionListService.queryRIList(params)).then( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
+            this.domain.isPivotGridUpdated = isPivotGridQuery;
             if ( data.message && data.messageType != "INFO") {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (!isPivotGridQuery) {
+            } else if (!isPivotGridQuery && !params.exportingData) {
                 if (data.message) {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (this.passedQuery) {
                     this.passedQuery = null;
                 }
-                const currentPageIndex = this.dataGrid.getGridInstance().pageIndex();
-				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.riRecords ? data.riRecords : []);
-                this.dataGrid.updateSelectedRowIndex(currentPageIndex);
                 self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
@@ -374,7 +374,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
                     self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                     self.domain.currentRIIndex = 0;
-                    if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing) {
+                    if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing && this.domain.queryBuilderUsed) {
                         self.domain.modifiedRiIdentRec = {};
                         self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                     } else {
@@ -387,13 +387,12 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (!data.riRecords || data.riRecords.length === 0) {
                     this.domain.clear();
                 }
-
-                return Promise.resolve({
-                    "data": data.riRecords ?? [],
-                    "totalCount": data.totalCount ?? 0
-                });
-                
             }
+
+            return Promise.resolve({
+                "data": data.riRecords ?? [],
+                "totalCount": data.totalCount ?? 0
+            });
         }).catch(err => {
 			this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
 			return Promise.resolve({
@@ -626,8 +625,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
-
-			this.domain.isPivotGridUpdated = true;
 		}
 	}
 

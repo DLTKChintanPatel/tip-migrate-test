@@ -41,7 +41,9 @@ public class GtStdUsedDAO extends BaseDAO{
             }
          }
          conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-         return queryList(GtStdUsed.class, conditions);
+         List<OrderCondition> orderConditions = new ArrayList<>();
+         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "gtStdUsedPk"));
+         return queryList(GtStdUsed.class, conditions, orderConditions);
      }
      
       public GtStdUsed getGtStdUsed(String businessUnit, String toolNum, String stdToolNum) {

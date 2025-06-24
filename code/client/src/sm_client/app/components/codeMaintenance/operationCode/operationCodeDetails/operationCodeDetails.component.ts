@@ -30,7 +30,8 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
-import { isNullOrUndefined, objectIsEmpty } from '../../../../utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../../../utils/objectUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
 	selector: 'operation-code-details',
@@ -789,76 +790,64 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     saveData () {
-        if ( this.operationRecord && this.operationRecord.operationCode ) {
-            if ( ( this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S" ) && this.operationRecord.opControlInspection != "T" ) {
-                this.warningMessage = this.vari[0].OPERATION_CODE_OPERATION_TYPE_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD;
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-              //  angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-            } else if (this.operationRecord.opControlInspection === 'T' && !(this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")) {
-                this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S;
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-               // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-            } else if (this.operationRecord.opControlManufacturing === 'F' && this.operationRecord.launchExternalType == "N") {
-                this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU;
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-            } else {
-                if ( this.isDataModified ) {
-                    this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData ? this.operationRecord.allowEditPieceLevelData : "F";
-                    this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
-                    this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
-                    let params = {
-                        "isOperationCodeDetailUpdated":   true,
-                        "isOpCodeToSkillLevelRelUpdated": false,
-                        "isOpCodeToDefectCodeRelUpdated": false,
-                        "operationRecord":                this.operationRecord,
-                        "opeartionCodeToSkillLevelList":  [],
-                        "operationCodeToDefectCodeList":  [],
-                        "requiredToolsList":              this.requiredToolsList
-                    };
-                    this.operationCodeDetailsService.saveOrUpdateOperationCodeData( params ).subscribe( data =>{
-                        if ( data.message == "NO_DATA_CHANGES" ) {
-                            this.isDataModified = false;
-                            if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
-                                this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPkgoperationPk, this.domain);
-                            }
-                        } else if ( data.message ) {
-                            this.warningMessage = this.getWarnMessage(data.message);
-                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                           // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-                        } else {
-                            this.updateDmWhereUsedList();
-                            this.operationRecord = data.operationRecord;
-                            this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
-                            this.updateOperationCodeGridData();
-                            this.requiredToolsList = data.requiredToolsList;
-                            this.clonedRequiredToolList = lodash.cloneDeep(this.requiredToolsList);
-                            this.domain.currentSelectedOperationRecord = this.operationRecord;
-                            this.originalOperationRecord = lodash.cloneDeep( this.operationRecord );
-                            this.isDataModified = false;
-                            this.domain.saveDataDisable = true;
-                            this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
-                            this.domain.createNewDisable = false;
-                            if (this.isNew) {
-                                this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
-                            } else {
-                                this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
-                            }
-                            this.isNew = false;
-                            this.updateIsApprovalStatus();
-                            this.updateOperationRevisionForTemplates(this.operationRecord);
-                            this.operationMethodList = this.getOperationMethodForCurrentRecord();
-                        }
-                    } );
+        if (this.operationRecord && this.operationRecord.operationCode) {
+            this.isValidToSaveOperation().then(isValid => {
+                if (isValid && this.isDataModified) {
+                    this.saveOperationRecord();
                 }
-            }
-        } else {
-            if ( !this.operationRecord || !this.operationRecord.operationCode ) {
-                this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-               // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-            }
+            });
+        } else {            
+            this.messageDialogBoxService.show(this.getVariMessage('ENTER_OPERATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    saveOperationRecord() {
+        this.operationRecord.allowEditPieceLevelData = this.operationRecord.allowEditPieceLevelData ? this.operationRecord.allowEditPieceLevelData : "F";
+        this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
+        this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
+        let params = {
+            "isOperationCodeDetailUpdated":   true,
+            "isOpCodeToSkillLevelRelUpdated": false,
+            "isOpCodeToDefectCodeRelUpdated": false,
+            "operationRecord":                this.operationRecord,
+            "opeartionCodeToSkillLevelList":  [],
+            "operationCodeToDefectCodeList":  [],
+            "requiredToolsList":              this.requiredToolsList
+        };
+        this.operationCodeDetailsService.saveOrUpdateOperationCodeData( params ).subscribe( data => {
+            if ( data.message == "NO_DATA_CHANGES" ) {
+                this.isDataModified = false;
+                if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
+                    this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPkgoperationPk, this.domain);
+                }
+            } else if ( data.message ) {
+                this.warningMessage = this.getWarnMessage(data.message);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.updateDmWhereUsedList();
+                this.operationRecord = data.operationRecord;
+                this.dateModified = this.operationRecord.dateModified ? dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
+                this.updateOperationCodeGridData();
+                this.requiredToolsList = data.requiredToolsList;
+                this.clonedRequiredToolList = lodash.cloneDeep(this.requiredToolsList);
+                this.domain.currentSelectedOperationRecord = this.operationRecord;
+                this.originalOperationRecord = lodash.cloneDeep( this.operationRecord );
+                this.isDataModified = false;
+                this.domain.saveDataDisable = true;
+                this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
+                this.domain.createNewDisable = false;
+                if (this.isNew) {
+                    this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
+                } else {
+                    this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
+                }
+                this.isNew = false;
+                this.updateIsApprovalStatus();
+                this.updateOperationRevisionForTemplates(this.operationRecord);
+                this.operationMethodList = this.getOperationMethodForCurrentRecord();
+            }
+        });
+        
     }
 
     getWarnMessage(responseMsg) {
@@ -1113,6 +1102,31 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         return ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
     }
 
+    isValidToSaveOperation() {
+        return new Promise((resolve, reject) => {
+            if ( ( this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S" ) && this.operationRecord.opControlInspection != "T" ) {
+                this.messageDialogBoxService.show(this.getVariMessage('OPERATION_CODE_OPERATION_TYPE_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD'), MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            } else if (this.operationRecord.opControlInspection === 'T' && !(this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")) {
+                this.messageDialogBoxService.show(this.getVariMessage('OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S'), MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            } else if (this.operationRecord.opControlManufacturing === 'F' && this.operationRecord.launchExternalType == "N") {
+                this.messageDialogBoxService.show(this.getVariMessage('OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU'), MESSAGE_DIALOG_BOX.OK);
+                resolve(false);
+            } else if ((this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S") 
+                && !isNullOrEmptyString(this.originalOperationRecord.inspectApprovalGrp) 
+                && isNullOrEmptyString(this.operationRecord.inspectApprovalGrp)) {
+                return this.messageDialogBoxService.show(this.getVariMessage('THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS'), MESSAGE_DIALOG_BOX.YESNO).then(confirm => {
+                    if (confirm == MESSAGE_DIALOG_BOX.YES) {
+                        resolve(true);
+                    } else {
+                        resolve(false);
+                    }
+                });
+            }
+            resolve(true);
+        });
+    }
     
 }
 

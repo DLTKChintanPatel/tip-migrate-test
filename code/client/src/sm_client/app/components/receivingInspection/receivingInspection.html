@@ -750,7 +750,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='receivingInspection26' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurRi"
+                                        <input id='receivingInspection26' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurRi" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:29')" />
                                         {{vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION}}</label>
                                 </div>
@@ -758,7 +758,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='receivingInspection27' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllRi"
+                                        <input id='receivingInspection27' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllRi" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:30')" />
                                         {{vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
@@ -766,7 +766,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='receivingInspection28' type="radio" [(ngModel)]="processReport.reportOption" value="allRiInCurQuery"
+                                        <input id='receivingInspection28' type="radio" [(ngModel)]="processReport.reportOption" value="allRiInCurQuery" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:31')" />
                                         {{vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
@@ -774,7 +774,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='receivingInspection29' type="radio" [(ngModel)]="processReport.reportOption" value="selectedRi"
+                                        <input id='receivingInspection29' type="radio" [(ngModel)]="processReport.reportOption" value="selectedRi" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:32')" />
                                         {{vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
                                 </div>
@@ -812,7 +812,7 @@
                                         <legend class="scheduler-border">{{vari[0].MEASUREMENTS}}</legend>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <label><input id='receivingInspection32' type="radio" [(ngModel)]="processReport.measurements"
+                                                <label><input id='receivingInspection32' type="radio" [(ngModel)]="processReport.measurements" name="measurements"
                                                         value="printWithCriteria"
                                                         [disabled]="!processReport.includeDetailedMeasurement"
                                                         (focus)="helpModalListener(vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:35')"/>
@@ -821,7 +821,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <label><input id='receivingInspection33' type="radio" [(ngModel)]="processReport.measurements"
+                                                <label><input id='receivingInspection33' type="radio" [(ngModel)]="processReport.measurements" name="measurements"
                                                         value="printAsCompletelist"
                                                         [disabled]="!processReport.includeDetailedMeasurement"
                                                         (focus)="helpModalListener(vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:36')"/>
