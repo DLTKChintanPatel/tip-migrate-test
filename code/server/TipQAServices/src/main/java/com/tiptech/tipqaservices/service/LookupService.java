@@ -900,10 +900,7 @@ public class LookupService {
             resultList = entry.getValue();
         }
         Set<String> loginIdSet = new HashSet<>();
-        List<FindFormLoginIdDTO> distinctLoginId = resultList.stream()
-                .filter(e -> loginIdSet.add(e.getLoginId()))
-                .collect(Collectors.toList());
-        response.setLoginIdList(distinctLoginId);
+        response.setLoginIdList(resultList);
         if(req.getRequireTotalCount() != null) {
             response.setTotalCount(totalCount);
         }
