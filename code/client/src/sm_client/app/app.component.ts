@@ -299,6 +299,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.getUserFavorites();
         });
 
+        this.subscribeToEventQueueService(this.domain, "LOGOUT", () => {
+            this.logout();
+        });
+
         this.subscribeToEventQueueService(this.domain, "BUSINESS_UNIT_CHANGED", () => {
             this.userData = this.angularDataService.getUser().getUserData();
             this.disableGT = true;

@@ -17,6 +17,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
+import { LoadResultObject } from "devextreme/common/data";
 
 
 export class LoginIdCommonController extends BaseComponentController {
@@ -655,6 +656,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
                     this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist');
+                    this.updateHeaderInfo(null);
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -943,42 +945,39 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
 
-    performQuery(params?: LoginIdQueryRequestDTO) {
-    if (params) {
-          this.domain.savedQuery = lodash.cloneDeep(params);
-      }
-      return firstValueFrom(this.loginIdService.getLoginIdListQueryResult(params))
-          .then((data) => {
+    performQuery(params?: LoginIdQueryRequestDTO, isPivotGridQuery = false): Promise<LoadResultObject> {
+        if (params) {
+            this.domain.savedQuery = lodash.cloneDeep(params);
+        }
+        return firstValueFrom(this.loginIdService.getLoginIdListQueryResult(params)).then((data) => {
+            this.domain.isPivotGridUpdated = isPivotGridQuery;
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-              let warningMessage = this.getVariMessage(data.message);
-              this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-              return Promise.resolve({
-                  "data": [],
-                  "totalCount": 0
-              });
-          } else {
-              const datagrid = this.domain.dataGrid.getGridInstance();
-              this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.loginIdList ? data.loginIdList : []);
-              this.domain.dataGrid.updateSelectedRowIndex(datagrid.pageIndex());
-              this.domain.loginIdGridData = lodash.size(data.loginIdList) > 0 ? data.loginIdList : [];
-              this.domain.currentLoginIdGridResults = data.loginIdList || [];
-              this.domain.showingInactiveRecords = !this.domain.loginIdQuery.activeRecords;
-              this.domain.currentSelectedLoginIdRecord = {};
-              this.domain.currentSelectedLoginIdDetail = {};
-              this.domain.currentRecordIndex = 0;
-          }
+                let warningMessage = this.getVariMessage(data.message);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return Promise.resolve({
+                    "data": [],
+                    "totalCount": 0
+                });
+            } else if (!isPivotGridQuery && !params.exportingData) {
+                this.domain.loginIdGridData = lodash.size(data.loginIdList) > 0 ? data.loginIdList : [];
+                this.domain.currentLoginIdGridResults = data.loginIdList || [];
+                this.domain.showingInactiveRecords = !this.domain.loginIdQuery.activeRecords;
+                this.domain.currentSelectedLoginIdRecord = {};
+                this.domain.currentSelectedLoginIdDetail = {};
+                this.domain.currentRecordIndex = 0;
+            }
             return Promise.resolve({
                 "data": data.loginIdList || [],
-                 "totalCount": data.totalCount || (data.loginIdList ? data.loginIdList.length : 0)
+                "totalCount": data.totalCount || (data.loginIdList ? data.loginIdList.length : 0)
             });
-          })
-          .catch(err => {
-              console.error(err);
-              return Promise.resolve({
-                  "data": [],
-                  "totalCount": 0
-              });
-          });
+        })
+        .catch(err => {
+            console.error(err);
+            return Promise.resolve({
+                "data": [],
+                "totalCount": 0
+            });
+        });
   }
 
     checkShouldPreventStateChange (transitionInfo: StateTransitionInfo) {

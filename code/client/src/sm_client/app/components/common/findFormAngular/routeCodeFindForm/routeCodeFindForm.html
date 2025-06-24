@@ -141,7 +141,7 @@
         <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="routeCodeGridClickCancel()"
             (onOkClicked)="routeCodeGridClickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="listGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid #listGrid [gridInfo]="listGridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->
     </div>
 
@@ -160,7 +160,7 @@
             <button id='routeCodeFindFormButton7' class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button id='routeCodeFindFormButton8' class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
-        <find-form-grid [gridInfo]="relationGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid #relationGrid [gridInfo]="relationGridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->
     </div>
 

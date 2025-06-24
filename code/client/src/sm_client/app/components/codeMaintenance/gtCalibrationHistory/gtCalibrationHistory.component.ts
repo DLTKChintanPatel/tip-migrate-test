@@ -19,6 +19,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from '../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
 import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from '../../common/findFormAngular/assetStatusFindForm/assetStatusFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-calibration-history',
@@ -140,6 +141,7 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if ((this.record.dateCreatedFrom != null && this.record.dateCreatedTo == null) || (this.record.dateCreatedFrom == null && this.record.dateCreatedTo != null)) {
             this.tipSharedService.messageDialogBoxService.show("Enter valid date range", MESSAGE_DIALOG_BOX.OK);
         } else {

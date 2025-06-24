@@ -12,13 +12,13 @@
     </div>     
     <div>
         <div class="col-md-12 white-bk">
-            <tip-grid
-                #smListGrid
+            <tip-grid #smListGrid
                 [gridContainer]="smListGridContainer" 
                 [gridConfig]="smListGridConfig"
-                [results]="smListGridData" 
+                [results]="smListGridCustomStore" 
                 [stateGenericName]="smListGenericName" 
                 [gridHelper]="smListGridHelper"
+				[currentGridState]="domain.gridStateInfo"
                 [lang]="vari[0]">
             </tip-grid>  
         </div>
@@ -33,17 +33,3 @@
     [pivotGridHelper]="pivotGridHelper"
     [lang]="vari[0]">
 </tip-pivot-grid>
-
-<!-- SupplierQuery warning model -->
-<div class="modal" id="warningMessSupplierQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='supplierQueryButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div>
