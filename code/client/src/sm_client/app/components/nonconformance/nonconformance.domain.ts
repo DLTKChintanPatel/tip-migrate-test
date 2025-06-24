@@ -29,7 +29,6 @@ import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-p
 import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupResponseDTO.model';
 import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
 import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
-import { isObjectNullOrEmpty } from '../../utils/objectUtils';
 import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 

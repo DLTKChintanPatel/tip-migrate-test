@@ -52,6 +52,9 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     private Long newRemainingHandlingLifeMinutes;
     private Long remainingHandlingLifeMinutesUpdate;
     private String massReasonForAdjustmentOfContainerQty;
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
+    private Date manufactureDateToCalculateShelfExpDate;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -219,5 +222,13 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setMassReasonForAdjustmentOfContainerQty(String massReasonForAdjustmentOfContainerQty) {
         this.massReasonForAdjustmentOfContainerQty = massReasonForAdjustmentOfContainerQty;
+    }
+
+    public Date getManufactureDateToCalculateShelfExpDate() {
+        return manufactureDateToCalculateShelfExpDate;
+    }
+
+    public void setManufactureDateToCalculateShelfExpDate(Date manufactureDateToCalculateShelfExpDate) {
+        this.manufactureDateToCalculateShelfExpDate = manufactureDateToCalculateShelfExpDate;
     }
 }

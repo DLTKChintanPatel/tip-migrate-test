@@ -101,6 +101,7 @@ public class SupplierListResultDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date hostLastImportDate;
+    private String compositeKey;
 
     public String getSupplier() {
         return supplier;
@@ -604,4 +605,12 @@ public class SupplierListResultDTO {
     public Date getHostLastImportDate() { return hostLastImportDate; }
 
     public void setHostLastImportDate(Date hostLastImportDate) { this.hostLastImportDate = hostLastImportDate; }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
+    }
 }

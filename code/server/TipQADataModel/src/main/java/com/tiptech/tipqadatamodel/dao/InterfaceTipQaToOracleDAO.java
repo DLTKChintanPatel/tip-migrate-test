@@ -47,6 +47,7 @@ import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -1285,19 +1286,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    public void addSqlValue(StringBuilder sql, Object value, Boolean comma) {
+    public void addSqlValue(StringBuilder sql, Object value, Boolean comma, List<Object> parameters) {
         if (notNull(value)) {
-            if (value.getClass().getSimpleName().contains("String")) {
-                sql.append(" '" + value + "' ");
-            } else if (value.getClass().getSimpleName().contains("Timestamp")) {
-                sql.append(" TIMESTAMP '" + value + "' ");
-            }
-            else {
-                sql.append(" " + value + " ");
-            }
+            // Add parameter placeholder
+            sql.append(" ? ");
+
+            // Add parameter to list
+            parameters.add(value);
         } else {
             sql.append(" NULL ");
         }
+
         if (comma) {
             sql.append(", ");
         }
@@ -1351,6 +1350,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         Session session = null;
         Transaction tx = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
@@ -1367,13 +1367,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" '" + gHostTrans.getBusinessUnit() + "', ");
             sql.append(" 'W', ");
 
-            addSqlValue(sql, gHostTrans.getHostOrderNumber(), true);
-            addSqlValue(sql, gHostTrans.getNcnumber(), true);
-            addSqlValue(sql, gHostTrans.getQaOrderNumber(), true);
-            addSqlValue(sql, gHostTrans.getHostOrderNumber(), false);
+            addSqlValue(sql, gHostTrans.getHostOrderNumber(), true, parameters);
+            addSqlValue(sql, gHostTrans.getNcnumber(), true, parameters);
+            addSqlValue(sql, gHostTrans.getQaOrderNumber(), true, parameters);
+            addSqlValue(sql, gHostTrans.getHostOrderNumber(), false, parameters);
             sql.append(" )");
 
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             sqlQuery.executeUpdate();
 
             tx.commit();
@@ -1814,6 +1815,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 //        List<RiPoDistributions> riPoDistributions;
         Session session = null;
         Transaction tx = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
@@ -1890,27 +1892,28 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             "'PENDING', " +
                             "'RCV', " +
                             "'DELIVER', ");
-                    addSqlValue(sql, orgId, true);
-                    addSqlValue(sql, inspectOrigin ? "INTERNAL ORDER" : "VENDOR", true);
-                    addSqlValue(sql, inspectOrigin ? "REQ" : "PO", true);
-                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0], true);
-                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1], true);  //20
-                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2], true);
-                    addSqlValue(sql, inspectOrigin && receiverData != null ? receiverData[0] : null, true);
-                    addSqlValue(sql, inspectOrigin && receiverData != null ? receiverData[1] : null, true);
+                    addSqlValue(sql, orgId, true, parameters);
+                    addSqlValue(sql, inspectOrigin ? "INTERNAL ORDER" : "VENDOR", true, parameters);
+                    addSqlValue(sql, inspectOrigin ? "REQ" : "PO", true, parameters);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0], true, parameters);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1], true, parameters);  //20
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2], true, parameters);
+                    addSqlValue(sql, inspectOrigin && receiverData != null ? receiverData[0] : null, true, parameters);
+                    addSqlValue(sql, inspectOrigin && receiverData != null ? receiverData[1] : null, true, parameters);
                     sql.append(" 'INVENTORY', 'Y', ");
-                    addSqlValue(sql, deliveryQty, true); //26
-                    addSqlValue(sql, locatorFields[0], true);
-                    addSqlValue(sql, locatorFields[1], true);
-                    addSqlValue(sql, locatorFields[2], true);
-                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getProjectId() != null && riPoDistribution.getProjectId() != 0) ? riPoDistribution.getProjectId() : null), true);
-                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getTaskId() != null && riPoDistribution.getTaskId() != 0) ? riPoDistribution.getTaskId() : null), true);
-                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getPoDistributionId() > 0) ? riPoDistribution.getPoDistributionId() : null), true);
-                    addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), true);
-                    addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[3] : receiverData[4]), false);
+                    addSqlValue(sql, deliveryQty, true, parameters); //26
+                    addSqlValue(sql, locatorFields[0], true, parameters);
+                    addSqlValue(sql, locatorFields[1], true, parameters);
+                    addSqlValue(sql, locatorFields[2], true, parameters);
+                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getProjectId() != null && riPoDistribution.getProjectId() != 0) ? riPoDistribution.getProjectId() : null), true, parameters);
+                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getTaskId() != null && riPoDistribution.getTaskId() != 0) ? riPoDistribution.getTaskId() : null), true, parameters);
+                    addSqlValue(sql, ((riPoDistribution != null && riPoDistribution.getPoDistributionId() > 0) ? riPoDistribution.getPoDistributionId() : null), true, parameters);
+                    addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[2] : receiverData[3]), true, parameters);
+                    addSqlValue(sql, receiverData == null ? null : (inspectOrigin ? receiverData[3] : receiverData[4]), false, parameters);
                     sql.append(" )");
 
                     NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+                    bindParameters(sqlQuery, parameters);
                     sqlQuery.executeUpdate();
 
                     tx.commit();
@@ -2661,6 +2664,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                    Long taskId, Long projectId, Object[] baseSubInv, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, Long orgId) throws Exception {
         Long nextSequence = getNextSequenceFromMTLItemLocation(agentInfo , session, logId, logs);
         Long transactionOwner = getTransactionOwner(agentInfo);
+        List<Object> parameters = new ArrayList<>();
         StringBuilder sql = new StringBuilder(1024);
         sql.append("INSERT INTO APPS.MTL_ITEM_LOCATIONS ( ");
         sql.append("INVENTORY_LOCATION_ID, ");
@@ -2691,39 +2695,40 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         sql.append("INVENTORY_LOCATION_TYPE ) ");
         sql.append("  VALUES ( ");
 
-        addSqlValue(sql, nextSequence, true);
-        addSqlValue(sql, orgId, true);
+        addSqlValue(sql, nextSequence, true, parameters);
+        addSqlValue(sql, orgId, true, parameters);
         sql.append("SYSDATE,");
-        addSqlValue(sql, transactionOwner, true);
+        addSqlValue(sql, transactionOwner, true, parameters);
         sql.append("SYSDATE,");
-        addSqlValue(sql, transactionOwner, true);
-        addSqlValue(sql, transactionOwner, true);
-        addSqlValue(sql, "Locator " +concatSegments, true);
-        addSqlValue(sql, subInvLoc, true);
-//        addSqlValue(sql, locationControlRecord == null ? null : (locationControlRecord[4] == null ? ((segments!= null && segments.length > 0) ? segments[0] : null) : locationControlRecord[4]), true);
-//        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[5], true);
-//        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[6], true);
-        addSqlValue(sql, (segments!= null && segments.length > 0) ? segments[0] : ((locationControlRecord == null) ? null : locationControlRecord[4]), true);
-        addSqlValue(sql, (segments!= null && segments.length > 1) ? segments[1] : ((locationControlRecord == null) ? null : locationControlRecord[5]), true);
-        addSqlValue(sql, (segments!= null && segments.length > 2) ? segments[2] : ((locationControlRecord == null) ? null : locationControlRecord[6]), true);
-        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[7], true);
-        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[8], true);
-        addSqlValue(sql, projectId, true);
-        addSqlValue(sql, taskId, true);
-        addSqlValue(sql, baseSubInv == null? "N" : baseSubInv[2], true);
+        addSqlValue(sql, transactionOwner, true, parameters);
+        addSqlValue(sql, transactionOwner, true, parameters);
+        addSqlValue(sql, "Locator " +concatSegments, true, parameters);
+        addSqlValue(sql, subInvLoc, true, parameters);
+//        addSqlValue(sql, locationControlRecord == null ? null : (locationControlRecord[4] == null ? ((segments!= null && segments.length > 0) ? segments[0] : null) : locationControlRecord[4]), true, parameters);
+//        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[5], true, parameters);
+//        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[6], true, parameters);
+        addSqlValue(sql, (segments!= null && segments.length > 0) ? segments[0] : ((locationControlRecord == null) ? null : locationControlRecord[4]), true, parameters);
+        addSqlValue(sql, (segments!= null && segments.length > 1) ? segments[1] : ((locationControlRecord == null) ? null : locationControlRecord[5]), true, parameters);
+        addSqlValue(sql, (segments!= null && segments.length > 2) ? segments[2] : ((locationControlRecord == null) ? null : locationControlRecord[6]), true, parameters);
+        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[7], true, parameters);
+        addSqlValue(sql, locationControlRecord == null ? null : locationControlRecord[8], true, parameters);
+        addSqlValue(sql, projectId, true, parameters);
+        addSqlValue(sql, taskId, true, parameters);
+        addSqlValue(sql, baseSubInv == null? "N" : baseSubInv[2], true, parameters);
         sql.append("  'Y', ");
         sql.append("  1, ");
-        addSqlValue(sql, projectId, true);
-        addSqlValue(sql, taskId, true);
+        addSqlValue(sql, projectId, true, parameters);
+        addSqlValue(sql, taskId, true, parameters);
         //sql.append("  1, ");
         Number physicalLocID = (baseSubInv == null) ? null :  (Number)baseSubInv[1];
-        addSqlValue(sql, physicalLocID == null? -1L : physicalLocID.longValue(), true); //5 PHYSICAL_LOCATION_ID
-        addSqlValue(sql, baseSubInv == null? 0 : baseSubInv[6], true);
-        addSqlValue(sql, baseSubInv == null? "N": baseSubInv[7], true);
-        addSqlValue(sql, baseSubInv == null? "N" : baseSubInv[3], true);
+        addSqlValue(sql, physicalLocID == null? -1L : physicalLocID.longValue(), true, parameters); //5 PHYSICAL_LOCATION_ID
+        addSqlValue(sql, baseSubInv == null? 0 : baseSubInv[6], true, parameters);
+        addSqlValue(sql, baseSubInv == null? "N": baseSubInv[7], true, parameters);
+        addSqlValue(sql, baseSubInv == null? "N" : baseSubInv[3], true, parameters);
         sql.append("  3) ");
 
         NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+        bindParameters(sqlQuery, parameters);
         sqlQuery.executeUpdate();
     }
 
@@ -2806,6 +2811,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         String comments;
         Transaction tx = null;
         String status = "";
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
@@ -2854,33 +2860,33 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                     /*25 fields*/
                     sql.append(" VALUES( ");
-                    addSqlValue(sql, nextSequence, true);
-                    addSqlValue(sql, record.getHostOrderNumber(), true);
-                    addSqlValue(sql, status, true);
-                    addSqlValue(sql, status, true);
+                    addSqlValue(sql, nextSequence, true, parameters);
+                    addSqlValue(sql, record.getHostOrderNumber(), true, parameters);
+                    addSqlValue(sql, status, true, parameters);
+                    addSqlValue(sql, status, true, parameters);
                     sql.append(" SYSDATE, ");
-                    addSqlValue(sql, transactionOwner, true);
+                    addSqlValue(sql, transactionOwner, true, parameters);
                     sql.append(" SYSDATE, ");
-                    addSqlValue(sql, transactionOwner, true);
-                    addSqlValue(sql, transactionOwner, true);
+                    addSqlValue(sql, transactionOwner, true, parameters);
+                    addSqlValue(sql, transactionOwner, true, parameters);
                     sql.append(" SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
-                    addSqlValue(sql, orgId, true);
-                    addSqlValue(sql, "PO", true);
-                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0] ,true);
-                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1] ,true);
-                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2] ,true);
+                    addSqlValue(sql, orgId, true, parameters);
+                    addSqlValue(sql, "PO", true, parameters);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0] ,true, parameters);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1] ,true, parameters);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2] ,true, parameters);
                     sql.append(" 'RECEIVING', 'Y', ");
-                    addSqlValue(sql, groupId, true);
-                    addSqlValue(sql, quantity, true);
-                    /*addSqlValue(sql, locatorFields[0], true);
-                    addSqlValue(sql, locatorFields[1], true);
-                    addSqlValue(sql, locatorFields[2], true);*/
+                    addSqlValue(sql, groupId, true, parameters);
+                    addSqlValue(sql, quantity, true, parameters);
+                    /*addSqlValue(sql, locatorFields[0], true, parameters);
+                    addSqlValue(sql, locatorFields[1], true, parameters);
+                    addSqlValue(sql, locatorFields[2], true, parameters);*/
                     if (inspectOrigin) {
-                        addSqlValue(sql, receiverData == null ? null : receiverData[2], true);
-                        addSqlValue(sql, receiverData == null ? null : receiverData[3], false);
+                        addSqlValue(sql, receiverData == null ? null : receiverData[2], true, parameters);
+                        addSqlValue(sql, receiverData == null ? null : receiverData[3], false, parameters);
                     } else {
-                        addSqlValue(sql, receiverData == null ? null : receiverData[3], true);
-                        addSqlValue(sql, receiverData == null ? null : receiverData[4], false);
+                        addSqlValue(sql, receiverData == null ? null : receiverData[3], true, parameters);
+                        addSqlValue(sql, receiverData == null ? null : receiverData[4], false, parameters);
                     }
 
                     String ncNumberofCurrentRecord = record.getNcnumber()!=null ? record.getNcnumber() : "";
@@ -2893,6 +2899,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     sql.append(")");
 
                     sqlQuery = session.createNativeQuery(sql.toString());
+                    bindParameters(sqlQuery, parameters);
                     sqlQuery.executeUpdate();
 
                     Long interfaceTransId = nextSequence;
@@ -3046,6 +3053,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                                            Long logId, List<AgentLogDTO> logs) throws Exception {
         Object response = null;
         Session session = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactoryORA.openSession();
             StringBuilder sql = new StringBuilder(1024);
@@ -3053,16 +3061,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" " + fieldName + " ");
             sql.append(" FROM TIPQA_ITEM_MASTER_V ");
             sql.append(" WHERE ORGANIZATION_ID = ");
-            addSqlValue(sql,orgId, false);
+            addSqlValue(sql,orgId, false, parameters);
             addSqlAnd(sql, "PART_NUMBER", gHostTrans.getPartNumber());
             sql.append(" AND LAST_UPDATE_DATE = ");
             sql.append(" (SELECT MAX (LAST_UPDATE_DATE) ");
             sql.append(" FROM TIPQA_ITEM_MASTER_V ");
             sql.append(" WHERE ORGANIZATION_ID = ");
-            addSqlValue(sql, orgId, false);
+            addSqlValue(sql, orgId, false, parameters);
             addSqlAnd(sql, "PART_NUMBER", gHostTrans.getPartNumber());
             sql.append(" )");
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             List<Object[]> queryResult = sqlQuery.list();
             if (queryResult.size() > 0) {
                 response = queryResult.get(0);
@@ -3139,6 +3148,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         Session session1 = null;
         Long nextSequenceFromMTL = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session1 =  sessionFactoryORA.openSession();
             boolean rcvTableExists = isRCVSerialsInterfaceExist(agentInfo, session1, logId, logs);
@@ -3174,19 +3184,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sql.append(" CREATED_BY, LAST_UPDATE_LOGIN, PRODUCT_CODE, PRODUCT_TRANSACTION_ID, ");
                 sql.append(" FM_SERIAL_NUMBER, TO_SERIAL_NUMBER )");
                 sql.append(" VALUES( ");
-                addSqlValue(sql, nextSequenceFromMTL, true);
+                addSqlValue(sql, nextSequenceFromMTL, true, parameters);
                 sql.append(" SYSDATE, ");
-                addSqlValue(sql, transactionOwner, true);
+                addSqlValue(sql, transactionOwner, true, parameters);
                 sql.append(" SYSDATE, ");
-                addSqlValue(sql, transactionOwner, true);
-                addSqlValue(sql, transactionOwner, true);
+                addSqlValue(sql, transactionOwner, true, parameters);
+                addSqlValue(sql, transactionOwner, true, parameters);
                 sql.append(" 'RCV', ");
-                addSqlValue(sql, intefaceTransactionId, true);
-                addSqlValue(sql, gHostTransDisp.getSerialNum(), true);
-                addSqlValue(sql, gHostTransDisp.getSerialNum(), false);
+                addSqlValue(sql, intefaceTransactionId, true, parameters);
+                addSqlValue(sql, gHostTransDisp.getSerialNum(), true, parameters);
+                addSqlValue(sql, gHostTransDisp.getSerialNum(), false, parameters);
                 sql.append(" )");
 
                 NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+                bindParameters(sqlQuery, parameters);
                 sqlQuery.executeUpdate();
             }
 
@@ -3213,6 +3224,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         Session session1 = null;
         Transaction tx = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session1 =  sessionFactoryORA.openSession();
             boolean rcvTableExists = isRCVLotsInterfaceExist(agentInfo, session1, logId, logs);
@@ -3259,35 +3271,36 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                 sql.append(" VALUES ( ");
 
-                addSqlValue(sql, nextSequenceFromMTL, true);
+                addSqlValue(sql, nextSequenceFromMTL, true, parameters);
                 if (notNull(gHostTransDisp.getLotCode()) && notNull(gHostTransDisp.getSerialNum())) {
-                    addSqlValue(sql, transactionInterfaceId, true);
+                    addSqlValue(sql, transactionInterfaceId, true, parameters);
                 } else {
-                    addSqlValue(sql, null, true);
+                    addSqlValue(sql, null, true, parameters);
                 }
                 sql.append(" SYSDATE, ");
-                addSqlValue(sql, transactionOwner, true);
+                addSqlValue(sql, transactionOwner, true, parameters);
                 sql.append(" SYSDATE, ");
-                addSqlValue(sql, transactionOwner, true);
-                addSqlValue(sql, transactionOwner, true);
-                addSqlValue(sql, gHostTransDisp.getQuantity(), true);
-                addSqlValue(sql, gHostTransDisp.getQuantity(), true);
+                addSqlValue(sql, transactionOwner, true, parameters);
+                addSqlValue(sql, transactionOwner, true, parameters);
+                addSqlValue(sql, gHostTransDisp.getQuantity(), true, parameters);
+                addSqlValue(sql, gHostTransDisp.getQuantity(), true, parameters);
                 sql.append(" 'RCV', ");
-                addSqlValue(sql, interfaceTransactionId, true);
+                addSqlValue(sql, interfaceTransactionId, true, parameters);
                 sql.append(" 'Y', ");
-                addSqlValue(sql, lotCode, false);
+                addSqlValue(sql, lotCode, false, parameters);
                 if (insertLotExpirationDate) {
                     sql.append(" , ");
-                    addSqlValue(sql, gHostTransDisp.getShelfLifeExpire(), false);
+                    addSqlValue(sql, gHostTransDisp.getShelfLifeExpire(), false, parameters);
                 }
                 if (insertLotNumber) {
                     sql.append(" , ");
-                    addSqlValue(sql, lotCode, false);
+                    addSqlValue(sql, lotCode, false, parameters);
                 }
 
                 sql.append(" )");
 
                 NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+                bindParameters(sqlQuery, parameters);
                 sqlQuery.executeUpdate();
             }
 
@@ -3437,13 +3450,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public GHostTransDeliver getTransDeliverByTransId(AgentInfoDTO agentInfo, GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) throws Exception {
         Session session = null;
         GHostTransDeliver response = new GHostTransDeliver();
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactory.openSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_HOST_TRANS_DELIVER WHERE TRANSTAT = 'W' ");
             sql.append(" AND PARENT_TRANSACTION_ID = ");
-            addSqlValue(sql, gHostTrans.getHostOrderNumber(), false);
+            addSqlValue(sql, gHostTrans.getHostOrderNumber(), false, parameters);
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             sqlQuery.addEntity(GHostTransDeliver.class);
             List<GHostTransDeliver> queryResult = (List<GHostTransDeliver>) sqlQuery.list();
             if (queryResult.size() > 0) {
@@ -3497,6 +3512,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public Long getTransactionIdForCorrections(AgentInfoDTO agentInfo, GHostTrans gHostTrans, Session sessionOra,
                                                Long logId, List<AgentLogDTO> logs) throws Exception {
         Long response = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             StringBuilder sql = new StringBuilder(1024);
             Long interfaceTransactionId = null;
@@ -3508,9 +3524,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sql.append(" SELECT TRANSACTION_ID ");
                 sql.append(" FROM APPS.RCV_TRANSACTIONS ");
                 sql.append(" WHERE INTERFACE_TRANSACTION_ID = ");
-                addSqlValue(sql, interfaceTransactionId, false);
+                addSqlValue(sql, interfaceTransactionId, false, parameters);
 
                 NativeQuery sqlQuery = sessionOra.createNativeQuery(sql.toString());
+                bindParameters(sqlQuery, parameters);
                 List<Object> queryResult = sqlQuery.list();
 
                 if (queryResult != null && !queryResult.isEmpty()) {
@@ -3549,6 +3566,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Long response = null;
         Session session = null;
         Transaction tx = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
@@ -3570,25 +3588,26 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" PO_HEADER_ID, PO_LINE_ID, PO_LINE_LOCATION_ID, DESTINATION_TYPE_CODE, VALIDATION_FLAG, QUANTITY");
             sql.append(" ) ");
             sql.append(" VALUES ( ");
-            addSqlValue(sql, nextSequence, true);
-            addSqlValue(sql, gHostTrans.getHostOrderNumber(), true);
+            addSqlValue(sql, nextSequence, true, parameters);
+            addSqlValue(sql, gHostTrans.getHostOrderNumber(), true, parameters);
             sql.append(" 'CORRECT', 'CORRECT', SYSDATE, ");
-            addSqlValue(sql, transactionOwner, true);
+            addSqlValue(sql, transactionOwner, true, parameters);
             sql.append(" SYSDATE, ");
-            addSqlValue(sql, transactionOwner, true);
-            addSqlValue(sql, transactionOwner, true);
+            addSqlValue(sql, transactionOwner, true, parameters);
+            addSqlValue(sql, transactionOwner, true, parameters);
             sql.append(" SYSDATE, 'PENDING', 'BATCH', 'PENDING', ");
             sql.append(" 'RCV', 'RECEIVE', 'VENDOR', ");
-            addSqlValue(sql, orgId, true);
+            addSqlValue(sql, orgId, true, parameters);
             sql.append(" 'PO', ");
-            addSqlValue(sql, headerId, true);
-            addSqlValue(sql, lineId, true);
-            addSqlValue(sql, locationId, true);
+            addSqlValue(sql, headerId, true, parameters);
+            addSqlValue(sql, lineId, true, parameters);
+            addSqlValue(sql, locationId, true, parameters);
             sql.append(" 'RECEIVING', 'Y', ");
-            addSqlValue(sql, negativeValue, false);
+            addSqlValue(sql, negativeValue, false, parameters);
             sql.append(" ) ");
 
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             sqlQuery.executeUpdate();
 
             response = nextSequence;
@@ -3614,16 +3633,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public GHostTrans getNextGHostTransByTransId(AgentInfoDTO agentInfo, Long transId, Long logId, List<AgentLogDTO> logs) throws Exception {
         GHostTrans response = new GHostTrans();
         Session session = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_HOST_TRANS WHERE TRANS_ID > ");
-            addSqlValue(sql, transId, false);
+            addSqlValue(sql, transId, false, parameters);
             sql.append(" AND BUSINESS_UNIT = ");
-            addSqlValue(sql, agentInfo.getBusinessUnit(), false);
+            addSqlValue(sql, agentInfo.getBusinessUnit(), false, parameters);
             sql.append(" ORDER BY TRANS_ID ");
 
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             sqlQuery.addEntity(GHostTrans.class);
             List<GHostTrans> queryResult = (List<GHostTrans>) sqlQuery.list();
             if (queryResult.size() > 0) {
@@ -3665,6 +3686,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         Session session = null;
         Transaction tx = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             if (interfaceTransId == null) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -3688,18 +3710,19 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" G_HOST_TRANS_ID, INTERFACE_TRANSACTION_ID, ORGANIZATION_ID, GROUP_ID, TRANSACTION_TYPE, ");
             sql.append(" BUSINESS_UNIT, TRANSTAT, PARENT_TRANSACTION_ID, QA_ORDER_NUMBER, HOST_ORDER_NUMBER ) ");
             sql.append(" VALUES ( ");
-            addSqlValue(sql, gHostTrans.getTransId(), true);
-            addSqlValue(sql, interfaceTransId, true);
-            addSqlValue(sql, orgId, true);
+            addSqlValue(sql, gHostTrans.getTransId(), true, parameters);
+            addSqlValue(sql, interfaceTransId, true, parameters);
+            addSqlValue(sql, orgId, true, parameters);
             sql.append(" -1, ");
-            addSqlValue(sql, acceptOrReject, true);
-            addSqlValue(sql, gHostTrans.getBusinessUnit(), true);
+            addSqlValue(sql, acceptOrReject, true, parameters);
+            addSqlValue(sql, gHostTrans.getBusinessUnit(), true, parameters);
             sql.append(" 'W', ");
-            addSqlValue(sql, transDeliverParentTransId, true);
-            addSqlValue(sql, gHostTrans.getQaOrderNumber(), true);
-            addSqlValue(sql, gHostTrans.getHostOrderNumber(), false);
+            addSqlValue(sql, transDeliverParentTransId, true, parameters);
+            addSqlValue(sql, gHostTrans.getQaOrderNumber(), true, parameters);
+            addSqlValue(sql, gHostTrans.getHostOrderNumber(), false, parameters);
             sql.append(" ) ");
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             sqlQuery.executeUpdate();
             tx.commit();
             response = true;
@@ -3720,11 +3743,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public Long getPriorTransactionId(AgentInfoDTO agentInfo, Long transId, Session session, Session sessionOra,
                                       Long logId, List<AgentLogDTO> logs) throws Exception {
         Long response = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             Long interfaceTransId = null;
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT INTERFACE_TRANSACTION_ID FROM G_HOST_TRANS_DELIVER WHERE TRANSTAT = 'C' and G_HOST_TRANS_ID = ");
-            addSqlValue(sql, transId, false);
+            addSqlValue(sql, transId, false, parameters);
             Session session2 = sessionFactory.getCurrentSession();
             NativeQuery sqlQuery = session2.createNativeQuery(sql.toString());
             List<Object[]> queryResult = sqlQuery.list();
@@ -3733,9 +3757,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             sql.delete(0, sql.length());
             sql.append(" SELECT TRANSACTION_ID FROM APPS.RCV_TRANSACTIONS WHERE INTERFACE_TRANSACTION_ID = ");
-            addSqlValue(sql, interfaceTransId, false);
+            addSqlValue(sql, interfaceTransId, false, parameters);
 
             NativeQuery sqlQueryOra = sessionOra.createNativeQuery(sql.toString());
+            bindParameters(sqlQueryOra, parameters);
             queryResult = sqlQueryOra.list();
             if (queryResult.size() > 0) {
                 response = ((BigDecimal) queryResult.get(0)[0]).longValue();
@@ -3756,6 +3781,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Long response = null;
         Session session = null;
         Transaction tx = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
@@ -3777,27 +3803,28 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" PO_HEADER_ID, PO_LINE_ID, PO_LINE_LOCATION_ID, DESTINATION_TYPE_CODE, VALIDATION_FLAG, QUANTITY ) ");
 
             sql.append(" VALUES ( ");
-            addSqlValue(sql, nextSequence, true);
-            addSqlValue(sql, nextGHostTrans.getHostOrderNumber(), true);
-            addSqlValue(sql, acceptReject, true);
-            addSqlValue(sql, acceptReject, true);
+            addSqlValue(sql, nextSequence, true, parameters);
+            addSqlValue(sql, nextGHostTrans.getHostOrderNumber(), true, parameters);
+            addSqlValue(sql, acceptReject, true, parameters);
+            addSqlValue(sql, acceptReject, true, parameters);
             sql.append(" SYSDATE, ");
-            addSqlValue(sql, transactionOwner, true);
+            addSqlValue(sql, transactionOwner, true, parameters);
             sql.append(" SYSDATE, ");
-            addSqlValue(sql, transactionOwner, true);
-            addSqlValue(sql, transactionOwner, true);
+            addSqlValue(sql, transactionOwner, true, parameters);
+            addSqlValue(sql, transactionOwner, true, parameters);
             sql.append(" SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
             /*header, line, location*/
-            addSqlValue(sql, locationId, true);
+            addSqlValue(sql, locationId, true, parameters);
             sql.append(" 'PO', ");
-            addSqlValue(sql, headerId, true);
-            addSqlValue(sql, lineId, true);
-            addSqlValue(sql, locationId, true);
+            addSqlValue(sql, headerId, true, parameters);
+            addSqlValue(sql, lineId, true, parameters);
+            addSqlValue(sql, locationId, true, parameters);
             sql.append(" 'RECEIVING', 'Y', ");
-            addSqlValue(sql, qtyValue, false);
+            addSqlValue(sql, qtyValue, false, parameters);
             sql.append(" ) ");
 
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             sqlQuery.executeUpdate();
 
             tx.commit();
@@ -3840,6 +3867,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public Boolean insertIntoGHostTransDeliver(AgentInfoDTO agentInfo, GHostTrans record, Long interfaceTransId, Long orgId, Long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session session = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
@@ -3847,20 +3875,21 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" G_HOST_TRANS_ID, INTERFACE_TRANSACTION_ID, ORGANIZATION_ID, GROUP_ID, TRANSACTION_TYPE, BUSINESS_UNIT, ");
             sql.append(" TRANSTAT, PARENT_TRANSACTION_ID, NCNUMBER, QA_ORDER_NUMBER, HOST_ORDER_NUMBER ) ");
             sql.append(" VALUES ( ");
-            addSqlValue(sql, record.getTransId(), true);
-            addSqlValue(sql, interfaceTransId, true);
-            addSqlValue(sql, orgId, true);
+            addSqlValue(sql, record.getTransId(), true, parameters);
+            addSqlValue(sql, interfaceTransId, true, parameters);
+            addSqlValue(sql, orgId, true, parameters);
             sql.append(" -1, ");
-            addSqlValue(sql, getAcceptRejectBasedOnQtyValues(agentInfo, record, logId, logs), true);
-            addSqlValue(sql, record.getBusinessUnit(), true);
+            addSqlValue(sql, getAcceptRejectBasedOnQtyValues(agentInfo, record, logId, logs), true, parameters);
+            addSqlValue(sql, record.getBusinessUnit(), true, parameters);
             sql.append(" 'W', ");
-            addSqlValue(sql, record.getHostOrderNumber(), true);
-            addSqlValue(sql, record.getNcnumber(), true);
-            addSqlValue(sql, record.getQaOrderNumber(), true);
-            addSqlValue(sql, record.getHostOrderNumber(), false);
+            addSqlValue(sql, record.getHostOrderNumber(), true, parameters);
+            addSqlValue(sql, record.getNcnumber(), true, parameters);
+            addSqlValue(sql, record.getQaOrderNumber(), true, parameters);
+            addSqlValue(sql, record.getHostOrderNumber(), false, parameters);
             sql.append(" ) ");
 
             NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             sqlQuery.executeUpdate();
             response = true;
         } catch (Exception e) {
@@ -4092,6 +4121,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<AgentLogDTO> logs, boolean isLastOperation) throws Exception {
         Long response = null;
         Transaction tx = null;
+        List<Object> parameters = new ArrayList<>();
         try {
             String interfaceTimeZoneid = getInterfaceTimeZoneId(agentInfo);
             Date gHostTransDateCompleted = dateUtils.convertTimeZone(record.getDateCompleted(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneid);
@@ -4117,13 +4147,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" VALUES ( ");
             //addSqlValue(sql, nextSequence, true);
             sql.append(" 'TIPQA', SYSDATE, 'TIPQA', ");
-            addSqlValue(sql, gHostTransDateCompleted, true);
+            addSqlValue(sql, gHostTransDateCompleted, true, parameters);
             sql.append(" 1, 1, ");
-            addSqlValue(sql, record.getWarehouse(), true);
-            addSqlValue(sql, record.getQaOrderNumber(), true);
-            addSqlValue(sql, gHostTransDateCompleted, true);
-            addSqlValue(sql, transQty, true);
-            addSqlValue(sql, notNull(record.getInventoryUom()) ? record.getInventoryUom() : "Ea", true);
+            addSqlValue(sql, record.getWarehouse(), true, parameters);
+            addSqlValue(sql, record.getQaOrderNumber(), true, parameters);
+            addSqlValue(sql, gHostTransDateCompleted, true, parameters);
+            addSqlValue(sql, transQty, true, parameters);
+            addSqlValue(sql, notNull(record.getInventoryUom()) ? record.getInventoryUom() : "Ea", true, parameters);
 
             if (isLastOperation) {
                 sql.append(" 2, ");
@@ -4131,11 +4161,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 sql.append(" 1, ");
             }
 
-            addSqlValue(sql, record.getStepOrder(), true);
+            addSqlValue(sql, record.getStepOrder(), true, parameters);
             sql.append(" 1 ");
             sql.append(" ) ");
 
             NativeQuery sqlQuery = sessionOra.createNativeQuery(sql.toString());
+            bindParameters(sqlQuery, parameters);
             sqlQuery.executeUpdate();
             tx.commit();
             response = 0L; //Success
@@ -4518,5 +4549,48 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     private boolean isHostConnectionFailed(Exception e) {
         return ( (e instanceof JDBCConnectionException) || e.getMessage().equals("Closed Statement") || e.getMessage().equals("Connection is closed")
                  || e.getMessage().equals("Session/EntityManager is closed") );
+    }
+
+
+    /**
+     * Bind parameters to a NativeQuery
+     * @param query The NativeQuery to bind parameters to
+     * @param parameters List of parameters to bind
+     */
+    public void bindParameters(NativeQuery<?> query, List<Object> parameters) {
+        for (int i = 0; i < parameters.size(); i++) {
+            Object param = parameters.get(i);
+            setParameter(query, i + 1, param); // Hibernate uses 1-based indexing for positional parameters
+        }
+    }
+
+    /**
+     * Set a parameter on a NativeQuery based on its type
+     * @param query The NativeQuery to set parameter on
+     * @param position Parameter position (1-based for Hibernate)
+     * @param param Parameter value
+     */
+    public void setParameter(NativeQuery<?> query, int position, Object param) {
+        if (param == null) {
+            query.setParameter(position, null);
+        } else if (param instanceof String) {
+            query.setParameter(position, (String) param);
+        } else if (param instanceof Timestamp) {
+            query.setParameter(position, (Timestamp) param);
+        } else if (param instanceof java.util.Date) {
+            query.setParameter(position, (java.util.Date) param);
+        } else if (param instanceof Integer) {
+            query.setParameter(position, (Integer) param);
+        } else if (param instanceof Long) {
+            query.setParameter(position, (Long) param);
+        } else if (param instanceof Double) {
+            query.setParameter(position, (Double) param);
+        } else if (param instanceof Float) {
+            query.setParameter(position, (Float) param);
+        } else if (param instanceof Boolean) {
+            query.setParameter(position, (Boolean) param);
+        } else {
+            query.setParameter(position, param);
+        }
     }
 }

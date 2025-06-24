@@ -1,9 +1,7 @@
-// LINT_TAG 2137DC00FF9150BA3A543D3EAE49D8085009B2D28E7DAF8A6B6A2EF2C6EDA87D
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { EventQueueService } from '../../appEvent/event.queue.service';
 import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
 import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model';
 import { SrPwadmin } from '../../common/dataservice/domain/srPwadmin.model';
@@ -11,8 +9,10 @@ import { SrSetup } from '../../common/dataservice/domain/srSetup.model';
 import { SupplierListResultDTO } from '../../common/dataservice/dto/supplierListResultDTO.model';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-const AP = new WeakMap();
-export type SmDomainEvents = "DELETE_DATA" | "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE" | "SUPPLIER_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { UserData } from '../../common/user/user';
+export type SmDomainEvents = "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE"
+    | "SUPPLIER_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
 
 export interface SupplierListResultDTOExt extends SupplierListResultDTO {
     smTypes?: string;
@@ -25,87 +25,78 @@ export interface GVendorSitesExt extends GVendorSites {
 @Injectable({
     providedIn: 'root',
 })
-export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,any> implements DomainInterface {
-
+export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListResultDTO, SmDomainEvents> implements DomainInterface {
     smResults: any;
     smRecords: SupplierListResultDTOExt;
     smPwadmin: SrPwadmin;
     dmPwadmin: DmPwadmin;
-    supplierList: SupplierListResultDTO[];
-    query: string;
-    siteCodes: string[];
+    query: QueryBuilderQueryType;
     currentSiteCode: string;
-    smRatingHistory: any;
     supplierSelected: boolean;
     supplierReadOnly: boolean;
     rwChange: boolean;
     dataEdited: boolean;
-    currentGridResults: SupplierListResultDTO[];
     isCreating: boolean;
     srSetup: SrSetup;
-    // TODO: remove allAttachmentBarSettings
-    allAttachmentBarSettings: any[];
     originalSrSetup: SrSetup;
     selectedSrCategoryForNewSmRecord: SrSetup;
     currentSupplier: SupplierListResultDTOExt;
     currentSupplierNumber: string;
     supplierBusinessUnit: string;
-    accessMap: any;
-    userData: any;
+    accessMap: {[key: string]: string};
+    userData: UserData;
     userHasEditAccess: boolean;
     fromSn: string;
     doneReturn: string;
-    currentRecordIndex: number;
-    suppliers: any[];
     viewOnly: boolean;
     qfQuery: QueryBuilderQueryType;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    private readonly KEY_NAME = 'compositeKey';
 
     constructor() {
         super();
-        AP.set(this, {});
+        this.clear();
+        this.accessMap = {};
+    }
+
+    clear(): void {
+		this.initGridStateInfo();
         this.smResults = {};
         this.smRecords = {};
         this.smPwadmin = {};
         this.dmPwadmin = {};
-        this.supplierList = [];
-        this.query = "";
-        this.siteCodes = null;
+        this.query = {};
         this.currentSiteCode = null;
-        this.smRatingHistory = {};
         this.supplierSelected = true;
         this.supplierReadOnly = false;
         this.rwChange = false;
         this.dataEdited = false;
         this.isCreating = false;
-        this.currentGridResults = [];
         this.srSetup = {};
-        this.allAttachmentBarSettings = [];
         this.allAttachmentBarComponents = [];
         this.originalSrSetup = {};
         this.selectedSrCategoryForNewSmRecord = null;
         this.currentSupplier = {};
-        this.accessMap = {};
     }
 
-    onBusinessUnitUpdated(userData: any) {
+	initGridStateInfo() {
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
+    }
+
+    onBusinessUnitUpdated(userData: UserData) {
         this.setUserData(userData)
     }
     
-    setUserData(userData: any) {
+    setUserData(userData: UserData) {
         this.userData = userData;
     }    
     
-    shouldClear(userData: any): boolean {
+    shouldClear(userData: UserData): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
-    }
-
-    setSupplierList(supplierList) {
-        this.supplierList = supplierList;
-    }
-
-    getSupplierList(): SupplierListResultDTO[] {
-        return this.supplierList;
     }
 
     setSupplierSelected(value: boolean): void {
@@ -127,16 +118,6 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
 
     getSupplierReadOnly(): boolean {
         return this.supplierReadOnly;
-    }
-
-    clear(): void {
-        AP.set(this, {});
-        this.setSMList({});
-        this.setDomainData({});
-    }
-
-    dumpToLog(): void {
-        $log.info('apDomain ', AP.get(this));
     }
 
     setSmPwadmin(smPwadmin: SrPwadmin): void {
@@ -163,12 +144,10 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
         if (!this.smRecords) {
             this.smRecords = {};
         }
-        this.siteCodes = null;
         this.currentSiteCode = null;
         let smRecordWithoutCircularSmResults = lodash.cloneDeep(smRecord);
         smRecordWithoutCircularSmResults.smResults = {};
         this.smRecords.smResults = smRecordWithoutCircularSmResults;
-        this.smRatingHistory = {};
     }
 
     getSmRecord(): any {
@@ -178,20 +157,12 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
         return this.smRecords.smResults;
     }
 
-    setQuery(query: string): void {
+    setQuery(query: QueryBuilderQueryType): void {
         this.query = query;
     }
 
-    getQuery(): string {
+    getQuery(): QueryBuilderQueryType {
         return this.query;
-    }
-
-    getSiteCodeList(): string[] {
-        return this.siteCodes;
-    }
-
-    setSiteCodeList(siteCodes: string[]) {
-        this.siteCodes = siteCodes;
     }
 
     getCurrentSiteCode(): string {

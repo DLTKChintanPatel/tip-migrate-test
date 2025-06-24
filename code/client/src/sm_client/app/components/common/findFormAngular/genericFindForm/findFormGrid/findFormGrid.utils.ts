@@ -1,8 +1,10 @@
 import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
-import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
+import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
+import { Enums } from "../../../enums-angular";
 
 export class FindFormGridUtils {
     clickTimer: Date = null;
@@ -23,7 +25,19 @@ export class FindFormGridUtils {
             "allowSelectAll":       multiSelect ?  true : false,
             "selectAllMode":        'page'
         }
-    
+
+        gridConfig.paging = {
+			"enabled" : true,
+			"pageSize": 100
+        }
+
+        gridConfig.onInitialized = (e) => {
+				const state = e.component?.state();
+				if (!state.pageSize) {
+					e.component?.pageSize(100); 
+				}
+		}
+        
         let superOnContentReady = gridConfig.onContentReady;
         let isRowSelectionInitialized: boolean = false;
         gridConfig.onContentReady = (e) => {
@@ -113,9 +127,9 @@ export class FindFormGridUtils {
         return gridConfig;
     }
 
-    getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams, columns: TipGridColumn[], 
-        multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function): TipGridConfig<T> {
-		const gridComp = new GridComponent();
+    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams, 
+        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, 
+        onRowSelected?: Function): TipGridConfig<T> {
         const config = gridComp.getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
 

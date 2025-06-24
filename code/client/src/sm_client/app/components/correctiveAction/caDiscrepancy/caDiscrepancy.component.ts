@@ -1900,7 +1900,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
     contWithoutSave(): void {
         this.continueWithoutSaving = true;
-        showModal('#warnOnUnSavedData');
+        //showModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
@@ -2142,10 +2142,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	clickDelete () {
         $log.info( 'clickDelete' );
         if ( this.currentLetterScope.currentNumber !== this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
+			const message = this.getVariMessage('DELETE_THE_NEXT_LETTER_BEFORE_CURRENT_LETTER_CA');
+			this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
-		const warningMessage = this.vari[0].DELETE_LETTER;
+		const warningMessage = this.getVariMessage('DELETE_LETTER').replace("%1%", this.currentLetterScope?.letterHighest);
 		this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 			.then((result) => {
 				if (result === this.enums.MESSAGE_DIALOG_BOX.YES) {
