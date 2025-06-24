@@ -124,10 +124,10 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     //Set the header information using jQuery.
     setHeaderInfo(smRecord: SupplierListResultDTO): void {
-        $("#headerMrpStatus").text(smRecord.mrp_Status);
-        $("#headerSuppStatus").text(smRecord.supplierStatus);
-        $("#headerBusinessUnit").text(smRecord.businessUnit);
-        $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
+        $("#headerMrpStatus").text(smRecord?.mrp_Status ?? "");
+        $("#headerSuppStatus").text(smRecord?.supplierStatus ?? "");
+        $("#headerBusinessUnit").text(smRecord?.businessUnit ?? "");
+        $("#headerLastReceipt").text(smRecord?.lastReceipt ?? "");
     }
 
     navigateToFirstAvailable(params: SupplierListResultDTO): void {

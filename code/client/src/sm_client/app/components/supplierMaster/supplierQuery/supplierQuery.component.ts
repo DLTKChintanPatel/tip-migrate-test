@@ -60,6 +60,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
         }
         this.domain.setSupplierSelected(false);
+        this.domain.setCurrentSupplier({});
+        super.setHeaderInfo({});
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
         this.domain.isPivotGridUpdated = false;
