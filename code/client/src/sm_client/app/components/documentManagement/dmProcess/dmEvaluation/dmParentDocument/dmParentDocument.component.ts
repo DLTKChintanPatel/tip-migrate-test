@@ -1860,7 +1860,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "screenName":   this.name,
                 "typeCode":     dmType,
                 "typeRev":      1,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.getDmType().businessUnit
             };
             return super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
