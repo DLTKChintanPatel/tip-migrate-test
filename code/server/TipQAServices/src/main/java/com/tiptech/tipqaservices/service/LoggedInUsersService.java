@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -67,6 +68,17 @@ public class LoggedInUsersService {
             userDetails.setReadOnly(request.getReadOnly());
             boolean isLoginApi = request.getApi().toLowerCase().contains("login");
             loggedInUsersDAO.saveOrUpdateLoggedInUsers(userDetails, isLoginApi, client);
+
+            /** Update GAudit table also when a server side call is made */
+            GAudit gAudit = new GAudit();
+            gAudit.setLoginid(request.getLoginId());
+            gAudit.setOsuser(request.getLoginId());
+            gAudit.setBusinessUnit(request.getBusinessUnit());
+            gAudit.setSessionName(sessionId);
+            gAudit.setModulefrom(request.getWorkflow());
+            gAudit.setModuleid(request.getWorkflow());
+            gAudit.setReadOnly(request.getReadOnly());
+            loggedInUsersDAO.saveOrUpdateGAudit(gAudit, client);
         } catch (Throwable e) {
             throw e;
         }

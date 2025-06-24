@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -21,7 +21,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
   templateUrl: './receiverFindForm.html'
 })
 
-export class ReceiverFindFormComponent implements OnInit {
+export class ReceiverFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ReceiverFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
@@ -62,8 +62,8 @@ export class ReceiverFindFormComponent implements OnInit {
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
 	}
 
-    ngOnInit(): void {
-        this.prepareGridInfo()
+    ngAfterViewInit(): void {
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -76,10 +76,9 @@ export class ReceiverFindFormComponent implements OnInit {
     }
 
     getGridConfig (gridContainer: string): TipGridConfig<RiRecord> {
-        const gridConfig = new FindFormGridUtils()
-							.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.receiverGridClickOK.bind(this));
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+            this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.receiverGridClickOK.bind(this));
 
-		gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
 		return gridConfig;
     }
 
@@ -229,7 +228,7 @@ export class ReceiverFindFormComponent implements OnInit {
             this.angularDataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
         }
 
-        let params = {
+        let params: FindFormReceiverRequestDTO = {
             receiverNumber:      this.findFormData.receiverNumber,
             partNumber:          this.findFormData.partNumber,
             poNumber:            this.findFormData.poNumber,

@@ -33,6 +33,7 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -55,7 +56,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "RECORD_REFRESHED"
 | "LOAD_CRITERIA_BEFORE_INITIATE"
 | "START_RI_INITIATION"
-| "COMPLETE_RI_INITIATION";
+| "COMPLETE_RI_INITIATION"
+| "REFRESH_UI_FIELD_STATES";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -71,7 +73,7 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
 @Injectable({
     providedIn: 'root',
   })
-export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspectionDomainEventTypes, any> implements DomainInterface{
+export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
     stateToReturn: string;
     sessionSn: number;
     isScreenReadOnly: boolean;
@@ -113,7 +115,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     associatedSubtiersIndices: any[];
     qfQuery: QueryBuilderQueryType;
     userData: any;
-    allSelectedListRows: any[];
     tipEmailReportComponent: TipEmailReportComponent;
 
     // non-traceable Result
@@ -182,7 +183,9 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isInitiationStarted: boolean;
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
+    isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     gridSettings: any;
+    queryBuilderUsed: boolean;
 
     constructor() {
         super();
@@ -287,6 +290,8 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+        this.queryBuilderUsed = false;
+        this.isPendingInitialization = false;
     }
 
     clearQueryCheckBoxData() {
@@ -323,9 +328,18 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.clearIdentificationTab();
         this.clearCriteriaTab();
         this.clearResultsTab();
-        this.isInitiationCanceled = this.isInitiationStarted;
+        
+        // Handle both active initialization and pending initialization
+        this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
+        console.log("🔴 [Domain] RESETTING isInitiationStarted = false in cancelChanges()", {
+            timestamp: new Date().toISOString(),
+            method: "cancelChanges",
+            previousValue: this.isInitiationStarted,
+            stackTrace: new Error().stack
+        });
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
+        this.isPendingInitialization = false;
     }
 
     checkEditStatusForAllTab() {
@@ -346,20 +360,26 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     setFlagChange(value) {
-        // Special behavior for Source Inspection with status "S"
-        if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S' && 
-            this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
-            // Force Source Inspection records with status S to always be:
-            // 1. Editable (not read-only)
+        // During initiation, allow edit mode for all records
+        if (this.isInitiationStarted || this.isPendingInitialization) {
+            this.recordIsEdited = value;
             this.isScreenReadOnly = false;
-            // 2.(no save/cancel buttons)
-            this.recordIsEdited = false;
+        }
+        else if (this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
+           
+            this.isScreenReadOnly = false;
+            //source inspection also needs to be edited 2nd June changed this.recordIsEdited = false to value
+            this.recordIsEdited = value;
+            // if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S') {
+                
+            // } else {
+            //     this.recordIsEdited = value;
+            // }
         } else {
             // Normal behavior for all other records
             this.recordIsEdited = value;
         }
     }
-
     
     getOriginalKeyDataGridResult(){
         this.keyDataCurrentData
@@ -450,9 +470,16 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     clearRiInitiateFlags(): void {
+        console.log("🔴 [Domain] RESETTING isInitiationStarted = false in clearRiInitiateFlags()", {
+            timestamp: new Date().toISOString(),
+            method: "clearRiInitiateFlags",
+            previousValue: this.isInitiationStarted,
+            stackTrace: new Error().stack
+        });
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+        this.isPendingInitialization = false;
     }
 
     getGridSetting() {
@@ -461,6 +488,23 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
+    }
+
+    initGridStateInfo() {
+		this.resetGridStateInfo("risn");
+    }
+
+    setSelectedListRow(selectedListRow: any): void {
+        this.currentSelectedRI = selectedListRow;
+		this.setSelectedHeaderRowIndex(this.currentRIIndex);
+    }
+
+    getSelectedListRow(): any {
+            return this.currentSelectedRI;
+    }
+
+    getAllSelectedListRows(): any[] {
+        return super.getAllSelectedListRows();
     }
 }
 

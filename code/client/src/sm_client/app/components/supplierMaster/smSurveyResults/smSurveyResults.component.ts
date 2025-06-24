@@ -730,7 +730,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 }
                 this.loadCustomElementsData(this.smRecord, false);
                 this.updateViews();
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });

@@ -835,6 +835,31 @@ public class LookupService {
         response.setPoLineItemList(poLineItem);
         return response;
     }
+    
+    public FindFormPoListResponseDTO getPoNumberPerModuleWithPagination(FindFormPoListRequestDTO req) {
+        FindFormPoListResponseDTO response = new FindFormPoListResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        Map<Long, List<RiPoLineItemDTO>> resultMap = poLineItemDAO.getPoNumberPerModuleWithPagination(businessUnits, req, activeBySiteCode);
+        
+        Long totalCount = 0L;
+        List<RiPoLineItemDTO> poLineItemList = new ArrayList<>();
+        
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<RiPoLineItemDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            poLineItemList = entry.getValue();
+        }
+
+        response.setPoLineItemList(poLineItemList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
+        
+        return response;
+    }
 
     public FindFormLoginIdResponseDTO getLoginIdList(FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
@@ -853,6 +878,32 @@ public class LookupService {
                 .filter(e -> loginIdSet.add(e.getLoginId()))
                 .collect(Collectors.toList());
         response.setLoginIdList(distinctLoginId);
+        return response;
+    }
+
+    public FindFormLoginIdResponseDTO getLoginIdListWithPagination(FindFormLoginIdRequestDTO req) {
+        FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
+        List<String> businessUnits = new ArrayList();
+        if(req.isIncludeMBURecord()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits.add(req.getBusinessUnit());
+        }
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = businessUnitRecord != null && "T".equals(businessUnitRecord.getActivateSupplierBySiteCode());
+        Map<Long, List<FindFormLoginIdDTO>> resultMap = userDAO.getLoginIdListWithPagination(req, businessUnits, activeBySiteCode, req.getLoadOptions(), req.getExportingData());
+        List<FindFormLoginIdDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<FindFormLoginIdDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+        Set<String> loginIdSet = new HashSet<>();
+        response.setLoginIdList(resultList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
         return response;
     }
 
