@@ -97,4 +97,8 @@ export class DataSegmentService {
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.angularDataService.findCustomElement(params); // pipe has already been used in the dataservice
     }
+
+    findCustomElementsPagination(params: FindCustomElementsRequestDTO) {
+        return this.angularDataService.findCustomElementsPagination(params); // pipe has already been used in the dataservice
+    }
 }

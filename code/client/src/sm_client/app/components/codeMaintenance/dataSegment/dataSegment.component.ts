@@ -123,23 +123,24 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.success) {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedDataSegment);
-                        let currentIndex = this.domain.dataSegmentGridData.indexOf(this.domain.currentSelectedDataSegment); 
-                        if (index > -1) {
-                            this.domain.originalGridData.splice(index, 1);
-                        }
-                        this.domain.dataSegmentGridData.splice(currentIndex, 1);
-                        if (this.domain.originalGridData.length > 0) {
-                            if (currentIndex == 0) {
-                                this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
-                            } else {
-                                currentIndex--;
-                                this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
-                            }
-                        } else {
-                            this.domain.currentSelectedDataSegment = null;
-                            this.navToQuery();
-                        }
+                        this.domain.setDeletionPerformed(true, this.domain.currentSelectedDataSegment.guiElementsPk);
+                        // let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedDataSegment);
+                        // let currentIndex = this.domain.dataSegmentGridData.indexOf(this.domain.currentSelectedDataSegment); 
+                        // if (index > -1) {
+                        //     this.domain.originalGridData.splice(index, 1);
+                        // }
+                        // this.domain.dataSegmentGridData.splice(currentIndex, 1);
+                        // if (this.domain.originalGridData.length > 0) {
+                        //     if (currentIndex == 0) {
+                        //         this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
+                        //     } else {
+                        //         currentIndex--;
+                        //         this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
+                        //     }
+                        // } else {
+                        //     this.domain.currentSelectedDataSegment = null;
+                        //     this.navToQuery();
+                        // }
                     }
                 }
                 hideModal('#customElementDeleteConfirm');
@@ -166,24 +167,14 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.success) {
-                            this.removeFromGrid();
-                            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
+                            // this.removeFromGrid();
+                            // this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
+                            this.domain.setDeletionPerformed(true, this.domain.currentSelectedDataSegment.guiElementsPk);
                         }
                     }
                 });
             }
         });
-    }
-
-    setRecord(record: any) { 
-        if (record) {
-            this.domain.currentSelectedDataSegment = record;
-            let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-            let segmentType = segmentTypeList.find( x => x.id === record.elementType );
-            this.domain.elementType = segmentType ? segmentType.name : record.elementType;
-            this.domain.label = record.label;
-            this.domain.dispatchEvent('SEGMENT_RECORD_CHANGED');
-        }
     }
 
     removeFromGrid() {

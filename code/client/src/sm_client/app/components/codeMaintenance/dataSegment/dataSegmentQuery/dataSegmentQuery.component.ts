@@ -172,8 +172,8 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     }
 
     performQuery() {
-        super.performQuery(
-            null,
+        const params = [
+            null, // segmentName
             this.segmentTypeId,
             this.appliesToOperation,
             this.appliesToAM,
@@ -191,8 +191,12 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             this.appliesToFME,
             this.appliesToCM,
             this.appliesToFleetManagement,
-            this.dataCaptureLevel
-        );
+            this.dataCaptureLevel,
+            true
+        ];
+		this.domain.initGridStateInfo();
+        this.domain.queryParams = params;
+        this.navToList();
     }
 
     checkBoxToggled(event: any): void {

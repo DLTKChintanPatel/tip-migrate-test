@@ -9,6 +9,7 @@ import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenan
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
+import CustomStore from 'devextreme/data/custom_store';
 
 export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'CANCEL_DATA'
@@ -92,11 +93,11 @@ export class DataSegmentDomain extends PaginatedGridDomain<CustomElementDTOExten
     customDataCalcGridData      : any[];
     dataSegmentGridData         : CustomElementDTOExtendedType[];
     dataGrid                    : GridComponent;
+    dsListGridCustomStore       : CustomStore;
     deleteDisable               : boolean;
     disableNavigation           : boolean;
     disableReactivate           : boolean;
     elementType                 : string;
-    firstLoad                   : boolean;
     gridSettings                : any;
     label                       : string;
     mapSource                   : any;
@@ -104,6 +105,7 @@ export class DataSegmentDomain extends PaginatedGridDomain<CustomElementDTOExten
     menuAccessKey               : string;
     newRecord                   : boolean;
     originalGridData            : CustomElementDTOExtendedType[]; //TempEmptyModel[];
+    queryParams                 : any[];
     recordAssetGroupsGridData   : any[];
     recordEdited                : boolean;
     retrievalMethods            : any;
@@ -133,6 +135,7 @@ export class DataSegmentDomain extends PaginatedGridDomain<CustomElementDTOExten
         this.mapSource = [];
         this.memoMap = new Map();
         this.originalGridData = [];
+        this.queryParams = [];
         this.retrievalMethods = [
             { "method": "Entry" },
             { "method": "Formula" },

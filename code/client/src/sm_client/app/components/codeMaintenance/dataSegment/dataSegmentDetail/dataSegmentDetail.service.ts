@@ -32,6 +32,10 @@ export class DataSegmentDetailService {
         return this.angularDataService.findCustomElement(params); // pipe has already been added inside the function
     }
 
+    findCustomElementsPagination(params: FindCustomElementsRequestDTO) {
+        return this.angularDataService.findCustomElementsPagination(params); // pipe has already been added inside the function
+    }
+
     getInspectMachineFuncResponse(url?: string, params?: any) {
         return this.angularDataService.getInspectMachineFuncResponse(url, params); //* returns any
     }
