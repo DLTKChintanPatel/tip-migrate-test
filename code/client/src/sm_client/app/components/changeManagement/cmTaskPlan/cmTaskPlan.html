@@ -32,7 +32,7 @@
                         </span>
                         <dx-html-editor id='cmTaskPlanHTMLEditor1' #taskDescriptionComponent
                             [(value)]="taskDescText"
-                            [readOnly]="isScreenViewOnly"
+                            [readOnly]="isSelectedTaskViewOnly()"
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskDescriptionAttachmentComponent
@@ -54,7 +54,7 @@
                         
                         <dx-html-editor id='cmTaskPlanHTMLEditor2' #taskResultComponent
                             [(value)]="taskResultsText"
-                            [readOnly]="isScreenViewOnly"
+                            [readOnly]="isSelectedTaskViewOnly()"
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskResultAttachmentComponent
@@ -89,7 +89,7 @@
                     (click)="openTaskPlanTemplateGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button id='cmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                <button id='cmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()"
                     (click)="clickDelete()">{{vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
@@ -103,7 +103,7 @@
 <ng-template #taskCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isScreenReadOnly()" 
+        <i *ngIf="isTaskEditable(options.data)" 
             class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openDmTaskCodeFindForm(options.rowIndex)">
         </i>
@@ -118,7 +118,7 @@
             [inputAttr]="{'style': 'text-transform: uppercase'}" 
             (onValueChanged)="validateAndSetTaskCode($event, options)">
         </dx-text-box>
-        <i *ngIf="!isScreenReadOnly()"
+        <i *ngIf="isTaskEditable(options.data)"
             class="fa fa-ellipsis-v pull-right form-control-feedback" 
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openDmTaskCodeFindForm(options.rowIndex)">
@@ -142,7 +142,7 @@
             class="glyphicon glyphicon-info-sign show-pointer" 
             (click)="drillDownInfoForAssignTo(options.data.assignTo)">
         </i>
-        <i *ngIf="!isScreenReadOnly()" 
+        <i *ngIf="isTaskEditable(options.data)" 
             class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openPersonApprovalGroupModal(options.rowIndex)">
         </i>
@@ -156,7 +156,7 @@
             [maxLength]="8" 
             (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
-        <i *ngIf="!isScreenReadOnly()"
+        <i *ngIf="isTaskEditable(options.data)"
             class="fa fa-ellipsis-v pull-right form-control-feedback" 
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openPersonApprovalGroupModal(options.rowIndex)">

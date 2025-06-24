@@ -16,7 +16,9 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDashboardConfigListForCreateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.SqlSecurityUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -80,6 +82,13 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     @Deprecated
     public boolean updateUserQuery(DashboardQueryDTO request) {
         //TODO confirm after implementing createQuery. Might need changes.
+        
+        // Validate SQL query for security before updating
+        SqlValidationResult sqlValidationResult= SqlSecurityUtil.validateSelectQuery(request.getSqlQuery());
+        if (!sqlValidationResult.isValid()) {
+            LOGGER.warn("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
+            throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+        }
 
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
@@ -87,7 +96,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         sql.append("SET QUERY = :query ");
         sql.append("WHERE G_DASHBOARD_CONFIG_WEB_PK = :gDashboardConfigWebPk ");
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("query", request.getSqlQuery());
+        query.setParameter("query", sqlValidationResult.getSanitizedQuery());
         return query.executeUpdate() > 0;
     }
 
@@ -138,8 +147,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
 
     public List<Object[]> executeQuery(String queryStr, QueryOptionsDTO qOptions) {
+        // Validate SQL query for security before execution
+        SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(queryStr);
+        if (!sqlValidationResult.isValid()) {
+            LOGGER.warn("Invalid SQL query rejected during execution: {}", sqlValidationResult.getMessage());
+            throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+        }
+        
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(queryStr);
+        NativeQuery query = session.createNativeQuery(sqlValidationResult.getSanitizedQuery());
         if (!isNull(qOptions)) {
             Map<String, List> vars = qOptions.getLists();
             for (String key : vars.keySet()) {
@@ -274,8 +290,14 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             LOGGER.error("Error creating json for query clob", e);
         }
         }else{
+            // Validate SQL query for security before storing
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(query.getSqlQuery());
+            if (!sqlValidationResult.isValid()) {
+                LOGGER.warn("Invalid SQL query rejected during save: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
             gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
-                    .createClob( query.getSqlQuery()));
+                    .createClob(sqlValidationResult.getSanitizedQuery()));
             gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
         }
         try {
@@ -339,8 +361,14 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
         }
         }else{
+            // Validate SQL query for security before updating
+            SqlValidationResult sqlValidationResult = SqlSecurityUtil.validateSelectQuery(query.getSqlQuery());
+            if (!sqlValidationResult.isValid()) {
+                LOGGER.warn("SQL validation failed: Database operation blocked due to invalid query content or security violation: {}", sqlValidationResult.getMessage());
+                throw new IllegalArgumentException("Invalid SQL query: " + sqlValidationResult.getMessage());
+            }
             gDashboardConfigWeb.setQuery(sessionFactory.getCurrentSession().getLobHelper()
-                    .createClob( query.getSqlQuery()));
+                    .createClob(sqlValidationResult.getSanitizedQuery()));
             gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
         }
 

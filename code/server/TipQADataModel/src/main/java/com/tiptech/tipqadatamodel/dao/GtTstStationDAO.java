@@ -49,7 +49,9 @@ public class GtTstStationDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
 
         }
-        List<GtTstStation> list = queryList(GtTstStation.class, conditions, session);
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "gtTstStationPk"));
+        List<GtTstStation> list = queryList(GtTstStation.class, conditions, orderConditions, session);
         return list;
 
     }

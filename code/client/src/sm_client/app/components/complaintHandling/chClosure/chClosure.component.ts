@@ -575,7 +575,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     /** bindDataToScreen binds the Ch Dispsotion information to the UI: Fields, grids and the Ch Dispsotion Objective attachment bar. */
     bindDataToScreen () {
         if ( !this.isFromChUIConfig && this.chRecord ) {
-            this.updateWithChRecord(this.chRecord);
+            this.setHeaderInfo(this.chRecord);
             if ( this.chData.chClosures && this.chData.chClosures.length > 0 ) {
                 this.chLineItem = this.getCHLine( 0 );
                 this.currentNumber = 0;
@@ -676,7 +676,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.chLineItem = this.getCHLine( this.currentNumber );
                     this.domain.setChData( this.chData );
                     this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
-                    this.updateWithChRecord(this.chData.chRecord);
+                    this.setHeaderInfo(this.chData.chRecord);
                     if ( !this.processClick ) {
                         this.checkFromState();
                     }
@@ -835,7 +835,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                                 } else {
                                     this.domain.setChData( chData );
                                     this.chRecord = chData.chRecord;
-                                    this.updateWithChRecord(this.chRecord);
+                                    this.setHeaderInfo(this.chRecord);
                                     if ( this.userData.restrictSupplier ) {
                                         this.getDefaultContacts();
                                     }
@@ -1132,16 +1132,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
                 // $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);
                 this.drawAsterisks();
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             } );
         });
-    }
-
-    getAllAttachmentBarSettings () {
-        let attachmentSettingsArray = [];
-        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     getDefaultContacts () {

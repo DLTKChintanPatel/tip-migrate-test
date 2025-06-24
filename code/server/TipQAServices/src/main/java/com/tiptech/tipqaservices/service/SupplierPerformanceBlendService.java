@@ -576,8 +576,9 @@ public class SupplierPerformanceBlendService {
         EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riActivity = spSupplierRatingResult.getRiDelivery().getActivity();
         EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE poActivity = spSupplierRatingResult.getPoDelivery().getActivity();
         EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE ncActivity = spSupplierRatingResult.getNcRate().getActivity();
-        return EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE.equals(riActivity) 
-                    || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY.equals(riActivity)
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riQualityActivity = spSupplierRatingResult.getRiQuality().getActivity();
+        return EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE.equals(riActivity)
+                    || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY.equals(riQualityActivity)
                     || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO.equals(poActivity)
                     || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC.equals(ncActivity);
     }
@@ -586,8 +587,9 @@ public class SupplierPerformanceBlendService {
         EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getRiActivity());
         EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE poActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getPoActivity());
         EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE ncActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getNcActivity());
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riQualityActivity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.getByStringValue(blendSupplierRate.getRiQualityActivity());
         return EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE.equals(riActivity)
-                || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY.equals(riActivity)
+                || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY.equals(riQualityActivity)
                 || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO.equals(poActivity)
                 || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC.equals(ncActivity);
     }
