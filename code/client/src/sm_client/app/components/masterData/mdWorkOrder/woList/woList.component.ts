@@ -192,10 +192,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                   "data": [],
                   "totalCount": 0
               });
-          } else {
-                const datagrid = this.woListGridComponent.getGridInstance();
-                this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.workOrderQueryResult ? data.workOrderQueryResult : []);
-                this.woListGridComponent.updateSelectedRowIndex(datagrid.pageIndex());
+          } else if (!params.exportingData) {
                 data.workOrderQueryResult.forEach( (elem) => {
                 this.convertDates(elem);
                 } ); 

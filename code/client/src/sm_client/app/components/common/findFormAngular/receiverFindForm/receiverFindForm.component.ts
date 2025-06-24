@@ -228,7 +228,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
             this.angularDataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
         }
 
-        let params = {
+        let params: FindFormReceiverRequestDTO = {
             receiverNumber:      this.findFormData.receiverNumber,
             partNumber:          this.findFormData.partNumber,
             poNumber:            this.findFormData.poNumber,
