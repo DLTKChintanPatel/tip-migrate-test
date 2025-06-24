@@ -5,6 +5,7 @@
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="83"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="workOrder" class="java.lang.String"/>
 	<parameter name="partNumber" class="java.lang.String"/>
@@ -29,7 +30,9 @@
 	<title>
 		<band height="45" splitType="Stretch">
 			<textField>
-				<reportElement mode="Opaque" x="140" y="15" width="260" height="20" backcolor="#A1A1A1" uuid="5511bce6-808c-47ae-817a-14f993f6ec4b"/>
+				<reportElement mode="Opaque" x="140" y="15" width="260" height="25" backcolor="#A1A1A1" uuid="5511bce6-808c-47ae-817a-14f993f6ec4b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="14"/>
 				</textElement>
@@ -227,7 +230,9 @@
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="460" y="14" width="70" height="17" uuid="ec825a59-d1ac-483e-9669-46af3c6f9730"/>
+				<reportElement x="460" y="14" width="70" height="18" uuid="ec825a59-d1ac-483e-9669-46af3c6f9730">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="12"/>
 				</textElement>

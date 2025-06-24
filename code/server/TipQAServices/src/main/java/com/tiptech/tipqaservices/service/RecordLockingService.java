@@ -69,7 +69,7 @@ public class RecordLockingService {
     private HttpSession session;
     
     public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, boolean isActivateTimeTrac) throws Exception{
-         Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
+         Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, businessUnit);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
         if(isNull(loginId)){
             throw new IllegalArgumentException(objToString(loginId, String.class));
@@ -98,7 +98,7 @@ public class RecordLockingService {
             recordLockingResponse.setSuccess(true);
             recordLockingResponse.setMessage("The record has been locked successfully.");
             if(lockedResponse == null) {
-                lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
+                lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, businessUnit);
             }
             RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date)lockedResponse[1], (String)lockedResponse[2], true);
             recordLockingResponse.setLockStatus(lockStatus);
@@ -230,7 +230,7 @@ public class RecordLockingService {
     }
 
     public RecordLockStatusDTO getRecordLockStatus(long lockSN, String moduleCode, String loginId, String businessUnit, boolean isActivateTimeTrac) throws Exception{
-        Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
+        Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, businessUnit);
         if(isNull(loginId)){
             throw new IllegalArgumentException(objToString(loginId, String.class));
         }
@@ -476,6 +476,22 @@ public class RecordLockingService {
             response.setLockStatus(lockStatus);
         } else {
             response.setSuccess(false);
+        }
+        return response;
+    }
+
+    public RecordLockStatusDTO getRecordLockStatus(long lockSN, String moduleCode, String businessUnit) throws Exception{
+        Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, businessUnit);
+        RecordLockStatusDTO response = new RecordLockStatusDTO();
+        if (lockedResponse == null) {
+            response.setIsLocked(false);
+        } else {
+            boolean sameUserActiveOnAnotherSession = licenseDAO.getUserAlreadyLoggedIn((String) lockedResponse[3]);
+            if(sameUserActiveOnAnotherSession) {
+                response = new RecordLockStatusDTO(lockSN, moduleCode, (String) lockedResponse[0], (Date) lockedResponse[1], (String) lockedResponse[2], true);
+            } else {
+                recordLockingDAO.deleteLockRecord(((BigDecimal) lockedResponse[4]).longValue(), (String) lockedResponse[5], (String) lockedResponse[0], (String) lockedResponse[6], (String) lockedResponse[3]);
+            }
         }
         return response;
     }

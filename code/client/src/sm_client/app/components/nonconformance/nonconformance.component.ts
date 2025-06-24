@@ -6,7 +6,7 @@ import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
 import { ExtendedNonconformanceDTO, NcLineItem, NonconformanceCommonController } from './nonconformanceCommon.controller';
 import lodash, { isNull } from 'lodash';
-import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull } from '../../utils/objectUtils';
+import { isNullOrUndefined, isNullOrEmpty, objectIsEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefinedOrOnlySpaces } from '../../utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { frmtDateToDate } from '../../utils/dateUtils';
 import { NcCustomData } from '../../common/dataservice/domain/ncCustomData.model';
@@ -454,7 +454,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     saveLabelData(): void {
-        if (!this.validateRequestData()) {
+        if (!this.validateRequestData("Label")) {
             this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_REQUEST, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -498,13 +498,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     async downloadReport(reportType: string): Promise<void> {
-        if (this.validateRequestData()) {
-            let fields = await this.prepParamsForReport();
+        if (this.validateRequestData(reportType)) {
+            let fields = await this.prepParamsForReport(reportType);
             this.confirmDownload().then( proceed => {
                 if (proceed) {
                     this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields});
                 }
             });
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER"), this.enums.MESSAGE_DIALOG_BOX.OK)
         }
     }
 
@@ -534,10 +536,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-    validateRequestData(): boolean {
+    /**
+     * 
+     * @param reportType: "Report" or "Label"
+     * @returns boolean value
+     * To print list report, application requires at least one query to be performed.
+     * To print Process report or Label for current NC, header needs to have the NCSN. Labels are not allowed to print for other options.
+     * To print Process report for currently selected NCs, grid needs to have some record selected.
+     * Due to pagination, new records are not added to grid.
+     */
+    validateRequestData(reportType: string): boolean {
         let isValid = true;
-        if ((!this.domain.headerInfo.ncsn && !["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption)) 
-            || !this.userData.businessUnit || !this.domain?.lastQuery?.queryType) {
+        if (isNullOrUndefinedOrOnlySpaces(this.userData.businessUnit)
+            || (reportType == "Report" && ["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption) && !this.domain?.lastQuery?.queryType)
+            || (("selectedCurNc" == this.processReport.reportOption || reportType == "Label") && !this.domain.headerInfo.ncsn)
+            || ("selectedNc" == this.processReport.reportOption && listNullOrEmpty(this.domain.getAllSelectedListRows()))
+        ) {
             isValid = false;
         }
         return isValid;
@@ -549,7 +563,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (this.processReport.useEmail) {
                     this.getVendorContactAndSend();
                 } else {
-                    let emailParams = await this.prepParamsForReport();
+                    let emailParams = await this.prepParamsForReport("Report");
                     this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams});
                 }
             }
@@ -567,14 +581,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return isNull(value) ? REQUIRED_LINE_NUM_FOR_TIP_POPUP.DEFAULT_VALUE : value;
     }
 
-    async prepParamsForReport(): Promise<NcReportRequestDTO> {
+    async prepParamsForReport(reportType: string): Promise<NcReportRequestDTO> {
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
         };
         this.populateLineNumReqParams(params);
-        if (this.processReport.reportOption == "selectedCurNc") {
+        if (this.processReport.reportOption == "selectedCurNc" || reportType == "Label") {
             params.ncsnList = [];
             if (this.domain.headerInfo.ncsn) {
                 params.ncsnList.push(this.domain.headerInfo.ncsn);
@@ -724,7 +738,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         "bodyHeader":   this.ncProcessReport.ncHeaderMessage,
                         "emailFrom":    this.ncProcessReport.ncHeaderFrom
                     };
-                    let emailParams = await this.prepParamsForReport();
+                    let emailParams = await this.prepParamsForReport("Report");
                     this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams}, emailData);
                 }
             } );
@@ -914,7 +928,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if(this.domain.childNcNotSaved) {
                     this.processNcToNxtState();
                 } else {
-                    this.navigateToPage('nclist');
+                    // Check if NC was created from another module (like IP Inspection) and navigate back appropriately
+                 
+                    if (this.domain.stateToReturn && this.domain.stateToReturn !== "app.nonconformance.nclist" && 
+                        objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) && 
+                        (isNullOrUndefined(this.domain.getNcData()?.ncRecord?.ncsn) || this.domain.getNcData()?.ncRecord?.ncsn < 1)) {
+                        // Navigate back to the originating module (like IP Inspection)
+                        let params = { "ncsn": null, "ncNumber": null, "ncStatus": null };
+                        let stateToGo = this.domain.stateToReturn;
+                        this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+                        this.domain.stateToReturn = null;
+                        this.domain.previousStateToReturn = null;
+                        this.domain.previousState = null;
+                        this.domain.siState = null;
+                    } else {
+                        this.navigateToPage('nclist');
+                    }
                 }
             }
         });
@@ -3345,10 +3374,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 });         
          }
     }
-
-    hidden(): boolean {
-       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.nonconformance.nclist';
-	}
 
     promptUserForTaskPlanCopy(selected: any, newNcQty: number, isLetterSplit: boolean): void {
         // prompt user for task planning copy based on nc type setup

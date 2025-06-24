@@ -96,6 +96,7 @@ public class SupplierRating {
     
     /* Activities */
     private String riActivity;
+    private String riQualityActivity;
     private String poActivity;
     private String ncActivity;
 
@@ -197,6 +198,7 @@ public class SupplierRating {
         }
 
         this.legacyActivity = (String)queryResult[63];
+        this.riQualityActivity = (String)queryResult[64];
     }
     
     
@@ -670,6 +672,14 @@ public class SupplierRating {
 
     public void setRiActivity(String riActivity) {
         this.riActivity = riActivity;
+    }
+
+    public String getRiQualityActivity() {
+        return riQualityActivity;
+    }
+
+    public void setRiQualityActivity(String riQualityActivity) {
+        this.riQualityActivity = riQualityActivity;
     }
 
     public String getPoActivity() {

@@ -25,12 +25,15 @@ import { GRouteCode } from '../../../../common/dataservice/domain/gRouteCode.mod
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { Observable } from 'rxjs';
 import { MassUpdateWorkOrderComponent } from '../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.component';
+import { MdManufacturingPlanRoutingDomain } from './mdManufacturingPlanRouting.domain';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPlanRoutingCommonController.controller';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
     templateUrl: './mdManufacturingPlanRouting.html'
   })
-export class MdManufacturingPlanRoutingComponent extends BaseComponentController implements OnInit, OnDestroy{
+export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
     continueModelGen: any[];
     selectRouteStepsGridContainer: string;
@@ -60,6 +63,8 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     enableEditOption: boolean;
     selectRouteStepsGridGenericName: string;
     selectRouteStepGridHelper: GridHelper;
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
+
     @ViewChild('selectRouteStepGrid') selectRouteStepGrid: GridComponent;
     historyOpStepGridHelper: GridHelper;
     @ViewChild('historyOpStepGrid') historyOpStepGrid: GridComponent;
@@ -72,10 +77,11 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
-    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdManufacturingPlanRouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
+        super("mdManufacturingPlanRouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
+        this.mfgRoutingDomain = mfgRoutingDomain;
         this.continueModelGen = [];
         this.selectRouteStepsGridContainer = "selectRouteStepsGridContainer";
         this.selectRouteStepsGridGenericName = "selectRouteStepsGridGenericName";
@@ -144,6 +150,11 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
                 this.domain.fromRemoveRouting = false;
             }
         }); 
+
+        this.subscribeToEventQueueService(this.mfgRoutingDomain, "REFRESH_RECORD", () => {
+            console.log('Record Refreshed');
+            this.getManufacturingPlanRouteCodeData(true);
+        });
         
         this.selectFirstRouteHistory = false;
     }
@@ -160,7 +171,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
         this.selectRouteStepGridHelper = new GridHelper(this.angularDataService, this.selectRouteStepsGridContainer, this.selectRouteStepsGridGenericName, this.selectRouteStepGrid.getGridInstance());
     }
 
-    getManufacturingPlanRouteCodeData() {
+    getManufacturingPlanRouteCodeData(isRefreshingData: boolean = false) {
         let params = {
             "planNumber":   this.domain.currentSelectedRecord.planNumber,
             "planRevision": this.domain.currentSelectedRecord.planRevision,
@@ -179,6 +190,9 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
                     this.domain.clonedRoutingData = lodash.cloneDeep(data);
                     this.domain.routingData = data;
                     if (this.domain.routingData.gRouteCode) {
+                        if (this.domain.routingData.gRouteCode.grouteCodePk > 0 && !isRefreshingData) {
+                            this.lockStatusCheck(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
+                        }
                         this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                     } else {
                         this.domain.routingData.gRouteCode = {};
@@ -218,7 +232,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
                     return data;
                 }
             });
-}
+    }
 
     navigateToRouteTab() {
         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
@@ -299,6 +313,9 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
         this.domain.routeRecordEdited = false;
         this.domain.newRouteRecord = false;
         this.domain.routingData = lodash.cloneDeep(this.domain.clonedRoutingData);
+        if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
+            this.unlockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
+        }
         this.domain.dispatchEvent("ROUTING_CHANGED");
     }
 
@@ -603,6 +620,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
                                 this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                                 if (data.routeCode) {
                                     this.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
+                                    this.manageSubscription(this.mfgRoutingDomain.recordLockModuleCode + data.routeCode.grouteCodePk + this.userData.businessUnit, this, this.mfgRoutingDomain.topicSubscribers, this.notificationService);
                                 }
                                 this.domain.routingData.gRouteCode = data.routeCode;
                                 this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
@@ -657,6 +675,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     }
 
     removeRouting() {
+        this.lockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
         let params = {
             "planNumber":   this.domain.currentSelectedRecord.planNumber,
             "planRevision": this.domain.currentSelectedRecord.planRevision,
@@ -668,6 +687,8 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
+                    this.unlockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
+                    this.unsubscribeRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService , this.mfgRoutingDomain);
                     this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                     this.domain.routingData = {
                         "gRouteCode": data.routeCode
