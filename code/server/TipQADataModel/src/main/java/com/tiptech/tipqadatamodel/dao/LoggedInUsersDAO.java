@@ -1,6 +1,7 @@
 // LINT_TAG 6606E1E76DCA067A8EF36CB809018AA838BCC6C8E00A63869132E730859B2D9
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
 import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
@@ -12,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -130,6 +132,60 @@ public class LoggedInUsersDAO extends BaseDAO {
 //                    request.setConnectTime((isLoginApi) ? date : duplicate.get(0).getConnectTime());
 //                }
 //            }
+            saveOrUpdate(request);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
+
+    public void saveOrUpdateGAudit(GAudit request, String client) {
+        Session session = sessionFactory.openSession();
+        try {
+            List<QueryCondition> conditions = new ArrayList<>();
+            Date date = dateUtils.getCurrentUTCDate();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "sessionName", request.getSessionName()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
+            GAudit response = querySingle(session, GAudit.class, conditions);
+
+            if (response == null) {
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
+                response = querySingle(session, GAudit.class, conditions);
+            }
+
+            if (response == null) {
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
+                List<GAudit> gAuditList = queryList(GAudit.class, conditions, session);
+                if (!gAuditList.isEmpty()) {
+                    response = gAuditList.get(0);
+                }
+            }
+
+            /*User already exists with same sessionId*/
+            if (response != null) {
+                request.setGAuditPk(response.getGAuditPk());
+                request.setLoginTime(response.getLoginTime());
+                request.setComments(response.getComments());
+            } else {
+                request.setComments(dateUtils.getCurrentUTCDate().toString());
+                request.setLoginTime(dateUtils.getCurrentUTCDate());
+            }
+            // Only a logged-in user will be calling server side calls hence setting the logged in flag to "T".
+            request.setIsLoggedIn("T");
+            request.setServerName(InetAddress.getLocalHost().getHostName());
+            request.setLastPingTime(date);
+            request.setMachine(client);
+            request.setLogoutTime(null);
             saveOrUpdate(request);
         } catch (Exception e) {
             e.printStackTrace();

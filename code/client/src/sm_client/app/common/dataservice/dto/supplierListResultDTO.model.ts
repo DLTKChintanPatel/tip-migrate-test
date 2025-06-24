@@ -62,4 +62,5 @@ export interface SupplierListResultDTO {
     entidUnDuns?: string;
     entidDCageCode?: string;
     additionalFields?: CustomDataDTO[];
+    compositeKey?: string;
 }
