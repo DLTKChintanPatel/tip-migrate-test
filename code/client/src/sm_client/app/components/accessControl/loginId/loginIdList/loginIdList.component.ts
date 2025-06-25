@@ -140,11 +140,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
     loadData() {
         let params: LoginIdQueryRequestDTO = {};
-        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            params = { rStatus: 'A', accesToBusinessUnit: this.userData.businessUnit };
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
-        }
-        else {
+        
             params = this.prepareParamsForQuery();
             if (!params.loadOptions) {
                 params.loadOptions = {};
@@ -157,7 +153,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
                 let loadoption = { filter: this.dataGrid.getGridInstance().getCombinedFilter() };
                 params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
             }
-        }
+        
         this.loginIdGridData = [];
         if (params) {
             this.setupCustomStoreForQuery(params);
