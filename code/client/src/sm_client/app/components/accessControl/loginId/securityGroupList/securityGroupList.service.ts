@@ -34,7 +34,8 @@ export class SecurityGroupListService {
             "id":        'allowMaintainPublicGrids',
             "alignment": 'center',
             "dataField": 'allowMaintainPublicGrids',
-            "caption":   lang.MANAGE_PUBLIC_GRID_SETTINGS
+            "caption":   lang.MANAGE_PUBLIC_GRID_SETTINGS,
+            "dataType":  'boolean'
         },
         {
             "id":                 'primarySecGroup',

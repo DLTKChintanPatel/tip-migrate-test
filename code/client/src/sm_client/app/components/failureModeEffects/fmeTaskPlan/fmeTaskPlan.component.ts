@@ -40,6 +40,7 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
+import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
 
 @Component({
     selector: 'fme-task-plan',
@@ -69,6 +70,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     rowIndexForFindForm: number;
     fmeTaskPlanGridHelper: GridHelper;
     fmeTaskPlanRecordsForCaGridHelper: GridHelper;
+    editableColumns: string[] = [];
 
     @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
@@ -191,6 +193,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     getFmeTaskPlanGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTaskPlanGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.vari[0], this );
+        this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit,
@@ -223,23 +226,30 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     e.editorOptions.maxLength = 255;
                 }
                 let findFormAndSelectDataFields = [
-                    "severity", "occurrence", "detection", "reEvalSeverity", "reEvalOccurrence", 
-                    "reEvalDetection"
+                    "severity", "occurrence", "detection"
                 ];
+                let reEvalFields = ["reEvalSeverity", "reEvalOccurrence", "reEvalDetection"];
                 let textBoxAndDateDataFields = [
                     "item", "functions", "requirements", "effects", "causes", "action", 
                     "dateActionDue", "dateExtended", "klass"
                 ];
-                if([...findFormAndSelectDataFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
+                if([...findFormAndSelectDataFields, ...reEvalFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data[e.dataField] = args.value;
                         this.lockFmeRecord(this.fmeRecord.fmesn);
                         this.isModified = true;
                         e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
                         e.setValue(args.value);
-                        if(textBoxAndDateDataFields.indexOf(e.dataField) == -1) {
+                        if(findFormAndSelectDataFields.indexOf(e.dataField) != -1) {
                             this.updateRpn(e.row.data);
+                            e.component.cellValue(e.row.rowIndex, 'rpn', e.row.data.rpn);
+                            e.component.cellValue(e.row.rowIndex, 'caRequired', e.row.data.caRequired);
                         }
+                        if (reEvalFields.indexOf(e.dataField) != -1) {
+                            this.updateReEvalRpn(e.row.data);
+                            e.component.cellValue(e.row.rowIndex, 'reEvalRpn', e.row.data.reEvalRpn);
+                        }
+                        
                         if (e.dataField == "dateActionDue" && !this.isScreenReadOnly() && 
                             e.row.data.dateActionDue && this.domain.getFmeType() && 
                             this.domain.getFmeType().reqTaskActionDueDate == 'T' && !args.value) {
@@ -259,6 +269,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             };
         };
         gridConfig.onEditingStart = ( e ) => {
+            if (e.data && this.isTaskCompleted(e.data)) {
+                e.cancel = true;
+                return;
+            }
             if ( e.data ) {
                 let fmeType = this.domain.getFmeType();
                 if (this.isTaskPlanningGridCellViewOnly(e.column.dataField, e.data, fmeType)) {
@@ -300,6 +314,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
 
         gridConfig.onCellClick = (e) => {
+            GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
 
@@ -337,6 +352,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.lockFmeRecord(this.fmeRecord.fmesn);
             }
         };
+
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data" && e.data) {
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+            }
+        };
+
         gridConfig.customizeColumns = (columns) => {
             // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
         };
@@ -1371,6 +1393,23 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.lockFmeRecord(this.fmeRecord.fmesn);
         options.setValue(event.value);
         this.isModified = true;
+    }
+
+    deleteDisable(): boolean {
+        return TaskPlanUtil.isDeleteDisabledForSingle(this.fmeTaskPlanGridComponent, this.isScreenViewOnly || this.fmeRecord?.fmeStatus != 'WP', (row) => this.isTaskCompleted(row));
+    }
+    
+    isTaskEditable(row: FmeTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskEditable(row, !this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
+    }
+
+    isAssignToEditable(row: FmeTaskPlanDTO): boolean {
+        let existingCondition: boolean = !this.isScreenReadOnly() && Boolean(row.dateActionDue || (this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate != 'T'))
+        return TaskPlanUtil.isTaskEditable(row, existingCondition, (row) => this.isTaskCompleted(row));
+    }
+    
+    isTaskCompleted(row: FmeTaskPlanDTO): boolean {
+        return row?.taskComplete === 'T';
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

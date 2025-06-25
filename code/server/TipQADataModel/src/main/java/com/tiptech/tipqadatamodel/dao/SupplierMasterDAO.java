@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.enums.SmRecordColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -52,8 +54,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static org.apache.commons.collections4.CollectionUtils.emptyIfNull;
@@ -68,7 +70,6 @@ import static org.apache.commons.collections4.CollectionUtils.emptyIfNull;
 public class SupplierMasterDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(SupplierMasterDAO.class);
-    static String compositeKey;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -137,33 +138,35 @@ public class SupplierMasterDAO extends BaseDAO{
 
     public Pair<Long, List<SupplierListResultDTO>> getSupplierList(List<String> businessUnits, SupplierBySiteCodeDTO buInfo,
                                                                    QueryOptionsDTO qOptions, QueryRequestDTO req) {
-        prepareCompositeKey(qOptions.getJoins());
+        String compositeKeyExpression = getCompositeKeyExpression(qOptions.getJoins());
         boolean siteCodeActivated = "T".equals(buInfo.getActivateSupplierBySiteCode());
         List<String> buList = new ArrayList<>(businessUnits);
         if (buInfo.getParentBU() != null) {
             buList.add(buInfo.getParentBU());
         }
 
-        CteQueryResponseDTO supplierListCte = getSupplierListCTE("supplierListCte", qOptions, siteCodeActivated);
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("WITH " + NEW_LINE_SEPARATOR);
-        sql.append(supplierListCte.getQueryString()).append(NEW_LINE_SEPARATOR);
-        NativeQuery<Object[]> query = paginationUtilDAO.preparePaginationQuery(qOptions, req.getLoadOptions(),
-                req.getExportingData(), sql, supplierListCte.getCteName(), "G_VENDOR_PK",
-                SmRecordColumns.toMap(), SupplierMasterDAO::modifyFilterString, SupplierMasterDAO::modifySortQueryString);
+        CteQueryResponseDTO supplierListCte = getSupplierListCTE("supplierListCte", qOptions, siteCodeActivated,
+                compositeKeyExpression);
 
-        query.setParameterList("buList", buList);
-        if (isNullorEmpty(req.getrStatus())) {
-            query.setParameter("rStatus", 'A');
-        } else {
-            query.setParameter("rStatus", req.getrStatus());
-        }
+        modifySrStatCriteria(qOptions.getCriteria());
 
-        List<Object[]> queryResponse = query.list();
-        return prepareSupplierList(queryResponse, qOptions, siteCodeActivated);
+        PaginationQueryParams params = PaginationQueryParams.builder()
+                .qOptions(qOptions)
+                .loadOptions(req.getLoadOptions())
+                .exportingData(req.getExportingData())
+                .baseCte(supplierListCte)
+                .defaultOrderByColumn("G_VENDOR_PK")
+                .columnMapping(SmRecordColumns.toMap())
+                .filterClauseModifier(getFilterClauseModifier(compositeKeyExpression))
+                .sortClauseModifier(getSortClauseModifier())
+                .queryParametersSetter(getQueryParametersSetter(req, buList))
+                .build();
+
+        List<Object[]> queryResponse = paginationUtilDAO.executePaginationQuery(params);
+        return prepareSupplierList(queryResponse, qOptions.getSelects(), siteCodeActivated);
     }
 
-    private void prepareCompositeKey(List<String> joins) {
+    private String getCompositeKeyExpression(List<String> joins) {
         List<String> pkList = new ArrayList<>(Arrays.asList(
                 "G_VENDOR.G_VENDOR_PK",
                 "G_VENDOR_SITES.G_VENDOR_SITES_PK",
@@ -175,41 +178,31 @@ public class SupplierMasterDAO extends BaseDAO{
                 "SR_COMMODITY_STATUS.SR_COMMODITY_STATUS_PK"
         ));
 
-        if (containsSubstring(joins, "SR_PN_CERT")) {
+        if (StringHelper.stringListHasSubstring(joins, "SR_PN_CERT ")) {
             pkList.add("SR_PN_CERT.SR_PN_CERT_PK");
         }
 
-        if (containsSubstring(joins, "SR_PART_NUMBER_STATUS")) {
+        if (StringHelper.stringListHasSubstring(joins, "SR_PART_NUMBER_STATUS ")) {
             pkList.add("SR_PART_NUMBER_STATUS.SR_PART_NUMBER_STATUS_PK");
         }
 
-        if (containsSubstring(joins, "SR_P_CODES")) {
+        if (StringHelper.stringListHasSubstring(joins, "SR_P_CODES ")) {
             pkList.add("SR_P_CODES.SR_P_CODES_PK");
         }
 
-        if (containsSubstring(joins, "SR_CUSTOM_DATA")) {
-            String joinString = joins.stream().filter(join -> join.contains("SR_CUSTOM_DATA")).findFirst().orElse("");
-            Pattern pattern = Pattern.compile("JOIN\\s+\\w+\\s+(\\w+)");
-            Matcher matcher = pattern.matcher(joinString);
-            if (matcher.find()) {
-                String alias = matcher.group(1);
-                pkList.add(alias + ".SR_CUSTOM_DATA_PK");
-            } else {
-                throw new IllegalArgumentException("Invalid join string for SR_CUSTOM_DATA");
-            }
+        if (StringHelper.stringListHasSubstring(joins, "SR_CUSTOM_DATA ")) {
+            String alias = paginationUtilDAO.getAliasForJoinedTable(joins, "SR_CUSTOM_DATA ");
+            pkList.add(alias + ".SR_CUSTOM_DATA_PK");
         }
 
-        compositeKey = getNestedConcatString(pkList, "'|'").toString();
+        return getNestedConcatString(pkList, "'|'").toString();
     }
 
-    private boolean containsSubstring(List<String> list, String substring) {
-        return list != null && list.stream().anyMatch(item -> item != null && item.contains(substring));
-    }
-
-    public CteQueryResponseDTO getSupplierListCTE(String cteName, QueryOptionsDTO qOptions, boolean siteCodeActivated) {
+    public CteQueryResponseDTO getSupplierListCTE(String cteName, QueryOptionsDTO qOptions, boolean siteCodeActivated,
+                                                  String compositeKeyExpression) {
         StringBuilder sql = new StringBuilder(8192);
         sql.append(" ").append(cteName).append(" AS (\n");
-        sql.append(getSelectQueryForSupplierList(qOptions, siteCodeActivated));
+        sql.append(getSelectQueryForSupplierList(qOptions.getSelects(), siteCodeActivated, compositeKeyExpression));
 
         sql.append("FROM G_VENDOR G_VENDOR").append(getNolockString());
         sql.append("LEFT JOIN G_VENDOR_SITES").append(getNolockString());
@@ -278,7 +271,7 @@ public class SupplierMasterDAO extends BaseDAO{
         return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
-    public StringBuilder getSelectQueryForSupplierList(QueryOptionsDTO qOptions, boolean activateSupplierBySiteCode) {
+    public StringBuilder getSelectQueryForSupplierList(List<SelectDTO> selects, boolean siteCodeActivated, String compositeKeyExpression) {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");                                //  0
         sql.append("G_VENDOR.V_NAME, \n");                                                  //  1
@@ -370,7 +363,7 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("SR_VENDOR_RATE_QM.delivery_6_month,  \n");                              // 61
         sql.append("SR_VENDOR_RATE_QM.delivery_12_month,  \n");                             // 62
 
-        if (activateSupplierBySiteCode) {
+        if (siteCodeActivated) {
             sql.append("G_VENDOR_SITES.ENTID_D_CAGE_CODE, \n");                             // 63
             sql.append("G_VENDOR_SITES.ENTID_LD_DO_DAAC, \n");                              // 64
             sql.append("G_VENDOR_SITES.ENTID_UN_DUNS, \n");                                 // 65
@@ -386,10 +379,10 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("G_VENDOR.CALIBRATION_SUPPLIER, \n");                                    // 73
         sql.append("G_VENDOR.SUPPRESS_ESCALATION_EMAIL, \n");                               // 74
         sql.append("G_VENDOR.HOST_LAST_IMPORT_DATE, \n");                                   // 75
-        sql.append(compositeKey).append(" AS compositeKey");                                // 76
+        sql.append(compositeKeyExpression).append(" AS compositeKey");                      // 76
 
-        if (qOptions.getSelects() != null) {
-            for (SelectDTO s : qOptions.getSelects()) {
+        if (selects != null) {
+            for (SelectDTO s : selects) {
                 sql.append(", \n");
                 sql.append(s.getDbField());
                 sql.append(" AS ");
@@ -401,50 +394,86 @@ public class SupplierMasterDAO extends BaseDAO{
         return sql;
     }
 
-    public static String modifyFilterString(String filterString) {
-        String replacement = """
+    public void modifySrStatCriteria(List<String> criteria) {
+        if (criteria == null) {
+            return;
+        }
+        for (int i = 0; i < criteria.size(); i++) {
+            String crit = criteria.get(i);
+            if (crit.contains("SR_STAT.SUPPLIER_STATUS")) {
+                crit = crit.replace("SR_STAT.SUPPLIER_STATUS", getReplacementStringForSupplierStatus());
+                criteria.set(i, crit);
+
+            } else if (crit.contains("SR_STAT.NEW_STATUS")) {
+                crit = crit.replace("SR_STAT.NEW_STATUS", getReplacementStringForMrpStatus());
+                criteria.set(i, crit);
+            }
+        }
+    }
+
+    // If there are no records in the Status Update tab, use Supplier Status from G_VENDOR
+    public String getReplacementStringForSupplierStatus() {
+        return """
                 CASE WHEN SR_STAT.SUPPLIER_STATUS IS NULL AND SR_STAT.NEW_STATUS IS NULL
                 THEN G_VENDOR.V_STATUS
                 ELSE SR_STAT.SUPPLIER_STATUS
                 END
                 """;
-        filterString = filterString.replace("#supplierStatus", replacement);
+    }
 
-        replacement = """
+    // If there are no records in the Status Update tab, use Supplier Status from G_VENDOR
+    public String getReplacementStringForMrpStatus() {
+        return """
                 CASE WHEN SR_STAT.SUPPLIER_STATUS IS NULL AND SR_STAT.NEW_STATUS IS NULL
                 THEN G_VENDOR.V_STATUS
                 ELSE SR_STAT.NEW_STATUS
                 END
                 """;
-        filterString = filterString.replace("#mrp_Status", replacement);
-
-        filterString = filterString.replace("#compositeKey", compositeKey);
-
-        return filterString;
     }
 
-    public static String modifySortQueryString(String sortQueryString) {
-        String replacement = """
+    public UnaryOperator<String> getFilterClauseModifier(String compositeKeyExpression) {
+        return filterClause -> {
+            filterClause = filterClause.replace("#supplierStatus", getReplacementStringForSupplierStatus());
+            filterClause = filterClause.replace("#mrp_Status", getReplacementStringForMrpStatus());
+            filterClause = filterClause.replace("#compositeKey", compositeKeyExpression);
+            return filterClause;
+        };
+    }
+
+    public UnaryOperator<String> getSortClauseModifier() {
+        return sortClause -> {
+            String replacement = """
                 CASE WHEN PR.SUPPLIER_STATUS IS NULL AND PR.NEW_STATUS IS NULL
                 THEN PR.V_STATUS
                 ELSE PR.SUPPLIER_STATUS
                 END
                 """;
-        sortQueryString = sortQueryString.replace("#supplierStatus", replacement);
+            sortClause = sortClause.replace("#supplierStatus", replacement);
 
-        replacement = """
+            replacement = """
                 CASE WHEN PR.SUPPLIER_STATUS IS NULL AND PR.NEW_STATUS IS NULL
                 THEN PR.V_STATUS
                 ELSE PR.NEW_STATUS
                 END
                 """;
-        sortQueryString = sortQueryString.replace("#mrp_Status", replacement);
+            sortClause = sortClause.replace("#mrp_Status", replacement);
+            return sortClause;
+        };
+    }
 
-        return sortQueryString;
+    public Consumer<NativeQuery<Object[]>> getQueryParametersSetter(QueryRequestDTO req, List<String> buList) {
+        return query -> {
+            query.setParameterList("buList", buList);
+            if (isNullorEmpty(req.getrStatus())) {
+                query.setParameter("rStatus", 'A');
+            } else {
+                query.setParameter("rStatus", req.getrStatus());
+            }
+        };
     }
 
     private Pair<Long, List<SupplierListResultDTO>> prepareSupplierList(List<Object[]>queryResponse,
-                                                                        QueryOptionsDTO qOptions,
+                                                                        List<SelectDTO> selects,
                                                                         boolean siteCodeActivated) {
         long totalCount = 0;
         List<SupplierListResultDTO> resultDTOList = new ArrayList();
@@ -487,7 +516,7 @@ public class SupplierMasterDAO extends BaseDAO{
                 supplier.setSupplierStatus((String)item[34]);
                 supplier.setMRP_Status((String)item[50]);
             } else {
-                //If there is no records in Status Update tab then Supplier Status would be from G_VENDOR
+                // If there are no records in the Status Update tab, use Supplier Status from G_VENDOR
                 supplier.setSupplierStatus((String)item[2]);
                 supplier.setMRP_Status((String)item[2]);
             }
@@ -529,8 +558,8 @@ public class SupplierMasterDAO extends BaseDAO{
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
-            if (qOptions.getSelects() != null) {
-                for ( SelectDTO s : qOptions.getSelects() ) {
+            if (selects != null) {
+                for (SelectDTO s : selects) {
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());

@@ -50,14 +50,16 @@
                     class="fa fa-lock fa-lg"></i></button>
             <button id='correctiveActionButton3' class="btn" title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
                 [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-            <button id='correctiveActionButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
-                    class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button id='correctiveActionButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
-                    class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button id='correctiveActionButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
-                    class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button id='correctiveActionButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
-                    class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+            <tip-nav-bar 
+                *ngIf = "!hidden()"
+                [lang]= "vari[0]"
+                [currentGridState] = "domain.gridStateInfo"
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigationClicked($event)"
+            ></tip-nav-bar>
+
             <button id='correctiveActionButton8' class="btn" title="New" [disabled]="!canCreateCorrectiveAction()"
                  (click)="createCorrectiveAction()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>

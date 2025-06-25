@@ -22,6 +22,7 @@ import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/s
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { Observable } from "rxjs";
 import { ApqCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/apqCreateOrUpdateResponseDTO.model";
+import { PartNumberRequestDTO } from "../../common/dataservice/dto/partNumberRequestDTO.model";
 @Injectable({
     providedIn: "root"
 })
@@ -126,4 +127,8 @@ export class AdvProductQualityService {
     validateDocumentReassignmentUser(request: PortalRequestDTO) {
         return this.angularDataService.validateDocumentReassignmentUser(request);
     }
+    
+    validatePO(params: PartNumberRequestDTO) {
+            return this.angularDataService.validatePO(params).pipe(map(result => result.body));
+        }
 }
