@@ -1,11 +1,11 @@
 // LINT_TAG 7735B2C67431CB657AC41EC30947FC48894BDF1AD270460A8A14D1DCA5AEA353
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';;
 import { AssetInventoryListService } from './assetInventoryList.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {AssetInventoryDomain, AssetInventoryEventType} from '../assetInventory.domain';
+import {AssetInventoryDomain} from '../assetInventory.domain';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -16,7 +16,6 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { GtMasterDeleteReactivetDTO } from '../../../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
 import DataSource from 'devextreme/data/data_source';
 
@@ -258,22 +257,14 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     }
 
     removeCurrentRow() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
-                    let params : GtMasterDeleteReactivetDTO = {
-                        "businessUnit": this.userData.businessUnit,
-                        "toolNums":     toolNums,
-                        "isDeleting":   true
-                    };
-
-                    this.assetInventoryListService.deleteReactiveGtMaster(params).subscribe(() => {
-                        this.domain.assetListGridData.splice(this.domain.currentRecordIndex, 1);
-                    });
-                }
-            });
+        // remove shall only remove the item from UI, not from DB
+        // https://tfs.deltek.com/tfs/Deltek/TIP/_workitems/edit/2410531
+        let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.domain.assetListGridData.splice(this.domain.currentRecordIndex, 1);
+            }
+        });
     }
 
     addToolRow(data) {
