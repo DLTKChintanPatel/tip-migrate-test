@@ -326,7 +326,25 @@ public class LoginController {
             logger.info("Failure in autoLogin", e);
             return response;
         } catch (Exception e) {
-            e.printStackTrace();
+            response.setIsAuthenticated(false);
+            String errorMessage = e.getMessage();
+            String userMessage;
+
+            if (errorMessage != null && errorMessage.toLowerCase().contains("invalid column name")) {
+                userMessage = "Invalid database structure. Please run DBUpdater and try again";
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("connection")) {
+                userMessage = "Unable to connect to database. Please try again later.";
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("timeout")) {
+                userMessage = "Request timed out. Please try again.";
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("table") &&
+                    (errorMessage.toLowerCase().contains("not found") || errorMessage.toLowerCase().contains("doesn't exist"))) {
+                userMessage = "Invalid database structure. Please run DBUpdater and try again";
+            } else {
+                userMessage = "Unexpected System error occurred. Please try again or contact support.";
+            }
+            response.setMessage(userMessage);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(userMessage + " for user: {}", userLoginRequestDTO.getLoginId(), e);
             return response;
         }
         logger.info("response: "+ response);
