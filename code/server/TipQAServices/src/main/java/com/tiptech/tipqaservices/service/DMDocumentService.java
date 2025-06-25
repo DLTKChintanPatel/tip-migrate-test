@@ -3132,17 +3132,20 @@ public class DMDocumentService {
     public DmRecordGetResponseDTO getDmRecord(DmRecordGetRequestDTO req) throws Exception {
         DmRecordGetResponseDTO response = new DmRecordGetResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        DmDocument dmRecord = new DmDocument();
-        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
-        String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, req.getLoginId());
-        String projectNumberAccess = projectAccess.getProjectAccess(busUnit, req.getLoginId());
-        long sigNumOfPrjCh = busUnit.getSigNumOfPrjCh() != null ? busUnit.getSigNumOfPrjCh() : 0L;
-        String activateAcByProgCode = !isNull(busUnit.getgBusinessUnitExt()) ? busUnit.getgBusinessUnitExt().getActivateAcByProgCode() : "F";
-        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, activateAcByProgCode,
-                busUnit.getActivateProjAccs(), busUnit.getInclNullProjects(), sigNumOfPrjCh);
+        
+        // Retrieve document from its business unit
+        DmDocument dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), Arrays.asList(req.getRowBu()));
+        
         if(isNull(dmRecord)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-            response.setMessage("ACCESS_DENIED_DO_NOT_HAVE_PERMISSION_TO_VIEW_DOCUMENT");
+            response.setMessage("DOCUMENT_NOT_FOUND");
+            return response;
+        }
+        
+        // Validate access permissions
+        if(!validateDocumentAccess(req, dmRecord, businessUnits)) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            response.setMessage("ACCESS_DENIED");
             return response;
         }
         getNcRecordForDm(dmRecord);
@@ -3210,6 +3213,53 @@ public class DMDocumentService {
         
 
         return response;
+    }
+    
+    /**
+     * Validates document access for cross-BU scenarios with program code access
+     * Business Rules:
+     * - MBU users: Full access if they have DM type access
+     * - CBU users: Only program code access allowed for cross-BU documents
+     */
+    private boolean validateDocumentAccess(DmRecordGetRequestDTO req, DmDocument dmRecord, List<String> businessUnits) {
+        boolean isCrossBU = !req.getBusinessUnit().equals(req.getRowBu());
+        
+        // For same-BU access (user in MBU where document was created)
+        if(!isCrossBU) {
+            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnits, userInfo.getSecurityGroups());
+            List<String> dmTypesView = allowDenyMap.get("DMTypesView");
+            return dmTypesView != null && dmTypesView.contains(dmRecord.getDmTypeCode());
+        }
+        
+        // For cross-BU access (CBU user accessing MBU document)
+        // Check program code access in the document's business unit (where access is configured)
+        if(dmRecord.getProgramCode() != null) {
+            try {
+                // KEY FIX: Check program code access in DOCUMENT'S business unit, not user's BU
+                GBusinessUnit docBusUnit = businessUnitDAO.getGBusinessUnit(req.getRowBu());
+                String programCodeAccess = programAccess.getProgramCodeAccess(docBusUnit, req.getLoginId());
+                
+                if("A".equals(programCodeAccess)) {
+                    return hasSpecificProgramCodeAccess(req.getLoginId(), businessUnits, dmRecord.getProgramCode());
+                }
+            } catch (SQLException e) {
+                logger.error("Error getting program code access for cross-BU validation", e);
+            }
+        }
+        
+        return false; // Deny access for cross-BU scenarios without proper program code access
+    }
+    
+    /**
+     * Checks if user has specific program code access for the document's program code
+     */
+    private boolean hasSpecificProgramCodeAccess(String loginId, List<String> businessUnits, String documentProgramCode) {
+        try {
+            return programDAO.hasUserProgramCodeAccess(loginId, businessUnits, documentProgramCode);
+        } catch (Exception e) {
+            logger.error("Error checking specific program code access", e);
+            return false;
+        }
     }
 
     public BaseDTO voidDocument(DMVoidDocumentRequestDTO req) throws SQLException, Throwable {
