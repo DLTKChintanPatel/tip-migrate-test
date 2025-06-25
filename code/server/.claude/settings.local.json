@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep:*)",
+      "Bash(mvn clean:*)",
+      "Bash(find:*)",
+      "Bash(true)",
+      "Bash(rg:*)"
+    ],
+    "deny": []
+  }
+}
