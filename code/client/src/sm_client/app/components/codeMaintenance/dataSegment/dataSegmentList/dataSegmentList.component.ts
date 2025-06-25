@@ -130,6 +130,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             "gridContainer": this.dataSegmentListGridContainer,
             "gridHelper": this.dataSegmentGridHelper,
             "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelectionChanged(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => {},
             "isMultiSelect": false
         } as TipGridConfigPreparationParams;
     }
