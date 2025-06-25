@@ -1224,6 +1224,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     getLowerLevelGridConfig ( lang ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, true /* this.gridCanEdit */, this.domain );
+        
+        // Add custom element columns to prevent loss during grid config regeneration
+        this.addCustomColumnsToGridConfig(gridConfig.columns);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.selection = {
@@ -1528,6 +1531,132 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         gridConfig.stateStoring = this.tcLowerLevelListGridHelper?.initGridStateStoring(this.domain.getDetailGridSetting());
         gridConfig.toolbar = this.tcLowerLevelListGridHelper?.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    addCustomColumnsToGridConfig(columns) {
+        // Only add custom columns if lookUpUIElementById is available and has data
+        if (this.lookUpUIElementById && this.lookUpUIElementById.size > 0) {
+            this.addCustomColumnsToArray(columns);
+        }
+    }
+
+    addCustomColumnsToArray(columns) {
+        // Check if domain and custom element IDs exist
+        if (!this.domain || !this.domain.lowerLevelCustomElementIds) {
+            return;
+        }
+        
+        const customElementIds = this.domain.lowerLevelCustomElementIds;
+        
+        if (customElementIds?.length) {
+            customElementIds.forEach(key => {
+                const columnObj = this.createCustomColumnObject(key);
+                if (columnObj) {
+                    columns.push(columnObj);
+                }
+            });
+        }
+    }
+
+    createCustomColumnObject(key) {
+        let columnObj = null;
+        const element = this.lookUpUIElementById.get(key);
+        
+        // Return null if element doesn't exist
+        if (!element) {
+            return null;
+        }
+        
+        switch (element.elementType) {
+            case 'input':
+                columnObj = {
+                    "alignment":    'center',
+                    "dataType":     'string',
+                    "dataField":    element.elementId.toString(),
+                    "caption":      element.label,
+                    "allowEditing": true,
+                    "visible":      true
+                };
+                break;
+            case 'number':
+                columnObj = {
+                    "alignment":    'center',
+                    "dataType":     'number',
+                    "dataField":    element.elementId.toString(),
+                    "caption":      element.label,
+                    "allowEditing": true,
+                    "visible":      true
+                };
+                break;
+            case 'date':
+                columnObj = {
+                    "alignment":    'center',
+                    "dataType":     'date',
+                    "dataField":    element.elementId.toString(),
+                    "caption":      element.label,
+                    "allowEditing": true,
+                    "visible":      true
+                };
+                break;
+            case 'datetime':
+                columnObj = {
+                    "alignment":    'center',
+                    "dataType":     'datetime',
+                    "dataField":    element.elementId.toString(),
+                    "caption":      element.label,
+                    "allowEditing": true,
+                    "visible":      true
+                };
+                break;
+            case 'dropdown':
+                columnObj = {
+                    "alignment":    'center',
+                    "dataType":     'string',
+                    "dataField":    element.elementId.toString(),
+                    "caption":      element.label,
+                    "allowEditing": true,
+                    "visible":      true,
+                    "lookup":       {
+                        "dataSource": element.dropdownselection
+                    }
+                };
+                break;
+            case 'checkbox':
+                columnObj = {
+                    "alignment":          'center',
+                    "dataType":           'boolean',
+                    "dataField":          element.elementId.toString(),
+                    "caption":            element.label,
+                    "allowEditing":       true,
+                    "visible":            true,
+                    "calculateCellValue": function (data) {
+                        let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
+                        return cellvalue;
+                    },
+                    "setCellValue": function (rowData, value) {
+                        var newValue = (value == true ? 'T' : 'F');
+                        this.defaultSetCellValue(rowData, newValue, this.tcSelectedRow);
+                    }
+                };
+                break;
+            default:
+                break;
+        }
+
+        if (columnObj) {
+            let editorOptions: any = {};
+            if (!isNullOrUndefined(element.maxlength)) {
+                editorOptions.maxLength = element.maxlength;
+            }
+            if (!this.objectIsEmpty(editorOptions)) {
+                columnObj = {
+                    ...columnObj,
+                    "editorOptions": editorOptions
+                };
+            }
+        }
+
+        return columnObj;
     }
 
     handleLlSerialNumberChange (row, newValue) {
@@ -2789,6 +2918,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         if (data.success === 'T') {
                             this.updateDmWhereUsedListForLowerLevel();
                             this.snUpperLevel = data.snUpperLevel;
+                            this.domain.tcSelectedRow = this.snUpperLevel;
                             this.enableTcLowerApply = false;
                             this.loadCustomElementsData().then(() => {
                                 if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
@@ -5212,8 +5342,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     }
                     this.domain.tcLowerLevelList = data.lowerLevelList ? data.lowerLevelList : [];
                     this.addCustomElementDataToLowerLevelRecords();
-                    this.addCustomElementColumnsToLowerLevelGrid();
                     this.updateLowerLevelAfterFetchingData();
+                    this.addCustomElementColumnsToLowerLevelGrid();
                 }
             });
         } else {
@@ -5680,85 +5810,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             dataGrid.beginUpdate();
             let state = dataGrid.state();
 
-            customElementIds.forEach(key => {
-                let columnObj = null;
-                switch (this.lookUpUIElementById.get(key).elementType) {
-                    case 'input':
-                        columnObj = {
-                            "alignment":    'center',
-                            "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
-                            "caption":      this.lookUpUIElementById.get(key).label,
-                            "allowEditing": true,
-                            "visible":      true
-                        };
-                        break;
-                    case 'number':
-                        columnObj = {
-                            "alignment":    'center',
-                            "dataType":     'number',
-                            "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
-                            "caption":      this.lookUpUIElementById.get(key).label,
-                            "allowEditing": true,
-                            "visible":      true
-                        };
-                        break;
-                    case 'date':
-                        columnObj = {
-                            "alignment":    'center',
-                            "dataType":     'date',
-                            "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
-                            "caption":      this.lookUpUIElementById.get(key).label,
-                            "allowEditing": true,
-                            "visible":      true
-                        };
-                        break;
-                    case 'dropdown':
-                        columnObj = {
-                            "alignment":    'center',
-                            "dataField":    this.lookUpUIElementById.get(key).elementId.toString(),
-                            "caption":      this.lookUpUIElementById.get(key).label,
-                            "allowEditing": true,
-                            "visible":      true,
-                            "lookup":       {
-                                "dataSource": this.lookUpUIElementById.get(key).dropdownselection
-                            }
-                        };
-                        break;
-                    case 'checkbox':
-                        columnObj = {
-                            "alignment":          'center',
-                            "dataType":           'boolean',
-                            "dataField":          this.lookUpUIElementById.get(key).elementId.toString(),
-                            "caption":            this.lookUpUIElementById.get(key).label,
-                            "allowEditing":       true,
-                            "visible":            true,
-                            "calculateCellValue": function (data) {
-                                let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
-                                return cellvalue;
-                            },
-                            "setCellValue": function (rowData, value) {
-                                var newValue = (value == true ? 'T' : 'F');
-                                this.defaultSetCellValue(rowData, newValue, this.tcSelectedRow);
-                            }
-                        };
-                        break;
-                    default:
-                        break;
-                }
-                let editorOptions: any = {};
-                if (!isNullOrUndefined(this.lookUpUIElementById.get(key).maxlength)) {
-                    editorOptions.maxLength = this.lookUpUIElementById.get(key).maxlength;
-                }
-                if (columnObj) {
-                    if (!this.objectIsEmpty(editorOptions)) {
-                        columnObj = {
-                            ...columnObj,
-                            "editorOptions": editorOptions
-                        };
-                    }
-                    columns.push(columnObj);
-                }
-            });
+            this.addCustomColumnsToArray(columns);
 
             dataGrid.option("columns", columns);
             dataGrid.state(state);

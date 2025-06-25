@@ -18,8 +18,10 @@
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
         </div>
         <div class="col-md-6">
-            <div class="pull-right">
-                <button id='mdRoutingButton1' class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
+            <div class="pull-right" id="navBar">
+
+               
+             <button id='mdRoutingButton1' class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
                 <button id='lockRecordBtn' 
                 class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
                 [hidden]="domain.lockedSn == 0 && !domain.lockedByOther || domain.accessType != 'E'" 
@@ -32,7 +34,7 @@
                 [disabled] = "isNullOrEmpty(domain.selectedRouting)">
                     <i class="fa fa-unlock fa-lg"></i>
             </button> 
-                <button id='mdRoutingButton2' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
+              <!--  <button id='mdRoutingButton2' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button id='mdRoutingButton3' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
@@ -43,7 +45,15 @@
                 </button>
                 <button id='mdRoutingButton5' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
+                </button>-->
+               
+                 <tip-nav-bar *ngIf = "!isHidden()"
+                [lang]= "vari[0]"
+                [currentGridState] = "domain.gridStateInfo" 
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigationClicked($event)"
+                 ></tip-nav-bar>
                 <button id='mdRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>

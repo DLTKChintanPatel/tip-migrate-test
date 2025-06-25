@@ -23,6 +23,8 @@ public class CaListResponseDTO extends BaseDTO {
         return correctiveActionResponseDTO;
     }
 
+    private Long totalCount;
+
     public void setCAResponseDTO(List<CAListResultDTO> caResponseDTO) {
         this.correctiveActionResponseDTO = caResponseDTO;
     }
@@ -33,5 +35,13 @@ public class CaListResponseDTO extends BaseDTO {
 
     public void setCaPwadmin(CaPwadmin caPwadmin) {
         this.caPwadmin = caPwadmin;
-    }   
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 }
