@@ -32,13 +32,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         this.domain = domain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.dataSegmentService = dataSegmentService;
-        
-        // if ($stateParams && $stateParams.accessType) {
-        //     this.domain.accessType = $stateParams.accessType;
-        //     if (this.domain.accessType != "E") {
-        //         this.domain.viewOnly = true;
-        //     }
-        // }
+    
         let params = tipSharedService.uiRouter.globals.params;
         if(params && params['accessType']){
             this.domain.accessType = params['accessType'];
@@ -101,10 +95,6 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         this.domain.dispatchEvent('CREATE_SEGMENT');
     }
 
-    deleteSegment() {
-        this.domain.dispatchEvent('DELETE_SEGMENT');
-    }
-
     triggerDelete() {
         this.deleteCustomElement(false);
     }
@@ -124,23 +114,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                 } else {
                     if (data.success) {
                         this.domain.setDeletionPerformed(true, this.domain.currentSelectedDataSegment.guiElementsPk);
-                        // let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedDataSegment);
-                        // let currentIndex = this.domain.dataSegmentGridData.indexOf(this.domain.currentSelectedDataSegment); 
-                        // if (index > -1) {
-                        //     this.domain.originalGridData.splice(index, 1);
-                        // }
-                        // this.domain.dataSegmentGridData.splice(currentIndex, 1);
-                        // if (this.domain.originalGridData.length > 0) {
-                        //     if (currentIndex == 0) {
-                        //         this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
-                        //     } else {
-                        //         currentIndex--;
-                        //         this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
-                        //     }
-                        // } else {
-                        //     this.domain.currentSelectedDataSegment = null;
-                        //     this.navToQuery();
-                        // }
+                        this.deleteOrReactivatePerformed();
                     }
                 }
                 hideModal('#customElementDeleteConfirm');
@@ -167,9 +141,8 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.success) {
-                            // this.removeFromGrid();
-                            // this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
                             this.domain.setDeletionPerformed(true, this.domain.currentSelectedDataSegment.guiElementsPk);
+                            this.deleteOrReactivatePerformed();
                         }
                     }
                 });
@@ -189,42 +162,6 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
             this.domain.currentRecordIndex--;
         }
     }
-
-    // prevRecord() {
-    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
-    //         this.domain.currentRecordIndex--;
-    //         this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
-    //     }
-    // }
-
-    // nextRecord() {
-    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
-    //         this.domain.currentRecordIndex++;
-    //         this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
-    //     }
-    // }
-
-    // firstRecord() {
-    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-    //         this.domain.setCurrentRecordIndex(0);
-    //         this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
-    //     }
-    // }
-
-    // lastRecord() {
-    //     if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-    //         this.domain.setCurrentRecordIndex(this.domain.originalGridData.length - 1);
-    //         this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
-    //     }
-    // }
-
-    // allowPrev () {
-    //     return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.getCurrentRecordIndex() > 0 && !this.domain.disableNavigation) ? true : false;
-    // }
-
-    // allowNext () {
-    //     return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.getCurrentRecordIndex() < ( this.domain.originalGridData.length - 1 ) && !this.domain.disableNavigation) ? true : false;
-    // }
 
     allowPrev () {
         return this.domain.saveDataDisable;
@@ -248,5 +185,10 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
             this.domain.currentSelectedDataSegment = null;
             this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
         }
+    }
+
+    deleteOrReactivatePerformed() {
+        this.domain.dispatchEvent('DELETE_OR_REACTIVATE_SEGMENT');
+        this.uiRouter.stateService.go("app.datasegment.datasegmentlist", {}, {"reload": true});
     }
 }

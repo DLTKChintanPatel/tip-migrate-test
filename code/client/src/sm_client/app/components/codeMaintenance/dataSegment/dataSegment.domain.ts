@@ -3,7 +3,6 @@
 
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
@@ -14,7 +13,7 @@ import CustomStore from 'devextreme/data/custom_store';
 export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'CANCEL_DATA'
         | 'CREATE_SEGMENT'
-        | 'DELETE_SEGMENT'
+        | 'DELETE_OR_REACTIVATE_SEGMENT'
         | 'LANGUAGE_READY'
         | 'SAVE_DATA'
         | 'SEGMENT_RECORD_CHANGED'

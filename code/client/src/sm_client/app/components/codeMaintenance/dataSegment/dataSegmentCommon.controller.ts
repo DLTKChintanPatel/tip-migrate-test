@@ -149,7 +149,6 @@ export class DataSegmentCommonController extends BaseComponentController {
                 const currentPageIndex = this.domain.dataGrid.getGridInstance().pageIndex();
                 this.domain.gridStateInfo.pageData.set(currentPageIndex, customElements);
                 this.domain.dataGrid.updateSelectedRowIndex(currentPageIndex);
-                this.domain.queryParams = null;
 
                 if (customElements.length == 0) {
                     this.navToQuery()
