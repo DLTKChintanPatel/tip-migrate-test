@@ -32,7 +32,8 @@
     ],
     "types": [
       "wicg-file-system-access",
-	    "jquery"
+	    "jquery",
+		"jest"
     ], 
     "lib": [
       "ESNext",
