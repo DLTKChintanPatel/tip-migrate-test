@@ -1338,6 +1338,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return params;
     }
 
+
     validateAssociatedSubTierSuppliers() {
         let partStatusRequestDTO = {
             "partNumber":     this.domain.currentSelectedRI.partNumber,
