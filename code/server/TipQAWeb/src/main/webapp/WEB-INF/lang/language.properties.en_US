@@ -10239,7 +10239,6 @@ SUSPENDED=Suspended
 SYSDATE=Sysdate
 SYSTEM=System
 SYSTEMIC=Systemic
-SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE=The %1% is a system generated code. Unable to removeALLOW_USER_TO_EDIT_MANUFACTURING_PLAN_HEADER \= Allow user to edit Manufacturing Plan Header
 SYSTEM_LOT=System Lot
 SYSTEM_LOTS_FROM_HOST=System Lots from Host
 SYSTEM_MANAGED_AFTER_CREATE=System Managed after create
@@ -12336,3 +12335,4 @@ PRINT_ALL_SM_RECORDS_IN_CURRENT_QUERY = Print All Supplier Master Records in Cur
 PRINT_SELECTED_CH_RECORDS = Print Selected Complaint Handling Record(s)
 PRINT_LIST_CH_RECORDS_IN_QUERY = Print List of All Complaint Handling Records in Current Query
 PRINT_ALL_CH_RECORDS_IN_QUERY = Print All Complaint Handling Records in Current Query
+SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE=The %1% is a system generated code. Unable to remove record.
