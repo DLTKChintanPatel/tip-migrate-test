@@ -186,13 +186,18 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         gridConfig.columns = this.smStatusUpdateService.getSupplierStatusGridColumns(this.vari[0], this.statusCodes);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "allowUpdating": this.isGridEditable.bind(this),
+            "selectTextOnEditStart": true,
+            "startEditAction": "click"
         };
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onEditorPreparing', e);
-            if (e.parentType == "dataRow") {
+            // Only make non-supplier status and non-creason fields readonly
+            if (e.parentType == "dataRow" && e.dataField !== "supplierStatus" && e.dataField !== "creason") {
                 e.editorOptions.disabled = e.row.data.cdatetime ? true : false;
             }
+
+            // Set up special handling for supplierStatus field
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
@@ -228,6 +233,9 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     onStatusCodeChange(val: string, e: EditorPreparingEvent<SupplierStatusDTO, SupplierStatusDTO>): void {
         let dataGrid: dxDataGrid = this.smSupStatusGrid.getGridInstance();
+        const focusedRowKey = dataGrid.option("focusedRowKey");
+        const rowIndex = dataGrid.getRowIndexByKey(focusedRowKey);
+
         for (let statusCode of this.statusCodes) {
             if (statusCode.supplierStatus == val) {
                 e.row.data.supplierStatus = statusCode.supplierStatus;

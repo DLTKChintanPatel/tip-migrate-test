@@ -14,6 +14,7 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="descriptionLabel1" class="java.lang.String"/>
 	<parameter name="descriptionLabel2" class="java.lang.String"/>
 	<parameter name="attachmentLabel1" class="java.lang.String"/>
@@ -36,7 +37,9 @@
 	<columnHeader>
 		<band height="22">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="90" height="20" isRemoveLineWhenBlank="true" uuid="7de18f29-8038-4298-98de-5c0590afcee3"/>
+				<reportElement x="0" y="0" width="90" height="18" isRemoveLineWhenBlank="true" uuid="7de18f29-8038-4298-98de-5c0590afcee3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -46,7 +49,9 @@
 				<textFieldExpression><![CDATA[$F{ncLetter} == null ? null : "Letter/Line"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="100" y="0" width="90" height="20" isRemoveLineWhenBlank="true" uuid="4e790dd0-018b-4b27-9a9e-d06fbf587e39"/>
+				<reportElement x="100" y="0" width="90" height="18" isRemoveLineWhenBlank="true" uuid="4e790dd0-018b-4b27-9a9e-d06fbf587e39">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -56,7 +61,9 @@
 				<textFieldExpression><![CDATA[$F{ncLetter} == null ? null : "Quantity"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="200" y="1" width="90" height="20" isRemoveLineWhenBlank="true" uuid="11075ee1-1cfb-4c7a-8b80-a12c338805b4"/>
+				<reportElement x="200" y="1" width="90" height="18" isRemoveLineWhenBlank="true" uuid="11075ee1-1cfb-4c7a-8b80-a12c338805b4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -66,7 +73,9 @@
 				<textFieldExpression><![CDATA[$F{ncLetter} == null ? null : "Cause Code"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="300" y="0" width="90" height="20" isRemoveLineWhenBlank="true" uuid="5c56a791-e63b-4315-a39a-71d93d5c3a26"/>
+				<reportElement x="300" y="0" width="90" height="18" isRemoveLineWhenBlank="true" uuid="5c56a791-e63b-4315-a39a-71d93d5c3a26">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -76,7 +85,9 @@
 				<textFieldExpression><![CDATA[$F{ncLetter} == null ? null :  "Disposition Code"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="400" y="0" width="90" height="20" isRemoveLineWhenBlank="true" uuid="6e042c9f-32a1-4ecc-a34c-9d2dd00607d0"/>
+				<reportElement x="400" y="0" width="90" height="18" isRemoveLineWhenBlank="true" uuid="6e042c9f-32a1-4ecc-a34c-9d2dd00607d0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -90,7 +101,7 @@
 	<detail>
 		<band height="17" splitType="Immediate">
 			<textField>
-				<reportElement x="0" y="0" width="100" height="15" isRemoveLineWhenBlank="true" uuid="58729e12-0b47-4cb9-93a1-c734d8eed47a">
+				<reportElement x="0" y="-2" width="100" height="19" isRemoveLineWhenBlank="true" uuid="58729e12-0b47-4cb9-93a1-c734d8eed47a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -99,34 +110,28 @@
 				<textFieldExpression><![CDATA[$F{ncLetter}+$F{lineNumber}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="100" y="0" width="100" height="15" isRemoveLineWhenBlank="true" uuid="853f4c4b-3c1b-470c-a32e-4eaf0486158c">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
+				<reportElement x="100" y="-2" width="100" height="19" isRemoveLineWhenBlank="true" uuid="853f4c4b-3c1b-470c-a32e-4eaf0486158c"/>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{lineQty}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="200" y="0" width="100" height="15" isRemoveLineWhenBlank="true" uuid="6716d1d0-f39a-4bc9-a7c3-dc6b054999d8">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
+				<reportElement x="200" y="-2" width="100" height="19" isRemoveLineWhenBlank="true" uuid="6716d1d0-f39a-4bc9-a7c3-dc6b054999d8"/>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{causeCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="300" y="0" width="100" height="15" isRemoveLineWhenBlank="true" uuid="88e45377-3577-49c2-8568-b5535d6601dd">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
+				<reportElement x="300" y="-2" width="100" height="19" isRemoveLineWhenBlank="true" uuid="88e45377-3577-49c2-8568-b5535d6601dd"/>
 				<textElement textAlignment="Center">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{disposition}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="400" y="0" width="100" height="15" isRemoveLineWhenBlank="true" uuid="2658f153-42b0-4605-ace7-a49f0dda1eea">
+				<reportElement x="400" y="-2" width="100" height="19" isRemoveLineWhenBlank="true" uuid="2658f153-42b0-4605-ace7-a49f0dda1eea">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">

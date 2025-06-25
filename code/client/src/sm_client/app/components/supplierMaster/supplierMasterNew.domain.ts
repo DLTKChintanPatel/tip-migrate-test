@@ -179,11 +179,9 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
 
     setCurrentSupplier(currentSupplier: SupplierListResultDTOExt) {
         this.currentSupplier = currentSupplier;
-        if (this.currentSupplier) {
-            this.setCurrentSupplierNumber(this.currentSupplier.supplier);
-            this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
-            this.setCurrentSiteCode(this.currentSupplier.siteCode);
-        }
+        this.setCurrentSupplierNumber(this.currentSupplier?.supplier);
+        this.setSupplierBusinessUnit(this.currentSupplier?.businessUnit);
+        this.setCurrentSiteCode(this.currentSupplier?.siteCode);
     }
 
     setCurrentSupplierNumber(supplierNumber: string): void {

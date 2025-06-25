@@ -60,6 +60,9 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         this.subscribeToEventQueueService(this.domain,"WORK_ORDER_CHANGED", () => {
             this.changeSelectedRow();
         })
+        this.subscribeToEventQueueService(this.domain,"RELOAD_WO_LIST", () => {
+            this.loadData();
+        })
     }
     ngAfterViewInit(): void {
 
@@ -72,8 +75,9 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                 this.woListGridConfig = this.listGetGridConfig();
             })
         }
-        this.setupGrid(); 
-
+        if (!isNullOrEmpty(this.domain.query.businessUnit) || !isNullOrUndefined(this.domain.query.businessUnit)) {
+            this.setupGrid(); 
+        }
     }
     setupGrid() {
       this.domain.recordEdited = false;
@@ -188,10 +192,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                   "data": [],
                   "totalCount": 0
               });
-          } else {
-                const datagrid = this.woListGridComponent.getGridInstance();
-                this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.workOrderQueryResult ? data.workOrderQueryResult : []);
-                this.woListGridComponent.updateSelectedRowIndex(datagrid.pageIndex());
+          } else if (!params.exportingData) {
                 data.workOrderQueryResult.forEach( (elem) => {
                 this.convertDates(elem);
                 } ); 

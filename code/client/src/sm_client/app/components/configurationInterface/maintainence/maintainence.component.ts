@@ -19,6 +19,8 @@ import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfo
 import dxDataGrid from "devextreme/ui/data_grid";
 import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+
 
 @Component({
     selector: 'maintainence',
@@ -176,7 +178,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     if (this.agentGrids.length == agentClasses.length) {
                         for (let i = 0; i < agentClasses.length; i++) {
                             agentClasses[i].forEach(column => {
-                                let columnJson: any = {};
+                                let columnJson: TipGridColumn = {};
                                 columnJson.alignment = 'center';
                                 if (column.columnName == 'VNumber') {
                                     column.columnName = 'vnumber';
@@ -194,25 +196,30 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                                 if (!column.isEditable) {
                                     columnJson.cssClass = 'readonly';
                                 }
+                                
                                 columnJson.headerFilter = {
-                                    "dataSource": {
-                                        "load": () => {
+                                    "dataSource":  new CustomStore({
+                                        "load": (loadOptions) => {
                                             let uniquePriorities = [ ...new Set(this.agentMaintenanceGrid[this.agentGrids[i].grid].map(row => row[column.columnName])) ];
                                             let result = [];
                                             uniquePriorities.forEach((uniquePriority: any) => {
                                                 let text = uniquePriority ? columnJson.dataType == "date" ? dateToFrmtDate(uniquePriority) : uniquePriority : "(Blanks)";
                                                 let existIndex = result.findIndex(element => element.text === text);
-                                                if (existIndex == -1) {
+                                                let shouldFilter = columnJson.dataType != "date" && uniquePriority && loadOptions.searchValue && 
+                                                !uniquePriority.toString().toLowerCase().includes(loadOptions.searchValue.toLowerCase());
+                                                if (existIndex == -1 && !shouldFilter) {
+                                                    let value = (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriority) : uniquePriority;
                                                     result.push({
-                                                        "text":  text,
-                                                        "value": (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriority) : uniquePriority // to do
+                                                        "text": text,
+                                                        "value": value
                                                     });
                                                 }
                                             });
-                                            return result;
+                                        
+                                            return Promise.resolve(result);
                                         }
-                                    }
-                                };
+                                    })
+                                }
                                 this.arrayOfGridColumns[this.agentGrids[i].grid].push(columnJson);
                             });
                         }
@@ -225,7 +232,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
     getGridMaintenanceConfig(columns: any, agent: string) {
 
-        let gridConfig = GridComponent.getGridDefaultConfig(agent);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.basicGridContainerName + agent);
         gridConfig.columns = columns;
         let parentGridIndex = this.agentParentGrids.findIndex(row => row.grid == agent);
         if (parentGridIndex > -1) {
@@ -1715,6 +1722,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     }
 
     addFilterValue(filterOption: any, value: any) {
+        filterOption.fieldName = this.convertFieldNamesForFilter(filterOption.fieldName);
         switch (filterOption.filterDataType) {
             case "string":
                 filterOption.stringValues = filterOption.stringValues ? filterOption.stringValues : [];
@@ -1768,8 +1776,19 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return dataSource;
     }
 
-
-
     
+    convertFieldNamesForFilter(fieldName: string): string {
+        switch (fieldName) {
+            case "vnumber":
+                return "VNumber";
+            case "vname":
+                return "VName";
+            case "vtype":
+                return "VType";
+            default:
+                return fieldName;
+        }
+    }
+
 }
 

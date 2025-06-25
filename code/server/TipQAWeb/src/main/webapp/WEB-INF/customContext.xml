@@ -217,7 +217,8 @@
                 authentication-request-resolver-ref="customAuthenticationRequestResolve"
                                authentication-manager-ref="authenticationManager"
                                authentication-success-handler-ref="successRedirectHandler"
-                               authentication-failure-handler-ref="failureRedirectHandler"/>
+                               authentication-failure-handler-ref="failureRedirectHandler"
+                authentication-request-repository-ref="customRequestRepository"/>
         <security:saml2-logout logout-request-url="/saml/SingleLogout" logout-response-url="/saml/SingleLogout" relying-party-registration-repository-ref="customRelyingPartyRegistration"/>
         <security:headers>
             <security:frame-options policy="SAMEORIGIN" />
@@ -232,6 +233,7 @@
             <security:custom-filter after="BASIC_AUTH_FILTER" ref="samlFilter"/>
         </security:http>-->
 
+    <bean id="customRequestRepository" class="com.tiptech.tipqaweb.security.CustomSaml2AuthenticationRequestRepository" />
     <bean id="samlExtensionUrlForwardingFilter" class="com.tiptech.tipqaweb.security.SamlExtensionUrlForwardingFilter" />
     
     <!-- Cache Control Filter bean -->
