@@ -414,7 +414,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
     resetCurrentSelectedRecordAndIndex() {
         let index = this.domain.currentIpGridResults.findIndex( item => {
-            return item.ipsn == this.domain.ipSelectRow.ipsn;});
+            return item.ipsn == this.domain.ipSelectRow?.ipsn;});
         if (!this.domain.ipSelectRow || index< 0) {
             this.domain.ipSelectRow = null;
             this.domain.currentIpRecordIndex = 0;
