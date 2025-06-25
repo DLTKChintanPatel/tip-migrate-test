@@ -479,6 +479,12 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             } else {
                 this.runRange = [ 0, this.pointData.length - 1 ];
             }
+            
+            // Convert x to string for discrete bar alignment (removes bar gaps)
+            this.histogramBins = this.histogramBins.map(bin => ({
+                ...bin,
+                "x": bin.x.toFixed(0)
+            }));
         }
         this.configCharts();
     }
@@ -539,10 +545,18 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         this.commonSeriesSettingsHistogramBins = {
             "argumentField": "x",
             "valueField":    "y",
-            "type":          'line',
+            "type":          'bar',
             "hoverMode":     "allArgumentPoints",
             "selectionMode": "allArgumentPoints",
-            "color":         "#00ced1"
+            "color":         "#00ced1",
+            "barPadding":    0,
+            "point": {
+                "border": {
+                "color": "#0395ab",
+                "visible": true,
+                "width": 1
+                }
+            }
         };
         this.legendHistogramBins = {
             "verticalAlignment":   "bottom",
@@ -554,11 +568,12 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "name":       'YAXIS',
                 "valueField": 'y',
                 "tagField":   'extraData',
-                "type":       'line'
+                "type":       'bar'
             }
         ];
         this.argumentAxisHistogramBins = {
-            "visualRange":   [ this.histogramXMin, this.histogramXMax ],
+            "type": "discrete", 
+            // "visualRange":   [ this.histogramXMin, this.histogramXMax ],
             "constantLines": histogramConstantLines
         };
         this.valueAxisHistogramBins = {
