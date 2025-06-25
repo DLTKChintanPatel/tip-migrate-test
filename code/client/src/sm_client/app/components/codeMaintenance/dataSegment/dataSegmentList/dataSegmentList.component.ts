@@ -3,7 +3,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
-import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
@@ -13,10 +12,8 @@ import { DataSegmentService } from '../dataSegment.service';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
 import { DataSegmentListService } from './dataSegmentList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+
 
 @Component({
     selector: 'data-segment-list',
@@ -67,8 +64,10 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
             this.uiRouter.stateService.go("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
+        this.subscribeToEventQueueService(this.domain, "DELETE_OR_REACTIVATE_PERFORMED", () => {
+            this.refreshData();
+        });
         this.isGridContentReadyExecuted = false;
-        this.domain.gridStateInfo.listQueryInitiated = false;
     }
     ngOnDestroy(): void {
         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
@@ -115,14 +114,13 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.domain.dataGrid);
             this.performOpenQuery();
         } else if (this.domain.queryParams) {
-            this.domain.gridStateInfo.listQueryInitiated  = true;
             this.loadDataSegmentList(this.domain.queryParams);
-        } else if (this.domain.dataSegmentGridData) {
+        } 
+        else if (this.domain.dataSegmentGridData) {
             this.dataSegmentGridData = this.domain.dataSegmentGridData;
         } else {
             this.dataSegmentGridData = [];
         }
-        // this.dataSegmentListGridConfig = this.getListGridConfig();
     }
 
 
@@ -132,7 +130,6 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             "dataSource": this.domain.dsListGridCustomStore,
             "gridContainer": this.dataSegmentListGridContainer,
             "gridHelper": this.dataSegmentGridHelper,
-            // "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
             "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelectionChanged(data, navigateToRecord),
             "isMultiSelect": false
         } as TipGridConfigPreparationParams;
@@ -160,50 +157,6 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             superOnContentReady(e);
             this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
-            // let dataGrid = this.dataGrid.getGridInstance();
-            // if (this.domain && this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length>0) {
-            //     let filter = dataGrid.getCombinedFilter();
-            //     $log.info('filter', filter);
-
-            //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            //     let lastSelectedRow = this.domain.currentSelectedDataSegment;
-            //     let keys = dataGrid.getSelectedRowKeys();
-
-            //     if ( keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {})) ) {
-            //         e.component.selectRowsByIndexes([0]);
-            //         let rowData = e.component.getSelectedRowsData()[0];
-            //         if (rowData) {
-            //             this.domain.currentRecordIndex = 0;
-            //             this.domain.currentSelectedDataSegment = rowData;
-            //             let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-            //             let segmentType = segmentTypeList.find( x => x.id === rowData.elementType );
-            //             this.domain.elementType = segmentType ? segmentType.name : rowData.elementType;
-            //             this.domain.label = rowData.label;
-            //         }
-            //     } else if ( lastSelectedRow ) {
-            //         this.changeSelectedRow();
-            //     }
-
-            //     this.mapSource.filter(filter ? filter : null);
-            //     this.mapSource.sort(sortOptions ? sortOptions : null);
-
-            //     this.domain.originalGridData = (this.mapSource.store() as any)._array;
-
-            //     let self_ = this;
-            //     if (filter || sortOptions) {
-            //         self_.mapSource.load().then(function (items) {
-            //             $log.info('filtered datasource', items);
-            //             self_.domain.originalGridData = items;
-            //             if (!self_.domain.firstLoad) {
-            //                 self_.domain.currentRecordIndex = 0;
-            //                 self_.setRecord(( self_.domain.originalGridData[self_.domain.currentRecordIndex]));
-            //                 self_.changeSelectedRow();
-            //             } else {
-            //                 self_.domain.firstLoad = false;
-            //             }
-            //         });
-            //     }
-            // }
         };
 
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
@@ -245,7 +198,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     
     }
 
-        scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
+    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
         if (rowIndex >= 0) {
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor(rowIndex / pgSize);
@@ -286,5 +239,14 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         const params = this.prepareDefaultQueryParams();
         this.domain.queryParams = params;
         super.loadDataSegmentList(params);
+    }
+
+    refreshData() {
+        if ( this.domain.queryParams ) {
+            if (this.domain.dataGrid && this.domain.dataGrid.getGridInstance()) {
+                this.domain.dataGrid.getGridInstance().clearSelection();
+            }           
+            this.loadDataSegmentList(this.domain.queryParams);
+        }
     }
 }

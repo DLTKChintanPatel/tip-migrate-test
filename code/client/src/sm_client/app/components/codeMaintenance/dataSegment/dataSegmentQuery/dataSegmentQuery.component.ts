@@ -58,10 +58,6 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         this.dataSegmentQueryService = dataSegmentQueryService;
         this.dataSegmentService = datasegmentservice;
         this.domain = datasegmentdomain;
-
-        // if ($stateParams && $stateParams.accessType && $stateParams.accessType) {
-        //     this.domain.viewOnly = $stateParams.accessType != "E";
-        // }
         let params = tipSharedService.uiRouter.globals.params;
         if (params && params['accessType']) {
             this.domain.viewOnly = params['accessType'] != "E";
@@ -196,6 +192,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         ];
 		this.domain.initGridStateInfo();
         this.domain.queryParams = params;
+        this.domain.gridStateInfo.listQueryInitiated = true;
         this.navToList();
     }
 
