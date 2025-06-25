@@ -1303,9 +1303,6 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/findElementsPagination", method = RequestMethod.PUT)
     public @ResponseBody FindCustomElementsResponseDTO findElementsPagination(@RequestBody FindCustomElementsRequestDTO request){
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
-        //this end-point is being called from tip-data-segment-find-form
-//        String[] menuAccessMapValues = {"MDfrmDataSegments953", "SFEfrmGOperation828",
-//                "SFEfrmManufacturingPlan822", "MDfrmOperation953", "SFEfrmGOperation828", "SFEfrmSfeWorkInstructions822"};
         try {
             if (request != null && request.validate()) {
                 response = customDataCaptureService.findCutomElementsPagination(request);

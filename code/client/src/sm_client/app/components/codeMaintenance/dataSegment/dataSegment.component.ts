@@ -21,8 +21,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     dataSegmentService: DataSegmentService;
     domain: DataSegmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    @ViewChild('dsNavBar') dmNavBar: TipNavigationBarComponent;
-
+    
     constructor(
         domain: DataSegmentDomain,
         tipSharedService: TipSharedService,

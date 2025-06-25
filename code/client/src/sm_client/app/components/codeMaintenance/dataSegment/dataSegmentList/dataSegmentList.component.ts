@@ -115,8 +115,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             this.performOpenQuery();
         } else if (this.domain.queryParams) {
             this.loadDataSegmentList(this.domain.queryParams);
-        } 
-        else if (this.domain.dataSegmentGridData) {
+        } else if (this.domain.dataSegmentGridData) {
             this.dataSegmentGridData = this.domain.dataSegmentGridData;
         } else {
             this.dataSegmentGridData = [];
