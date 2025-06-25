@@ -34,11 +34,12 @@ import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condit
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { LoadResultObject } from 'devextreme/common/data';
 
 @Component({
     templateUrl: './ncList.html',
@@ -274,8 +275,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     queryNc($event: QueryParamsType): void {
         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
-		this.domain.gridStateInfo.listQueryInitiated = true;
-		this.domain.isPivotGridUpdated = false;		
+		this.domain.gridStateInfo.listQueryInitiated = true;	
 		this.domain.initGridStateInfo();
         this.loadNcListGrid($event.params, $event.querySource);
     }
@@ -469,8 +469,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			params = { queryType: "NC", conditions: '{}' };
 		}
 
-		this.domain.isPivotGridUpdated = false;
-        this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
+		this.domain.showLine = this.queryArg.addCol["showLine"].val as boolean;
         this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;
 
@@ -486,22 +485,20 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
-	performNcListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
+	performNcListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
 		return firstValueFrom(this.ncListService.queryNcList(params as QueryRequestDTO)).then(data => {
+            const ncList = data.ncList ?? [];
+            this.domain.isPivotGridUpdated = isPivotGridQuery;
 			if (data.message && data.messageType != "INFO") {
 				this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-			} else if (!isPivotGridQuery) {
+			} else if (!isPivotGridQuery && !params.exportingData) {
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				}
-				const currentPageIndex = this.ncListGrid.getGridInstance().pageIndex();
-
-				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.ncList ? data.ncList : []);
-                this.ncListGrid.updateSelectedRowIndex(currentPageIndex);
-				this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
+				this.domain.setCurrentGridResults(ncList);
 				this.domain.pwAdmin = data.ncPwadmin;
 				this.ncPwAdmin = data.ncPwadmin;
-				this.domain.setNcList(this.domain.gridStateInfo.pageData.get(currentPageIndex));
+				this.domain.setNcList(ncList);
 				this.ncRowData = null;
                 this.needRefreshForFormatting = true;
 				if(!lodash.size(this.domain.getNcList())) {
@@ -512,7 +509,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			} 			
 
 			return Promise.resolve( {
-				"data":       data.ncList ?? [],
+				"data":       ncList,
 				"totalCount": data.totalCount ?? 0
 			});
 		}).catch(err => {
@@ -531,7 +528,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     refreshData() {
         if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.loadNcListGrid(this.domain.lastQuery);
-			this.domain.isPivotGridUpdated = false;
         }
     }
 
@@ -956,8 +952,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
-
-			this.domain.isPivotGridUpdated = true;
 		}
 	}
 
