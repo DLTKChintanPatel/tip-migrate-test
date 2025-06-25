@@ -116,6 +116,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     qfQuery: QueryBuilderQueryType;
     userData: any;
     tipEmailReportComponent: TipEmailReportComponent;
+    riListForDownload: ReceivingInspectionRecordDTO[];
 
     // non-traceable Result
     RINonTraceableResultData: ExtendedLinkedNcDTO[];
