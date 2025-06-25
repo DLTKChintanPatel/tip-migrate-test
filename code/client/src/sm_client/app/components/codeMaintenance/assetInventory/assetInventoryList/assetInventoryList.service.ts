@@ -6,7 +6,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { GtMasterDeleteReactivetDTO } from '../../../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
 
 @Injectable({
@@ -22,12 +21,6 @@ export class AssetInventoryListService {
 
     getGTMasterRecord(params: GtMasterRequestDTO) {
         return this.angularDataService.getGTMasterRecord(params).pipe(
-          map(response => response.body)
-        );
-    }
-
-    deleteReactiveGtMaster(params: GtMasterDeleteReactivetDTO) {
-        return this.angularDataService.deleteReactiveGtMaster(params).pipe(
           map(response => response.body)
         );
     }
