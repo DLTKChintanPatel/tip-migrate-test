@@ -3,9 +3,7 @@
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import lodash from "lodash";
-import { FindCustomElementsRequestDTO } from "src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { DataSegmentDomain } from "../dataSegment.domain";
 import { DataSegmentService } from "../dataSegment.service";
 import { DataSegmentCommonController } from "../dataSegmentCommon.controller";
@@ -60,10 +58,6 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         this.dataSegmentQueryService = dataSegmentQueryService;
         this.dataSegmentService = datasegmentservice;
         this.domain = datasegmentdomain;
-
-        // if ($stateParams && $stateParams.accessType && $stateParams.accessType) {
-        //     this.domain.viewOnly = $stateParams.accessType != "E";
-        // }
         let params = tipSharedService.uiRouter.globals.params;
         if (params && params['accessType']) {
             this.domain.viewOnly = params['accessType'] != "E";
@@ -174,58 +168,32 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     }
 
     performQuery() {
-        let elementType = "";
-        if (this.segmentTypeId) {
-            //* reset elementType from datetimewithstamp to datetime
-            elementType = this.segmentTypeId == "datetimewithstamp" ? 'datetime' : this.segmentTypeId;
-        }
-
-        let params: FindCustomElementsRequestDTO = {
-            "label":                    this.segmentName,
-            "elementType":              elementType,
-            "businessUnit":             this.userData.businessUnit,
-            "appliesToOperation":       this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
-            "appliesToAM":              this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' : this.appliesToAM),
-            "appliesToDM":              this.appliesToDM == true ? "T" : (this.appliesToDM == false ? 'F' : this.appliesToDM),
-            "appliesToGT":              this.appliesToGT == true ? "T" : (this.appliesToGT == false ? 'F' : this.appliesToGT),
-            "appliesToSN":              this.appliesToSN == true ? "T" : (this.appliesToSN == false ? 'F' : this.appliesToSN),
-            "appliesToCA":              this.appliesToCA == true ? "T" : (this.appliesToCA == false ? 'F' : this.appliesToCA),
-            "appliesToNC":              this.appliesToNC == true ? "T" : (this.appliesToNC == false ? 'F' : this.appliesToNC),
-            "appliesToRI":              this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
-            "appliesToIP":              this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
-            "appliesToCH":              this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
-            "appliesToSR":              this.appliesToSR == true ? "T" : (this.appliesToSR == false ? 'F' : this.appliesToSR),
-            "appliesToAPQ":             this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' : this.appliesToAPQ),
-            "appliesToRSK":             this.appliesToRSK == true ? "T" : (this.appliesToRSK == false ? 'F' : this.appliesToRSK),
-            "appliesToFME":             this.appliesToFME == true ? "T" : (this.appliesToFME == false ? 'F' : this.appliesToFME),
-            "appliesToCM":              this.appliesToCM == true ? "T" : (this.appliesToCM == false ? 'F' : this.appliesToCM),
-            "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' : this.appliesToFleetManagement),
-            "dataCaptureLevel":         this.dataCaptureLevel,
-            "isFromDataSegmentQuery":   true,
-            "RStatus":                  this.domain.active == true ? "A" : "I",
-            "queryLbu":                 this.domain.usingChildren
-        };
-        this.dataSegmentQueryService.findCustomElement(params).subscribe(data =>{
-            if (data.message) {
-                this.warningMessage = data.message;
-                showModal("#warningModal");
-            } else {
-                if (data.customElements) {
-                    //* changing elementType from datetime to datetimewithstamp
-                    //* to enable stamp functionality in tipqaui
-                    this.dataSegmentService.updateElementType(data.customElements);
-                    this.domain.dataSegmentGridData = data.customElements;
-                } else {
-                    this.domain.dataSegmentGridData = [];
-                }
-                this.domain.firstLoad = true;
-                this.domain.currentSelectedDataSegment = {};
-                this.domain.elementType = null;
-                this.domain.label = null;
-
-                this.navToList();
-            }
-        });
+        const params = [
+            null, // segmentName
+            this.segmentTypeId,
+            this.appliesToOperation,
+            this.appliesToAM,
+            this.appliesToDM,
+            this.appliesToGT,
+            this.appliesToSN,
+            this.appliesToCA,
+            this.appliesToNC,
+            this.appliesToRI,
+            this.appliesToIP,
+            this.appliesToCH,
+            this.appliesToSR,
+            this.appliesToAPQ,
+            this.appliesToRSK,
+            this.appliesToFME,
+            this.appliesToCM,
+            this.appliesToFleetManagement,
+            this.dataCaptureLevel,
+            true
+        ];
+		this.domain.initGridStateInfo();
+        this.domain.queryParams = params;
+        this.domain.gridStateInfo.listQueryInitiated = true;
+        this.navToList();
     }
 
     checkBoxToggled(event: any): void {
