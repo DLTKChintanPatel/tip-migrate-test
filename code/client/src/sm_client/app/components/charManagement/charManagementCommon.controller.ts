@@ -383,27 +383,27 @@ export class CharManagementCommonController extends BaseComponentController {
         if (this.domain.isReactivating) {
             if (partNumberRelList && lodash.size(partNumberRelList) != 0) { 
                 lodash.forEach(partNumberRelList, rec => {
-                    lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
+                    lodash.remove<any>(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
                         (a) => (a.gCharManagementPk == rec.gCharManagementPk
                     && a.partNumber === rec.partNumber
                     && a.partRevision === rec.partRevision));
-                    lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
+                    lodash.remove<any>(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
                         a => (a.gCharManagementPk == rec.gCharManagementPk
                     && a.partNumber === rec.partNumber
                     && a.partRevision === rec.partRevision));
                 });
             } else {
-                lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
+                lodash.remove<any>(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
                     (a) => (a.gCharManagementPk == charManagementRecord.gCharManagementPk
                 ));
-                lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
+                lodash.remove<any>(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
                     a => (a.gCharManagementPk == charManagementRecord.gCharManagementPk
                 ));
             }
         } else {
-            lodash.remove(lodash.get(this, "domain.originalGridData", []),
+            lodash.remove<any>(lodash.get(this, "domain.originalGridData", []),
                 a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
-            lodash.remove(lodash.get(this, "domain.charManagementListGridData", []),
+            lodash.remove<any>(lodash.get(this, "domain.charManagementListGridData", []),
                 a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
             lodash.forEach(partNumberRelList, rec => {
                 let clonedRecord = lodash.cloneDeep(charManagementRecord);

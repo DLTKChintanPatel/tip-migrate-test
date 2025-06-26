@@ -12094,13 +12094,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.workOrderActionItemList = lodash.remove(this.domain.workOrderActionItemList, record => {
+                        this.domain.workOrderActionItemList = lodash.remove<any>(this.domain.workOrderActionItemList, record => {
                             return record.actionItemNumber !== this.selectedActionItem.actionItemNumber;
                         });
-                        this.actionItemRecordsList = lodash.remove(this.actionItemRecordsList, record => {
+                        this.actionItemRecordsList = lodash.remove<any>(this.actionItemRecordsList, record => {
                             return record.actionItemNumber !== this.selectedActionItem.actionItemNumber;
                         });
-                        this.actionItemResultList = lodash.remove(this.actionItemResultList, record => {
+                        this.actionItemResultList = lodash.remove<any>(this.actionItemResultList, record => {
                             return record.actionItemNumber !== this.selectedActionItem.actionItemNumber;
                         });
                         if (this.actionItemResultList.length > 0) {

@@ -532,7 +532,7 @@ export class GridComponent implements OnInit, OnChanges {
 			let firstRowKeyIndex = indexes[0];
 			let lastRowKeyIndex = indexes[size-1];
 			if(Math.abs(lastRowKeyIndex-firstRowKeyIndex) === size - 1) {
-				rowKeys = lodash.reverse(rowKeys);
+				rowKeys = rowKeys.reverse();
 			}
 		}
 
