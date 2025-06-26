@@ -44,6 +44,7 @@ import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservic
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -768,9 +769,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                                 if (!spcCritSnMap.has(result.spcCritSn)) {
                                     promises.push(this.initializeSpcSession(result));
-                                    spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
+                                    spcCritSnMap.set(result.spcCritSn, {
+                                        "critType": result.critType,
+                                        "measures": [result.measure]
+                                    });
                                 } else {
-                                    spcCritSnMap.get(result.spcCritSn).push(result.measure);
+                                    spcCritSnMap.get(result.spcCritSn).measures.push(result.measure);
                                 }
                             }
                         }
@@ -781,8 +785,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                 sessionMap.set(session.spcCritSn, session.sessionSn);
                             }
                             let promises1 = [];
-                            spcCritSnMap.forEach((measures, spcCritSn) => {
-                                promises1.push(this.actuallySubmitSpcData(spcCritSn, sessionMap.get(spcCritSn), measures));
+                            spcCritSnMap.forEach((data, spcCritSn) => {
+                                promises1.push(this.actuallySubmitSpcData(
+                                    spcCritSn,
+                                    sessionMap.get(spcCritSn),
+                                    data.measures,
+                                    data.critType
+                                ));
                             });
                             Promise.all(promises1).then(() => {
                                 resolve(true);
@@ -836,12 +845,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
     }
 
-    actuallySubmitSpcData(critSn, sessionSn, measures) {
+    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[], critType: string) {
         return new Promise((resolve, reject) => {
-            let params = {
+            let params: SpcNumResultsRegisterRequestDTO = {
                 "sessionSn":    sessionSn,
                 "critSn":       critSn,
                 "measures":     measures,
+                "critType":     critType,
                 "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
             };
             this.receivingInspectionService.registerSpcNumResults(params).subscribe(data => {
