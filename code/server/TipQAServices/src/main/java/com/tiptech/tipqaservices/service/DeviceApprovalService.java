@@ -688,6 +688,9 @@ public class DeviceApprovalService {
 
         // Similar to where we call:  TSnReports.FillNcSerialData
         List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, showAllNcViewConfig, snSetup, isFromException);
+        logger.debug("DEBUG checkNonconforms - NC List size: " + (nonconformList != null ? nonconformList.size() : 0));
+        logger.debug("DEBUG checkNonconforms - Parameters: showAllNcViewConfig=" + showAllNcViewConfig + ", isFromException=" + isFromException);
+        
         for(DeviceApprovalNonconformDTO nonconform : nonconformList) {
             logger.debug("Processing Non conformance : " + nonconform);
 
@@ -723,10 +726,13 @@ public class DeviceApprovalService {
 //                }
             } else {
 //                if(isNull(aRequest) || (!isNull(aRequest) && aRequest.getIsCheckClosedNonAcceptedDispoNC())){
+                // For lot-code-based NCs (ncOpenNotUnique = "T"), don't pass upper level serial number
+                // as the NC was created without a serial number
+                String serialNumberForDispCheck = "T".equals(nonconform.getNcOpenNotUnique()) ? null : snUpperLevel.getUlSerialNumber();
                 result = deviceApprovalDAO.getNcDispInfo(
                         nonconform.getNcsn(),
                         nonconform.getBusinessUnit(),
-                        snUpperLevel.getUlSerialNumber(),
+                        serialNumberForDispCheck,
                         snUpperLevel.getUlPartNumber(),
                         snUpperLevel.getUlLotCode(),
                         snUpperLevel.getUlDateCode(),
