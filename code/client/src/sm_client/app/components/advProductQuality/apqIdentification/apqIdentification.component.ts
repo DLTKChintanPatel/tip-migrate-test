@@ -1776,6 +1776,81 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     partNumberChanged(): void {
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
+        // Flow over custom element data from item master
+        if (this.apqRecord && this.apqRecord.apqPn) {
+            this.handleFlowableCustomElementFromItemMaster(this.apqRecord.apqPn);
+        } else {
+            // Clear custom element data when part number is empty
+            this.clearCustomDataElementValues();
+        }
+    }
+
+    handleFlowableCustomElementFromItemMaster(partNumber) {
+        let params = {
+            "partNumber":                  partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        this.tipSharedService.angularDataService.getItemMaster(params).subscribe(data => {
+            if (data.body.message) {
+               this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.body.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.body.itemMaster && data.body.flowableCustomElements && data.body.flowableCustomElements.length > 0) {
+                this.flowItemMasterCustomDataToApqRec(data.body.flowableCustomElements);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToApqRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+        
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData);
+    }
+
+    clearCustomDataElementValues() {
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    let elementId = this.lookUpUIElementById.get(key).elementId;
+                    switch (this.lookUpUIElementById.get(key).elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.customElementData[elementId] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            this.customElementData[elementId] = "";
+                            break;
+                        case 'number':
+                            this.customElementData[elementId] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                        case 'datetimepicker':
+                        case 'datetimewithstamp':
+                            this.customElementData[elementId] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementId] = "";
+                            this.customElementData[elementId + 'ev2'] = "";
+                            this.customElementData[elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            this.customElementData[elementId] = "";
+                            break;
+                    }
+                }
+            }
+        }
     }
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
         let params = {
