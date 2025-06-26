@@ -77,7 +77,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     }
 
     shouldClear(userData: any): boolean {
-        return false;
+       return  (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear() {

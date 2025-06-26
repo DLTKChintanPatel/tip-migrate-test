@@ -23,7 +23,7 @@ import { NcTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'nc-type-setup-nc-type-list',
 	templateUrl: './ncTypeSetupNcTypeList.html'
@@ -108,7 +108,9 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                         }).map(x => x.typeCode);
                         this.domain.childNcTypeNameList.unshift(""); 
                         if (!listNullOrEmpty(this.ncTypeListGridData)) {
-							this.domain.ncType = this.ncTypeListGridData[0];						
+                            if(isNullOrEmpty(this.domain.ncType)) {
+                                this.domain.ncType = this.ncTypeListGridData[0];
+                            }
 							this.changeSelectedRow();
 						} else {
 							this.domain.ncType = {};
