@@ -60,13 +60,14 @@
                     </div>
                     <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
                         <dx-chart #histogramChart id="histogramChart"
-                        [dataSource]="histogramBins" 
-                        [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
-                        [legend]="legendHistogramBins" 
-                        [series]="seriesHistogramBins"
-                        [argumentAxis]="argumentAxisHistogramBins"
-                        [valueAxis]="valueAxisHistogramBins"
-                        [adaptiveLayout]="adaptiveLayoutHistogramBins"
+                            [dataSource]="histogramBins" 
+                            [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
+                            [legend]="legendHistogramBins" 
+                            [series]="seriesHistogramBins"
+                            [argumentAxis]="argumentAxisHistogramBins"
+                            [valueAxis]="valueAxisHistogramBins"
+                            [adaptiveLayout]="adaptiveLayoutHistogramBins"
+                            [barGroupPadding]="0"
                         >
                         <dxo-title
                         text="{{vari[0].HISTOGRAM_CHART}}">
@@ -89,6 +90,7 @@
                         (onPointClick)="onPointClickXbarData($event)"
                         [customizePoint]="customizePointXbarData"
                         [adaptiveLayout]="adaptiveLayoutXbarDataExtended"
+                        [size]="{height: 650}"
                         [zoomAndPan]="zoomAndPanXbar"></dx-chart>
                         <div class="pull-right">
                             <div class="row">
@@ -107,7 +109,9 @@
                             [series]="seriesHistogramBins"
                             [argumentAxis]="argumentAxisHistogramBins"
                             [valueAxis]="valueAxisHistogramBins"
-                            [adaptiveLayout]="adaptiveLayoutHistogramBinsExpanded">
+                            [adaptiveLayout]="adaptiveLayoutHistogramBinsExpanded"
+                            [barGroupPadding]="0"
+                            [size]="{height: 650}">
                             <dxo-title
                             text="{{vari[0].HISTOGRAM_CHART}}">
                             </dxo-title>
@@ -129,6 +133,7 @@
                         [valueAxis]="valueAxisRangeData"
                         (onPointClick)="onPointClickRangeData($event)"
                         [customizePoint]="customizePointRangeData" [adaptiveLayout]="adaptiveLayoutRangeDataExpanded"
+                        [size]="{height: 650}"
                         [zoomAndPan]="zoomAndPanRangeChart">
                         <dxo-title
                         text="{{vari[0].RANGE_CHART}}">
@@ -153,6 +158,7 @@
                         [valueAxis]="valueAxisRunData"
                         (onPointClick)="onPointClickRunData($event)"
                         [customizePoint]="customizePointRunData" [adaptiveLayout]="adaptiveLayoutRunDataExpanded"
+                        [size]="{height: 650}"
                         [zoomAndPan]="zoomAndPanRunChart">
                             <dxo-title
                             text="{{vari[0].RUN_CHART}}">

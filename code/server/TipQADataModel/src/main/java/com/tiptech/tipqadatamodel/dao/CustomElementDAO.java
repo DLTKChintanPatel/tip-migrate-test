@@ -33,14 +33,19 @@ import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SrCustomData;
 import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.enums.DataSegmentColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.commons.collections4.ListUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,15 +59,22 @@ import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "CustomElementDAO")
 @Transactional
 public class CustomElementDAO extends BaseDAO {
+    private static final String COMMA_DELIMITER = ",";
+    private static final String NEW_LINE_SEPARATOR = "\n";
+    @Autowired
+    private PaginationUtilDAO paginationUtilDAO;
 
     public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber, Long pieceSequence) {
         Session session = sessionFactory.getCurrentSession();
@@ -1324,6 +1336,313 @@ public class CustomElementDAO extends BaseDAO {
         List<GUiElements> result = query.list();
 
         return result;
+    }
+
+    public CteQueryResponseDTO getBaseCustomElementQuery(String cteName, String lockString, 
+            String label, String elementType, List<String> businessUnits, String appliesToOperation,
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
+            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, 
+            String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, 
+            String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, 
+            String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus, 
+            String filterString) {
+        
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" " + cteName + " AS (\n");
+        sql.append("SELECT A.*\n");
+        sql.append("FROM G_UI_ELEMENTS A " + lockString + "\n");
+
+        if(!isNullorEmpty(forEventType) && !isNullorEmpty(forEventBusinessUnit)) {
+            sql.append("INNER JOIN SN_EVENT_SEGMENT_REL C \n");
+            sql.append("ON A.ELEMENT_ID = C.ELEMENT_ID \n");
+            sql.append("AND A.BUSINESS_UNIT = C.ORIG_BUSINESS_UNIT \n");
+            sql.append("AND A.SEGMENT_STYLE = 'F' \n");
+            sql.append("AND C.EVENT_TYPE = :eventType \n");
+            sql.append("AND C.BUSINESS_UNIT = :eventBusinessUnit \n");
+            sql.append("AND C.APPLIES_TO_EVENT = 'T' \n");
+            sql.append("AND C.REVISION = \n");
+            sql.append("(SELECT MAX(C2.REVISION) FROM SN_EVENT_SEGMENT_REL C2 \n");
+            sql.append("WHERE C2.EVENT_TYPE = :eventType \n");
+            sql.append("AND C2.BUSINESS_UNIT = :eventBusinessUnit) \n");
+        }
+
+        sql.append("INNER JOIN \n" +
+                "(SELECT X.ELEMENT_ID, X.REVISION \n" +
+                "FROM \n" +
+                "   G_UI_ELEMENTS X \n" +
+                "INNER JOIN  \n" +
+                "   (SELECT\n" +
+                "       ELEMENT_ID, \n" +
+                "       MAX(REVISION) REVISION \n" +
+                "   FROM \n" +
+                "       G_UI_ELEMENTS \n" +
+                "   WHERE \n" +
+                "       BUSINESS_UNIT IN (:businessUnits) \n" +
+                "   GROUP BY \n" +
+                "       ELEMENT_ID ) Y ON \n" +
+                "   Y.ELEMENT_ID = X.ELEMENT_ID \n" +
+                "   AND Y.REVISION = X.REVISION" +
+                " WHERE 1=1 \n");
+
+        if( !isNullorEmpty(appliesToOperation) ) {
+            sql.append( " AND X.APPLIES_TO_OPERATION = :appliesToOperation \n");
+        }
+        if( !isNullorEmpty(appliesToNc) ) {
+            sql.append( " AND X.APPLIES_TO_NC = :appliesToNc \n");
+        }
+        if( !isNullorEmpty(appliesToCh) ) {
+            sql.append( " AND X.APPLIES_TO_CH = :appliesToCh \n");
+        }
+        if( !isNullorEmpty(appliesToRi) ) {
+            sql.append( " AND X.APPLIES_TO_RI = :appliesToRi \n");
+        }
+        if( !isNullorEmpty(appliesToIp) ) {
+            sql.append( " AND X.APPLIES_TO_IP = :appliesToIp \n");
+        }
+        if( !isNullorEmpty(appliesToCa) ) {
+            sql.append( " AND X.APPLIES_TO_CA = :appliesToCa \n");
+        }
+        if( !isNullorEmpty(appliesToAm) ) {
+            sql.append( " AND X.APPLIES_TO_AM = :appliesToAm \n");
+        }
+        if( !isNullorEmpty(appliesToDm) ) {
+            sql.append( " AND X.APPLIES_TO_DM = :appliesToDm \n");
+        }
+        if( !isNullorEmpty(appliesToGt) ) {
+            sql.append( " AND X.APPLIES_TO_GT = :appliesToGt \n");
+        }
+        if (!isNullorEmpty(appliesToSr)) {
+            sql.append(" AND X.APPLIES_TO_SR = :appliesToSr \n");
+        }
+        if (!isNullorEmpty(appliesToApq)) {
+            sql.append(" AND X.APPLIES_TO_APQ = :appliesToApq \n");
+        }
+        if (!isNullorEmpty(appliesToRsk)) {
+            sql.append(" AND X.APPLIES_TO_RSK = :appliesToRsk \n");
+        }
+        if (!isNullorEmpty(appliesToFme)) {
+            sql.append(" AND X.APPLIES_TO_FME = :appliesToFme \n");
+        }
+        if (!isNullorEmpty(appliesToCm)) {
+            sql.append(" AND X.APPLIES_TO_CM = :appliesToCm \n");
+        }
+        if (!isNullorEmpty(appliesToSn)) {
+            sql.append(" AND X.APPLIES_TO_SN = :appliesToSn \n");
+        }
+        if (!isNullorEmpty(appliesToFleetManagement)) {
+            sql.append(" AND X.APPLIES_TO_FLEET_MANAGEMENT = :appliesToFleetManagement \n");
+        }
+        if( !isNullorEmpty(dataCaptureLevel) ) {
+            sql.append( " AND X.DATA_CAPTURE_LEVEL = :dataCaptureLevel \n");
+        }
+
+        if(!isNullorEmpty(label)){
+            if(label.contains("%") || label.contains("_")){
+                sql.append(" AND UPPER(X.LABEL) like :label \n");
+            }
+            else{
+                sql.append(" AND UPPER(X.LABEL) = :label \n");
+            }
+        }
+        if(!isNullorEmpty(elementType)){
+            sql.append(" AND X.ELEMENT_TYPE = :elementType \n");
+        }
+        if(!isNullorEmpty(machineCapable)) {
+            if("T".equals(machineCapable)) {
+                sql.append(" AND X.MACHINE_CAPABLE = 'T' \n");
+            } else {
+                sql.append(" AND ((X.MACHINE_CAPABLE IS NULL) OR (X.MACHINE_CAPABLE <> 'T')) \n");
+            }
+        }
+
+        sql.append(" AND X.BUSINESS_UNIT IN (:businessUnits) \n");
+
+        sql.append("  ) B\n" +
+                    "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
+                    "   AND A.REVISION = B.REVISION ");
+        if (!isNullorEmpty(RStatus)) {
+            sql.append("   AND A.R_STATUS = :rStatus\n");
+        }
+
+        if(isFromDataSegmentQuery){
+            sql.append(" AND NOT (A.ELEMENT_TYPE = 'customDataCalculation' AND A.APPLIES_TO_OPERATION = 'F') ");
+        }
+        
+        if (!isNullorEmpty(filterString)) {
+            sql.append(" AND " + filterString + " \n");
+        }
+        
+        sql.append(")\n");
+        
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public Map<Long, List<GUiElements>> findCustomElementsPagination(
+            Session session, String label, String elementType, List<String> businessUnits, String appliesToOperation,
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus, Map<String, String> loadOptions, Boolean exportingData) {
+        
+        Map<Long, List<GUiElements>> resultMap = new HashMap<>();
+        
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        String filterString = "";
+        String lockString = "";
+        
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+        }
+        
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        
+        Map<String, Map<String,String>> columnMapping = DataSegmentColumns.toMap();
+        if (loadOptions.containsKey("filter")) {
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            filterString = filterString.replaceAll("G_UI_ELEMENTS", "A");
+        }
+        
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        
+        // Create the initial CTE using the base method
+        CteQueryResponseDTO initialCustomElementCte = getBaseCustomElementQuery("InitialCustomElementCte", lockString, 
+                label, elementType, businessUnits, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, 
+                appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, 
+                appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, 
+                isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus, filterString);
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("WITH " + NEW_LINE_SEPARATOR);
+        
+        sql.append(initialCustomElementCte.getQueryString() + NEW_LINE_SEPARATOR);
+
+        final String queryAlias = "PR";
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(initialCustomElementCte.getCteName(), queryAlias));
+
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY " + queryAlias + ".G_UI_ELEMENTS_PK" + " DESC");
+        } else {
+            for (int i = 0; i< sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = DataSegmentColumns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0));
+                sql.append("\n");
+            }
+        }
+
+        if (exportingData == null || !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+        logger.debug(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        // Add scalar mappings for database compatibility (Oracle vs SQL Server)
+        // This approach is more efficient than primary key lookups
+        query.addEntity("gui", GUiElements.class)
+             .addScalar("TotalCount", StandardBasicTypes.LONG);
+        query.setParameterList("businessUnits", businessUnits);
+
+        if (exportingData == null || !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if (takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        if(!isNullorEmpty(forEventType) && !isNullorEmpty(forEventBusinessUnit)) {
+            query.setParameter("eventType", forEventType);
+            query.setParameter("eventBusinessUnit", forEventBusinessUnit);
+        }
+
+        if(!isNullorEmpty(label)){
+            query.setParameter("label", label.toUpperCase().trim());
+        }
+        if(!isNullorEmpty(elementType)){
+            query.setParameter("elementType", elementType);
+        }
+        if(!isNullorEmpty(appliesToOperation)){
+            query.setParameter("appliesToOperation", appliesToOperation);
+        }
+        if(!isNullorEmpty(appliesToNc)){
+            query.setParameter("appliesToNc", appliesToNc);
+        }
+        if(!isNullorEmpty(appliesToCh)){
+            query.setParameter("appliesToCh", appliesToCh);
+        }
+        if(!isNullorEmpty(appliesToRi)){
+            query.setParameter("appliesToRi", appliesToRi);
+        }
+        if(!isNullorEmpty(appliesToIp)){
+            query.setParameter("appliesToIp", appliesToIp);
+        }
+        if(!isNullorEmpty(appliesToCa)){
+            query.setParameter("appliesToCa", appliesToCa);
+        }
+        if(!isNullorEmpty(appliesToAm)){
+            query.setParameter("appliesToAm", appliesToAm);
+        }
+        if(!isNullorEmpty(appliesToDm)){
+            query.setParameter("appliesToDm", appliesToDm);
+        }
+        if(!isNullorEmpty(appliesToGt)){
+            query.setParameter("appliesToGt", appliesToGt);
+        }
+        if (!isNullorEmpty(appliesToSr)) {
+            query.setParameter("appliesToSr", appliesToSr);
+        }
+        if (!isNullorEmpty(appliesToApq)) {
+            query.setParameter("appliesToApq", appliesToApq);
+        }
+        if (!isNullorEmpty(appliesToRsk)) {
+            query.setParameter("appliesToRsk", appliesToRsk);
+        }
+        if (!isNullorEmpty(appliesToFme)) {
+            query.setParameter("appliesToFme", appliesToFme);
+        }
+        if (!isNullorEmpty(appliesToCm)) {
+            query.setParameter("appliesToCm", appliesToCm);
+        }
+        if (!isNullorEmpty(appliesToSn)) {
+            query.setParameter("appliesToSn", appliesToSn);
+        }
+        if (!isNullorEmpty(appliesToFleetManagement)) {
+            query.setParameter("appliesToFleetManagement", appliesToFleetManagement);
+        }
+        if (!isNullorEmpty(dataCaptureLevel)){
+            query.setParameter("dataCaptureLevel", dataCaptureLevel);
+        }
+        if (!isNullorEmpty(RStatus)) {
+            query.setParameter("rStatus", RStatus);
+        }
+
+        List<GUiElements> response = new ArrayList<>();
+        Long totalCount = 0L;
+
+        List<Object[]> queryResponse = query.list();
+        for(Object[] item : queryResponse) {
+            // With addEntity() and addScalar(), the result structure is:
+            // item[0] = GUiElements entity (mapped by Hibernate)
+            // item[1] = TotalCount (Long, explicitly mapped)
+            
+            GUiElements dto = (GUiElements) item[0];
+            totalCount = (Long) item[1];
+            
+            response.add(dto);
+        }
+
+        resultMap.put(totalCount, response);
+        return resultMap;
     }
 
     public List<GUiRecordsToElements> getElementsByCustomRecord(long guiCustomRecordsPk, String screenName) {

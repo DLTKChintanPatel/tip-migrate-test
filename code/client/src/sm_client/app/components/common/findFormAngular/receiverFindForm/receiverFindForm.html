@@ -42,7 +42,7 @@
                 <label for="Receiver">{{lang.PO_LINE_NUMBER}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm4' type="text" class="form-control input-sm " [(ngModel)]="findFormData.poLineNumber"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm4' type="text" validate-number  makeValidFloatingPointData [integerLen]="10" [floatLen]="0" class="form-control input-sm " [(ngModel)]="findFormData.poLineNumber"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
