@@ -13614,4 +13614,8 @@ saveOrUpdateAccessControlModule(params) {
     getLoginIdListWithPagination(params: FindFormLoginIdRequestDTO) {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdListWithPagination', params).pipe(map(response => response.body));
     }
+    
+    findCustomElementsPagination(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElementsPagination', params).pipe(map(response => response.body));
+    }
 }
