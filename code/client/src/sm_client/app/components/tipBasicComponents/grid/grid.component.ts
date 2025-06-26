@@ -424,13 +424,16 @@ export class GridComponent implements OnInit, OnChanges {
 				this.currentGridState.listQueryInitiated = false;
 
 				setTimeout(() => {
-					const row: TipPaginatedGridRowMetaData = {
-						rowKey: this.currentGridState.pageData.get(0)[0][this.currentGridState.rowKeyProperty],
-						rowIndex: 0,
-						pageIndex: 0,
-						rowData: this.currentGridState.pageData.get(0)[0]
+					const pageData = this.currentGridState.pageData.get(0);
+					if (pageData && pageData.length > 0 && pageData[0]) {
+						const row: TipPaginatedGridRowMetaData = {
+							rowKey: pageData[0][this.currentGridState.rowKeyProperty],
+							rowIndex: 0,
+							pageIndex: 0,
+							rowData: pageData[0]
+						}
+						this.selectGridPageRows([row], false, false, true);
 					}
-					this.selectGridPageRows([row], false, false, true);
 					this.performTaskAfterQueryFunc();
 				}, 1000);
 			} else {				
