@@ -44,6 +44,9 @@ import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { FmeCustomData } from 'src/sm_client/app/common/dataservice/domain/fmeCustomData.model';
+import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'fme-identification',
@@ -728,7 +731,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.doFocus();
     }
 
-    partInfoFromItemMaster(rec) {
+    partInfoFromItemMaster(rec, modlink: boolean = false, flowableCustomElements?: ImCustomData[]) {
         if (this.fmeRecord) {
             this.isPrevDrawNumSameToCurDrawNum(this.fmeRecord.fmeDrawNum, rec.drawingNumber);
             this.fmeRecord.fmePn = rec.partNumber;
@@ -744,6 +747,18 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.fmeRecord.planner = rec.partPlanner;
             this.fmeRecord.fmeBuyer = rec.partBuyer;
         }
+        if (!listNullOrEmpty(flowableCustomElements)) {
+            this.flowItemMasterCustomDataToFmeRec(flowableCustomElements);
+        }
+    }
+
+    flowItemMasterCustomDataToFmeRec(flowableCustomElementsData: ImCustomData[]): void {
+        // Filter custom elements based on configured elements for this FME type (similar to NC implementation)
+        let filteredCustomElements = flowableCustomElementsData.filter(customElement => {
+            // Check if the custom element's elementId exists in the current UI layout
+            return this.lookUpUIElementById && this.lookUpUIElementById.has(customElement.elementId);
+        });
+        this.assignCustomDataToElement(filteredCustomElements);
     }
 
     isPrevDrawNumSameToCurDrawNum(prevFmeDrawNum: string, curFmeDrawNum: string) {
@@ -883,12 +898,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
+                "partNumber":                  partNumber,
+                "businessUnit":                this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             this.fmeIdentificationService.getItemMaster(params).subscribe(data => {
                 if (data.itemMaster) {
-                    this.partInfoFromItemMaster(data.itemMaster);
+                    this.partInfoFromItemMaster(data.itemMaster, null, data.flowableCustomElements);
                 }
             });
         }
@@ -914,15 +930,16 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     lookupPartNumber () {
         if (this.fmeRecord && this.fmeRecord.fmePn) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   this.fmeRecord.fmePn,
-                "businessUnit": this.userData.businessUnit
+                "partNumber":                  this.fmeRecord.fmePn,
+                "businessUnit":                this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             this.fmeIdentificationService.getItemMaster(params)
                 .subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else  if (data.itemMaster) {
-                        this.partInfoFromItemMaster(data.itemMaster);
+                        this.partInfoFromItemMaster(data.itemMaster, null, data.flowableCustomElements);
                     } else {
                         //Clear the part number associated fields when there is no valid pn record for the corresponding part number input
                         this.partInfoFromItemMaster({});
