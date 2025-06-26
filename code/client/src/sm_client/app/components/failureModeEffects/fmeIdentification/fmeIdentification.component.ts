@@ -758,7 +758,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             // Check if the custom element's elementId exists in the current UI layout
             return this.lookUpUIElementById && this.lookUpUIElementById.has(customElement.elementId);
         });
-        this.assignCustomDataToElement(filteredCustomElements);
+        this.assignCustomDataToElement(filteredCustomElements, false, "G", true);
     }
 
     isPrevDrawNumSameToCurDrawNum(prevFmeDrawNum: string, curFmeDrawNum: string) {
