@@ -361,7 +361,10 @@ public class SpcService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
         SpcSession session = spcDAO.getSession(businessUnit, sessionSn);
-        SpcCriteria criterion = spcDAO.getCriteria(businessUnit, request.getCritSn());
+        SpcCriteria criterion = null;
+        if (request.getCritType() != null && "S".equals(request.getCritType())) {
+            criterion = spcDAO.getCriteria(businessUnit, request.getCritSn());
+        }
         if (isNull(criterion)) {
             SpcCommCrit commonCriterion = spcDAO.getComCriteria(businessUnit, request.getCritSn());
             if (!isNull(commonCriterion)) {
@@ -377,13 +380,15 @@ public class SpcService {
             if (!isNull(criterion) && (criterion.getSpecMax() != null && criterion.getSpecMin() != null && criterion.getSpecMin().compareTo(criterion.getSpecMax()) <= 0)) {
                 long critSn = criterion.getCritSn();
                 spcDAO.registerNumResult(businessUnit, sessionSn, critSn, measure);
-                List<SpcSession> allSessions = spcDAO.listSessions(businessUnits, null, criterion.getPartNumber(), criterion.getPartRevision(), criterion.getOperationCode(), 25);
-                if (allSessions.isEmpty()) {
+                List<SpcSession> allSessions;
+                if (!isNullorEmpty(criterion.getPartNumber())) {
+                    allSessions = spcDAO.listSessions(businessUnits, null, criterion.getPartNumber(), criterion.getPartRevision(), criterion.getOperationCode(), 25);
+                } else {
                     allSessions = spcDAO.listSessions(businessUnits, null, session.getPartNumber(), session.getPartRevision(), session.getOperationCode(), 25);
                 }
                 List<List<SpcNumResult>> numResultSubgroups = new ArrayList<>();
                 for (SpcSession aSession : allSessions) {
-                    if ("T".equals(setup.getSkipObviousOut()) && !isNull(setup.getMaxMinFactor()) && sessionSn == aSession.getSessionSn()) {
+                    if ("T".equals(setup.getSkipObviousOut()) && !isNull(setup.getMaxMinFactor()) && sessionSn == aSession.getSessionSn() && !isNull(criterion.getTarget())) {
                         List<SpcNumResult> numResults = spcDAO.listNumResults(businessUnit, aSession.getSessionSn(), critSn, null);
                         List<SpcNumResult> filteredNumResults = new ArrayList<>();
                         for (SpcNumResult numResult : numResults) {
