@@ -67,6 +67,7 @@
     "node_modules",
     "product",
     "*.json",
-    "**/*.json"
+    "**/*.json",
+	"./src/sm_client/**/*.spec.ts"
   ]
 }
