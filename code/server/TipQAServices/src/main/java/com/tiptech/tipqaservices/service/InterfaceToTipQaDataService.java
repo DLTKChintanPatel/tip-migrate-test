@@ -11986,8 +11986,7 @@ stgSpecificCriteria.getSiteCode() : null,
         }
         
         agentLog.pushAgentLog(logDTO.getLogs(), true);
-        agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
-                "Completed " + agentName + " [Thread-" + Thread.currentThread().getId() + "]");
+        agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
 
         if (agentRecordProcessCount > 0L) {
             agentLog.pushNextAgentLog(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
