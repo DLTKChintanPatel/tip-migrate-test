@@ -74,6 +74,7 @@ import { SpecInstComponent } from "../tipCommonComponents/specInstComponent/spec
 import { TipSfeMultiOpClockComponent } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component";
 import { ProjectFindFormComponent } from "../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { WorkCenterFindFormComponent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
@@ -87,7 +88,7 @@ export type ShopFloorInternalOpenTabId = 'operationNotes' | 'actionItems' | 'cus
 @Injectable({
     providedIn: "root"
 })
-export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface {
+export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkOrderItem, DmDomainEvents> implements DomainInterface {
 
     userData: any;
     isNcNonTraceble: boolean;
@@ -426,6 +427,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
 
     originalSerialNumbers: string[];
     originalAssignedSerialNumbers: string[];
+    private readonly KEY_NAME = 'compositeKey';
 
     constructor() {
         super();
@@ -535,6 +537,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.completionsStepSnFetchPromises = new Map();
         this.operationNotes = null;
         this.currentMinStepSn = null;
+        this.initGridStateInfo();
     }
 
     clearNcData() {
@@ -769,6 +772,14 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
             "gridResults":    [],
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO,
         };
+    }
+
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
     }
 
 }

@@ -43,6 +43,7 @@ import { TipSfeMultiOpClockModule } from "../common/tipSfeMultiOpClock/tipSfeMul
 import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm/projectFindForm.module";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -88,6 +89,7 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
         ProjectFindFormModule,
         TipAttributeDirectivesModule,
         DxTextBoxModule,
+        TipNavigationBarModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

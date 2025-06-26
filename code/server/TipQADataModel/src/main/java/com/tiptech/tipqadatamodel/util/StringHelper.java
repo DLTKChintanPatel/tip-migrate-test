@@ -590,4 +590,8 @@ public final class StringHelper {
         return areEqual(denull(one), denull(two));
     }
 
+    public static boolean containsSubstring(List<String> list, String substring) {
+        return list != null && list.stream().anyMatch(item -> item != null && item.contains(substring));
+    }
+
 }

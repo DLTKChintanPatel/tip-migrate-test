@@ -130,7 +130,7 @@ public class WorkOrderOperationsResponseDTO {
 
     private String dataCapture;
     private Long totalCount;
-
+    private String compositeKey;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -205,7 +205,10 @@ public class WorkOrderOperationsResponseDTO {
         this.stepQty = (BigDecimal) element[65];
         this.nextWorkCenter = (String) element[67];
         if (69 < element.length && !isNull(element[69])) {
-            this.totalCount = ((Number) element[69]).longValue();
+            this.compositeKey = (String) element[69];
+        }
+        if (71 < element.length && !isNull(element[71])) {
+            this.totalCount = ((Number) element[71]).longValue();
         }
     }
 
@@ -888,6 +891,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setTotalCount(Long totalCount) {
         this.totalCount = totalCount;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 
     @Override

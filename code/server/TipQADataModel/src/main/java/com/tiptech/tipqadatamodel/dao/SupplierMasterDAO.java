@@ -55,6 +55,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.containsSubstring;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static org.apache.commons.collections4.CollectionUtils.emptyIfNull;
 
@@ -200,10 +201,6 @@ public class SupplierMasterDAO extends BaseDAO{
         }
 
         compositeKey = getNestedConcatString(pkList, "'|'").toString();
-    }
-
-    private boolean containsSubstring(List<String> list, String substring) {
-        return list != null && list.stream().anyMatch(item -> item != null && item.contains(substring));
     }
 
     public CteQueryResponseDTO getSupplierListCTE(String cteName, QueryOptionsDTO qOptions, boolean siteCodeActivated) {
