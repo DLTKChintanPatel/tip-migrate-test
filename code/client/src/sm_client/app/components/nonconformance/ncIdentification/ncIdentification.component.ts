@@ -686,7 +686,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncnumber = '';
                 this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
                 this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
-                this.ncRecord.ncPn = this.domain.sfeWorkOrder.partNumber;
+                this.setNcPn(this.domain.sfeWorkOrder.partNumber);
                 this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
                 this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
                 this.ncRecord.modLinkFrom = 'SFE';
@@ -2633,7 +2633,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.loadCustomElementsData();
                 this.updateViews();
                 if (this.loadCustomDataFromOtherModule) {
-                    if (this.stateParams.ncDataInfo && this.stateParams.ncDataInfo.ncRecordParams && !listNullOrEmpty(this.stateParams.ncDataInfo.ncRecordParams.customElementsData)) {
+                    if (this.stateParams.fromModule == "RI") {
+                        this.handleHierarchicalCustomElementFlowOverFromRI();
+                    } else if (this.stateParams.ncDataInfo && this.stateParams.ncDataInfo.ncRecordParams && !listNullOrEmpty(this.stateParams.ncDataInfo.ncRecordParams.customElementsData)) {
                         let moduleNameforMemoText = this.stateParams.ncDataInfo.ncRecordParams.fromModuleName ? this.stateParams.ncDataInfo.ncRecordParams.fromModuleName : "NC";
                         this.assignCustomDataToElement(this.stateParams.ncDataInfo.ncRecordParams.customElementsData, false, moduleNameforMemoText, this.loadCustomDataFromOtherModule);
                     }
@@ -3093,7 +3095,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         }
                         this.dataLoading = true;
                         this.populateWorkOrderFields(workOrder);
-                        this.ncRecord.ncPn = workOrder.partNumber;
+                        this.setNcPn(workOrder.partNumber);
                         this.dmWhereUsedDataChanged = true;
                         setTimeout(() => {
                             this.dataLoading = false;
@@ -3116,7 +3118,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     populateWorkOrderFields(woData: GWorkOrders): void {
         this.oldWorkOrder = woData.workOrder;
         this.ncRecord.workOrder = woData.workOrder;
-        this.ncRecord.ncPn = woData.partNumber;
+        this.setNcPn(woData.partNumber);
         this.ncRecord.ncProject = woData.project;
         this.ncRecord.ncPnRev = woData.partRevision;
         this.ncRecord.planner = woData.planner;
@@ -3132,7 +3134,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.locationFactoryWorkCenterChanged();
     }
 
-    loadPartNumberDetails(partNumber: string, modLink?: boolean): void {
+    loadPartNumberDetails(partNumber: string, modLink?: boolean, isFirstLoadFromRi?: boolean): void {
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
@@ -3140,7 +3142,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             this.ncIdentificationService.getItemMaster(params).subscribe(data => {
                 if (data.itemMaster) {
-                    this.partInfoFromItemMaster(data.itemMaster, modLink);
+                    this.partInfoFromItemMaster(data.itemMaster, modLink, null, isFirstLoadFromRi);
                 }
             });
         } else {
@@ -3224,7 +3226,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.releaseNum = null;
             this.ncRecord.ncPo = "";
             this.ncRecord.ncSupplier = "";
-            this.ncRecord.ncPn = "";
+            this.setNcPn("");
             this.ncRecord.ncPnDesc = "";
             this.ncRecord.planner = "";
             this.ncRecord.ncPnRev = "";
@@ -4826,7 +4828,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     clearPartNumberAndRelatedFields() {
-        this.ncRecord.ncPn = "";
+        this.setNcPn("");
         this.ncRecord.ncPnDesc = "";
         this.ncRecord.mfgPartNumber = "";
         this.ncRecord.ncCommodity = "";
@@ -4897,7 +4899,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     poValidationSuccess(data: PartNumberResponseDTO): void {
         // this.isSaveDisable = false;
         this.oldPoNumber = data.poNumber;
-        this.ncRecord.ncPn = data.partNumber;
+        this.setNcPn(data.partNumber);
         this.dmWhereUsedDataChanged = true;
         this.ncRecord.ncPnDesc = data.partDesc;
         this.ncRecord.mfgPartNumber = data.mfgPartNumber;
@@ -5559,13 +5561,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
     }
 
-    partInfoFromItemMaster(rec: ItemMasterDTO, modlink: boolean = false, flowableCustomElements?: NcCustomData[]): void {
+    partInfoFromItemMaster(rec: ItemMasterDTO, modlink: boolean = false, flowableCustomElements?: NcCustomData[], isFirstLoadFromRi?: boolean): void {
         //dont fill buyer if coming from RI and buyer is already entered
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
         }
         if ((this.stateParams.fromModule == "IP") && modlink) {
-            this.ncRecord.ncPn = this.ncRecord.ncPn ? this.ncRecord.ncPn : rec.partNumber;
+            if (!this.ncRecord.ncPn && rec.partNumber) {
+                this.setNcPn(rec.partNumber);
+            }
             this.ncRecord.ncPnDesc = this.ncRecord.ncPnDesc ? this.ncRecord.ncPnDesc : rec.partDesc;
             this.ncRecord.planner = this.ncRecord.planner ? this.ncRecord.planner : rec.partPlanner;
             if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum && !this.ncRecord.ncPo) {
@@ -5583,7 +5587,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.ncDrawNum = this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
             this.ncRecord.ncPnCost = this.ncRecord.ncPnCost ? this.ncRecord.ncPnCost : rec.partStdCost;
         } else {
-            this.ncRecord.ncPn = rec.partNumber;
+            this.setNcPn(rec.partNumber, isFirstLoadFromRi);
             this.ncRecord.ncPnDesc = rec.partDesc;
             this.ncRecord.planner = rec.partPlanner;
             /**
@@ -5644,7 +5648,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncRecord.releaseNum = selectedRow[0].releaseNum;
         this.lookUpPO();
         if(selectedRow[0].partNumber && selectedRow[0].partNumber !== this.ncRecord.ncPn){
-            this.ncRecord.ncPn = selectedRow[0].partNumber;
+            this.setNcPn(selectedRow[0].partNumber);
             this.dmWhereUsedDataChanged = true;
         }
         if(selectedRow[0].supplier && selectedRow[0].supplier !== this.ncRecord.ncSupplier){
@@ -5746,7 +5750,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!this.addNewReceiversFlag) {
             this.ncRecord.ncRecNum = selectedRow.receiverNum;
             this.ncRecord.ncLotQty = selectedRow.lotQty;
-            this.ncRecord.ncPn = selectedRow.partNumber;
+            this.setNcPn(selectedRow.partNumber);
             this.dmWhereUsedDataChanged = true;
             this.ncRecord.ncPnRev = selectedRow.partRevision;
             this.ncRecord.ncLn = selectedRow.lineNumber;
@@ -5794,7 +5798,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let receiverData = data.receiverList ? data.receiverList[0] : {};
                     this.ncRecord.ncRecNum = receiverData.receiverNum;
                     this.ncRecord.ncLotQty = receiverData.lotQty;
-                    this.ncRecord.ncPn = receiverData.partNumber;
+                    this.setNcPn(receiverData.partNumber);
                     this.dmWhereUsedDataChanged = true;
                     this.ncRecord.ncPnRev = receiverData.partRevision;
                     this.ncRecord.ncLn = receiverData.lineNumber;
@@ -7167,6 +7171,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
+    setNcPn(value: string, isFirstLoadFromRi?: boolean): void {
+        this.ncRecord.ncPn = value;
+        if (value && !isFirstLoadFromRi) {
+            this.findPartNumberDetails();
+        }
+    }
+
     holdNc(): void {
         this.warningMessage = this.vari[0].YES_NO_SELECTED_NC_HOLD;
         this.showHoldWarning();
@@ -7338,7 +7349,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadCustomDataFromOtherModule = true;
         this.saveCustomDataFromOtherModule = true;
-        this.loadPartNumberDetails(this.ncRecord.ncPn, true);
+        this.loadPartNumberDetails(this.ncRecord.ncPn, true, this.stateParams.fromModule == "RI");
 
         if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
             this.getGtMasterRecord(this.ncRecord.ncToolNum);
@@ -8195,4 +8206,66 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 		this.setSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted);
 	}
+
+    handleHierarchicalCustomElementFlowOverFromRI(): void {
+        // Step 1: First populate custom elements from RI that have flow-over enabled and have values
+        let riCustomElementsData = [];
+        if (this.stateParams.ncDataInfo && this.stateParams.ncDataInfo.ncRecordParams && !listNullOrEmpty(this.stateParams.ncDataInfo.ncRecordParams.customElementsData)) {
+            riCustomElementsData = this.stateParams.ncDataInfo.ncRecordParams.customElementsData;
+            let moduleNameforMemoText = this.stateParams.ncDataInfo.ncRecordParams.fromModuleName ? this.stateParams.ncDataInfo.ncRecordParams.fromModuleName : "NC";
+            this.assignCustomDataToElement(riCustomElementsData, false, moduleNameforMemoText, this.loadCustomDataFromOtherModule);
+        }
+
+        // Step 2: For remaining custom elements, check if they have flow-over enabled from part number
+        if (this.ncRecord && this.ncRecord.ncPn) {
+            this.handleFlowableCustomElementFromItemMasterForNC(this.ncRecord.ncPn, riCustomElementsData);
+        }
+    }
+
+    handleFlowableCustomElementFromItemMasterForNC(partNumber: string, riCustomElementsData: any[]): void {
+        if (!partNumber) {
+            return;
+        }
+
+        let itemMasterRequestDTO: ItemMasterRequestDTO = {
+            partNumber: partNumber,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.tipSharedService.angularDataService.getItemMaster(itemMasterRequestDTO).subscribe(data => {
+            if (data && data.body && data.body.itemMaster && !listNullOrEmpty(data.body.itemMaster.customDataFromDbo)) {
+                this.flowItemMasterCustomDataToNcRecHierarchical(data.body.itemMaster.customDataFromDbo, riCustomElementsData);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToNcRecHierarchical(itemMasterCustomData: any[], riCustomElementsData: any[]): void {
+        if (listNullOrEmpty(itemMasterCustomData)) {
+            return;
+        }
+
+        // Create a set of element IDs that were already populated from RI
+        let riElementIds = new Set();
+        if (!listNullOrEmpty(riCustomElementsData)) {
+            riCustomElementsData.forEach(riElement => {
+                if (riElement.elementId && (riElement.textValue || riElement.numberValue || riElement.dateValue || riElement.textMtsn)) {
+                    riElementIds.add(riElement.elementId);
+                }
+            });
+        }
+
+        // Filter item master data to only include elements that:
+        // 1. Have flow-over enabled (flowOver == 'T')
+        // 2. Were not already populated from RI
+        // 3. Have values to flow over
+        let flowableCustomElementsData = itemMasterCustomData.filter(element => {
+            return element.flowOver == 'T' && 
+                   !riElementIds.has(element.elementId) &&
+                   (element.textValue || element.numberValue || element.dateValue);
+        });
+
+        if (!listNullOrEmpty(flowableCustomElementsData)) {
+            this.assignCustomDataToElement(flowableCustomElementsData, false, "G", true);
+        }
+    }
 }

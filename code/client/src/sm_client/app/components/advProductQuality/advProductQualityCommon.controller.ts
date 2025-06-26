@@ -476,7 +476,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                // For flowable custom elements (from item master), use textValue; for saved data, use textValue
+                                let valueToSet = dataFromDb[i].textValue;
+                                this.customElementData[dataFromDb[i].elementId] = valueToSet;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -486,9 +488,12 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                         element.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
-                                    this.customElementData[dataFromDb[i].elementId] = "";
+                                    this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue || "";
+                                    if (element.memoTextOriginal !== undefined) {
+                                        element.memoTextOriginal = "";
+                                    }
                                 }
-                                if (dataFromDb[i].attachmentGrp) {
+                                if (dataFromDb[i].attachmentGrp && element.attachmentSettings) {
                                     element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -497,14 +502,26 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[dataFromDb[i].elementId] = dateToFrmtDateDetailedWithoutAmPm(dataFromDb[i].dateValue);
+                            case 'datetimepicker':
+                            case 'datetimewithstamp':
+                                let dateValue = dataFromDb[i].dateValue;
+                                if (dateValue) {
+                                    this.customElementData[dataFromDb[i].elementId] = typeof dateValue === 'string' ? new Date(dateValue) : dateValue;
+                                } else {
+                                    this.customElementData[dataFromDb[i].elementId] = null;
+                                }
                                 break;
                             case 'timeControlled':
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
-                                this.customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
+                                if (dataFromDb[i].startTime) {
+                                    this.customElementData[dataFromDb[i].elementId + 'ev2'] = typeof dataFromDb[i].startTime === 'string' ? new Date(dataFromDb[i].startTime) : dataFromDb[i].startTime;
+                                }
+                                if (dataFromDb[i].endTime) {
+                                    this.customElementData[dataFromDb[i].elementId + 'ev3'] = typeof dataFromDb[i].endTime === 'string' ? new Date(dataFromDb[i].endTime) : dataFromDb[i].endTime;
+                                }
                                 break;
                             default:
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
                         }
                     }
