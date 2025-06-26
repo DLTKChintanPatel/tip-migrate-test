@@ -11840,7 +11840,7 @@ stgSpecificCriteria.getSiteCode() : null,
             //     return processSupplierThreadedLogs(logs, threadId);
             case NONE:
             default:
-                return processNonThreadedAgentLogs(logs, threadId);
+                return logs;
         }
     }
     
@@ -11959,25 +11959,6 @@ stgSpecificCriteria.getSiteCode() : null,
         return "unknown";
     }
     
-    /**
-     * Processes logs for non-threaded agents with simple thread tagging:
-     * - Only adds thread ID to log traces for identification
-     * - No timestamp manipulation
-     * - No entity grouping
-     * This is the default processing for agents that don't use threading yet.
-     * @param logs The list of logs to process
-     * @param threadId The current thread ID
-     * @return The processed logs with simple thread ID tagging
-     */
-    private List<AgentLogDTO> processNonThreadedAgentLogs(List<AgentLogDTO> logs, Long threadId) {
-        // For non-threaded agents, just add thread ID without complex processing
-        for (AgentLogDTO log : logs) {
-            if (log.getLogTrace() != null && !log.getLogTrace().contains(" [Thread-" + threadId + "]")) {
-                log.setLogTrace(log.getLogTrace() + " [Thread-" + threadId + "]");
-            }
-        }
-        return logs;
-    }
     
     public void logExceptionForAgent(Exception ex, String functionName, String uniqueIdentifier, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace = AgentUtil.getStackTraceMessage(ex);
