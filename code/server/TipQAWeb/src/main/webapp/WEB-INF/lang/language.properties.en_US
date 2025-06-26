@@ -12336,3 +12336,7 @@ PRINT_ALL_SM_RECORDS_IN_CURRENT_QUERY = Print All Supplier Master Records in Cur
 PRINT_SELECTED_CH_RECORDS = Print Selected Complaint Handling Record(s)
 PRINT_LIST_CH_RECORDS_IN_QUERY = Print List of All Complaint Handling Records in Current Query
 PRINT_ALL_CH_RECORDS_IN_QUERY = Print All Complaint Handling Records in Current Query
+LOGIN_INVALID_DB_STRUCTURE_ERROR = Invalid database structure. Please run DBUpdater and try again
+LOGIN_DB_CONNECTION_ERROR = Unable to connect to database. Please try again later
+LOGIN_TIMEOUT_ERROR = Request timed out. Please try again.
+LOGIN_UNEXPECTED_SYSTEM_ERROR = Unexpected System error occurred. Please try again or contact administrator.
