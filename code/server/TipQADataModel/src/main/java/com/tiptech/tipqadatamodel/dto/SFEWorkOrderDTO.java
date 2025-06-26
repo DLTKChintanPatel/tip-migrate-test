@@ -131,6 +131,8 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String nextWorkCenter;
     private Date dateAdded; // G_WORK_ORDER_CALL_BOARD
     private Long totalCount;
+
+    private String compositeKey;
     
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
@@ -921,5 +923,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setTotalCount(Long totalCount) {
         this.totalCount = totalCount;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 }

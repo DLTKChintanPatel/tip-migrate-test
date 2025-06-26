@@ -498,7 +498,7 @@ public class ShopFloorService {
             }
         } else {
             qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
-            applyPagination = req.isShowRouteOperations() || "T".equals(req.getShowGroupOp());
+            applyPagination = !(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp()));
             resultMap = shopFloorDAO.getWorkOrderPaginationList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(),
                     req.getShowGroupOp(), applyPagination, req.getLoadOptions(), req.getExportingData() );
         }
@@ -615,7 +615,7 @@ public class ShopFloorService {
 
         StringBuilder sb = new StringBuilder( 4092 );
         shopFloorDAO.getSfeWorkOrderPaginationCTE(sb, "", showBatchOp, rStatus, qOptions,
-                customer, userInfo.getLoginId(), businessUnitList, null, "WO", false);
+                customer, userInfo.getLoginId(), businessUnitList, null, "WO", false, null);
         List<Object[]> queryResult = workOrderDAO.getWorkOrderOperationsItemsForPagination(
                 sb.toString(), userInfo.getBusinessUnit(), businessUnitList, workOrderDTOList.size() == 1 ? workOrderDTOList.get(0).getRouteRev() : 0L,
                 false, 0, showBatchOp, null, qOptions, loadOptions, exportingData,

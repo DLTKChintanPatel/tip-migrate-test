@@ -159,6 +159,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SerialNumberByStepRequestDTO } from '../../common/dataservice/dto/serialNumberByStepRequestDTO.model';
 import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
+import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 
 @Component({
@@ -3267,36 +3268,36 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return (this.domain.current.gridResults && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1));
     }
 
-    navigateSfeRecord(indexMove: number): void {
+    navigateSfeRecord(data: TipNavigationEvent): void {
         if (this.domain.current.gridResults) {
-            let index = 0;
-            if (indexMove == 0) {
-                index = 0;
-            } else if (indexMove >= this.domain.current.gridResults.length - 1) {
-                index = this.domain.current.gridResults.length - 1;
-            } else {
-                index = this.domain.current.recordIndex + indexMove;
-            }
+            let index = data.index;
+            // if (indexMove == 0) {
+            //     index = 0;
+            // } else if (indexMove >= this.domain.current.gridResults.length - 1) {
+            //     index = this.domain.current.gridResults.length - 1;
+            // } else {
+            //     index = this.domain.current.recordIndex + indexMove;
+            // }
             let rowData = this.domain.current.gridResults[index];
             this.setSelectedWorkOrderData(rowData, false, index);
         }
     }
 
-    firstRecord(): void {
-        this.navigateSfeRecord(0);
-    }
+    // firstRecord(): void {
+    //     this.navigateSfeRecord(0);
+    // }
 
-    prevRecord(): void {
-        this.navigateSfeRecord(-1);
-    }
+    // prevRecord(): void {
+    //     this.navigateSfeRecord(-1);
+    // }
 
-    nextRecord(): void {
-        this.navigateSfeRecord(1);
-    }
+    // nextRecord(): void {
+    //     this.navigateSfeRecord(1);
+    // }
 
-    lastRecord(): void {
-        this.navigateSfeRecord(this.domain.current.gridResults.length);
-    }
+    // lastRecord(): void {
+    //     this.navigateSfeRecord(this.domain.current.gridResults.length);
+    // }
 
     // WO Operation Navigation
     allowPrevOp(): boolean {
@@ -12677,5 +12678,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isReportDownloadButtonDisabled(): boolean {
         return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
+    }
+
+    hidden(): boolean {
+        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app/shopfloorexecution/sfelist';
     }
 }

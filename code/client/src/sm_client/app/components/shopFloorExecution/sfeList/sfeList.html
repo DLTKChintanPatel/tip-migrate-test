@@ -7,9 +7,10 @@
         <tip-grid #infoWoGrid
             [gridContainer]="domain.infoWO.gridContainer" 
             [gridConfig]="domain.infoWO.gridConfig"
-            [results]="domain.infoWO.gridData" 
+            [results]="sfeListGridCustomStore" 
             [stateGenericName]="domain.infoWO.genericName" 
             [gridHelper]="domain.infoWO.gridHelper"
+            [currentGridState]="domain.gridStateInfo"
             [lang]="vari[0]">
         </tip-grid>
     </div>
@@ -17,9 +18,10 @@
         <tip-grid #infoTiGrid
             [gridContainer]="domain.infoTI.gridContainer" 
             [gridConfig]="domain.infoTI.gridConfig"
-            [results]="domain.infoTI.gridData" 
+            [results]="sfeTIListGridCustomStore" 
             [stateGenericName]="domain.infoTI.genericName" 
             [gridHelper]="domain.infoTI.gridHelper"
+            [currentGridState]="domain.gridStateInfo"
             [lang]="vari[0]">
         </tip-grid>
    </div>
@@ -27,9 +29,10 @@
         <tip-grid #infoWoRouteGrid
             [gridContainer]="domain.infoWORoute.gridContainer" 
             [gridConfig]="domain.infoWORoute.gridConfig"
-            [results]="domain.infoWORoute.gridData" 
+            [results]="sfeRouteListGridCustomStore" 
             [stateGenericName]="domain.infoWORoute.genericName" 
             [gridHelper]="domain.infoWORoute.gridHelper"
+            [currentGridState]="domain.gridStateInfo"
             [lang]="vari[0]">
         </tip-grid>
     </div>

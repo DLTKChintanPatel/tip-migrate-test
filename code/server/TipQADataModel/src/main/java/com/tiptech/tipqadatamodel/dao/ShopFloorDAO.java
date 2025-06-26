@@ -71,6 +71,7 @@ import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -79,9 +80,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.containsSubstring;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -161,11 +165,16 @@ public class ShopFloorDAO extends BaseDAO {
         if (applyPagination && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
+        String compositeKey = null;
+        if(applyPagination) {
+            compositeKey = getWorkOrderCompositeKey(false);
+        }
+
         String projectsql = getProjectSql(loginId, businessUnitList );
         StringBuilder sb = new StringBuilder( 4092 );
         sb.append("With  ");
         getSfeWorkOrderPaginationCTE(sb, filterString, showBatchOp,
-                rStatus, qOptions, customer, loginId, businessUnitList, sortOptions, null, true);
+                rStatus, qOptions, customer, loginId, businessUnitList, sortOptions, null, true, compositeKey);
 
         if(applyPagination && exportingData != null && !exportingData) {
             paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sb);
@@ -184,7 +193,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         List<SFEWorkOrderDTO> response;
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, false, true, false);
+        response = convertWorkOrderListRawQueryResult(qlist, false, true, false, applyPagination);
         totalCount = response.size() > 0 ? response.get(0).getTotalCount() : 0;
         resultMap.put(totalCount, response);
         return resultMap;
@@ -193,7 +202,7 @@ public class ShopFloorDAO extends BaseDAO {
     public void getSfeWorkOrderPaginationCTE(StringBuilder sb, String filterString, String showBatchOp, String rStatus,
                                                 QueryOptionsDTO qOptions, String customer, String loginId,
                                                  List<String> businessUnitList, ArrayList<Pair<String, String>> sortOptions,
-                                             String finalCTE, boolean addOrderBy) {
+                                             String finalCTE, boolean addOrderBy, String compositeKey) {
         String lockString = "";
         String currentDate = "";
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -216,7 +225,7 @@ public class ShopFloorDAO extends BaseDAO {
         CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
         sb.append(exportLicenseCte.getQueryString() + ",");
         String initialSFEListCte = "InitialSFEListCTE";
-        prepareWorkOrderPaginationListQuery(sb, false, showBatchOp, initialSFEListCte);
+        prepareWorkOrderPaginationListQuery(sb, false, showBatchOp, initialSFEListCte, compositeKey);
         addSfeWorkOrderQueryConditionsAndJoinsForPagination(sb, rStatus, customer, projectsql, qOptions, filterString);
         sb.append(" )");
         CteQueryResponseDTO initialSFEListCTE = new CteQueryResponseDTO(sb.toString(), initialSFEListCte);
@@ -320,7 +329,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, false, req.getIsInspectionQuery());
+        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, false, req.getIsInspectionQuery(), false);
 
         return response;
     }
@@ -467,7 +476,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    private void prepareWorkOrderPaginationListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp, String cteName) {
+    private void prepareWorkOrderPaginationListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp, String cteName, String compositeKey) {
         sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
         sb.append(addSerialTransactionQuery(false));
         sb.append(",SerialCounts AS (\n");
@@ -569,7 +578,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
         sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
         sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS, \n" );
-        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER" );
+        if(compositeKey != null) {
+            sb.append(", \n");
+            sb.append(compositeKey).append(" AS compositeKey ");
+        }
+        sb.append(" \n");
 
         sb.append( "FROM G_WORK_ORDERS \n" );
 
@@ -833,7 +847,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    public List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField, boolean setWorkOrderPK, boolean isInspectionType) {
+    public List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField, boolean setWorkOrderPK, boolean isInspectionType, boolean applyPagination) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         for ( Object item[] : qlist ) {
             int index = 0;
@@ -1001,6 +1015,10 @@ public class ShopFloorDAO extends BaseDAO {
             index ++;
             if (isInspectionType) {
                 dto.setDateAdded( (Date) item[index] );
+                index++;
+            }
+            if(applyPagination) {
+                dto.setCompositeKey((String) item[index]);
                 index++;
             }
             if (index < item.length && !isNull(item[index])) {
@@ -1208,7 +1226,8 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setProjectDesc((String) item[54]);
             dto.setNextWorkCenter((String) item[55]);
             dto.setGWorkOrderPk(((BigDecimal) item[56]).longValue());
-            totalCount = ((Number) item[57]).longValue();
+            dto.setCompositeKey((String) item[57]);
+            totalCount = ((Number) item[58]).longValue();
             response.add( dto );
         }
         resultMap.put(totalCount, response);
@@ -1285,7 +1304,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
         sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
-        sb.append( "sc.WO_SERIAL_COUNT, \n" );
+        sb.append( "SerialCounts.WO_SERIAL_COUNT, \n" );
         sb.append( "G_ITEM_MASTER.PART_FAMILY, \n" );
         sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
         sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
@@ -1297,14 +1316,15 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.ROUTE_NUMBER, \n" );
         sb.append( "G_PROJECT.PROJECT_DESC, \n" );
         sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER, \n" );
-        sb.append( "G_WORK_ORDERS.G_WORK_ORDERS_PK \n" );
+        sb.append( "G_WORK_ORDERS.G_WORK_ORDERS_PK, \n" );
+        sb.append( getCompositeKey(qOptions.getJoins()) ).append(" AS compositeKey \n");
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
-        sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sb.append(" LEFT JOIN SerialCounts ON SerialCounts.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SerialCounts.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -5240,6 +5260,130 @@ public class ShopFloorDAO extends BaseDAO {
         session.createNativeQuery(sql.toString()).setParameter("snCustomDataPk", snCustomDataPk).setParameter("groupNo", groupNo).executeUpdate();
     }
 
+    private String getCompositeKey(List<String> joins) {
+        List<String> pkList = new ArrayList<>(Arrays.asList(
+                "SN_TRANS_CURR.SN_TRANS_CURR_PK",
+                "G_WORK_ORDERS.G_WORK_ORDERS_PK",
+                "G_PROJECT.G_PROJECT_PK",
+                "SFE_PRIORITY.SFE_PRIORITY_PK",
+                "SFE_WORK_ORDER_PRIORITY.SFE_WORK_ORDER_PRIORITY_PK",
+                "G_ITEM_MASTER.G_ITEM_MASTER_PK",
+                "SerialCounts.WORK_ORDER",
+                "SerialCounts.BUSINESS_UNIT"
+        ));
 
+        if (containsSubstring(joins, "SN_CUSTOM_DATA")) {
+            String joinString = joins.stream().filter(join -> join.contains("SN_CUSTOM_DATA")).findFirst().orElse("");
+            Pattern pattern = Pattern.compile("JOIN\\s+\\w+\\s+(\\w+)");
+            Matcher matcher = pattern.matcher(joinString);
+            if (matcher.find()) {
+                String alias = matcher.group(1);
+                pkList.add(alias + ".SN_CUSTOM_DATA");
+            } else {
+                throw new IllegalArgumentException("Invalid join string for SR_CUSTOM_DATA");
+            }
+        }
+
+        return getNestedConcatString(pkList, "'|'").toString();
+    }
+
+    private String getWorkOrderCompositeKey(boolean loadAdditionalField) {
+        List<String> pkList = new ArrayList<>(Arrays.asList(
+                "G_WORK_ORDERS.G_WORK_ORDERS_PK",
+                "G_WORK_ORDERS.WORK_ORDER",
+                "G_WORK_ORDERS.PART_NUMBER",
+                "G_WORK_ORDERS.PART_REVISION",
+                "G_WORK_ORDERS.WORK_ORDER_STATUS",
+                "SFE_PRIORITY.PRIORITY",
+                "G_WORK_ORDERS.SN_PATTERN",
+                "G_WORK_ORDERS.ADDDATE",
+                "G_WORK_ORDERS.JOBDATE",
+                "G_WORK_ORDERS.PROJECT",
+                "G_WORK_ORDERS.CONTRACT",
+                "G_WORK_ORDERS.ORDER_QTY",
+                "G_WORK_ORDERS.SCH_COMPLETE_DATE",
+                "G_WORK_ORDERS.PLANNER",
+                "G_WORK_ORDERS.SUBJOB_NUM",
+                "G_WORK_ORDERS.CUSTOMER_ID",
+                "G_WORK_ORDERS.WO_OFFSET",
+                "G_WORK_ORDERS.PART_STD_COST",
+                "G_WORK_ORDERS.ACTUAL_COST",
+                "G_WORK_ORDERS.TOTAL_INCURRED_COST",
+                "G_WORK_ORDERS.WORK_ORDER_TYPE",
+                "G_WORK_ORDERS.ACCT_CLASS_CODE",
+                "G_WORK_ORDERS.CONFIG_EFF_DATE",
+                "G_WORK_ORDERS.BOM_CONFIG_ID",
+                "G_WORK_ORDERS.PRODUCT_GROUP",
+                "G_WORK_ORDERS.PRODUCT_SUBGROUP",
+                "G_WORK_ORDERS.FRACAS_IDENTIFIER",
+                "G_WORK_ORDERS.WORK_SUPERVISOR",
+                "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED",
+                "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED",
+                "G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED",
+                "G_WORK_ORDERS.WO_ROUTING_TEMPLATE",
+                "G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV",
+                "G_WORK_ORDERS.ROUTE_REV",
+                "G_WORK_ORDERS.WHO_MODIFIED_ROUTING",
+                "G_WORK_ORDERS.DATE_MODIFIED_ROUTING",
+                "G_WORK_ORDERS.ROUTING_FROM_HOST",
+                "G_WORK_ORDERS.MRP_ROUTE_REV",
+                "G_WORK_ORDERS.REPAIR_NUMBER",
+                "G_WORK_ORDERS.HOST_ORGANIZATION",
+                "G_WORK_ORDERS.BUSINESS_UNIT",
+                "G_WORK_ORDERS.ROUTE_TYPE",
+                "G_WORK_ORDERS.ROUTE_RELEASED",
+                "G_ITEM_MASTER.PART_IS_ON_HOLD",
+                "G_ITEM_MASTER.PART_DESC",
+                "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN",
+                "G_WORK_ORDERS.R_STATUS",
+                "G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER",
+                "sc.WO_SERIAL_COUNT",
+                "G_WORK_ORDERS.WAREHOUSE",
+                "G_ITEM_MASTER.FACTORY_CODE",
+                "G_WORK_ORDERS.PLAN_NUMBER",
+                "G_WORK_ORDERS.PLAN_REVISION",
+                "G_WORK_ORDERS.ATTACHMENT_GRP",
+                "G_WORK_ORDERS.PLAN_APPROVAL_STATUS",
+                "G_ITEM_MASTER.PART_FAMILY",
+                "G_ITEM_MASTER.COMM_REF_NUM",
+                "G_ITEM_MASTER.PART_CRITICALITY_CODE",
+                "G_ITEM_MASTER.MSL_LEVEL",
+                "G_ITEM_MASTER.UNIT_OF_MEASURE",
+                "G_ITEM_MASTER_EXT.MANUFACTURING_PLAN_REQUIRED",
+                "G_WORK_ORDERS.PROJECT_ID",
+                "G_WORK_ORDERS.TASK_ID",
+                "G_WORK_ORDERS.PLANNING_GROUP",
+                "G_PROJECT_TASK.TASK_NAME",
+                "G_WORK_ORDERS.ALTERNATE",
+                "G_WORK_ORDERS.LOT_CODE",
+                "G_PROJECT.PRIORITY_RATING",
+                "SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE",
+                "G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY",
+                "G_WORK_ORDERS.CHANGE_EVENT_NUM",
+                "G_WORK_ORDERS.HOLD_STEP_ORDER",
+                "G_WORK_ORDERS.HOLD_STEP_ORDER_SUB",
+                "G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_MTSN",
+                "G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP",
+                "G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE",
+                "G_WORK_ORDERS.ROUTE_NUMBER",
+                "G_PROJECT.PROJECT_DESC",
+                "sth.NEXT_OPERATION",
+                "SN_TRANS_CURR.LAST_OPERATION",
+                "SN_TRANS_CURR.STEP_ORDER",
+                "SN_TRANS_CURR.STEP_ORDER_SUB",
+                "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER",
+                "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB",
+                "onc.OPEN_COUNT",
+                "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN",
+                "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS",
+                "SN_TRANS_CURR.NEXT_WORK_CENTER"
+        ));
+
+        if (loadAdditionalField) {
+            pkList.add("gwoos.STEP_SN");
+        }
+
+        return getNestedConcatString(pkList, "'|'").toString();
+    }
 
 }

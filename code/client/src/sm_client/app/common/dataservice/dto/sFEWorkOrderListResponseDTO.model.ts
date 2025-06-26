@@ -8,4 +8,5 @@ export interface SFEWorkOrderListResponseDTO extends BaseDTO {
     customDataFields?: Map<String, CustomDataFieldDTO>;
     workOrderBatchs?: WorkOrderOperationStepBatchDTO[];
     sfeMaterialAllocationList?: SfeMaterialAllocationDTO[];
+    totalCount?: number;
 }

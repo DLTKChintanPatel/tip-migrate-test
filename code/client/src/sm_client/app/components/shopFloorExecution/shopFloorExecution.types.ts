@@ -35,6 +35,7 @@ import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-bu
 import { TCMAllocationStatusDTO } from "../../common/dataservice/dto/tcmAllocationStatusDTO.model";
 import { TestInspectCreateSetupResponseDTO } from "../../common/dataservice/dto/testInspectCreateSetupResponseDTO.model";
 import { TcmInventory } from "../../common/dataservice/domain/tcmInventory.model";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 
 export type SfeListInfo<T> = {
     "queryType"?: TipSfeQueryBuilderModuleType,
@@ -48,7 +49,7 @@ export type SfeListInfo<T> = {
     "selectedListRow"?: T,
     "genericName"?: GRID_CONTAINERS_GENERIC_NAMES,
     "showRouteOperations"?: boolean,
-    "lastQuery"?: QueryRequestDTO,
+    "lastQuery"?: QueryBuilderQueryType,
     "gridHelper"?: GridHelper,
     "mapSource"?: DataSource,
     "gridColumns"?: TipGridColumn[],

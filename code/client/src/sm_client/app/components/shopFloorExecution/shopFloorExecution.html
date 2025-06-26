@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 <div class="col-sm-2 pull-right">
-                    <button id='shopFloorExecutionButton4' class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="isReportDownloadButtonDisabled()">
+                    <!-- <button id='shopFloorExecutionButton4' class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="isReportDownloadButtonDisabled()">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </button>
                     <button id='shopFloorExecutionButton5' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
@@ -73,7 +73,15 @@
                     </button>
                     <button id='shopFloorExecutionButton8' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                    </button>
+                    </button> -->
+                    <tip-nav-bar 
+                    *ngIf = "!hidden()"
+                    [lang]= "vari[0]"
+                    [currentGridState] = "domain.gridStateInfo"
+                    [allowPrevious] = "allowPrev()"
+                    [allowNext] = "allowNext()"
+                    (onNavigation) = "navigateSfeRecord($event)"
+                ></tip-nav-bar>
                 </div>
             </div>
         </div>

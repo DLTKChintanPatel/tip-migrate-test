@@ -86,6 +86,8 @@ public class SFETraceableItemDTO {
 
     private long GWorkOrderPk;
 
+    private String compositeKey;
+
     public SFETraceableItemDTO () {
     }
 
@@ -551,5 +553,13 @@ public class SFETraceableItemDTO {
 
     public void setGWorkOrderPk(long GWorkOrderPk) {
         this.GWorkOrderPk = GWorkOrderPk;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 }

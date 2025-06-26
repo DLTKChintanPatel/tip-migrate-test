@@ -55,4 +55,5 @@ export interface SFETraceableItemDTO {
     businessUnit?: string;
     routeNumber?: number;
     projectDesc?: string;
+    compositeKey?: string;
 }
