@@ -3715,4 +3715,57 @@ public class CustomDataCaptureService {
             }
         }
     }
+
+    @Transactional
+    public FindCustomElementsResponseDTO findCutomElementsPagination(FindCustomElementsRequestDTO request) throws SQLException {
+        FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        
+        // Default loadOptions if null
+        Map<String, String> loadOptions = request.getLoadOptions();
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
+        
+        // Call the paginated DAO method
+        Map<Long, List<GUiElements>> resultMap = customElementDao.findCustomElementsPagination(
+                session, request.getLabel(), request.getElementType(), businessUnits,
+                request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
+                request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
+                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
+                request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(),
+                request.getForEventType(), request.getForEventBusinessUnit(), request.getRStatus(), loadOptions, request.getExportingData());
+        
+        // Extract total count and result list from the map (following DMDocumentService pattern)
+        List<GUiElements> customElements = new ArrayList<>();
+        Long totalCount = 0L;
+        if (!resultMap.isEmpty()) {
+            Map.Entry<Long, List<GUiElements>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            customElements = entry.getValue();
+        }
+        response.setTotalCount(totalCount);
+        
+        // Convert entities to DTOs
+        List<CustomElementDTO> customElementsDto = new ArrayList<>();
+        for(GUiElements element : customElements){
+            CustomElementDTO customElement = new CustomElementDTO();
+            String[] propertiesToIgnore = {"attributes"};
+            PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
+            if(element.getAttributes() != null){
+                Clob clobObject = element.getAttributes();
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                customElement.setAttributes(clobString);
+            }
+            customElementsDto.add(customElement);
+        }
+        response.setCustomElements(customElementsDto);
+        return response;
+    }
 }

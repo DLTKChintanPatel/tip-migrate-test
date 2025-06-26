@@ -155,6 +155,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.domain.dispatchEvent('WORK_ORDER_CREATE');
         this.navigateToWorkOrderTab();
         this.domain.recordEdited = true;
+        this.domain.isGridUninitializedAfterRecordCreation = true
 
     }
 
