@@ -421,6 +421,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
+    allowItemMastertoFlowdata: boolean = true;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -486,6 +487,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
         this.stepQty = 0;
+        this.allowItemMastertoFlowdata = this.stateParams.fromModule != "RI";
         if (this.stateParams.isCreateFromOtherMod) {
             this.handleIncomingDataFromOtherModule();
         }
@@ -3134,7 +3136,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.locationFactoryWorkCenterChanged();
     }
 
-    loadPartNumberDetails(partNumber: string, modLink?: boolean, isFirstLoadFromRi?: boolean): void {
+    loadPartNumberDetails(partNumber: string, modLink?: boolean): void {
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
@@ -3142,7 +3144,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             this.ncIdentificationService.getItemMaster(params).subscribe(data => {
                 if (data.itemMaster) {
-                    this.partInfoFromItemMaster(data.itemMaster, modLink, null, isFirstLoadFromRi);
+                    this.partInfoFromItemMaster(data.itemMaster, modLink, null);
                 }
             });
         } else {
@@ -5561,10 +5563,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
     }
 
-    partInfoFromItemMaster(rec: ItemMasterDTO, modlink: boolean = false, flowableCustomElements?: NcCustomData[], isFirstLoadFromRi?: boolean): void {
+    partInfoFromItemMaster(rec: ItemMasterDTO, modlink: boolean = false, flowableCustomElements?: NcCustomData[]): void {
         //dont fill buyer if coming from RI and buyer is already entered
         if (!modlink || this.isNullOrEmpty(this.ncRecord.ncBuyer)) {
             this.ncRecord.ncBuyer = rec.partBuyer;
+        }
+        if (!listNullOrEmpty(flowableCustomElements) && this.allowItemMastertoFlowdata) {
+            this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
         }
         if ((this.stateParams.fromModule == "IP") && modlink) {
             if (!this.ncRecord.ncPn && rec.partNumber) {
@@ -5587,7 +5592,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.ncDrawNum = this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
             this.ncRecord.ncPnCost = this.ncRecord.ncPnCost ? this.ncRecord.ncPnCost : rec.partStdCost;
         } else {
-            this.setNcPn(rec.partNumber, isFirstLoadFromRi);
+            this.setNcPn(rec.partNumber);
             this.ncRecord.ncPnDesc = rec.partDesc;
             this.ncRecord.planner = rec.partPlanner;
             /**
@@ -5610,9 +5615,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.setPartExtendedCost();
         this.serialPattern = rec.patternNumber ? rec.patternNumber : "";
-        if (!listNullOrEmpty(flowableCustomElements)) {
-            this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
-        }
         this.setFactoryCode(rec.factoryCode);
         this.dmWhereUsedDataChanged = true;
     }
@@ -5773,6 +5775,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.locationFactoryWorkCenterChanged();
             }
             this.updateSiteCode();
+            // Flow over custom elements from receiver first, then part number if needed
+            this.handleFlowableCustomElementFromReceiver(selectedRow);
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
         } else {
@@ -5794,8 +5798,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.tipSharedService.angularDataService.findReceiverList( params ).subscribe( data =>{
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let receiverData = data.receiverList ? data.receiverList[0] : {};
+                } else if(data.receiverList && data.receiverList.length > 0) {
+                    let receiverData = data.receiverList[0];
                     this.ncRecord.ncRecNum = receiverData.receiverNum;
                     this.ncRecord.ncLotQty = receiverData.lotQty;
                     this.setNcPn(receiverData.partNumber);
@@ -5815,14 +5819,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.ncRecord.ncPnDesc = receiverData.partDesc;
                     this.ncRecord.customerNumber = receiverData.customerNumber;
                     populateCustomerName(this.ncRecord, this.angularDataService);
-                    this.loadedRecNum = this.ncRecord.ncRecNum;
                     if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
                         this.ncRecord.ncFactoryCode = receiverData.factoryCode;
                         this.locationFactoryWorkCenterChanged();
                     }
                     this.updateSiteCode();
+                    // Flow over custom elements from receiver first, then part number if needed
+                    this.handleFlowableCustomElementFromReceiver(receiverData);
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
                 }
+                this.loadedRecNum = this.ncRecord.ncRecNum;
             } );
         }
     }
@@ -7168,12 +7174,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else {
                 this.partInfoFromItemMaster({});
             }
+        } else if(!this.allowItemMastertoFlowdata) {
+            this.allowItemMastertoFlowdata = true;
         }
     }
 
-    setNcPn(value: string, isFirstLoadFromRi?: boolean): void {
+    setNcPn(value: string): void {
         this.ncRecord.ncPn = value;
-        if (value && !isFirstLoadFromRi) {
+        if (value) {
             this.findPartNumberDetails();
         }
     }
@@ -7349,7 +7357,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadCustomDataFromOtherModule = true;
         this.saveCustomDataFromOtherModule = true;
-        this.loadPartNumberDetails(this.ncRecord.ncPn, true, this.stateParams.fromModule == "RI");
+        this.loadPartNumberDetails(this.ncRecord.ncPn, true);
 
         if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
             this.getGtMasterRecord(this.ncRecord.ncToolNum);
@@ -8266,6 +8274,38 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         if (!listNullOrEmpty(flowableCustomElementsData)) {
             this.assignCustomDataToElement(flowableCustomElementsData, false, "G", true);
+        }
+    }
+
+    handleFlowableCustomElementFromReceiver(receiverData: any): void {
+        if (!receiverData || !receiverData.risn) {
+            return;
+        }
+
+        // Get custom elements from the receiver (RI record)
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key).isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+
+        if (elementIdList.length > 0) {
+            let params = {
+                "elementId": elementIdList,
+                "risn": receiverData.risn,
+                "screenName": "receivingInspectionIdentification",
+                "businessUnit": receiverData.businessUnit || this.userData.businessUnit
+            };
+
+            this.tipSharedService.angularDataService.getSavedCustomElementDataForRi(params).subscribe(data => {
+                if (!data.message && data.body && data.body.customElementsData && data.body.customElementsData.length > 0) {
+                    // Flow over custom elements from the receiver (RI record)
+                    this.assignCustomDataToElement(data.body.customElementsData, false, "RI", true);
+                }
+            });
         }
     }
 }

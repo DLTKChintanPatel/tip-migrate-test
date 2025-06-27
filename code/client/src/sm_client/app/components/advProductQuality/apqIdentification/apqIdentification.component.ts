@@ -71,6 +71,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
+    loadedApq: string;
 
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
@@ -699,7 +700,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.updateSiteCode(false);
             this.updateSupplierAndSiteCodeField(false, this.apqRecord);
             this.loadPartNumberDetails(this.apqRecord.apqPn);
-            this.partNumberChanged();
+            this.partNumberChanged(true);
             this.focusId = "apqPo";
             this.doFocus();
         }
@@ -748,7 +749,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
-        this.partNumberChanged();
+        this.partNumberChanged(true);
         this.focusId = "apqPn";
         this.doFocus();
     }
@@ -969,8 +970,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     lookupPartNumber () {
         if (this.apqRecord && this.apqRecord.apqPn) {
-            this.loadPartNumberDetails(this.apqRecord.apqPn)
-                .then(() => this.partNumberChanged());
+            this.loadPartNumberDetails(this.apqRecord.apqPn).then(() => {
+                this.partNumberChanged(true);
+            });
         } else {
             this.partInfoFromItemMaster({});
         }
@@ -1281,7 +1283,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "dataSource":          this.apqRecord,
                 "bindValue":               "apqPn",
                 "ngClickEvent":        this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":       this.partNumberChanged.bind(this),
+                "ngChangeEvent":       this.partNumberChanged.bind(this, false),
                 "ngBlurEvent":         this.lookupPartNumber.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1773,15 +1775,19 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    partNumberChanged(): void {
+    partNumberChanged(shouldDoFlowOver: boolean): void {
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
-        // Flow over custom element data from item master
-        if (this.apqRecord && this.apqRecord.apqPn) {
+
+        if(shouldDoFlowOver) {
+            this.flowOverCustomElementFromItemMaster();
+        }
+    }
+
+    flowOverCustomElementFromItemMaster(): void {
+        if (this.apqRecord && this.apqRecord.apqPn && this.apqRecord.apqPn != this.loadedApq) {
             this.handleFlowableCustomElementFromItemMaster(this.apqRecord.apqPn);
-        } else {
-            // Clear custom element data when part number is empty
-            this.clearCustomDataElementValues();
+            this.loadedApq = this.apqRecord.apqPn;
         }
     }
 
@@ -1814,44 +1820,6 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.assignCustomDataToElement(flowableCustomElementsData);
     }
 
-    clearCustomDataElementValues() {
-        if (this.lookUpUIElementById) {
-            for (let key of this.lookUpUIElementById.keys()) {
-                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
-                    let elementId = this.lookUpUIElementById.get(key).elementId;
-                    switch (this.lookUpUIElementById.get(key).elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
-                            this.customElementData[elementId] = '';
-                            break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
-                            this.customElementData[elementId] = "";
-                            break;
-                        case 'number':
-                            this.customElementData[elementId] = "";
-                            break;
-                        case 'date':
-                        case 'datetime':
-                        case 'datetimepicker':
-                        case 'datetimewithstamp':
-                            this.customElementData[elementId] = "";
-                            break;
-                        case 'timeControlled':
-                            this.customElementData[elementId] = "";
-                            this.customElementData[elementId + 'ev2'] = "";
-                            this.customElementData[elementId + 'ev3'] = "";
-                            break;
-                        default:
-                            this.customElementData[elementId] = "";
-                            break;
-                    }
-                }
-            }
-        }
-    }
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -1901,7 +1869,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (data.partNumber && data.partNumber !== this.apqRecord.apqPn) {
             this.apqRecord.apqPn = data.partNumber;
             this.loadPartNumberDetails(this.apqRecord.apqPn);
-            this.partNumberChanged();
+            this.partNumberChanged(true);
         }
     }
 
