@@ -244,9 +244,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.tipPopupComponent.componentSetter(element);
     }
 
-    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
     @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
-        this.ncTypeListModal.componentSetter(element);
+        this.domain.ncTypeListModal.componentSetter(element);
     }
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -3476,7 +3475,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     showNcTypeListModal(): void {
-        this.ncTypeListModal.loadComponent().then(element => {
+        this.domain.ncTypeListModal.loadComponent().then(element => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
                 "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
