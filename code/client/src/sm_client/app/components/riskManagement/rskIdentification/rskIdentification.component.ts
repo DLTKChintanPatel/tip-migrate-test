@@ -739,7 +739,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
-            this.partInfoFromItemMaster(selectedRow[0]);
+            this.loadPartNumberDetails(selectedRow[0].partNumber);
         }
         this.partNumberChanged();
         this.focusId = "rskPn";
@@ -763,28 +763,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.rskDrawNum = rec.drawingNumber;
             this.rskRecord.planner = rec.partPlanner;
             this.rskRecord.rskBuyer = rec.partBuyer;
-            
-            // Add custom data flow logic
-           if(rec.partNumber != this.oldPartNumber)  {
-            this.handleFlowableCustomElementFromItemMaster(rec.partNumber);
-           }
-        }
-    }
 
-    handleFlowableCustomElementFromItemMaster(partNumber: string): void {
-        let params = {
-            "partNumber": partNumber,
-            "businessUnit": this.userData.businessUnit,
-            "fetchFlowableCustomElements": true
-        };
-        
-        this.changeManagementService.getItemMaster(params).subscribe(data => {
-            if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.itemMaster && data.flowableCustomElements && data.flowableCustomElements.length > 0) {
-                this.flowItemMasterCustomDataToRskRec(data.flowableCustomElements);
-            }
-        });
+        }
     }
 
     flowItemMasterCustomDataToRskRec(flowableCustomElementsData: any[]): void {
@@ -957,16 +937,21 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     loadPartNumberDetails(partNumber: string) {
-        if (partNumber) {
+        if (partNumber && partNumber != this.oldPartNumber) {
+            this.oldPartNumber = partNumber;
             let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
-                if (data.body.itemMaster) {
+                if (data.body?.itemMaster) {
                     this.partInfoFromItemMaster(data.body.itemMaster);
+                    if (data.body.flowableCustomElements && data.body.flowableCustomElements.length > 0) {
+                        this.flowItemMasterCustomDataToRskRec(data.body.flowableCustomElements);
+                    }
                 }
-                this.oldPartNumber = partNumber;
+
             });
         }
         return Promise.resolve();
