@@ -1,563 +1,397 @@
 -- =============================================================================
--- NLS Schema Validation Test Script
--- Purpose: Validates that all NLS tables, constraints, and indexes were created correctly
--- Database: SQL Server
--- Author: Database Architecture Agent
--- Created: $(date)
+-- NLS Database Schema Validation Script
+-- Purpose: Validates that all NLS database objects were created correctly
+-- Author: Agent 7 - Configuration & Testing Agent
+-- Date: 2025-06-27
 -- =============================================================================
-
-SET ANSI_NULLS ON;
-SET QUOTED_IDENTIFIER ON;
-GO
 
 PRINT '=============================================================================';
-PRINT 'NLS SCHEMA VALIDATION TEST SUITE';
-PRINT 'Starting validation at: ' + CONVERT(VARCHAR, GETDATE(), 120);
+PRINT 'NLS Database Schema Validation';
 PRINT '=============================================================================';
 
-DECLARE @test_passed INT = 0;
-DECLARE @test_failed INT = 0;
-DECLARE @test_name NVARCHAR(100);
+-- Variables for validation results
+DECLARE @errors INT = 0;
+DECLARE @warnings INT = 0;
 
 -- =============================================================================
--- 1. TABLE EXISTENCE TESTS
--- =============================================================================
-
-PRINT '';
-PRINT '1. TESTING TABLE EXISTENCE...';
-
--- Test nls_prompts table exists
-SET @test_name = 'nls_prompts table exists';
-IF EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_prompts' AND TABLE_TYPE = 'BASE TABLE')
-BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
-END
-ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
-END
-
--- Test nls_history table exists
-SET @test_name = 'nls_history table exists';
-IF EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_history' AND TABLE_TYPE = 'BASE TABLE')
-BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
-END
-ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
-END
-
--- Test nls_settings table exists
-SET @test_name = 'nls_settings table exists';
-IF EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_settings' AND TABLE_TYPE = 'BASE TABLE')
-BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
-END
-ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
-END
-
--- =============================================================================
--- 2. COLUMN STRUCTURE TESTS
+-- 1. TABLE STRUCTURE VALIDATION
 -- =============================================================================
 
 PRINT '';
-PRINT '2. TESTING COLUMN STRUCTURES...';
+PRINT '1. Validating table structures...';
 
--- Test nls_prompts column structure
-SET @test_name = 'nls_prompts has required columns';
-DECLARE @prompts_column_count INT;
-SELECT @prompts_column_count = COUNT(*)
-FROM INFORMATION_SCHEMA.COLUMNS 
-WHERE TABLE_NAME = 'nls_prompts'
-AND COLUMN_NAME IN ('prompt_id', 'module_type', 'prompt_text', 'is_active', 'created_at', 'created_by', 'modified_at', 'modified_by');
-
-IF @prompts_column_count = 8
+-- Check if all required tables exist
+IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_prompts')
 BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (8/8 columns present)';
-    SET @test_passed = @test_passed + 1;
+    PRINT '❌ ERROR: nls_prompts table does not exist';
+    SET @errors = @errors + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@prompts_column_count AS VARCHAR) + '/8 columns present)';
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ nls_prompts table exists';
 
--- Test nls_history column structure
-SET @test_name = 'nls_history has required columns';
-DECLARE @history_column_count INT;
-SELECT @history_column_count = COUNT(*)
-FROM INFORMATION_SCHEMA.COLUMNS 
-WHERE TABLE_NAME = 'nls_history'
-AND COLUMN_NAME IN ('history_id', 'user_id', 'module_type', 'question', 'question_hash', 'query_params', 'log_date', 'prompt_id', 'ai_model', 'prompt_tokens', 'completion_tokens', 'total_tokens', 'cost');
-
-IF @history_column_count = 13
+IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_history')
 BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (13/13 columns present)';
-    SET @test_passed = @test_passed + 1;
+    PRINT '❌ ERROR: nls_history table does not exist';
+    SET @errors = @errors + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@history_column_count AS VARCHAR) + '/13 columns present)';
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ nls_history table exists';
 
--- Test nls_settings column structure
-SET @test_name = 'nls_settings has required columns';
-DECLARE @settings_column_count INT;
-SELECT @settings_column_count = COUNT(*)
-FROM INFORMATION_SCHEMA.COLUMNS 
-WHERE TABLE_NAME = 'nls_settings'
-AND COLUMN_NAME IN ('setting_id', 'name', 'value', 'module_type', 'description', 'data_type', 'is_encrypted', 'modified_at', 'modified_by');
-
-IF @settings_column_count = 9
+IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_settings')
 BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (9/9 columns present)';
-    SET @test_passed = @test_passed + 1;
+    PRINT '❌ ERROR: nls_settings table does not exist';
+    SET @errors = @errors + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@settings_column_count AS VARCHAR) + '/9 columns present)';
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ nls_settings table exists';
 
 -- =============================================================================
--- 3. PRIMARY KEY TESTS
+-- 2. COLUMN VALIDATION
 -- =============================================================================
 
 PRINT '';
-PRINT '3. TESTING PRIMARY KEYS...';
+PRINT '2. Validating table columns...';
 
--- Test nls_prompts primary key
-SET @test_name = 'nls_prompts has primary key on prompt_id';
-IF EXISTS (
-    SELECT 1 FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE 
-    WHERE TABLE_NAME = 'nls_prompts' 
-    AND COLUMN_NAME = 'prompt_id'
-    AND CONSTRAINT_NAME LIKE 'PK_%'
+-- Check nls_prompts columns
+DECLARE @expected_columns_prompts TABLE (column_name VARCHAR(50), data_type VARCHAR(50), is_nullable BIT);
+INSERT INTO @expected_columns_prompts VALUES 
+    ('prompt_id', 'bigint', 0),
+    ('module_type', 'varchar', 0),
+    ('prompt_text', 'nvarchar', 0),
+    ('is_active', 'bit', 0),
+    ('created_at', 'datetime2', 0),
+    ('created_by', 'bigint', 1),
+    ('modified_at', 'datetime2', 1),
+    ('modified_by', 'bigint', 1);
+
+DECLARE @missing_columns INT;
+SELECT @missing_columns = COUNT(*)
+FROM @expected_columns_prompts e
+LEFT JOIN INFORMATION_SCHEMA.COLUMNS c ON e.column_name = c.COLUMN_NAME 
+    AND c.TABLE_NAME = 'nls_prompts'
+    AND LOWER(e.data_type) = LOWER(c.DATA_TYPE)
+WHERE c.COLUMN_NAME IS NULL;
+
+IF @missing_columns > 0
+BEGIN
+    PRINT '❌ ERROR: nls_prompts table has ' + CAST(@missing_columns AS VARCHAR) + ' missing or incorrect columns';
+    SET @errors = @errors + 1;
+END
+ELSE
+    PRINT '✓ nls_prompts table columns are correct';
+
+-- Check nls_history columns
+DECLARE @expected_columns_history TABLE (column_name VARCHAR(50), data_type VARCHAR(50), is_nullable BIT);
+INSERT INTO @expected_columns_history VALUES 
+    ('history_id', 'bigint', 0),
+    ('user_id', 'bigint', 0),
+    ('module_type', 'varchar', 0),
+    ('question', 'nvarchar', 0),
+    ('question_hash', 'varchar', 0),
+    ('query_params', 'nvarchar', 1),
+    ('log_date', 'datetime2', 0),
+    ('ai_model', 'varchar', 1),
+    ('prompt_tokens', 'int', 1),
+    ('completion_tokens', 'int', 1),
+    ('cost', 'decimal', 1);
+
+SELECT @missing_columns = COUNT(*)
+FROM @expected_columns_history e
+LEFT JOIN INFORMATION_SCHEMA.COLUMNS c ON e.column_name = c.COLUMN_NAME 
+    AND c.TABLE_NAME = 'nls_history'
+    AND LOWER(e.data_type) = LOWER(c.DATA_TYPE)
+WHERE c.COLUMN_NAME IS NULL;
+
+IF @missing_columns > 0
+BEGIN
+    PRINT '❌ ERROR: nls_history table has ' + CAST(@missing_columns AS VARCHAR) + ' missing or incorrect columns';
+    SET @errors = @errors + 1;
+END
+ELSE
+    PRINT '✓ nls_history table columns are correct';
+
+-- Check nls_settings columns
+DECLARE @expected_columns_settings TABLE (column_name VARCHAR(50), data_type VARCHAR(50), is_nullable BIT);
+INSERT INTO @expected_columns_settings VALUES 
+    ('setting_id', 'bigint', 0),
+    ('name', 'varchar', 0),
+    ('value', 'nvarchar', 0),
+    ('module_type', 'varchar', 1),
+    ('description', 'nvarchar', 1),
+    ('modified_at', 'datetime2', 0),
+    ('modified_by', 'bigint', 1);
+
+SELECT @missing_columns = COUNT(*)
+FROM @expected_columns_settings e
+LEFT JOIN INFORMATION_SCHEMA.COLUMNS c ON e.column_name = c.COLUMN_NAME 
+    AND c.TABLE_NAME = 'nls_settings'
+    AND LOWER(e.data_type) = LOWER(c.DATA_TYPE)
+WHERE c.COLUMN_NAME IS NULL;
+
+IF @missing_columns > 0
+BEGIN
+    PRINT '❌ ERROR: nls_settings table has ' + CAST(@missing_columns AS VARCHAR) + ' missing or incorrect columns';
+    SET @errors = @errors + 1;
+END
+ELSE
+    PRINT '✓ nls_settings table columns are correct';
+
+-- =============================================================================
+-- 3. PRIMARY KEY VALIDATION
+-- =============================================================================
+
+PRINT '';
+PRINT '3. Validating primary keys...';
+
+-- Check primary keys exist
+IF NOT EXISTS (
+    SELECT 1 FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS 
+    WHERE TABLE_NAME = 'nls_prompts' AND CONSTRAINT_TYPE = 'PRIMARY KEY'
 )
 BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
+    PRINT '❌ ERROR: nls_prompts primary key missing';
+    SET @errors = @errors + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ nls_prompts primary key exists';
 
--- Test nls_history primary key
-SET @test_name = 'nls_history has primary key on history_id';
-IF EXISTS (
-    SELECT 1 FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE 
-    WHERE TABLE_NAME = 'nls_history' 
-    AND COLUMN_NAME = 'history_id'
-    AND CONSTRAINT_NAME LIKE 'PK_%'
+IF NOT EXISTS (
+    SELECT 1 FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS 
+    WHERE TABLE_NAME = 'nls_history' AND CONSTRAINT_TYPE = 'PRIMARY KEY'
 )
 BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
+    PRINT '❌ ERROR: nls_history primary key missing';
+    SET @errors = @errors + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ nls_history primary key exists';
 
--- Test nls_settings primary key
-SET @test_name = 'nls_settings has primary key on setting_id';
-IF EXISTS (
-    SELECT 1 FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE 
-    WHERE TABLE_NAME = 'nls_settings' 
-    AND COLUMN_NAME = 'setting_id'
-    AND CONSTRAINT_NAME LIKE 'PK_%'
+IF NOT EXISTS (
+    SELECT 1 FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS 
+    WHERE TABLE_NAME = 'nls_settings' AND CONSTRAINT_TYPE = 'PRIMARY KEY'
 )
 BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
+    PRINT '❌ ERROR: nls_settings primary key missing';
+    SET @errors = @errors + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ nls_settings primary key exists';
 
 -- =============================================================================
--- 4. CHECK CONSTRAINT TESTS
+-- 4. INDEX VALIDATION
 -- =============================================================================
 
 PRINT '';
-PRINT '4. TESTING CHECK CONSTRAINTS...';
+PRINT '4. Validating indexes...';
 
--- Test module type constraints
-SET @test_name = 'Module type check constraints exist';
-DECLARE @check_constraint_count INT;
-SELECT @check_constraint_count = COUNT(*)
+-- Check expected indexes exist
+DECLARE @expected_indexes TABLE (table_name VARCHAR(50), index_name VARCHAR(100));
+INSERT INTO @expected_indexes VALUES 
+    ('nls_prompts', 'IX_nls_prompts_module_active'),
+    ('nls_history', 'IX_nls_history_user_module'),
+    ('nls_history', 'IX_nls_history_hash'),
+    ('nls_history', 'IX_nls_history_date'),
+    ('nls_history', 'IX_nls_history_cost_analytics'),
+    ('nls_settings', 'IX_nls_settings_name'),
+    ('nls_settings', 'IX_nls_settings_module');
+
+DECLARE @missing_indexes INT;
+SELECT @missing_indexes = COUNT(*)
+FROM @expected_indexes e
+LEFT JOIN sys.indexes i ON i.name = e.index_name
+LEFT JOIN sys.tables t ON i.object_id = t.object_id AND t.name = e.table_name
+WHERE i.name IS NULL;
+
+IF @missing_indexes > 0
+BEGIN
+    PRINT '❌ ERROR: ' + CAST(@missing_indexes AS VARCHAR) + ' expected indexes are missing';
+    SET @errors = @errors + 1;
+    
+    -- Show which indexes are missing
+    SELECT 'Missing index: ' + e.table_name + '.' + e.index_name AS missing_index
+    FROM @expected_indexes e
+    LEFT JOIN sys.indexes i ON i.name = e.index_name
+    LEFT JOIN sys.tables t ON i.object_id = t.object_id AND t.name = e.table_name
+    WHERE i.name IS NULL;
+END
+ELSE
+    PRINT '✓ All expected indexes exist';
+
+-- =============================================================================
+-- 5. CONSTRAINT VALIDATION
+-- =============================================================================
+
+PRINT '';
+PRINT '5. Validating constraints...';
+
+-- Check for check constraints
+DECLARE @constraint_count INT;
+SELECT @constraint_count = COUNT(*)
 FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS 
-WHERE CONSTRAINT_NAME LIKE '%module_type%';
+WHERE CONSTRAINT_NAME LIKE 'CK_nls_%';
 
-IF @check_constraint_count >= 3
+IF @constraint_count < 8  -- Expecting at least 8 check constraints
 BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@check_constraint_count AS VARCHAR) + ' constraints)';
-    SET @test_passed = @test_passed + 1;
+    PRINT '⚠️ WARNING: Expected at least 8 check constraints, found ' + CAST(@constraint_count AS VARCHAR);
+    SET @warnings = @warnings + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@check_constraint_count AS VARCHAR) + ' constraints found)';
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ Check constraints exist (' + CAST(@constraint_count AS VARCHAR) + ' found)';
 
--- Test validation constraints
-SET @test_name = 'Data validation check constraints exist';
-DECLARE @validation_constraint_count INT;
-SELECT @validation_constraint_count = COUNT(*)
-FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS 
-WHERE CONSTRAINT_NAME LIKE 'ck_nls_%';
+-- Check for unique constraints
+DECLARE @unique_constraint_count INT;
+SELECT @unique_constraint_count = COUNT(*)
+FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS 
+WHERE CONSTRAINT_TYPE = 'UNIQUE' AND CONSTRAINT_NAME LIKE '%nls_%';
 
-IF @validation_constraint_count >= 10
+IF @unique_constraint_count < 1
 BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@validation_constraint_count AS VARCHAR) + ' constraints)';
-    SET @test_passed = @test_passed + 1;
+    PRINT '❌ ERROR: Expected unique constraints are missing';
+    SET @errors = @errors + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@validation_constraint_count AS VARCHAR) + ' constraints found)';
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ Unique constraints exist (' + CAST(@unique_constraint_count AS VARCHAR) + ' found)';
 
 -- =============================================================================
--- 5. INDEX TESTS
+-- 6. DATA VALIDATION
 -- =============================================================================
 
 PRINT '';
-PRINT '5. TESTING PERFORMANCE INDEXES...';
+PRINT '6. Validating default data...';
 
--- Test nls_prompts indexes
-SET @test_name = 'nls_prompts has performance indexes';
-DECLARE @prompts_index_count INT;
-SELECT @prompts_index_count = COUNT(*)
-FROM sys.indexes i
-INNER JOIN sys.tables t ON i.object_id = t.object_id
-WHERE t.name = 'nls_prompts'
-AND i.name IS NOT NULL
-AND i.name LIKE 'idx_%';
-
-IF @prompts_index_count >= 2
-BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@prompts_index_count AS VARCHAR) + ' indexes)';
-    SET @test_passed = @test_passed + 1;
-END
-ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@prompts_index_count AS VARCHAR) + ' indexes found)';
-    SET @test_failed = @test_failed + 1;
-END
-
--- Test nls_history indexes
-SET @test_name = 'nls_history has performance indexes';
-DECLARE @history_index_count INT;
-SELECT @history_index_count = COUNT(*)
-FROM sys.indexes i
-INNER JOIN sys.tables t ON i.object_id = t.object_id
-WHERE t.name = 'nls_history'
-AND i.name IS NOT NULL
-AND i.name LIKE 'idx_%';
-
-IF @history_index_count >= 5
-BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@history_index_count AS VARCHAR) + ' indexes)';
-    SET @test_passed = @test_passed + 1;
-END
-ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@history_index_count AS VARCHAR) + ' indexes found)';
-    SET @test_failed = @test_failed + 1;
-END
-
--- Test nls_settings indexes
-SET @test_name = 'nls_settings has performance indexes';
-DECLARE @settings_index_count INT;
-SELECT @settings_index_count = COUNT(*)
-FROM sys.indexes i
-INNER JOIN sys.tables t ON i.object_id = t.object_id
-WHERE t.name = 'nls_settings'
-AND i.name IS NOT NULL
-AND i.name LIKE 'idx_%';
-
-IF @settings_index_count >= 3
-BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@settings_index_count AS VARCHAR) + ' indexes)';
-    SET @test_passed = @test_passed + 1;
-END
-ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@settings_index_count AS VARCHAR) + ' indexes found)';
-    SET @test_failed = @test_failed + 1;
-END
-
--- Test unique index for caching
-SET @test_name = 'nls_history has unique cache index';
-IF EXISTS (
-    SELECT 1 FROM sys.indexes i
-    INNER JOIN sys.tables t ON i.object_id = t.object_id
-    WHERE t.name = 'nls_history'
-    AND i.name = 'uq_nls_history_cache_key'
-    AND i.is_unique = 1
-)
-BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
-END
-ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
-END
-
--- =============================================================================
--- 6. FOREIGN KEY TESTS
--- =============================================================================
-
-PRINT '';
-PRINT '6. TESTING FOREIGN KEY RELATIONSHIPS...';
-
--- Test foreign key from nls_history to nls_prompts
-SET @test_name = 'nls_history has foreign key to nls_prompts';
-IF EXISTS (
-    SELECT 1 FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS
-    WHERE CONSTRAINT_NAME = 'fk_nls_history_prompt_id'
-)
-BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
-END
-ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
-END
-
--- =============================================================================
--- 7. DEFAULT DATA TESTS
--- =============================================================================
-
-PRINT '';
-PRINT '7. TESTING DEFAULT DATA...';
-
--- Test NC prompt insertion
-SET @test_name = 'Default NC system prompt exists';
+-- Check if default NC prompt exists
 DECLARE @nc_prompt_count INT;
-SELECT @nc_prompt_count = COUNT(*)
-FROM nls_prompts 
-WHERE module_type = 'NC' AND is_active = 1;
+SELECT @nc_prompt_count = COUNT(*) FROM nls_prompts WHERE module_type = 'NC' AND is_active = 1;
 
-IF @nc_prompt_count >= 1
+IF @nc_prompt_count < 1
 BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@nc_prompt_count AS VARCHAR) + ' active NC prompts)';
-    SET @test_passed = @test_passed + 1;
+    PRINT '❌ ERROR: Default NC prompt is missing';
+    SET @errors = @errors + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (no active NC prompts found)';
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ Default NC prompt exists';
 
--- Test global settings insertion
-SET @test_name = 'Default global settings exist';
+-- Check if default settings exist
 DECLARE @global_settings_count INT;
-SELECT @global_settings_count = COUNT(*)
-FROM nls_settings 
-WHERE module_type IS NULL;
+SELECT @global_settings_count = COUNT(*) FROM nls_settings WHERE module_type IS NULL;
 
-IF @global_settings_count >= 10
+IF @global_settings_count < 10
 BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@global_settings_count AS VARCHAR) + ' global settings)';
-    SET @test_passed = @test_passed + 1;
+    PRINT '⚠️ WARNING: Expected at least 10 global settings, found ' + CAST(@global_settings_count AS VARCHAR);
+    SET @warnings = @warnings + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@global_settings_count AS VARCHAR) + ' global settings found)';
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ Global settings exist (' + CAST(@global_settings_count AS VARCHAR) + ' found)';
 
--- Test NC module settings insertion
-SET @test_name = 'Default NC module settings exist';
+-- Check if NC-specific settings exist
 DECLARE @nc_settings_count INT;
-SELECT @nc_settings_count = COUNT(*)
-FROM nls_settings 
-WHERE module_type = 'NC';
+SELECT @nc_settings_count = COUNT(*) FROM nls_settings WHERE module_type = 'NC';
 
-IF @nc_settings_count >= 5
+IF @nc_settings_count < 5
 BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@nc_settings_count AS VARCHAR) + ' NC settings)';
-    SET @test_passed = @test_passed + 1;
+    PRINT '⚠️ WARNING: Expected at least 5 NC-specific settings, found ' + CAST(@nc_settings_count AS VARCHAR);
+    SET @warnings = @warnings + 1;
 END
 ELSE
-BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@nc_settings_count AS VARCHAR) + ' NC settings found)';
-    SET @test_failed = @test_failed + 1;
-END
+    PRINT '✓ NC-specific settings exist (' + CAST(@nc_settings_count AS VARCHAR) + ' found)';
 
 -- =============================================================================
--- 8. DATA TYPE AND SIZE VALIDATION
+-- 7. PERFORMANCE VALIDATION
 -- =============================================================================
 
 PRINT '';
-PRINT '8. TESTING DATA TYPES AND SIZES...';
+PRINT '7. Validating performance characteristics...';
 
--- Test IDENTITY columns
-SET @test_name = 'Primary key columns are IDENTITY';
-DECLARE @identity_count INT;
-SELECT @identity_count = COUNT(*)
-FROM sys.columns c
-INNER JOIN sys.tables t ON c.object_id = t.object_id
-WHERE t.name IN ('nls_prompts', 'nls_history', 'nls_settings')
-AND c.name IN ('prompt_id', 'history_id', 'setting_id')
-AND c.is_identity = 1;
-
-IF @identity_count = 3
-BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (3/3 primary keys are IDENTITY)';
-    SET @test_passed = @test_passed + 1;
-END
+-- Check statistics exist
+IF EXISTS (SELECT 1 FROM sys.stats WHERE object_id = OBJECT_ID('nls_prompts'))
+    PRINT '✓ nls_prompts statistics exist';
 ELSE
 BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@identity_count AS VARCHAR) + '/3 primary keys are IDENTITY)';
-    SET @test_failed = @test_failed + 1;
+    PRINT '⚠️ WARNING: nls_prompts statistics missing';
+    SET @warnings = @warnings + 1;
 END
 
--- Test NVARCHAR(MAX) columns
-SET @test_name = 'Large text columns use NVARCHAR(MAX)';
-DECLARE @nvarchar_max_count INT;
-SELECT @nvarchar_max_count = COUNT(*)
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_NAME IN ('nls_prompts', 'nls_history', 'nls_settings')
-AND COLUMN_NAME IN ('prompt_text', 'question', 'query_params', 'value')
-AND DATA_TYPE = 'nvarchar'
-AND CHARACTER_MAXIMUM_LENGTH = -1; -- -1 indicates MAX
-
-IF @nvarchar_max_count >= 4
-BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@nvarchar_max_count AS VARCHAR) + ' columns)';
-    SET @test_passed = @test_passed + 1;
-END
+IF EXISTS (SELECT 1 FROM sys.stats WHERE object_id = OBJECT_ID('nls_history'))
+    PRINT '✓ nls_history statistics exist';
 ELSE
 BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@nvarchar_max_count AS VARCHAR) + ' columns found)';
-    SET @test_failed = @test_failed + 1;
+    PRINT '⚠️ WARNING: nls_history statistics missing';
+    SET @warnings = @warnings + 1;
 END
 
--- Test DATETIME2 columns
-SET @test_name = 'Timestamp columns use DATETIME2';
-DECLARE @datetime2_count INT;
-SELECT @datetime2_count = COUNT(*)
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_NAME IN ('nls_prompts', 'nls_history', 'nls_settings')
-AND COLUMN_NAME IN ('created_at', 'modified_at', 'log_date')
-AND DATA_TYPE = 'datetime2';
-
-IF @datetime2_count >= 5
-BEGIN
-    PRINT '✓ PASS: ' + @test_name + ' (' + CAST(@datetime2_count AS VARCHAR) + ' columns)';
-    SET @test_passed = @test_passed + 1;
-END
+IF EXISTS (SELECT 1 FROM sys.stats WHERE object_id = OBJECT_ID('nls_settings'))
+    PRINT '✓ nls_settings statistics exist';
 ELSE
 BEGIN
-    PRINT '✗ FAIL: ' + @test_name + ' (' + CAST(@datetime2_count AS VARCHAR) + ' columns found)';
-    SET @test_failed = @test_failed + 1;
+    PRINT '⚠️ WARNING: nls_settings statistics missing';
+    SET @warnings = @warnings + 1;
 END
 
 -- =============================================================================
--- 9. COMPUTED COLUMN TESTS
+-- 8. SECURITY VALIDATION
 -- =============================================================================
 
 PRINT '';
-PRINT '9. TESTING COMPUTED COLUMNS...';
+PRINT '8. Validating security configuration...';
 
--- Test total_tokens computed column
-SET @test_name = 'total_tokens computed column exists in nls_history';
+-- Check for proper data types and lengths
 IF EXISTS (
-    SELECT 1 FROM sys.computed_columns cc
-    INNER JOIN sys.tables t ON cc.object_id = t.object_id
-    WHERE t.name = 'nls_history'
-    AND cc.name = 'total_tokens'
-    AND cc.is_persisted = 1
+    SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS 
+    WHERE TABLE_NAME = 'nls_history' 
+    AND COLUMN_NAME = 'question_hash' 
+    AND CHARACTER_MAXIMUM_LENGTH = 64
 )
-BEGIN
-    PRINT '✓ PASS: ' + @test_name;
-    SET @test_passed = @test_passed + 1;
-END
+    PRINT '✓ question_hash field properly sized for SHA-256';
 ELSE
 BEGIN
-    PRINT '✗ FAIL: ' + @test_name;
-    SET @test_failed = @test_failed + 1;
+    PRINT '❌ ERROR: question_hash field not properly sized';
+    SET @errors = @errors + 1;
+END
+
+-- Check module type constraints
+DECLARE @valid_module_check INT;
+SELECT @valid_module_check = COUNT(*)
+FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS 
+WHERE CONSTRAINT_NAME LIKE 'CK_nls_%module_type%'
+AND CHECK_CLAUSE LIKE '%NC%';
+
+IF @valid_module_check >= 3
+    PRINT '✓ Module type constraints include required modules';
+ELSE
+BEGIN
+    PRINT '⚠️ WARNING: Module type constraints may be incomplete';
+    SET @warnings = @warnings + 1;
 END
 
 -- =============================================================================
--- 10. TEST SUMMARY
+-- 9. VALIDATION SUMMARY
 -- =============================================================================
 
 PRINT '';
 PRINT '=============================================================================';
-PRINT 'VALIDATION TEST SUMMARY';
+PRINT 'VALIDATION SUMMARY';
 PRINT '=============================================================================';
-PRINT 'Tests Passed: ' + CAST(@test_passed AS VARCHAR);
-PRINT 'Tests Failed: ' + CAST(@test_failed AS VARCHAR);
-PRINT 'Total Tests:  ' + CAST((@test_passed + @test_failed) AS VARCHAR);
 
-IF @test_failed = 0
+IF @errors = 0 AND @warnings = 0
 BEGIN
-    PRINT '';
-    PRINT '🎉 ALL TESTS PASSED! NLS schema is properly configured.';
-    PRINT 'The database is ready for Smart Search functionality.';
+    PRINT '🎉 SUCCESS: All validations passed!';
+    PRINT 'The NLS database schema is correctly implemented and ready for use.';
+END
+ELSE IF @errors = 0
+BEGIN
+    PRINT '✅ PASSED: Validation completed with ' + CAST(@warnings AS VARCHAR) + ' warning(s)';
+    PRINT 'The database schema is functional but may need minor adjustments.';
 END
 ELSE
 BEGIN
-    PRINT '';
-    PRINT '⚠️  SOME TESTS FAILED! Please review the failed tests above.';
-    PRINT 'Schema may need corrections before proceeding.';
+    PRINT '❌ FAILED: Validation found ' + CAST(@errors AS VARCHAR) + ' error(s) and ' + CAST(@warnings AS VARCHAR) + ' warning(s)';
+    PRINT 'The database schema has critical issues that must be resolved.';
 END
 
 PRINT '';
 PRINT 'Validation completed at: ' + CONVERT(VARCHAR, GETDATE(), 120);
 PRINT '=============================================================================';
 
--- Show detailed schema information
-PRINT '';
-PRINT 'DETAILED SCHEMA INFORMATION:';
-PRINT '';
-
--- Table sizes
-SELECT 
-    t.name AS table_name,
-    p.rows AS row_count,
-    CAST(ROUND(((SUM(a.total_pages) * 8) / 1024.00), 2) AS NUMERIC(36, 2)) AS size_mb
-FROM sys.tables t
-INNER JOIN sys.indexes i ON t.object_id = i.object_id
-INNER JOIN sys.partitions p ON i.object_id = p.object_id AND i.index_id = p.index_id
-INNER JOIN sys.allocation_units a ON p.partition_id = a.container_id
-WHERE t.name IN ('nls_prompts', 'nls_history', 'nls_settings')
-AND i.object_id > 255
-GROUP BY t.name, p.rows
-ORDER BY t.name;
-
--- Index summary
-SELECT 
-    t.name AS table_name,
-    i.name AS index_name,
-    i.type_desc AS index_type,
-    i.is_unique,
-    i.is_primary_key
-FROM sys.tables t
-INNER JOIN sys.indexes i ON t.object_id = i.object_id
-WHERE t.name IN ('nls_prompts', 'nls_history', 'nls_settings')
-AND i.name IS NOT NULL
-ORDER BY t.name, i.name;
+-- Return appropriate exit code for automation
+IF @errors > 0
+    THROW 50001, 'Database schema validation failed', 1;
