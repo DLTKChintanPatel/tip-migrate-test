@@ -4837,7 +4837,9 @@ public class ComplaintHandlingService {
             if (req.isIsCreateApprovalGroup()) {
                 reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getGroupId(), "", isProcessing);
             } else {
-                reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "", isProcessing);
+                String assignTo = !isNullorEmpty(chRecord.getChWhoResp()) ? 
+                                chRecord.getChWhoResp() : chRecord.getChAuthor();
+                reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, assignTo, "", isProcessing);
             }
         }
     }
