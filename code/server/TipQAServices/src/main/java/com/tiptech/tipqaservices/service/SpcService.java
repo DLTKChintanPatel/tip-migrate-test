@@ -362,7 +362,7 @@ public class SpcService {
         businessUnits.add(businessUnit);
         SpcSession session = spcDAO.getSession(businessUnit, sessionSn);
         SpcCriteria criterion = null;
-        if (request.getCritType() != null && "S".equals(request.getCritType())) {
+        if (request.getCritType() == null || "S".equals(request.getCritType())) {
             criterion = spcDAO.getCriteria(businessUnit, request.getCritSn());
         }
         if (isNull(criterion)) {
@@ -381,11 +381,7 @@ public class SpcService {
                 long critSn = criterion.getCritSn();
                 spcDAO.registerNumResult(businessUnit, sessionSn, critSn, measure);
                 List<SpcSession> allSessions;
-                if (!isNullorEmpty(criterion.getPartNumber())) {
-                    allSessions = spcDAO.listSessions(businessUnits, null, criterion.getPartNumber(), criterion.getPartRevision(), criterion.getOperationCode(), 25);
-                } else {
-                    allSessions = spcDAO.listSessions(businessUnits, null, session.getPartNumber(), session.getPartRevision(), session.getOperationCode(), 25);
-                }
+                allSessions = spcDAO.listSessions(businessUnits, null, session.getPartNumber(), session.getPartRevision(), session.getOperationCode(), 25);
                 List<List<SpcNumResult>> numResultSubgroups = new ArrayList<>();
                 for (SpcSession aSession : allSessions) {
                     if ("T".equals(setup.getSkipObviousOut()) && !isNull(setup.getMaxMinFactor()) && sessionSn == aSession.getSessionSn() && !isNull(criterion.getTarget())) {
