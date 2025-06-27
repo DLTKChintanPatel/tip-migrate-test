@@ -12068,6 +12068,10 @@ export class AngularDataService {
         return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForRoutingScreenMassUpdate', params);
     }
 
+     getRoutingListWithPagination(params: RoutingListRequestDTO) {
+      return this.doPut<RoutingListResponseDTO>('getRoutingListWithPagination', params);
+  }
+
     getWoOpStepRelForWorkInstrcutionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('getWoOpStepRelForWorkInstrcutionMassUpdate', params);
     }
@@ -13609,5 +13613,13 @@ saveOrUpdateAccessControlModule(params) {
 
     getLatestManufacturingPlan(params: ManufacturingPlanRequestDTO) {
         return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/getLatestManufacturingPlan', params);
+    }
+
+    getLoginIdListWithPagination(params: FindFormLoginIdRequestDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdListWithPagination', params).pipe(map(response => response.body));
+    }
+    
+    findCustomElementsPagination(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElementsPagination', params).pipe(map(response => response.body));
     }
 }

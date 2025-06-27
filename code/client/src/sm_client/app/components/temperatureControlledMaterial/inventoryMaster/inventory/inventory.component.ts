@@ -46,6 +46,7 @@ import { TCMTransactionUpdateLocationCodeDTO } from 'src/sm_client/app/common/da
 import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
 import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { PartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -1133,24 +1134,25 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         if (!this.record.poNumber || this.record.receiverNumber || this.record.workOrder) {
             return;
         }
-        let params: FindFormPoListRequestDTO = {
+        let params: PartNumberRequestDTO = {
             "poNumber":      this.record.poNumber.toUpperCase(),
-            "releaseNumber": this.record.poReleaseNum as number,
-            "poLineNumber":  this.record.poLine,
+            "releaseNum":    this.record.poReleaseNum as number,
+            "poLine":        this.record.poLine,
             "businessUnit":  this.userData.businessUnit,
         };
-        this.tipSharedService.angularDataService
-            .getPoNumberList(params)
+        this.inventoryService
+            .validatePO(params)
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.poLineItemList && data.poLineItemList.length) {
-                    this.record.poNumber = data.poLineItemList[0].poNumber;
-                    this.record.partNumber = data.poLineItemList[0].partNumber;
-                    this.record.siteCode = data.poLineItemList[0].siteCode;
-                    this.record.supplier = data.poLineItemList[0].supplier;
-                    this.record.poLine = data.poLineItemList[0].poLine;
-                    this.record.poReleaseNum = data.poLineItemList[0].releaseNum;
+                    this.updateSupplierAndSitecode();
+                } else if (!isNullOrEmptyZeroAsNotNull(data.supplier)) {
+                    this.record.poNumber = data.poNumber;
+                    this.record.partNumber = data.partNumber;
+                    this.record.siteCode = data.siteCode;
+                    this.record.supplier = data.supplier;
+                    this.record.poLine = data.poLine;
+                    this.record.poReleaseNum = data.releaseNum;
                     this.getAdditionalPartDataAndSuplierName();
                 } else {
                     this.clearPoRelatedData();
@@ -1776,5 +1778,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         } else {
             this.getSupplierName(this.record.supplier);
         }
+    }
+
+    updateSupplierAndSitecode() {
+        this.record.siteCode = "";
+        this.record.supplier = "";
     }
 }

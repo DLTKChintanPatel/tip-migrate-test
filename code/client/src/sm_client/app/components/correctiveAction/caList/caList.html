@@ -19,8 +19,13 @@
     <div class="white-bk">
         <div class="row">
             <div class='col-xs-12'>
-                <tip-grid [gridContainer]="caListGridContainer" [gridConfig]="caListGridConfig"
-                    [results]="caListGridData" [stateGenericName]="caListConfigGenericName" [gridHelper]="caListGridHelper"
+                <tip-grid 
+                    [gridContainer]="caListGridContainer" 
+                    [gridConfig]="caListGridConfig"
+                    [results]="caListGridCustomStore" 
+                    [stateGenericName]="caListConfigGenericName" 
+                    [gridHelper]="caListGridHelper"
+                    [currentGridState]="domain.gridStateInfo"
                     [lang]="vari[0]">
                 </tip-grid>
             </div>

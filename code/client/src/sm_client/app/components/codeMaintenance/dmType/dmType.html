@@ -11,7 +11,8 @@
                         <button id='dmTypeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         <button id='dmTypeButton5' class="btn" title="New" [disabled]="isCreateNewDisabled()" (click)="createNewDMType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                         <button id='dmTypeButton6' class="btn" title="Delete" [disabled]="isDeleteDisabled()" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                        <button id='dmTypeButton7' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='dmTypeButton7' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly || (domain.dmType.businessUnit !=
+                            userData.businessUnit)" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button id='dmTypeButton8' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
                     </div>
                 </div>

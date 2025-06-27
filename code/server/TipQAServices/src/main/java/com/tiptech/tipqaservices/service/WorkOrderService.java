@@ -1882,28 +1882,6 @@ public class WorkOrderService {
                 specialList.add(iDto);
             }
 
-
-//            for (SnSpecInstructions inst : iList) {
-//                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
-//                PropertyHelper.copyProperties(inst, iDto);
-//                Long mtsn = inst.getSpecInstMtsn();
-//                if ( mtsn != null && mtsn > 0) {
-//                    memoReq.setMtsn(mtsn);
-//                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-//                    iDto.setInstText(memo.getMemoHtml());
-//                    if ( memo != null ) {
-//                        String memoText = memo.getMemoHtml();
-//                        if ( StringUtils.isNotEmpty(memoText) ) {
-//                            //memoText = "<html><body>" + memoText + "</body></html>";
-//                            String baseName = "SN" + Long.toString(mtsn);
-//                            memoText = "<html><body>" + conversionUtility.replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
-//                            Image image = conversionUtility.htmlToPng(memoText, 900, 600);
-//                            iDto.setInstImage(image);
-//                        }
-//                    }
-//                }
-//                specialList.add(iDto);
-//            }
             dto.setInstList(specialList);
             workOrderInstDetailList.add(dto);
         }
