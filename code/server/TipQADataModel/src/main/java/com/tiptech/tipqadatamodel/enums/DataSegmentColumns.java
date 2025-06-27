@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public enum DataSegmentColumns {
-    gUiElementsPk(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "G_UI_ELEMENTS_PK")),
+    guiElementsPk(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "G_UI_ELEMENTS_PK")),
     elementId(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "ELEMENT_ID")),
     label(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "LABEL")),
     elementType(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "ELEMENT_TYPE")),
