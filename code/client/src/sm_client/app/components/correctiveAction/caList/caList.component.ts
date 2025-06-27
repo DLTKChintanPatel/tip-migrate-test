@@ -525,7 +525,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     } else {
                         // Only clear selected row if we're not restoring selection and not currently in restoration process
                         if (!this.isRestoringSelection) {
-                            this.domain.setSelectedListRow(null);
+                            //this.domain.setSelectedListRow(null);
                         }
                     }
                     this.caPwadmin = data.body.caPwadmin;
