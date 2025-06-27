@@ -1,0 +1,165 @@
+<div class="smart-search-container">
+  <!-- Main Search Form -->
+  <form [formGroup]="searchForm" (ngSubmit)="onSubmit()" class="search-form">
+    <div class="search-input-container">
+      <!-- Main Input Field -->
+      <div class="input-group">
+        <textarea
+          formControlName="question"
+          [placeholder]="placeholder"
+          [disabled]="disabled"
+          class="search-input"
+          [class.error]="isQuestionInvalid"
+          rows="2"
+          (keydown.ctrl.enter)="onSubmit()"
+          (keydown.meta.enter)="onSubmit()">
+        </textarea>
+        
+        <!-- Clear Button -->
+        <button
+          type="button"
+          class="clear-btn"
+          *ngIf="questionControl?.value"
+          (click)="clearSearch()"
+          [disabled]="disabled">
+          <i class="icon-close"></i>
+        </button>
+      </div>
+
+      <!-- Character Counter -->
+      <div class="character-counter" [class.near-limit]="isNearLimit">
+        {{ characterCount }} / {{ maxQueryLength }}
+      </div>
+
+      <!-- Validation Error -->
+      <div class="error-message" *ngIf="isQuestionInvalid">
+        {{ questionErrorMessage }}
+      </div>
+    </div>
+
+    <!-- Action Buttons Row -->
+    <div class="action-row">
+      <div class="left-actions">
+        <!-- History Button -->
+        <button
+          type="button"
+          class="action-btn history-btn"
+          *ngIf="showHistory && userId"
+          (click)="toggleHistoryPanel()"
+          [class.active]="showHistoryPanel"
+          [disabled]="disabled">
+          <i class="icon-history"></i>
+          History
+        </button>
+
+        <!-- Examples Button -->
+        <button
+          type="button"
+          class="action-btn examples-btn"
+          *ngIf="showExamples"
+          (click)="toggleExamplesPanel()"
+          [class.active]="showExamplesPanel"
+          [disabled]="disabled">
+          <i class="icon-lightbulb"></i>
+          Examples
+        </button>
+
+        <!-- Cache Toggle -->
+        <label class="cache-toggle" *ngIf="enableCache">
+          <input type="checkbox" formControlName="useCache" [disabled]="disabled">
+          <span class="checkmark"></span>
+          Use Cache
+        </label>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="right-actions">
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="!canSubmit"
+          [class.loading]="isLoading">
+          <span *ngIf="!isLoading">
+            <i class="icon-search"></i>
+            Search
+          </span>
+          <span *ngIf="isLoading" class="loading-spinner">
+            <i class="icon-spinner"></i>
+            Processing...
+          </span>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Messages -->
+  <div class="messages" *ngIf="errorMessage || successMessage">
+    <div class="error-banner" *ngIf="errorMessage">
+      <i class="icon-alert"></i>
+      {{ errorMessage }}
+    </div>
+    <div class="success-banner" *ngIf="successMessage">
+      <i class="icon-check"></i>
+      {{ successMessage }}
+    </div>
+  </div>
+
+  <!-- Response Info -->
+  <div class="response-info" *ngIf="lastResponse && responseInfo">
+    <small>{{ responseInfo }}</small>
+  </div>
+
+  <!-- History Panel -->
+  <div class="panel history-panel" *ngIf="showHistoryPanel">
+    <div class="panel-header">
+      <h4>Recent Queries</h4>
+      <button type="button" class="close-panel-btn" (click)="showHistoryPanel = false">
+        <i class="icon-close"></i>
+      </button>
+    </div>
+    <div class="panel-content">
+      <div class="history-list" *ngIf="history.length > 0">
+        <div
+          class="history-item"
+          *ngFor="let item of history; trackBy: trackByHistoryId"
+          (click)="selectHistoryItem(item)">
+          <div class="history-question">{{ item.question }}</div>
+          <div class="history-meta">
+            <span class="date">{{ item.logDate | date:'short' }}</span>
+            <span class="module">{{ item.moduleType }}</span>
+            <span class="tokens" *ngIf="item.totalTokens">{{ item.totalTokens }} tokens</span>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" *ngIf="history.length === 0">
+        <i class="icon-history"></i>
+        <p>No recent queries found</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Examples Panel -->
+  <div class="panel examples-panel" *ngIf="showExamplesPanel">
+    <div class="panel-header">
+      <h4>Example Queries</h4>
+      <button type="button" class="close-panel-btn" (click)="showExamplesPanel = false">
+        <i class="icon-close"></i>
+      </button>
+    </div>
+    <div class="panel-content">
+      <div class="examples-list" *ngIf="exampleQueries.length > 0">
+        <div
+          class="example-item"
+          *ngFor="let example of exampleQueries; trackBy: trackByExample"
+          (click)="selectExample(example)">
+          <i class="icon-quote"></i>
+          {{ example }}
+        </div>
+      </div>
+      <div class="empty-state" *ngIf="exampleQueries.length === 0">
+        <i class="icon-lightbulb"></i>
+        <p>No examples available</p>
+      </div>
+    </div>
+  </div>
+</div>
