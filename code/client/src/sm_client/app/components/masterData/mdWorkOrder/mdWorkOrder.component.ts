@@ -155,6 +155,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.domain.dispatchEvent('WORK_ORDER_CREATE');
         this.navigateToWorkOrderTab();
         this.domain.recordEdited = true;
+        this.domain.isGridUninitializedAfterRecordCreation = true
 
     }
 
@@ -171,20 +172,24 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                         let warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                         let deletedWorkOrder = this.domain.selectedListRow.workOrder;
                         let index = this.domain.originalGridData.indexOf(this.domain.selectedListRow);
                         if (index >= 0) {
                             this.domain.originalGridData.splice(index, 1);
                         }
                         this.domain.currentGridResults.splice(this.domain.currentWoRecordIndex, 1);
-                        if (this.domain.currentGridResults.length == 0) {
-                            this.domain.currentWoRecordIndex = -1;
-                        } else if (this.domain.currentWoRecordIndex == this.domain.currentGridResults.length) {
-                            this.domain.currentWoRecordIndex--;
-                        }
-
-                        //this.selectWoGridRow(this.domain.currentWoRecordIndex);
-
-                        this.navigateToListTab();
+                       if (this.domain.currentGridResults.length == 0) {
+                              this.domain.currentWoRecordIndex = -1;
+                              this.domain.selectedListRow = {};
+                          } else {
+                              if (this.domain.currentWoRecordIndex >= this.domain.currentGridResults.length) {
+                                  this.domain.currentWoRecordIndex = 0;
+                              }
+                              this.selectWoGridRow(this.domain.currentWoRecordIndex);
+                          }
+                          this.domain.setDeletionPerformed(true, deletedWorkOrder);
+                          this.domain.dispatchEvent('RELOAD_WO_LIST');
+                          this.navigateToListTab();
                     }
                 });
         } else {
@@ -325,17 +330,17 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
 
-    // selectWoGridRow(index: number): void {
-    //     if (index > -1) {
-    //         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.domain.currentWoRecordIndex);
-    //     } else {
-    //         this.domain.selectedListRow = {};
-    //     }
-    // }
+    selectWoGridRow(index: number): void {
+        if (index > -1) {
+            this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentWoRecordIndex]);
+        } else {
+            this.domain.selectedListRow = {};
+        }
+    }
 
     setCurrentRecord(rowData: WorkOrderQueryResultMod): void {
         $log.info("setSelectedWorkOrderData");
-        //this.domain.currentWoRecordIndex = rowIndex;
+        this.domain.currentWoRecordIndex = this.domain.currentWoRecordIndex;
         this.domain.selectedListRow = rowData;
         this.domain.setSelectedListRow(rowData);
         this.domain.dispatchEvent('WO_RECORD_CHANGED');

@@ -189,6 +189,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     */
                     if(!processingToNextState) {
                         this.domain.dispatchEvent('CA_RECORD_CHANGED');
+                        // Set domain restoration flag for next list tab visit
+                        this.domain.setNeedsSelectionRestoration('record_navigation');
                     }
                     this.setCaTypeAllowEdit();
                     resolve(true);

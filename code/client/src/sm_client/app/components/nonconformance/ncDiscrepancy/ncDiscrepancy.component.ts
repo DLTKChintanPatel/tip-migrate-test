@@ -146,10 +146,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.loginIdFindForm.componentSetter(element);
     }
 
-    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
-    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
-        this.ncTypeListModal.componentSetter(element);
-    }
 
     stateName: string;
     stateParams: StateParams;
@@ -2309,7 +2305,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal(): void {
-        this.ncTypeListModal.loadComponent().then((element) => {
+        this.domain.ncTypeListModal.loadComponent().then((element) => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
                 "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
