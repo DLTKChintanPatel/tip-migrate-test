@@ -169,7 +169,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
 
     performQuery() {
         const params = [
-            null, // segmentName
+            this.segmentName,
             this.segmentTypeId,
             this.appliesToOperation,
             this.appliesToAM,
