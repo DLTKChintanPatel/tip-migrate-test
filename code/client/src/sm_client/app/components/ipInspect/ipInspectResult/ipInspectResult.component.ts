@@ -55,6 +55,7 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dat
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -1746,9 +1747,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                             if (!spcCritSnMap.has(result.spcCritSn)) {
                                 promises.push(this.initializeSpcSession(result));
-                                spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
+                                spcCritSnMap.set(result.spcCritSn, {
+                                    "critType": result.critType,
+                                    "measures": [result.measure]
+                                });
                             } else {
-                                spcCritSnMap.get(result.spcCritSn).push(result.measure);
+                                spcCritSnMap.get(result.spcCritSn).measures.push(result.measure);
                             }
                         }
                     }
@@ -1759,8 +1763,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             sessionMap.set(session.spcCritSn, session.sessionSn);
                         }
                         let promises1 = [];
-                        spcCritSnMap.forEach((measures, spcCritSn) => {
-                            promises1.push(this.actuallySubmitSpcData(spcCritSn, sessionMap.get(spcCritSn), measures));
+                        spcCritSnMap.forEach((data, spcCritSn) => {
+                            promises1.push(this.actuallySubmitSpcData(
+                                spcCritSn,
+                                sessionMap.get(spcCritSn),
+                                data.measures,
+                                data.critType
+                            ));
                         });
                         Promise.all(promises1).then(() => {
                             resolve(true);
@@ -1804,12 +1813,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         });
     }
 
-    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[]) {
+    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[], critType: string) {
         return new Promise((resolve, reject) => {
-            let params = {
+            let params: SpcNumResultsRegisterRequestDTO = {
                 "sessionSn":    sessionSn,
                 "critSn":       critSn,
                 "measures":     measures,
+                "critType":     critType,
                 "businessUnit": this.inspectionData.ipRec.businessUnit,
             };
             this.ipInspectResultService.registerSpcNumResults(params).subscribe(data => {
