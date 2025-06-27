@@ -1,53 +1,47 @@
 -- =============================================================================
--- TIP Natural Language Search (NLS) Database Migration Script
--- Version: V1__Create_NLS_Tables.sql
--- Purpose: Creates database tables for Smart Search functionality
--- Database: SQL Server
--- Author: Database Architecture Agent
--- Created: $(date)
+-- TIP Natural Language Search (NLS) Database Migration
+-- Version: 1.0
+-- Description: Creates tables and indexes for Smart Search functionality
+-- Author: Agent 7 - Configuration & Testing Agent
+-- Date: 2025-06-27
 -- =============================================================================
 
--- Set options for proper SQL Server handling
-SET ANSI_NULLS ON;
-SET QUOTED_IDENTIFIER ON;
-GO
+-- Drop tables if they exist (for clean re-run during development)
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[nls_history]') AND type in (N'U'))
+    DROP TABLE [dbo].[nls_history];
 
--- Begin transaction to ensure atomicity
-BEGIN TRANSACTION;
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[nls_settings]') AND type in (N'U'))
+    DROP TABLE [dbo].[nls_settings];
 
-BEGIN TRY
-    PRINT 'Starting NLS Database Migration V1...';
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[nls_prompts]') AND type in (N'U'))
+    DROP TABLE [dbo].[nls_prompts];
+
+-- =============================================================================
+-- NLS Prompts Table
+-- Stores system prompts for AI processing by module type
+-- =============================================================================
+CREATE TABLE [dbo].[nls_prompts] (
+    [prompt_id] BIGINT IDENTITY(1,1) NOT NULL,
+    [module_type] VARCHAR(10) NOT NULL,
+    [prompt_text] NVARCHAR(MAX) NOT NULL,
+    [is_active] BIT NOT NULL DEFAULT 1,
+    [created_at] DATETIME2(7) NOT NULL DEFAULT GETDATE(),
+    [created_by] BIGINT NULL,
+    [modified_at] DATETIME2(7) NULL,
+    [modified_by] BIGINT NULL,
     
-    -- =============================================================================
-    -- 1. CREATE NLS_PROMPTS TABLE
-    -- Purpose: Stores system prompts for AI processing by module type
-    -- =============================================================================
-    
-    PRINT 'Creating nls_prompts table...';
-    
-    CREATE TABLE nls_prompts (
-        prompt_id BIGINT IDENTITY(1,1) PRIMARY KEY,
-        module_type VARCHAR(10) NOT NULL,
-        prompt_text NVARCHAR(MAX) NOT NULL,
-        is_active BIT NOT NULL DEFAULT 1,
-        created_at DATETIME2 NOT NULL DEFAULT GETDATE(),
-        created_by BIGINT NULL,
-        modified_at DATETIME2 NOT NULL DEFAULT GETDATE(),
-        modified_by BIGINT NULL,
-        
-        -- Constraints
-        CONSTRAINT ck_nls_prompts_module_type CHECK (
-            module_type IN ('NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI')
-        ),
-        CONSTRAINT ck_nls_prompts_prompt_text_not_empty CHECK (LEN(prompt_text) > 0)
-    );
-    
-    -- Performance indexes for nls_prompts
-    CREATE INDEX idx_nls_prompts_module_active ON nls_prompts(module_type, is_active) 
-        INCLUDE (prompt_text, created_at);
-    CREATE INDEX idx_nls_prompts_created_at ON nls_prompts(created_at DESC);
-    
-    PRINT 'nls_prompts table created successfully.';
+    CONSTRAINT [PK_nls_prompts] PRIMARY KEY CLUSTERED ([prompt_id] ASC),
+    CONSTRAINT [CK_nls_prompts_module_type] CHECK ([module_type] IN (
+        'NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 
+        'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI'
+    )),
+    CONSTRAINT [CK_nls_prompts_prompt_text] CHECK (LEN([prompt_text]) > 0)
+);
+
+-- Index for fast lookup by module type and active status
+CREATE NONCLUSTERED INDEX [IX_nls_prompts_module_active] 
+ON [dbo].[nls_prompts] ([module_type] ASC, [is_active] ASC)
+INCLUDE ([prompt_text], [created_at]);
     
     -- =============================================================================
     -- 2. CREATE NLS_HISTORY TABLE  
