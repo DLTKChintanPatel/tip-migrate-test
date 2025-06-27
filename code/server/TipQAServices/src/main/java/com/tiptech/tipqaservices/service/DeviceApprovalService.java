@@ -688,8 +688,8 @@ public class DeviceApprovalService {
 
         // Similar to where we call:  TSnReports.FillNcSerialData
         List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, showAllNcViewConfig, snSetup, isFromException);
-        logger.debug("DEBUG checkNonconforms - NC List size: " + (nonconformList != null ? nonconformList.size() : 0));
-        logger.debug("DEBUG checkNonconforms - Parameters: showAllNcViewConfig=" + showAllNcViewConfig + ", isFromException=" + isFromException);
+        logger.trace("DEBUG checkNonconforms - NC List size: " + (nonconformList != null ? nonconformList.size() : 0));
+        logger.trace("DEBUG checkNonconforms - Parameters: showAllNcViewConfig=" + showAllNcViewConfig + ", isFromException=" + isFromException);
         
         for(DeviceApprovalNonconformDTO nonconform : nonconformList) {
             logger.debug("Processing Non conformance : " + nonconform);
