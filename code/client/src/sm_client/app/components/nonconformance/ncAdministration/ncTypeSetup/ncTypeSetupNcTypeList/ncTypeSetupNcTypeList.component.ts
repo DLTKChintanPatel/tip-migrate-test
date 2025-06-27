@@ -108,7 +108,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                         }).map(x => x.typeCode);
                         this.domain.childNcTypeNameList.unshift(""); 
                         if (!listNullOrEmpty(this.ncTypeListGridData)) {
-                            if(isNullOrEmpty(this.domain.ncType)) {
+                            if(isObjectNullOrEmpty(this.domain.ncType)) {
                                 this.domain.ncType = this.ncTypeListGridData[0];
                             }
 							this.changeSelectedRow();
