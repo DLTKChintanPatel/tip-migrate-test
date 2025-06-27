@@ -67,6 +67,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
+    oldPartNumber: string;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -762,7 +763,42 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.rskDrawNum = rec.drawingNumber;
             this.rskRecord.planner = rec.partPlanner;
             this.rskRecord.rskBuyer = rec.partBuyer;
+            
+            // Add custom data flow logic
+           if(rec.partNumber != this.oldPartNumber)  {
+            this.handleFlowableCustomElementFromItemMaster(rec.partNumber);
+           }
         }
+    }
+
+    handleFlowableCustomElementFromItemMaster(partNumber: string): void {
+        let params = {
+            "partNumber": partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        
+        this.changeManagementService.getItemMaster(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.itemMaster && data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                this.flowItemMasterCustomDataToRskRec(data.flowableCustomElements);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToRskRec(flowableCustomElementsData: any[]): void {
+        // Transform the data to match RskCustomData format expected by parent method
+        const rskCustomDataArray: any[] = flowableCustomElementsData.map(customElement => ({
+            elementId: customElement.elementId,
+            textValue: customElement.textValue,
+            numberValue: customElement.numberValue,
+            dateValue: customElement.dateValue,
+            textMtsn: customElement.textMtsn,
+            attachmentGrp: customElement.attachmentGrp
+        }));
+        
+        this.assignCustomDataToElement(rskCustomDataArray);
     }
 
     
@@ -930,6 +966,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 if (data.body.itemMaster) {
                     this.partInfoFromItemMaster(data.body.itemMaster);
                 }
+                this.oldPartNumber = partNumber;
             });
         }
         return Promise.resolve();
@@ -960,6 +997,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .then(() => this.dataModified());
         } else {
             this.partInfoFromItemMaster({});
+            this.oldPartNumber = this.rskRecord.rskPn;
         }
     }
 
