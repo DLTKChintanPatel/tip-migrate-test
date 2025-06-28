@@ -284,6 +284,28 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.domain.qfQuery = null;
     }
 
+    onSmartSearchResult(result: any): void {
+        console.log('Smart search result:', result);
+        
+        // Use the existing queryNc method with the AI-generated parameters
+        this.queryNc({
+            params: result.params,
+            querySource: result.querySource || 'NLS'
+        });
+        
+        // Optionally show a success message
+        if (result.fromCache) {
+            console.log('Results loaded from cache');
+        }
+    }
+
+    onSmartSearchError(error: string): void {
+        console.error('Smart search error:', error);
+        
+        // Show user-friendly error message using the existing notification system
+        this.notificationService.showNotification(error, 'error');
+    }
+
     getNcTypeKeyList(): void {
         this.nonconformanceService.getNcTypeList()
             .subscribe(data => {

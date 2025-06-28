@@ -13606,4 +13606,22 @@ saveOrUpdateAccessControlModule(params) {
     getLatestManufacturingPlan(params: ManufacturingPlanRequestDTO) {
         return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/getLatestManufacturingPlan', params);
     }
+
+    /**
+     * Perform natural language search
+     * @param request - The natural language search request
+     * @returns Observable containing the search response
+     */
+    nlsSearch(request: any): Observable<any> {
+        return this.doPut<any>('nls/search', request);
+    }
+
+    /**
+     * Get NLS query history for user
+     * @param params - Parameters including userId and moduleType
+     * @returns Observable containing the user's query history
+     */
+    nlsHistory(params: any): Observable<any> {
+        return this.doGet<any>('nls/history', params);
+    }
 }

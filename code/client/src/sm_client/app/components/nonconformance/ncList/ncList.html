@@ -15,6 +15,17 @@
                 </div>
             </div>
             <div [hidden]="domain.isShopFloorNc">
+                <!-- Smart Search Component -->
+                <div class="col-md-12 mb-3">
+                    <tip-smart-search 
+                        [lang]="vari[0]" 
+                        [moduleType]="'NC'"
+                        [placeholder]="vari[0].SMART_SEARCH_PLACEHOLDER || 'Ask about nonconformances in plain English...'"
+                        (searchResult)="onSmartSearchResult($event)"
+                        (searchError)="onSmartSearchError($event)">
+                    </tip-smart-search>
+                </div>
+                
                 <div id="QueryParentId">
                     <tip-query-builder 
                         [queryBuilderConfig]="queryArg" [lang]='vari[0]' [quickFindQuery]="domain.qfQuery"
