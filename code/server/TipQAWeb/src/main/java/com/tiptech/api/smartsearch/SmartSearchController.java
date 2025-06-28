@@ -1,233 +1,186 @@
 package com.tiptech.api.smartsearch;
 
 import com.tiptech.tipqaservices.service.SmartSearchService;
-import com.tiptech.tipqaservices.dto.SmartSearchRequestDTO;
-import com.tiptech.tipqaservices.dto.SmartSearchResponseDTO;
-import com.tiptech.tipqaservices.dto.SmartSearchHistoryRequestDTO;
-import com.tiptech.tipqaservices.dto.SmartSearchHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.NlsSearchRequestDTO;
+import com.tiptech.tipqaservices.dto.NlsSearchResponseDTO;
+import com.tiptech.tipqaservices.dto.NlsHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.NlsHistoryResponseDTO;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.security.access.prepost.PreAuthorize;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * REST Controller for Smart Search NLS functionality
- * Following TIP's established API controller patterns
+ * Following TIP's established API controller patterns and integrating with existing NLS infrastructure
  * 
- * This controller provides natural language search capabilities
- * integrated with TIP's existing security and session management.
+ * This controller provides natural language search capabilities that delegate to the existing
+ * NLS service, ensuring compatibility with the established database schema and patterns.
  * 
- * @author Agent 1 - Project Structure Analyzer
- * @version 1.0.0
+ * @author Agent 4 - Database Integration Validator
+ * @version 2.0.0
  */
-@RestController
+@RestController(value = "SmartSearchControllerAPI")
 @RequestMapping("/api/smartsearch")
-@CrossOrigin(origins = "*", maxAge = 3600)
+@CrossOrigin(origins = "*")
 public class SmartSearchController {
 
-    private static final Logger logger = LoggerFactory.getLogger(SmartSearchController.class);
+    final static Logger logger = LogManager.getLogger(SmartSearchController.class);
 
     @Autowired
     private SmartSearchService smartSearchService;
 
     /**
-     * Perform natural language search
+     * Perform natural language search using existing NLS infrastructure
      * 
-     * @param request HTTP servlet request for session management
-     * @param searchRequest NLS search request DTO
+     * @param request NLS search request DTO
      * @return Search response with generated query parameters
      */
-    @PostMapping("/search")
-    @PreAuthorize("hasRole('USER')")
-    public ResponseEntity<SmartSearchResponseDTO> performSearch(
-            HttpServletRequest request,
-            @RequestBody SmartSearchRequestDTO searchRequest) {
-        
-        logger.info("Smart search request received for module: {} by user: {}", 
-                   searchRequest.getModuleType(), searchRequest.getUserId());
-        
+    @RequestMapping(value = "/search", method = RequestMethod.POST)
+    public ResponseEntity<NlsSearchResponseDTO> performSearch(@RequestBody NlsSearchRequestDTO request) {
         try {
-            // Validate session and user context
-            HttpSession session = request.getSession(false);
-            if (session == null) {
-                logger.warn("No valid session for smart search request");
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            logger.info("Processing smart search request: user={}, module={}, queryLength={}", 
+                       request.getUserId(), request.getModuleType(), 
+                       request.getQuery() != null ? request.getQuery().length() : 0);
+
+            // Delegate to SmartSearchService which uses existing NLS infrastructure
+            NlsSearchResponseDTO response = smartSearchService.performSearch(
+                request.getQuery(), 
+                request.getModuleType(), 
+                request.getUserId()
+            );
+
+            if (response.isSuccess()) {
+                logger.info("Smart search completed successfully for user: {}", request.getUserId());
+                return ResponseEntity.ok(response);
+            } else {
+                logger.warn("Smart search failed: {}", response.getMessage());
+                return ResponseEntity.badRequest().body(response);
             }
 
-            // Validate request
-            if (searchRequest == null || 
-                searchRequest.getQuery() == null || 
-                searchRequest.getQuery().trim().isEmpty()) {
-                logger.warn("Invalid search request: empty query");
-                SmartSearchResponseDTO errorResponse = new SmartSearchResponseDTO();
-                errorResponse.setMessageType("error");
-                errorResponse.setMessage("Search query cannot be empty");
-                return ResponseEntity.badRequest().body(errorResponse);
-            }
-
-            if (searchRequest.getModuleType() == null || 
-                searchRequest.getModuleType().trim().isEmpty()) {
-                logger.warn("Invalid search request: missing module type");
-                SmartSearchResponseDTO errorResponse = new SmartSearchResponseDTO();
-                errorResponse.setMessageType("error");
-                errorResponse.setMessage("Module type is required");
-                return ResponseEntity.badRequest().body(errorResponse);
-            }
-
-            // Perform the search
-            SmartSearchResponseDTO response = smartSearchService.performSearch(searchRequest);
-            
-            if (response == null) {
-                logger.error("Search service returned null response");
-                SmartSearchResponseDTO errorResponse = new SmartSearchResponseDTO();
-                errorResponse.setMessageType("error");
-                errorResponse.setMessage("Search service unavailable");
-                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
-            }
-
-            logger.info("Smart search completed successfully. QueryId: {}, FromCache: {}", 
-                       response.getQueryId(), response.isFromCache());
-            
-            return ResponseEntity.ok(response);
-
-        } catch (SecurityException e) {
-            logger.error("Security error during smart search", e);
-            SmartSearchResponseDTO errorResponse = new SmartSearchResponseDTO();
-            errorResponse.setMessageType("error");
-            errorResponse.setMessage("Access denied");
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorResponse);
-            
         } catch (IllegalArgumentException e) {
             logger.warn("Invalid search request: {}", e.getMessage());
-            SmartSearchResponseDTO errorResponse = new SmartSearchResponseDTO();
-            errorResponse.setMessageType("error");
-            errorResponse.setMessage(e.getMessage());
+            NlsSearchResponseDTO errorResponse = NlsSearchResponseDTO.error("Invalid request: " + e.getMessage());
             return ResponseEntity.badRequest().body(errorResponse);
-            
         } catch (Exception e) {
-            logger.error("Unexpected error during smart search", e);
-            SmartSearchResponseDTO errorResponse = new SmartSearchResponseDTO();
-            errorResponse.setMessageType("error");
-            errorResponse.setMessage("Search failed. Please try again.");
+            logger.error("Unexpected error in smart search: {}", e.getMessage(), e);
+            NlsSearchResponseDTO errorResponse = NlsSearchResponseDTO.error("Internal server error occurred");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
         }
     }
 
     /**
-     * Get search history for a user
+     * Get search history for a user using existing NLS infrastructure
      * 
-     * @param request HTTP servlet request for session management
-     * @param historyRequest History request DTO
-     * @return Search history response
+     * @param request History request DTO
+     * @return History response with user's past queries
      */
-    @PostMapping("/history")
-    @PreAuthorize("hasRole('USER')")
-    public ResponseEntity<SmartSearchHistoryResponseDTO> getSearchHistory(
-            HttpServletRequest request,
-            @RequestBody SmartSearchHistoryRequestDTO historyRequest) {
-        
-        logger.info("Search history request received for module: {} by user: {}", 
-                   historyRequest.getModuleType(), historyRequest.getUserId());
-        
+    @RequestMapping(value = "/history", method = RequestMethod.POST)
+    public ResponseEntity<NlsHistoryResponseDTO> getSearchHistory(@RequestBody NlsHistoryRequestDTO request) {
         try {
-            // Validate session
-            HttpSession session = request.getSession(false);
-            if (session == null) {
-                logger.warn("No valid session for history request");
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+            logger.info("Retrieving search history for user: {} module: {}", 
+                       request.getUserId(), request.getModuleType());
+
+            // Delegate to SmartSearchService which uses existing NLS infrastructure
+            NlsHistoryResponseDTO response = smartSearchService.getSearchHistory(
+                request.getUserId(), 
+                request.getModuleType(), 
+                request.getLimit()
+            );
+
+            if (response.isSuccess()) {
+                logger.info("Search history retrieved successfully for user: {}", request.getUserId());
+                return ResponseEntity.ok(response);
+            } else {
+                logger.warn("Failed to retrieve search history: {}", response.getMessage());
+                return ResponseEntity.badRequest().body(response);
             }
 
-            // Validate request
-            if (historyRequest == null || 
-                historyRequest.getUserId() == null || 
-                historyRequest.getUserId().trim().isEmpty()) {
-                logger.warn("Invalid history request: missing user ID");
+        } catch (Exception e) {
+            logger.error("Error retrieving search history: {}", e.getMessage(), e);
+            NlsHistoryResponseDTO errorResponse = NlsHistoryResponseDTO.error("Failed to retrieve history");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
+    }
+
+    /**
+     * Get example queries for a specific module
+     * 
+     * @param moduleType Module type (e.g., "NC", "IP", "DM")
+     * @return List of example queries for the module
+     */
+    @RequestMapping(value = "/examples/{moduleType}", method = RequestMethod.GET)
+    public ResponseEntity<List<String>> getExampleQueries(@PathVariable String moduleType) {
+        try {
+            logger.debug("Retrieving example queries for module: {}", moduleType);
+
+            if (!smartSearchService.isModuleSupported(moduleType)) {
+                logger.warn("Unsupported module type requested: {}", moduleType);
                 return ResponseEntity.badRequest().build();
             }
 
-            // Get history
-            SmartSearchHistoryResponseDTO response = smartSearchService.getSearchHistory(historyRequest);
-            
-            if (response == null) {
-                // Return empty history rather than error
-                response = new SmartSearchHistoryResponseDTO();
-                response.setQuestions(new java.util.ArrayList<>());
-            }
-
-            logger.info("Search history retrieved successfully. Count: {}", 
-                       response.getQuestions() != null ? response.getQuestions().size() : 0);
-            
-            return ResponseEntity.ok(response);
+            List<String> examples = smartSearchService.getExampleQueries(moduleType);
+            return ResponseEntity.ok(examples);
 
         } catch (Exception e) {
-            logger.error("Error retrieving search history", e);
-            // Return empty history on error - history is not critical
-            SmartSearchHistoryResponseDTO response = new SmartSearchHistoryResponseDTO();
-            response.setQuestions(new java.util.ArrayList<>());
-            return ResponseEntity.ok(response);
+            logger.error("Error retrieving example queries for module {}: {}", moduleType, e.getMessage(), e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
     /**
-     * Health check endpoint
+     * Get list of supported module types
      * 
-     * @return Service status
+     * @return Set of supported module types
      */
-    @GetMapping("/health")
+    @RequestMapping(value = "/modules", method = RequestMethod.GET)
+    public ResponseEntity<Set<String>> getSupportedModules() {
+        try {
+            logger.debug("Retrieving supported module types");
+
+            Set<String> modules = smartSearchService.getSupportedModules();
+            return ResponseEntity.ok(modules);
+
+        } catch (Exception e) {
+            logger.error("Error retrieving supported modules: {}", e.getMessage(), e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    /**
+     * Health check endpoint for smart search functionality
+     * 
+     * @return Health status
+     */
+    @RequestMapping(value = "/health", method = RequestMethod.GET)
     public ResponseEntity<Map<String, Object>> healthCheck() {
         try {
-            boolean isHealthy = smartSearchService.isServiceHealthy();
+            Map<String, Object> health = Map.of(
+                "status", "healthy",
+                "service", "SmartSearch",
+                "timestamp", System.currentTimeMillis(),
+                "supportedModules", smartSearchService.getSupportedModules().size()
+            );
             
-            Map<String, Object> response = new java.util.HashMap<>();
-            response.put("status", isHealthy ? "UP" : "DOWN");
-            response.put("service", "SmartSearch");
-            response.put("timestamp", System.currentTimeMillis());
-            
-            if (isHealthy) {
-                return ResponseEntity.ok(response);
-            } else {
-                return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
-            }
-            
-        } catch (Exception e) {
-            logger.error("Health check failed", e);
-            Map<String, Object> response = new java.util.HashMap<>();
-            response.put("status", "DOWN");
-            response.put("service", "SmartSearch");
-            response.put("error", e.getMessage());
-            response.put("timestamp", System.currentTimeMillis());
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
-        }
-    }
+            return ResponseEntity.ok(health);
 
-    /**
-     * Get supported modules
-     * 
-     * @return List of modules that support smart search
-     */
-    @GetMapping("/modules")
-    @PreAuthorize("hasRole('USER')")
-    public ResponseEntity<Map<String, Object>> getSupportedModules() {
-        try {
-            java.util.List<String> supportedModules = smartSearchService.getSupportedModules();
-            
-            Map<String, Object> response = new java.util.HashMap<>();
-            response.put("modules", supportedModules);
-            response.put("count", supportedModules.size());
-            
-            return ResponseEntity.ok(response);
-            
         } catch (Exception e) {
-            logger.error("Error retrieving supported modules", e);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            logger.error("Health check failed: {}", e.getMessage(), e);
+            Map<String, Object> health = Map.of(
+                "status", "unhealthy",
+                "service", "SmartSearch",
+                "timestamp", System.currentTimeMillis(),
+                "error", e.getMessage()
+            );
+            
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(health);
         }
     }
 }

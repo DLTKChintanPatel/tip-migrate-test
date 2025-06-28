@@ -1,387 +1,215 @@
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqaservices.dto.SmartSearchRequestDTO;
-import com.tiptech.tipqaservices.dto.SmartSearchResponseDTO;
-import com.tiptech.tipqaservices.dto.SmartSearchHistoryRequestDTO;
-import com.tiptech.tipqaservices.dto.SmartSearchHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.SmartSearchHistoryItemDTO;
+import com.tiptech.tipqaservices.dto.NlsSearchRequestDTO;
+import com.tiptech.tipqaservices.dto.NlsSearchResponseDTO;
+import com.tiptech.tipqaservices.dto.NlsHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.NlsHistoryResponseDTO;
 
-import com.tiptech.tipqadatamodel.dao.SmartSearchHistoryDAO;
-import com.tiptech.tipqadatamodel.dao.SmartSearchSettingsDAO;
-import com.tiptech.tipqadatamodel.domain.SmartSearchHistory;
-import com.tiptech.tipqadatamodel.domain.SmartSearchSettings;
+import com.tiptech.tipqadatamodel.dao.NlsHistoryDAO;
+import com.tiptech.tipqadatamodel.dao.NlsPromptDAO;
+import com.tiptech.tipqadatamodel.dao.NlsSettingDAO;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Service class for Smart Search NLS functionality
- * Following TIP's established service layer patterns
+ * Following TIP's established service layer patterns and integrating with existing NLS infrastructure
  * 
- * This service handles natural language search business logic,
- * integrating with AI services and maintaining search history.
+ * This service provides a wrapper around the NLS service for smart search specific functionality,
+ * ensuring compatibility with the existing database schema and patterns.
  * 
- * @author Agent 1 - Project Structure Analyzer
- * @version 1.0.0
+ * @author Agent 4 - Database Integration Validator
+ * @version 2.0.0
  */
 @Service
 @Transactional
 public class SmartSearchService {
 
-    private static final Logger logger = LoggerFactory.getLogger(SmartSearchService.class);
+    private static final Logger logger = LogManager.getLogger(SmartSearchService.class);
     
     private static final int MAX_QUERY_LENGTH = 500;
     private static final int DEFAULT_HISTORY_LIMIT = 10;
     private static final int MAX_HISTORY_LIMIT = 50;
 
     @Autowired
-    private SmartSearchHistoryDAO historyDAO;
+    private NlsHistoryDAO nlsHistoryDAO;
 
     @Autowired
-    private SmartSearchSettingsDAO settingsDAO;
+    private NlsPromptDAO nlsPromptDAO;
+
+    @Autowired
+    private NlsSettingDAO nlsSettingDAO;
+
+    @Autowired
+    private NlsService nlsService;
 
     // Module configuration for supported search types
-    private static final Set<String> SUPPORTED_MODULES = Set.of("NC", "IP", "DM", "CA", "AM");
-    
-    // Cache for module configurations
-    private final Map<String, ModuleConfig> moduleConfigs = new HashMap<>();
+    private static final Set<String> SUPPORTED_MODULES = Set.of("NC", "IP", "DM", "CA", "AM", "CM", "RM", "SM", "GT", "TM", "RI", "WI", "SPC", "SFE", "TC", "CH", "FAI");
 
     /**
-     * Module configuration class
-     */
-    private static class ModuleConfig {
-        private final String name;
-        private final Set<String> searchableFields;
-        private final List<String> exampleQueries;
-
-        public ModuleConfig(String name, Set<String> searchableFields, List<String> exampleQueries) {
-            this.name = name;
-            this.searchableFields = searchableFields;
-            this.exampleQueries = exampleQueries;
-        }
-
-        public String getName() { return name; }
-        public Set<String> getSearchableFields() { return searchableFields; }
-        public List<String> getExampleQueries() { return exampleQueries; }
-    }
-
-    /**
-     * Initialize module configurations
-     */
-    public SmartSearchService() {
-        initializeModuleConfigs();
-    }
-
-    /**
-     * Perform natural language search
+     * Perform natural language search using the existing NLS infrastructure
      * 
-     * @param request Search request DTO
+     * @param query Natural language query string
+     * @param moduleType Module type (NC, IP, DM, etc.)
+     * @param userId User ID making the request
      * @return Search response with generated query parameters
      */
-    public SmartSearchResponseDTO performSearch(SmartSearchRequestDTO request) {
-        logger.info("Processing smart search for module: {} by user: {}", 
-                   request.getModuleType(), request.getUserId());
+    public NlsSearchResponseDTO performSearch(String query, String moduleType, String userId) {
+        logger.info("Processing smart search for module: {} by user: {}", moduleType, userId);
 
         try {
-            // Validate request
-            validateSearchRequest(request);
+            // Validate inputs
+            validateSearchInputs(query, moduleType, userId);
 
-            // Check if module is supported
-            if (!SUPPORTED_MODULES.contains(request.getModuleType().toUpperCase())) {
-                throw new IllegalArgumentException("Module type not supported: " + request.getModuleType());
-            }
+            // Create NLS request DTO
+            NlsSearchRequestDTO nlsRequest = new NlsSearchRequestDTO();
+            nlsRequest.setQuery(query);
+            nlsRequest.setModuleType(moduleType);
+            nlsRequest.setUserId(userId);
 
-            // Generate unique query ID
-            String queryId = generateQueryId();
-
-            // Process the natural language query
-            // In a real implementation, this would call an AI service
-            Map<String, Object> queryParams = processNaturalLanguageQuery(
-                request.getQuery(), 
-                request.getModuleType(),
-                request.getUserId()
-            );
-
-            // Create response
-            SmartSearchResponseDTO response = new SmartSearchResponseDTO();
-            response.setQueryId(queryId);
-            response.setQueryParams(queryParams);
-            response.setMessage("Search processed successfully");
-            response.setMessageType("success");
-            response.setFromCache(false);
-            response.setPromptTokens(0); // Would be set by AI service
-            response.setCompletionTokens(0);
-            response.setCost(0.0);
-
-            // Save to history
-            saveSearchHistory(request, response);
-
-            logger.info("Smart search completed successfully. QueryId: {}", queryId);
-            return response;
-
-        } catch (IllegalArgumentException e) {
-            logger.warn("Invalid search request: {}", e.getMessage());
-            SmartSearchResponseDTO errorResponse = new SmartSearchResponseDTO();
-            errorResponse.setQueryId("");
-            errorResponse.setMessage(e.getMessage());
-            errorResponse.setMessageType("error");
-            errorResponse.setFromCache(false);
-            return errorResponse;
-
-        } catch (Exception e) {
-            logger.error("Error processing smart search", e);
-            SmartSearchResponseDTO errorResponse = new SmartSearchResponseDTO();
-            errorResponse.setQueryId("");
-            errorResponse.setMessage("Search processing failed. Please try again.");
-            errorResponse.setMessageType("error");
-            errorResponse.setFromCache(false);
-            return errorResponse;
-        }
-    }
-
-    /**
-     * Get search history for a user
-     * 
-     * @param request History request DTO
-     * @return Search history response
-     */
-    @Transactional(readOnly = true)
-    public SmartSearchHistoryResponseDTO getSearchHistory(SmartSearchHistoryRequestDTO request) {
-        logger.info("Retrieving search history for user: {} module: {}", 
-                   request.getUserId(), request.getModuleType());
-
-        try {
-            int limit = request.getLimit() != null ? 
-                       Math.min(request.getLimit(), MAX_HISTORY_LIMIT) : DEFAULT_HISTORY_LIMIT;
-
-            List<SmartSearchHistory> historyRecords = historyDAO.getRecentSearches(
-                request.getUserId(),
-                request.getModuleType(),
-                limit
-            );
-
-            List<SmartSearchHistoryItemDTO> historyItems = historyRecords.stream()
-                .map(this::convertToHistoryItem)
-                .collect(Collectors.toList());
-
-            SmartSearchHistoryResponseDTO response = new SmartSearchHistoryResponseDTO();
-            response.setQuestions(historyItems);
-
-            logger.info("Retrieved {} history items", historyItems.size());
+            // Delegate to existing NLS service
+            NlsSearchResponseDTO response = nlsService.processQuery(nlsRequest);
+            
+            logger.info("Smart search completed successfully for module: {}", moduleType);
             return response;
 
         } catch (Exception e) {
-            logger.error("Error retrieving search history", e);
-            SmartSearchHistoryResponseDTO response = new SmartSearchHistoryResponseDTO();
-            response.setQuestions(new ArrayList<>());
+            logger.error("Error processing smart search for module {}: {}", moduleType, e.getMessage(), e);
+            return NlsSearchResponseDTO.error("Failed to process smart search: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Get search history for a user and module using existing NLS infrastructure
+     * 
+     * @param userId User ID
+     * @param moduleType Module type (optional)
+     * @param limit Maximum number of records to return
+     * @return History response
+     */
+    public NlsHistoryResponseDTO getSearchHistory(String userId, String moduleType, int limit) {
+        logger.info("Retrieving search history for user: {} module: {} limit: {}", userId, moduleType, limit);
+
+        try {
+            // Validate limit
+            if (limit <= 0 || limit > MAX_HISTORY_LIMIT) {
+                limit = DEFAULT_HISTORY_LIMIT;
+            }
+
+            // Create NLS history request DTO
+            NlsHistoryRequestDTO historyRequest = new NlsHistoryRequestDTO();
+            historyRequest.setUserId(userId);
+            historyRequest.setModuleType(moduleType);
+            historyRequest.setLimit(limit);
+
+            // Delegate to existing NLS service
+            NlsHistoryResponseDTO response = nlsService.getQueryHistory(historyRequest);
+            
+            logger.info("Search history retrieved successfully for user: {}", userId);
             return response;
-        }
-    }
 
-    /**
-     * Check service health
-     * 
-     * @return true if service is healthy
-     */
-    public boolean isServiceHealthy() {
-        try {
-            // Basic health checks
-            return historyDAO != null && settingsDAO != null;
         } catch (Exception e) {
-            logger.error("Health check failed", e);
-            return false;
+            logger.error("Error retrieving search history for user {}: {}", userId, e.getMessage(), e);
+            return NlsHistoryResponseDTO.error("Failed to retrieve search history: " + e.getMessage());
         }
     }
 
     /**
-     * Get list of supported modules
+     * Get available example queries for a module
      * 
-     * @return List of supported module types
+     * @param moduleType Module type
+     * @return List of example queries
      */
-    public List<String> getSupportedModules() {
-        return new ArrayList<>(SUPPORTED_MODULES);
-    }
+    public List<String> getExampleQueries(String moduleType) {
+        logger.debug("Retrieving example queries for module: {}", moduleType);
 
-    /**
-     * Validate search request
-     */
-    private void validateSearchRequest(SmartSearchRequestDTO request) {
-        if (request == null) {
-            throw new IllegalArgumentException("Search request cannot be null");
+        if (!SUPPORTED_MODULES.contains(moduleType)) {
+            logger.warn("Unsupported module type: {}", moduleType);
+            return Collections.emptyList();
         }
 
-        if (request.getQuery() == null || request.getQuery().trim().isEmpty()) {
-            throw new IllegalArgumentException("Search query cannot be empty");
-        }
-
-        if (request.getQuery().length() > MAX_QUERY_LENGTH) {
-            throw new IllegalArgumentException("Query too long (maximum " + MAX_QUERY_LENGTH + " characters)");
-        }
-
-        if (request.getModuleType() == null || request.getModuleType().trim().isEmpty()) {
-            throw new IllegalArgumentException("Module type is required");
-        }
-
-        if (request.getUserId() == null || request.getUserId().trim().isEmpty()) {
-            throw new IllegalArgumentException("User ID is required");
-        }
-
-        // Security validation - check for potentially malicious content
-        String query = request.getQuery().toLowerCase();
-        if (query.contains("<script") || query.contains("javascript:") || 
-            query.contains("eval(") || query.contains("expression(")) {
-            throw new IllegalArgumentException("Invalid characters detected in search query");
-        }
-    }
-
-    /**
-     * Process natural language query (placeholder for AI integration)
-     */
-    private Map<String, Object> processNaturalLanguageQuery(String query, String moduleType, String userId) {
-        // This is a placeholder implementation
-        // In a real system, this would integrate with an AI service (OpenAI, Azure AI, etc.)
-        
-        Map<String, Object> queryParams = new HashMap<>();
-        
-        // Basic keyword extraction and mapping
-        String upperQuery = query.toUpperCase();
-        
-        // Example pattern matching for NC module
-        if ("NC".equals(moduleType.toUpperCase())) {
-            queryParams.put("moduleType", "NC");
-            
-            // Date filtering
-            if (upperQuery.contains("LAST WEEK") || upperQuery.contains("PAST WEEK")) {
-                queryParams.put("dateCreatedFrom", getDateDaysAgo(7));
-                queryParams.put("dateCreatedTo", getCurrentDate());
-            } else if (upperQuery.contains("TODAY")) {
-                queryParams.put("dateCreatedFrom", getCurrentDate());
-                queryParams.put("dateCreatedTo", getCurrentDate());
-            }
-            
-            // Priority filtering
-            if (upperQuery.contains("HIGH PRIORITY") || upperQuery.contains("CRITICAL")) {
-                queryParams.put("priority", "HIGH");
-            } else if (upperQuery.contains("LOW PRIORITY")) {
-                queryParams.put("priority", "LOW");
-            }
-            
-            // Status filtering
-            if (upperQuery.contains("OPEN") || upperQuery.contains("NEW")) {
-                queryParams.put("status", "OPEN");
-            } else if (upperQuery.contains("CLOSED")) {
-                queryParams.put("status", "CLOSED");
-            }
-            
-            // Assignment filtering
-            if (upperQuery.contains("ASSIGNED TO ME") || upperQuery.contains("MY")) {
-                queryParams.put("assignedTo", userId);
-            }
-        }
-        
-        // Add metadata
-        queryParams.put("querySource", "NLS");
-        queryParams.put("originalQuery", query);
-        queryParams.put("processedAt", new Date());
-        
-        return queryParams;
-    }
-
-    /**
-     * Save search to history
-     */
-    private void saveSearchHistory(SmartSearchRequestDTO request, SmartSearchResponseDTO response) {
-        try {
-            SmartSearchHistory history = new SmartSearchHistory();
-            history.setQueryId(response.getQueryId());
-            history.setUserId(request.getUserId());
-            history.setModuleType(request.getModuleType());
-            history.setQuestion(request.getQuery());
-            history.setBusinessUnit(request.getBusinessUnit());
-            history.setCreatedDate(new Date());
-            
-            historyDAO.save(history);
-            
-        } catch (Exception e) {
-            logger.error("Error saving search history", e);
-            // Don't fail the search if history save fails
+        // Return module-specific example queries
+        switch (moduleType) {
+            case "NC":
+                return Arrays.asList(
+                    "Show me all high priority NCs created last week",
+                    "Find NCs assigned to jsmith with status NEW",
+                    "What NCs are there for part number A12345?",
+                    "Show open NCs with due date in the next 3 days"
+                );
+            case "IP":
+                return Arrays.asList(
+                    "Show me IP inspections for part ABC123",
+                    "Find inspections with status FAILED from last month",
+                    "Show inspections assigned to inspector jones"
+                );
+            case "DM":
+                return Arrays.asList(
+                    "Find documents modified in the last week",
+                    "Show all documents with status APPROVED",
+                    "Find documents by author smith"
+                );
+            default:
+                return Arrays.asList(
+                    "Show me records created today",
+                    "Find high priority items",
+                    "Show items assigned to me"
+                );
         }
     }
 
     /**
-     * Convert domain object to DTO
+     * Check if a module type is supported for smart search
+     * 
+     * @param moduleType Module type to check
+     * @return true if supported, false otherwise
      */
-    private SmartSearchHistoryItemDTO convertToHistoryItem(SmartSearchHistory history) {
-        SmartSearchHistoryItemDTO item = new SmartSearchHistoryItemDTO();
-        item.setQueryId(history.getQueryId());
-        item.setQuestion(history.getQuestion());
-        item.setTimestamp(history.getCreatedDate().toString());
-        return item;
+    public boolean isModuleSupported(String moduleType) {
+        return SUPPORTED_MODULES.contains(moduleType);
     }
 
     /**
-     * Generate unique query ID
+     * Get list of all supported module types
+     * 
+     * @return Set of supported module types
      */
-    private String generateQueryId() {
-        return "nls-" + System.currentTimeMillis() + "-" + UUID.randomUUID().toString().substring(0, 8);
+    public Set<String> getSupportedModules() {
+        return new HashSet<>(SUPPORTED_MODULES);
     }
 
     /**
-     * Get current date string
+     * Validate search inputs
+     * 
+     * @param query Natural language query
+     * @param moduleType Module type
+     * @param userId User ID
+     * @throws IllegalArgumentException if validation fails
      */
-    private String getCurrentDate() {
-        return new java.text.SimpleDateFormat("yyyy-MM-dd").format(new Date());
-    }
+    private void validateSearchInputs(String query, String moduleType, String userId) {
+        if (query == null || query.trim().isEmpty()) {
+            throw new IllegalArgumentException("Query cannot be empty");
+        }
 
-    /**
-     * Get date N days ago
-     */
-    private String getDateDaysAgo(int days) {
-        Calendar cal = Calendar.getInstance();
-        cal.add(Calendar.DAY_OF_MONTH, -days);
-        return new java.text.SimpleDateFormat("yyyy-MM-dd").format(cal.getTime());
-    }
+        if (query.length() > MAX_QUERY_LENGTH) {
+            throw new IllegalArgumentException("Query exceeds maximum length of " + MAX_QUERY_LENGTH + " characters");
+        }
 
-    /**
-     * Initialize module configurations
-     */
-    private void initializeModuleConfigs() {
-        // NC Module configuration
-        moduleConfigs.put("NC", new ModuleConfig(
-            "Nonconformance",
-            Set.of("ncNumber", "ncStatus", "ncType", "nc_pn", "ncSummary", 
-                   "nc_date_creat", "nc_date_cls", "ncWhoResp", "ncInspector",
-                   "ncPriority", "ncSupplier", "siteCode", "workOrder"),
-            List.of("Show all high priority NCs created last week",
-                   "Find NCs assigned to me with status NEW",
-                   "What NCs are there for part number A12345?",
-                   "Show open NCs with due date in the next 3 days")
-        ));
+        if (moduleType == null || moduleType.trim().isEmpty()) {
+            throw new IllegalArgumentException("Module type cannot be empty");
+        }
 
-        // IP Module configuration
-        moduleConfigs.put("IP", new ModuleConfig(
-            "Inspection Process",
-            Set.of("ipNumber", "ipStatus", "ipType", "ip_pn", "ipSummary",
-                   "ip_date_creat", "ip_date_cls", "ipWhoResp", "ipInspector"),
-            List.of("Show inspections for part A12345",
-                   "Find failed inspections from last week",
-                   "Show my pending inspections")
-        ));
+        if (!SUPPORTED_MODULES.contains(moduleType)) {
+            throw new IllegalArgumentException("Unsupported module type: " + moduleType);
+        }
 
-        // DM Module configuration
-        moduleConfigs.put("DM", new ModuleConfig(
-            "Document Management",
-            Set.of("dmNumber", "dmStatus", "dmType", "dmTitle", "dmSummary",
-                   "dm_date_creat", "dm_date_mod", "dmOwner", "dmApprover"),
-            List.of("Show documents modified this week",
-                   "Find documents assigned to me",
-                   "Show pending approval documents")
-        ));
+        if (userId == null || userId.trim().isEmpty()) {
+            throw new IllegalArgumentException("User ID cannot be empty");
+        }
     }
 }

@@ -1,14 +1,8 @@
-// LINT_TAG SmartSearchDomain_NLS_Implementation
-"use strict";
-
 import { Injectable } from '@angular/core';
 
 /**
  * Domain class for SmartSearch component
  * Handles business logic and data management following TIP patterns
- * 
- * @author Agent 1 - Project Structure Analyzer
- * @version 1.0.0
  */
 @Injectable()
 export class SmartSearchDomain {

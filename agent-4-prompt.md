@@ -1,34 +1,33 @@
-# Agent 1: Project Structure Analyzer
+# Agent 4: Database Integration Validator
 
 ## Your Mission
-Thoroughly analyze the existing folder structure in code/client, code/server,\
-\ and TIP/database to understand the established patterns, naming conventions,\
-\ file organization, import structures, and architectural decisions. Document\
-\ the current smart-search NLS implementation location and identify what needs\
-\ to be moved/reorganized. Create a comprehensive mapping of where each component\
-\ should be relocated to match the original patterns.\n\n\U0001F3AF COMPLETION\
-\ REQUIREMENT \U0001F3AF\nCRITICAL: Please complete ALL the work assigned to you.\
-\ Do not miss anything.\n- Review your entire mission thoroughly before starting\n\
-- Break down complex tasks into smaller steps  \n- Double-check that every requirement\
-\ has been implemented\n- Test your implementations to ensure they work correctly\n\
-- This is part of a multi-agent system - your incomplete work affects the entire\
-\ team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled\
-\ in a future phase\"\n- DO NOT defer any work to future iterations\n- DO NOT\
-\ create placeholder code or TODO comments\n- DO NOT skip any requirements thinking\
-\ someone else will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely\
-\ and fully\n- If a requirement seems complex, implement it anyway - do not postpone\
-\ it\n        \nIMPORTANT: Please track your progress throughout this work:\n\
-- Create an agent-specific progress file in your workspace\n- Update it regularly\
-\ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
-\ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
-\ agent monitor overall progress and coordinate the team.\n\nOriginal Task: So\
-\ i just got done creating smart-search nls for this product. Your agents worked\
-\ very hard to built it but they made a huge mistake, they did not follow the\
-\ orgininal folder structure of code/client and code/server to understand where\
-\ the prodcut files are, it ended up creating its own folders etc. I need you\
-\ to undersatnd the code/client and code/server and TIP/database and re-arrage\
-\ and make sure we follow the same patters. Do NOT make any mistake. Everything\
-\ should be working after that.
+Move any database-related smart-search NLS files to proper locations within\
+\ TIP/database following established patterns. Update database schemas, migrations,\
+\ queries, and connection logic to match the existing database structure. Validate\
+\ that all database operations work correctly after reorganization and that the\
+\ smart-search functionality integrates properly with the existing database architecture.\n\
+\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\nCRITICAL: Please complete ALL\
+\ the work assigned to you. Do not miss anything.\n- Review your entire mission\
+\ thoroughly before starting\n- Break down complex tasks into smaller steps  \n\
+- Double-check that every requirement has been implemented\n- Test your implementations\
+\ to ensure they work correctly\n- This is part of a multi-agent system - your\
+\ incomplete work affects the entire team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\
+\n- DO NOT say \"this will be handled in a future phase\"\n- DO NOT defer any\
+\ work to future iterations\n- DO NOT create placeholder code or TODO comments\n\
+- DO NOT skip any requirements thinking someone else will handle it\n- IMPLEMENT\
+\ EVERYTHING in your mission scope completely and fully\n- If a requirement seems\
+\ complex, implement it anyway - do not postpone it\n        \nIMPORTANT: Please\
+\ track your progress throughout this work:\n- Create an agent-specific progress\
+\ file in your workspace\n- Update it regularly with:\n  * Tasks completed\n \
+\ * Tasks remaining  \n  * Current status\n  * Any blockers or dependencies\n\
+\  * Estimated completion time\n\nThis helps the coordinator agent monitor overall\
+\ progress and coordinate the team.\n\nOriginal Task: So i just got done creating\
+\ smart-search nls for this product. Your agents worked very hard to built it\
+\ but they made a huge mistake, they did not follow the orgininal folder structure\
+\ of code/client and code/server to understand where the prodcut files are, it\
+\ ended up creating its own folders etc. I need you to undersatnd the code/client\
+\ and code/server and TIP/database and re-arrage and make sure we follow the same\
+\ patters. Do NOT make any mistake. Everything should be working after that.
 
 ⚠️ **CRITICAL ARCHITECTURE REQUIREMENT** ⚠️
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
@@ -36,24 +35,24 @@ Please understand the existing architecture patterns and how the code is written
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
-**Your current workspace:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-project-structure-analyzer`
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator`
 
 **IMPORTANT WORKSPACE RULES:**
 - ✅ **CREATE ALL FILES IN THIS DIRECTORY** - Use relative paths like `./database/`, `./src/`, etc.
 - ✅ **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - ❌ **NEVER use absolute paths** to the main project (this breaks isolation)
 - ❌ **NEVER `cd ..`** or navigate outside your workspace
-- ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-project-structure-analyzer`
+- ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator`
 
 **Example of CORRECT file creation:**
 ```bash
 # ✅ CORRECT - Creates files in your workspace using absolute paths
-mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-project-structure-analyzer/my-folder/subfolder
-touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-project-structure-analyzer/my-folder/my-file.txt
-mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-project-structure-analyzer/another-folder
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/my-folder/subfolder
+touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/my-folder/my-file.txt
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/another-folder
 
 # ✅ IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
-mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-project-structure-analyzer/my-empty-folder && touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-project-structure-analyzer/my-empty-folder/.gitkeep
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/my-empty-folder && touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/my-empty-folder/.gitkeep
 
 # OR use pwd command (make sure it expands):
 mkdir -p $(pwd)/my-folder && touch $(pwd)/my-folder/.gitkeep
@@ -110,15 +109,15 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 - **Work incrementally**: Make commits for functional pieces, not just final work
 
 ### Completion Signal:
-When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-1-prompt.md file is located) to signal that your work is ready to be merged.
+When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-4-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
 **🚨 MANDATORY COMMAND - DO NOT MODIFY 🚨**
 **Copy and paste this EXACT command, do not change anything:**
 ```bash
-READY_FILE="AGENT_1_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+READY_FILE="AGENT_4_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
 touch "$READY_FILE"
-echo "Agent 1: Core functionality complete and ready for integration" > "$READY_FILE"
+echo "Agent 4: Core functionality complete and ready for integration" > "$READY_FILE"
 echo "Created on: $(date)" >> "$READY_FILE"
 ```
 **⚠️ CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
@@ -139,8 +138,8 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
-You are working in: /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-project-structure-analyzer
-Branch: feature/project-structure-analyzer
+You are working in: /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator
+Branch: feature/database-integration-validator
 
 ## 🚨 CRITICAL GIT COMMIT REQUIREMENTS 🚨
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -148,7 +147,7 @@ Branch: feature/project-structure-analyzer
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
-3. **Push to your branch**: `git push origin feature/project-structure-analyzer`
+3. **Push to your branch**: `git push origin feature/database-integration-validator`
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### ❌ INCOMPLETE WITHOUT GIT COMMITS:
@@ -162,33 +161,33 @@ Branch: feature/project-structure-analyzer
 1. **FIRST**: Commit all your code changes:
    ```bash
    git add .
-   git commit -m "feat: Agent 1 - [describe your changes]"
-   git push origin feature/project-structure-analyzer
+   git commit -m "feat: Agent 4 - [describe your changes]"
+   git push origin feature/database-integration-validator
    ```
 
 2. **SECOND**: Create the integration readiness signal:
    **🚨 DO NOT MODIFY - Copy this exact command:**
    ```bash
-   READY_FILE="AGENT_1_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+   READY_FILE="AGENT_4_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
    touch "$READY_FILE"
-   echo "Agent 1: Core functionality complete and ready for integration" > "$READY_FILE"
+   echo "Agent 4: Core functionality complete and ready for integration" > "$READY_FILE"
    echo "Created on: $(date)" >> "$READY_FILE"
    ```
 
 3. **THIRD**: Update your progress file to show completion:
    ```bash
-   echo "## Mission Status: Complete" > agent-1-progress.md.tmp
-   echo "**Completed:** $(date)" >> agent-1-progress.md.tmp
-   echo "" >> agent-1-progress.md.tmp
-   cat agent-1-progress.md >> agent-1-progress.md.tmp
-   mv agent-1-progress.md.tmp agent-1-progress.md
+   echo "## Mission Status: Complete" > agent-4-progress.md.tmp
+   echo "**Completed:** $(date)" >> agent-4-progress.md.tmp
+   echo "" >> agent-4-progress.md.tmp
+   cat agent-4-progress.md >> agent-4-progress.md.tmp
+   mv agent-4-progress.md.tmp agent-4-progress.md
    ```
 
 4. **FOURTH**: Commit the completion signals:
    ```bash
-   git add AGENT_1_READY_FOR_INTEGRATION_* agent-1-progress.md
-   git commit -m "feat: Agent 1 - Mission complete and ready for integration"
-   git push origin feature/project-structure-analyzer
+   git add AGENT_4_READY_FOR_INTEGRATION_* agent-4-progress.md
+   git commit -m "feat: Agent 4 - Mission complete and ready for integration"
+   git push origin feature/database-integration-validator
    ```
 
 **❌ YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -205,7 +204,7 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
-git push origin feature/project-structure-analyzer
+git push origin feature/database-integration-validator
 
 # Check what you've committed
 git log --oneline -5

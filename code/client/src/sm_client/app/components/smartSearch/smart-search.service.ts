@@ -1,14 +1,21 @@
-// LINT_TAG SmartSearchService_NLS_Implementation
-"use strict";
+/**
+ * SmartSearchService - Natural Language Search Service for TIP Application
+ * 
+ * This service provides natural language search capabilities by integrating with
+ * the backend NLS API. It follows TIP's established patterns for HTTP communication,
+ * error handling, and type safety.
+ * 
+ * @author Agent 6 - Frontend Service Integration Agent
+ * @version 1.0.0
+ */
 
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { map, catchError, tap } from 'rxjs/operators';
 import { HttpErrorResponse } from '@angular/common/http';
-import $log from "hlog";
 
-// Import TIP's existing data service following established patterns
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+// Import TIP's existing data service
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 /**
  * Natural Language Search Request DTO
@@ -126,12 +133,12 @@ export interface SmartSearchError {
  * SmartSearchService provides natural language search capabilities
  * following TIP's established patterns for service architecture.
  * 
- * This service integrates with the existing AngularDataService and follows
- * TIP's established patterns for HTTP communication, error handling, and
- * session management.
- * 
- * @author Agent 1 - Project Structure Analyzer
- * @version 1.0.0
+ * Key Features:
+ * - TypeScript interfaces for type safety
+ * - Observable-based reactive programming
+ * - Comprehensive error handling with user-friendly messages
+ * - Integration with existing AngularDataService patterns
+ * - Proper session management and authentication
  */
 @Injectable({
   providedIn: 'root'
@@ -201,7 +208,7 @@ export class SmartSearchService {
         }),
         tap(response => {
           // Log successful searches for debugging
-          $log.info('Smart search completed:', {
+          console.log('Smart search completed:', {
             moduleType,
             queryId: response.queryId,
             fromCache: response.fromCache,
@@ -210,7 +217,7 @@ export class SmartSearchService {
         }),
         catchError(error => {
           // Comprehensive error handling with user-friendly messages
-          $log.error('Smart search error:', error);
+          console.error('Smart search error:', error);
           return this.handleSearchError(error);
         })
       );
@@ -228,7 +235,7 @@ export class SmartSearchService {
     const userData = this.angularDataService.getUser().getUserData();
     
     if (!userData || !userData.loginId) {
-      $log.warn('No authenticated user for history lookup');
+      console.warn('No authenticated user for history lookup');
       return of([]);
     }
 
@@ -249,7 +256,7 @@ export class SmartSearchService {
           return [];
         }),
         catchError(error => {
-          $log.error('Error loading search history:', error);
+          console.error('Error loading search history:', error);
           // Return empty array on error - history is not critical
           return of([]);
         })
@@ -285,7 +292,7 @@ export class SmartSearchService {
           return [];
         }),
         catchError(error => {
-          $log.error('Error loading detailed search history:', error);
+          console.error('Error loading detailed search history:', error);
           return of([]);
         })
       );

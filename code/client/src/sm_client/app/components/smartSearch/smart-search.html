@@ -16,11 +16,11 @@
           
           <!-- Main search input -->
           <input type="text" 
-                 [ngClass]="inputCssClasses"
+                 class="form-control smart-search-input"
                  [(ngModel)]="searchQuery"
                  [placeholder]="searchPlaceholder"
                  (keydown)="onKeyPress($event)"
-                 (input)="onInputChange()"
+                 (input)="onQueryChange()"
                  [disabled]="isSearching"
                  [maxlength]="maxQueryLength"
                  aria-label="Smart search query"
@@ -41,7 +41,7 @@
               <i *ngIf="!isSearching" 
                  class="fa fa-search" 
                  aria-hidden="true"></i>
-              <span class="sr-only">{{lang.SEARCH || 'Search'}}</span>
+              <span class="sr-only">{{searchButtonText}}</span>
             </button>
             
             <!-- History button -->
@@ -84,7 +84,7 @@
         </div>
         
         <!-- Character counter -->
-        <div class="smart-search-meta" *ngIf="characterCount">
+        <div class="smart-search-meta" *ngIf="showCharacterCount">
           <small class="text-muted pull-right">
             <i class="fa fa-info-circle" aria-hidden="true"></i>
             {{characterCount}} characters
@@ -94,7 +94,7 @@
         
         <!-- Error message -->
         <div class="alert alert-danger smart-search-error" 
-             *ngIf="showError" 
+             *ngIf="errorMessage" 
              role="alert"
              aria-live="polite">
           <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
@@ -133,7 +133,7 @@
         <div class="smart-search-examples">
           <div class="row">
             <div class="col-md-6" 
-                 *ngFor="let example of exampleQueries; let i = index">
+                 *ngFor="let example of exampleQueries; let i = index; trackBy: trackByIndex">
               <button type="button"
                       class="btn btn-default btn-sm example-query-btn"
                       (click)="selectQuery(example)"
@@ -178,7 +178,7 @@
       <div class="list-group smart-search-history" *ngIf="recentQueries.length > 0">
         <button type="button"
                 class="list-group-item recent-query-item"
-                *ngFor="let query of recentQueries; let i = index"
+                *ngFor="let query of recentQueries; let i = index; trackBy: trackByIndex"
                 (click)="selectQuery(query)"
                 [title]="query"
                 [attr.aria-label]="'Use recent search: ' + query">
@@ -203,7 +203,7 @@
   
   <!-- Quick tips section -->
   <div class="smart-search-tips" 
-       *ngIf="!showHistory && !showExamples && !isSearching && !showError">
+       *ngIf="!showHistory && !showExamples && !isSearching && !errorMessage">
     <div class="row">
       <div class="col-md-12">
         <div class="help-block">
