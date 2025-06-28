@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { UIRouterModule } from '@uirouter/angular';
 
 import { SmartSearchComponent } from './smartSearch.component';
 import { SmartSearchService } from './smartSearch.service';
 import { SmartSearchDomain } from './smartSearch.domain';
+import { smartSearchState } from './smartSearch.state';
 
 /**
  * SmartSearchModule - Provides natural language search capabilities
@@ -31,7 +33,10 @@ import { SmartSearchDomain } from './smartSearch.domain';
 @NgModule({
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    UIRouterModule.forChild({
+      states: [smartSearchState]
+    })
   ],
   declarations: [
     SmartSearchComponent
