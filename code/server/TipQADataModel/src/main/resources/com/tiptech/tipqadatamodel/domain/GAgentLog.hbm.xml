@@ -97,7 +97,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX "G_AGENT_LOG003" ON "G_AGENT_LOG" ("LOG_ID_FOR_EACH_RUN", GROUPING_ID, "LOG_DATE")
+            CREATE INDEX "G_AGENT_LOG003" ON "G_AGENT_LOG" ("LOG_ID_FOR_EACH_RUN", "GROUPING_ID", "LOG_DATE")
         </create>
         <drop></drop>
     </database-object>
