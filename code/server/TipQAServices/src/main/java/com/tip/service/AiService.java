@@ -120,7 +120,7 @@ public class AiService {
     }
 
     /**
-     * Send request to Azure OpenAI API
+     * Send request to Azure OpenAI API with retry logic
      * 
      * @param userQuery user's natural language query
      * @param systemPrompt system prompt for AI context
@@ -128,12 +128,87 @@ public class AiService {
      */
     public AiResponse sendRequest(String userQuery, String systemPrompt) {
         long startTime = System.currentTimeMillis();
+        totalRequests.incrementAndGet();
+        lastRequestTimestamp = startTime;
         
-        try {
-            log.debug("Sending request to Azure OpenAI: queryLength={}, promptLength={}", 
-                    userQuery != null ? userQuery.length() : 0,
-                    systemPrompt != null ? systemPrompt.length() : 0);
+        // Get retry configuration from settings
+        int maxRetries = getIntSetting("ai.max_retries", DEFAULT_MAX_RETRIES);
+        long retryDelayMs = getLongSetting("ai.retry_delay_ms", DEFAULT_RETRY_DELAY_MS);
+        
+        AiServiceException lastException = null;
+        
+        for (int attempt = 0; attempt <= maxRetries; attempt++) {
+            try {
+                if (attempt > 0) {
+                    log.info("Retrying Azure OpenAI request (attempt {}/{})", attempt + 1, maxRetries + 1);
+                    retriedRequests.incrementAndGet();
+                    
+                    // Exponential backoff
+                    long delay = (long) (retryDelayMs * Math.pow(RETRY_BACKOFF_MULTIPLIER, attempt - 1));
+                    Thread.sleep(delay);
+                }
+                
+                log.debug("Sending request to Azure OpenAI: queryLength={}, promptLength={}, attempt={}", 
+                        userQuery != null ? userQuery.length() : 0,
+                        systemPrompt != null ? systemPrompt.length() : 0,
+                        attempt + 1);
 
+                // Execute the request
+                AiResponse response = executeRequest(userQuery, systemPrompt, startTime);
+                
+                // Success - update metrics
+                successfulRequests.incrementAndGet();
+                lastSuccessTimestamp = System.currentTimeMillis();
+                
+                log.debug("Azure OpenAI request successful after {} attempts", attempt + 1);
+                return response;
+
+            } catch (AiServiceException e) {
+                lastException = e;
+                
+                log.warn("Azure OpenAI request failed (attempt {}/{}): {} - {}", 
+                        attempt + 1, maxRetries + 1, e.getErrorCode(), e.getMessage());
+                
+                // Don't retry non-retryable errors
+                if (!e.isRetryable() || attempt >= maxRetries) {
+                    break;
+                }
+                
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                lastException = AiServiceException.connectionError("Request interrupted", e);
+                break;
+                
+            } catch (Exception e) {
+                lastException = new AiServiceException("Unexpected error during Azure OpenAI request", e);
+                log.error("Unexpected error in Azure OpenAI request (attempt {}/{})", attempt + 1, maxRetries + 1, e);
+                
+                // For unexpected errors, only retry if it's a network-related issue
+                if (attempt >= maxRetries || !isNetworkRelatedError(e)) {
+                    break;
+                }
+            }
+        }
+        
+        // All retries failed
+        failedRequests.incrementAndGet();
+        log.error("Azure OpenAI request failed after {} attempts: {}", maxRetries + 1, 
+                lastException != null ? lastException.getMessage() : "Unknown error");
+        
+        return AiResponse.error(lastException != null ? lastException.getMessage() : "Request failed after retries");
+    }
+
+    /**
+     * Execute a single Azure OpenAI API request
+     * 
+     * @param userQuery user's natural language query
+     * @param systemPrompt system prompt for AI context
+     * @param startTime request start time for duration calculation
+     * @return AI response
+     * @throws AiServiceException if request fails
+     */
+    private AiResponse executeRequest(String userQuery, String systemPrompt, long startTime) throws AiServiceException {
+        try {
             // Build API URL
             String url = String.format("%s/openai/deployments/%s/chat/completions?api-version=2023-05-15", 
                     endpoint.replaceAll("/$", ""), deploymentName);
@@ -142,6 +217,7 @@ public class AiService {
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
             headers.set("api-key", apiKey);
+            headers.set("User-Agent", "TIP-NLS-Service/1.0");
 
             // Build messages
             List<Map<String, Object>> messages = Arrays.asList(
@@ -180,48 +256,108 @@ public class AiService {
             return aiResponse;
 
         } catch (HttpClientErrorException e) {
-            log.error("Azure OpenAI client error: status={}, body={}", 
-                    e.getStatusCode(), e.getResponseBodyAsString());
-            return AiResponse.error("AI service client error: " + e.getMessage());
+            String responseBody = e.getResponseBodyAsString();
+            log.error("Azure OpenAI client error: status={}, body={}", e.getStatusCode(), responseBody);
+            
+            throw AiServiceException.clientError(
+                "AI service client error: " + e.getMessage(), 
+                e.getStatusCode().value(), 
+                responseBody
+            );
             
         } catch (HttpServerErrorException e) {
-            log.error("Azure OpenAI server error: status={}, body={}", 
-                    e.getStatusCode(), e.getResponseBodyAsString());
-            return AiResponse.error("AI service server error: " + e.getMessage());
+            String responseBody = e.getResponseBodyAsString();
+            log.error("Azure OpenAI server error: status={}, body={}", e.getStatusCode(), responseBody);
+            
+            throw AiServiceException.serverError(
+                "AI service server error: " + e.getMessage(), 
+                e.getStatusCode().value(), 
+                responseBody
+            );
             
         } catch (ResourceAccessException e) {
             log.error("Azure OpenAI connection error", e);
-            return AiResponse.error("AI service connection error: " + e.getMessage());
+            
+            if (e.getMessage() != null && e.getMessage().toLowerCase().contains("timeout")) {
+                throw AiServiceException.timeoutError("AI service timeout: " + e.getMessage(), e);
+            } else {
+                throw AiServiceException.connectionError("AI service connection error: " + e.getMessage(), e);
+            }
             
         } catch (Exception e) {
             log.error("Unexpected error calling Azure OpenAI", e);
-            return AiResponse.error("AI service error: " + e.getMessage());
+            throw new AiServiceException("Unexpected AI service error: " + e.getMessage(), e);
         }
     }
 
     /**
-     * Parse Azure OpenAI API response
+     * Check if an exception is network-related and potentially retryable
+     * 
+     * @param e the exception to check
+     * @return true if it appears to be network-related
+     */
+    private boolean isNetworkRelatedError(Exception e) {
+        if (e == null) return false;
+        
+        String className = e.getClass().getSimpleName().toLowerCase();
+        String message = e.getMessage() != null ? e.getMessage().toLowerCase() : "";
+        
+        return className.contains("timeout") || className.contains("connection") || 
+               className.contains("socket") || className.contains("network") ||
+               message.contains("timeout") || message.contains("connection") ||
+               message.contains("network") || message.contains("socket");
+    }
+
+    /**
+     * Parse Azure OpenAI API response with enhanced error handling
      * 
      * @param responseBody response body map
      * @return parsed AI response
+     * @throws AiServiceException if response cannot be parsed
      */
     @SuppressWarnings("unchecked")
-    private AiResponse parseAiResponse(Map<String, Object> responseBody) {
+    private AiResponse parseAiResponse(Map<String, Object> responseBody) throws AiServiceException {
         try {
+            if (responseBody == null) {
+                throw AiServiceException.responseParsingError("Response body is null", null, null);
+            }
+
             // Extract content from choices
             List<Map<String, Object>> choices = (List<Map<String, Object>>) responseBody.get("choices");
             if (choices == null || choices.isEmpty()) {
-                throw new RuntimeException("No choices in API response");
+                throw AiServiceException.responseParsingError("No choices in API response", null, 
+                    responseBody.toString());
             }
             
             Map<String, Object> choice = choices.get(0);
+            if (choice == null) {
+                throw AiServiceException.responseParsingError("First choice is null", null, 
+                    responseBody.toString());
+            }
+
             Map<String, Object> message = (Map<String, Object>) choice.get("message");
+            if (message == null) {
+                throw AiServiceException.responseParsingError("Message is null in choice", null, 
+                    responseBody.toString());
+            }
+
             String content = (String) message.get("content");
+            if (content == null) {
+                throw AiServiceException.responseParsingError("Content is null in message", null, 
+                    responseBody.toString());
+            }
 
             // Extract usage information
             Map<String, Object> usage = (Map<String, Object>) responseBody.get("usage");
-            Integer promptTokens = (Integer) usage.get("prompt_tokens");
-            Integer completionTokens = (Integer) usage.get("completion_tokens");
+            Integer promptTokens = null;
+            Integer completionTokens = null;
+            
+            if (usage != null) {
+                promptTokens = (Integer) usage.get("prompt_tokens");
+                completionTokens = (Integer) usage.get("completion_tokens");
+            } else {
+                log.warn("Usage information not available in response");
+            }
 
             // Build AI response
             AiResponse aiResponse = new AiResponse();
@@ -232,14 +368,21 @@ public class AiService {
             aiResponse.setCost(aiResponse.calculateCost());
             aiResponse.setSuccess(true);
 
-            log.debug("AI response parsed: promptTokens={}, completionTokens={}, cost={}", 
-                    promptTokens, completionTokens, aiResponse.getFormattedCost());
+            log.debug("AI response parsed: promptTokens={}, completionTokens={}, cost={}, contentLength={}", 
+                    promptTokens, completionTokens, aiResponse.getFormattedCost(), content.length());
 
             return aiResponse;
 
+        } catch (AiServiceException e) {
+            throw e; // Re-throw AiServiceException as-is
+        } catch (ClassCastException e) {
+            log.error("Type conversion error parsing AI response: {}", responseBody, e);
+            throw AiServiceException.responseParsingError("Invalid response structure: " + e.getMessage(), e, 
+                responseBody.toString());
         } catch (Exception e) {
-            log.error("Error parsing AI response: {}", responseBody, e);
-            return AiResponse.error("Failed to parse AI response: " + e.getMessage());
+            log.error("Unexpected error parsing AI response: {}", responseBody, e);
+            throw AiServiceException.responseParsingError("Failed to parse AI response: " + e.getMessage(), e, 
+                responseBody.toString());
         }
     }
 
@@ -283,6 +426,31 @@ public class AiService {
                             return Double.parseDouble(setting.getValue());
                         } catch (NumberFormatException e) {
                             log.warn("Invalid double setting {}: {}", settingName, setting.getValue());
+                            return defaultValue;
+                        }
+                    })
+                    .orElse(defaultValue);
+        } catch (Exception e) {
+            log.warn("Failed to retrieve setting {}: {}", settingName, e.getMessage());
+            return defaultValue;
+        }
+    }
+
+    /**
+     * Get long setting from database with fallback to default
+     * 
+     * @param settingName setting name
+     * @param defaultValue default value
+     * @return setting value or default
+     */
+    private long getLongSetting(String settingName, long defaultValue) {
+        try {
+            return settingRepository.findSetting(settingName, null)
+                    .map(setting -> {
+                        try {
+                            return Long.parseLong(setting.getValue());
+                        } catch (NumberFormatException e) {
+                            log.warn("Invalid long setting {}: {}", settingName, setting.getValue());
                             return defaultValue;
                         }
                     })
@@ -343,6 +511,8 @@ public class AiService {
         config.put("deployment", deploymentName);
         config.put("maxTokens", getIntSetting("ai.max_tokens", DEFAULT_MAX_TOKENS));
         config.put("temperature", getDoubleSetting("ai.temperature", DEFAULT_TEMPERATURE));
+        config.put("maxRetries", getIntSetting("ai.max_retries", DEFAULT_MAX_RETRIES));
+        config.put("retryDelayMs", getLongSetting("ai.retry_delay_ms", DEFAULT_RETRY_DELAY_MS));
         config.put("connectTimeoutMs", CONNECT_TIMEOUT_MS);
         config.put("readTimeoutMs", READ_TIMEOUT_MS);
         config.put("apiKeyConfigured", apiKey != null && !apiKey.trim().isEmpty());
@@ -351,15 +521,132 @@ public class AiService {
     }
 
     /**
-     * Custom exception for AI service errors
+     * Get comprehensive monitoring metrics for the AI service
+     * 
+     * @return metrics map with performance and usage data
      */
-    public static class AiServiceException extends RuntimeException {
-        public AiServiceException(String message, Throwable cause) {
-            super(message, cause);
+    public Map<String, Object> getMonitoringMetrics() {
+        Map<String, Object> metrics = new HashMap<>();
+        
+        // Request metrics
+        long total = totalRequests.get();
+        long successful = successfulRequests.get();
+        long failed = failedRequests.get();
+        long retried = retriedRequests.get();
+        
+        metrics.put("totalRequests", total);
+        metrics.put("successfulRequests", successful);
+        metrics.put("failedRequests", failed);
+        metrics.put("retriedRequests", retried);
+        
+        // Success rate calculation
+        if (total > 0) {
+            double successRate = (double) successful / total * 100.0;
+            double failureRate = (double) failed / total * 100.0;
+            double retryRate = (double) retried / total * 100.0;
+            
+            metrics.put("successRate", Math.round(successRate * 100.0) / 100.0);
+            metrics.put("failureRate", Math.round(failureRate * 100.0) / 100.0);
+            metrics.put("retryRate", Math.round(retryRate * 100.0) / 100.0);
+        } else {
+            metrics.put("successRate", 0.0);
+            metrics.put("failureRate", 0.0);
+            metrics.put("retryRate", 0.0);
         }
         
-        public AiServiceException(String message) {
-            super(message);
+        // Timing information
+        long currentTime = System.currentTimeMillis();
+        metrics.put("lastRequestTimestamp", lastRequestTimestamp);
+        metrics.put("lastSuccessTimestamp", lastSuccessTimestamp);
+        
+        if (lastRequestTimestamp > 0) {
+            metrics.put("timeSinceLastRequest", currentTime - lastRequestTimestamp);
         }
+        
+        if (lastSuccessTimestamp > 0) {
+            metrics.put("timeSinceLastSuccess", currentTime - lastSuccessTimestamp);
+        }
+        
+        // Service health indicators
+        boolean isHealthy = true;
+        List<String> healthIssues = new ArrayList<>();
+        
+        // Check if service has never succeeded
+        if (total > 0 && successful == 0) {
+            isHealthy = false;
+            healthIssues.add("No successful requests");
+        }
+        
+        // Check if failure rate is too high
+        if (total >= 10 && failed > 0) {
+            double failureRate = (double) failed / total;
+            if (failureRate > 0.5) { // More than 50% failure rate
+                isHealthy = false;
+                healthIssues.add("High failure rate: " + Math.round(failureRate * 100) + "%");
+            }
+        }
+        
+        // Check if it's been too long since last success
+        if (lastSuccessTimestamp > 0 && currentTime - lastSuccessTimestamp > 300000) { // 5 minutes
+            isHealthy = false;
+            healthIssues.add("No successful requests in last 5 minutes");
+        }
+        
+        metrics.put("isHealthy", isHealthy);
+        metrics.put("healthIssues", healthIssues);
+        
+        // Configuration status
+        metrics.put("configurationValid", apiKey != null && !apiKey.trim().isEmpty() && 
+                                         endpoint != null && !endpoint.trim().isEmpty() &&
+                                         deploymentName != null && !deploymentName.trim().isEmpty());
+        
+        return metrics;
     }
+
+    /**
+     * Reset monitoring metrics (useful for testing or clearing statistics)
+     */
+    public void resetMetrics() {
+        totalRequests.set(0);
+        successfulRequests.set(0);
+        failedRequests.set(0);
+        retriedRequests.set(0);
+        lastRequestTimestamp = 0;
+        lastSuccessTimestamp = 0;
+        
+        log.info("AI service monitoring metrics reset");
+    }
+
+    /**
+     * Check if the AI service is healthy based on recent performance
+     * 
+     * @return true if service appears to be functioning properly
+     */
+    public boolean isHealthy() {
+        Map<String, Object> metrics = getMonitoringMetrics();
+        return (Boolean) metrics.get("isHealthy");
+    }
+
+    /**
+     * Get a detailed health status including issues
+     * 
+     * @return health status map
+     */
+    public Map<String, Object> getHealthStatus() {
+        Map<String, Object> status = new HashMap<>();
+        Map<String, Object> metrics = getMonitoringMetrics();
+        
+        status.put("healthy", metrics.get("isHealthy"));
+        status.put("issues", metrics.get("healthIssues"));
+        status.put("successRate", metrics.get("successRate"));
+        status.put("totalRequests", metrics.get("totalRequests"));
+        status.put("configurationValid", metrics.get("configurationValid"));
+        
+        if (metrics.containsKey("timeSinceLastSuccess")) {
+            status.put("timeSinceLastSuccess", metrics.get("timeSinceLastSuccess"));
+        }
+        
+        return status;
+    }
+
 }
