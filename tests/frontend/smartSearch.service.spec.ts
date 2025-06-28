@@ -2,8 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { of, throwError } from 'rxjs';
 
-import { SmartSearchService, NlsSearchRequest, NlsSearchResponse, NlsHistoryResponse } from './smart-search.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { SmartSearchService, NlsSearchRequest, NlsSearchResponse, NlsHistoryResponse } from '../../code/client/src/sm_client/app/components/smartSearch/smartSearch.service';
+import { AngularDataService } from '../../code/client/src/sm_client/app/common/dataservice/angularDataService.service';
 
 describe('SmartSearchService', () => {
   let service: SmartSearchService;
