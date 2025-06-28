@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Agent 3: Server-Side Reorganizer
 
 ## Your Mission
@@ -31,28 +32,77 @@ Move and reorganize all server-side smart-search NLS components from their\
 
 ⚠️ **CRITICAL ARCHITECTURE REQUIREMENT** ⚠️
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
+=======
+# Agent 3: AI Integration Agent
+
+## Your Mission
+Implement complete Azure OpenAI integration with AiService. Configure\
+\ RestTemplate with proper timeouts and error handling. Implement request building\
+\ with dynamic settings from database. Create comprehensive response parsing with\
+\ token usage extraction and cost calculation. Implement the ModuleConfig interface\
+\ and complete NcModuleConfig implementation with field mappings, operator mappings,\
+\ and business rule validation. Include security features and proper JSON handling.\
+\ Must handle all Azure OpenAI API error scenarios and rate limiting.\n\n\U0001F3AF\
+\ COMPLETION REQUIREMENT \U0001F3AF\nCRITICAL: Please complete ALL the work assigned\
+\ to you. Do not miss anything.\n- Review your entire mission thoroughly before\
+\ starting\n- Break down complex tasks into smaller steps  \n- Double-check that\
+\ every requirement has been implemented\n- Test your implementations to ensure\
+\ they work correctly\n- This is part of a multi-agent system - your incomplete\
+\ work affects the entire team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT\
+\ say \"this will be handled in a future phase\"\n- DO NOT defer any work to future\
+\ iterations\n- DO NOT create placeholder code or TODO comments\n- DO NOT skip\
+\ any requirements thinking someone else will handle it\n- IMPLEMENT EVERYTHING\
+\ in your mission scope completely and fully\n- If a requirement seems complex,\
+\ implement it anyway - do not postpone it\n        \nIMPORTANT: Please track\
+\ your progress throughout this work:\n- Create an agent-specific progress file\
+\ in your workspace\n- Update it regularly with:\n  * Tasks completed\n  * Tasks\
+\ remaining  \n  * Current status\n  * Any blockers or dependencies\n  * Estimated\
+\ completion time\n\nThis helps the coordinator agent monitor overall progress\
+\ and coordinate the team.\n\nOriginal Task: I need you to undersstand these files\
+\ - smart_search_claude_cli_prompts.md , smart_search_implementation_checklist.md,\
+\ smart_search_implementation_guide.md, smart_search_implementation_guide_updated.md\n\
+anf then start the impelemtation. Do not miss anything and it needs to be perfect.\
+\ This is a production system
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
+<<<<<<< HEAD
 **Your current workspace:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-server-side-reorganizer`
+=======
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **IMPORTANT WORKSPACE RULES:**
 - ✅ **CREATE ALL FILES IN THIS DIRECTORY** - Use relative paths like `./database/`, `./src/`, etc.
 - ✅ **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - ❌ **NEVER use absolute paths** to the main project (this breaks isolation)
 - ❌ **NEVER `cd ..`** or navigate outside your workspace
+<<<<<<< HEAD
 - ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-server-side-reorganizer`
+=======
+- ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **Example of CORRECT file creation:**
 ```bash
 # ✅ CORRECT - Creates files in your workspace using absolute paths
+<<<<<<< HEAD
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-server-side-reorganizer/my-folder/subfolder
 touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-server-side-reorganizer/my-folder/my-file.txt
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-server-side-reorganizer/another-folder
 
 # ✅ IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-server-side-reorganizer/my-empty-folder && touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-server-side-reorganizer/my-empty-folder/.gitkeep
+=======
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent/my-folder/subfolder
+touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent/my-folder/my-file.txt
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent/another-folder
+
+# ✅ IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent/my-empty-folder && touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent/my-empty-folder/.gitkeep
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 # OR use pwd command (make sure it expands):
 mkdir -p $(pwd)/my-folder && touch $(pwd)/my-folder/.gitkeep
@@ -112,15 +162,22 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-3-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
+<<<<<<< HEAD
 **🚨 MANDATORY COMMAND - DO NOT MODIFY 🚨**
 **Copy and paste this EXACT command, do not change anything:**
+=======
+**EXACT COMMAND TO RUN** (Phase 2.1 - Unique Naming):
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 ```bash
 READY_FILE="AGENT_3_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
 touch "$READY_FILE"
 echo "Agent 3: Core functionality complete and ready for integration" > "$READY_FILE"
 echo "Created on: $(date)" >> "$READY_FILE"
 ```
+<<<<<<< HEAD
 **⚠️ CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
+=======
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **Create this file when ALL of these are true**:
 - ✅ Core functionality is working and tested
@@ -133,13 +190,22 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - ✅ You are confident other agents can build on your work
 
 ### To access other agents' work:
+<<<<<<< HEAD
 - If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250628-1329`
+=======
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250627-1216`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
+<<<<<<< HEAD
 You are working in: /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-server-side-reorganizer
 Branch: feature/server-side-reorganizer
+=======
+You are working in: /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent
+Branch: feature/ai-integration-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 ## 🚨 CRITICAL GIT COMMIT REQUIREMENTS 🚨
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -147,7 +213,11 @@ Branch: feature/server-side-reorganizer
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
+<<<<<<< HEAD
 3. **Push to your branch**: `git push origin feature/server-side-reorganizer`
+=======
+3. **Push to your branch**: `git push origin feature/ai-integration-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### ❌ INCOMPLETE WITHOUT GIT COMMITS:
@@ -162,6 +232,7 @@ Branch: feature/server-side-reorganizer
    ```bash
    git add .
    git commit -m "feat: Agent 3 - [describe your changes]"
+<<<<<<< HEAD
    git push origin feature/server-side-reorganizer
    ```
 
@@ -169,6 +240,14 @@ Branch: feature/server-side-reorganizer
    **🚨 DO NOT MODIFY - Copy this exact command:**
    ```bash
    READY_FILE="AGENT_3_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+=======
+   git push origin feature/ai-integration-agent
+   ```
+
+2. **SECOND**: Create the integration readiness signal:
+   ```bash
+   READY_FILE="/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-ai-integration-agent/AGENT_3_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
    touch "$READY_FILE"
    echo "Agent 3: Core functionality complete and ready for integration" > "$READY_FILE"
    echo "Created on: $(date)" >> "$READY_FILE"
@@ -187,7 +266,11 @@ Branch: feature/server-side-reorganizer
    ```bash
    git add AGENT_3_READY_FOR_INTEGRATION_* agent-3-progress.md
    git commit -m "feat: Agent 3 - Mission complete and ready for integration"
+<<<<<<< HEAD
    git push origin feature/server-side-reorganizer
+=======
+   git push origin feature/ai-integration-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
    ```
 
 **❌ YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -204,7 +287,11 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
+<<<<<<< HEAD
 git push origin feature/server-side-reorganizer
+=======
+git push origin feature/ai-integration-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 # Check what you've committed
 git log --oneline -5

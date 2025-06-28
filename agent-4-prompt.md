@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Agent 4: Database Integration Validator
 
 ## Your Mission
@@ -6,6 +7,18 @@ Move any database-related smart-search NLS files to proper locations within\
 \ queries, and connection logic to match the existing database structure. Validate\
 \ that all database operations work correctly after reorganization and that the\
 \ smart-search functionality integrates properly with the existing database architecture.\n\
+=======
+# Agent 4: Security Validation Agent
+
+## Your Mission
+Implement comprehensive security validation for AI-generated queries.\
+\ Create NlsSecurityValidator with multi-layer validation including field whitelisting,\
+\ operator validation, SQL injection pattern detection, and value sanitization.\
+\ Implement proper schema validation for AI responses. Create comprehensive test\
+\ cases for all security scenarios including SQL injection attempts and prompt\
+\ injection attempts. Include audit logging and security event tracking. Must\
+\ prevent all potential security vulnerabilities while maintaining functionality.\n\
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 \n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\nCRITICAL: Please complete ALL\
 \ the work assigned to you. Do not miss anything.\n- Review your entire mission\
 \ thoroughly before starting\n- Break down complex tasks into smaller steps  \n\
@@ -21,6 +34,7 @@ Move any database-related smart-search NLS files to proper locations within\
 \ file in your workspace\n- Update it regularly with:\n  * Tasks completed\n \
 \ * Tasks remaining  \n  * Current status\n  * Any blockers or dependencies\n\
 \  * Estimated completion time\n\nThis helps the coordinator agent monitor overall\
+<<<<<<< HEAD
 \ progress and coordinate the team.\n\nOriginal Task: So i just got done creating\
 \ smart-search nls for this product. Your agents worked very hard to built it\
 \ but they made a huge mistake, they did not follow the orgininal folder structure\
@@ -31,28 +45,52 @@ Move any database-related smart-search NLS files to proper locations within\
 
 ⚠️ **CRITICAL ARCHITECTURE REQUIREMENT** ⚠️
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
+=======
+\ progress and coordinate the team.\n\nOriginal Task: I need you to undersstand\
+\ these files - smart_search_claude_cli_prompts.md , smart_search_implementation_checklist.md,\
+\ smart_search_implementation_guide.md, smart_search_implementation_guide_updated.md\n\
+anf then start the impelemtation. Do not miss anything and it needs to be perfect.\
+\ This is a production system
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
+<<<<<<< HEAD
 **Your current workspace:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator`
+=======
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **IMPORTANT WORKSPACE RULES:**
 - ✅ **CREATE ALL FILES IN THIS DIRECTORY** - Use relative paths like `./database/`, `./src/`, etc.
 - ✅ **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - ❌ **NEVER use absolute paths** to the main project (this breaks isolation)
 - ❌ **NEVER `cd ..`** or navigate outside your workspace
+<<<<<<< HEAD
 - ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator`
+=======
+- ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **Example of CORRECT file creation:**
 ```bash
 # ✅ CORRECT - Creates files in your workspace using absolute paths
+<<<<<<< HEAD
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/my-folder/subfolder
 touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/my-folder/my-file.txt
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/another-folder
 
 # ✅ IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/my-empty-folder && touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator/my-empty-folder/.gitkeep
+=======
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent/my-folder/subfolder
+touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent/my-folder/my-file.txt
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent/another-folder
+
+# ✅ IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent/my-empty-folder && touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent/my-empty-folder/.gitkeep
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 # OR use pwd command (make sure it expands):
 mkdir -p $(pwd)/my-folder && touch $(pwd)/my-folder/.gitkeep
@@ -112,15 +150,22 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-4-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
+<<<<<<< HEAD
 **🚨 MANDATORY COMMAND - DO NOT MODIFY 🚨**
 **Copy and paste this EXACT command, do not change anything:**
+=======
+**EXACT COMMAND TO RUN** (Phase 2.1 - Unique Naming):
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 ```bash
 READY_FILE="AGENT_4_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
 touch "$READY_FILE"
 echo "Agent 4: Core functionality complete and ready for integration" > "$READY_FILE"
 echo "Created on: $(date)" >> "$READY_FILE"
 ```
+<<<<<<< HEAD
 **⚠️ CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
+=======
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **Create this file when ALL of these are true**:
 - ✅ Core functionality is working and tested
@@ -133,13 +178,22 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - ✅ You are confident other agents can build on your work
 
 ### To access other agents' work:
+<<<<<<< HEAD
 - If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250628-1329`
+=======
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250627-1216`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
+<<<<<<< HEAD
 You are working in: /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-integration-validator
 Branch: feature/database-integration-validator
+=======
+You are working in: /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent
+Branch: feature/security-validation-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 ## 🚨 CRITICAL GIT COMMIT REQUIREMENTS 🚨
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -147,7 +201,11 @@ Branch: feature/database-integration-validator
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
+<<<<<<< HEAD
 3. **Push to your branch**: `git push origin feature/database-integration-validator`
+=======
+3. **Push to your branch**: `git push origin feature/security-validation-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### ❌ INCOMPLETE WITHOUT GIT COMMITS:
@@ -162,6 +220,7 @@ Branch: feature/database-integration-validator
    ```bash
    git add .
    git commit -m "feat: Agent 4 - [describe your changes]"
+<<<<<<< HEAD
    git push origin feature/database-integration-validator
    ```
 
@@ -169,6 +228,14 @@ Branch: feature/database-integration-validator
    **🚨 DO NOT MODIFY - Copy this exact command:**
    ```bash
    READY_FILE="AGENT_4_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+=======
+   git push origin feature/security-validation-agent
+   ```
+
+2. **SECOND**: Create the integration readiness signal:
+   ```bash
+   READY_FILE="/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-security-validation-agent/AGENT_4_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
    touch "$READY_FILE"
    echo "Agent 4: Core functionality complete and ready for integration" > "$READY_FILE"
    echo "Created on: $(date)" >> "$READY_FILE"
@@ -187,7 +254,11 @@ Branch: feature/database-integration-validator
    ```bash
    git add AGENT_4_READY_FOR_INTEGRATION_* agent-4-progress.md
    git commit -m "feat: Agent 4 - Mission complete and ready for integration"
+<<<<<<< HEAD
    git push origin feature/database-integration-validator
+=======
+   git push origin feature/security-validation-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
    ```
 
 **❌ YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -204,7 +275,11 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
+<<<<<<< HEAD
 git push origin feature/database-integration-validator
+=======
+git push origin feature/security-validation-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 # Check what you've committed
 git log --oneline -5

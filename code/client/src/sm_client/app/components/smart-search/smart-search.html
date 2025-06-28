@@ -1,0 +1,150 @@
+<div class="smart-search-container">
+  <!-- Main search input -->
+  <div class="row">
+    <div class="col-md-12">
+      <div class="input-group smart-search-input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text smart-search-icon">
+            <i class="fa fa-magic" title="Natural Language Search"></i>
+          </span>
+        </div>
+        
+        <input 
+          type="text" 
+          class="form-control smart-search-input" 
+          [(ngModel)]="searchQuery" 
+          [placeholder]="searchPlaceholder"
+          (keydown)="onKeyPress($event)"
+          [disabled]="isSearching"
+          maxlength="500"
+        />
+        
+        <div class="input-group-append">
+          <!-- Search button -->
+          <button 
+            class="btn btn-primary smart-search-btn" 
+            type="button" 
+            (click)="performSearch()"
+            [disabled]="isSearching || !searchQuery.trim()"
+            title="Search"
+          >
+            <span *ngIf="isSearching" class="spinner-border spinner-border-sm" role="status"></span>
+            <i *ngIf="!isSearching" class="fa fa-search"></i>
+          </button>
+          
+          <!-- History button -->
+          <button 
+            class="btn btn-outline-secondary" 
+            type="button" 
+            (click)="toggleHistory()"
+            [class.active]="showHistory"
+            title="Recent searches"
+            [disabled]="isSearching"
+          >
+            <i class="fa fa-history"></i>
+          </button>
+          
+          <!-- Examples button -->
+          <button 
+            class="btn btn-outline-info" 
+            type="button" 
+            (click)="toggleExamples()"
+            [class.active]="showExamples"
+            title="Example queries"
+            [disabled]="isSearching"
+          >
+            <i class="fa fa-lightbulb-o"></i>
+          </button>
+          
+          <!-- Clear button -->
+          <button 
+            class="btn btn-outline-secondary" 
+            type="button" 
+            (click)="clearQuery()"
+            [disabled]="isSearching || !searchQuery"
+            title="Clear"
+          >
+            <i class="fa fa-times"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Character counter -->
+      <div class="small text-muted mt-1" *ngIf="searchQuery.length > 400">
+        {{ searchQuery.length }}/500 characters
+      </div>
+    </div>
+  </div>
+  
+  <!-- Example queries dropdown -->
+  <div class="smart-search-dropdown" *ngIf="showExamples && exampleQueries.length > 0">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>
+          <i class="fa fa-lightbulb-o"></i>
+          Example Queries
+        </strong>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="toggleExamples()">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      <div class="card-body p-2">
+        <div class="example-query-grid">
+          <button 
+            *ngFor="let example of exampleQueries; trackBy: function(index) { return index }" 
+            class="btn btn-outline-primary btn-sm example-query-btn"
+            (click)="selectQuery(example)"
+            [title]="example"
+          >
+            <i class="fa fa-play-circle-o"></i>
+            {{ example }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Recent queries dropdown -->
+  <div class="smart-search-dropdown" *ngIf="showHistory">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>
+          <i class="fa fa-history"></i>
+          Recent Searches
+        </strong>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="toggleHistory()">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      <div class="card-body p-0" *ngIf="recentQueries.length > 0">
+        <div class="list-group list-group-flush">
+          <button 
+            *ngFor="let query of recentQueries; trackBy: function(index) { return index }"
+            class="list-group-item list-group-item-action recent-query-item"
+            (click)="selectQuery(query)"
+            [title]="query"
+          >
+            <i class="fa fa-clock-o text-muted"></i>
+            {{ query }}
+          </button>
+        </div>
+      </div>
+      <div class="card-body text-center text-muted" *ngIf="recentQueries.length === 0">
+        <i class="fa fa-info-circle"></i>
+        No recent searches
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quick tips -->
+  <div class="smart-search-tips mt-2" *ngIf="!showHistory && !showExamples && !isSearching">
+    <small class="text-muted">
+      <i class="fa fa-info-circle"></i>
+      <strong>Tips:</strong>
+      Try natural language like "Show high priority items from last week" or "Find records assigned to John"
+      <span class="d-none d-md-inline">
+        • Press <kbd>Enter</kbd> to search • Press <kbd>Esc</kbd> to clear
+      </span>
+    </small>
+  </div>
+</div>
