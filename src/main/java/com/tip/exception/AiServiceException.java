@@ -1,8 +1,8 @@
 package com.tip.exception;
 
 /**
- * Exception thrown when Azure OpenAI service encounters errors.
- * This includes HTTP errors, connection timeouts, rate limiting, and API response errors.
+ * Exception thrown when AI service operations fail.
+ * This includes Azure OpenAI API errors, network failures, and response processing errors.
  */
 public class AiServiceException extends RuntimeException {
     
@@ -48,30 +48,13 @@ public class AiServiceException extends RuntimeException {
     }
     
     /**
-     * Check if this is a retryable error (e.g., timeout, 5xx errors)
+     * Check if this is a retryable error
      */
     public boolean isRetryable() {
         if (httpStatus == null) {
             return false;
         }
-        
-        // Retry on server errors (5xx) and some client errors
-        return (httpStatus >= 500 && httpStatus < 600) || 
-               httpStatus == 408 || // Request Timeout
-               httpStatus == 429;   // Too Many Requests
-    }
-    
-    /**
-     * Check if this is a rate limiting error
-     */
-    public boolean isRateLimited() {
-        return httpStatus != null && httpStatus == 429;
-    }
-    
-    /**
-     * Check if this is an authentication/authorization error
-     */
-    public boolean isAuthError() {
-        return httpStatus != null && (httpStatus == 401 || httpStatus == 403);
+        // Retry on server errors and some client errors
+        return httpStatus >= 500 || httpStatus == 429 || httpStatus == 408;
     }
 }

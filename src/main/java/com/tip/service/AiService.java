@@ -1,19 +1,15 @@
 package com.tip.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tip.dto.nls.AiResponse;
 import com.tip.exception.AiServiceException;
-import com.tip.exception.NlsProcessingException;
-
-import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
-import org.apache.hc.client5.http.impl.classic.HttpClients;
-import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
-import org.apache.hc.client5.http.config.RequestConfig;
-import org.apache.hc.core5.util.Timeout;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.*;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
@@ -21,125 +17,192 @@ import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
-import jakarta.annotation.PostConstruct;
-import java.time.LocalDateTime;
-import java.util.*;
-import java.util.concurrent.TimeUnit;
+import javax.annotation.PostConstruct;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
- * Service for integrating with Azure OpenAI API
- * Handles chat completions with comprehensive error handling, retry logic, and cost tracking
+ * Service for integrating with Azure OpenAI for natural language processing.
+ * Handles authentication, request formatting, response parsing, and error handling.
  */
 @Service
+@Slf4j
 public class AiService {
     
-    private static final Logger log = LoggerFactory.getLogger(AiService.class);
+    private final RestTemplate restTemplate;
+    private final String apiKey;
+    private final String endpoint;
+    private final String deploymentName;
     
-    private final AiConfiguration aiConfiguration;
-    private final NlsSettingService settingService;
-    private final ObjectMapper objectMapper;
-    private RestTemplate restTemplate;
-    
-    // Rate limiting and monitoring
-    private final Map<String, List<Long>> requestHistory = new HashMap<>();
-    private final Object rateLimitLock = new Object();
+    // Default settings - these can be overridden by database settings
+    private static final int DEFAULT_MAX_TOKENS = 1000;
+    private static final double DEFAULT_TEMPERATURE = 0.7;
+    private static final double DEFAULT_TOP_P = 0.95;
+    private static final int DEFAULT_CONNECT_TIMEOUT = 30000; // 30 seconds
+    private static final int DEFAULT_READ_TIMEOUT = 60000;    // 60 seconds
     
     @Autowired
-    public AiService(AiConfiguration aiConfiguration, NlsSettingService settingService) {
-        this.aiConfiguration = aiConfiguration;
-        this.settingService = settingService;
-        this.objectMapper = new ObjectMapper();
-    }
-    
-    @PostConstruct
-    public void init() {
-        validateConfiguration();
+    public AiService(
+            @Value("${ai.azure.key:}") String apiKey,
+            @Value("${ai.azure.endpoint:}") String endpoint,
+            @Value("${ai.azure.deployment:}") String deploymentName) {
+        this.apiKey = apiKey;
+        this.endpoint = endpoint;
+        this.deploymentName = deploymentName;
+        this.restTemplate = new RestTemplate();
+        
+        // Configure RestTemplate with proper timeouts
         configureRestTemplate();
-        log.info("AiService initialized with configuration: {}", aiConfiguration);
     }
     
     /**
-     * Send a request to Azure OpenAI chat completions API
+     * Configure RestTemplate with appropriate timeouts and error handling.
+     */
+    private void configureRestTemplate() {
+        HttpComponentsClientHttpRequestFactory factory = new HttpComponentsClientHttpRequestFactory();
+        factory.setConnectTimeout(DEFAULT_CONNECT_TIMEOUT);
+        factory.setReadTimeout(DEFAULT_READ_TIMEOUT);
+        this.restTemplate.setRequestFactory(factory);
+        
+        log.info("AiService configured with endpoint: {}, deployment: {}", 
+                maskEndpoint(endpoint), deploymentName);
+    }
+    
+    /**
+     * Validate configuration on startup.
+     */
+    @PostConstruct
+    public void validateConfiguration() {
+        if (apiKey == null || apiKey.trim().isEmpty()) {
+            log.warn("Azure OpenAI API key is not configured");
+        }
+        if (endpoint == null || endpoint.trim().isEmpty()) {
+            log.warn("Azure OpenAI endpoint is not configured");
+        }
+        if (deploymentName == null || deploymentName.trim().isEmpty()) {
+            log.warn("Azure OpenAI deployment name is not configured");
+        }
+    }
+    
+    /**
+     * Send a request to Azure OpenAI and get the response.
      * 
-     * @param userQuery The user's natural language query
-     * @param systemPrompt The system prompt for the AI
+     * @param userQuery the user's natural language query
+     * @param systemPrompt the system prompt for the AI
      * @return AiResponse containing the AI's response and metadata
-     * @throws AiServiceException if the AI service encounters an error
+     * @throws AiServiceException if the request fails
      */
     public AiResponse sendRequest(String userQuery, String systemPrompt) {
-        return sendRequestWithRetry(userQuery, systemPrompt, 1);
+        return sendRequest(userQuery, systemPrompt, DEFAULT_MAX_TOKENS, DEFAULT_TEMPERATURE);
     }
     
     /**
-     * Send request with retry logic
+     * Send a request to Azure OpenAI with custom parameters.
+     * 
+     * @param userQuery the user's natural language query
+     * @param systemPrompt the system prompt for the AI
+     * @param maxTokens maximum tokens for the response
+     * @param temperature temperature setting for creativity
+     * @return AiResponse containing the AI's response and metadata
+     * @throws AiServiceException if the request fails
      */
-    private AiResponse sendRequestWithRetry(String userQuery, String systemPrompt, int attempt) {
-        long startTime = System.currentTimeMillis();
-        String requestId = generateRequestId();
+    public AiResponse sendRequest(String userQuery, String systemPrompt, Integer maxTokens, Double temperature) {
+        validateInputs(userQuery, systemPrompt);
         
         try {
-            log.debug("Sending AI request (attempt {}/{}): requestId={}, queryLength={}", 
-                attempt, aiConfiguration.getMaxRetryAttempts(), requestId, userQuery.length());
+            String url = buildRequestUrl();
+            HttpHeaders headers = buildHeaders();
+            Map<String, Object> requestBody = buildRequestBody(userQuery, systemPrompt, maxTokens, temperature);
             
-            // Check rate limits
-            checkRateLimit();
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
             
-            // Build request
-            Map<String, Object> requestBody = buildChatCompletionRequest(userQuery, systemPrompt);
-            HttpEntity<Map<String, Object>> entity = createHttpEntity(requestBody);
+            log.debug("Sending request to Azure OpenAI: url={}, deployment={}", 
+                     maskEndpoint(url), deploymentName);
             
-            // Send request
-            ResponseEntity<Map> response = restTemplate.exchange(
-                aiConfiguration.getChatCompletionsUrl(), 
-                HttpMethod.POST, 
-                entity, 
-                Map.class
-            );
+            ResponseEntity<Map> response = restTemplate.exchange(url, HttpMethod.POST, entity, Map.class);
             
-            // Parse and return response
-            AiResponse aiResponse = parseAzureOpenAIResponse(response.getBody());
-            aiResponse.setRequestId(requestId);
-            aiResponse.setProcessingTimeMs(System.currentTimeMillis() - startTime);
+            AiResponse aiResponse = parseAiResponse(response.getBody());
             
-            log.info("AI request completed successfully: requestId={}, tokens={}/{}, cost=${:.4f}, time={}ms", 
-                requestId, aiResponse.getPromptTokens(), aiResponse.getCompletionTokens(), 
-                aiResponse.getCost(), aiResponse.getProcessingTimeMs());
-            
-            // Track successful request
-            trackRequest();
+            log.info("AI request completed successfully - Prompt tokens: {}, Completion tokens: {}, Cost: ${}", 
+                    aiResponse.getPromptTokens(), aiResponse.getCompletionTokens(), 
+                    String.format("%.6f", aiResponse.getCost()));
             
             return aiResponse;
             
         } catch (HttpClientErrorException e) {
-            return handleClientError(e, userQuery, systemPrompt, attempt, requestId, startTime);
+            log.error("Azure OpenAI client error: status={}, body={}", 
+                     e.getStatusCode(), e.getResponseBodyAsString());
+            throw new AiServiceException(
+                "AI service client error: " + e.getMessage(), 
+                "CLIENT_ERROR", 
+                e.getStatusCode().value(), 
+                e);
         } catch (HttpServerErrorException e) {
-            return handleServerError(e, userQuery, systemPrompt, attempt, requestId, startTime);
+            log.error("Azure OpenAI server error: status={}, body={}", 
+                     e.getStatusCode(), e.getResponseBodyAsString());
+            throw new AiServiceException(
+                "AI service server error: " + e.getMessage(), 
+                "SERVER_ERROR", 
+                e.getStatusCode().value(), 
+                e);
         } catch (ResourceAccessException e) {
-            return handleConnectionError(e, userQuery, systemPrompt, attempt, requestId, startTime);
+            log.error("Azure OpenAI connection error", e);
+            throw new AiServiceException(
+                "AI service connection error: " + e.getMessage(), 
+                "CONNECTION_ERROR", 
+                null, 
+                e);
         } catch (Exception e) {
-            long processingTime = System.currentTimeMillis() - startTime;
-            log.error("Unexpected error in AI request: requestId={}, time={}ms", requestId, processingTime, e);
-            throw new AiServiceException("Unexpected AI service error: " + e.getMessage(), e);
+            log.error("Unexpected error calling Azure OpenAI", e);
+            throw new AiServiceException(
+                "AI service error: " + e.getMessage(), 
+                "UNEXPECTED_ERROR", 
+                null, 
+                e);
         }
     }
     
     /**
-     * Build the chat completion request according to Azure OpenAI API v2023-05-15 format
+     * Validate input parameters.
      */
-    private Map<String, Object> buildChatCompletionRequest(String userQuery, String systemPrompt) {
-        // Get dynamic settings from database
-        Integer maxTokens = settingService.getIntSetting("ai.max_tokens", aiConfiguration.getDefaultMaxTokens());
-        Double temperature = settingService.getDoubleSetting("ai.temperature", aiConfiguration.getDefaultTemperature());
-        Double topP = settingService.getDoubleSetting("ai.top_p", aiConfiguration.getDefaultTopP());
-        Double frequencyPenalty = settingService.getDoubleSetting("ai.frequency_penalty", aiConfiguration.getDefaultFrequencyPenalty());
-        Double presencePenalty = settingService.getDoubleSetting("ai.presence_penalty", aiConfiguration.getDefaultPresencePenalty());
-        
-        // Validate token limit
-        if (maxTokens > aiConfiguration.getMaxTokensPerRequest()) {
-            maxTokens = aiConfiguration.getMaxTokensPerRequest();
-            log.warn("Max tokens capped at configuration limit: {}", maxTokens);
+    private void validateInputs(String userQuery, String systemPrompt) {
+        if (userQuery == null || userQuery.trim().isEmpty()) {
+            throw new IllegalArgumentException("User query cannot be empty");
         }
-        
+        if (systemPrompt == null || systemPrompt.trim().isEmpty()) {
+            throw new IllegalArgumentException("System prompt cannot be empty");
+        }
+        if (userQuery.length() > 4000) {
+            throw new IllegalArgumentException("User query too long (max 4000 characters)");
+        }
+    }
+    
+    /**
+     * Build the request URL for Azure OpenAI.
+     */
+    private String buildRequestUrl() {
+        return String.format("%s/openai/deployments/%s/chat/completions?api-version=2023-05-15", 
+                endpoint, deploymentName);
+    }
+    
+    /**
+     * Build HTTP headers for the request.
+     */
+    private HttpHeaders buildHeaders() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("api-key", apiKey);
+        headers.set("User-Agent", "TIP-NLS-Service/1.0");
+        return headers;
+    }
+    
+    /**
+     * Build the request body for Azure OpenAI.
+     */
+    private Map<String, Object> buildRequestBody(String userQuery, String systemPrompt, 
+                                                Integer maxTokens, Double temperature) {
         // Build messages array
         List<Map<String, Object>> messages = Arrays.asList(
             Map.of("role", "system", "content", systemPrompt),
@@ -149,283 +212,100 @@ public class AiService {
         // Build request body
         Map<String, Object> requestBody = new HashMap<>();
         requestBody.put("messages", messages);
-        requestBody.put("temperature", temperature);
-        requestBody.put("top_p", topP);
-        requestBody.put("max_tokens", maxTokens);
-        requestBody.put("frequency_penalty", frequencyPenalty);
-        requestBody.put("presence_penalty", presencePenalty);
-        requestBody.put("stream", false); // We don't support streaming
-        
-        log.debug("Built chat completion request: maxTokens={}, temperature={}, topP={}", 
-            maxTokens, temperature, topP);
+        requestBody.put("temperature", temperature != null ? temperature : DEFAULT_TEMPERATURE);
+        requestBody.put("top_p", DEFAULT_TOP_P);
+        requestBody.put("max_tokens", maxTokens != null ? maxTokens : DEFAULT_MAX_TOKENS);
+        requestBody.put("frequency_penalty", 0);
+        requestBody.put("presence_penalty", 0);
+        requestBody.put("stream", false);
         
         return requestBody;
     }
     
     /**
-     * Create HTTP entity with proper headers
-     */
-    private HttpEntity<Map<String, Object>> createHttpEntity(Map<String, Object> requestBody) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.set("api-key", aiConfiguration.getKey());
-        headers.set("User-Agent", "TIP-NLS-Service/1.0");
-        
-        return new HttpEntity<>(requestBody, headers);
-    }
-    
-    /**
-     * Parse Azure OpenAI API response
+     * Parse the AI response from Azure OpenAI.
      */
     @SuppressWarnings("unchecked")
-    private AiResponse parseAzureOpenAIResponse(Map<String, Object> responseBody) {
+    private AiResponse parseAiResponse(Map<String, Object> responseBody) {
         try {
+            if (responseBody == null) {
+                throw new AiServiceException("Empty response from AI service", "EMPTY_RESPONSE");
+            }
+            
             // Extract choices
             List<Map<String, Object>> choices = (List<Map<String, Object>>) responseBody.get("choices");
             if (choices == null || choices.isEmpty()) {
-                throw new AiServiceException("No choices in AI response");
+                throw new AiServiceException("No choices in AI response", "NO_CHOICES");
             }
             
             Map<String, Object> choice = choices.get(0);
             Map<String, Object> message = (Map<String, Object>) choice.get("message");
-            String content = (String) message.get("content");
+            if (message == null) {
+                throw new AiServiceException("No message in AI response choice", "NO_MESSAGE");
+            }
             
+            String content = (String) message.get("content");
             if (content == null || content.trim().isEmpty()) {
-                throw new AiServiceException("Empty content in AI response");
+                throw new AiServiceException("Empty content in AI response", "EMPTY_CONTENT");
             }
             
             // Extract usage information
             Map<String, Object> usage = (Map<String, Object>) responseBody.get("usage");
-            Integer promptTokens = (Integer) usage.get("prompt_tokens");
-            Integer completionTokens = (Integer) usage.get("completion_tokens");
-            Integer totalTokens = (Integer) usage.get("total_tokens");
+            Integer promptTokens = null;
+            Integer completionTokens = null;
+            
+            if (usage != null) {
+                promptTokens = (Integer) usage.get("prompt_tokens");
+                completionTokens = (Integer) usage.get("completion_tokens");
+            }
             
             // Create response object
             AiResponse aiResponse = new AiResponse();
             aiResponse.setContent(content.trim());
-            aiResponse.setModelName(aiConfiguration.getDeployment());
+            aiResponse.setModelName(deploymentName);
             aiResponse.setPromptTokens(promptTokens);
             aiResponse.setCompletionTokens(completionTokens);
-            aiResponse.setTotalTokens(totalTokens);
+            aiResponse.setCost(aiResponse.calculateCost());
             
-            // Calculate cost
-            Double cost = calculateCost(promptTokens, completionTokens);
-            aiResponse.setCost(cost);
+            log.debug("AI response parsed successfully: promptTokens={}, completionTokens={}, cost={}", 
+                     promptTokens, completionTokens, aiResponse.getCost());
             
             return aiResponse;
             
-        } catch (ClassCastException | NullPointerException e) {
-            log.error("Error parsing AI response structure: {}", responseBody, e);
-            throw new AiServiceException("Invalid AI response structure", e);
-        }
-    }
-    
-    /**
-     * Calculate cost based on token usage
-     */
-    private Double calculateCost(Integer promptTokens, Integer completionTokens) {
-        if (promptTokens == null || completionTokens == null) {
-            return null;
-        }
-        
-        double promptCost = (promptTokens / 1000.0) * aiConfiguration.getPromptTokenRate();
-        double completionCost = (completionTokens / 1000.0) * aiConfiguration.getCompletionTokenRate();
-        
-        return promptCost + completionCost;
-    }
-    
-    /**
-     * Handle HTTP client errors (4xx)
-     */
-    private AiResponse handleClientError(HttpClientErrorException e, String userQuery, String systemPrompt, 
-                                       int attempt, String requestId, long startTime) {
-        long processingTime = System.currentTimeMillis() - startTime;
-        int statusCode = e.getStatusCode().value();
-        String responseBody = e.getResponseBodyAsString();
-        
-        log.error("AI service client error: requestId={}, status={}, body={}, time={}ms", 
-            requestId, statusCode, responseBody, processingTime);
-        
-        // Handle specific client errors
-        switch (statusCode) {
-            case 400:
-                throw new AiServiceException("Invalid request to AI service", "INVALID_REQUEST", statusCode, e);
-            case 401:
-                throw new AiServiceException("Authentication failed with AI service", "AUTH_FAILED", statusCode, e);
-            case 403:
-                throw new AiServiceException("Access forbidden to AI service", "ACCESS_FORBIDDEN", statusCode, e);
-            case 429:
-                // Rate limited - retry if possible
-                if (attempt < aiConfiguration.getMaxRetryAttempts()) {
-                    return retryWithDelay(userQuery, systemPrompt, attempt, "Rate limited");
-                }
-                throw new AiServiceException("AI service rate limited", "RATE_LIMITED", statusCode, e);
-            default:
-                throw new AiServiceException("AI service client error: " + e.getMessage(), "CLIENT_ERROR", statusCode, e);
-        }
-    }
-    
-    /**
-     * Handle HTTP server errors (5xx)
-     */
-    private AiResponse handleServerError(HttpServerErrorException e, String userQuery, String systemPrompt, 
-                                       int attempt, String requestId, long startTime) {
-        long processingTime = System.currentTimeMillis() - startTime;
-        int statusCode = e.getStatusCode().value();
-        String responseBody = e.getResponseBodyAsString();
-        
-        log.error("AI service server error: requestId={}, status={}, body={}, time={}ms", 
-            requestId, statusCode, responseBody, processingTime);
-        
-        // Retry server errors
-        if (attempt < aiConfiguration.getMaxRetryAttempts()) {
-            return retryWithDelay(userQuery, systemPrompt, attempt, "Server error");
-        }
-        
-        throw new AiServiceException("AI service server error: " + e.getMessage(), "SERVER_ERROR", statusCode, e);
-    }
-    
-    /**
-     * Handle connection errors (timeouts, network issues)
-     */
-    private AiResponse handleConnectionError(ResourceAccessException e, String userQuery, String systemPrompt, 
-                                          int attempt, String requestId, long startTime) {
-        long processingTime = System.currentTimeMillis() - startTime;
-        
-        log.error("AI service connection error: requestId={}, time={}ms", requestId, processingTime, e);
-        
-        // Retry connection errors
-        if (attempt < aiConfiguration.getMaxRetryAttempts()) {
-            return retryWithDelay(userQuery, systemPrompt, attempt, "Connection error");
-        }
-        
-        throw new AiServiceException("AI service connection error: " + e.getMessage(), "CONNECTION_ERROR", null, e);
-    }
-    
-    /**
-     * Retry request with exponential backoff delay
-     */
-    private AiResponse retryWithDelay(String userQuery, String systemPrompt, int attempt, String reason) {
-        long delay = aiConfiguration.getRetryDelayMs() * (long) Math.pow(2, attempt - 1);
-        
-        log.warn("Retrying AI request in {}ms due to: {} (attempt {}/{})", 
-            delay, reason, attempt + 1, aiConfiguration.getMaxRetryAttempts());
-        
-        try {
-            Thread.sleep(delay);
-        } catch (InterruptedException ie) {
-            Thread.currentThread().interrupt();
-            throw new AiServiceException("Retry interrupted", ie);
-        }
-        
-        return sendRequestWithRetry(userQuery, systemPrompt, attempt + 1);
-    }
-    
-    /**
-     * Check rate limits before sending request
-     */
-    private void checkRateLimit() {
-        synchronized (rateLimitLock) {
-            String key = "requests";
-            long now = System.currentTimeMillis();
-            long oneMinuteAgo = now - TimeUnit.MINUTES.toMillis(1);
-            
-            // Clean old requests
-            requestHistory.computeIfAbsent(key, k -> new ArrayList<>())
-                         .removeIf(timestamp -> timestamp < oneMinuteAgo);
-            
-            List<Long> recentRequests = requestHistory.get(key);
-            
-            if (recentRequests.size() >= aiConfiguration.getMaxRequestsPerMinute()) {
-                long oldestRequest = recentRequests.get(0);
-                long waitTime = oldestRequest + TimeUnit.MINUTES.toMillis(1) - now;
-                
-                if (waitTime > 0) {
-                    throw new AiServiceException(
-                        String.format("Rate limit exceeded. Wait %d seconds", waitTime / 1000),
-                        "RATE_LIMITED", 429);
-                }
-            }
-        }
-    }
-    
-    /**
-     * Track successful request for rate limiting
-     */
-    private void trackRequest() {
-        synchronized (rateLimitLock) {
-            requestHistory.computeIfAbsent("requests", k -> new ArrayList<>())
-                         .add(System.currentTimeMillis());
-        }
-    }
-    
-    /**
-     * Configure RestTemplate with timeouts and connection pooling
-     */
-    private void configureRestTemplate() {
-        // Configure HTTP client with connection pooling
-        PoolingHttpClientConnectionManager connectionManager = new PoolingHttpClientConnectionManager();
-        connectionManager.setMaxTotal(20);
-        connectionManager.setDefaultMaxPerRoute(5);
-        
-        // Configure request timeouts
-        RequestConfig requestConfig = RequestConfig.custom()
-                .setConnectionRequestTimeout(Timeout.ofMilliseconds(5000))
-                .setConnectTimeout(Timeout.ofMilliseconds(aiConfiguration.getConnectionTimeoutMs()))
-                .setResponseTimeout(Timeout.ofMilliseconds(aiConfiguration.getReadTimeoutMs()))
-                .build();
-        
-        CloseableHttpClient httpClient = HttpClients.custom()
-                .setConnectionManager(connectionManager)
-                .setDefaultRequestConfig(requestConfig)
-                .build();
-        
-        HttpComponentsClientHttpRequestFactory factory = new HttpComponentsClientHttpRequestFactory(httpClient);
-        this.restTemplate = new RestTemplate(factory);
-        
-        log.info("RestTemplate configured with timeouts: connection={}ms, read={}ms", 
-            aiConfiguration.getConnectionTimeoutMs(), aiConfiguration.getReadTimeoutMs());
-    }
-    
-    /**
-     * Validate Azure OpenAI configuration
-     */
-    private void validateConfiguration() {
-        try {
-            aiConfiguration.validate();
-            log.info("Azure OpenAI configuration validated successfully");
         } catch (Exception e) {
-            log.error("Invalid Azure OpenAI configuration", e);
-            throw new NlsProcessingException.configurationError("Azure OpenAI configuration is invalid: " + e.getMessage());
+            log.error("Error parsing AI response: {}", responseBody, e);
+            throw new AiServiceException("Failed to parse AI response: " + e.getMessage(), 
+                                       "RESPONSE_PARSE_ERROR", null, e);
         }
     }
     
     /**
-     * Generate unique request ID for tracking
+     * Mask sensitive parts of the endpoint for logging.
      */
-    private String generateRequestId() {
-        return "ai-" + System.currentTimeMillis() + "-" + UUID.randomUUID().toString().substring(0, 8);
+    private String maskEndpoint(String endpoint) {
+        if (endpoint == null || endpoint.length() < 10) {
+            return "***";
+        }
+        return endpoint.substring(0, 10) + "***";
     }
     
     /**
-     * Get service health information
+     * Check if the service is properly configured.
      */
-    public Map<String, Object> getHealthInfo() {
-        Map<String, Object> health = new HashMap<>();
-        health.put("service", "AiService");
-        health.put("status", "UP");
-        health.put("endpoint", aiConfiguration.getEndpoint());
-        health.put("deployment", aiConfiguration.getDeployment());
-        health.put("apiVersion", aiConfiguration.getApiVersion());
-        health.put("maxRetryAttempts", aiConfiguration.getMaxRetryAttempts());
-        health.put("maxRequestsPerMinute", aiConfiguration.getMaxRequestsPerMinute());
-        health.put("timestamp", LocalDateTime.now());
-        
-        synchronized (rateLimitLock) {
-            List<Long> recentRequests = requestHistory.get("requests");
-            health.put("recentRequestCount", recentRequests != null ? recentRequests.size() : 0);
-        }
-        
-        return health;
+    public boolean isConfigured() {
+        return apiKey != null && !apiKey.trim().isEmpty() &&
+               endpoint != null && !endpoint.trim().isEmpty() &&
+               deploymentName != null && !deploymentName.trim().isEmpty();
+    }
+    
+    /**
+     * Get service health status.
+     */
+    public Map<String, Object> getHealthStatus() {
+        Map<String, Object> status = new HashMap<>();
+        status.put("configured", isConfigured());
+        status.put("endpoint", maskEndpoint(endpoint));
+        status.put("deployment", deploymentName);
+        return status;
     }
 }
