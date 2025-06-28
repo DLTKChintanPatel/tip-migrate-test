@@ -1,0 +1,417 @@
+/* Smart Search Component Styles - Following TIP Bootstrap 3.4.1 patterns */
+
+/* Container and Layout */
+.smart-search-container {
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.smart-search-wrapper {
+  position: relative;
+}
+
+/* Input Group Styling */
+.smart-search-input-group {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.smart-search-input-group:focus-within {
+  box-shadow: 0 2px 8px rgba(54, 147, 248, 0.3);
+}
+
+.smart-search-input {
+  border: none;
+  font-size: 14px;
+  padding: 10px 15px;
+  height: 42px;
+  transition: all 0.3s ease;
+}
+
+.smart-search-input:focus {
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.smart-search-input:disabled {
+  background-color: #f5f5f5;
+  opacity: 0.7;
+}
+
+/* Icon styling */
+.smart-search-icon {
+  background-color: #f8f9fa;
+  border: none;
+  color: #3693F8;
+  padding: 10px 12px;
+  border-right: 1px solid #e0e0e0;
+}
+
+/* Button styling following TIP patterns */
+.smart-search-btn {
+  border: none;
+  padding: 10px 15px;
+  height: 42px;
+  min-width: 50px;
+  transition: all 0.3s ease;
+  background-color: #3693F8;
+  border-color: #3693F8;
+}
+
+.smart-search-btn:hover:not(:disabled) {
+  background-color: #2b7ce9;
+  border-color: #2b7ce9;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(54, 147, 248, 0.4);
+}
+
+.smart-search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.smart-search-btn:active {
+  transform: translateY(0);
+}
+
+/* Input group button styling */
+.smart-search-input-group .input-group-btn .btn {
+  height: 42px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.smart-search-input-group .input-group-btn .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.smart-search-input-group .input-group-btn .btn.active {
+  background-color: #3693F8;
+  border-color: #3693F8;
+  color: white;
+}
+
+/* Meta information */
+.smart-search-meta {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* Error styling */
+.smart-search-error {
+  margin-top: 10px;
+  margin-bottom: 0;
+  border-radius: 4px;
+  border-left: 4px solid #d9534f;
+}
+
+/* Dropdown Containers */
+.smart-search-dropdown {
+  position: relative;
+  z-index: 1000;
+  margin-top: 10px;
+  animation: fadeInDown 0.3s ease;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.smart-search-dropdown .panel {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.smart-search-dropdown .panel-heading {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 15px;
+}
+
+.smart-search-dropdown .panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Example Queries Styling */
+.smart-search-examples {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.example-query-btn {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid #ddd;
+  transition: all 0.3s ease;
+}
+
+.example-query-btn:hover {
+  background-color: #e7f3ff;
+  border-color: #3693F8;
+  color: #2b7ce9;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(54, 147, 248, 0.2);
+}
+
+.example-query-btn i {
+  margin-right: 8px;
+}
+
+/* Recent Queries Styling */
+.smart-search-history {
+  margin-bottom: 0;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.recent-query-item {
+  padding: 12px 15px;
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: left;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.recent-query-item:hover {
+  background-color: #f8f9fa;
+  border-left: 3px solid #3693F8;
+  padding-left: 12px;
+}
+
+.recent-query-item:last-child {
+  border-bottom: none;
+}
+
+.recent-query-text {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #333;
+  font-size: 13px;
+}
+
+/* Tips Section */
+.smart-search-tips {
+  margin-top: 8px;
+}
+
+.smart-search-tips .help-block {
+  margin-bottom: 0;
+  font-size: 12px;
+}
+
+.smart-search-tips kbd {
+  font-size: 10px;
+  padding: 2px 4px;
+  background-color: #f7f7f7;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  color: #333;
+}
+
+/* Loading Overlay */
+.smart-search-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.smart-search-loading-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.smart-search-loading-text {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Spinner animation */
+.fa-spinner.fa-spin {
+  animation: fa-spin 1.5s infinite linear;
+}
+
+@keyframes fa-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  /* Mobile adjustments */
+  .smart-search-input-group .input-group-btn .btn {
+    padding: 8px 10px;
+    min-width: 42px;
+  }
+  
+  .smart-search-btn {
+    padding: 8px 12px;
+    min-width: 42px;
+  }
+  
+  .smart-search-input {
+    font-size: 16px; /* Prevent zoom on iOS */
+    padding: 8px 12px;
+  }
+  
+  .example-query-btn {
+    font-size: 13px;
+    padding: 10px;
+    margin-bottom: 6px;
+  }
+  
+  .smart-search-examples {
+    max-height: 200px;
+  }
+  
+  .smart-search-dropdown .panel-body {
+    padding: 10px;
+  }
+  
+  .recent-query-item {
+    padding: 10px 12px;
+  }
+  
+  .recent-query-text {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra small screens */
+  .smart-search-examples .col-md-6 {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  
+  .smart-search-input-group {
+    margin-bottom: 10px;
+  }
+  
+  .smart-search-dropdown {
+    margin-top: 5px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .smart-search-input-group {
+    border: 2px solid #333;
+  }
+  
+  .smart-search-btn {
+    border: 2px solid #333;
+  }
+  
+  .example-query-btn:hover {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .smart-search-input-group,
+  .smart-search-btn,
+  .example-query-btn,
+  .recent-query-item,
+  .smart-search-dropdown {
+    transition: none;
+    animation: none;
+  }
+  
+  .smart-search-btn:hover:not(:disabled),
+  .example-query-btn:hover {
+    transform: none;
+  }
+}
+
+/* Focus management for accessibility */
+.smart-search-input:focus {
+  outline: 2px solid #3693F8;
+  outline-offset: 2px;
+}
+
+.btn:focus {
+  outline: 2px solid #3693F8;
+  outline-offset: 2px;
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Print styles */
+@media print {
+  .smart-search-container {
+    display: none;
+  }
+}
+
+/* Integration with TIP's existing styles */
+.smart-search-container .white-bk {
+  background-color: white;
+}
+
+.smart-search-container .margin-btn-rows {
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+/* Ensure compatibility with TIP's grid system */
+.smart-search-container .row {
+  margin-left: -15px;
+  margin-right: -15px;
+}
+
+.smart-search-container .col-md-12,
+.smart-search-container .col-xs-10,
+.smart-search-container .col-xs-2,
+.smart-search-container .col-md-6 {
+  padding-left: 15px;
+  padding-right: 15px;
+}
