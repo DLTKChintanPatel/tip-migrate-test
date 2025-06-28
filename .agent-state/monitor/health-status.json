@@ -1,7 +1,7 @@
 {
-  "timestamp": "2025-06-28T18:58:35.3NZ",
-  "health_score": 41,
+  "timestamp": "2025-06-28T19:01:09.3NZ",
+  "health_score": 50,
   "health_status": "FAIR",
-  "completion_percentage": 16,
-  "integration_percentage": 16
+  "completion_percentage": 33,
+  "integration_percentage": 33
 }
