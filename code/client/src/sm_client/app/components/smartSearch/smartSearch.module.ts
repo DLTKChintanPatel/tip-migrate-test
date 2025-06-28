@@ -1,32 +1,24 @@
-// LINT_TAG SmartSearchModule_NLS_Implementation
-"use strict";
-
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from '@uirouter/angular';
 
-import { SmartSearchComponent } from './smartSearch.component';
-import { SmartSearchService } from './smartSearch.service';
-import { smartSearchState } from './smartSearch.state';
-import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { SmartSearchComponent } from './smart-search.component';
+import { SmartSearchService } from './smart-search.service';
+import { SmartSearchDomain } from './smart-search.domain';
 
 /**
  * SmartSearchModule - Provides natural language search capabilities
- * following TIP's established module patterns.
  * 
- * This module integrates with TIP's existing architecture and can be imported
- * into any TIP module that needs smart search functionality.
+ * This module can be imported into any TIP module that needs smart search functionality.
+ * It follows TIP's modular architecture patterns and provides a reusable component
+ * that can be used across different modules (NC, IP, DM, etc.).
  * 
- * Usage in parent modules:
- * ```typescript
- * imports: [
- *   SmartSearchModule,
- *   // other imports...
- * ]
- * ```
+ * Usage:
+ * 1. Import this module in your feature module
+ * 2. Add the tip-smart-search component to your template
+ * 3. Handle the searchResult and searchError events
  * 
- * Usage in templates:
+ * Example:
  * ```html
  * <tip-smart-search 
  *   [lang]="vari[0]" 
@@ -35,29 +27,47 @@ import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirective
  *   (searchError)="onSmartSearchError($event)">
  * </tip-smart-search>
  * ```
- * 
- * @author Agent 1 - Project Structure Analyzer
- * @version 1.0.0
  */
 @NgModule({
   imports: [
     CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        smartSearchState
-      ]
-    })
+    FormsModule
   ],
   declarations: [
     SmartSearchComponent
   ],
   providers: [
-    SmartSearchService
+    SmartSearchService,
+    SmartSearchDomain
   ],
   exports: [
     SmartSearchComponent
   ]
 })
-export class SmartSearchModule { }
+export class SmartSearchModule { 
+
+  /**
+   * Static method for importing the module with configuration
+   * This follows Angular's pattern for configurable modules
+   */
+  static forRoot(): any {
+    return {
+      ngModule: SmartSearchModule,
+      providers: [
+        SmartSearchService,
+        SmartSearchDomain
+      ]
+    };
+  }
+
+  /**
+   * Static method for feature modules
+   * This allows the module to be imported in multiple places without duplicating providers
+   */
+  static forFeature(): any {
+    return {
+      ngModule: SmartSearchModule,
+      providers: []
+    };
+  }
+}

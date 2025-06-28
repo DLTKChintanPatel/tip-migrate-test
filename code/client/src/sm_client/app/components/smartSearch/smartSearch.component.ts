@@ -10,7 +10,7 @@
  */
 
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { SmartSearchService, NlsSearchResponse, SmartSearchResult } from './smart-search.service';
+import { SmartSearchService, NlsSearchResponse, SmartSearchResult } from './smartSearch.service';
 
 /**
  * SmartSearchComponent provides a reusable natural language search interface
@@ -38,8 +38,8 @@ import { SmartSearchService, NlsSearchResponse, SmartSearchResult } from './smar
  */
 @Component({
   selector: 'tip-smart-search',
-  templateUrl: './smart-search.component.html',
-  styleUrls: ['./smart-search.component.css']
+  templateUrl: './smartSearch.html',
+  styleUrls: ['./smartSearch.css']
 })
 export class SmartSearchComponent implements OnInit {
   
