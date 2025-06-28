@@ -1,90 +1,165 @@
-import { Component, EventEmitter, Input, OnInit, Output, OnDestroy } from '@angular/core';
-import { SmartSearchService } from './smart-search.service';
-import { SmartSearchDomain } from './smart-search.domain';
+/**
+ * SmartSearchComponent - Natural Language Search Component for TIP Application
+ * 
+ * This component provides a user-friendly interface for natural language search
+ * functionality. It integrates with the SmartSearchService to convert user queries
+ * into structured search parameters.
+ * 
+ * @author Agent 6 - Frontend Service Integration Agent
+ * @version 1.0.0
+ */
 
-export interface NlsSearchRequest {
-  query: string;
-  moduleType: string;
-  userId: string;
-  businessUnit: string;
-}
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { SmartSearchService, NlsSearchResponse, SmartSearchResult } from './smart-search.service';
 
-export interface NlsSearchResponse {
-  queryId: string;
-  queryParams: any;
-  message?: string;
-  messageType: string;
-  promptTokens?: number;
-  completionTokens?: number;
-  cost?: number;
-  fromCache: boolean;
-}
-
-export interface NlsHistoryResponse {
-  questions: Array<{
-    queryId: string;
-    question: string;
-    timestamp: string;
-  }>;
-}
-
+/**
+ * SmartSearchComponent provides a reusable natural language search interface
+ * that can be integrated into any TIP module.
+ * 
+ * Key Features:
+ * - Natural language query input with validation
+ * - Search history with recent queries
+ * - Example queries to help users understand capabilities
+ * - Comprehensive error handling with user feedback
+ * - Responsive design for mobile and desktop
+ * - Integration with TIP's existing styling and patterns
+ * 
+ * Usage Example:
+ * ```html
+ * <tip-smart-search 
+ *   [lang]="vari[0]" 
+ *   [moduleType]="'NC'"
+ *   [placeholder]="'Ask about nonconformances...'"
+ *   [exampleQueries]="['Show high priority NCs', 'Find NCs created today']"
+ *   (searchResult)="onSmartSearchResult($event)"
+ *   (searchError)="onSmartSearchError($event)">
+ * </tip-smart-search>
+ * ```
+ */
 @Component({
   selector: 'tip-smart-search',
-  templateUrl: './smart-search.html',
-  styleUrls: ['./smart-search.css']
+  templateUrl: './smart-search.component.html',
+  styleUrls: ['./smart-search.component.css']
 })
-export class SmartSearchComponent implements OnInit, OnDestroy {
+export class SmartSearchComponent implements OnInit {
+  
+  // ============================================================================
+  // INPUT PROPERTIES
+  // ============================================================================
+  
+  /** Module type for search context (e.g., 'NC', 'IP', 'DM') */
   @Input() moduleType: string = '';
+  
+  /** Language object for internationalization */
   @Input() lang: any = {};
+  
+  /** Custom placeholder text for search input */
   @Input() placeholder?: string;
+  
+  /** Array of example queries to show users */
   @Input() exampleQueries?: string[] = [];
-  @Output() searchResult = new EventEmitter<any>();
+  
+  /** Whether to show advanced options (future enhancement) */
+  @Input() showAdvancedOptions: boolean = false;
+  
+  /** Maximum query length (default from implementation guide) */
+  @Input() maxQueryLength: number = 500;
+  
+  // ============================================================================
+  // OUTPUT EVENTS
+  // ============================================================================
+  
+  /** Emitted when search completes successfully */
+  @Output() searchResult = new EventEmitter<SmartSearchResult>();
+  
+  /** Emitted when search encounters an error */
   @Output() searchError = new EventEmitter<string>();
-
-  // Component state
+  
+  /** Emitted when user starts typing (for analytics) */
+  @Output() searchStarted = new EventEmitter<string>();
+  
+  /** Emitted when user clears the search */
+  @Output() searchCleared = new EventEmitter<void>();
+  
+  // ============================================================================
+  // COMPONENT STATE
+  // ============================================================================
+  
+  /** Current search query string */
   searchQuery: string = '';
+  
+  /** Whether search is currently in progress */
   isSearching: boolean = false;
+  
+  /** Array of recent search queries */
   recentQueries: string[] = [];
+  
+  /** Whether to show search history dropdown */
   showHistory: boolean = false;
+  
+  /** Whether to show example queries dropdown */
   showExamples: boolean = false;
+  
+  /** Current error message to display */
   errorMessage: string = '';
+  
+  /** Whether to show error state */
+  showError: boolean = false;
+  
+  /** Search statistics for display */
+  searchStats = {
+    lastSearchTime: null as Date | null,
+    totalSearches: 0,
+    fromCache: false
+  };
 
-  // Configuration
-  private maxQueryLength: number = 500;
-  private maxRecentQueries: number = 10;
+  // ============================================================================
+  // CONSTRUCTOR AND LIFECYCLE
+  // ============================================================================
 
-  constructor(
-    private smartSearchService: SmartSearchService,
-    private domain: SmartSearchDomain
-  ) {}
+  constructor(private smartSearchService: SmartSearchService) {}
 
   ngOnInit(): void {
+    this.initializeComponent();
     this.loadRecentQueries();
     this.setDefaultExamples();
-    this.initializeLanguage();
   }
 
-  ngOnDestroy(): void {
-    // Cleanup if needed
-  }
+  // ============================================================================
+  // PUBLIC METHODS
+  // ============================================================================
 
   /**
-   * Perform the smart search with validation and error handling
+   * Perform natural language search
    */
   performSearch(): void {
-    if (!this.validateSearchQuery()) {
+    // Clear any existing errors
+    this.clearError();
+    
+    // Validate input
+    if (!this.searchQuery.trim()) {
+      this.showError = true;
+      this.errorMessage = 'Please enter a search query';
       return;
     }
 
+    if (this.searchQuery.length > this.maxQueryLength) {
+      this.showError = true;
+      this.errorMessage = `Query is too long (maximum ${this.maxQueryLength} characters)`;
+      return;
+    }
+
+    // Start search
     this.isSearching = true;
     this.showHistory = false;
     this.showExamples = false;
-    this.errorMessage = '';
+    this.searchStarted.emit(this.searchQuery);
 
+    // Call search service
     this.smartSearchService.search(this.searchQuery, this.moduleType)
       .subscribe({
-        next: (response) => {
-          this.handleSearchSuccess(response);
+        next: (response: NlsSearchResponse) => {
+          this.handleSearchResponse(response);
         },
         error: (error) => {
           this.handleSearchError(error);
@@ -93,17 +168,20 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Select a query from history or examples and execute it
+   * Select a query from history or examples
    */
   selectQuery(query: string): void {
     this.searchQuery = query;
     this.showHistory = false;
     this.showExamples = false;
+    this.clearError();
+    
+    // Auto-execute the selected query
     this.performSearch();
   }
 
   /**
-   * Toggle the history dropdown
+   * Toggle search history dropdown
    */
   toggleHistory(): void {
     if (this.recentQueries.length === 0) {
@@ -114,7 +192,7 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Toggle the examples dropdown
+   * Toggle example queries dropdown
    */
   toggleExamples(): void {
     this.showExamples = !this.showExamples;
@@ -122,13 +200,14 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Clear the search query and hide dropdowns
+   * Clear the search query and reset state
    */
   clearQuery(): void {
     this.searchQuery = '';
     this.showHistory = false;
     this.showExamples = false;
-    this.errorMessage = '';
+    this.clearError();
+    this.searchCleared.emit();
   }
 
   /**
@@ -136,71 +215,88 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
    */
   onKeyPress(event: KeyboardEvent): void {
     if (event.key === 'Enter') {
+      event.preventDefault();
       this.performSearch();
     } else if (event.key === 'Escape') {
+      event.preventDefault();
       this.clearQuery();
     }
   }
 
   /**
-   * Handle input changes to clear errors
+   * Handle input changes for validation
    */
-  onQueryChange(): void {
-    if (this.errorMessage) {
-      this.errorMessage = '';
+  onInputChange(): void {
+    this.clearError();
+    
+    // Real-time validation for length
+    if (this.searchQuery.length > this.maxQueryLength) {
+      this.showError = true;
+      this.errorMessage = `Query is too long (${this.searchQuery.length}/${this.maxQueryLength} characters)`;
     }
   }
 
-  // Private helper methods
+  // ============================================================================
+  // PRIVATE METHODS
+  // ============================================================================
 
   /**
-   * Validate the search query before sending
+   * Initialize component with default settings
    */
-  private validateSearchQuery(): boolean {
-    if (!this.searchQuery || !this.searchQuery.trim()) {
-      this.errorMessage = this.lang.SMART_SEARCH_EMPTY_QUERY || 'Please enter a search query';
-      return false;
+  private initializeComponent(): void {
+    // Validate required inputs
+    if (!this.moduleType) {
+      console.warn('SmartSearchComponent: moduleType is required');
+      this.moduleType = 'NC'; // Default fallback
     }
 
-    if (this.searchQuery.length > this.maxQueryLength) {
-      this.errorMessage = `Query too long (maximum ${this.maxQueryLength} characters)`;
-      this.searchError.emit(this.errorMessage);
-      return false;
+    // Initialize language object if not provided
+    if (!this.lang) {
+      this.lang = {};
     }
-
-    return true;
   }
 
   /**
    * Handle successful search response
    */
-  private handleSearchSuccess(response: NlsSearchResponse): void {
+  private handleSearchResponse(response: NlsSearchResponse): void {
     this.isSearching = false;
     
+    // Update search statistics
+    this.searchStats.lastSearchTime = new Date();
+    this.searchStats.totalSearches++;
+    this.searchStats.fromCache = response.fromCache;
+    
     if (response.messageType === 'error') {
+      // Server returned an error
+      this.showError = true;
       this.errorMessage = response.message || 'Search failed';
       this.searchError.emit(this.errorMessage);
     } else {
-      // Emit the query parameters to parent component
-      this.searchResult.emit({
+      // Successful search
+      const result: SmartSearchResult = {
         params: response.queryParams,
         querySource: 'NLS',
         fromCache: response.fromCache,
         queryId: response.queryId,
-        cost: response.cost,
-        tokens: {
-          prompt: response.promptTokens,
-          completion: response.completionTokens
-        }
-      });
+        message: response.message
+      };
+      
+      // Emit successful result
+      this.searchResult.emit(result);
       
       // Add to recent queries if not from cache
       if (!response.fromCache) {
         this.addToRecentQueries(this.searchQuery);
       }
       
-      // Clear the search input
+      // Clear the search input after successful search
       this.searchQuery = '';
+      
+      // Show cache indicator if applicable
+      if (response.fromCache) {
+        console.log('Search result loaded from cache');
+      }
     }
   }
 
@@ -211,32 +307,29 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
     this.isSearching = false;
     console.error('Smart search error:', error);
     
-    let errorMessage = 'Search failed. Please try again.';
+    const errorDetails = this.smartSearchService.getErrorDetails(error);
+    this.showError = true;
+    this.errorMessage = errorDetails.message;
     
-    if (error.status === 400) {
-      errorMessage = 'Invalid search query. Please check your input and try again.';
-    } else if (error.status === 401) {
-      errorMessage = 'Authentication required. Please log in and try again.';
-    } else if (error.status === 403) {
-      errorMessage = 'You do not have permission to perform this search.';
-    } else if (error.status === 429) {
-      errorMessage = 'Too many requests. Please wait a moment and try again.';
-    } else if (error.status >= 500) {
-      errorMessage = 'Server error. Please try again later.';
-    }
-    
-    this.errorMessage = errorMessage;
-    this.searchError.emit(errorMessage);
+    this.searchError.emit(errorDetails.message);
   }
 
   /**
-   * Load recent queries from the service
+   * Clear error state
+   */
+  private clearError(): void {
+    this.showError = false;
+    this.errorMessage = '';
+  }
+
+  /**
+   * Load recent search queries from service
    */
   private loadRecentQueries(): void {
     this.smartSearchService.getRecentQueries(this.moduleType)
       .subscribe({
-        next: (queries) => {
-          this.recentQueries = queries || [];
+        next: (queries: string[]) => {
+          this.recentQueries = queries;
         },
         error: (error) => {
           console.error('Error loading recent queries:', error);
@@ -246,13 +339,15 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Add a query to recent queries list
+   * Add query to recent queries list
    */
   private addToRecentQueries(query: string): void {
     // Add to local list immediately for better UX
     if (!this.recentQueries.includes(query)) {
       this.recentQueries.unshift(query);
-      if (this.recentQueries.length > this.maxRecentQueries) {
+      
+      // Keep only the most recent 10 queries
+      if (this.recentQueries.length > 10) {
         this.recentQueries.pop();
       }
     }
@@ -263,14 +358,14 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
    */
   private setDefaultExamples(): void {
     if (!this.exampleQueries || this.exampleQueries.length === 0) {
-      switch (this.moduleType) {
+      switch (this.moduleType.toUpperCase()) {
         case 'NC':
           this.exampleQueries = [
             'Show all high priority NCs created last week',
             'Find NCs assigned to me with status NEW',
             'What NCs are there for part number A12345?',
             'Show open NCs with due date in the next 3 days',
-            'Find all NCs with traceability information'
+            'Find NCs with traceability information'
           ];
           break;
         case 'IP':
@@ -284,8 +379,9 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
         case 'DM':
           this.exampleQueries = [
             'Show documents modified this week',
-            'Find documents assigned to me',
-            'Show pending approval documents'
+            'Find documents by author John Smith',
+            'Show expired documents',
+            'Find documents for part A12345'
           ];
           break;
         default:
@@ -299,31 +395,12 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
     }
   }
 
-  /**
-   * Initialize language defaults if not provided
-   */
-  private initializeLanguage(): void {
-    if (!this.lang || Object.keys(this.lang).length === 0) {
-      this.lang = {
-        SEARCH: 'Search',
-        SMART_SEARCH_PLACEHOLDER: 'Ask a question in plain English...',
-        EXAMPLE_QUERIES: 'Example queries',
-        RECENT_SEARCHES: 'Recent searches',
-        CLEAR: 'Clear',
-        HISTORY: 'History',
-        EXAMPLES: 'Examples',
-        LOADING: 'Searching...',
-        NO_RECENT_SEARCHES: 'No recent searches',
-        SMART_SEARCH_TIPS: 'Tips: Try natural language like "Show high priority items from last week"',
-        SMART_SEARCH_EMPTY_QUERY: 'Please enter a search query'
-      };
-    }
-  }
-
-  // Getters for template
+  // ============================================================================
+  // GETTERS FOR TEMPLATE
+  // ============================================================================
 
   /**
-   * Get the appropriate placeholder text
+   * Get placeholder text for search input
    */
   get searchPlaceholder(): string {
     if (this.placeholder) {
@@ -334,46 +411,45 @@ export class SmartSearchComponent implements OnInit, OnDestroy {
       'NC': 'Ask about nonconformances... (e.g., "Show high priority NCs created last week")',
       'IP': 'Ask about inspections... (e.g., "Show failed inspections for part A12345")',
       'DM': 'Ask about documents... (e.g., "Show documents modified this week")',
-      'CA': 'Ask about corrective actions... (e.g., "Show overdue corrective actions")',
-      'AM': 'Ask about audits... (e.g., "Show audits scheduled for next week")',
       'default': 'Ask a question in plain English...'
     };
     
-    return moduleMap[this.moduleType] || moduleMap['default'];
+    return moduleMap[this.moduleType.toUpperCase()] || moduleMap['default'];
   }
 
   /**
    * Get character count display
    */
   get characterCount(): string {
-    return `${this.searchQuery.length}/${this.maxQueryLength}`;
-  }
-
-  /**
-   * Check if character count should be shown
-   */
-  get showCharacterCount(): boolean {
-    return this.searchQuery.length > (this.maxQueryLength * 0.8);
+    if (this.searchQuery.length > (this.maxQueryLength * 0.8)) {
+      return `${this.searchQuery.length}/${this.maxQueryLength}`;
+    }
+    return '';
   }
 
   /**
    * Check if search button should be disabled
    */
   get isSearchDisabled(): boolean {
-    return this.isSearching || !this.searchQuery?.trim();
+    return this.isSearching || 
+           !this.searchQuery.trim() || 
+           this.searchQuery.length > this.maxQueryLength;
   }
 
   /**
-   * Get the search button text
+   * Get CSS classes for search input based on state
    */
-  get searchButtonText(): string {
-    return this.isSearching ? (this.lang.LOADING || 'Searching...') : (this.lang.SEARCH || 'Search');
-  }
-
-  /**
-   * TrackBy function for ngFor performance optimization
-   */
-  trackByIndex(index: number, item: any): number {
-    return index;
+  get inputCssClasses(): string {
+    const classes = ['form-control', 'smart-search-input'];
+    
+    if (this.showError) {
+      classes.push('is-invalid');
+    }
+    
+    if (this.isSearching) {
+      classes.push('searching');
+    }
+    
+    return classes.join(' ');
   }
 }
