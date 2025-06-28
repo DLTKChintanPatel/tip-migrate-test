@@ -1,9 +1,0 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {SfeWorkOrderPriority} from './sfeWorkOrderPriority.component';
-
-export const sfeWorkOrderPriorityState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.sfeworkorderpriority",
-  url: "/sfeworkorderpriority",
-  component: SfeWorkOrderPriority,
-  abstract: true
-};

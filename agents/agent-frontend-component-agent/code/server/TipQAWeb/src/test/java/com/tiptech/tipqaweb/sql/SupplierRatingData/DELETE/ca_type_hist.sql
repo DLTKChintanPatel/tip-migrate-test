@@ -1,1 +1,0 @@
-delete from AUTOTESTING.ca_type_hist;

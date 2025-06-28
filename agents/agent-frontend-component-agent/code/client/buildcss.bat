@@ -1,1 +1,0 @@
-node-sass ./src/sm_client/app/sass/app.scss > ./src/sm_client/app/app.css

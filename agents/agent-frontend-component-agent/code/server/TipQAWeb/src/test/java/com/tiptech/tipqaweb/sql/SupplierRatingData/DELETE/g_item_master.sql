@@ -1,1 +1,0 @@
-delete from AUTOTESTING.g_item_master;

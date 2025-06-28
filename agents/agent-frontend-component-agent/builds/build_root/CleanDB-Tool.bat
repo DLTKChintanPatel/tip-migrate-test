@@ -1,1 +1,0 @@
-start javaw -jar CleanDB-Tool.jar

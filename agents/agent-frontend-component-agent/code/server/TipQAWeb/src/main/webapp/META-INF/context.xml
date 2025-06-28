@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Context path="/TipQAWeb">
-	<CookieProcessor classname="org.apache.tomcat.util.http.Rfc6265CookieProcessor" sameSiteCookies="lax"/>
-</Context>

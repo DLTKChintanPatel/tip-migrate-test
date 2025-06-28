@@ -1,1 +1,0 @@
-delete from AUTOTESTING.sr_setup;
