@@ -123,7 +123,6 @@ code/client/src/sm_client/devextreme-license.ts
 # Claude Code Review files
 **/.hooks
 **/.claude-code
-CLAUDE.md
 **/.claude
 .mcp.json
 
