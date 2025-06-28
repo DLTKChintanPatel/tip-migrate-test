@@ -1,20 +1,153 @@
-# <font color="blue">**Welcome to the TIP Wiki Home Page**</font>
+# SmartSearch Angular Component
 
-We hope you find this information helpful and welcome any suggestions or requests for improvement. 
+## Overview
 
-Planned Releases: 
-- 10.1.17 - Released Aug 11, 2023 (Previous June 2023)
-- 10.17.1 - Patch Release Planned for 10/10/23
-- 10.18 - Q1 / March 2024
-- 10.19 - Q3 2024
+The SmartSearch component is a complete, reusable Angular component for natural language search functionality in the TIP application. It provides an intuitive interface for users to search using plain English queries, with comprehensive error handling, accessibility features, and responsive design.
 
+## Features
 
+### Core Functionality
+- **Natural Language Input**: Users can enter queries in plain English
+- **Real-time Search**: Immediate search execution with loading states
+- **Recent Queries**: History management with local caching
+- **Example Queries**: Module-specific example queries to guide users
+- **Keyboard Shortcuts**: Enter to search, Escape to clear
+- **Character Counter**: Shows character count for long queries (500 char limit)
 
-## **Helpful TIP Dashboards**
+### User Experience
+- **Responsive Design**: Works on desktop, tablet, and mobile devices
+- **Loading States**: Visual feedback during search operations
+- **Error Handling**: User-friendly error messages with fallback handling
+- **Dropdown Interfaces**: Expandable panels for history and examples
+- **Visual Feedback**: Hover effects, animations, and state indicators
 
-|          Dashboard Name        |     Description              |  
-|:------------------------------:|-----------------------------:|  
-| [TIP Schedules](https://app.smartsheet.com/sheets/vgXMvPfRRP75XMp3vH3gqV8JW5chx5h3hFRcR9W1?view=grid)  | Smartsheet for all Project Schedules |    
-| [TIP TFS Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/8716593d-2685-4e39-a3bc-b314a33007ba)  | Dashboard to track work Items as the team migrates to TFS from JIRA | 
-| [TIP 10.17.1 Tracking Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/54fc153a-85bc-4d45-af2e-c8db4cf93890)  | Dashboard to track details for 10.17.1 |  
-| [TIP Business Driver Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/646cbe65-7d1e-4b8f-9e48-08d25315c260)  | Dashboard for Business Driver Tag Metrics |   
+### Accessibility
+- **ARIA Labels**: Comprehensive screen reader support
+- **Keyboard Navigation**: Full keyboard accessibility
+- **High Contrast Support**: Adapts to user's contrast preferences
+- **Reduced Motion**: Respects user's motion preferences
+- **Focus Management**: Clear focus indicators and logical tab order
+
+## Component API
+
+### Inputs
+```typescript
+@Input() moduleType: string = '';        // Module identifier (e.g., 'NC', 'IP')
+@Input() lang: any = {};                 // Localization object
+@Input() placeholder?: string;           // Custom placeholder text
+@Input() exampleQueries?: string[] = []; // Custom example queries
+```
+
+### Outputs
+```typescript
+@Output() searchResult = new EventEmitter<any>();    // Emitted on successful search
+@Output() searchError = new EventEmitter<string>();  // Emitted on search error
+```
+
+### Public Methods
+```typescript
+performSearch(): void           // Execute search with current query
+selectQuery(query: string): void // Select and execute a specific query
+toggleHistory(): void           // Toggle recent queries dropdown
+toggleExamples(): void          // Toggle example queries dropdown
+clearQuery(): void              // Clear current search query
+onKeyPress(event: KeyboardEvent): void // Handle keyboard events
+```
+
+## Usage Examples
+
+### Basic Usage
+```html
+<tip-smart-search 
+    [moduleType]="'NC'"
+    [lang]="languageObject"
+    (searchResult)="onSearchResult($event)"
+    (searchError)="onSearchError($event)">
+</tip-smart-search>
+```
+
+### Advanced Usage with Custom Configuration
+```html
+<tip-smart-search 
+    [moduleType]="'NC'"
+    [lang]="vari[0]"
+    [placeholder]="'Search nonconformances...'"
+    [exampleQueries]="customExamples"
+    (searchResult)="handleSearchResult($event)"
+    (searchError)="handleSearchError($event)">
+</tip-smart-search>
+```
+
+## File Structure
+
+```
+smart-search/
+├── smart-search.component.ts    # Main component logic
+├── smart-search.html           # HTML template
+├── smart-search.css            # Component styles
+└── smart-search.service.ts     # API communication service
+```
+
+## Integration Steps
+
+### 1. Add to Components Module
+```typescript
+// components.module.ts
+import { SmartSearchComponent } from './smart-search/smart-search.component';
+import { SmartSearchService } from './smart-search/smart-search.service';
+
+@NgModule({
+  declarations: [SmartSearchComponent],
+  providers: [SmartSearchService],
+  exports: [SmartSearchComponent]
+})
+export class ComponentsModule { }
+```
+
+### 2. Extend AngularDataService
+```typescript
+// Add to angularDataService.service.ts
+nlsSearch(request: any): Observable<any> {
+  return this.doPut<any>('nls/search', request);
+}
+
+nlsHistory(params: any): Observable<any> {
+  return this.doGet<any>('nls/history', params);
+}
+```
+
+## Default Example Queries by Module
+
+### NC (Nonconformance)
+- "Show all high priority NCs created last week"
+- "Find NCs assigned to me with status NEW"
+- "What NCs are there for part number A12345?"
+- "Show open NCs with due date in the next 3 days"
+
+### IP (Inspection Process)
+- "Show inspections for part A12345"
+- "Find failed inspections from last week"
+- "Show my pending inspections"
+
+## Accessibility Features
+
+### Screen Reader Support
+- All interactive elements have proper ARIA labels
+- Dropdown regions are properly labeled
+- Loading states announced to screen readers
+
+### Keyboard Navigation
+- Tab order follows logical flow
+- Enter key executes search
+- Escape key clears query
+- Focus indicators clearly visible
+
+## Browser Support
+
+### Supported Browsers
+- Chrome 70+
+- Firefox 65+
+- Safari 12+
+- Edge 79+
+- iOS Safari 12+
+- Android Chrome 70+

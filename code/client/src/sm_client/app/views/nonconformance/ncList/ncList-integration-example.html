@@ -1,0 +1,38 @@
+<!-- Example integration of SmartSearch component in ncList.html -->
+<!-- This shows where and how to add the SmartSearch component above the existing query builder -->
+
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="ncListNav" class="white-bk">
+        <div class="row">
+            <!-- NEW: Smart Search Component -->
+            <div class="col-md-12 mb-3">
+                <tip-smart-search 
+                    [lang]="vari[0]" 
+                    [moduleType]="'NC'"
+                    [placeholder]="vari[0].SMART_SEARCH_PLACEHOLDER || 'Ask about nonconformances in plain English...'"
+                    (searchResult)="onSmartSearchResult($event)"
+                    (searchError)="onSmartSearchError($event)">
+                </tip-smart-search>
+            </div>
+            
+            <!-- Existing content continues here -->
+            <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                <!-- ... existing buttons ... -->
+            </div>
+            
+            <div [hidden]="domain.isShopFloorNc">
+                <div id="QueryParentId">
+                    <!-- Existing query builder -->
+                    <tip-query-builder 
+                        [queryBuilderConfig]="queryArg" 
+                        [lang]='vari[0]' 
+                        [quickFindQuery]="domain.qfQuery"
+                        (query)="queryNc($event)"
+                        (clearQuery)="clearNcQuery()">
+                    </tip-query-builder>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Rest of existing content -->
+</div>
