@@ -1,357 +1,274 @@
-# NLS Database Schema Documentation
+# Natural Language Search (NLS) Database Implementation
 
 ## Overview
 
-This directory contains the complete database schema and validation scripts for the TIP Natural Language Search (NLS) system. The schema is designed for SQL Server and supports a modular architecture that can extend to multiple TIP modules.
+This directory contains the complete database implementation for the Smart Search Natural Language Search (NLS) feature in the TIP application. The implementation follows TIP database conventions and provides a robust foundation for AI-powered natural language querying.
 
-## Files in this Directory
+## Architecture
 
-### 1. V1__Create_NLS_Tables.sql
-**Main Migration Script**
-- Creates all NLS database tables with proper constraints and indexes
-- Inserts default data (NC system prompt and global settings)
-- Includes comprehensive verification and error handling
-- Uses SQL Server-specific syntax (IDENTITY, NVARCHAR(MAX), DATETIME2)
+### Database Tables
 
-### 2. test_nls_schema_validation.sql
-**Schema Validation Test Suite**
-- Validates table existence and structure
-- Checks all constraints, indexes, and foreign keys
-- Verifies default data insertion
-- Tests data types and column properties
-- Comprehensive test reporting with pass/fail status
+#### 1. NLS_PROMPTS
+Stores AI system prompts for different TIP modules.
 
-### 3. test_nls_crud_operations.sql
-**CRUD Operations Test Suite**
-- Tests Create, Read, Update, Delete operations on all tables
-- Validates foreign key relationships
-- Tests computed columns and business logic
-- Performance testing for common query patterns
-- All tests run in transactions and clean up automatically
-
-### 4. test_nls_constraints.sql
-**Constraints Validation Test Suite**
-- Tests all check constraints and business rules
-- Validates module type restrictions
-- Tests unique constraints and data integrity
-- Edge case testing with boundary values
-- Comprehensive constraint verification
-
-## Database Schema Overview
-
-### Tables Created
-
-#### 1. nls_prompts
-Stores AI system prompts for each module type.
-
-**Columns:**
-- `prompt_id` (BIGINT IDENTITY) - Primary key
-- `module_type` (VARCHAR(10)) - Module identifier (NC, IP, DM, etc.)
-- `prompt_text` (NVARCHAR(MAX)) - The AI system prompt
-- `is_active` (BIT) - Whether this prompt is active
-- `created_at` (DATETIME2) - Creation timestamp
-- `created_by` (BIGINT) - User who created the prompt
-- `modified_at` (DATETIME2) - Last modification timestamp
-- `modified_by` (BIGINT) - User who last modified the prompt
-
-**Constraints:**
-- Module type restricted to valid TIP modules
-- Prompt text cannot be empty
-- Default is_active = 1
+```sql
+CREATE TABLE [dbo].[NLS_PROMPTS] (
+    [PROMPT_ID] BIGINT IDENTITY(1,1) NOT NULL,           -- Primary key
+    [MODULE_TYPE] VARCHAR(10) NOT NULL,                   -- TIP module (NC, IP, DM, etc.)
+    [PROMPT_TEXT] NVARCHAR(MAX) NOT NULL,                 -- AI system prompt
+    [IS_ACTIVE] BIT DEFAULT 1 NOT NULL,                   -- Active flag
+    [CREATED_AT] DATETIME2 DEFAULT GETDATE() NOT NULL,    -- Creation timestamp
+    [CREATED_BY] BIGINT NULL,                             -- Creator user ID
+    [MODIFIED_AT] DATETIME2 NULL,                         -- Last modification
+    [MODIFIED_BY] BIGINT NULL,                            -- Last modifier
+    [NLS_PROMPTS_PK] BIGINT NOT NULL,                     -- TIP convention PK
+    
+    CONSTRAINT [PK_NLS_PROMPTS] PRIMARY KEY CLUSTERED ([PROMPT_ID] ASC),
+    CONSTRAINT [UK_NLS_PROMPTS_PK] UNIQUE NONCLUSTERED ([NLS_PROMPTS_PK] ASC),
+    CONSTRAINT [CK_NLS_PROMPTS_MODULE_TYPE] CHECK ([MODULE_TYPE] IN (
+        'NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI'
+    ))
+)
+```
 
 **Indexes:**
-- Performance index on module_type + is_active
-- Index on created_at for audit purposes
+- `IDX_NLS_PROMPTS_MODULE_ACTIVE` on (MODULE_TYPE, IS_ACTIVE)
 
-#### 2. nls_history
-Stores user query history with caching and cost tracking.
+#### 2. NLS_HISTORY
+Stores user query history and AI interaction logs.
 
-**Columns:**
-- `history_id` (BIGINT IDENTITY) - Primary key
-- `user_id` (BIGINT) - User who made the query
-- `module_type` (VARCHAR(10)) - Module being queried
-- `question` (NVARCHAR(MAX)) - Original natural language query
-- `question_hash` (VARCHAR(64)) - SHA256 hash for caching
-- `query_params` (NVARCHAR(MAX)) - Generated query parameters (JSON)
-- `log_date` (DATETIME2) - When the query was made
-- `prompt_id` (BIGINT) - Reference to prompt used (FK to nls_prompts)
-- `ai_model` (VARCHAR(50)) - AI model used for processing
-- `prompt_tokens` (INT) - Number of prompt tokens used
-- `completion_tokens` (INT) - Number of completion tokens used
-- `total_tokens` (Computed) - Sum of prompt + completion tokens
-- `cost` (DECIMAL(10,4)) - Cost of the AI request
-
-**Constraints:**
-- Module type restricted to valid TIP modules
-- Question and question_hash cannot be empty
-- User ID must be positive
-- Token counts must be non-negative
-- Cost must be non-negative
-- Unique constraint on question_hash + user_id + module_type for caching
-
-**Indexes:**
-- Performance index on user_id + module_type
-- Fast cache lookup index on question_hash
-- Index on log_date for history queries
-- Index on module_type for reporting
-- Cost tracking index for monitoring
-
-#### 3. nls_settings
-Stores global and module-specific configuration settings.
-
-**Columns:**
-- `setting_id` (BIGINT IDENTITY) - Primary key
-- `name` (VARCHAR(100)) - Setting name
-- `value` (NVARCHAR(MAX)) - Setting value
-- `module_type` (VARCHAR(10)) - Module type (NULL for global settings)
-- `description` (NVARCHAR(500)) - Setting description
-- `data_type` (VARCHAR(20)) - Data type (string, int, decimal, boolean, json)
-- `is_encrypted` (BIT) - Whether the value is encrypted
-- `modified_at` (DATETIME2) - Last modification timestamp
-- `modified_by` (BIGINT) - User who last modified the setting
-
-**Constraints:**
-- Module type restricted to valid TIP modules or NULL
-- Name and value cannot be empty
-- Data type restricted to valid types
-- Unique constraint on name + module_type combination
+```sql
+CREATE TABLE [dbo].[NLS_HISTORY] (
+    [HISTORY_ID] BIGINT IDENTITY(1,1) NOT NULL,          -- Primary key
+    [USER_ID] BIGINT NOT NULL,                            -- User who made query
+    [MODULE_TYPE] VARCHAR(10) NOT NULL,                   -- TIP module queried
+    [QUESTION] NVARCHAR(MAX) NOT NULL,                    -- Original natural language query
+    [QUESTION_HASH] VARCHAR(64) NOT NULL,                 -- SHA-256 hash for caching
+    [QUERY_PARAMS] NVARCHAR(MAX) NULL,                    -- Generated query parameters (JSON)
+    [LOG_DATE] DATETIME2 DEFAULT GETDATE() NOT NULL,      -- Query timestamp
+    [AI_MODEL] VARCHAR(50) NULL,                          -- AI model used
+    [PROMPT_TOKENS] INT NULL,                             -- Input tokens
+    [COMPLETION_TOKENS] INT NULL,                         -- Output tokens
+    [COST] DECIMAL(10,4) NULL,                            -- AI service cost
+    [BUSINESS_UNIT] VARCHAR(10) NULL,                     -- Business unit context
+    [NLS_HISTORY_PK] BIGINT NOT NULL,                     -- TIP convention PK
+    
+    CONSTRAINT [PK_NLS_HISTORY] PRIMARY KEY CLUSTERED ([HISTORY_ID] ASC),
+    CONSTRAINT [UK_NLS_HISTORY_PK] UNIQUE NONCLUSTERED ([NLS_HISTORY_PK] ASC),
+    CONSTRAINT [CK_NLS_HISTORY_MODULE_TYPE] CHECK ([MODULE_TYPE] IN (
+        'NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI'
+    ))
+)
+```
 
 **Indexes:**
-- Performance index on name
-- Index on module_type
-- Index on modified_at for audit purposes
+- `IDX_NLS_HISTORY_USER_MODULE` on (USER_ID, MODULE_TYPE)
+- `IDX_NLS_HISTORY_HASH` on (QUESTION_HASH)
+- `IDX_NLS_HISTORY_DATE` on (LOG_DATE DESC)
+- `IDX_NLS_HISTORY_USER_HASH_MODULE` on (USER_ID, QUESTION_HASH, MODULE_TYPE)
 
-## Default Data
+#### 3. NLS_SETTINGS
+Configuration settings for AI behavior and system parameters.
 
-### NC System Prompt
-A comprehensive system prompt for the NC (Nonconformance) module that includes:
-- Available query fields and their descriptions
-- Search options (showLine, showTrace, limitToLevelOne)
-- Response format requirements
-- Example queries and responses
-- User context variables ({{userId}}, {{businessUnit}})
+```sql
+CREATE TABLE [dbo].[NLS_SETTINGS] (
+    [SETTING_ID] BIGINT IDENTITY(1,1) NOT NULL,          -- Primary key
+    [NAME] VARCHAR(100) NOT NULL,                         -- Setting name
+    [VALUE] NVARCHAR(MAX) NOT NULL,                       -- Setting value
+    [MODULE_TYPE] VARCHAR(10) NULL,                       -- Module-specific (NULL = global)
+    [DESCRIPTION] NVARCHAR(500) NULL,                     -- Setting description
+    [MODIFIED_AT] DATETIME2 DEFAULT GETDATE() NOT NULL,   -- Last modification
+    [MODIFIED_BY] BIGINT NULL,                            -- Last modifier
+    [NLS_SETTINGS_PK] BIGINT NOT NULL,                    -- TIP convention PK
+    
+    CONSTRAINT [PK_NLS_SETTINGS] PRIMARY KEY CLUSTERED ([SETTING_ID] ASC),
+    CONSTRAINT [UK_NLS_SETTINGS_PK] UNIQUE NONCLUSTERED ([NLS_SETTINGS_PK] ASC),
+    CONSTRAINT [UK_NLS_SETTINGS_NAME_MODULE] UNIQUE NONCLUSTERED ([NAME] ASC, [MODULE_TYPE] ASC),
+    CONSTRAINT [CK_NLS_SETTINGS_MODULE_TYPE] CHECK ([MODULE_TYPE] IS NULL OR [MODULE_TYPE] IN (
+        'NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI'
+    ))
+)
+```
 
-### Global Settings
-Default global configuration settings:
-- AI parameters (max_tokens, temperature, top_p, etc.)
-- Cache configuration (enabled, TTL)
-- Security settings (max_query_length, validation enabled)
-- Rate limiting configuration
-- Cost monitoring thresholds
+**Indexes:**
+- `IDX_NLS_SETTINGS_NAME` on (NAME)
+- `IDX_NLS_SETTINGS_MODULE` on (MODULE_TYPE)
 
-### NC Module Settings
-Module-specific settings for the NC module:
-- Maximum results limit
-- Default sorting preferences
-- Feature enablement flags
-- Default date range settings
+## TIP Database Conventions
 
-## Module Types Supported
+This implementation follows established TIP database patterns:
 
-The schema supports the following TIP module types:
+### 1. Primary Key Strategy
+- **IDENTITY columns** for auto-incrementing primary keys
+- **Separate PK columns** following TIP's `{TABLE_NAME}_PK` convention
+- **Unique constraints** on the conventional PK fields
+
+### 2. Naming Conventions
+- **Table names** in UPPERCASE with underscores
+- **Column names** in UPPERCASE with underscores
+- **Constraint names** with descriptive prefixes (PK_, UK_, CK_, IDX_)
+
+### 3. Data Types
+- **BIGINT** for ID fields to match TIP's scale requirements
+- **VARCHAR** for short text fields with specific lengths
+- **NVARCHAR(MAX)** for large text content supporting Unicode
+- **DATETIME2** for timestamp fields with better precision
+- **DECIMAL(10,4)** for cost tracking with appropriate precision
+
+### 4. Module Type Constraints
+All tables include check constraints validating module types against the complete set of TIP modules:
 - NC (Nonconformance)
 - IP (Inspection Process)
 - DM (Document Management)
 - CA (Corrective Action)
-- AM (Audit Management)
-- CM (Calibration Management)
+- AM (Asset Management)
+- CM (Configuration Management)
 - RM (Risk Management)
 - SM (Supplier Management)
-- GT (Gage/Tool Management)
+- GT (Gage & Tool)
 - TM (Training Management)
 - RI (Receiving Inspection)
 - WI (Work Instruction)
 - SPC (Statistical Process Control)
 - SFE (Shop Floor Execution)
-- TC (Test Certificate)
+- TC (Tool Crib)
 - CH (Customer Handling)
 - FAI (First Article Inspection)
 
-## Performance Considerations
+### 5. Z_NEXT_ID Integration
+The implementation properly integrates with TIP's `Z_NEXT_ID` table for ID management:
+- Entries created for NLS_PROMPTS and NLS_SETTINGS
+- Proper business unit handling (defaulting to 'PRD')
+- Automatic ID sequencing following TIP patterns
 
-### Indexing Strategy
-- Primary focus on user_id and module_type for user-specific queries
-- Optimized cache lookup using question_hash
-- Date-based indexes for history and audit queries
-- Covering indexes to minimize key lookups
+## Default Data
 
-### Caching Mechanism
-- Unique constraint on question_hash + user_id + module_type prevents duplicate cache entries
-- SHA256 hash provides reliable cache key generation
-- Cache TTL configured via settings table
+### System Prompts
+The migration includes a comprehensive NC (Nonconformance) system prompt that:
+- Defines all available query fields
+- Provides clear examples of natural language to JSON conversion
+- Includes template variables for user and business unit context
+- Supports complex operators and search options
 
-### Query Optimization
-- All tables use IDENTITY columns for efficient primary key lookups
-- Foreign key relationships properly indexed
-- Computed columns persisted for performance
-- NVARCHAR(MAX) used appropriately for large text fields
+### Global Settings
+Essential configuration settings are pre-populated:
+- `ai.max_tokens`: Maximum tokens for AI responses (1000)
+- `ai.temperature`: Response creativity level (0.7)
+- `ai.model`: AI model identifier (gpt-4)
+- `cache.enabled`: Enable query caching (true)
+- `cache.ttl_hours`: Cache time-to-live (24 hours)
+- `security.max_query_length`: Maximum query length (500 chars)
+- `security.enable_validation`: Enable security validation (true)
+- `rate_limit.queries_per_hour`: Rate limiting (100/hour)
+- `rate_limit.enabled`: Enable rate limiting (true)
+- `audit.log_all_queries`: Comprehensive audit logging (true)
 
-## Security Features
+## Files Description
 
-### Data Validation
-- Check constraints enforce business rules at database level
-- Module type restrictions prevent invalid data entry
-- Non-negative constraints on token counts and costs
-- Empty string validation on critical fields
+### Core Migration
+- **`V1__Create_NLS_Tables.sql`**: Main migration script that creates all tables, indexes, constraints, and default data
 
-### Encryption Support
-- is_encrypted flag in settings table for sensitive configuration
-- Framework ready for encrypted storage of API keys and credentials
+### Validation & Testing
+- **`validation/validate_nls_schema.sql`**: Comprehensive schema validation script
+- **`validation/test_nls_performance.sql`**: Performance testing and benchmarking
+- **`validation/insert_test_data.sql`**: Test data insertion for development/testing
+- **`validation/cleanup_test_data.sql`**: Safe cleanup of test data
+- **`run_all_tests.sql`**: Complete test suite runner
 
-### Audit Trail
-- created_at, modified_at timestamps on all tables
-- created_by, modified_by user tracking
-- Complete history preservation in nls_history table
-
-## Testing Strategy
-
-### Comprehensive Test Coverage
-1. **Schema Validation** - Verifies table structure, constraints, and indexes
-2. **CRUD Operations** - Tests all database operations with realistic data
-3. **Constraint Validation** - Ensures all business rules are enforced
-4. **Performance Testing** - Validates query performance and indexing
-
-### Test Execution
-All test scripts are designed to:
-- Run in isolated transactions
-- Provide detailed pass/fail reporting
-- Clean up test data automatically
-- Not interfere with existing data
-
-### Running the Tests
-```sql
--- Run all tests in sequence
--- 1. Schema validation
-:r test_nls_schema_validation.sql
-
--- 2. CRUD operations
-:r test_nls_crud_operations.sql
-
--- 3. Constraint validation
-:r test_nls_constraints.sql
-```
+### Documentation
+- **`README.md`**: This documentation file
 
 ## Installation Instructions
 
-### Prerequisites
-- SQL Server 2016 or later (for DATETIME2 and JSON support)
-- Database with sufficient permissions to create tables and indexes
-- Recommended: 500MB free space for initial schema and indexes
-
-### Installation Steps
-1. **Run the migration script:**
-   ```sql
-   :r V1__Create_NLS_Tables.sql
-   ```
-
-2. **Validate the installation:**
-   ```sql
-   :r test_nls_schema_validation.sql
-   ```
-
-3. **Optional: Run comprehensive tests:**
-   ```sql
-   :r test_nls_crud_operations.sql
-   :r test_nls_constraints.sql
-   ```
-
-### Verification
-After installation, verify the schema:
+### 1. Primary Installation
+Execute the main migration script:
 ```sql
--- Check table creation
-SELECT name FROM sys.tables WHERE name LIKE 'nls_%';
-
--- Check default data
-SELECT COUNT(*) as prompt_count FROM nls_prompts WHERE module_type = 'NC';
-SELECT COUNT(*) as setting_count FROM nls_settings;
-
--- Check constraints
-SELECT COUNT(*) as constraint_count 
-FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS 
-WHERE CONSTRAINT_NAME LIKE 'ck_nls_%';
+-- Run the primary migration
+:r V1__Create_NLS_Tables.sql
 ```
 
-## Maintenance
+### 2. Validation
+Run the complete test suite to verify installation:
+```sql
+-- Execute validation tests
+:r run_all_tests.sql
+```
 
-### Regular Maintenance Tasks
-1. **Monitor nls_history growth** - Archive old records based on retention policy
-2. **Update AI cost rates** - Adjust cost calculation settings as needed
-3. **Review prompt effectiveness** - Update system prompts based on usage analytics
-4. **Index maintenance** - Regular index rebuilds on high-volume tables
+### 3. Development Setup (Optional)
+For development environments, add test data:
+```sql
+-- Add test data for development
+:r validation/insert_test_data.sql
+```
 
-### Performance Monitoring
-- Monitor nls_history table size and query performance
-- Track AI costs using the cost tracking fields
-- Review cache hit rates using the caching mechanism
+## Maintenance Procedures
 
-### Backup Considerations
-- Include all three tables in regular database backups
-- Consider separate backup schedule for nls_history due to volume
-- Document prompt versioning for rollback scenarios
+### Regular Maintenance
+1. **Monitor table growth**, especially NLS_HISTORY
+2. **Update statistics** monthly on all NLS tables
+3. **Check index fragmentation** and rebuild as needed
+4. **Archive old history records** based on retention policy
+
+### Performance Optimization
+1. **Review query patterns** in NLS_HISTORY for optimization opportunities
+2. **Monitor AI costs** using the cost tracking in NLS_HISTORY
+3. **Adjust cache TTL** settings based on usage patterns
+4. **Consider partitioning** NLS_HISTORY for very large datasets
+
+### Security Considerations
+1. **Regular backup** of NLS tables, especially NLS_PROMPTS
+2. **Monitor access patterns** in NLS_HISTORY for anomalies
+3. **Review and update** security settings periodically
+4. **Audit AI prompt changes** through the modification tracking
 
 ## Troubleshooting
 
 ### Common Issues
-1. **Migration failures** - Check SQL Server version compatibility
-2. **Constraint violations** - Review module type values and data validation
-3. **Performance issues** - Verify index usage and table statistics
-4. **Foreign key errors** - Ensure referential integrity in data loads
+1. **Migration fails**: Check SQL Server version compatibility and permissions
+2. **Performance issues**: Review index usage and update statistics
+3. **Constraint violations**: Verify module type values against supported list
+4. **Z_NEXT_ID conflicts**: Check for existing entries and resolve conflicts
 
-### Debug Queries
+### Diagnostic Queries
 ```sql
 -- Check table sizes
 SELECT 
-    t.name AS table_name,
-    p.rows AS row_count,
-    (SUM(a.total_pages) * 8) / 1024 AS size_mb
+    t.name AS TableName,
+    p.rows AS RowCount,
+    (a.used_pages * 8) / 1024 AS SizeMB
 FROM sys.tables t
-JOIN sys.indexes i ON t.object_id = i.object_id
-JOIN sys.partitions p ON i.object_id = p.object_id AND i.index_id = p.index_id
-JOIN sys.allocation_units a ON p.partition_id = a.container_id
-WHERE t.name LIKE 'nls_%'
-GROUP BY t.name, p.rows;
+INNER JOIN sys.indexes i ON t.object_id = i.object_id
+INNER JOIN sys.partitions p ON i.object_id = p.object_id AND i.index_id = p.index_id
+INNER JOIN sys.allocation_units a ON p.partition_id = a.container_id
+WHERE t.name LIKE 'NLS_%' AND i.index_id <= 1
+ORDER BY p.rows DESC
 
--- Check constraint status
+-- Check index fragmentation
 SELECT 
-    t.name AS table_name,
-    c.name AS constraint_name,
-    c.is_disabled
-FROM sys.tables t
-JOIN sys.check_constraints c ON t.object_id = c.parent_object_id
-WHERE t.name LIKE 'nls_%';
-
--- Check index usage
-SELECT 
-    t.name AS table_name,
-    i.name AS index_name,
-    s.user_seeks,
-    s.user_scans,
-    s.user_lookups
-FROM sys.tables t
-JOIN sys.indexes i ON t.object_id = i.object_id
-LEFT JOIN sys.dm_db_index_usage_stats s ON i.object_id = s.object_id AND i.index_id = s.index_id
-WHERE t.name LIKE 'nls_%'
-ORDER BY t.name, i.name;
+    OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    s.avg_fragmentation_in_percent,
+    s.page_count
+FROM sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'LIMITED') s
+INNER JOIN sys.indexes i ON s.object_id = i.object_id AND s.index_id = i.index_id
+WHERE OBJECT_NAME(i.object_id) LIKE 'NLS_%'
+AND s.avg_fragmentation_in_percent > 10
+ORDER BY s.avg_fragmentation_in_percent DESC
 ```
 
-## Extension Guide
+## Version History
 
-### Adding New Modules
-1. Update module type constraints in all three tables
-2. Create module-specific system prompt
-3. Add module-specific settings as needed
-4. Update test scripts to include new module
-
-### Schema Evolution
-- Use versioned migration scripts (V2__, V3__, etc.)
-- Maintain backward compatibility where possible
-- Document all schema changes thoroughly
-- Test migrations on copy of production data
+- **v1.0** (Initial Release)
+  - Complete NLS database schema
+  - Full TIP integration with naming conventions
+  - Comprehensive validation and testing suite
+  - Default NC module prompt and global settings
+  - Performance optimization with appropriate indexes
 
 ## Support
 
-For questions or issues with the NLS database schema:
-1. Review the test scripts for examples of proper usage
-2. Check the constraint definitions for business rule validation
-3. Refer to the default data for configuration examples
-4. Consult the TIP database documentation for integration patterns
+For issues or questions regarding this database implementation:
+1. Review the troubleshooting section above
+2. Check the validation script outputs for specific errors
+3. Verify TIP database convention compliance
+4. Consult the main Smart Search implementation documentation

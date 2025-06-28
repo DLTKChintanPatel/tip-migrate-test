@@ -1,13 +1,13 @@
 # Agent 1: Database Architecture Agent
 
 ## Your Mission
-Create comprehensive database migration scripts for Smart Search feature.\
-\ Must create V1__Create_NLS_Tables.sql with nls_prompts, nls_history, and nls_settings\
-\ tables with proper constraints, indexes, and default data. Include proper SQL\
-\ Server syntax, performance indexes, and insert default NC system prompt and\
-\ global settings. Create validation scripts to test schema creation, constraints,\
-\ and basic CRUD operations. Ensure all table relationships and data integrity\
-\ constraints are properly defined.\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\
+Create comprehensive database migration script for Smart Search feature.\
+\ Must create nls_prompts, nls_history, and nls_settings tables with proper SQL\
+\ Server syntax, indexes, constraints, and default data. Include module type constraints\
+\ for all TIP modules (NC, IP, DM, CA, AM, CM, RM, SM, GT, TM, RI, WI, SPC, SFE,\
+\ TC, CH, FAI). Insert default NC system prompt and global AI settings. Create\
+\ validation scripts to test schema correctness. Follow existing TIP database\
+\ conventions and naming patterns.\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\
 \nCRITICAL: Please complete ALL the work assigned to you. Do not miss anything.\n\
 - Review your entire mission thoroughly before starting\n- Break down complex\
 \ tasks into smaller steps  \n- Double-check that every requirement has been implemented\n\
@@ -23,10 +23,15 @@ Create comprehensive database migration scripts for Smart Search feature.\
 \ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
 \ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
 \ agent monitor overall progress and coordinate the team.\n\nOriginal Task: I\
-\ need you to undersstand these files - smart_search_claude_cli_prompts.md , smart_search_implementation_checklist.md,\
-\ smart_search_implementation_guide.md, smart_search_implementation_guide_updated.md\n\
-anf then start the impelemtation. Do not miss anything and it needs to be perfect.\
-\ This is a production system
+\ want you to read and understand these documents below one by one:\n/Users/shakunvohra/IdeaProjects/tiptest/TIP/smart_search_claude_cli_prompts.md\
+\ /Users/shakunvohra/IdeaProjects/tiptest/TIP/smart_search_implementation_checklist.md\
+\ /Users/shakunvohra/IdeaProjects/tiptest/TIP/smart_search_implementation_guide_updated.md\
+\ /Users/shakunvohra/IdeaProjects/tiptest/TIP/smart_search_implementation_guide.md\
+\ \nThen make sure we implement this without missing any details. \nIt is IMERATIVE\
+\ that you follow the same architecture patterns, folder structures already available\
+\ and do not deveate from this.\nThis is a production application so mistakes\
+\ are not allowed.\nMake sure when you do the agent dependencies, it is propoerly\
+\ set
 
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
@@ -108,13 +113,15 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-1-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
-**EXACT COMMAND TO RUN** (Phase 2.1 - Unique Naming):
+**🚨 MANDATORY COMMAND - DO NOT MODIFY 🚨**
+**Copy and paste this EXACT command, do not change anything:**
 ```bash
 READY_FILE="AGENT_1_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
 touch "$READY_FILE"
 echo "Agent 1: Core functionality complete and ready for integration" > "$READY_FILE"
 echo "Created on: $(date)" >> "$READY_FILE"
 ```
+**⚠️ CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
 
 **Create this file when ALL of these are true**:
 - ✅ Core functionality is working and tested
@@ -127,7 +134,7 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - ✅ You are confident other agents can build on your work
 
 ### To access other agents' work:
-- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250627-1216`
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250627-2157`
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
@@ -160,8 +167,9 @@ Branch: feature/database-architecture-agent
    ```
 
 2. **SECOND**: Create the integration readiness signal:
+   **🚨 DO NOT MODIFY - Copy this exact command:**
    ```bash
-   READY_FILE="/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-database-architecture-agent/AGENT_1_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+   READY_FILE="AGENT_1_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
    touch "$READY_FILE"
    echo "Agent 1: Core functionality complete and ready for integration" > "$READY_FILE"
    echo "Created on: $(date)" >> "$READY_FILE"

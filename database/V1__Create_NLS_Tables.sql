@@ -1,168 +1,166 @@
--- =============================================================================
--- TIP Natural Language Search (NLS) Database Migration Script
--- Version: V1__Create_NLS_Tables.sql
--- Purpose: Creates database tables for Smart Search functionality
--- Database: SQL Server
--- Author: Database Architecture Agent
--- Created: $(date)
--- =============================================================================
+-- ======================================================================
+-- Smart Search Database Migration Script
+-- Natural Language Search (NLS) Tables for TIP Application
+-- Version: 1.0
+-- Author: Agent 1 - Database Architecture Agent
+-- Description: Creates NLS tables for Smart Search functionality
+-- ======================================================================
 
--- Set options for proper SQL Server handling
-SET ANSI_NULLS ON;
-SET QUOTED_IDENTIFIER ON;
-GO
+PRINT 'Creating Natural Language Search (NLS) tables...'
 
--- Begin transaction to ensure atomicity
-BEGIN TRANSACTION;
+-- ======================================================================
+-- NLS_PROMPTS Table - Stores AI system prompts for different modules
+-- ======================================================================
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='NLS_PROMPTS' AND xtype='U')
+BEGIN
+    PRINT 'Creating NLS_PROMPTS table...'
+    
+    CREATE TABLE [dbo].[NLS_PROMPTS] (
+        [PROMPT_ID] BIGINT IDENTITY(1,1) NOT NULL,
+        [MODULE_TYPE] VARCHAR(10) NOT NULL,
+        [PROMPT_TEXT] NVARCHAR(MAX) NOT NULL,
+        [IS_ACTIVE] BIT DEFAULT 1 NOT NULL,
+        [CREATED_AT] DATETIME2 DEFAULT GETDATE() NOT NULL,
+        [CREATED_BY] BIGINT NULL,
+        [MODIFIED_AT] DATETIME2 NULL,
+        [MODIFIED_BY] BIGINT NULL,
+        [NLS_PROMPTS_PK] BIGINT NOT NULL,
+        
+        CONSTRAINT [PK_NLS_PROMPTS] PRIMARY KEY CLUSTERED ([PROMPT_ID] ASC),
+        CONSTRAINT [UK_NLS_PROMPTS_PK] UNIQUE NONCLUSTERED ([NLS_PROMPTS_PK] ASC),
+        CONSTRAINT [CK_NLS_PROMPTS_MODULE_TYPE] CHECK ([MODULE_TYPE] IN (
+            'NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI'
+        ))
+    )
+    
+    PRINT 'NLS_PROMPTS table created successfully.'
+END
+ELSE
+    PRINT 'NLS_PROMPTS table already exists.'
 
-BEGIN TRY
-    PRINT 'Starting NLS Database Migration V1...';
+-- ======================================================================
+-- NLS_HISTORY Table - Stores user query history and AI interactions
+-- ======================================================================
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='NLS_HISTORY' AND xtype='U')
+BEGIN
+    PRINT 'Creating NLS_HISTORY table...'
     
-    -- =============================================================================
-    -- 1. CREATE NLS_PROMPTS TABLE
-    -- Purpose: Stores system prompts for AI processing by module type
-    -- =============================================================================
-    
-    PRINT 'Creating nls_prompts table...';
-    
-    CREATE TABLE nls_prompts (
-        prompt_id BIGINT IDENTITY(1,1) PRIMARY KEY,
-        module_type VARCHAR(10) NOT NULL,
-        prompt_text NVARCHAR(MAX) NOT NULL,
-        is_active BIT NOT NULL DEFAULT 1,
-        created_at DATETIME2 NOT NULL DEFAULT GETDATE(),
-        created_by BIGINT NULL,
-        modified_at DATETIME2 NOT NULL DEFAULT GETDATE(),
-        modified_by BIGINT NULL,
+    CREATE TABLE [dbo].[NLS_HISTORY] (
+        [HISTORY_ID] BIGINT IDENTITY(1,1) NOT NULL,
+        [USER_ID] BIGINT NOT NULL,
+        [MODULE_TYPE] VARCHAR(10) NOT NULL,
+        [QUESTION] NVARCHAR(MAX) NOT NULL,
+        [QUESTION_HASH] VARCHAR(64) NOT NULL,
+        [QUERY_PARAMS] NVARCHAR(MAX) NULL,
+        [LOG_DATE] DATETIME2 DEFAULT GETDATE() NOT NULL,
+        [AI_MODEL] VARCHAR(50) NULL,
+        [PROMPT_TOKENS] INT NULL,
+        [COMPLETION_TOKENS] INT NULL,
+        [COST] DECIMAL(10,4) NULL,
+        [BUSINESS_UNIT] VARCHAR(10) NULL,
+        [NLS_HISTORY_PK] BIGINT NOT NULL,
         
-        -- Constraints
-        CONSTRAINT ck_nls_prompts_module_type CHECK (
-            module_type IN ('NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI')
-        ),
-        CONSTRAINT ck_nls_prompts_prompt_text_not_empty CHECK (LEN(prompt_text) > 0)
-    );
+        CONSTRAINT [PK_NLS_HISTORY] PRIMARY KEY CLUSTERED ([HISTORY_ID] ASC),
+        CONSTRAINT [UK_NLS_HISTORY_PK] UNIQUE NONCLUSTERED ([NLS_HISTORY_PK] ASC),
+        CONSTRAINT [CK_NLS_HISTORY_MODULE_TYPE] CHECK ([MODULE_TYPE] IN (
+            'NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI'
+        ))
+    )
     
-    -- Performance indexes for nls_prompts
-    CREATE INDEX idx_nls_prompts_module_active ON nls_prompts(module_type, is_active) 
-        INCLUDE (prompt_text, created_at);
-    CREATE INDEX idx_nls_prompts_created_at ON nls_prompts(created_at DESC);
+    PRINT 'NLS_HISTORY table created successfully.'
+END
+ELSE
+    PRINT 'NLS_HISTORY table already exists.'
+
+-- ======================================================================
+-- NLS_SETTINGS Table - Configuration settings for AI and system behavior
+-- ======================================================================
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='NLS_SETTINGS' AND xtype='U')
+BEGIN
+    PRINT 'Creating NLS_SETTINGS table...'
     
-    PRINT 'nls_prompts table created successfully.';
-    
-    -- =============================================================================
-    -- 2. CREATE NLS_HISTORY TABLE  
-    -- Purpose: Stores user query history with caching and cost tracking
-    -- =============================================================================
-    
-    PRINT 'Creating nls_history table...';
-    
-    CREATE TABLE nls_history (
-        history_id BIGINT IDENTITY(1,1) PRIMARY KEY,
-        user_id BIGINT NOT NULL,
-        module_type VARCHAR(10) NOT NULL,
-        question NVARCHAR(MAX) NOT NULL,
-        question_hash VARCHAR(64) NOT NULL,
-        query_params NVARCHAR(MAX) NULL, -- JSON storage of parsed parameters
-        log_date DATETIME2 NOT NULL DEFAULT GETDATE(),
-        prompt_id BIGINT NULL, -- Reference to the prompt used
-        ai_model VARCHAR(50) NULL,
-        prompt_tokens INT NULL,
-        completion_tokens INT NULL,
-        total_tokens AS (ISNULL(prompt_tokens, 0) + ISNULL(completion_tokens, 0)) PERSISTED,
-        cost DECIMAL(10,4) NULL,
+    CREATE TABLE [dbo].[NLS_SETTINGS] (
+        [SETTING_ID] BIGINT IDENTITY(1,1) NOT NULL,
+        [NAME] VARCHAR(100) NOT NULL,
+        [VALUE] NVARCHAR(MAX) NOT NULL,
+        [MODULE_TYPE] VARCHAR(10) NULL, -- NULL for global settings
+        [DESCRIPTION] NVARCHAR(500) NULL,
+        [MODIFIED_AT] DATETIME2 DEFAULT GETDATE() NOT NULL,
+        [MODIFIED_BY] BIGINT NULL,
+        [NLS_SETTINGS_PK] BIGINT NOT NULL,
         
-        -- Constraints
-        CONSTRAINT ck_nls_history_module_type CHECK (
-            module_type IN ('NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI')
-        ),
-        CONSTRAINT ck_nls_history_question_not_empty CHECK (LEN(question) > 0),
-        CONSTRAINT ck_nls_history_question_hash_not_empty CHECK (LEN(question_hash) > 0),
-        CONSTRAINT ck_nls_history_user_id_positive CHECK (user_id > 0),
-        CONSTRAINT ck_nls_history_tokens_non_negative CHECK (
-            (prompt_tokens IS NULL OR prompt_tokens >= 0) AND
-            (completion_tokens IS NULL OR completion_tokens >= 0)
-        ),
-        CONSTRAINT ck_nls_history_cost_non_negative CHECK (cost IS NULL OR cost >= 0)
-    );
+        CONSTRAINT [PK_NLS_SETTINGS] PRIMARY KEY CLUSTERED ([SETTING_ID] ASC),
+        CONSTRAINT [UK_NLS_SETTINGS_PK] UNIQUE NONCLUSTERED ([NLS_SETTINGS_PK] ASC),
+        CONSTRAINT [UK_NLS_SETTINGS_NAME_MODULE] UNIQUE NONCLUSTERED ([NAME] ASC, [MODULE_TYPE] ASC),
+        CONSTRAINT [CK_NLS_SETTINGS_MODULE_TYPE] CHECK ([MODULE_TYPE] IS NULL OR [MODULE_TYPE] IN (
+            'NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI'
+        ))
+    )
     
-    -- Performance indexes for nls_history
-    CREATE INDEX idx_nls_history_user_module ON nls_history(user_id, module_type) 
-        INCLUDE (question, log_date);
-    CREATE INDEX idx_nls_history_question_hash ON nls_history(question_hash) 
-        INCLUDE (user_id, module_type, query_params);
-    CREATE INDEX idx_nls_history_log_date ON nls_history(log_date DESC) 
-        INCLUDE (user_id, module_type, question);
-    CREATE INDEX idx_nls_history_module_type ON nls_history(module_type) 
-        INCLUDE (user_id, log_date);
-    CREATE INDEX idx_nls_history_cost_tracking ON nls_history(log_date, ai_model) 
-        INCLUDE (prompt_tokens, completion_tokens, cost);
+    PRINT 'NLS_SETTINGS table created successfully.'
+END
+ELSE
+    PRINT 'NLS_SETTINGS table already exists.'
+
+-- ======================================================================
+-- Create Performance Indexes
+-- ======================================================================
+PRINT 'Creating performance indexes...'
+
+-- NLS_PROMPTS indexes
+IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name='IDX_NLS_PROMPTS_MODULE_ACTIVE')
+    CREATE INDEX [IDX_NLS_PROMPTS_MODULE_ACTIVE] ON [dbo].[NLS_PROMPTS]([MODULE_TYPE] ASC, [IS_ACTIVE] ASC)
+
+-- NLS_HISTORY indexes
+IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name='IDX_NLS_HISTORY_USER_MODULE')
+    CREATE INDEX [IDX_NLS_HISTORY_USER_MODULE] ON [dbo].[NLS_HISTORY]([USER_ID] ASC, [MODULE_TYPE] ASC)
+
+IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name='IDX_NLS_HISTORY_HASH')
+    CREATE INDEX [IDX_NLS_HISTORY_HASH] ON [dbo].[NLS_HISTORY]([QUESTION_HASH] ASC)
+
+IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name='IDX_NLS_HISTORY_DATE')
+    CREATE INDEX [IDX_NLS_HISTORY_DATE] ON [dbo].[NLS_HISTORY]([LOG_DATE] DESC)
+
+IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name='IDX_NLS_HISTORY_USER_HASH_MODULE')
+    CREATE INDEX [IDX_NLS_HISTORY_USER_HASH_MODULE] ON [dbo].[NLS_HISTORY]([USER_ID] ASC, [QUESTION_HASH] ASC, [MODULE_TYPE] ASC)
+
+-- NLS_SETTINGS indexes
+IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name='IDX_NLS_SETTINGS_NAME')
+    CREATE INDEX [IDX_NLS_SETTINGS_NAME] ON [dbo].[NLS_SETTINGS]([NAME] ASC)
+
+IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name='IDX_NLS_SETTINGS_MODULE')
+    CREATE INDEX [IDX_NLS_SETTINGS_MODULE] ON [dbo].[NLS_SETTINGS]([MODULE_TYPE] ASC)
+
+PRINT 'Performance indexes created successfully.'
+
+-- ======================================================================
+-- Insert default NC system prompt
+-- ======================================================================
+PRINT 'Inserting default NC system prompt...'
+
+-- Get next PK value for NLS_PROMPTS
+DECLARE @NextPromptPK BIGINT
+IF EXISTS (SELECT * FROM [dbo].[Z_NEXT_ID] WHERE [TABLE_NAME] = 'NLS_PROMPTS')
+BEGIN
+    SELECT @NextPromptPK = [NEXT_ID] FROM [dbo].[Z_NEXT_ID] WHERE [TABLE_NAME] = 'NLS_PROMPTS'
+    UPDATE [dbo].[Z_NEXT_ID] SET [NEXT_ID] = [NEXT_ID] + 1 WHERE [TABLE_NAME] = 'NLS_PROMPTS'
+END
+ELSE
+BEGIN
+    SET @NextPromptPK = 1
+    INSERT INTO [dbo].[Z_NEXT_ID] ([TABLE_NAME], [FIELD_NAME], [NEXT_ID], [BUSINESS_UNIT], [Z_NEXT_ID_PK])
+    VALUES ('NLS_PROMPTS', 'PROMPT_ID', 2, 'PRD', (SELECT ISNULL(MAX([Z_NEXT_ID_PK]), 0) + 1 FROM [dbo].[Z_NEXT_ID]))
+END
+
+-- Insert NC system prompt if it doesn't exist
+IF NOT EXISTS (SELECT * FROM [dbo].[NLS_PROMPTS] WHERE [MODULE_TYPE] = 'NC' AND [IS_ACTIVE] = 1)
+BEGIN
+    SET IDENTITY_INSERT [dbo].[NLS_PROMPTS] ON
     
-    -- Unique index for caching - prevents duplicate entries for same user/module/hash
-    CREATE UNIQUE INDEX uq_nls_history_cache_key ON nls_history(question_hash, user_id, module_type);
-    
-    PRINT 'nls_history table created successfully.';
-    
-    -- =============================================================================
-    -- 3. CREATE NLS_SETTINGS TABLE
-    -- Purpose: Stores global and module-specific configuration settings
-    -- =============================================================================
-    
-    PRINT 'Creating nls_settings table...';
-    
-    CREATE TABLE nls_settings (
-        setting_id BIGINT IDENTITY(1,1) PRIMARY KEY,
-        name VARCHAR(100) NOT NULL,
-        value NVARCHAR(MAX) NOT NULL,
-        module_type VARCHAR(10) NULL, -- NULL for global settings
-        description NVARCHAR(500) NULL,
-        data_type VARCHAR(20) NOT NULL DEFAULT 'string', -- string, int, decimal, boolean, json
-        is_encrypted BIT NOT NULL DEFAULT 0, -- For sensitive settings like API keys
-        modified_at DATETIME2 NOT NULL DEFAULT GETDATE(),
-        modified_by BIGINT NULL,
-        
-        -- Constraints
-        CONSTRAINT ck_nls_settings_name_not_empty CHECK (LEN(name) > 0),
-        CONSTRAINT ck_nls_settings_value_not_empty CHECK (LEN(value) > 0),
-        CONSTRAINT ck_nls_settings_module_type CHECK (
-            module_type IS NULL OR 
-            module_type IN ('NC', 'IP', 'DM', 'CA', 'AM', 'CM', 'RM', 'SM', 'GT', 'TM', 'RI', 'WI', 'SPC', 'SFE', 'TC', 'CH', 'FAI')
-        ),
-        CONSTRAINT ck_nls_settings_data_type CHECK (
-            data_type IN ('string', 'int', 'decimal', 'boolean', 'json')
-        ),
-        CONSTRAINT uq_nls_settings_name_module UNIQUE (name, module_type)
-    );
-    
-    -- Performance indexes for nls_settings
-    CREATE INDEX idx_nls_settings_name ON nls_settings(name) 
-        INCLUDE (value, module_type, data_type);
-    CREATE INDEX idx_nls_settings_module_type ON nls_settings(module_type) 
-        INCLUDE (name, value, data_type);
-    CREATE INDEX idx_nls_settings_modified_at ON nls_settings(modified_at DESC);
-    
-    PRINT 'nls_settings table created successfully.';
-    
-    -- =============================================================================
-    -- 4. CREATE FOREIGN KEY RELATIONSHIPS
-    -- =============================================================================
-    
-    PRINT 'Creating foreign key relationships...';
-    
-    -- Add foreign key from nls_history to nls_prompts (optional reference)
-    ALTER TABLE nls_history
-    ADD CONSTRAINT fk_nls_history_prompt_id 
-        FOREIGN KEY (prompt_id) REFERENCES nls_prompts(prompt_id);
-    
-    PRINT 'Foreign key relationships created successfully.';
-    
-    -- =============================================================================
-    -- 5. INSERT DEFAULT NC SYSTEM PROMPT
-    -- =============================================================================
-    
-    PRINT 'Inserting default NC system prompt...';
-    
-    INSERT INTO nls_prompts (module_type, prompt_text, is_active, created_at, created_by) 
-    VALUES (
+    INSERT INTO [dbo].[NLS_PROMPTS] (
+        [PROMPT_ID], [MODULE_TYPE], [PROMPT_TEXT], [IS_ACTIVE], [CREATED_AT], [CREATED_BY], [NLS_PROMPTS_PK]
+    ) VALUES (
+        @NextPromptPK,
         'NC',
         N'You are an AI assistant that translates natural language queries about nonconformance (NC) records into structured query parameters for the TIP system.
 
@@ -245,203 +243,131 @@ Current user ID: {{userId}}
 Current business unit: {{businessUnit}}',
         1,
         GETDATE(),
-        1 -- System user ID
-    );
+        1,
+        @NextPromptPK
+    )
     
-    PRINT 'Default NC system prompt inserted successfully.';
+    SET IDENTITY_INSERT [dbo].[NLS_PROMPTS] OFF
     
-    -- =============================================================================
-    -- 6. INSERT DEFAULT GLOBAL SETTINGS
-    -- =============================================================================
-    
-    PRINT 'Inserting default global settings...';
-    
-    INSERT INTO nls_settings (name, value, module_type, description, data_type, modified_at, modified_by) 
-    VALUES 
-        ('ai.max_tokens', '1000', NULL, 'Maximum tokens for AI responses', 'int', GETDATE(), 1),
-        ('ai.temperature', '0.7', NULL, 'AI response temperature setting (0.0-1.0)', 'decimal', GETDATE(), 1),
-        ('ai.top_p', '0.95', NULL, 'AI response top_p setting (0.0-1.0)', 'decimal', GETDATE(), 1),
-        ('ai.frequency_penalty', '0', NULL, 'AI frequency penalty setting', 'decimal', GETDATE(), 1),
-        ('ai.presence_penalty', '0', NULL, 'AI presence penalty setting', 'decimal', GETDATE(), 1),
-        ('cache.enabled', 'true', NULL, 'Enable query result caching', 'boolean', GETDATE(), 1),
-        ('cache.ttl_hours', '24', NULL, 'Cache time-to-live in hours', 'int', GETDATE(), 1),
-        ('security.max_query_length', '500', NULL, 'Maximum natural language query length', 'int', GETDATE(), 1),
-        ('security.enable_validation', 'true', NULL, 'Enable security validation for AI responses', 'boolean', GETDATE(), 1),
-        ('security.audit_logging', 'true', NULL, 'Enable audit logging for NLS operations', 'boolean', GETDATE(), 1),
-        ('rate_limiting.queries_per_hour', '100', NULL, 'Maximum queries per user per hour', 'int', GETDATE(), 1),
-        ('rate_limiting.enabled', 'true', NULL, 'Enable rate limiting for NLS queries', 'boolean', GETDATE(), 1),
-        ('monitoring.enable_cost_tracking', 'true', NULL, 'Enable AI cost tracking and reporting', 'boolean', GETDATE(), 1),
-        ('monitoring.cost_alert_threshold', '10.00', NULL, 'Daily cost threshold for alerts (USD)', 'decimal', GETDATE(), 1);
-    
-    PRINT 'Default global settings inserted successfully.';
-    
-    -- =============================================================================
-    -- 7. INSERT MODULE-SPECIFIC SETTINGS FOR NC
-    -- =============================================================================
-    
-    PRINT 'Inserting NC module-specific settings...';
-    
-    INSERT INTO nls_settings (name, value, module_type, description, data_type, modified_at, modified_by) 
-    VALUES 
-        ('max_results', '1000', 'NC', 'Maximum number of NC records to return', 'int', GETDATE(), 1),
-        ('default_sort_field', 'nc_date_creat', 'NC', 'Default field to sort NC results by', 'string', GETDATE(), 1),
-        ('default_sort_order', 'DESC', 'NC', 'Default sort order for NC results', 'string', GETDATE(), 1),
-        ('enable_line_details', 'true', 'NC', 'Allow showing line details in NC queries', 'boolean', GETDATE(), 1),
-        ('enable_traceability', 'true', 'NC', 'Allow showing traceability in NC queries', 'boolean', GETDATE(), 1),
-        ('default_date_range_days', '30', 'NC', 'Default date range in days when no date specified', 'int', GETDATE(), 1);
-    
-    PRINT 'NC module-specific settings inserted successfully.';
-    
-    -- =============================================================================
-    -- 8. VERIFICATION QUERIES
-    -- =============================================================================
-    
-    PRINT 'Running verification queries...';
-    
-    -- Verify table creation
-    IF EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_prompts')
-        PRINT '✓ nls_prompts table exists';
-    ELSE
-        THROW 50001, 'nls_prompts table was not created', 1;
-    
-    IF EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_history') 
-        PRINT '✓ nls_history table exists';
-    ELSE
-        THROW 50002, 'nls_history table was not created', 1;
-    
-    IF EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'nls_settings')
-        PRINT '✓ nls_settings table exists';
-    ELSE
-        THROW 50003, 'nls_settings table was not created', 1;
-    
-    -- Verify constraints
-    DECLARE @constraint_count INT;
-    
-    SELECT @constraint_count = COUNT(*)
-    FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS 
-    WHERE CONSTRAINT_NAME LIKE 'ck_nls_%';
-    
-    IF @constraint_count >= 10
-        PRINT '✓ Check constraints created successfully (' + CAST(@constraint_count AS VARCHAR) + ' constraints)';
-    ELSE
-        THROW 50004, 'Not all check constraints were created', 1;
-    
-    -- Verify indexes
-    DECLARE @index_count INT;
-    
-    SELECT @index_count = COUNT(*)
-    FROM sys.indexes i
-    INNER JOIN sys.tables t ON i.object_id = t.object_id
-    WHERE t.name IN ('nls_prompts', 'nls_history', 'nls_settings')
-    AND i.name IS NOT NULL
-    AND i.name LIKE 'idx_%';
-    
-    IF @index_count >= 10
-        PRINT '✓ Performance indexes created successfully (' + CAST(@index_count AS VARCHAR) + ' indexes)';
-    ELSE
-        THROW 50005, 'Not all performance indexes were created', 1;
-    
-    -- Verify data insertion
-    DECLARE @prompt_count INT, @setting_count INT;
-    
-    SELECT @prompt_count = COUNT(*) FROM nls_prompts WHERE module_type = 'NC';
-    SELECT @setting_count = COUNT(*) FROM nls_settings;
-    
-    IF @prompt_count >= 1
-        PRINT '✓ Default NC prompt inserted successfully';
-    ELSE
-        THROW 50006, 'Default NC prompt was not inserted', 1;
-    
-    IF @setting_count >= 10
-        PRINT '✓ Default settings inserted successfully (' + CAST(@setting_count AS VARCHAR) + ' settings)';
-    ELSE
-        THROW 50007, 'Not all default settings were inserted', 1;
-    
-    -- =============================================================================
-    -- 9. COMPLETION
-    -- =============================================================================
-    
-    PRINT 'NLS Database Migration V1 completed successfully!';
-    PRINT '';
-    PRINT 'Summary:';
-    PRINT '- Created 3 tables: nls_prompts, nls_history, nls_settings';
-    PRINT '- Created ' + CAST(@constraint_count AS VARCHAR) + ' check constraints';
-    PRINT '- Created ' + CAST(@index_count AS VARCHAR) + ' performance indexes';
-    PRINT '- Inserted 1 default NC system prompt';
-    PRINT '- Inserted ' + CAST(@setting_count AS VARCHAR) + ' configuration settings';
-    PRINT '- All verification checks passed';
-    
-    -- Commit the transaction
-    COMMIT TRANSACTION;
-    PRINT 'Transaction committed successfully.';
-    
-END TRY
-BEGIN CATCH
-    -- Rollback on error
-    IF @@TRANCOUNT > 0
-        ROLLBACK TRANSACTION;
+    PRINT 'Default NC system prompt inserted successfully.'
+END
+ELSE
+    PRINT 'Default NC system prompt already exists.'
+
+-- ======================================================================
+-- Insert default global settings
+-- ======================================================================
+PRINT 'Inserting default global settings...'
+
+-- Get next PK values for NLS_SETTINGS
+DECLARE @NextSettingPK BIGINT
+IF EXISTS (SELECT * FROM [dbo].[Z_NEXT_ID] WHERE [TABLE_NAME] = 'NLS_SETTINGS')
+BEGIN
+    SELECT @NextSettingPK = [NEXT_ID] FROM [dbo].[Z_NEXT_ID] WHERE [TABLE_NAME] = 'NLS_SETTINGS'
+END
+ELSE
+BEGIN
+    SET @NextSettingPK = 1
+    INSERT INTO [dbo].[Z_NEXT_ID] ([TABLE_NAME], [FIELD_NAME], [NEXT_ID], [BUSINESS_UNIT], [Z_NEXT_ID_PK])
+    VALUES ('NLS_SETTINGS', 'SETTING_ID', 1, 'PRD', (SELECT ISNULL(MAX([Z_NEXT_ID_PK]), 0) + 1 FROM [dbo].[Z_NEXT_ID]))
+END
+
+-- Helper table for settings
+DECLARE @SettingsTable TABLE (
+    [NAME] VARCHAR(100),
+    [VALUE] NVARCHAR(MAX),
+    [DESCRIPTION] NVARCHAR(500)
+)
+
+INSERT INTO @SettingsTable ([NAME], [VALUE], [DESCRIPTION]) VALUES
+('ai.max_tokens', '1000', 'Maximum tokens for AI responses'),
+('ai.temperature', '0.7', 'AI response temperature setting'),
+('ai.model', 'gpt-4', 'AI model to use for natural language processing'),
+('cache.enabled', 'true', 'Enable query result caching'),
+('cache.ttl_hours', '24', 'Cache time-to-live in hours'),
+('security.max_query_length', '500', 'Maximum natural language query length'),
+('security.enable_validation', 'true', 'Enable security validation for AI responses'),
+('rate_limit.queries_per_hour', '100', 'Maximum queries per user per hour'),
+('rate_limit.enabled', 'true', 'Enable rate limiting'),
+('audit.log_all_queries', 'true', 'Log all natural language queries for audit')
+
+-- Insert settings that don't exist
+DECLARE @SettingName VARCHAR(100), @SettingValue NVARCHAR(MAX), @SettingDesc NVARCHAR(500)
+
+DECLARE settings_cursor CURSOR FOR 
+SELECT [NAME], [VALUE], [DESCRIPTION] FROM @SettingsTable
+
+OPEN settings_cursor
+FETCH NEXT FROM settings_cursor INTO @SettingName, @SettingValue, @SettingDesc
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    IF NOT EXISTS (SELECT * FROM [dbo].[NLS_SETTINGS] WHERE [NAME] = @SettingName AND [MODULE_TYPE] IS NULL)
+    BEGIN
+        SET IDENTITY_INSERT [dbo].[NLS_SETTINGS] ON
         
-    DECLARE @ErrorMessage NVARCHAR(4000), @ErrorSeverity INT, @ErrorState INT;
-    SELECT 
-        @ErrorMessage = ERROR_MESSAGE(),
-        @ErrorSeverity = ERROR_SEVERITY(),
-        @ErrorState = ERROR_STATE();
+        INSERT INTO [dbo].[NLS_SETTINGS] (
+            [SETTING_ID], [NAME], [VALUE], [MODULE_TYPE], [DESCRIPTION], [MODIFIED_AT], [MODIFIED_BY], [NLS_SETTINGS_PK]
+        ) VALUES (
+            @NextSettingPK, @SettingName, @SettingValue, NULL, @SettingDesc, GETDATE(), 1, @NextSettingPK
+        )
+        
+        SET IDENTITY_INSERT [dbo].[NLS_SETTINGS] OFF
+        
+        -- Update next ID
+        SET @NextSettingPK = @NextSettingPK + 1
+        UPDATE [dbo].[Z_NEXT_ID] SET [NEXT_ID] = @NextSettingPK WHERE [TABLE_NAME] = 'NLS_SETTINGS'
+        
+        PRINT 'Inserted setting: ' + @SettingName
+    END
     
-    PRINT 'Migration failed! Rolling back changes...';
-    PRINT 'Error: ' + @ErrorMessage;
+    FETCH NEXT FROM settings_cursor INTO @SettingName, @SettingValue, @SettingDesc
+END
+
+CLOSE settings_cursor
+DEALLOCATE settings_cursor
+
+PRINT 'Default global settings inserted successfully.'
+
+-- ======================================================================
+-- Grant permissions (if needed)
+-- ======================================================================
+PRINT 'Setting up permissions...'
+
+-- Grant SELECT, INSERT, UPDATE, DELETE permissions to application roles
+-- Note: Adjust these based on your actual security model
+IF EXISTS (SELECT * FROM sys.database_principals WHERE name = 'tip_app_role' AND type = 'R')
+BEGIN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON [dbo].[NLS_PROMPTS] TO [tip_app_role]
+    GRANT SELECT, INSERT, UPDATE, DELETE ON [dbo].[NLS_HISTORY] TO [tip_app_role]
+    GRANT SELECT, INSERT, UPDATE, DELETE ON [dbo].[NLS_SETTINGS] TO [tip_app_role]
+    PRINT 'Permissions granted to tip_app_role.'
+END
+
+-- ======================================================================
+-- Final validation
+-- ======================================================================
+PRINT 'Performing final validation...'
+
+-- Verify all tables exist
+IF EXISTS (SELECT * FROM sysobjects WHERE name='NLS_PROMPTS' AND xtype='U') AND
+   EXISTS (SELECT * FROM sysobjects WHERE name='NLS_HISTORY' AND xtype='U') AND
+   EXISTS (SELECT * FROM sysobjects WHERE name='NLS_SETTINGS' AND xtype='U')
+BEGIN
+    PRINT 'All NLS tables created successfully.'
     
-    RAISERROR (@ErrorMessage, @ErrorSeverity, @ErrorState);
-END CATCH;
+    -- Display record counts
+    DECLARE @PromptsCount INT, @HistoryCount INT, @SettingsCount INT
+    SELECT @PromptsCount = COUNT(*) FROM [dbo].[NLS_PROMPTS]
+    SELECT @HistoryCount = COUNT(*) FROM [dbo].[NLS_HISTORY]
+    SELECT @SettingsCount = COUNT(*) FROM [dbo].[NLS_SETTINGS]
+    
+    PRINT 'NLS_PROMPTS records: ' + CAST(@PromptsCount AS VARCHAR(10))
+    PRINT 'NLS_HISTORY records: ' + CAST(@HistoryCount AS VARCHAR(10))
+    PRINT 'NLS_SETTINGS records: ' + CAST(@SettingsCount AS VARCHAR(10))
+END
+ELSE
+    PRINT 'ERROR: One or more NLS tables failed to create!'
 
-GO
-
--- =============================================================================
--- 10. POST-MIGRATION INFORMATION QUERIES
--- =============================================================================
-
-PRINT '';
-PRINT '=============================================================================';
-PRINT 'POST-MIGRATION INFORMATION';
-PRINT '=============================================================================';
-
--- Show table information
-PRINT 'Table row counts:';
-SELECT 
-    'nls_prompts' as table_name,
-    COUNT(*) as row_count
-FROM nls_prompts
-UNION ALL
-SELECT 
-    'nls_history' as table_name,
-    COUNT(*) as row_count  
-FROM nls_history
-UNION ALL
-SELECT 
-    'nls_settings' as table_name,
-    COUNT(*) as row_count
-FROM nls_settings;
-
--- Show settings overview
-PRINT '';
-PRINT 'Configuration settings overview:';
-SELECT 
-    CASE WHEN module_type IS NULL THEN 'GLOBAL' ELSE module_type END as scope,
-    COUNT(*) as setting_count
-FROM nls_settings
-GROUP BY module_type
-ORDER BY module_type;
-
--- Show available modules in prompts
-PRINT '';
-PRINT 'Available modules with prompts:';
-SELECT 
-    module_type,
-    COUNT(*) as prompt_count,
-    SUM(CASE WHEN is_active = 1 THEN 1 ELSE 0 END) as active_prompts
-FROM nls_prompts
-GROUP BY module_type
-ORDER BY module_type;
-
-PRINT '';
-PRINT 'NLS Database Migration V1 is now complete and ready for use!';
-PRINT '=============================================================================';
+PRINT 'Natural Language Search (NLS) database migration completed.'
+PRINT '======================================================================'
