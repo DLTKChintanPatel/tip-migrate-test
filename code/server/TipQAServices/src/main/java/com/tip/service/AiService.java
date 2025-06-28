@@ -3,6 +3,7 @@ package com.tip.service;
 import com.tip.dto.nls.AiResponse;
 import com.tip.entity.NlsSetting;
 import com.tip.repository.NlsSettingRepository;
+import com.tip.service.exception.AiServiceException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,6 +17,7 @@ import org.springframework.web.client.RestTemplate;
 
 import javax.annotation.PostConstruct;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Azure OpenAI integration service
@@ -47,6 +49,19 @@ public class AiService {
     // Timeout configuration
     private static final int CONNECT_TIMEOUT_MS = 30000; // 30 seconds
     private static final int READ_TIMEOUT_MS = 60000;    // 60 seconds
+    
+    // Retry configuration
+    private static final int DEFAULT_MAX_RETRIES = 3;
+    private static final long DEFAULT_RETRY_DELAY_MS = 1000; // 1 second
+    private static final double RETRY_BACKOFF_MULTIPLIER = 2.0;
+    
+    // Monitoring metrics
+    private final AtomicLong totalRequests = new AtomicLong(0);
+    private final AtomicLong successfulRequests = new AtomicLong(0);
+    private final AtomicLong failedRequests = new AtomicLong(0);
+    private final AtomicLong retriedRequests = new AtomicLong(0);
+    private volatile long lastRequestTimestamp = 0;
+    private volatile long lastSuccessTimestamp = 0;
 
     /**
      * Constructor with dependency injection
