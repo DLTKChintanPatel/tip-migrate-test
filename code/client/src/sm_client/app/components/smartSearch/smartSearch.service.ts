@@ -15,7 +15,7 @@ import { map, catchError, tap } from 'rxjs/operators';
 import { HttpErrorResponse } from '@angular/common/http';
 
 // Import TIP's existing data service
-import { AngularDataService } from '../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 /**
  * Natural Language Search Request DTO

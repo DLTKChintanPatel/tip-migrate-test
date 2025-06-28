@@ -2,9 +2,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import { SmartSearchComponent } from './smart-search.component';
-import { SmartSearchService } from './smart-search.service';
-import { SmartSearchDomain } from './smart-search.domain';
+import { SmartSearchComponent } from './smartSearch.component';
+import { SmartSearchService } from './smartSearch.service';
+import { SmartSearchDomain } from './smartSearch.domain';
 
 /**
  * SmartSearchModule - Provides natural language search capabilities

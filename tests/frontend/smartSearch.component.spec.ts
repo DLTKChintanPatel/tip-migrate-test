@@ -3,9 +3,9 @@ import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { of, throwError } from 'rxjs';
 
-import { SmartSearchComponent } from './smart-search.component';
-import { SmartSearchService } from './smart-search.service';
-import { SmartSearchDomain } from './smart-search.domain';
+import { SmartSearchComponent } from '../../code/client/src/sm_client/app/components/smartSearch/smartSearch.component';
+import { SmartSearchService } from '../../code/client/src/sm_client/app/components/smartSearch/smartSearch.service';
+import { SmartSearchDomain } from '../../code/client/src/sm_client/app/components/smartSearch/smartSearch.domain';
 
 describe('SmartSearchComponent', () => {
   let component: SmartSearchComponent;
