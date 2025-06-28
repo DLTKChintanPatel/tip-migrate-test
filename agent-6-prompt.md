@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Agent 6: Coordinator
 
 ## Your Mission
@@ -35,28 +36,77 @@ status.'
 
 ⚠️ **CRITICAL ARCHITECTURE REQUIREMENT** ⚠️
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
+=======
+# Agent 6: Module Integration Agent
+
+## Your Mission
+Integrate SmartSearch component with NC module by modifying ncList.html\
+\ and ncList.component.ts. Add onSmartSearchResult and onSmartSearchError event\
+\ handlers. Ensure seamless integration with existing queryNc method and grid\
+\ display. Test complete end-to-end workflow from natural language query to results\
+\ display. Verify all existing NC functionality still works correctly. Test with\
+\ various query types and error scenarios. Create manual testing procedures and\
+\ validation scripts. Must ensure zero regression in existing functionality.\n\
+\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\nCRITICAL: Please complete ALL\
+\ the work assigned to you. Do not miss anything.\n- Review your entire mission\
+\ thoroughly before starting\n- Break down complex tasks into smaller steps  \n\
+- Double-check that every requirement has been implemented\n- Test your implementations\
+\ to ensure they work correctly\n- This is part of a multi-agent system - your\
+\ incomplete work affects the entire team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\
+\n- DO NOT say \"this will be handled in a future phase\"\n- DO NOT defer any\
+\ work to future iterations\n- DO NOT create placeholder code or TODO comments\n\
+- DO NOT skip any requirements thinking someone else will handle it\n- IMPLEMENT\
+\ EVERYTHING in your mission scope completely and fully\n- If a requirement seems\
+\ complex, implement it anyway - do not postpone it\n        \nIMPORTANT: Please\
+\ track your progress throughout this work:\n- Create an agent-specific progress\
+\ file in your workspace\n- Update it regularly with:\n  * Tasks completed\n \
+\ * Tasks remaining  \n  * Current status\n  * Any blockers or dependencies\n\
+\  * Estimated completion time\n\nThis helps the coordinator agent monitor overall\
+\ progress and coordinate the team.\n\nOriginal Task: I need you to undersstand\
+\ these files - smart_search_claude_cli_prompts.md , smart_search_implementation_checklist.md,\
+\ smart_search_implementation_guide.md, smart_search_implementation_guide_updated.md\n\
+anf then start the impelemtation. Do not miss anything and it needs to be perfect.\
+\ This is a production system
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
+<<<<<<< HEAD
 **Your current workspace:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-coordinator`
+=======
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **IMPORTANT WORKSPACE RULES:**
 - ✅ **CREATE ALL FILES IN THIS DIRECTORY** - Use relative paths like `./database/`, `./src/`, etc.
 - ✅ **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - ❌ **NEVER use absolute paths** to the main project (this breaks isolation)
 - ❌ **NEVER `cd ..`** or navigate outside your workspace
+<<<<<<< HEAD
 - ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-coordinator`
+=======
+- ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **Example of CORRECT file creation:**
 ```bash
 # ✅ CORRECT - Creates files in your workspace using absolute paths
+<<<<<<< HEAD
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-coordinator/my-folder/subfolder
 touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-coordinator/my-folder/my-file.txt
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-coordinator/another-folder
 
 # ✅ IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
 mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-coordinator/my-empty-folder && touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-coordinator/my-empty-folder/.gitkeep
+=======
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent/my-folder/subfolder
+touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent/my-folder/my-file.txt
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent/another-folder
+
+# ✅ IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
+mkdir -p /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent/my-empty-folder && touch /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent/my-empty-folder/.gitkeep
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 # OR use pwd command (make sure it expands):
 mkdir -p $(pwd)/my-folder && touch $(pwd)/my-folder/.gitkeep
@@ -116,15 +166,22 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-6-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
+<<<<<<< HEAD
 **🚨 MANDATORY COMMAND - DO NOT MODIFY 🚨**
 **Copy and paste this EXACT command, do not change anything:**
+=======
+**EXACT COMMAND TO RUN** (Phase 2.1 - Unique Naming):
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 ```bash
 READY_FILE="AGENT_6_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
 touch "$READY_FILE"
 echo "Agent 6: Core functionality complete and ready for integration" > "$READY_FILE"
 echo "Created on: $(date)" >> "$READY_FILE"
 ```
+<<<<<<< HEAD
 **⚠️ CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
+=======
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 **Create this file when ALL of these are true**:
 - ✅ Core functionality is working and tested
@@ -137,13 +194,22 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - ✅ You are confident other agents can build on your work
 
 ### To access other agents' work:
+<<<<<<< HEAD
 - If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250628-1329`
+=======
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250627-1216`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
+<<<<<<< HEAD
 You are working in: /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-coordinator
 Branch: feature/coordination
+=======
+You are working in: /Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent
+Branch: feature/module-integration-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 ## 🚨 CRITICAL GIT COMMIT REQUIREMENTS 🚨
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -151,7 +217,11 @@ Branch: feature/coordination
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
+<<<<<<< HEAD
 3. **Push to your branch**: `git push origin feature/coordination`
+=======
+3. **Push to your branch**: `git push origin feature/module-integration-agent`
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### ❌ INCOMPLETE WITHOUT GIT COMMITS:
@@ -166,6 +236,7 @@ Branch: feature/coordination
    ```bash
    git add .
    git commit -m "feat: Agent 6 - [describe your changes]"
+<<<<<<< HEAD
    git push origin feature/coordination
    ```
 
@@ -173,6 +244,14 @@ Branch: feature/coordination
    **🚨 DO NOT MODIFY - Copy this exact command:**
    ```bash
    READY_FILE="AGENT_6_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+=======
+   git push origin feature/module-integration-agent
+   ```
+
+2. **SECOND**: Create the integration readiness signal:
+   ```bash
+   READY_FILE="/Users/shakunvohra/IdeaProjects/tiptest/TIP/agents/agent-module-integration-agent/AGENT_6_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
    touch "$READY_FILE"
    echo "Agent 6: Core functionality complete and ready for integration" > "$READY_FILE"
    echo "Created on: $(date)" >> "$READY_FILE"
@@ -191,7 +270,11 @@ Branch: feature/coordination
    ```bash
    git add AGENT_6_READY_FOR_INTEGRATION_* agent-6-progress.md
    git commit -m "feat: Agent 6 - Mission complete and ready for integration"
+<<<<<<< HEAD
    git push origin feature/coordination
+=======
+   git push origin feature/module-integration-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
    ```
 
 **❌ YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -208,7 +291,11 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
+<<<<<<< HEAD
 git push origin feature/coordination
+=======
+git push origin feature/module-integration-agent
+>>>>>>> e2de7e1429808a5f6d1fe861b095a12a5721d5e9
 
 # Check what you've committed
 git log --oneline -5
