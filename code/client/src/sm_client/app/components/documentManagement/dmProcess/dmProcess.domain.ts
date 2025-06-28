@@ -271,6 +271,10 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
         return this.pwAdmin;
     }
 
+    getDmType (){
+        return this.dmData.dmType;
+    }
+
     setCurrentGridResults(results: DmDocument[]): void {
         this.currentGridResults = results;
     }

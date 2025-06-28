@@ -45,6 +45,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.activate();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.useHistory = false;

@@ -1500,7 +1500,7 @@ public class CustomElementDAO extends BaseDAO {
         Map<String, Map<String,String>> columnMapping = DataSegmentColumns.toMap();
         if (loadOptions.containsKey("filter")) {
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
-            filterString = filterString.replaceAll("G_UI_ELEMENTS", "A");
+            filterString = filterString.replaceAll("G_UI_ELEMENTS\\.", "A.");
         }
         
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {

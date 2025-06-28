@@ -573,7 +573,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         ];
         this.argumentAxisHistogramBins = {
             "type": "discrete", 
-            // "visualRange":   [ this.histogramXMin, this.histogramXMax ],
             "constantLines": histogramConstantLines
         };
         this.valueAxisHistogramBins = {
@@ -748,11 +747,21 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "type":       'line'
             }
         ];
+        const xValues = this.rangeData.map(p => p.x);
+        const minX = Math.min(...xValues);
+        const maxX = Math.max(...xValues);
         this.argumentAxisRangeData = {
-            "visualRange": this.subgroupRange
+            "visualRange": [minX, maxX],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.rangeData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
         this.valueAxisRangeData = {
-            "visualRange":   [ this.rangeGraphMin, this.rangeGraphMax ],
+            "visualRange": [minY, maxY],
+            "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
         this.customizePointRangeData = (point) => {
@@ -776,9 +785,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
 
 
     configRunChart() {
-        let self = this;
         let specMax = this.specMax;
-        let target = this.target;
         let specMin = this.specMin;
 
         let runChartConstantLines:any[] = [];
@@ -847,13 +854,25 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "type":       'line'
             }
         ];
+
+        const xValues = this.runData.map(p => p.x);
+        const minX = Math.min(...xValues);
+        const maxX = Math.max(...xValues);
         this.argumentAxisRunData = {
-            "visualRange": this.runRange
+            "visualRange": [minX, maxX],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.runData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
         this.valueAxisRunData = {
-            "visualRange":   [ this.runGraphMin, this.runGraphMax ],
+            "visualRange": [minY, maxY],  
+            "valueMarginsEnabled": false, 
             "constantLines": runChartConstantLines
         };
+
         this.customizePointRunData = (point) => {
             return { "color": point.value < specMin || point.value > specMax ? '#ff0000' : '#00ced1' };
         };
@@ -1024,11 +1043,21 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "type":       'line'
             }
         ];
+        const xValues = this.xbarData.map(p => p.x);
+        const minX = Math.min(...xValues);
+        const maxX = Math.max(...xValues);
         this.argumentAxisXbarData = {
-            "visualRange": this.subgroupRange
+            "visualRange": [minX, maxX],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.xbarData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
         this.valueAxisXbarData = {
-            "visualRange":   [ this.xbarGraphMin, this.xbarGraphMax ],
+            "visualRange": [minY, maxY],
+            "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
         this.customizePointXbarData = (point) => {

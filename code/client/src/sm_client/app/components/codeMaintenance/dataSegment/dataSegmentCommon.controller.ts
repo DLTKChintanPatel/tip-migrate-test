@@ -143,12 +143,14 @@ export class DataSegmentCommonController extends BaseComponentController {
                 };
             } else {
                 let customElements = data.customElements || [];
-                this.dataSegmentService.updateElementType(customElements);
-                this.domain.dataSegmentGridData = customElements;
-                
-                const currentPageIndex = this.domain.dataGrid.getGridInstance().pageIndex();
-                this.domain.gridStateInfo.pageData.set(currentPageIndex, customElements);
-                this.domain.dataGrid.updateSelectedRowIndex(currentPageIndex);
+                if (!params.exportingData) {
+                    this.dataSegmentService.updateElementType(customElements);
+                    this.domain.dataSegmentGridData = customElements;
+                    
+                    const currentPageIndex = this.domain.dataGrid.getGridInstance().pageIndex();
+                    this.domain.gridStateInfo.pageData.set(currentPageIndex, customElements);
+                    this.domain.dataGrid.updateSelectedRowIndex(currentPageIndex);
+                }
                 
                 return {
                     data: customElements,
